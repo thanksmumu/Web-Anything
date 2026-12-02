@@ -198,10 +198,16 @@ Required coupled loop:
 ${browserStep}
 ${exploration}
 3. Persist bounded source evidence: final URLs, DOM snapshots, computed geometry/style summaries,
-   screenshots, captured structured XHR/Fetch JSON (\`*.xhr.json\`), and successfully fetched official
-   CSS/fonts/images/media with provenance and hash (cached directly from browser responses when available).
+   screenshots, captured structured XHR/Fetch JSON (\`*.xhr.json\` and compact \`*.xhr-summary.json\`),
+   and successfully fetched official CSS/fonts/images/media with provenance and hash (cached directly
+   from browser responses when available).
 4. Build a local Flask + SQLite site using captured DOM/CSS/assets as the visual base and captured
-   structured data (\`*.xhr.json\` + DOM items) to seed real SQLite tables in \`seed.db\` / \`runtime.db\`.
+   structured data (\`*.xhr-summary.json\` / \`*.xhr.json\` + DOM items) to seed real SQLite tables in
+   \`instance_seed/seed.db\` / \`instance/app.db\`.
+   - For a new empty candidate, you may bootstrap a clean preflight-passing skeleton in 1 command:
+     \`python3 -B ${JSON.stringify(path.join(args.workspace, "scripts", "scaffold_site.py"))} ${JSON.stringify(siteRoot)} --site-id ${JSON.stringify(args.siteId)} [--from-xhr-bundle <route.xhr.json>]\`
+     then replace templates/CSS/routes with the source-grounded UI while keeping \`db.py\` reset hygiene.
+   - Strict time budget: ${args.timeoutMinutes} minutes wall-clock (a graceful wrap-up phase triggers near the end; finish all required JSON reports cleanly before timeout).
    Use local deterministic fixtures for backend data, account state, mutations, persistence, reset,
    and evaluator hooks. The released runtime must make no external requests and must resolve all
    paths relative to the candidate directory (never hardcode \`/tmp/...\`, \`/Users/...\`, or sandbox
@@ -298,9 +304,14 @@ async function main() {
   }));
   const eventsPath = path.join(args.output, "sdk-events.jsonl");
   const events = createWriteStream(eventsPath, { flags: "a", mode: 0o600 });
+  const startedAt = Date.now();
+  const totalBudgetMs = Math.max(60_000, args.timeoutMinutes * 60_000);
+  const wrapUpReserveMs = totalBudgetMs >= 300_000 ? Math.min(180_000, Math.round(totalBudgetMs * 0.12)) : 0;
   let turnStatus = "failed";
   let finalResponse = "";
   let errorText = "";
+  let activeThreadId = checkpoint.threadId || "";
+  let wrapupTriggered = false;
   try {
     const env = safeEnvironment(checkpoint.codexHome);
     env.WEBANYTHING_RESPONSES_API_KEY = apiKey;
@@ -327,27 +338,53 @@ async function main() {
       webSearchMode: "disabled",
       workingDirectory: args.workspace,
     };
+    async function runBoundedTurn(threadHandle, promptText, budgetMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), Math.max(5_000, budgetMs));
+      let status = "failed";
+      try {
+        const streamed = await threadHandle.runStreamed(promptText, { signal: controller.signal });
+        for await (const event of streamed.events) {
+          events.write(JSON.stringify(event) + "\n");
+          if (event.type === "thread.started") {
+            activeThreadId = event.thread_id;
+            await checkpoint.save(event.thread_id, args.output);
+          }
+          if (event.type === "item.completed" && event.item?.type === "agent_message") {
+            finalResponse = event.item.text ?? "";
+          }
+          if (event.type === "turn.completed") status = "completed";
+          if (event.type === "turn.failed" || event.type === "error") {
+            status = "failed";
+            errorText = event.message ?? event.error?.message ?? "";
+          }
+        }
+      } catch (error) {
+        status = error?.name === "AbortError" ? "timed_out" : "failed";
+        errorText = error?.stack || error?.message || String(error);
+      } finally {
+        clearTimeout(timer);
+      }
+      return status;
+    }
+
     const thread = checkpoint.threadId
       ? codex.resumeThread(checkpoint.threadId, threadOptions)
       : codex.startThread(threadOptions);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), args.timeoutMinutes * 60_000);
-    try {
-      const streamed = await thread.runStreamed(buildPrompt(args, requirements), { signal: controller.signal });
-      for await (const event of streamed.events) {
-        events.write(JSON.stringify(event) + "\n");
-        if (event.type === "thread.started") await checkpoint.save(event.thread_id, args.output);
-        if (event.type === "item.completed" && event.item?.type === "agent_message") {
-          finalResponse = event.item.text ?? "";
-        }
-        if (event.type === "turn.completed") turnStatus = "completed";
-        if (event.type === "turn.failed" || event.type === "error") {
-          turnStatus = "failed";
-          errorText = event.message ?? event.error?.message ?? "";
-        }
-      }
-    } finally {
-      clearTimeout(timer);
+    const phase1Ms = totalBudgetMs - wrapUpReserveMs;
+    turnStatus = await runBoundedTurn(thread, buildPrompt(args, requirements), phase1Ms);
+
+    const remainingMs = startedAt + totalBudgetMs - Date.now();
+    if (turnStatus === "timed_out" && activeThreadId && remainingMs >= 30_000) {
+      wrapupTriggered = true;
+      errorText = "";
+      const siteRoot = path.join(args.workspace, "sites", args.siteId);
+      const wrapupPrompt = `GRACEFUL WRAP-UP (${(remainingMs / 60_000).toFixed(1)} min left): STOP ALL NEW BROWSING OR REWRITES RIGHT NOW.
+1. Run \`python3 -m py_compile ${JSON.stringify(path.join(siteRoot, "app.py"))}\` and fix any syntax error immediately.
+2. Call \`/_reset\` on your local app so runtime SQLite matches immutable seed bytes, and stop any temporary Flask server or browser sessions.
+3. Write fresh \`${path.join(reportDirectory, "build-result.json")}\` and \`${path.join(reportDirectory, "build-notes.md")}\` (plus \`task-contract.json\` if task-grounded) honestly reflecting what passed and any remaining limitations, then exit immediately.`;
+      const resumed = codex.resumeThread(activeThreadId, threadOptions);
+      turnStatus = await runBoundedTurn(resumed, wrapupPrompt, remainingMs);
     }
   } catch (error) {
     turnStatus = error?.name === "AbortError" ? "timed_out" : "failed";
@@ -372,6 +409,8 @@ async function main() {
     model: args.model,
     reasoning_effort: args.reasoningEffort,
     turn_status: turnStatus,
+    wrapup_triggered: wrapupTriggered,
+    wall_clock_seconds: Number(((Date.now() - startedAt) / 1000).toFixed(2)),
     resumed_thread: Boolean(checkpoint.threadId),
     error: errorText,
   }, null, 2) + "\n", { mode: 0o600 });

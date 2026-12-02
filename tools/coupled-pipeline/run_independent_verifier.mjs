@@ -195,10 +195,12 @@ with tree SHA-256 ${before.sha256}; it will independently hash the candidate aga
 The controller has already run deterministic local preflight checks and written preflight-reset.json
 (covering static absolute-path hygiene, active DB mutation-then-reset restoration, DB sentinel
 grounding, local static asset HTTP 200 checks, external resource-leak scanning, and internal route
-smoke checks) before freezing. Read preflight-reset.json FIRST: treat any recorded warnings
-(such as db_sentinel_not_reflected, internal_404_routes, or external_anchor_links) as high-priority
-leads, and avoid burning your budget manually re-checking static assets that preflight already proved
-so you finish writing complete verifier-result.json and repair-package.json well before timeout.
+smoke checks) and, when Chromium is available, preflight-browser.json (covering real JS console/page
+errors, dynamic external requests, broken <img> naturalWidth===0, and desktop horizontal overflow)
+before freezing. Read preflight-reset.json and preflight-browser.json FIRST: treat any recorded
+failures or warnings as high-priority leads, and avoid burning your budget manually re-checking static
+assets that preflight already proved so you finish writing complete verifier-result.json and
+repair-package.json well before your ${args.timeoutMinutes}-minute budget.
 The controller will compare the frozen tree, including runtime SQLite, again after you
 exit using ${before.algorithm}. Stop temporary servers and browsers, reset one last time, and
 report any reset or integrity failure. Never waive a mismatch.
@@ -334,6 +336,19 @@ async function main() {
     process.exitCode = 2;
     return;
   }
+  // Best-effort fast Chromium runtime audit (~3s) before freezing candidate; gives Verifier
+  // deterministic JS console/pageerror/broken-img/overflow/external-request telemetry upfront.
+  if (process.env.WEBANYTHING_PREFLIGHT_BROWSER !== "0") {
+    try {
+      await promisify(execFile)(preflightPython, ["-B",
+        fileURLToPath(new URL("./preflight_browser.py", import.meta.url)), candidateRoot,
+        path.join(args.output, "preflight-browser.json")], {
+        timeout: 45_000, maxBuffer: 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+      });
+    } catch {
+      // Non-fatal here: failure details are written to preflight-browser.json for Verifier inspection.
+    }
+  }
   const before = await treeHash(candidateRoot);
   const taskRequest = args.taskRequest ? JSON.parse(await readFile(args.taskRequest, "utf8")) : null;
   const builderReport = await readFile(path.join(args.builderOutput, "build-result.json"), "utf8");
@@ -362,9 +377,14 @@ async function main() {
   });
 
   const events = createWriteStream(path.join(args.output, "sdk-events.jsonl"), { flags: "a", mode: 0o600 });
+  const startedAt = Date.now();
+  const totalBudgetMs = Math.max(60_000, args.timeoutMinutes * 60_000);
+  const wrapUpReserveMs = totalBudgetMs >= 300_000 ? Math.min(180_000, Math.round(totalBudgetMs * 0.12)) : 0;
   let turnStatus = "failed";
   let finalResponse = "";
   let errorText = "";
+  let activeThreadId = checkpoint.threadId || "";
+  let wrapupTriggered = false;
   try {
     const env = safeEnvironment(checkpoint.codexHome);
     env.WEBANYTHING_RESPONSES_API_KEY = apiKey;
@@ -393,30 +413,55 @@ async function main() {
       // The verifier runs from the artifact root, outside the candidate's Git repo.
       skipGitRepoCheck: true,
     };
+    async function runBoundedTurn(threadHandle, promptText, budgetMs) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), Math.max(5_000, budgetMs));
+      let status = "failed";
+      try {
+        const streamed = await threadHandle.runStreamed(promptText, { signal: controller.signal });
+        for await (const event of streamed.events) {
+          events.write(JSON.stringify(event) + "\n");
+          if (event.type === "thread.started") {
+            activeThreadId = event.thread_id;
+            await checkpoint.save(event.thread_id, args.output);
+          }
+          if (event.type === "item.completed" && event.item?.type === "agent_message") {
+            finalResponse = event.item.text ?? "";
+          }
+          if (event.type === "turn.completed") status = "completed";
+          if (event.type === "turn.failed" || event.type === "error") {
+            status = "failed";
+            errorText = event.message ?? event.error?.message ?? "";
+          }
+        }
+      } catch (error) {
+        status = error?.name === "AbortError" ? "timed_out" : "failed";
+        errorText = error?.stack || error?.message || String(error);
+      } finally {
+        clearTimeout(timer);
+      }
+      return status;
+    }
+
     const thread = checkpoint.threadId
       ? codex.resumeThread(checkpoint.threadId, threadOptions)
       : codex.startThread(threadOptions);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), args.timeoutMinutes * 60_000);
-    try {
-      const streamed = await thread.runStreamed(buildPrompt(args, candidateRoot, before, taskRequest,
-        checkpoint.output), {
-        signal: controller.signal,
-      });
-      for await (const event of streamed.events) {
-        events.write(JSON.stringify(event) + "\n");
-        if (event.type === "thread.started") await checkpoint.save(event.thread_id, args.output);
-        if (event.type === "item.completed" && event.item?.type === "agent_message") {
-          finalResponse = event.item.text ?? "";
-        }
-        if (event.type === "turn.completed") turnStatus = "completed";
-        if (event.type === "turn.failed" || event.type === "error") {
-          turnStatus = "failed";
-          errorText = event.message ?? event.error?.message ?? "";
-        }
-      }
-    } finally {
-      clearTimeout(timer);
+    const phase1Ms = totalBudgetMs - wrapUpReserveMs;
+    turnStatus = await runBoundedTurn(
+      thread,
+      buildPrompt(args, candidateRoot, before, taskRequest, checkpoint.output),
+      phase1Ms,
+    );
+
+    const remainingMs = startedAt + totalBudgetMs - Date.now();
+    if (turnStatus === "timed_out" && activeThreadId && remainingMs >= 30_000) {
+      wrapupTriggered = true;
+      errorText = "";
+      const wrapupPrompt = `GRACEFUL WRAP-UP (${(remainingMs / 60_000).toFixed(1)} min left): STOP ALL NEW BROWSER EXPLORATION IMMEDIATELY.
+1. Call \`/_reset\` on the candidate so ${candidateRoot} returns to its exact frozen SHA-256 (${before.sha256}), then stop all temporary Flask servers and close browser sessions. NEVER edit any candidate file.
+2. Immediately write complete \`${path.join(args.output, "verifier-result.json")}\`, \`${path.join(args.output, "repair-package.json")}\`, \`${path.join(args.output, "click-coverage.json")}\`, and \`${path.join(args.output, "verifier-notes.md")}\` based on every gate and failure you already observed, then exit immediately.`;
+      const resumed = codex.resumeThread(activeThreadId, threadOptions);
+      turnStatus = await runBoundedTurn(resumed, wrapupPrompt, remainingMs);
     }
   } catch (error) {
     turnStatus = error?.name === "AbortError" ? "timed_out" : "failed";
@@ -437,6 +482,8 @@ async function main() {
     model: args.model,
     reasoning_effort: args.reasoningEffort,
     turn_status: turnStatus,
+    wrapup_triggered: wrapupTriggered,
+    wall_clock_seconds: Number(((Date.now() - startedAt) / 1000).toFixed(2)),
     resumed_thread: Boolean(checkpoint.threadId),
     error: errorText,
     candidate_hash_before: before,

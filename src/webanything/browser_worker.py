@@ -239,10 +239,103 @@ SENSITIVE_JSON_KEY_RE = re.compile(
     r"(?:access[_-]?token|api[_-]?key|auth|authorization|cookie|credential|csrf|email|mobile|passwd|password|phone|refresh[_-]?token|secret|session|token)",
     re.IGNORECASE,
 )
+NOISY_XHR_URL_RE = re.compile(
+    r"(?:/bfs/svg-next/|lottie|telemetry|analytics|beacon|metrics|log-reporter|sentry|doubleclick|googletagmanager|datadog|mixpanel)",
+    re.IGNORECASE,
+)
 MAX_CACHED_ASSETS_PER_SESSION = 600
 MAX_CACHED_ASSET_TOTAL_BYTES = 64 * 1024 * 1024
 MAX_CACHED_XHR_PER_SESSION = 120
 MAX_CACHED_XHR_BYTES = 256 * 1024
+
+
+def _is_noisy_xhr_payload(url: str, decoded: Any) -> bool:
+    """Filter out animation/vector/telemetry JSON blobs that are not domain data."""
+    if NOISY_XHR_URL_RE.search(url):
+        return True
+    if isinstance(decoded, dict):
+        keys = set(decoded.keys())
+        # Lottie animation JSON or vector icon bundles
+        if {"v", "fr", "ip", "op", "layers"}.issubset(keys) or keys == {"axes", "default", "meta"}:
+            return True
+    return False
+
+
+def _normalize_asset_key(url: str) -> str:
+    try:
+        p = urllib.parse.urlsplit(url)
+        return f"{(p.hostname or '').casefold()}{p.path}{('?' + p.query) if p.query else ''}"
+    except ValueError:
+        return url
+
+
+def _summarize_xhr_entities(responses: list[dict[str, Any]]) -> dict[str, Any]:
+    """Extract compact table/entity schemas from captured XHR JSON payloads for Builder."""
+    collections: list[dict[str, Any]] = []
+
+    def _infer_schema(rows: list[dict[str, Any]]) -> dict[str, str]:
+        schema: dict[str, str] = {}
+        for row in rows[:10]:
+            for k, v in list(row.items())[:25]:
+                if k in schema:
+                    continue
+                if isinstance(v, bool):
+                    schema[k] = "bool"
+                elif isinstance(v, int):
+                    schema[k] = "int"
+                elif isinstance(v, float):
+                    schema[k] = "float"
+                elif isinstance(v, str):
+                    schema[k] = "str"
+                elif isinstance(v, dict):
+                    schema[k] = "object"
+                elif isinstance(v, list):
+                    schema[k] = "array"
+        return schema
+
+    def _compact_sample(row: dict[str, Any]) -> dict[str, Any]:
+        out: dict[str, Any] = {}
+        for k, v in list(row.items())[:12]:
+            if isinstance(v, (str, int, float, bool)) or v is None:
+                out[k] = v[:120] if isinstance(v, str) else v
+            elif isinstance(v, dict):
+                # Keep one shallow informative scalar if present
+                sub = {sk: (sv[:80] if isinstance(sv, str) else sv) for sk, sv in list(v.items())[:4] if isinstance(sv, (str, int, float, bool))}
+                if sub:
+                    out[k] = sub
+        return out
+
+    def _walk(node: Any, path: str, source_url: str, depth: int = 0) -> None:
+        if depth > 6 or len(collections) >= 40:
+            return
+        if isinstance(node, list):
+            dict_rows = [item for item in node if isinstance(item, dict) and len(item) >= 2]
+            if len(dict_rows) >= 2:
+                collections.append(
+                    {
+                        "source_url": source_url,
+                        "json_path": path or "$",
+                        "item_count": len(dict_rows),
+                        "schema": _infer_schema(dict_rows),
+                        "sample_rows": [_compact_sample(r) for r in dict_rows[:2]],
+                    }
+                )
+                return
+        elif isinstance(node, dict):
+            for k, v in list(node.items())[:40]:
+                child = f"{path}.{k}" if path else str(k)
+                _walk(v, child, source_url, depth + 1)
+
+    for entry in responses:
+        _walk(entry.get("data"), "", str(entry.get("url") or ""))
+
+    collections.sort(key=lambda item: (-item["item_count"], item["source_url"], item["json_path"]))
+    return {
+        "schema_version": 1,
+        "xhr_response_count": len(responses),
+        "entity_collection_count": len(collections),
+        "collections": collections[:25],
+    }
 
 
 def _sanitize_json_value(value: Any, *, depth: int = 0) -> Any:
@@ -453,7 +546,7 @@ class BrowserWorker:
                 decoded = json.loads(body.decode("utf-8"))
             except (UnicodeDecodeError, ValueError):
                 return
-            if not isinstance(decoded, (dict, list)):
+            if not isinstance(decoded, (dict, list)) or _is_noisy_xhr_payload(raw_url, decoded):
                 return
             body_sha = hashlib.sha256(body).hexdigest()
             safe_url = _safe_navigation_url(raw_url)
@@ -522,6 +615,17 @@ class BrowserWorker:
         except OSError:
             pass
 
+    def _settle_page(self, page: Any, *, networkidle_ms: int = 2_000, post_ms: int = 250) -> None:
+        """Wait briefly for SPA XHR/feed requests to settle without stalling on long-poll sockets."""
+        try:
+            page.wait_for_load_state("networkidle", timeout=networkidle_ms)
+        except Exception:
+            pass
+        try:
+            page.wait_for_timeout(post_ms)
+        except Exception:
+            pass
+
     def open_session(self, *, kind: str, url: str, width: int = 1920, height: int = 992) -> dict[str, Any]:
         if kind == "source" and self.block_source_network:
             self._log_access(method="open", kind=kind, url=_safe_log_url(url), allowed=False, reason="source_network_disabled_in_offline_arm")
@@ -558,7 +662,7 @@ class BrowserWorker:
             context.on("page", lambda opened_page: self._attach_page(session, opened_page))
         try:
             page.goto(target, wait_until="domcontentloaded", timeout=60_000)
-            page.wait_for_timeout(500)
+            self._settle_page(page)
         except Exception:
             if owns_context:
                 context.close()
@@ -591,7 +695,7 @@ class BrowserWorker:
             raise BrowserWorkerError("source_network_disabled_in_offline_arm")
         target = _validate_url(url, kind=session.kind, seed_url=self.source_url)
         session.page.goto(target, wait_until="domcontentloaded", timeout=60_000)
-        session.page.wait_for_timeout(500)
+        self._settle_page(session.page)
         state = self._page_state(session)
         self._log_access(method="goto", kind=session.kind, url=state["url"], allowed=True, session_id=session_id)
         return state
@@ -938,11 +1042,16 @@ class BrowserWorker:
         max_bytes: int,
         referer: str = "",
         cached_assets: dict[str, dict[str, Any]] | None = None,
+        cached_assets_norm: dict[str, dict[str, Any]] | None = None,
     ) -> dict[str, Any] | None:
         if _media_resource_url(url):
             return None
+        cached = None
         if cached_assets and url in cached_assets:
             cached = cached_assets[url]
+        elif cached_assets_norm:
+            cached = cached_assets_norm.get(_normalize_asset_key(url))
+        if cached is not None:
             data = cached.get("bytes") or b""
             content_type = str(cached.get("content_type") or "application/octet-stream").casefold()
             if data and len(data) <= max_bytes and not content_type.startswith(("audio/", "video/")):
@@ -1004,6 +1113,7 @@ class BrowserWorker:
         asset_dir.mkdir(parents=True, exist_ok=True)
         if scroll_lazy:
             self._scroll_for_lazy_assets(session)
+        self._settle_page(session.page, networkidle_ms=1_200, post_ms=150)
         snapshot = session.page.evaluate(
             SNAPSHOT_SCRIPT,
             {"routeId": route_id, "maxActions": max_actions, "privateSelectors": []},
@@ -1023,6 +1133,7 @@ class BrowserWorker:
         session.page.screenshot(path=str(screenshot_path), full_page=False)
         assets: list[dict[str, Any]] = []
         cached_snapshot = dict(session.cached_assets)
+        cached_norm = {_normalize_asset_key(k): v for k, v in cached_snapshot.items()}
         asset_urls = self._asset_urls(session, snapshot)[:max_assets]
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, max(1, len(asset_urls)))) as pool:
             futures = [
@@ -1033,6 +1144,7 @@ class BrowserWorker:
                     max_bytes=max_asset_bytes,
                     referer=captured_source_url,
                     cached_assets=cached_snapshot,
+                    cached_assets_norm=cached_norm,
                 )
                 for url in asset_urls
             ]
@@ -1046,10 +1158,13 @@ class BrowserWorker:
         snapshot_path = route_dir / f"{route_id}.json"
         bundle_path = route_dir / f"{route_id}.assets.json"
         xhr_path = route_dir / f"{route_id}.xhr.json"
+        xhr_summary_path = route_dir / f"{route_id}.xhr-summary.json"
         xhr_entries = list(session.cached_xhr)
+        xhr_summary = _summarize_xhr_entities(xhr_entries)
         _atomic_json(snapshot_path, snapshot)
         _atomic_json(bundle_path, {"schema_version": 1, "assets": assets})
         _atomic_json(xhr_path, {"schema_version": 1, "source_url": captured_source_url, "responses": xhr_entries})
+        _atomic_json(xhr_summary_path, xhr_summary)
         self._log_access(
             method="capture",
             kind=session.kind,
@@ -1061,6 +1176,7 @@ class BrowserWorker:
             asset_cache_hits=asset_cache_hits,
             asset_fallback_fetches=asset_fallback_fetches,
             xhr_count=len(xhr_entries),
+            xhr_entity_collections=xhr_summary["entity_collection_count"],
             action_count=len(snapshot.get("actions") or []),
             screenshot_path=str(screenshot_path),
         )
@@ -1071,10 +1187,12 @@ class BrowserWorker:
             "screenshot_path": str(screenshot_path),
             "asset_bundle_path": str(bundle_path),
             "xhr_bundle_path": str(xhr_path),
+            "xhr_summary_path": str(xhr_summary_path),
             "asset_count": len(assets),
             "asset_cache_hits": asset_cache_hits,
             "asset_fallback_fetches": asset_fallback_fetches,
             "xhr_count": len(xhr_entries),
+            "xhr_entity_collections": xhr_summary["entity_collection_count"],
             "action_count": len(snapshot.get("actions") or []),
             "source_auth_persisted": False,
         }

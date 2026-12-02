@@ -299,7 +299,111 @@ fetch('/api/feed.json').then(r => r.json()).then(d => {
         assert data["bio"] == "contact <redacted-email> for collab"
         assert len(data["items"]) == 2
         assert data["items"][0]["title"] == "Real Structured Video 1"
+
+        summary_doc = json.loads(Path(cap["xhr_summary_path"]).read_text(encoding="utf-8"))
+        assert summary_doc["entity_collection_count"] == 1
+        col0 = summary_doc["collections"][0]
+        assert col0["json_path"] == "items"
+        assert col0["item_count"] == 2
+        assert col0["schema"]["bvid"] == "str"
+        assert col0["schema"]["views"] == "int"
     finally:
         worker.close()
         server.shutdown()
         server.server_close()
+
+
+def test_scaffold_from_xhr_passes_both_reset_and_chromium_preflight(tmp_path: Path) -> None:
+    """Captured XHR JSON -> scaffold_site.py -> passes preflight_reset + preflight_browser."""
+    scaffold_spec = importlib.util.spec_from_file_location("scaffold_site", ROOT / "scripts/scaffold_site.py")
+    scaffold_mod = importlib.util.module_from_spec(scaffold_spec)
+    scaffold_spec.loader.exec_module(scaffold_mod)
+
+    browser_pf_spec = importlib.util.spec_from_file_location(
+        "preflight_browser", ROOT / "tools/coupled-pipeline/preflight_browser.py"
+    )
+    browser_pf = importlib.util.module_from_spec(browser_pf_spec)
+    browser_pf_spec.loader.exec_module(browser_pf)
+
+    xhr_bundle = tmp_path / "home.xhr.json"
+    xhr_bundle.write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "responses": [
+                    {
+                        "url": "https://api.example.com/videos",
+                        "data": {
+                            "code": 0,
+                            "videos": [
+                                {"bvid": "BV100", "title": "Intro to Agents", "owner": {"name": "Alice"}},
+                                {"bvid": "BV200", "title": "World Gym RL", "owner": {"name": "Bob"}},
+                            ],
+                        },
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    site_dir = tmp_path / "scaffolded_bili"
+    created = scaffold_mod.scaffold_site(site_dir, site_id="bili_pilot", xhr_bundle=xhr_bundle)
+    assert created["primary_table"] == "videos"
+    assert created["seeded_tables"] == {"videos": 2}
+
+    pf_reset = preflight.reset_candidate(site_dir)
+    assert pf_reset["status"] == "passed"
+    assert pf_reset["active_mutation_reset_verified"] is True
+    assert pf_reset["db_grounding"]["sentinel_reflected"] is True
+
+    pf_browser = browser_pf.run_browser_preflight(site_dir)
+    assert pf_browser["status"] == "passed", pf_browser
+    assert pf_browser["total_broken_imgs"] == 0
+    assert pf_browser["max_overflow_px"] == 0
+    assert pf_browser["external_requests_blocked"] == []
+    assert pf_browser["console_errors"] == []
+    assert pf_browser["page_errors"] == []
+
+
+def test_preflight_browser_catches_js_error_broken_img_overflow_and_dynamic_fetch(tmp_path: Path) -> None:
+    browser_pf_spec = importlib.util.spec_from_file_location(
+        "preflight_browser2", ROOT / "tools/coupled-pipeline/preflight_browser.py"
+    )
+    browser_pf = importlib.util.module_from_spec(browser_pf_spec)
+    browser_pf_spec.loader.exec_module(browser_pf)
+
+    bad_site = _write_site(
+        tmp_path / "bad_runtime",
+        """from flask import Flask, jsonify
+from pathlib import Path
+import shutil
+app = Flask(__name__)
+BASE = Path(__file__).parent
+@app.get('/')
+def home():
+    return '''<!doctype html><html><body>
+      <div style="width:2600px">Wide Overflow</div>
+      <img src="/static/corrupt.png">
+      <script>
+        fetch('https://tracker.example.net/ping').catch(() => {});
+        console.error('synthetic console failure');
+        setTimeout(() => { throw new Error('uncaught boom'); }, 10);
+      </script>
+    </body></html>'''
+@app.post('/_reset')
+def reset():
+    shutil.copyfile(BASE / 'seed.db', BASE / 'runtime.db')
+    return jsonify(ok=True)
+""",
+        seed_sql=["CREATE TABLE items (id INTEGER PRIMARY KEY, title TEXT)", "INSERT INTO items VALUES (1, 'A')"],
+        static_files={"corrupt.png": b"not-a-valid-png"},
+    )
+    report = browser_pf.run_browser_preflight(bad_site)
+    assert report["status"] == "failed"
+    assert report["total_broken_imgs"] == 1
+    assert report["max_overflow_px"] > 500
+    assert len(report["external_requests_blocked"]) >= 1
+    assert len(report["console_errors"]) >= 1
+    assert len(report["page_errors"]) >= 1
+
