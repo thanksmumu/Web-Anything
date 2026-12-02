@@ -44,7 +44,6 @@
       <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
         <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
           <img src="{{ v.cover }}" alt="{{ v.title }}">
-          <span class="bili-preview-tag">抽帧预览中</span>
           <div class="bili-thumb-stats">
             <span>▶ {{ v.views | fmt_count }}</span>
             <span>💬 {{ v.danmaku_count | fmt_count }}</span>
@@ -66,7 +65,6 @@
   <div class="bili-refresh-row">
     <h1 class="bili-section-title">
       {% if active_channel == '全部' %}为你推荐{% else %}{{ active_channel }} 分区{% endif %}
-      <span class="watch-badge">{{ feed_videos | length }} 条真实抓取视频</span>
     </h1>
     <a class="bili-refresh-btn" href="{% if active_channel == '全部' %}/?offset={{ next_offset }}{% else %}/channel/{{ active_channel }}?offset={{ next_offset }}{% endif %}">↻ 换一换</a>
   </div>
@@ -76,7 +74,6 @@
     <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
       <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
         <img src="{{ v.cover }}" alt="{{ v.title }}">
-        <span class="bili-preview-tag">抽帧预览中</span>
         <div class="bili-thumb-stats">
           <span>▶ {{ v.views | fmt_count }}</span>
           <span>💬 {{ v.danmaku_count | fmt_count }}</span>

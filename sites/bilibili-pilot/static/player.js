@@ -65,15 +65,16 @@
 
   const stage = document.getElementById('player-stage');
   const frameImg = document.getElementById('player-frame-img');
-  const framePill = document.getElementById('player-frame-pill');
   const centerBtn = document.getElementById('player-center-btn');
   const playBtn = document.getElementById('player-play-btn');
   const scrubber = document.getElementById('player-scrubber');
+  const scrubPreview = document.getElementById('scrub-preview');
+  const scrubPreviewImg = document.getElementById('scrub-preview-img');
+  const scrubPreviewTime = document.getElementById('scrub-preview-time');
   const timeLabel = document.getElementById('player-time-label');
   const speedSelect = document.getElementById('player-speed');
   const dmToggle = document.getElementById('player-dm-toggle');
   const dmLayer = document.getElementById('danmaku-layer');
-  const kfButtons = [...document.querySelectorAll('.kf-thumb')];
 
   let currentSec = Math.min(duration, Math.max(0, Number(playerRoot.dataset.resumeSec || 0)));
   let playing = false;
@@ -120,8 +121,6 @@
       if (frameImg.getAttribute('src') !== frames[fIdx].src) {
         frameImg.src = frames[fIdx].src;
       }
-      framePill.textContent = `关键帧 ${fIdx + 1}/${frames.length} · ${fmtTime(frames[fIdx].time_sec)} (5-10s抽帧播放)`;
-      kfButtons.forEach((btn, i) => btn.classList.toggle('active', i === fIdx));
     }
     if (triggerDanmaku) {
       for (const dm of danmakuList) {
@@ -152,17 +151,15 @@
       tickTimer = null;
     }
     if (playing) {
-      // Advance cleanly so sampled 5-10s keyframes transition visibly during playback
-      const stepSec = Math.max(1, Math.round((duration / Math.max(1, frames.length)) / 2));
       tickTimer = setInterval(() => {
-        if (currentSec + stepSec >= duration) {
+        if (currentSec + 1 >= duration) {
           renderAt(duration, { triggerDanmaku: true });
           setPlaying(false);
           persistProgress();
           return;
         }
-        renderAt(currentSec + stepSec, { triggerDanmaku: true });
-      }, Math.max(350, Math.round(1000 / speed)));
+        renderAt(currentSec + 1, { triggerDanmaku: true });
+      }, Math.max(250, Math.round(1000 / speed)));
     } else {
       persistProgress();
     }
@@ -176,6 +173,25 @@
     renderAt(Number(scrubber.value), { triggerDanmaku: true });
   });
   scrubber.addEventListener('change', persistProgress);
+  if (scrubPreview && scrubPreviewImg && scrubPreviewTime) {
+    scrubber.addEventListener('mousemove', (e) => {
+      const rect = scrubber.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const hoverSec = Math.round(ratio * duration);
+      const fIdx = frameIndexFor(hoverSec);
+      if (fIdx >= 0 && frames[fIdx]) {
+        scrubPreviewImg.src = frames[fIdx].src;
+      }
+      scrubPreviewTime.textContent = fmtTime(hoverSec);
+      const clampedPx = Math.max(84, Math.min(rect.width - 84, ratio * rect.width));
+      scrubPreview.style.left = `${clampedPx}px`;
+      scrubPreview.classList.add('visible');
+    });
+    scrubber.addEventListener('mouseleave', () => {
+      scrubPreview.classList.remove('visible');
+    });
+  }
   speedSelect.addEventListener('change', () => {
     speed = Number(speedSelect.value || 1);
     if (playing) setPlaying(true);
@@ -185,14 +201,6 @@
     dmToggle.classList.toggle('active', danmakuEnabled);
     dmToggle.textContent = danmakuEnabled ? '弹幕 开' : '弹幕 关';
     if (!danmakuEnabled) dmLayer.innerHTML = '';
-  });
-
-  kfButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      firedDanmaku.clear();
-      renderAt(Number(btn.dataset.timeSec || 0), { triggerDanmaku: true });
-      persistProgress();
-    });
   });
 
   document.querySelectorAll('.dm-row[data-time-sec]').forEach((row) => {

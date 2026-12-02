@@ -18,12 +18,15 @@
       <div class="player-stage" id="player-stage">
         <img id="player-frame-img" class="player-frame-img" src="{{ frames[0].src if frames else video.cover }}" alt="{{ video.title }}">
         <div class="danmaku-layer" id="danmaku-layer"></div>
-        <div class="player-frame-pill" id="player-frame-pill">关键帧 1/{{ frames | length }} (5-10s抽帧播放)</div>
         <button type="button" class="player-center-btn" id="player-center-btn" aria-label="播放或暂停">▶</button>
       </div>
 
       <div class="player-controls">
         <div class="player-scrub-row">
+          <div class="scrub-preview" id="scrub-preview" aria-hidden="true">
+            <img id="scrub-preview-img" src="{{ frames[0].src if frames else video.cover }}" alt="">
+            <span id="scrub-preview-time">00:00</span>
+          </div>
           <input id="player-scrubber" class="player-scrubber" type="range" min="0" max="{{ video.duration }}" value="{{ resume_sec }}" aria-label="视频进度条">
         </div>
         <div class="player-btn-row">
@@ -36,21 +39,6 @@
             <option value="1.5">1.5x</option>
             <option value="2">2.0x</option>
           </select>
-        </div>
-      </div>
-
-      <div class="keyframe-strip-wrap">
-        <div class="keyframe-strip-head">
-          <span>🎬 视频关键帧胶片条（每 5–10s 抽帧 · 共 {{ frames | length }} 帧 · 点击跳转对应时刻）</span>
-          <span>零大体积 MP4 · 100% 离线可播放</span>
-        </div>
-        <div class="keyframe-strip">
-          {% for fr in frames %}
-          <button type="button" class="kf-thumb {% if loop.first %}active{% endif %}" data-time-sec="{{ fr.time_sec }}" title="跳转到 {{ fr.time_sec | fmt_duration }}">
-            <img src="{{ fr.src }}" alt="关键帧 {{ loop.index }}">
-            <span>{{ fr.time_sec | fmt_duration }}</span>
-          </button>
-          {% endfor %}
         </div>
       </div>
     </div>
@@ -89,7 +77,7 @@
       </div>
 
       <form class="comment-form" id="comment-form">
-        <textarea name="content" placeholder="发一条友善的评论吧（直接写入本地 SQLite，刷新不丢）"></textarea>
+        <textarea name="content" placeholder="发一条友善的评论"></textarea>
         <button type="submit">发布</button>
       </form>
 

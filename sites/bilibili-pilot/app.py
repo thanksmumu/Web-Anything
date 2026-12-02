@@ -129,7 +129,7 @@ def popular():
     try:
         videos = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC").fetchall()]
         _attach_preview_frames(conn, videos)
-        return render_template("collection.html", page_title="综合热门", page_sub="按站内真实播放量排序", videos=videos, mode="popular", query="")
+        return render_template("collection.html", page_title="综合热门", page_sub="全站热门排行", videos=videos, mode="popular", query="")
     finally:
         conn.close()
 
@@ -146,7 +146,7 @@ def favorites():
             videos = [dict(r) for r in conn.execute("SELECT * FROM videos WHERE is_favorited=1 ORDER BY pubdate DESC").fetchall()]
             title = "我的收藏夹"
         _attach_preview_frames(conn, videos)
-        return render_template("collection.html", page_title=title, page_sub="数据实时持久化在本地 SQLite", videos=videos, mode=tab, query="")
+        return render_template("collection.html", page_title=title, page_sub="我的个人列表", videos=videos, mode=tab, query="")
     finally:
         conn.close()
 
