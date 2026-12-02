@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -38,7 +39,61 @@ def _evidence(paths: object, root: Path) -> bool:
     return True
 
 
-def validate(request_path: Path, builder_dir: Path, verifier_dir: Path) -> list[str]:
+def _validate_check_strength(
+    coverage: dict, verifier_dir: Path, *, require_check_strength: bool
+) -> list[str]:
+    """Validate negative-perturbation Check-Strength probes against reward-hacking verifiers."""
+    cs = coverage.get("check_strength")
+    if cs is None:
+        if require_check_strength:
+            return [
+                "Verifier task-coverage.json is missing required check_strength negative probes "
+                "(initial_seed and partial_or_wrong state rejection)"
+            ]
+        return []
+    if not isinstance(cs, dict):
+        return ["Verifier check_strength must be a JSON object"]
+
+    issues: list[str] = []
+    if cs.get("initial_seed_rejected") is not True:
+        issues.append("Check-Strength failed: terminal task predicate was not proven False on initial seed state")
+    if cs.get("partial_or_wrong_state_rejected") is not True:
+        issues.append(
+            "Check-Strength failed: terminal task predicate was not proven False on partial/wrong trajectory state"
+        )
+    probes = cs.get("negative_probes")
+    if not isinstance(probes, list) or len(probes) < 2:
+        issues.append("Check-Strength requires at least 2 executed negative_probes (initial_seed + partial_or_wrong)")
+    else:
+        seen_kinds: set[str] = set()
+        for idx, probe in enumerate(probes, 1):
+            if not isinstance(probe, dict):
+                issues.append(f"Check-Strength negative_probe {idx} must be a JSON object")
+                continue
+            kind = str(probe.get("kind") or "").strip().lower()
+            if kind:
+                seen_kinds.add(kind)
+            if probe.get("expected_pass") is not False or probe.get("observed_pass") is not False:
+                issues.append(
+                    f"Check-Strength negative_probe {idx} ({kind or 'unknown'}) did not reject negative state "
+                    f"(expected_pass={probe.get('expected_pass')}, observed_pass={probe.get('observed_pass')})"
+                )
+            if not _evidence(probe.get("evidence_paths"), verifier_dir):
+                issues.append(f"Check-Strength negative_probe {idx} lacks persisted evidence under verifier output")
+        if "initial_seed" not in seen_kinds:
+            issues.append("Check-Strength negative_probes must include kind='initial_seed'")
+        if not (seen_kinds & {"partial_or_wrong", "partial_trajectory", "wrong_parameter"}):
+            issues.append("Check-Strength negative_probes must include kind='partial_or_wrong'")
+    return issues
+
+
+def validate(
+    request_path: Path,
+    builder_dir: Path,
+    verifier_dir: Path,
+    *,
+    require_check_strength: bool = False,
+) -> list[str]:
     failures: list[str] = []
     request = _read(request_path)
     contract = _read(builder_dir / "task-contract.json")
@@ -90,13 +145,21 @@ def validate(request_path: Path, builder_dir: Path, verifier_dir: Path) -> list[
     task_gate = gates.get("task_workflow") if isinstance(gates, dict) else None
     if coverage.get("status") != "passed" or not isinstance(task_gate, dict) or task_gate.get("status") != "passed":
         failures.append("Verifier task workflow gate did not pass")
+    failures.extend(
+        _validate_check_strength(coverage, verifier_dir, require_check_strength=require_check_strength)
+    )
     return failures
 
 
 def main() -> int:
-    request_path, builder_dir, verifier_dir = map(Path, sys.argv[1:4])
+    raw_args = sys.argv[1:]
+    require_cs = os.environ.get("WEBANYTHING_REQUIRE_CHECK_STRENGTH") == "1"
+    if "--require-check-strength" in raw_args:
+        require_cs = True
+        raw_args = [a for a in raw_args if a != "--require-check-strength"]
+    request_path, builder_dir, verifier_dir = map(Path, raw_args[:3])
     try:
-        failures = validate(request_path, builder_dir, verifier_dir)
+        failures = validate(request_path, builder_dir, verifier_dir, require_check_strength=require_cs)
     except (OSError, ValueError, TypeError, AttributeError) as exc:
         failures = [f"task evidence is missing or invalid: {exc}"]
     if not failures:
@@ -112,12 +175,18 @@ def main() -> int:
     try:
         repair = _read(repair_path)
     except (OSError, ValueError):
-        repair = {"schema_version": 1, "site_id": result.get("site_id")}
+        repair = {"schema_version": 2, "site_id": result.get("site_id")}
     if not isinstance(repair.get("failures"), list):
         repair["failures"] = []
     repair["failures"].append({
-        "gate": "task_workflow", "expected": "Full source-derived task replay with persisted step evidence",
+        "id": "TG-01-task-workflow",
+        "gate": "task_workflow",
+        "severity": "critical",
+        "routing_action": "local_repair",
+        "route": "/",
+        "expected": "Full source-derived task replay with persisted step evidence and Check-Strength negative probes",
         "observed": "; ".join(failures),
+        "evidence_paths": ["verifier-result.json"],
     })
     repair_path.write_text(json.dumps(repair, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return 1

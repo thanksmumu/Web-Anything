@@ -11,7 +11,6 @@ import os from "node:os";
 import path from "node:path";
 import process from "node:process";
 
-import { Codex } from "../codex-mirror-trace/node_modules/@openai/codex-sdk/dist/index.js";
 import { checkpointIdentity, openCheckpoint } from "./sdk_checkpoint.mjs";
 
 function parseArgs(argv) {
@@ -113,11 +112,12 @@ function buildPrompt(args, candidateRoot, before, taskRequest, previousOutput) {
 4. Trace runtime requests on every visited task route. External requests, missing resources,
    console errors, HTTP errors, and desktop overflow on those routes are failures.
 5. Prove byte-identical reset to the seed database/hash.
-6. Compare every task route with source screenshots/DOM/geometry at 1920x992. After clicking an
-   on-page anchor or a control that changes page height, wait for scrolling and layout to settle
-   before capturing either side. Compare visible task content and control geometry in equivalent
-   states; offscreen ancestor coordinates alone do not establish a visual failure. Source visual
-   fidelity on the path remains a required gate; a challenge page or empty shell is not evidence.
+6. Compare every task route with source screenshots/DOM/geometry at 1440x1000 (and verify no
+   compact desktop overflow at 1280x800). After clicking an on-page anchor or a control that changes
+   page height, wait for scrolling and layout to settle before capturing either side. Compare visible
+   task content and control geometry in equivalent states; offscreen ancestor coordinates alone do
+   not establish a visual failure. Source visual fidelity on the path remains a required gate; a
+   challenge page or empty shell is not evidence.
 7. Restore the seed state and confirm the candidate is unchanged by verification.
 ` : `
 1. Independently inventory the public same-origin route families and visible first-order controls
@@ -135,8 +135,10 @@ function buildPrompt(args, candidateRoot, before, taskRequest, previousOutput) {
 4. Trace the complete runtime request graph. Any external request, missing CSS/JS/font/icon/image/
    media/data resource, broken asset, source-dependent UI, console error, HTTP error, or desktop
    overflow is a failure.
-5. Prove SQLite/session mutations and a byte-identical reset to the seed database/hash.
-6. Compare source-grounded routes at 1920x992 using source screenshots/DOM/geometry where valid.
+5. Prove SQLite/session mutations, reload persistence, zero unintended table wipes (USE = 0), and a
+   byte-identical reset to the seed database/hash.
+6. Compare source-grounded routes at 1440x1000 (plus 1280x800 compact responsive check) using
+   preflight-diff.json, annotated diff PNGs, and source screenshots/DOM/geometry where valid.
    HTTP 200, density, and pixel similarity cannot replace usability. A challenge page, empty/404
    shell, or synthetic fixture content cannot establish source visual fidelity.
 7. Confirm the candidate is not modified by verification.
@@ -148,12 +150,20 @@ Task contract and output:
 - Read the Builder's task-contract.json from ${args.builderOutput}. Check its ordered steps
   against the official source. Do not accept a contract that skips a required intermediate
   interaction or substitutes a direct URL for a source-observed user action.
+- Run Check-Strength negative probes to prevent false-positive / reward-hacking verifiers:
+  (a) kind "initial_seed": evaluate the terminal task predicate on the untouched seed state and
+      confirm it rejects (observed_pass: false).
+  (b) kind "partial_or_wrong": execute an incomplete prefix or wrong-parameter input and confirm
+      the terminal task predicate still rejects (observed_pass: false).
 - Write task-coverage.json under ${args.output} with schema_version 1, site_id,
   task_query_sha256, status, ordered steps (id, status, action, assertion,
-  evidence_paths), and terminal_assertion (status, expected, observed, evidence_paths).
+  evidence_paths), terminal_assertion (status, expected, observed, evidence_paths), and
+  check_strength ({ initial_seed_rejected, partial_or_wrong_state_rejected, negative_probes:
+  [{ kind, expected_pass: false, observed_pass, evidence_paths }] }).
   Each evidence path must identify a persisted artifact under this verifier output directory.
 - Include gates.task_workflow.status in verifier-result.json. Fail this gate when the
-  source task path is incomplete, any local step is unexecuted, or the terminal state differs.
+  source task path is incomplete, any local step is unexecuted, Check-Strength fails, or the
+  terminal state differs.
 ` : "";
   const sourceBoundary = workerEnabled ? `
 Source and candidate browser boundary:
@@ -192,15 +202,20 @@ start the local application and exercise it through HTTP/browser workflows. Stat
 mutate the runtime only through the local site UI/API, but you must call the provided reset mechanism
 and restore the exact seed state before finishing. The controller froze ${before.fileCount} files
 with tree SHA-256 ${before.sha256}; it will independently hash the candidate again after you exit.
-The controller has already run deterministic local preflight checks and written preflight-reset.json
-(covering static absolute-path hygiene, active DB mutation-then-reset restoration, DB sentinel
-grounding, local static asset HTTP 200 checks, external resource-leak scanning, and internal route
-smoke checks) and, when Chromium is available, preflight-browser.json (covering real JS console/page
-errors, dynamic external requests, broken <img> naturalWidth===0, and desktop horizontal overflow)
-before freezing. Read preflight-reset.json and preflight-browser.json FIRST: treat any recorded
-failures or warnings as high-priority leads, and avoid burning your budget manually re-checking static
-assets that preflight already proved so you finish writing complete verifier-result.json and
-repair-package.json well before your ${args.timeoutMinutes}-minute budget.
+The controller has already run deterministic local preflight checks and written:
+1. preflight-reset.json (static absolute-path hygiene, active DB mutation-then-reset restoration,
+   DB sentinel grounding, local static asset HTTP 200 checks, external resource-leak scanning, and
+   internal route smoke checks),
+2. preflight-browser.json (Chromium 1440x1000 + 1280x800 audit covering JS console/page errors,
+   dynamic external requests, broken <img> naturalWidth===0, desktop/responsive overflow, and live
+   stateful write -> reload persistence -> USE -> /_reset probing), and
+3. when frozen source captures exist under evidence/, preflight-diff.json + annotated side-by-side
+   preflight-diff-*.png images (global SSIM, Top-K mismatch red bounding boxes, Text F1 missing
+   tokens, visible control count delta, and captured official asset utilization).
+Read preflight-reset.json, preflight-browser.json, and preflight-diff.json FIRST: jump straight to
+recorded failures, worst-diff visual zones, and missing tokens/assets instead of burning your budget
+re-checking static assets or eyeballing whole pages blindly so you finish writing complete
+verifier-result.json and repair-package.json well before your ${args.timeoutMinutes}-minute budget.
 The controller will compare the frozen tree, including runtime SQLite, again after you
 exit using ${before.algorithm}. Stop temporary servers and browsers, reset one last time, and
 report any reset or integrity failure. Never waive a mismatch.
@@ -261,8 +276,14 @@ Write these artifacts under ${args.output}:
 - verifier-result.json: schema_version, site_id, status (passed, failed, source_blocked),
   candidate_hash_before, gates, route_results, workflow_summary, source_limitations, evidence_paths.
 - click-coverage.json with the executed control-to-assertion mapping.
-- repair-package.json for every failed gate, with concrete route/control/expected/observed/evidence;
-  use an empty failures array only when every gate passes.
+- repair-package.json (schema_version 2) for every failed gate; use an empty failures array ONLY
+  when every gate passes. Every item in failures MUST include:
+  { "id", "gate", "severity": "critical"|"major"|"minor",
+    "routing_action": "local_repair"|"evidence_gap",
+    "route", "expected", "observed", "evidence_paths": [...] }.
+  Use routing_action="evidence_gap" whenever source DOM/layout/assets for that route or state are
+  absent from workspace/evidence/ so the Builder performs targeted source recapture first; use
+  routing_action="local_repair" when sufficient source evidence already exists locally.
 - verifier-notes.md with a concise evidence-backed summary.
 
 Execute the task replay and route checks before visual comparison; batch checks over the same
@@ -304,10 +325,18 @@ async function main() {
     await writeFile(path.join(args.output, "task-contract-preflight.json"),
       JSON.stringify(contractCheck, null, 2) + "\n", { mode: 0o600 });
     if (contractCheck.status !== "passed") {
-      const failure = { gate: "task_contract", expected: "Complete ordered source-derived task steps",
-        observed: contractCheck.problems.join("; ") };
+      const failure = {
+        id: "TC-01-task-contract",
+        gate: "task_contract",
+        severity: "critical",
+        routing_action: "local_repair",
+        route: "/",
+        expected: "Complete ordered source-derived task steps",
+        observed: contractCheck.problems.join("; "),
+        evidence_paths: ["task-contract-preflight.json"],
+      };
       await writeFile(path.join(args.output, "repair-package.json"),
-        JSON.stringify({ schema_version: 1, site_id: args.siteId, failures: [failure] }, null, 2));
+        JSON.stringify({ schema_version: 2, site_id: args.siteId, status: "failed", failures: [failure] }, null, 2));
       await writeFile(path.join(args.output, "verifier-result.json"),
         JSON.stringify({ schema_version: 1, site_id: args.siteId, status: "failed",
           gates: { task_contract: { status: "failed" } } }, null, 2));
@@ -321,6 +350,24 @@ async function main() {
   const repoPython = fileURLToPath(new URL("../../.venv/bin/python", import.meta.url));
   const preflightPython = process.env.WEBANYTHING_PYTHON ||
     (existsSync(repoPython) ? repoPython : "python3");
+  const previousRepair = path.join(args.workspace, "evidence", "independent-repair-package-latest.json");
+  const evidenceDir = path.join(args.workspace, "evidence");
+  const runArtifactValidator = async () => {
+    const valArgs = [
+      "-B",
+      fileURLToPath(new URL("./validate_verifier_artifacts.py", import.meta.url)),
+      args.output,
+    ];
+    if (existsSync(previousRepair)) valArgs.push("--previous-repair", previousRepair);
+    if (existsSync(evidenceDir)) valArgs.push("--workspace-evidence", evidenceDir);
+    try {
+      await promisify(execFile)(preflightPython, valArgs, {
+        timeout: 30_000, maxBuffer: 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+      });
+    } catch {
+      // Best-effort post-validation; verifier-result.json remains authoritative if missing.
+    }
+  };
   try {
     await promisify(execFile)(preflightPython, ["-B",
       fileURLToPath(new URL("./preflight_reset.py", import.meta.url)), candidateRoot,
@@ -329,24 +376,91 @@ async function main() {
     });
   } catch (error) {
     const diagnostic = await readFile(path.join(args.output, "preflight-reset.json"), "utf8").catch(() => "preflight reset timed out or failed to start");
-    const failure = { gate: "preflight_reset", expected: "Local API double reset, immutable seed, no code changes", observed: diagnostic };
-    await writeFile(path.join(args.output, "repair-package.json"), JSON.stringify({ schema_version: 1, site_id: args.siteId, failures: [failure] }, null, 2));
+    const failure = {
+      id: "PR-01-preflight-reset",
+      gate: "preflight_reset",
+      severity: "critical",
+      routing_action: "local_repair",
+      route: "/_reset",
+      expected: "Local API double reset, immutable seed, static hygiene, DB grounding, and local routes",
+      observed: diagnostic,
+      evidence_paths: ["preflight-reset.json"],
+    };
+    await writeFile(path.join(args.output, "repair-package.json"), JSON.stringify({ schema_version: 2, site_id: args.siteId, failures: [failure] }, null, 2));
     await writeFile(path.join(args.output, "verifier-result.json"), JSON.stringify({ schema_version: 1, site_id: args.siteId, status: "failed", gates: { preflight_reset: { status: "failed" } } }, null, 2));
-    await writeFile(path.join(args.output, "sdk-run.json"), JSON.stringify({ schema_version: 1, site_id: args.siteId, turn_status: "preflight_failed", error: diagnostic, candidate_unchanged: null }, null, 2));
+    await runArtifactValidator();
+    await writeFile(path.join(args.output, "sdk-run.json"), JSON.stringify({ schema_version: 1, site_id: args.siteId, turn_status: "preflight_failed", short_circuited_by: "preflight_reset", error: diagnostic, candidate_unchanged: null }, null, 2));
     process.exitCode = 2;
     return;
   }
-  // Best-effort fast Chromium runtime audit (~3s) before freezing candidate; gives Verifier
-  // deterministic JS console/pageerror/broken-img/overflow/external-request telemetry upfront.
+  // Fast Chromium runtime + responsive + stateful mutation audit (~3-8s) before freezing candidate.
+  // When WEBANYTHING_PREFLIGHT_BROWSER_STRICT !== "0" (default), critical browser failures short-circuit
+  // straight into a structured repair-package.json without burning a 20m LLM Verifier turn.
   if (process.env.WEBANYTHING_PREFLIGHT_BROWSER !== "0") {
+    const pbPath = path.join(args.output, "preflight-browser.json");
     try {
       await promisify(execFile)(preflightPython, ["-B",
-        fileURLToPath(new URL("./preflight_browser.py", import.meta.url)), candidateRoot,
-        path.join(args.output, "preflight-browser.json")], {
-        timeout: 45_000, maxBuffer: 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+        fileURLToPath(new URL("./preflight_browser.py", import.meta.url)), candidateRoot, pbPath], {
+        timeout: 60_000, maxBuffer: 2 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
       });
     } catch {
-      // Non-fatal here: failure details are written to preflight-browser.json for Verifier inspection.
+      // Failure details are written to preflight-browser.json below.
+    }
+    if (process.env.WEBANYTHING_PREFLIGHT_BROWSER_STRICT !== "0" && existsSync(pbPath)) {
+      try {
+        const pb = JSON.parse(await readFile(pbPath, "utf8"));
+        if (pb && Array.isArray(pb.critical_failures) && pb.critical_failures.length > 0) {
+          const failures = Array.isArray(pb.repair_candidates) && pb.repair_candidates.length > 0
+            ? pb.repair_candidates
+            : [{
+                id: "PB-01-critical",
+                gate: "preflight_browser",
+                severity: "critical",
+                routing_action: "local_repair",
+                route: "/",
+                expected: "Zero critical browser runtime, asset, isolation, or mutation-probe failures",
+                observed: pb.critical_failures.join("; "),
+                evidence_paths: ["preflight-browser.json"],
+              }];
+          await writeFile(path.join(args.output, "repair-package.json"), JSON.stringify({
+            schema_version: 2, site_id: args.siteId, status: "failed", failures,
+          }, null, 2));
+          await writeFile(path.join(args.output, "verifier-result.json"), JSON.stringify({
+            schema_version: 1,
+            site_id: args.siteId,
+            status: "failed",
+            gates: { preflight_browser: { status: "failed", critical_failures: pb.critical_failures } },
+            evidence_paths: ["preflight-browser.json"],
+          }, null, 2));
+          await runArtifactValidator();
+          await writeFile(path.join(args.output, "sdk-run.json"), JSON.stringify({
+            schema_version: 1,
+            site_id: args.siteId,
+            turn_status: "preflight_failed",
+            short_circuited_by: "preflight_browser",
+            error: pb.critical_failures.join("; "),
+            candidate_unchanged: null,
+          }, null, 2));
+          process.exitCode = 2;
+          return;
+        }
+      } catch {
+        // Ignore malformed preflight-browser.json and continue to Verifier.
+      }
+    }
+  }
+  // Best-effort deterministic Visual + DOM + Asset Diff packet (~3-4s) when source captures exist.
+  if (process.env.WEBANYTHING_PREFLIGHT_DIFF !== "0" && existsSync(evidenceDir)) {
+    try {
+      await promisify(execFile)(preflightPython, ["-B",
+        fileURLToPath(new URL("./preflight_visual_diff.py", import.meta.url)),
+        candidateRoot,
+        path.join(args.output, "preflight-diff.json"),
+        "--evidence-dir", evidenceDir], {
+        timeout: 60_000, maxBuffer: 2 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+      });
+    } catch {
+      // Non-fatal diagnostic packet for Verifier.
     }
   }
   const before = await treeHash(candidateRoot);
@@ -386,6 +500,7 @@ async function main() {
   let activeThreadId = checkpoint.threadId || "";
   let wrapupTriggered = false;
   try {
+    const { Codex } = await import("../codex-mirror-trace/node_modules/@openai/codex-sdk/dist/index.js");
     const env = safeEnvironment(checkpoint.codexHome);
     env.WEBANYTHING_RESPONSES_API_KEY = apiKey;
     const codex = new Codex({
@@ -472,6 +587,7 @@ async function main() {
 
   const after = await treeHash(candidateRoot);
   const candidateUnchanged = before.sha256 === after.sha256 && before.fileCount === after.fileCount;
+  await runArtifactValidator();
   await writeFile(path.join(args.output, "candidate-hash-after.json"), JSON.stringify(after, null, 2));
   await writeFile(path.join(args.output, "candidate-diff.json"), JSON.stringify({ changed_files: changedFiles(before, after) }, null, 2));
   await writeFile(path.join(args.output, "final.md"), `${finalResponse}\n`, { mode: 0o600 });

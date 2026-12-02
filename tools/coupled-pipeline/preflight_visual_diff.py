@@ -1,0 +1,689 @@
+#!/usr/bin/env python3
+"""Deterministic Visual + DOM + Asset + Text Diff diagnostic packet for WebAnything Verifier.
+
+Runs before the LLM Verifier (zero extra heavy deps: pure Python + Pillow + Playwright)
+to turn qualitative "eyeball screenshots" into coordinate-level diagnostics:
+- Global patch SSIM & Pixel Similarity at matched viewport dimensions (default 1440x1000)
+- 4x4 grid visual diff localization -> Top-K mismatched bounding boxes + zone labels
+- Annotated side-by-side PNG (Source | Candidate with red Top-K mismatch boxes)
+- Visible Text Token F1 + top missing source tokens + excessive simulation-copy detector
+- Captured official asset utilization ratio (SHA-256 content match against candidate/static/)
+- Visible interactive control count delta vs source evidence
+
+Writes preflight-diff.json and annotated PNGs outside the candidate root.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import contextlib
+import hashlib
+from html.parser import HTMLParser
+import importlib.util
+import io
+import ipaddress
+import json
+import math
+import os
+from pathlib import Path
+import re
+import sys
+import threading
+import time
+from typing import Any
+from urllib.parse import urlsplit
+
+from PIL import Image, ImageChops, ImageDraw, ImageStat
+from werkzeug.serving import make_server
+
+
+TOKEN_RE = re.compile(r"[a-z0-9]{2,}|[\u4e00-\u9fff]", re.IGNORECASE)
+BOILERPLATE_RE = re.compile(
+    r"\b(simulation|simulated|fictional data|mock site|not official|demo environment|local mirror|placeholder)\b",
+    re.IGNORECASE,
+)
+STOPWORDS = frozenset(
+    {
+        "the", "and", "for", "that", "with", "this", "from", "your", "you", "are", "have",
+        "was", "were", "will", "can", "not", "all", "our", "out", "about", "more", "into",
+        "use", "used", "using", "has", "had", "but", "its", "they", "their", "them", "been",
+    }
+)
+
+
+class _VisibleTextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self._skip_depth = 0
+        self._chunks: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() in {"script", "style", "noscript", "template", "svg"}:
+            self._skip_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() in {"script", "style", "noscript", "template", "svg"} and self._skip_depth > 0:
+            self._skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_depth == 0:
+            text = data.strip()
+            if text:
+                self._chunks.append(text)
+
+    def get_text(self) -> str:
+        return " ".join(self._chunks)
+
+
+def _html_to_text(html: str) -> str:
+    parser = _VisibleTextExtractor()
+    try:
+        parser.feed(html or "")
+    except Exception:
+        return re.sub(r"<[^>]+>", " ", html or "")
+    return parser.get_text()
+
+
+def _tokenize(text: str) -> list[str]:
+    return [tok.lower() for tok in TOKEN_RE.findall(text or "")]
+
+
+def compute_text_f1(source_text: str, candidate_text: str) -> dict[str, Any]:
+    src_counts = Counter(_tokenize(source_text))
+    cand_counts = Counter(_tokenize(candidate_text))
+    src_total = sum(src_counts.values())
+    cand_total = sum(cand_counts.values())
+    if src_total == 0 or cand_total == 0:
+        return {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "source_tokens": src_total,
+            "candidate_tokens": cand_total,
+            "top_missing_tokens": [],
+        }
+    overlap = sum((src_counts & cand_counts).values())
+    prec = overlap / cand_total
+    rec = overlap / src_total
+    f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) > 0 else 0.0
+
+    missing = Counter()
+    for tok, cnt in src_counts.items():
+        if tok in STOPWORDS or len(tok) <= 1 and tok.isascii():
+            continue
+        delta = cnt - cand_counts.get(tok, 0)
+        if delta > 0:
+            missing[tok] = delta
+    return {
+        "precision": round(prec, 4),
+        "recall": round(rec, 4),
+        "f1": round(f1, 4),
+        "source_tokens": src_total,
+        "candidate_tokens": cand_total,
+        "top_missing_tokens": [tok for tok, _ in missing.most_common(20)],
+    }
+
+
+def _patch_ssim_gray(im_a: Image.Image, im_b: Image.Image) -> float:
+    """Compute SSIM between two equal-sized grayscale Pillow images."""
+    a_bytes = im_a.tobytes()
+    b_bytes = im_b.tobytes()
+    n = len(a_bytes)
+    if n == 0:
+        return 1.0
+    mu_a = sum(a_bytes) / n
+    mu_b = sum(b_bytes) / n
+    var_a = 0.0
+    var_b = 0.0
+    cov = 0.0
+    for pa, pb in zip(a_bytes, b_bytes):
+        da = pa - mu_a
+        db = pb - mu_b
+        var_a += da * da
+        var_b += db * db
+        cov += da * db
+    denom_n = max(1, n - 1)
+    var_a /= denom_n
+    var_b /= denom_n
+    cov /= denom_n
+    c1 = (0.01 * 255) ** 2
+    c2 = (0.03 * 255) ** 2
+    num = (2 * mu_a * mu_b + c1) * (2 * cov + c2)
+    den = (mu_a * mu_a + mu_b * mu_b + c1) * (var_a + var_b + c2)
+    return max(0.0, min(1.0, num / den)) if den > 0 else 1.0
+
+
+def _zone_label(row: int, col: int, rows: int, cols: int) -> str:
+    v_label = "top-header" if row == 0 else ("footer" if row == rows - 1 else ("upper-body" if row == 1 else "lower-body"))
+    h_label = "left" if col == 0 else ("right" if col == cols - 1 else "center")
+    return f"{v_label}-{h_label}"
+
+
+def compare_screenshots(
+    source_png: Path,
+    candidate_png: Path,
+    *,
+    annotated_out: Path | None = None,
+    grid_rows: int = 4,
+    grid_cols: int = 4,
+    top_k: int = 5,
+) -> dict[str, Any]:
+    """Compare source and candidate PNGs: global SSIM, pixel similarity, grid Top-K mismatch boxes."""
+    src_img = Image.open(source_png).convert("RGB")
+    cand_img = Image.open(candidate_png).convert("RGB")
+    target_size = src_img.size
+    if cand_img.size != target_size:
+        cand_resized = cand_img.resize(target_size, Image.Resampling.BILINEAR)
+    else:
+        cand_resized = cand_img
+
+    # Downscale to max 288px wide and compute local 12x12 patch SSIM (approximates standard 11x11 windowed SSIM)
+    w, h = target_size
+    scale = min(1.0, 288.0 / max(1, w))
+    sw, sh = max(24, int(round(w * scale))), max(24, int(round(h * scale)))
+    src_small = src_img.resize((sw, sh), Image.Resampling.BILINEAR)
+    cand_small = cand_resized.resize((sw, sh), Image.Resampling.BILINEAR)
+
+    diff_rgb = ImageChops.difference(src_small, cand_small)
+    mad = sum(ImageStat.Stat(diff_rgb).mean) / 3.0
+    pixel_similarity = max(0.0, min(1.0, 1.0 - mad / 255.0))
+
+    src_gray = src_small.convert("L")
+    cand_gray = cand_small.convert("L")
+
+    def mean_window_ssim(box: tuple[int, int, int, int], win: int = 12) -> float:
+        x0, y0, x1, y1 = box
+        scores: list[float] = []
+        for ty in range(y0, y1, win):
+            for tx in range(x0, x1, win):
+                sub = (tx, ty, min(x1, tx + win), min(y1, ty + win))
+                if sub[2] - sub[0] < 3 or sub[3] - sub[1] < 3:
+                    continue
+                scores.append(_patch_ssim_gray(src_gray.crop(sub), cand_gray.crop(sub)))
+        return sum(scores) / len(scores) if scores else 1.0
+
+    global_ssim = mean_window_ssim((0, 0, sw, sh), win=12)
+
+    # Grid-level localization in original coordinate space
+    cells: list[dict[str, Any]] = []
+    for r in range(grid_rows):
+        y0_s = int(round(r * sh / grid_rows))
+        y1_s = int(round((r + 1) * sh / grid_rows))
+        y0_o = int(round(r * h / grid_rows))
+        y1_o = int(round((r + 1) * h / grid_rows))
+        for c in range(grid_cols):
+            x0_s = int(round(c * sw / grid_cols))
+            x1_s = int(round((c + 1) * sw / grid_cols))
+            x0_o = int(round(c * w / grid_cols))
+            x1_o = int(round((c + 1) * w / grid_cols))
+            sbox = (x0_s, y0_s, max(x0_s + 3, x1_s), max(y0_s + 3, y1_s))
+            cell_ssim = mean_window_ssim(sbox, win=12)
+            cell_mad = sum(ImageStat.Stat(diff_rgb.crop(sbox)).mean) / (3.0 * 255.0)
+            diff_score = round(0.65 * (1.0 - cell_ssim) + 0.35 * cell_mad, 4)
+            cells.append(
+                {
+                    "zone": _zone_label(r, c, grid_rows, grid_cols),
+                    "bbox": [x0_o, y0_o, x1_o - x0_o, y1_o - y0_o],
+                    "cell_ssim": round(cell_ssim, 4),
+                    "pixel_diff": round(cell_mad, 4),
+                    "diff_score": diff_score,
+                }
+            )
+
+    cells.sort(key=lambda item: item["diff_score"], reverse=True)
+    top_regions = [c for c in cells[:top_k] if c["diff_score"] >= 0.08]
+
+    annotated_path_str = None
+    if annotated_out is not None:
+        annotated_out.parent.mkdir(parents=True, exist_ok=True)
+        # Side-by-side canvas: Source (left) | Candidate + red mismatch boxes (right)
+        gap = 12
+        header_h = 36
+        canvas = Image.new("RGB", (w * 2 + gap, h + header_h), (24, 24, 28))
+        canvas.paste(src_img, (0, header_h))
+        canvas.paste(cand_resized, (w + gap, header_h))
+        draw = ImageDraw.Draw(canvas)
+        draw.text((12, 10), f"SOURCE ({w}x{h})", fill=(235, 240, 245))
+        draw.text(
+            (w + gap + 12, 10),
+            f"CANDIDATE  SSIM={global_ssim:.3f}  Pixel={pixel_similarity:.3f}  Top-{len(top_regions)} diffs",
+            fill=(255, 210, 120),
+        )
+        for rank, reg in enumerate(top_regions, 1):
+            bx, by, bw, bh = reg["bbox"]
+            rx0, ry0 = w + gap + bx, header_h + by
+            rx1, ry1 = rx0 + bw, ry0 + bh
+            for inset in range(3):
+                draw.rectangle([rx0 + inset, ry0 + inset, rx1 - inset, ry1 - inset], outline=(255, 59, 48))
+            tag = f"#{rank} {reg['zone']} (diff={reg['diff_score']:.2f})"
+            draw.rectangle([rx0, ry0, min(rx1, rx0 + 240), ry0 + 20], fill=(200, 30, 30))
+            draw.text((rx0 + 5, ry0 + 4), tag, fill=(255, 255, 255))
+        canvas.save(annotated_out, format="PNG", optimize=True)
+        annotated_path_str = annotated_out.name
+
+    return {
+        "source_size": [w, h],
+        "candidate_size": list(cand_img.size),
+        "ssim": round(global_ssim, 4),
+        "pixel_similarity": round(pixel_similarity, 4),
+        "top_mismatch_regions": top_regions,
+        "annotated_diff_png": annotated_path_str,
+    }
+
+
+def _discover_source_captures(evidence_dir: Path) -> list[dict[str, Any]]:
+    """Discover captured source route bundles under evidence/."""
+    captures: list[dict[str, Any]] = []
+    if not evidence_dir.exists():
+        return captures
+    seen_paths: set[str] = set()
+
+    # Pattern 1: authorized-browser-export/routes/<stem>.json + <stem>.source-visible.png
+    for json_path in sorted(evidence_dir.rglob("*.json")):
+        name = json_path.name
+        if name.endswith((".assets.json", ".xhr.json", ".xhr-summary.json")):
+            continue
+        if "questions" in json_path.parts:
+            continue
+        stem = json_path.stem
+        png_candidates = [
+            json_path.with_name(f"{stem}.source-visible.png"),
+            json_path.with_name(f"{stem}.png"),
+            json_path.with_suffix(".png"),
+        ]
+        png_path = next((p for p in png_candidates if p.is_file()), None)
+        if png_path is None:
+            continue
+        try:
+            payload = json.loads(json_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if not isinstance(payload, dict):
+            continue
+        source_url = payload.get("source_url") or payload.get("url") or ""
+        if not isinstance(source_url, str) or not source_url.startswith(("http://", "https://")):
+            continue
+        parsed = urlsplit(source_url)
+        route_path = parsed.path or "/"
+        if parsed.query:
+            route_path = f"{route_path}?{parsed.query}"
+        if route_path in seen_paths:
+            continue
+        seen_paths.add(route_path)
+
+        assets_json = json_path.with_name(f"{stem}.assets.json")
+        assets_dir = json_path.parent.parent / "assets" / stem
+        captures.append(
+            {
+                "stem": stem,
+                "route": route_path,
+                "source_url": source_url,
+                "json_path": json_path,
+                "png_path": png_path,
+                "assets_json": assets_json if assets_json.is_file() else None,
+                "assets_dir": assets_dir if assets_dir.is_dir() else None,
+            }
+        )
+
+    # Prioritize homepage "/" first
+    captures.sort(key=lambda c: (0 if c["route"] == "/" else 1, len(c["route"]), c["stem"]))
+    return captures
+
+
+def _audit_asset_utilization(candidate_root: Path, captures: list[dict[str, Any]]) -> dict[str, Any]:
+    """Check how many captured official visual assets (img/svg/font) were actually used in candidate/static/."""
+    cand_hashes: set[str] = set()
+    cand_names: set[str] = set()
+    static_dir = candidate_root / "static"
+    if static_dir.is_dir():
+        for p in static_dir.rglob("*"):
+            if p.is_file():
+                cand_names.add(p.name.lower())
+                try:
+                    cand_hashes.add(hashlib.sha256(p.read_bytes()).hexdigest())
+                except Exception:
+                    pass
+
+    visual_exts = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".woff2", ".woff"}
+    captured_files: dict[str, Path] = {}
+    for cap in captures:
+        adir = cap.get("assets_dir")
+        if adir and adir.is_dir():
+            for p in adir.rglob("*"):
+                if p.is_file() and p.suffix.lower() in visual_exts and p.stat().st_size > 0:
+                    h = hashlib.sha256(p.read_bytes()).hexdigest()
+                    captured_files.setdefault(h, p)
+
+    total = len(captured_files)
+    if total == 0:
+        return {"status": "not_applicable", "captured_assets": 0, "reused_assets": 0, "utilization_ratio": None, "unused_sample": []}
+
+    reused = 0
+    unused_sample: list[str] = []
+    for h, p in captured_files.items():
+        if h in cand_hashes or p.name.lower() in cand_names:
+            reused += 1
+        elif len(unused_sample) < 12:
+            unused_sample.append(p.name)
+    ratio = round(reused / total, 4)
+    return {
+        "status": "warning" if (total >= 4 and ratio < 0.25) else "passed",
+        "captured_assets": total,
+        "reused_assets": reused,
+        "utilization_ratio": ratio,
+        "unused_sample": unused_sample,
+    }
+
+
+def _is_loopback(hostname: str | None) -> bool:
+    if not hostname:
+        return False
+    host = hostname.casefold().strip("[]")
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
+def _load_flask_app(candidate_root: Path) -> Any:
+    sys.path.insert(0, str(candidate_root))
+    spec = importlib.util.spec_from_file_location("_webanything_visual_diff_app", candidate_root / "app.py")
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    app = getattr(module, "app", None)
+    if app is None or not hasattr(app, "url_map"):
+        raise ValueError("app.py must expose a Flask app")
+    return app
+
+
+def run_visual_diff_preflight(
+    candidate_root: Path,
+    evidence_dir: Path | None,
+    output_dir: Path,
+    *,
+    source_screenshot: Path | None = None,
+    source_route: str = "/",
+    width: int = 1440,
+    height: int = 1000,
+    max_routes: int = 4,
+) -> dict[str, Any]:
+    from playwright.sync_api import sync_playwright
+
+    t0 = time.perf_counter()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    captures: list[dict[str, Any]] = []
+    if source_screenshot is not None and source_screenshot.is_file():
+        captures.append(
+            {
+                "stem": "custom",
+                "route": source_route,
+                "source_url": source_route,
+                "json_path": None,
+                "png_path": source_screenshot,
+                "assets_json": None,
+                "assets_dir": None,
+            }
+        )
+    elif evidence_dir is not None:
+        captures = _discover_source_captures(evidence_dir)[:max_routes]
+
+    if not captures:
+        return {
+            "schema_version": 1,
+            "status": "skipped",
+            "reason": "no source capture screenshots discovered in evidence directory",
+            "routes_compared": 0,
+            "routes": [],
+            "asset_utilization": {"status": "not_applicable", "captured_assets": 0, "reused_assets": 0, "utilization_ratio": None, "unused_sample": []},
+            "repair_candidates": [],
+        }
+
+    asset_util = _audit_asset_utilization(candidate_root, captures)
+    previous = Path.cwd()
+    server = None
+    server_thread = None
+    route_diffs: list[dict[str, Any]] = []
+    repair_candidates: list[dict[str, Any]] = []
+
+    try:
+        os.chdir(candidate_root)
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            app = _load_flask_app(candidate_root)
+
+        rules = {r.rule: r for r in app.url_map.iter_rules()}
+        reset_route = next((p for p in ["/_reset", "/api/reset", "/reset", "/reset/"] if p in rules), None)
+        reset_method = "POST" if (reset_route and "POST" in rules[reset_route].methods) else "GET"
+
+        server = make_server("127.0.0.1", 0, app, threaded=True)
+        base_url = f"http://127.0.0.1:{server.server_port}"
+        server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+        server_thread.start()
+
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
+            page = context.new_page()
+
+            def on_route(route_obj: Any, req: Any) -> None:
+                parsed = urlsplit(req.url)
+                if parsed.scheme in {"data", "blob", "about"} or _is_loopback(parsed.hostname):
+                    route_obj.continue_()
+                else:
+                    route_obj.abort("blockedbyclient")
+
+            page.route("**/*", on_route)
+
+            for idx, cap in enumerate(captures, 1):
+                src_png: Path = cap["png_path"]
+                with Image.open(src_png) as im:
+                    vw, vh = im.size
+                vw = max(320, min(2560, vw))
+                vh = max(320, min(2000, vh))
+                page.set_viewport_size({"width": vw, "height": vh})
+
+                route_path = cap["route"]
+                resp = page.goto(base_url + route_path, wait_until="domcontentloaded", timeout=15_000)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=1_500)
+                except Exception:
+                    pass
+                page.wait_for_timeout(150)
+
+                status_code = resp.status if resp else 0
+                slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", cap["stem"])[:40] or f"route_{idx}"
+                cand_png = output_dir / f".tmp-cand-{slug}.png"
+                page.screenshot(path=str(cand_png), full_page=False)
+
+                cand_dom = page.evaluate(
+                    r"""() => {
+                      const text = document.body ? document.body.innerText : '';
+                      const selector = 'a[href],button,input:not([type=hidden]),select,textarea,[role=button]';
+                      let visibleControls = 0;
+                      for (const el of document.querySelectorAll(selector)) {
+                        const r = el.getBoundingClientRect();
+                        if (r.width > 1 && r.height > 1) visibleControls += 1;
+                      }
+                      return { text, visible_controls: visibleControls };
+                    }"""
+                )
+
+                annotated_png = output_dir / f"preflight-diff-{slug}.png"
+                vis = compare_screenshots(src_png, cand_png, annotated_out=annotated_png)
+                cand_png.unlink(missing_ok=True)
+
+                src_text = ""
+                src_controls = None
+                if cap["json_path"]:
+                    try:
+                        jdata = json.loads(cap["json_path"].read_text(encoding="utf-8"))
+                        src_text = jdata.get("visible_text") or _html_to_text(jdata.get("html", ""))
+                        if isinstance(jdata.get("visible_action_count"), int):
+                            src_controls = jdata["visible_action_count"]
+                    except Exception:
+                        pass
+
+                text_metrics = compute_text_f1(src_text, cand_dom["text"]) if src_text else None
+                boilerplate_hits = BOILERPLATE_RE.findall(cand_dom["text"])
+                control_delta = (
+                    cand_dom["visible_controls"] - src_controls if src_controls is not None else None
+                )
+
+                entry = {
+                    "route": route_path,
+                    "stem": cap["stem"],
+                    "http_status": status_code,
+                    "viewport": [vw, vh],
+                    "visual": vis,
+                    "text_f1": text_metrics,
+                    "source_visible_controls": src_controls,
+                    "candidate_visible_controls": cand_dom["visible_controls"],
+                    "control_delta": control_delta,
+                    "boilerplate_disclaimer_hits": len(boilerplate_hits),
+                }
+                route_diffs.append(entry)
+
+                # Emit prioritized repair leads
+                if status_code >= 400:
+                    repair_candidates.append(
+                        {
+                            "id": f"VD-{idx:02d}-route-http",
+                            "gate": "route_coverage",
+                            "severity": "critical",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Source-captured route {route_path} renders HTTP 200 locally",
+                            "observed": f"Candidate returned HTTP {status_code} for captured source route {route_path}",
+                            "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+                elif vis["ssim"] < 0.45:
+                    zones = ", ".join(r["zone"] for r in vis["top_mismatch_regions"][:3]) or "full viewport"
+                    repair_candidates.append(
+                        {
+                            "id": f"VD-{idx:02d}-visual-ssim",
+                            "gate": "visual_fidelity",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Visual layout matches source screenshot (SSIM >= 0.45) on {route_path}",
+                            "observed": f"Low visual SSIM={vis['ssim']:.3f} (pixel={vis['pixel_similarity']:.3f}); worst zones: {zones}",
+                            "evidence_paths": [p for p in ["preflight-diff.json", vis["annotated_diff_png"]] if p],
+                        }
+                    )
+                if text_metrics and text_metrics["source_tokens"] >= 30 and text_metrics["f1"] < 0.30:
+                    repair_candidates.append(
+                        {
+                            "id": f"VD-{idx:02d}-text-f1",
+                            "gate": "content_fidelity",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Rendered content reflects captured source copy on {route_path} (Text F1 >= 0.30)",
+                            "observed": f"Low Text F1={text_metrics['f1']:.3f}; top missing source tokens: {text_metrics['top_missing_tokens'][:10]}",
+                            "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+                if len(boilerplate_hits) >= 4:
+                    repair_candidates.append(
+                        {
+                            "id": f"VD-{idx:02d}-boilerplate",
+                            "gate": "disclosure_proportion",
+                            "severity": "minor",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": "At most one subtle global simulation badge; no repeated mock/simulation disclaimers",
+                            "observed": f"Found {len(boilerplate_hits)} simulation/mock boilerplate occurrences on {route_path}",
+                            "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+
+            context.close()
+            browser.close()
+
+        if reset_route:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
+
+        if asset_util.get("status") == "warning":
+            repair_candidates.append(
+                {
+                    "id": "VD-assets-unused",
+                    "gate": "asset_utilization",
+                    "severity": "major",
+                    "routing_action": "local_repair",
+                    "route": "/",
+                    "expected": "Candidate uses captured official visual assets instead of placeholders",
+                    "observed": (
+                        f"Only {asset_util['reused_assets']}/{asset_util['captured_assets']} "
+                        f"({asset_util['utilization_ratio']:.0%}) captured visual assets appear in static/"
+                    ),
+                    "evidence_paths": ["preflight-diff.json"],
+                }
+            )
+
+        mean_ssim = round(
+            sum(r["visual"]["ssim"] for r in route_diffs) / max(1, len(route_diffs)), 4
+        )
+        f1_vals = [r["text_f1"]["f1"] for r in route_diffs if r["text_f1"]]
+        mean_f1 = round(sum(f1_vals) / len(f1_vals), 4) if f1_vals else None
+
+        return {
+            "schema_version": 1,
+            "status": "warning" if repair_candidates else "passed",
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
+            "routes_compared": len(route_diffs),
+            "mean_ssim": mean_ssim,
+            "mean_text_f1": mean_f1,
+            "routes": route_diffs,
+            "asset_utilization": asset_util,
+            "repair_candidates": repair_candidates,
+        }
+    finally:
+        if server is not None:
+            server.shutdown()
+            server.server_close()
+        if server_thread is not None:
+            server_thread.join(timeout=2)
+        os.chdir(previous)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run deterministic visual + DOM + asset diff preflight")
+    parser.add_argument("candidate_root", type=Path)
+    parser.add_argument("output_json", type=Path)
+    parser.add_argument("--evidence-dir", type=Path, default=None)
+    parser.add_argument("--source-screenshot", type=Path, default=None)
+    parser.add_argument("--route", type=str, default="/")
+    parser.add_argument("--width", type=int, default=1440)
+    parser.add_argument("--height", type=int, default=1000)
+    parser.add_argument("--max-routes", type=int, default=4)
+    args = parser.parse_args()
+
+    root = args.candidate_root.resolve()
+    out = args.output_json.resolve()
+    if out.is_relative_to(root):
+        raise ValueError("Visual diff output must be outside the candidate")
+    try:
+        report = run_visual_diff_preflight(
+            root,
+            args.evidence_dir.resolve() if args.evidence_dir else None,
+            out.parent,
+            source_screenshot=args.source_screenshot.resolve() if args.source_screenshot else None,
+            source_route=args.route,
+            width=args.width,
+            height=args.height,
+            max_routes=args.max_routes,
+        )
+    except Exception as exc:
+        report = {"schema_version": 1, "status": "error", "error": f"{type(exc).__name__}: {exc}"}
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

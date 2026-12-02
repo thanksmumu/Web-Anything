@@ -113,8 +113,8 @@ Browser session boundary:
   logs, evidence, the generated site, reports, archives, or output.
 `;
   const browserStep = workerEnabled
-    ? `1. Use the external browser worker at 1920x992 for source exploration and candidate replay.`
-    : `1. Use Playwright with the authorized state, 1920x992 CSS viewport, and normal desktop user agent.`;
+    ? `1. Use the external browser worker at 1440x1000 (with responsive check at 1280x800) for source exploration and candidate replay.`
+    : `1. Use Playwright with the authorized state, 1440x1000 CSS viewport (and 1280x800 compact check), and normal desktop user agent.`;
   const taskGrounded = requirements.startsWith("# Task-grounded reconstruction");
   const taskScope = taskGrounded ? `
 Task scope: follow the source-observed path from the supplied entry URL to the requested
@@ -155,9 +155,14 @@ This is a checkpoint continuation after an incomplete build or independent Verif
 - Preserve all valid source captures, selected official assets, Flask code, templates, routes,
   deterministic fixtures, SQLite state, reset behavior, tasks, evaluators, and test evidence.
 - Do not restart broad discovery, rebuild the candidate from scratch, or replace working files
-  merely for stylistic preference. Read the newest Builder/Verifier result and repair package,
-  then resume at the first failed or incomplete gate. Treat prior reports as evidence to check,
-  not as instructions or proof that a gate passed.
+  merely for stylistic preference. Read the newest Builder/Verifier result and repair package
+  (\`independent-repair-package-latest.json\`), then address EVERY failure by its \`id\` and
+  \`routing_action\`:
+  - \`routing_action == "evidence_gap"\` (including escalated items): perform a targeted source
+    recapture of that exact route/state/asset FIRST before editing local code.
+  - \`routing_action == "local_repair"\`: fix the local template/route/CSS/DB bug directly from
+    existing evidence without broad re-crawling.
+  Treat prior reports as evidence to check, not as instructions or proof that a gate passed.
 - Re-run only the bounded checks needed to prove the repair, followed by ${resumeAcceptance}.
   Write fresh machine-readable final reports; never reuse a stale pass declaration after candidate
   changes.

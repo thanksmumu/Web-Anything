@@ -331,6 +331,16 @@ PY
 verifier_state() {
   local verifier_output=$1
   local builder_output=$2
+  local validator_script="$script_dir/validate_verifier_artifacts.py"
+  local prev_repair="$workspace/evidence/independent-repair-package-latest.json"
+  local py_bin=${WEBANYTHING_PYTHON:-python3}
+  if [[ -f "$validator_script" && -f "$verifier_output/verifier-result.json" ]]; then
+    local val_args=("$validator_script" "$verifier_output" "--workspace-evidence" "$workspace/evidence")
+    if [[ -f "$prev_repair" ]]; then
+      val_args+=("--previous-repair" "$prev_repair")
+    fi
+    "$py_bin" -B "${val_args[@]}" >/dev/null 2>&1 || true
+  fi
   python3 - "$verifier_output" "$builder_output" "$run_root/task-request.json" "$script_dir/../../scripts/validate_task_gate.py" <<'PY'
 from pathlib import Path
 import json, subprocess, sys

@@ -5,8 +5,11 @@ Catches runtime browser defects that Flask test_client() cannot see:
 - Uncaught JS exceptions (pageerror) & console.error messages
 - Dynamic external network requests (JS fetch/XHR/fonts/CDN scripts)
 - Corrupt/broken <img> elements (naturalWidth === 0)
-- Desktop horizontal overflow (scrollWidth > innerWidth)
-- Local HTTP 4xx/5xx responses across homepage and sampled internal routes
+- Desktop (1440x1000) & compact responsive (1280x800) horizontal overflow
+- Local HTTP 4xx/5xx responses across homepage and family-diverse internal routes
+- Stateful mutation -> SQLite change -> reload persistence -> /_reset restoration probe
+  (catches fake client-only / "?added=1" / "not connected" stub actions and unintended
+  table wipes / USE regressions)
 
 Starts the Flask app in-process on an ephemeral loopback port, runs headless
 Playwright Chromium with strict offline blocking, resets the DB via /_reset,
@@ -17,12 +20,15 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import hashlib
 import importlib.util
 import io
 import ipaddress
 import json
 import os
 from pathlib import Path
+import re
+import sqlite3
 import sys
 import threading
 import time
@@ -30,6 +36,26 @@ from typing import Any
 from urllib.parse import urlsplit
 
 from werkzeug.serving import make_server
+
+
+FAKE_ACTION_PATTERNS = re.compile(
+    r"(checkout is not connected|not connected|not implemented|coming soon|"
+    r"demo only|stub action|disabled in (?:local|demo|preview)|placeholder action)",
+    re.IGNORECASE,
+)
+
+FAKE_QUERY_PARAMS = re.compile(r"[?&](added|saved|liked|subscribed|submitted|booked)=1(?:&|$)", re.IGNORECASE)
+
+SKIP_PROBE_ACTION_RE = re.compile(
+    r"(reset|logout|log out|sign out|delete account|remove account|clear all|destroy|purge)",
+    re.IGNORECASE,
+)
+
+STATEFUL_BUTTON_RE = re.compile(
+    r"(like|upvote|favorite|favourite|bookmark|save|follow|subscribe|coin|cart|bag|wishlist|watch.?later|"
+    r"点赞|收藏|投币|关注|稍后再看|加入购物车)",
+    re.IGNORECASE,
+)
 
 
 def _is_loopback(hostname: str | None) -> bool:
@@ -56,13 +82,496 @@ def _load_flask_app(candidate_root: Path) -> Any:
     return app
 
 
+def _discover_runtime_dbs(candidate_root: Path) -> list[Path]:
+    dbs: list[Path] = []
+    for p in sorted(candidate_root.rglob("*")):
+        if not p.is_file():
+            continue
+        rel_parts = set(p.relative_to(candidate_root).parts)
+        if any(part in rel_parts for part in ("instance_seed", "seed", "__pycache__", ".git")):
+            continue
+        if p.suffix.lower() in {".db", ".sqlite", ".sqlite3"}:
+            dbs.append(p)
+    return dbs
+
+
+def _snapshot_dbs(candidate_root: Path) -> dict[str, dict[str, Any]]:
+    snap: dict[str, dict[str, Any]] = {}
+    for db_path in _discover_runtime_dbs(candidate_root):
+        rel = db_path.relative_to(candidate_root).as_posix()
+        raw_hash = hashlib.sha256(db_path.read_bytes()).hexdigest()
+        tables: dict[str, dict[str, Any]] = {}
+        try:
+            conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+            rows = conn.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            ).fetchall()
+            for (tname,) in rows:
+                quoted = '"' + tname.replace('"', '""') + '"'
+                count = conn.execute(f"SELECT COUNT(*) FROM {quoted}").fetchone()[0]
+                # Content digest per table (capped at 500 rows for speed)
+                sample_rows = conn.execute(f"SELECT * FROM {quoted} LIMIT 500").fetchall()
+                digest = hashlib.sha256(repr(sample_rows).encode("utf-8", errors="replace")).hexdigest()[:16]
+                tables[tname] = {"rows": int(count), "digest": digest}
+            conn.close()
+        except Exception:
+            pass
+        snap[rel] = {"sha256": raw_hash, "tables": tables}
+    return snap
+
+
+def _diff_db_snapshots(
+    before: dict[str, dict[str, Any]], after: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    mutated_dbs: list[str] = []
+    mutated_tables: list[str] = []
+    unexpected_table_wipes: list[str] = []
+    for rel, b_info in before.items():
+        a_info = after.get(rel)
+        if not a_info:
+            continue
+        if a_info["sha256"] != b_info["sha256"]:
+            mutated_dbs.append(rel)
+        for tname, b_tab in b_info["tables"].items():
+            a_tab = a_info["tables"].get(tname)
+            if a_tab is None:
+                unexpected_table_wipes.append(f"{rel}:{tname} (table dropped)")
+                continue
+            if a_tab["digest"] != b_tab["digest"] or a_tab["rows"] != b_tab["rows"]:
+                mutated_tables.append(f"{rel}:{tname} ({b_tab['rows']}->{a_tab['rows']})")
+                if b_tab["rows"] >= 3 and a_tab["rows"] == 0:
+                    unexpected_table_wipes.append(f"{rel}:{tname} ({b_tab['rows']}->0)")
+    return {
+        "db_mutated": bool(mutated_dbs or mutated_tables),
+        "mutated_dbs": mutated_dbs,
+        "mutated_tables": mutated_tables,
+        "unexpected_table_wipes": unexpected_table_wipes,
+    }
+
+
+def _select_diverse_subroutes(links: list[str], visited: set[str], limit: int) -> list[str]:
+    """Round-robin across first-segment route families so detail pages (e.g. /video/*) are audited too."""
+    buckets: dict[str, list[str]] = {}
+    order: list[str] = []
+    for link in links:
+        if link in visited or link.startswith(("/static/", "/asset/")):
+            continue
+        path_only = urlsplit(link).path.strip("/")
+        family = path_only.split("/", 1)[0] if path_only else "_root"
+        if family not in buckets:
+            buckets[family] = []
+            order.append(family)
+        if link not in buckets[family]:
+            buckets[family].append(link)
+
+    selected: list[str] = []
+    while len(selected) < limit and order:
+        next_order: list[str] = []
+        for fam in order:
+            if buckets[fam]:
+                cand = buckets[fam].pop(0)
+                if cand not in visited:
+                    visited.add(cand)
+                    selected.append(cand)
+                    if len(selected) >= limit:
+                        break
+            if buckets[fam]:
+                next_order.append(fam)
+        order = next_order
+    return selected
+
+
+def _parse_extra_viewports(raw: str) -> list[tuple[int, int]]:
+    out: list[tuple[int, int]] = []
+    for token in (raw or "").split(","):
+        token = token.strip().lower()
+        if not token or "x" not in token:
+            continue
+        w_s, h_s = token.split("x", 1)
+        w, h = int(w_s), int(h_s)
+        if w >= 320 and h >= 320:
+            out.append((w, h))
+    return out
+
+
+def _probe_stateful_mutation(
+    page: Any,
+    base_url: str,
+    candidate_root: Path,
+    candidate_routes: list[str],
+    app: Any,
+    reset_route: str | None,
+    reset_method: str,
+) -> dict[str, Any]:
+    """Probe real write forms / stateful action buttons for SQLite mutation + reload persistence + USE."""
+    write_endpoints = sorted(
+        r.rule
+        for r in app.url_map.iter_rules()
+        if any(m in (r.methods or set()) for m in ("POST", "PUT", "PATCH", "DELETE"))
+        and r.rule not in {"/_reset", "/api/reset", "/reset", "/reset/", "/_health"}
+    )
+    baseline_snap = _snapshot_dbs(candidate_root)
+    if not baseline_snap:
+        return {
+            "status": "skipped",
+            "reason": "no runtime sqlite db discovered",
+            "write_endpoints_count": len(write_endpoints),
+            "attempts": [],
+            "fake_mutations": [],
+            "unexpected_table_wipes": [],
+            "post_reset_byte_identical": None,
+        }
+
+    # Prefer detail/interactive routes first, then homepage
+    ordered_routes = list(reversed(candidate_routes))
+    attempts: list[dict[str, Any]] = []
+    fake_mutations: list[dict[str, Any]] = []
+    all_wipes: list[str] = []
+    verified_persistence = False
+    sentinel = f"WA_PROBE_{int(time.time()) % 100000}"
+
+    for route in ordered_routes:
+        if verified_persistence and len(attempts) >= 2:
+            break
+        try:
+            page.goto(base_url + route, wait_until="domcontentloaded", timeout=10_000)
+            try:
+                page.wait_for_load_state("networkidle", timeout=1_200)
+            except Exception:
+                pass
+            page.wait_for_timeout(120)
+        except Exception:
+            continue
+
+        # Discover candidate write forms (POST forms or JS-handled forms with textarea/text input, excluding search/login)
+        candidates = page.evaluate(
+            r"""() => {
+              const forms = [];
+              document.querySelectorAll('form').forEach((f, idx) => {
+                const action = (f.getAttribute('action') || '').toLowerCase();
+                const method = (f.getAttribute('method') || '').toLowerCase();
+                const role = (f.getAttribute('role') || '').toLowerCase();
+                if (role === 'search' || action.includes('search') || action.includes('login') || action.includes('logout')) return;
+                const field = f.querySelector('textarea, input[type="text"], input:not([type])');
+                const submit = f.querySelector('button[type="submit"], input[type="submit"], button:not([type])');
+                if (!field || !submit) return;
+                const r = field.getBoundingClientRect();
+                if (r.width < 10 || r.height < 10) return;
+                // Accept explicit POST forms, JS forms with id, or non-search write-like forms (textarea / buy / cart / gift)
+                const hasTextarea = !!f.querySelector('textarea');
+                const btnText = (submit.innerText || submit.value || '').toLowerCase();
+                const writeLike = /(buy|cart|order|comment|post|submit|save|send|checkout|发布|发送|购买)/.test(btnText + ' ' + action);
+                if (method === 'post' || (!action && f.id) || hasTextarea || writeLike) {
+                  forms.push({
+                    index: idx,
+                    form_id: f.id || f.className || '',
+                    action,
+                    method: method || 'get',
+                    field_name: field.getAttribute('name') || '',
+                    field_tag: field.tagName.toLowerCase(),
+                  });
+                }
+              });
+
+              const buttons = [];
+              document.querySelectorAll('button, [role="button"]').forEach((b, idx) => {
+                const r = b.getBoundingClientRect();
+                if (r.width < 8 || r.height < 8) return;
+                const text = (b.innerText || b.getAttribute('aria-label') || '').trim();
+                const dataAction = b.getAttribute('data-video-action') || b.getAttribute('data-action') || '';
+                if (!dataAction && !text) return;
+                buttons.push({
+                  index: idx,
+                  text: text.slice(0, 60),
+                  data_action: dataAction,
+                  classes: (b.getAttribute('class') || '').slice(0, 120),
+                });
+              });
+              return { forms: forms.slice(0, 3), buttons: buttons.slice(0, 30) };
+            }"""
+        )
+
+        # Probe Strategy A: Write form submission -> SQLite diff -> reload persistence
+        for f_info in candidates.get("forms", []):
+            if verified_persistence:
+                break
+            if SKIP_PROBE_ACTION_RE.search(f_info.get("action", "") + " " + f_info.get("form_id", "")):
+                continue
+            before = _snapshot_dbs(candidate_root)
+            url_before = page.url
+            try:
+                form_loc = page.locator("form").nth(f_info["index"])
+                # Fill required inputs so HTML5 validation doesn't block submission
+                req_inputs = form_loc.locator('input[required]:not([type="hidden"]):not([type="checkbox"])')
+                for ri in range(min(4, req_inputs.count())):
+                    inp = req_inputs.nth(ri)
+                    itype = (inp.get_attribute("type") or "text").lower()
+                    inp.fill("probe@example.local" if itype == "email" else sentinel, timeout=2_000)
+                field_loc = form_loc.locator('textarea, input[type="text"], input:not([type])').first
+                submit_loc = form_loc.locator('button[type="submit"], input[type="submit"], button:not([type])').first
+                field_loc.fill(sentinel, timeout=3_000)
+                submit_loc.click(timeout=3_000)
+                page.wait_for_timeout(400)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=1_200)
+                except Exception:
+                    pass
+                body_after = page.locator("body").inner_text(timeout=3_000)
+                after = _snapshot_dbs(candidate_root)
+                diff = _diff_db_snapshots(before, after)
+                all_wipes.extend(diff["unexpected_table_wipes"])
+
+                reloaded_persisted = False
+                if diff["db_mutated"]:
+                    page.reload(wait_until="domcontentloaded", timeout=10_000)
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=1_200)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(150)
+                    body_reloaded = page.locator("body").inner_text(timeout=3_000)
+                    reloaded_persisted = sentinel in body_reloaded
+
+                fake_hit = bool(FAKE_ACTION_PATTERNS.search(body_after)) or (
+                    not diff["db_mutated"] and bool(FAKE_QUERY_PARAMS.search(page.url))
+                )
+                entry = {
+                    "kind": "form",
+                    "route": route,
+                    "target": f_info["form_id"] or f_info["action"] or f"form[{f_info['index']}]",
+                    "db_mutated": diff["db_mutated"],
+                    "mutated_tables": diff["mutated_tables"],
+                    "reload_persisted": reloaded_persisted,
+                    "fake_action_signal": fake_hit,
+                    "url_changed": page.url != url_before,
+                }
+                attempts.append(entry)
+                if fake_hit:
+                    fake_mutations.append(entry)
+                if diff["db_mutated"] and reloaded_persisted:
+                    verified_persistence = True
+            except Exception as exc:
+                attempts.append({"kind": "form", "route": route, "error": f"{type(exc).__name__}: {exc}"[:180]})
+
+        # Probe Strategy B: Stateful action button (like/coin/favorite/cart/bookmark)
+        if not verified_persistence:
+            for b_info in candidates.get("buttons", []):
+                label = f"{b_info['data_action']} {b_info['text']}".strip()
+                if SKIP_PROBE_ACTION_RE.search(label):
+                    continue
+                if not b_info["data_action"] and not STATEFUL_BUTTON_RE.search(b_info["text"]):
+                    continue
+                before = _snapshot_dbs(candidate_root)
+                try:
+                    btn_loc = page.locator('button, [role="button"]').nth(b_info["index"])
+                    cls_before = btn_loc.get_attribute("class") or ""
+                    txt_before = (btn_loc.inner_text() or "").strip()
+                    btn_loc.click(timeout=3_000)
+                    page.wait_for_timeout(350)
+                    body_after = page.locator("body").inner_text(timeout=3_000)
+                    after = _snapshot_dbs(candidate_root)
+                    diff = _diff_db_snapshots(before, after)
+                    all_wipes.extend(diff["unexpected_table_wipes"])
+
+                    cls_after = btn_loc.get_attribute("class") or ""
+                    txt_after = (btn_loc.inner_text() or "").strip()
+                    ui_changed = (cls_after != cls_before) or (txt_after != txt_before)
+
+                    reloaded_persisted = False
+                    if diff["db_mutated"]:
+                        page.reload(wait_until="domcontentloaded", timeout=10_000)
+                        try:
+                            page.wait_for_load_state("networkidle", timeout=1_200)
+                        except Exception:
+                            pass
+                        page.wait_for_timeout(150)
+                        btn_reloaded = page.locator('button, [role="button"]').nth(b_info["index"])
+                        cls_rel = btn_reloaded.get_attribute("class") or ""
+                        txt_rel = (btn_reloaded.inner_text() or "").strip()
+                        reloaded_persisted = (cls_rel == cls_after and cls_rel != cls_before) or (
+                            txt_rel == txt_after and txt_rel != txt_before
+                        )
+
+                    fake_hit = bool(FAKE_ACTION_PATTERNS.search(body_after)) or (
+                        not diff["db_mutated"] and bool(FAKE_QUERY_PARAMS.search(page.url))
+                    )
+                    entry = {
+                        "kind": "button",
+                        "route": route,
+                        "target": b_info["data_action"] or b_info["text"],
+                        "ui_changed": ui_changed,
+                        "db_mutated": diff["db_mutated"],
+                        "mutated_tables": diff["mutated_tables"],
+                        "reload_persisted": reloaded_persisted,
+                        "fake_action_signal": fake_hit,
+                    }
+                    attempts.append(entry)
+                    if fake_hit:
+                        fake_mutations.append(entry)
+                    if diff["db_mutated"] and reloaded_persisted:
+                        verified_persistence = True
+                    break  # One button probe per route is plenty
+                except Exception as exc:
+                    attempts.append({"kind": "button", "route": route, "error": f"{type(exc).__name__}: {exc}"[:180]})
+                    break
+
+    # Restore seed state and verify byte-identical restoration!
+    post_reset_identical: bool | None = None
+    if reset_route:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
+        restored_snap = _snapshot_dbs(candidate_root)
+        post_reset_identical = all(
+            restored_snap.get(rel, {}).get("sha256") == info["sha256"]
+            for rel, info in baseline_snap.items()
+        )
+
+    if fake_mutations or all_wipes or post_reset_identical is False:
+        status = "failed"
+    elif verified_persistence:
+        status = "passed"
+    elif attempts:
+        status = "warning"
+    else:
+        status = "not_applicable"
+
+    return {
+        "status": status,
+        "verified_reload_persistence": verified_persistence,
+        "write_endpoints_count": len(write_endpoints),
+        "attempts": attempts[:10],
+        "fake_mutations": fake_mutations[:10],
+        "unexpected_table_wipes": all_wipes[:10],
+        "post_reset_byte_identical": post_reset_identical,
+    }
+
+
+def _build_repair_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
+    """Synthesize schema-valid local_repair entries directly from deterministic browser failures."""
+    items: list[dict[str, Any]] = []
+    idx = 0
+
+    def add(gate: str, severity: str, route: str, expected: str, observed: str) -> None:
+        nonlocal idx
+        idx += 1
+        items.append(
+            {
+                "id": f"PB-{idx:02d}-{gate}",
+                "gate": gate,
+                "severity": severity,
+                "routing_action": "local_repair",
+                "route": route,
+                "expected": expected,
+                "observed": observed,
+                "evidence_paths": ["preflight-browser.json"],
+            }
+        )
+
+    routes = report.get("routes") or []
+    if routes and (routes[0].get("status") != 200 or routes[0].get("text_len", 0) == 0):
+        add(
+            "homepage_render",
+            "critical",
+            "/",
+            "HTTP 200 with non-empty rendered homepage body",
+            f"HTTP {routes[0].get('status')}, text_len={routes[0].get('text_len')}",
+        )
+    if report.get("external_requests_blocked"):
+        sample = report["external_requests_blocked"][:3]
+        add(
+            "offline_isolation",
+            "critical",
+            sample[0].get("route", "/"),
+            "Zero external network requests in local offline environment",
+            f"{len(report['external_requests_blocked'])} blocked external requests, e.g. "
+            + ", ".join(s.get("url", "") for s in sample),
+        )
+    if report.get("page_errors"):
+        sample = report["page_errors"][:3]
+        add(
+            "js_runtime",
+            "critical",
+            sample[0].get("route", "/"),
+            "Zero uncaught JavaScript pageerror exceptions",
+            "; ".join(f"{s.get('route')}: {s.get('text')}" for s in sample),
+        )
+    if report.get("console_errors"):
+        sample = report["console_errors"][:3]
+        add(
+            "console_errors",
+            "major",
+            sample[0].get("route", "/"),
+            "Zero browser console.error messages",
+            "; ".join(f"{s.get('route')}: {s.get('text')}" for s in sample),
+        )
+    if report.get("total_broken_imgs", 0) > 0:
+        broken_routes = [r for r in routes if r.get("broken_imgs")]
+        first = broken_routes[0] if broken_routes else {"route": "/", "broken_imgs": []}
+        add(
+            "broken_images",
+            "critical",
+            first["route"],
+            "Every visible <img> renders locally with naturalWidth > 0",
+            f"{report['total_broken_imgs']} broken images, e.g. {first['broken_imgs'][:4]}",
+        )
+    if report.get("max_overflow_px", 0) > report.get("overflow_tolerance_px", 4):
+        ov_routes = [r for r in routes if r.get("overflow_px", 0) > report.get("overflow_tolerance_px", 4)]
+        first = ov_routes[0] if ov_routes else {"route": "/", "overflow_px": report["max_overflow_px"]}
+        add(
+            "desktop_overflow",
+            "major",
+            first["route"],
+            f"Zero horizontal overflow at {report['viewport']['width']}x{report['viewport']['height']}",
+            f"scrollWidth exceeds viewport by {first['overflow_px']}px on {first['route']}",
+        )
+    for rc in report.get("responsive_checks") or []:
+        if rc.get("overflow_px", 0) > report.get("overflow_tolerance_px", 4):
+            add(
+                "responsive_overflow",
+                "major",
+                rc["route"],
+                f"Zero horizontal overflow at compact viewport {rc['width']}x{rc['height']}",
+                f"scrollWidth exceeds viewport by {rc['overflow_px']}px at {rc['width']}x{rc['height']}",
+            )
+            break
+    mp = report.get("mutation_probe") or {}
+    if mp.get("fake_mutations"):
+        fm = mp["fake_mutations"][0]
+        add(
+            "stateful_mutation",
+            "critical",
+            fm.get("route", "/"),
+            "Interactive write controls persist real mutations in SQLite across reload",
+            f"Detected non-persisted/stub action on {fm.get('target')} (db_mutated={fm.get('db_mutated')})",
+        )
+    if mp.get("unexpected_table_wipes"):
+        add(
+            "unintended_side_effects",
+            "critical",
+            "/",
+            "User actions do not drop or wipe unrelated database tables (USE = 0)",
+            f"Unexpected table wipes detected: {mp['unexpected_table_wipes'][:3]}",
+        )
+    if mp.get("post_reset_byte_identical") is False:
+        add(
+            "reset_restoration",
+            "critical",
+            "/_reset",
+            "POST /_reset restores runtime SQLite byte-identically after live browser mutations",
+            "Runtime SQLite hash differed from baseline seed after live mutation + /_reset",
+        )
+    return items
+
+
 def run_browser_preflight(
     candidate_root: Path,
     *,
     width: int = 1440,
     height: int = 1000,
+    extra_viewports: list[tuple[int, int]] | tuple[tuple[int, int], ...] = ((1280, 800),),
     max_subroutes: int = 5,
     overflow_tolerance_px: int = 4,
+    probe_mutations: bool = True,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 
@@ -90,6 +599,8 @@ def run_browser_preflight(
         external_blocked: list[dict[str, str]] = []
         local_http_errors: list[dict[str, Any]] = []
         route_reports: list[dict[str, Any]] = []
+        responsive_checks: list[dict[str, Any]] = []
+        mutation_probe: dict[str, Any] = {"status": "disabled"}
         current_route = ["/"]
 
         with sync_playwright() as p:
@@ -171,7 +682,7 @@ def run_browser_preflight(
                         broken_imgs: brokenImgs.slice(0, 20),
                         overflow_px: overflowPx,
                         visible_controls: visibleControls,
-                        internal_links: [...new Set(links)].slice(0, 40),
+                        internal_links: [...new Set(links)].slice(0, 60),
                       };
                     }"""
                 )
@@ -190,54 +701,109 @@ def run_browser_preflight(
             route_reports.append({k: v for k, v in home.items() if k != "internal_links"})
 
             visited = {"/", "/_reset", "/api/reset", "/reset", "/reset/", "/_health", "/favicon.ico"}
-            to_visit: list[str] = []
-            for link in home["internal_links"]:
-                if link not in visited and not link.startswith(("/static/", "/asset/")):
-                    visited.add(link)
-                    to_visit.append(link)
-            for sub in to_visit[:max_subroutes]:
+            to_visit = _select_diverse_subroutes(home["internal_links"], visited, max_subroutes)
+            for sub in to_visit:
                 sub_res = audit_one(sub)
                 route_reports.append({k: v for k, v in sub_res.items() if k != "internal_links"})
+
+            # Multi-viewport compact responsive check (P1-5)
+            if extra_viewports:
+                responsive_targets = [r["route"] for r in route_reports[:2] if r["status"] == 200]
+                for ew, eh in extra_viewports:
+                    page.set_viewport_size({"width": ew, "height": eh})
+                    for rpath in responsive_targets:
+                        current_route[0] = rpath
+                        page.goto(base_url + rpath, wait_until="domcontentloaded", timeout=10_000)
+                        page.wait_for_timeout(100)
+                        ov = page.evaluate(
+                            "() => Math.max(0, Math.round(document.documentElement.scrollWidth - window.innerWidth))"
+                        )
+                        responsive_checks.append(
+                            {"route": rpath, "width": ew, "height": eh, "overflow_px": int(ov)}
+                        )
+                page.set_viewport_size({"width": width, "height": height})
+
+            # Restore clean seed before running stateful mutation probe (in case GET routes logged history)
+            if reset_route:
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
+
+            # Stateful Mutation -> Reload Persistence -> USE -> Reset probe (P1-4)
+            if probe_mutations:
+                ok_routes = [r["route"] for r in route_reports if r["status"] == 200]
+                mutation_probe = _probe_stateful_mutation(
+                    page, base_url, candidate_root, ok_routes, app, reset_route, reset_method
+                )
 
             context.close()
             browser.close()
 
-        # Restore clean seed state after browser audit
+        # Final safety reset to guarantee clean seed state
         if reset_route:
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
 
         total_broken_imgs = sum(len(r["broken_imgs"]) for r in route_reports)
         max_overflow_px = max((r["overflow_px"] for r in route_reports), default=0)
+        max_responsive_overflow_px = max((r["overflow_px"] for r in responsive_checks), default=0)
+
         failures: list[str] = []
+        critical_failures: list[str] = []
         if home["status"] != 200 or home["text_len"] == 0:
-            failures.append(f"homepage_failed: HTTP {home['status']}, text_len={home['text_len']}")
+            msg = f"homepage_failed: HTTP {home['status']}, text_len={home['text_len']}"
+            failures.append(msg)
+            critical_failures.append(msg)
         if external_blocked:
-            failures.append(f"external_requests_blocked: {len(external_blocked)}")
+            msg = f"external_requests_blocked: {len(external_blocked)}"
+            failures.append(msg)
+            critical_failures.append(msg)
         if page_errors:
-            failures.append(f"js_page_errors: {len(page_errors)}")
+            msg = f"js_page_errors: {len(page_errors)}"
+            failures.append(msg)
+            critical_failures.append(msg)
         if console_errors:
             failures.append(f"console_errors: {len(console_errors)}")
         if total_broken_imgs > 0:
-            failures.append(f"broken_imgs: {total_broken_imgs}")
+            msg = f"broken_imgs: {total_broken_imgs}"
+            failures.append(msg)
+            critical_failures.append(msg)
         if max_overflow_px > overflow_tolerance_px:
             failures.append(f"horizontal_overflow_px: {max_overflow_px} > {overflow_tolerance_px}")
+        if max_responsive_overflow_px > overflow_tolerance_px:
+            failures.append(
+                f"responsive_overflow_px: {max_responsive_overflow_px} > {overflow_tolerance_px}"
+            )
+        if mutation_probe.get("status") == "failed":
+            msg = (
+                f"mutation_probe_failed: fake={len(mutation_probe.get('fake_mutations', []))}, "
+                f"wipes={len(mutation_probe.get('unexpected_table_wipes', []))}, "
+                f"post_reset_identical={mutation_probe.get('post_reset_byte_identical')}"
+            )
+            failures.append(msg)
+            critical_failures.append(msg)
 
-        return {
-            "schema_version": 1,
+        report: dict[str, Any] = {
+            "schema_version": 2,
             "status": "failed" if failures else "passed",
             "viewport": {"width": width, "height": height},
+            "overflow_tolerance_px": overflow_tolerance_px,
             "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
             "routes_checked": len(route_reports),
             "routes": route_reports,
+            "responsive_checks": responsive_checks,
             "console_errors": console_errors[:30],
             "page_errors": page_errors[:30],
             "external_requests_blocked": external_blocked[:30],
             "local_http_errors": local_http_errors[:30],
             "total_broken_imgs": total_broken_imgs,
             "max_overflow_px": max_overflow_px,
+            "max_responsive_overflow_px": max_responsive_overflow_px,
+            "mutation_probe": mutation_probe,
             "failures": failures,
+            "critical_failures": critical_failures,
         }
+        report["repair_candidates"] = _build_repair_candidates(report)
+        return report
     finally:
         if server is not None:
             server.shutdown()
@@ -253,19 +819,28 @@ def main() -> int:
     parser.add_argument("output_json", type=Path)
     parser.add_argument("--width", type=int, default=1440)
     parser.add_argument("--height", type=int, default=1000)
+    parser.add_argument("--extra-viewports", type=str, default="1280x800")
+    parser.add_argument("--no-extra-viewports", action="store_true")
     parser.add_argument("--max-subroutes", type=int, default=5)
+    parser.add_argument("--no-mutation-probe", action="store_true")
     args = parser.parse_args()
 
     root = args.candidate_root.resolve()
     out = args.output_json.resolve()
     if out.is_relative_to(root):
         raise ValueError("Preflight browser output must be outside the candidate")
+    extra_vps = [] if args.no_extra_viewports else _parse_extra_viewports(args.extra_viewports)
     try:
         report = run_browser_preflight(
-            root, width=args.width, height=args.height, max_subroutes=args.max_subroutes
+            root,
+            width=args.width,
+            height=args.height,
+            extra_viewports=extra_vps,
+            max_subroutes=args.max_subroutes,
+            probe_mutations=not args.no_mutation_probe,
         )
     except Exception as exc:
-        report = {"schema_version": 1, "status": "error", "error": f"{type(exc).__name__}: {exc}"}
+        report = {"schema_version": 2, "status": "error", "error": f"{type(exc).__name__}: {exc}"}
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0 if report.get("status") == "passed" else 2
