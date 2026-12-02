@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}</title>
+  <link rel="stylesheet" href="/static/bili.css">
+</head>
+<body>
+  <header class="bili-header {% block header_class %}{% endblock %}">
+    {% if not compact_header %}<div class="bili-header-mask"></div>{% endif %}
+    <div class="bili-topbar">
+      <nav class="bili-nav-left" aria-label="主导航">
+        <a class="bili-logo-inline" href="/">bilibili</a>
+        <a href="/">首页</a>
+        <a href="/popular">热门</a>
+        <a href="/channel/动画">番剧动画</a>
+        <a href="/channel/游戏">游戏</a>
+        <a href="/channel/科技数码">科技数码</a>
+        <a href="/channel/知识">知识</a>
+      </nav>
+      <form class="bili-search" action="/search" method="get" role="search">
+        <input name="q" type="search" value="{{ query or '' }}" placeholder="搜索视频、UP主、BV号或分区" aria-label="搜索视频">
+        <button type="submit" aria-label="搜索">🔍</button>
+      </form>
+      <div class="bili-nav-right">
+        <span class="bili-coin-pill" title="当前可用硬币">🪙 <span id="nav-coin-count">{{ user_profile.coins }}</span> 硬币</span>
+        <a class="bili-nav-item" href="/favorites">⭐ 收藏 ({{ nav_counts.fav }})</a>
+        <a class="bili-nav-item" href="/favorites?tab=watch_later">⏱ 稍后再看 ({{ nav_counts.watch_later }})</a>
+        <a class="bili-nav-item" href="/history">🕒 历史 ({{ nav_counts.history }})</a>
+        <a class="bili-upload-btn" href="/popular">热门榜单</a>
+      </div>
+    </div>
+    {% if not compact_header %}
+    <div class="bili-banner-logo">
+      <a class="bili-wordmark" href="/">bilibili</a>
+    </div>
+    {% endif %}
+  </header>
+
+  {% block body %}{% endblock %}
+
+  <footer class="bili-footer">
+    WebAnything Local Environment · Bilibili Pilot（12 条真实抓取视频 · 166 张 5–10s 真实抽帧 · 全本地 SQLite 可重置）
+  </footer>
+  <script src="/static/player.js"></script>
+</body>
+</html>

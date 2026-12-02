@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}搜索：{{ query or '全部视频' }} - bilibili{% endblock %}
+{% block body %}
+<main class="bili-container">
+  <div class="filter-bar">
+    <span style="font-weight:700;font-size:16px">搜索结果{% if query %}：“{{ query }}”{% endif %}（{{ videos | length }}）</span>
+    <span style="color:#9499a0">|</span>
+    {% for key, label in [('default','综合排序'),('views','最多播放'),('pubdate','最新发布'),('danmaku','最多弹幕')] %}
+    <a class="bili-pill {% if active_order == key %}active{% endif %}" href="/search?q={{ query }}&channel={{ active_channel }}&order={{ key }}">{{ label }}</a>
+    {% endfor %}
+    <span style="color:#9499a0">|</span>
+    {% for ch in channels %}
+    <a class="bili-pill {% if active_channel == ch %}active{% endif %}" href="/search?q={{ query }}&channel={{ ch }}&order={{ active_order }}">{{ ch }}</a>
+    {% endfor %}
+  </div>
+
+  {% if videos %}
+  <section class="bili-feed-grid">
+    {% for v in videos %}
+    <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+      <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <span class="bili-preview-tag">抽帧预览中</span>
+        <div class="bili-thumb-stats">
+          <span>▶ {{ v.views | fmt_count }}</span>
+          <span>💬 {{ v.danmaku_count | fmt_count }}</span>
+          <span class="dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+      <div class="bili-card-meta">
+        <span class="bili-up-tag">UP</span>
+        <span>{{ v.owner_name }}</span>
+        <span class="bili-channel-chip">{{ v.channel }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}
+  <div class="empty-state">
+    <h3>没有找到与“{{ query }}”相关的视频</h3>
+    <p><a class="bili-pill active" href="/">返回首页浏览全部视频</a></p>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

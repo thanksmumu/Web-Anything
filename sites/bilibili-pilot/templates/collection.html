@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}{{ page_title }} - bilibili{% endblock %}
+{% block body %}
+<main class="bili-container">
+  <div class="filter-bar">
+    <h1 style="margin:0;font-size:20px">{{ page_title }}</h1>
+    <span class="watch-badge">{{ page_sub }}</span>
+    <span style="margin-left:auto">
+      <a class="bili-pill {% if mode == 'fav' %}active{% endif %}" href="/favorites">我的收藏</a>
+      <a class="bili-pill {% if mode == 'watch_later' %}active{% endif %}" href="/favorites?tab=watch_later">稍后再看</a>
+      <a class="bili-pill {% if mode == 'history' %}active{% endif %}" href="/history">观看历史</a>
+      <a class="bili-pill {% if mode == 'popular' %}active{% endif %}" href="/popular">综合热门</a>
+    </span>
+  </div>
+
+  {% if videos %}
+  <section class="bili-feed-grid">
+    {% for v in videos %}
+    <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+      <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <span class="bili-preview-tag">抽帧预览中</span>
+        <div class="bili-thumb-stats">
+          <span>▶ {{ v.views | fmt_count }}</span>
+          <span>{% if mode == 'history' %}上次看到 {{ v.last_sec | fmt_duration }}{% else %}💬 {{ v.danmaku_count | fmt_count }}{% endif %}</span>
+          <span class="dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+      <div class="bili-card-meta">
+        <span class="bili-up-tag">UP</span>
+        <span>{{ v.owner_name }}</span>
+        <span class="bili-channel-chip">{{ v.channel }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}
+  <div class="empty-state">
+    <h3>这里还没有视频</h3>
+    <p>去任意视频详情页点击「收藏 / 稍后再看」或播放一下，这里会立刻同步显示。</p>
+    <p><a class="bili-pill active" href="/">返回首页</a></p>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}
