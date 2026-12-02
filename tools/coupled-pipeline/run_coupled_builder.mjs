@@ -49,6 +49,8 @@ function safeEnvironment(codexHome) {
     "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy",
     "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE",
     "PYTHONPATH", "PLAYWRIGHT_BROWSERS_PATH", "WEBHARBOR_CHROMIUM_EXECUTABLE",
+    "WEBANYTHING_BROWSER_BACKEND", "WEBANYTHING_BROWSER_WORKER_URL",
+    "WEBANYTHING_BROWSER_WORKER_TOKEN",
   ];
   const env = Object.fromEntries(
     allowed.flatMap((name) => process.env[name] ? [[name, process.env[name]]] : []),
@@ -59,6 +61,60 @@ function safeEnvironment(codexHome) {
 }
 
 function buildPrompt(args, requirements) {
+  const workerEnabled = args.browserBackend === "local-worker";
+  const authorizedSourceNetwork = process.env.WEBANYTHING_AUTHORIZED_SOURCE_NETWORK === "1";
+  const workerClient = `python3 -B ${JSON.stringify(path.join(args.workspace, "scripts", "browser_worker_client.py"))}`;
+  const sourceNetworkBoundary = authorizedSourceNetwork ? `
+- This run has an explicit, run-scoped authorized source-network capability. Query-type
+  source requests, including POST requests used to load search results, may proceed through the
+  Browser Worker. You may fill source search and passenger/review forms with fictional values and
+  navigate far enough to observe preview/review states. Do not describe an unavailable result as a
+  generic read-only-worker limitation until you have inspected worker logs and retried the concrete
+  source interaction through the worker.
+- The worker still blocks the final upstream action that creates or pays for a real order, confirms
+  a cancellation/refund, or otherwise mutates the user's account. Stop immediately before those
+  final controls. Never inspect, export, or persist cookies, tokens, passwords, payment data,
+  passenger identity data, or private order contents.
+` : `
+- Source sessions are read-only. The worker rejects non-read source requests and final upstream
+  mutations. If a required source state cannot be reached under that boundary, persist the exact
+  blocked request and visible state as evidence instead of inventing behavior.
+`;
+  const browserBoundary = workerEnabled ? `
+Browser worker boundary:
+- Chromium runs in a dedicated host-side worker outside this agent sandbox. Never launch
+  Playwright, Chromium, Chrome, Selenium, or another browser process yourself.
+- Use only this client command for live source and local candidate browser work:
+  ${workerClient}
+- Start with \`${workerClient} open --kind source --url ${JSON.stringify(args.sourceUrl)}\`, retain the returned
+  session_id, then use snapshot, ask, click/hover/fill/press/select/check, scroll, back/reload,
+  screenshot, capture, logs, and close.
+  Run \`${workerClient} --help\` or a subcommand's --help when needed.
+- When the visible state, next control, or result is unclear, run
+  \`${workerClient} ask SESSION_ID "your concrete evidence question"\`. The worker persists a
+  live-page evidence pack with relevant text, controls, and a screenshot. Continue with bounded
+  actions and ask again after the state changes; do not guess or silently omit a required step.
+- A source session may reuse an explicitly authorized local browser login. That login remains
+  inside the host browser; never request, inspect, print, or persist cookies or account secrets.
+- Never download or persist video/audio files, streams, segments, or manifests. The worker blocks
+  source media requests; use visible page metadata, thumbnails, DOM, and screenshots only.
+- For local testing, start the candidate server inside this workspace, then open its loopback URL
+  with \`--kind candidate\`. The worker rejects cross-site source navigation and non-loopback
+  candidate traffic.
+${sourceNetworkBoundary}
+- The short-lived worker token is injected only into the client environment. Never inspect, print,
+  copy, persist, or include it in reports. Persist evidence only through screenshot/capture commands.
+` : `
+Browser session boundary:
+- The controller supplied the browser state container at ${args.storageState} for read-only source
+  exploration. It may be an empty anonymous state or a state explicitly authorized by the user.
+  Use the file only by passing its path to Playwright browser context creation.
+- Never open, print, parse, copy, transform, or include the storage-state contents in prompts,
+  logs, evidence, the generated site, reports, archives, or output.
+`;
+  const browserStep = workerEnabled
+    ? `1. Use the external browser worker at 1920x992 for source exploration and candidate replay.`
+    : `1. Use Playwright with the authorized state, 1920x992 CSS viewport, and normal desktop user agent.`;
   const taskGrounded = requirements.startsWith("# Task-grounded reconstruction");
   const taskScope = taskGrounded ? `
 Task scope: follow the source-observed path from the supplied entry URL to the requested
@@ -126,12 +182,7 @@ Workspace boundary:
 - Do not edit the WebAnything repository, any other generated candidate, credentials, or paths
   outside this isolated workspace. Do not deploy or commit.
 
-Browser session boundary:
-- The controller supplied the browser state container at ${args.storageState} for read-only source
-  exploration. It may be an empty anonymous state or a state explicitly authorized by the user.
-  Use the file only by passing its path to Playwright browser context creation.
-- Never open, print, parse, copy, transform, or include the storage-state contents in prompts,
-  logs, evidence, the generated site, reports, archives, or output.
+${browserBoundary}
 - Never perform an upstream write. Login, CAPTCHA, MFA, purchases, posting, likes, follows, and
   other real-account mutations require the user. If an authentication challenge occurs, stop the
   affected source step and report auth_required without bypassing it.
@@ -144,15 +195,29 @@ Browser session boundary:
 ${taskScope}
 
 Required coupled loop:
-1. Use Playwright with the authorized state, 1920x992 CSS viewport, and normal desktop user agent.
+${browserStep}
 ${exploration}
 3. Persist bounded source evidence: final URLs, DOM snapshots, computed geometry/style summaries,
    screenshots, and successfully fetched official CSS/fonts/images/media with provenance and hash.
 4. Build a local Flask + SQLite site using captured DOM/CSS/assets as the visual base. Use local
-   deterministic fixtures for backend data, local auth simulation, mutations, persistence, reset,
-   and evaluator hooks. The released runtime must make no external requests.
+   deterministic fixtures for backend data, account state, mutations, persistence, reset, and
+   evaluator hooks. The released runtime must make no external requests.
+   Authentication UX must remain source-grounded: reproduce only a login boundary or signed-in
+   state that was actually observed. Never invent a visible SIM-USER account, fake credential form,
+   or custom "demo login" ceremony. If downstream testing needs an authenticated fixture, seed or
+   reset that state behind the local environment boundary and expose the source-observed signed-in
+   presentation; do not copy source cookies, tokens, credentials, or private account data.
 5. Run the local site, exercise all declared routes and visible controls in scope, take matching local
    screenshots, compare them to source evidence, revisit the live source, and repair concrete gaps.
+   Use captured official branding and assets when they are available. A text or glyph stand-in for an
+   observed logo/icon/image, an unused captured official asset, materially different geometry/density,
+   clipping, overflow, or a simplified shell is a failed self-check, not an acceptable simulation.
+   Backend fixtures may be fictional, but source-visible presentation and interaction depth must remain
+   source-grounded. Compare source and candidate side by side at 1920x992 before reporting a local pass.
+   Keep safety/legal disclosure concise and non-obstructive: use at most one subtle environment badge
+   or footer disclosure plus repository documentation. Do not repeat simulation warnings in headers,
+   forms, cards, dialogs, and workflow steps, and do not let disclosure text alter source geometry,
+   hierarchy, labels, or the primary task path.
 6. Repair only concrete failed checks, then repeat the affected checks and required final gates.
    Stop when they pass or a real source restriction is documented; do not keep polishing unrelated
    routes or visuals after a passing task-grounded path.
@@ -160,6 +225,7 @@ ${exploration}
 Hard prohibitions:
 - No screenshot overlay, generic replacement grid, hand-drawn approximation, invented branding,
   grey redaction bars, synthetic/placeholder media, placeholder href, or dead visible control.
+- ${workerEnabled ? "Do not launch a browser directly; every real browser action must go through the external worker." : "Do not bypass the configured browser session boundary."}
 - Do not weaken a verifier, fabricate evidence, claim an unrun test, or silently substitute a
   different locale/site. Do not package source cookies or private state.
 
@@ -188,6 +254,14 @@ ${acceptance}
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  args.browserBackend = process.env.WEBANYTHING_BROWSER_BACKEND || "direct";
+  if (!["local-worker", "direct"].includes(args.browserBackend)) {
+    throw new Error("WEBANYTHING_BROWSER_BACKEND must be local-worker or direct");
+  }
+  if (args.browserBackend === "local-worker" &&
+      (!process.env.WEBANYTHING_BROWSER_WORKER_URL || !process.env.WEBANYTHING_BROWSER_WORKER_TOKEN)) {
+    throw new Error("local browser worker is not configured");
+  }
   for (const key of ["workspace", "output", "requirements", "sourceUrl", "siteId", "storageState"]) {
     if (!args[key]) throw new Error(`missing required argument: ${key}`);
   }
@@ -208,6 +282,7 @@ async function main() {
     role: "builder", workspace: args.workspace, source_url: args.sourceUrl,
     site_id: args.siteId, requirements, model: args.model,
     reasoning_effort: args.reasoningEffort, provider_url: baseUrl,
+    browser_backend: args.browserBackend,
   }));
   const eventsPath = path.join(args.output, "sdk-events.jsonl");
   const events = createWriteStream(eventsPath, { flags: "a", mode: 0o600 });

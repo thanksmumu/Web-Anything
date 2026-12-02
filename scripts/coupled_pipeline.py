@@ -34,6 +34,19 @@ def repository_root() -> Path:
     return Path(__file__).resolve().parents[1]
 
 
+def node_executable() -> str:
+    explicit = os.environ.get("WEBANYTHING_NODE")
+    candidates = [
+        Path(explicit).expanduser() if explicit else None,
+        Path(found) if (found := shutil.which("node")) else None,
+        Path("/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"),
+    ]
+    for candidate in candidates:
+        if candidate is not None and candidate.is_file() and os.access(candidate, os.X_OK):
+            return str(candidate.resolve())
+    raise SystemExit("Node.js 18+ is required; install node or set WEBANYTHING_NODE")
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -76,6 +89,29 @@ def initialize_workspace(root: Path, workspace: Path) -> bool:
     if completed.returncode != 0:
         raise SystemExit(f"failed to initialize coupled workspace: {completed.stderr.strip()}")
     return True
+
+
+def install_browser_worker_client(root: Path, workspace: Path) -> None:
+    """Install the stdlib-only client into old and new isolated workspaces.
+
+    Existing run directories intentionally keep their original git checkout.
+    The controller may still update this narrowly scoped transport client so a
+    checkpoint created before the host worker existed can resume without
+    modifying any generated candidate under ``sites/``.
+    """
+    relative_paths = (
+        Path("scripts/browser_worker_client.py"),
+        Path("src/webanything/browser_worker_client.py"),
+    )
+    for relative in relative_paths:
+        source = root / relative
+        target = workspace / relative
+        if not source.is_file() or source.is_symlink():
+            raise SystemExit(f"browser worker client source is unavailable: {source}")
+        if target.is_symlink():
+            raise SystemExit(f"refusing to replace symlinked browser worker client: {target}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, target)
 
 
 def prepare_task_request(run_root: Path, source_url: str, raw_query: str | None) -> dict[str, Any] | None:
@@ -209,6 +245,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--env-file", help="private provider environment file sourced by the runner")
     parser.add_argument("--model", default="gpt-5.6-sol")
     parser.add_argument("--reasoning-effort", choices=REASONING_EFFORTS, default="xhigh")
+    parser.add_argument(
+        "--browser-backend",
+        choices=("local-worker", "direct"),
+        default="local-worker",
+        help="run Chromium in a host worker (default) or directly inside the agent sandbox",
+    )
+    parser.add_argument(
+        "--browser-cdp-url",
+        help="loopback CDP endpoint for an explicitly authorized local browser login",
+    )
     parser.add_argument("--timeout-minutes", type=int, default=90)
     parser.add_argument("--max-cycles", type=int, default=12)
     parser.add_argument("--initialize-only", action="store_true")
@@ -251,6 +297,8 @@ def command(args: argparse.Namespace) -> int:
     )
     workspace = run_root / "workspace"
     initialized = initialize_workspace(root, workspace)
+    if args.browser_backend == "local-worker":
+        install_browser_worker_client(root, workspace)
 
     manifest_path = run_root / "coupled-run.json"
     manifest = {
@@ -266,9 +314,12 @@ def command(args: argparse.Namespace) -> int:
         "reasoning_effort": args.reasoning_effort,
         "timeout_minutes": args.timeout_minutes,
         "max_cycles": args.max_cycles,
+        "browser_backend": args.browser_backend,
+        "authorized_local_browser": bool(args.browser_cdp_url),
         "authorized_storage_state_supplied": authorized_state_supplied,
         "storage_state_persisted_in_workspace": False,
         "workspace_initialized": initialized,
+        "browser_worker_client_installed": args.browser_backend == "local-worker",
         "status": "initialized",
         "updated_at": utc_now(),
     }
@@ -285,8 +336,12 @@ def command(args: argparse.Namespace) -> int:
             "WEBANYTHING_COUPLED_REASONING_EFFORT": args.reasoning_effort,
             "WEBANYTHING_COUPLED_TIMEOUT_MINUTES": str(args.timeout_minutes),
             "WEBANYTHING_COUPLED_MAX_CYCLES": str(args.max_cycles),
+            "WEBANYTHING_BROWSER_BACKEND": args.browser_backend,
+            "WEBANYTHING_NODE": node_executable(),
         }
     )
+    if args.browser_cdp_url:
+        environment["WEBANYTHING_BROWSER_CDP_URL"] = args.browser_cdp_url
     # The independent preflight imports the candidate Flask app. Keep it on the
     # same Python environment used to invoke the pipeline, including its deps.
     environment.setdefault("WEBANYTHING_PYTHON", sys.executable)

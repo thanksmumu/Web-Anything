@@ -28,7 +28,7 @@ if [[ ! "$retry_delay" =~ ^[0-9]+$ ]]; then
 fi
 
 while :; do
-  date -Is >> "$log_file"
+  date -u '+%Y-%m-%dT%H:%M:%SZ' >> "$log_file"
   if [[ -n "$max_cycles" ]]; then
     "$supervisor" "$site_id" "$source_url" "$run_root" "$max_cycles" >> "$log_file" 2>&1
   else
@@ -41,11 +41,11 @@ while :; do
       exit 0
       ;;
     2)
-      echo "$(date -Is) [$site_id] source authorization required; persistent loop paused" >> "$log_file"
+      echo "$(date -u '+%Y-%m-%dT%H:%M:%SZ') [$site_id] source authorization required; persistent loop paused" >> "$log_file"
       exit 2
       ;;
     4|64|66|73)
-      echo "$(date -Is) [$site_id] non-retryable supervisor exit rc=$rc; persistent loop stopped" >> "$log_file"
+      echo "$(date -u '+%Y-%m-%dT%H:%M:%SZ') [$site_id] non-retryable supervisor exit rc=$rc; persistent loop stopped" >> "$log_file"
       exit "$rc"
       ;;
   esac

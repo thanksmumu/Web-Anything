@@ -1,0 +1,1064 @@
+"""Host-side Chromium worker for sandboxed WebAnything agents.
+
+The coupled Builder and Verifier run in a workspace sandbox.  They must not
+launch Chromium directly on macOS, where Chromium's Mach rendezvous bootstrap
+is denied by the nested sandbox.  This module owns Playwright outside that
+sandbox and exposes a short-lived, loopback-only JSON API.
+
+The capability token and browser storage state are runtime inputs.  Neither is
+written below the generated workspace or included in browser evidence.
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import functools
+import hashlib
+import ipaddress
+import json
+import mimetypes
+import os
+import re
+import secrets
+import signal
+import socket
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from dataclasses import dataclass, field
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from typing import Any, Sequence
+
+from .synthetic_replay_acquire import SNAPSHOT_SCRIPT
+
+
+ROUTE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$")
+SENSITIVE_QUERY_RE = re.compile(
+    r"(?:^|[_-])(?:access[_-]?token|auth|code|credential|key|password|secret|session|token)(?:[_-]|$)",
+    re.IGNORECASE,
+)
+SENSITIVE_TEXT_RE = re.compile(
+    r"(?i)(authorization|access[_-]?token|password|secret|session|token)(\s*[:=]\s*)[^\s&;,]+"
+)
+EMAIL_RE = re.compile(r"(?<![\w.+-])[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}(?![\w.-])")
+PHONE_RE = re.compile(r"(?<!\d)(?:\+?\d[\d\s().-]{7,}\d)(?!\d)")
+COMPOUND_SUFFIXES = {"co.uk", "com.cn", "edu.cn", "gc.ca", "gov.cn", "gov.sg"}
+PRIVATE_REGISTRY_SUFFIXES = {
+    "appspot.com", "azurewebsites.net", "cloudfront.net", "firebaseapp.com", "github.io",
+    "herokuapp.com", "netlify.app", "pages.dev", "vercel.app", "web.app",
+}
+ASSET_CONTENT_PREFIXES = ("image/", "font/")
+ASSET_CONTENT_TYPES = {
+    "text/css",
+    "application/font-woff",
+    "application/font-woff2",
+    "application/vnd.ms-fontobject",
+    "application/octet-stream",
+}
+MEDIA_URL_RE = re.compile(
+    r"\.(?:aac|flac|flv|m3u8|m4a|m4s|mp3|mp4|mpd|ogg|ogv|ts|wav|webm)(?:$|[?#])",
+    re.IGNORECASE,
+)
+DANGEROUS_SOURCE_ACTION_RE = re.compile(
+    r"(?:"
+    r"(?:立即(?:付款|支付|下单|购票)"
+    r"|确认(?:付款|支付|下单|购票|退票|退款|取消订单|取消行程)"
+    r"|提交(?:订单|购票|退票|退款)"
+    r"|同意(?:付款|支付|退票|退款|取消订单|取消行程))"
+    r"|(?:pay\s*now|confirm\s*(?:payment|purchase|booking|order|refund|cancell?ation)"
+    r"|submit\s*(?:purchase|booking|order)|cancel\s*(?:booking|order|trip))"
+    r")",
+    re.IGNORECASE,
+)
+
+
+class BrowserWorkerError(RuntimeError):
+    """A fail-closed worker request error."""
+
+
+def _site_domain(hostname: str) -> str:
+    labels = hostname.casefold().strip(".").split(".")
+    if len(labels) <= 2:
+        return ".".join(labels)
+    suffix = ".".join(labels[-2:])
+    if suffix in PRIVATE_REGISTRY_SUFFIXES:
+        return ".".join(labels[-3:])
+    return ".".join(labels[-3:]) if suffix in COMPOUND_SUFFIXES else suffix
+
+
+def _loopback_host(hostname: str) -> bool:
+    value = hostname.casefold().strip("[]")
+    if value == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(value).is_loopback
+    except ValueError:
+        return False
+
+
+def _same_site(left: str, right: str) -> bool:
+    left_host = urllib.parse.urlsplit(left).hostname or ""
+    right_host = urllib.parse.urlsplit(right).hostname or ""
+    return bool(left_host and right_host and _site_domain(left_host) == _site_domain(right_host))
+
+
+def _validate_url(raw: str, *, kind: str, seed_url: str) -> str:
+    parsed = urllib.parse.urlsplit(str(raw or ""))
+    if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+        raise BrowserWorkerError("browser URL must be absolute HTTP(S)")
+    if parsed.username or parsed.password:
+        raise BrowserWorkerError("browser URL must not contain credentials")
+    for key, _value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True):
+        if SENSITIVE_QUERY_RE.search(key):
+            raise BrowserWorkerError("browser URL contains a sensitive query parameter")
+    if kind == "source":
+        if not _same_site(seed_url, raw):
+            raise BrowserWorkerError("source navigation must remain on the authorized site")
+    elif kind == "candidate":
+        if not _loopback_host(parsed.hostname):
+            raise BrowserWorkerError("candidate navigation must remain on loopback")
+    else:
+        raise BrowserWorkerError("session kind must be source or candidate")
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path or "/", parsed.query, ""))
+
+
+def _safe_log_url(raw: str) -> str:
+    try:
+        parsed = urllib.parse.urlsplit(raw)
+        pairs = [(key, "<redacted>") for key, _value in urllib.parse.parse_qsl(parsed.query)]
+        return urllib.parse.urlunsplit(
+            (parsed.scheme, parsed.netloc, parsed.path, urllib.parse.urlencode(pairs), "")
+        )
+    except Exception:
+        return "<invalid-url>"
+
+
+def _safe_navigation_url(raw: str) -> str:
+    try:
+        parsed = urllib.parse.urlsplit(raw)
+        pairs = [
+            (key, "<redacted>" if SENSITIVE_QUERY_RE.search(key) else value)
+            for key, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+        ]
+        return urllib.parse.urlunsplit(
+            (parsed.scheme, parsed.netloc, parsed.path, urllib.parse.urlencode(pairs), "")
+        )
+    except Exception:
+        return "<invalid-url>"
+
+
+def _sanitize_text(value: Any, *, limit: int = 20_000) -> str:
+    text = str(value or "")
+    text = SENSITIVE_TEXT_RE.sub(lambda match: f"{match.group(1)}{match.group(2)}<redacted>", text)
+    text = EMAIL_RE.sub("<redacted-email>", text)
+    text = PHONE_RE.sub("<redacted-phone>", text)
+    return text[:limit]
+
+
+@functools.lru_cache(maxsize=256)
+def _public_host(hostname: str, port: int) -> bool:
+    try:
+        addresses = {
+            item[4][0]
+            for item in socket.getaddrinfo(hostname, port, type=socket.SOCK_STREAM)
+        }
+        return bool(addresses) and all(
+            not (
+                ipaddress.ip_address(address).is_private
+                or ipaddress.ip_address(address).is_loopback
+                or ipaddress.ip_address(address).is_link_local
+                or ipaddress.ip_address(address).is_reserved
+            )
+            for address in addresses
+        )
+    except (OSError, ValueError):
+        return False
+
+
+def _public_asset_url(raw: str) -> bool:
+    try:
+        parsed = urllib.parse.urlsplit(raw)
+        if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+            return False
+        if parsed.username or parsed.password or _loopback_host(parsed.hostname):
+            return False
+        if any(SENSITIVE_QUERY_RE.search(key) for key, _ in urllib.parse.parse_qsl(parsed.query)):
+            return False
+        return _public_host(parsed.hostname, parsed.port or (443 if parsed.scheme == "https" else 80))
+    except ValueError:
+        return False
+
+
+def _media_resource_url(raw: str) -> bool:
+    """Identify audio/video payloads that must never be fetched or persisted."""
+    try:
+        parsed = urllib.parse.urlsplit(raw)
+        return bool(MEDIA_URL_RE.search(parsed.path))
+    except ValueError:
+        return True
+
+
+def _dangerous_source_action(value: Any) -> bool:
+    """Identify controls that can commit an upstream account mutation."""
+    return bool(DANGEROUS_SOURCE_ACTION_RE.search(str(value or "")))
+
+
+def _closed_browser_error(error: BaseException) -> bool:
+    """Return true when Playwright reports a stale browser/context connection."""
+    message = str(error).casefold()
+    return any(
+        marker in message
+        for marker in (
+            "target page, context or browser has been closed",
+            "browser has been closed",
+            "browser context has been closed",
+            "connection closed",
+        )
+    )
+
+
+def _atomic_json(path: Path, value: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    encoded = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=path.parent, prefix=f".{path.name}.", delete=False
+    ) as handle:
+        temporary = Path(handle.name)
+        handle.write(encoded)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(temporary, path)
+
+
+@dataclass
+class BrowserSession:
+    session_id: str
+    kind: str
+    context: Any
+    page: Any
+    owns_context: bool = True
+    owned_pages: list[Any] = field(default_factory=list)
+    console_errors: list[str] = field(default_factory=list)
+    requests: list[dict[str, Any]] = field(default_factory=list)
+    blocked_requests: list[dict[str, Any]] = field(default_factory=list)
+
+
+class BrowserWorker:
+    def __init__(
+        self,
+        *,
+        source_url: str,
+        storage_state: Path,
+        artifact_root: Path,
+        headless: bool = True,
+        cdp_url: str | None = None,
+        allow_source_non_read: bool = False,
+        block_source_network: bool = False,
+        access_log: Path | None = None,
+        stage_label: str = "",
+    ) -> None:
+        self.source_url = _validate_url(source_url, kind="source", seed_url=source_url)
+        self.storage_state = storage_state.expanduser().resolve()
+        self.artifact_root = artifact_root.expanduser().resolve()
+        self.block_source_network = bool(block_source_network)
+        self.access_log = access_log.expanduser().resolve() if access_log else None
+        self.stage_label = str(stage_label or "")
+        if self.access_log is not None:
+            self.access_log.parent.mkdir(parents=True, exist_ok=True)
+        if not self.storage_state.is_file():
+            raise BrowserWorkerError("browser storage state is missing")
+        self.artifact_root.mkdir(parents=True, exist_ok=True)
+        from playwright.sync_api import sync_playwright
+
+        self._playwright = sync_playwright().start()
+        self.cdp_url = str(cdp_url or "").strip()
+        self.allow_source_non_read = bool(allow_source_non_read)
+        if self.allow_source_non_read and not self.cdp_url:
+            raise BrowserWorkerError(
+                "authorized source network requires an explicitly authorized local CDP browser"
+            )
+        self._connected_browser = bool(self.cdp_url)
+        if self._connected_browser:
+            parsed_cdp = urllib.parse.urlsplit(self.cdp_url)
+            if parsed_cdp.scheme not in {"http", "https"} or not parsed_cdp.hostname:
+                raise BrowserWorkerError("CDP URL must be an absolute HTTP(S) URL")
+            if not _loopback_host(parsed_cdp.hostname):
+                raise BrowserWorkerError("CDP browser must be exposed on loopback")
+            if parsed_cdp.username or parsed_cdp.password or parsed_cdp.query or parsed_cdp.fragment:
+                raise BrowserWorkerError("CDP URL must not contain credentials, query, or fragment")
+            self._browser = self._playwright.chromium.connect_over_cdp(self.cdp_url)
+            if not self._browser.contexts:
+                raise BrowserWorkerError("authorized CDP browser has no reusable context")
+            self._source_context = self._browser.contexts[0]
+        else:
+            self._browser = self._playwright.chromium.launch(headless=headless)
+            self._source_context = None
+        self.sessions: dict[str, BrowserSession] = {}
+
+    def _reconnect_cdp(self) -> None:
+        """Refresh a stale CDP connection without serializing browser state."""
+        if not self._connected_browser:
+            raise BrowserWorkerError("CDP reconnection is unavailable for an isolated browser")
+        self._browser = self._playwright.chromium.connect_over_cdp(self.cdp_url)
+        if not self._browser.contexts:
+            raise BrowserWorkerError("authorized CDP browser has no reusable context")
+        self._source_context = self._browser.contexts[0]
+
+    def _create_page(
+        self, *, kind: str, options: dict[str, Any]
+    ) -> tuple[Any, Any, bool]:
+        """Create one page and recover once from a stale long-lived CDP handle."""
+        def create() -> tuple[Any, Any, bool]:
+            if kind == "source" and self._source_context is not None:
+                context = self._source_context
+                return context, context.new_page(), False
+            context = self._browser.new_context(**options)
+            return context, context.new_page(), True
+
+        try:
+            return create()
+        except Exception as error:
+            if not self._connected_browser or not _closed_browser_error(error):
+                raise
+            self._reconnect_cdp()
+            return create()
+
+    def close(self) -> None:
+        for session_id in list(self.sessions):
+            try:
+                self.close_session(session_id)
+            except Exception:
+                self.sessions.pop(session_id, None)
+        try:
+            if not self._connected_browser:
+                self._browser.close()
+        except Exception:
+            pass
+        try:
+            self._playwright.stop()
+        except Exception:
+            pass
+
+    def _record_console(self, session: BrowserSession, message: Any) -> None:
+        if message.type == "error":
+            session.console_errors.append(_sanitize_text(message.text, limit=2_000))
+            del session.console_errors[:-100]
+
+    def _record_response(self, session: BrowserSession, response: Any) -> None:
+        session.requests.append(
+            {
+                "method": response.request.method,
+                "resource_type": response.request.resource_type,
+                "status": response.status,
+                "url": _safe_log_url(response.url),
+            }
+        )
+        del session.requests[:-500]
+
+    def _attach_page(self, session: BrowserSession, page: Any) -> None:
+        page.on("console", lambda message: self._record_console(session, message))
+        page.on("response", lambda response: self._record_response(session, response))
+        page.route("**/*", lambda route, request: self._route(session, route, request))
+
+    def _route(self, session: BrowserSession, route: Any, request: Any) -> None:
+        method = request.method.upper()
+        allowed = True
+        reason = ""
+        if session.kind == "source":
+            if method not in {"GET", "HEAD", "OPTIONS"} and not self.allow_source_non_read:
+                allowed, reason = False, "source_non_read_request"
+            elif request.resource_type == "media" or _media_resource_url(request.url):
+                allowed, reason = False, "source_media_blocked"
+            elif request.resource_type == "document":
+                if not _same_site(self.source_url, request.url):
+                    allowed, reason = False, "source_cross_site_document"
+                elif any(
+                    SENSITIVE_QUERY_RE.search(key)
+                    for key, _value in urllib.parse.parse_qsl(
+                        urllib.parse.urlsplit(request.url).query, keep_blank_values=True
+                    )
+                ):
+                    allowed, reason = False, "source_sensitive_query"
+        else:
+            parsed = urllib.parse.urlsplit(request.url)
+            if not parsed.hostname or not _loopback_host(parsed.hostname):
+                allowed, reason = False, "candidate_external_request"
+        if allowed:
+            route.continue_()
+            return
+        session.blocked_requests.append(
+            {"method": method, "resource_type": request.resource_type, "url": _safe_log_url(request.url), "reason": reason}
+        )
+        del session.blocked_requests[:-200]
+        route.abort("blockedbyclient")
+
+    def _log_access(self, **record: Any) -> None:
+        if self.access_log is None:
+            return
+        entry = {"ts": time.time(), "stage": self.stage_label, **record}
+        try:
+            with self.access_log.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n")
+                handle.flush()
+        except OSError:
+            pass
+
+    def open_session(self, *, kind: str, url: str, width: int = 1920, height: int = 992) -> dict[str, Any]:
+        if kind == "source" and self.block_source_network:
+            self._log_access(method="open", kind=kind, url=_safe_log_url(url), allowed=False, reason="source_network_disabled_in_offline_arm")
+            raise BrowserWorkerError("source_network_disabled_in_offline_arm")
+        target = _validate_url(url, kind=kind, seed_url=self.source_url)
+        if width < 320 or height < 240 or width > 3840 or height > 2160:
+            raise BrowserWorkerError("viewport is outside the supported range")
+        options: dict[str, Any] = {
+            "viewport": {"width": width, "height": height},
+            "service_workers": "block",
+            "accept_downloads": False,
+            "user_agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
+            ),
+        }
+        if kind == "source" and self._source_context is None:
+            options["storage_state"] = str(self.storage_state)
+        # A CDP-backed source page is created inside the user's explicitly
+        # authorized local browser context. Cookies remain inside Chrome; the
+        # worker never serializes or returns them to the agent. A stale CDP
+        # handle is reconnected once before surfacing an infrastructure error.
+        context, page, owns_context = self._create_page(kind=kind, options=options)
+        if not owns_context:
+            page.set_viewport_size({"width": width, "height": height})
+        session_id = secrets.token_hex(12)
+        session = BrowserSession(
+            session_id=session_id, kind=kind, context=context, page=page,
+            owns_context=owns_context, owned_pages=[page],
+        )
+        self.sessions[session_id] = session
+        self._attach_page(session, page)
+        if owns_context:
+            context.on("page", lambda opened_page: self._attach_page(session, opened_page))
+        try:
+            page.goto(target, wait_until="domcontentloaded", timeout=60_000)
+            page.wait_for_timeout(500)
+        except Exception:
+            if owns_context:
+                context.close()
+            else:
+                page.close()
+            self.sessions.pop(session_id, None)
+            raise
+        state = self._page_state(session)
+        self._log_access(method="open", kind=kind, url=state["url"], allowed=True, session_id=session_id)
+        return state
+
+    def _session(self, session_id: str) -> BrowserSession:
+        try:
+            return self.sessions[session_id]
+        except KeyError as exc:
+            raise BrowserWorkerError("unknown browser session") from exc
+
+    def _page_state(self, session: BrowserSession) -> dict[str, Any]:
+        return {
+            "session_id": session.session_id,
+            "kind": session.kind,
+            "title": _sanitize_text(session.page.title(), limit=500),
+            "url": _safe_navigation_url(session.page.url),
+        }
+
+    def goto(self, session_id: str, url: str) -> dict[str, Any]:
+        session = self._session(session_id)
+        if session.kind == "source" and self.block_source_network:
+            self._log_access(method="goto", kind=session.kind, url=_safe_log_url(url), allowed=False, reason="source_network_disabled_in_offline_arm")
+            raise BrowserWorkerError("source_network_disabled_in_offline_arm")
+        target = _validate_url(url, kind=session.kind, seed_url=self.source_url)
+        session.page.goto(target, wait_until="domcontentloaded", timeout=60_000)
+        session.page.wait_for_timeout(500)
+        state = self._page_state(session)
+        self._log_access(method="goto", kind=session.kind, url=state["url"], allowed=True, session_id=session_id)
+        return state
+
+    def snapshot(self, session_id: str, *, max_actions: int = 200) -> dict[str, Any]:
+        session = self._session(session_id)
+        if max_actions < 1 or max_actions > 500:
+            raise BrowserWorkerError("max_actions must be between 1 and 500")
+        payload = session.page.evaluate(
+            r"""({maxActions}) => {
+              const visible = node => {
+                const style = getComputedStyle(node); const rect = node.getBoundingClientRect();
+                return style.display !== 'none' && style.visibility !== 'hidden'
+                  && Number.parseFloat(style.opacity || '1') > 0.01
+                  && rect.width > 1 && rect.height > 1 && rect.bottom > 0 && rect.right > 0
+                  && rect.top < innerHeight && rect.left < innerWidth;
+              };
+              const selector = ['a[href]','button','input:not([type=hidden])','select','textarea','summary',
+                '[role=button]','[role=link]','[role=checkbox]','[role=radio]','[role=tab]',
+                '[role=menuitem]','[contenteditable=true]','[tabindex]:not([tabindex="-1"])'].join(',');
+              const actions = []; let serial = 0;
+              const used = new Set([...document.querySelectorAll('[data-webanything-worker-id]')]
+                .map(node => node.getAttribute('data-webanything-worker-id')).filter(Boolean));
+              for (const node of document.querySelectorAll(selector)) {
+                if (!visible(node) || actions.length >= maxActions) continue;
+                let id = node.getAttribute('data-webanything-worker-id');
+                if (!id) {
+                  do { id = `control_${++serial}`; } while (used.has(id));
+                  used.add(id); node.setAttribute('data-webanything-worker-id', id);
+                }
+                const rect = node.getBoundingClientRect();
+                actions.push({
+                  selector: `[data-webanything-worker-id="${id}"]`,
+                  tag: node.tagName.toLowerCase(), role: node.getAttribute('role'),
+                  type: node.getAttribute('type'),
+                  label: String(node.getAttribute('aria-label') || node.getAttribute('title')
+                    || node.textContent || node.getAttribute('placeholder') || node.tagName)
+                    .replace(/\s+/g, ' ').trim().slice(0, 200),
+                  href: node.href || null,
+                  rect: {x: Math.round(rect.x), y: Math.round(rect.y),
+                    width: Math.round(rect.width), height: Math.round(rect.height)}
+                });
+              }
+              return {title: document.title || '', url: location.href,
+                body_text: document.body ? document.body.innerText : '', actions,
+                viewport: {width: innerWidth, height: innerHeight},
+                scroll: {x: scrollX, y: scrollY, height: document.documentElement.scrollHeight}};
+            }""",
+            {"maxActions": max_actions},
+        )
+        payload["title"] = _sanitize_text(payload.get("title"), limit=500)
+        payload["url"] = _safe_navigation_url(str(payload.get("url") or ""))
+        payload["body_text"] = _sanitize_text(payload.get("body_text"))
+        for action in payload.get("actions") or []:
+            action["label"] = _sanitize_text(action.get("label"), limit=200)
+            if action.get("href"):
+                action["href"] = _safe_navigation_url(str(action["href"]))
+        payload.update(
+            {
+                "session_id": session_id,
+                "console_errors": session.console_errors[-20:],
+                "blocked_requests": session.blocked_requests[-20:],
+            }
+        )
+        self._log_access(method="snapshot", kind=session.kind, url=payload.get("url"), allowed=True, session_id=session_id, action_count=len(payload.get("actions") or []))
+        return payload
+
+    def ask(
+        self,
+        session_id: str,
+        *,
+        question: str,
+        max_actions: int = 200,
+        max_matches: int = 30,
+    ) -> dict[str, Any]:
+        """Return a persisted, source-grounded evidence pack for one Builder question.
+
+        The worker does not invent an answer. It ranks visible text and controls
+        from the live page so the Builder can decide which bounded browser action
+        to take next, then ask again or capture the resulting state.
+        """
+        question = _sanitize_text(question, limit=2_000).strip()
+        if not question:
+            raise BrowserWorkerError("question must not be empty")
+        if max_matches < 1 or max_matches > 100:
+            raise BrowserWorkerError("max_matches must be between 1 and 100")
+        snapshot = self.snapshot(session_id, max_actions=max_actions)
+        terms = {
+            token.casefold()
+            for token in re.findall(r"[A-Za-z0-9_\-]{2,}", question)
+        }
+        for chunk in re.findall(r"[\u3400-\u9fff]{1,24}", question):
+            terms.add(chunk)
+            terms.update(chunk[index:index + 2] for index in range(max(0, len(chunk) - 1)))
+            terms.update(chunk)
+
+        def rank(value: Any) -> int:
+            lowered = str(value or "").casefold()
+            return sum(1 for term in terms if term in lowered)
+
+        lines = [line.strip() for line in str(snapshot.get("body_text") or "").splitlines() if line.strip()]
+        ranked_lines = sorted(
+            enumerate(lines), key=lambda item: (rank(item[1]), -item[0]), reverse=True
+        )
+        relevant_text = [
+            _sanitize_text(line, limit=500)
+            for _index, line in ranked_lines
+            if rank(line) > 0
+        ][:max_matches]
+        actions = list(snapshot.get("actions") or [])
+        relevant_actions = sorted(
+            actions, key=lambda action: rank(f"{action.get('label', '')} {action.get('href', '')}"),
+            reverse=True,
+        )
+        if terms:
+            matched_actions = [
+                action for action in relevant_actions
+                if rank(f"{action.get('label', '')} {action.get('href', '')}") > 0
+            ]
+        else:
+            matched_actions = []
+        if not relevant_text:
+            relevant_text = [_sanitize_text(line, limit=500) for line in lines[:max_matches]]
+        if not matched_actions:
+            matched_actions = relevant_actions[:max_matches]
+
+        session = self._session(session_id)
+        question_id = hashlib.sha256(
+            f"{time.time_ns()}:{question}".encode("utf-8")
+        ).hexdigest()[:16]
+        directory = self.artifact_root / session_id / "questions"
+        directory.mkdir(parents=True, exist_ok=True)
+        screenshot_path = directory / f"{question_id}.png"
+        session.page.screenshot(path=str(screenshot_path), full_page=False)
+        result = {
+            "schema_version": 1,
+            "session_id": session_id,
+            "question_id": question_id,
+            "question": question,
+            "page": {
+                "title": snapshot.get("title"), "url": snapshot.get("url"),
+                "viewport": snapshot.get("viewport"), "scroll": snapshot.get("scroll"),
+            },
+            "relevant_text": relevant_text,
+            "relevant_actions": matched_actions[:max_matches],
+            "screenshot_path": str(screenshot_path),
+            "grounding": "live_browser_observation",
+            "login_state_source": (
+                "authorized_local_browser" if not session.owns_context else "provided_storage_state"
+            ),
+        }
+        evidence_path = directory / f"{question_id}.json"
+        _atomic_json(evidence_path, result)
+        result["evidence_path"] = str(evidence_path)
+        return result
+
+    def action(
+        self,
+        session_id: str,
+        *,
+        action: str,
+        selector: str,
+        value: Any = None,
+    ) -> dict[str, Any]:
+        session = self._session(session_id)
+        if action == "scroll":
+            pixels = int(value)
+            if abs(pixels) > 10_000:
+                raise BrowserWorkerError("scroll distance is too large")
+            session.page.mouse.wheel(0, pixels)
+            session.page.wait_for_timeout(400)
+            return self._page_state(session)
+        if action == "back":
+            session.page.go_back(wait_until="domcontentloaded", timeout=30_000)
+            return self._page_state(session)
+        if action == "reload":
+            session.page.reload(wait_until="domcontentloaded", timeout=30_000)
+            return self._page_state(session)
+        if not selector or len(selector) > 500:
+            raise BrowserWorkerError("selector is invalid")
+        locator = session.page.locator(selector)
+        if locator.count() != 1:
+            raise BrowserWorkerError("selector must resolve to exactly one element")
+        if session.kind == "source" and self.allow_source_non_read and action in {"click", "press"}:
+            action_text = locator.evaluate(
+                """node => [node.innerText, node.textContent, node.value,
+                  node.getAttribute('aria-label'), node.getAttribute('title'),
+                  node.closest('button')?.innerText, node.closest('form')?.innerText]
+                  .filter(Boolean).join(' ')"""
+            )
+            if _dangerous_source_action(action_text):
+                raise BrowserWorkerError(
+                    "final upstream purchase, payment, cancellation, or refund action is blocked"
+                )
+        pages_before = set(session.context.pages)
+        if action == "click":
+            locator.click(timeout=15_000)
+        elif action == "hover":
+            locator.hover(timeout=15_000)
+        elif action == "fill":
+            locator.fill(str(value or ""), timeout=15_000)
+        elif action == "press":
+            locator.press(str(value or ""), timeout=15_000)
+        elif action == "select":
+            locator.select_option(str(value or ""), timeout=15_000)
+        elif action == "check":
+            locator.set_checked(bool(value), timeout=15_000)
+        else:
+            raise BrowserWorkerError("unsupported browser action")
+        session.page.wait_for_timeout(500)
+        new_pages = [page for page in session.context.pages if page not in pages_before]
+        if new_pages:
+            session.page = new_pages[-1]
+            session.owned_pages.extend(page for page in new_pages if page not in session.owned_pages)
+            if not session.owns_context:
+                for opened_page in new_pages:
+                    self._attach_page(session, opened_page)
+            try:
+                session.page.wait_for_load_state("domcontentloaded", timeout=30_000)
+            except Exception:
+                pass
+        state = self._page_state(session)
+        self._log_access(method=f"action:{action}", kind=session.kind, url=state["url"], allowed=True, session_id=session_id, selector=selector[:120])
+        return state
+
+    def screenshot(self, session_id: str, *, name: str, full_page: bool = False) -> dict[str, Any]:
+        session = self._session(session_id)
+        if not NAME_RE.fullmatch(name):
+            raise BrowserWorkerError("screenshot name is invalid")
+        directory = self.artifact_root / session_id
+        directory.mkdir(parents=True, exist_ok=True)
+        target = directory / f"{name}.png"
+        serial = 2
+        while target.exists():
+            target = directory / f"{name}-{serial}.png"
+            serial += 1
+        session.page.screenshot(path=str(target), full_page=bool(full_page))
+        return {
+            "session_id": session_id,
+            "path": str(target),
+            "sha256": hashlib.sha256(target.read_bytes()).hexdigest(),
+            "bytes": target.stat().st_size,
+        }
+
+    def _asset_urls(self, session: BrowserSession, snapshot: dict[str, Any]) -> list[str]:
+        urls = session.page.evaluate(
+            """() => {
+              const values = new Set(performance.getEntriesByType('resource').map(item => item.name));
+              for (const node of document.querySelectorAll('img[src],source[src],link[href],video[src],video[poster]')) {
+                for (const name of ['src','href','poster']) {
+                  const raw = node.getAttribute(name); if (!raw) continue;
+                  try { values.add(new URL(raw, location.href).href); } catch (_) {}
+                }
+              }
+              return [...values];
+            }"""
+        )
+        urls.extend(snapshot.get("background_assets") or [])
+        return list(dict.fromkeys(str(item) for item in urls if isinstance(item, str)))
+
+    def _download_asset(self, url: str, directory: Path, *, max_bytes: int) -> dict[str, Any] | None:
+        if _media_resource_url(url) or not _public_asset_url(url):
+            return None
+        request = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (compatible; WebAnythingCapture/1.0)",
+                "Accept": "text/css,image/*,font/*,video/*;q=0.8,*/*;q=0.1",
+            },
+        )
+        try:
+            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            with opener.open(request, timeout=5) as response:
+                content_type = (response.headers.get_content_type() or "application/octet-stream").casefold()
+                if not (
+                    content_type.startswith(ASSET_CONTENT_PREFIXES)
+                    or content_type in ASSET_CONTENT_TYPES
+                ):
+                    return None
+                if content_type.startswith(("audio/", "video/")):
+                    return None
+                data = response.read(max_bytes + 1)
+        except (OSError, urllib.error.URLError, ValueError):
+            return None
+        if not data or len(data) > max_bytes:
+            return None
+        suffix = mimetypes.guess_extension(content_type) or Path(urllib.parse.urlsplit(url).path).suffix
+        if not re.fullmatch(r"\.[A-Za-z0-9]{1,8}", suffix or ""):
+            suffix = ".bin"
+        name = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24] + suffix.casefold()
+        target = directory / name
+        target.write_bytes(data)
+        return {
+            "url": url,
+            "path": str(target.resolve()),
+            "contentType": content_type,
+            "kind": (
+                "stylesheet" if content_type == "text/css" else
+                "image" if content_type.startswith("image/") else
+                "font" if content_type.startswith("font/") or "font" in content_type else
+                "other"
+            ),
+            "bytes": len(data),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+
+    def capture(
+        self,
+        session_id: str,
+        *,
+        route_id: str,
+        max_actions: int = 200,
+        max_assets: int = 250,
+        max_asset_bytes: int = 8_000_000,
+    ) -> dict[str, Any]:
+        session = self._session(session_id)
+        if session.kind != "source":
+            raise BrowserWorkerError("only source sessions can produce authorized capture bundles")
+        if not ROUTE_ID_RE.fullmatch(route_id):
+            raise BrowserWorkerError("route_id is invalid")
+        route_dir = self.artifact_root / "authorized-browser-export" / "routes"
+        asset_dir = self.artifact_root / "authorized-browser-export" / "assets" / route_id
+        route_dir.mkdir(parents=True, exist_ok=True)
+        asset_dir.mkdir(parents=True, exist_ok=True)
+        snapshot = session.page.evaluate(
+            SNAPSHOT_SCRIPT,
+            {"routeId": route_id, "maxActions": max_actions, "privateSelectors": []},
+        )
+        captured_source_url = _validate_url(
+            session.page.url, kind="source", seed_url=self.source_url
+        )
+        snapshot.update(
+            {
+                "source_url": captured_source_url,
+                "title": session.page.title(),
+                "captured_at_epoch": time.time(),
+                "source_auth_persisted": False,
+            }
+        )
+        screenshot_path = route_dir / f"{route_id}.source-visible.png"
+        session.page.screenshot(path=str(screenshot_path), full_page=False)
+        assets: list[dict[str, Any]] = []
+        asset_urls = self._asset_urls(session, snapshot)[:max_assets]
+        with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, max(1, len(asset_urls)))) as pool:
+            futures = [
+                pool.submit(self._download_asset, url, asset_dir, max_bytes=max_asset_bytes)
+                for url in asset_urls
+            ]
+            for future in futures:
+                record = future.result()
+                if record is not None:
+                    assets.append(record)
+        assets.sort(key=lambda item: item["url"])
+        snapshot_path = route_dir / f"{route_id}.json"
+        bundle_path = route_dir / f"{route_id}.assets.json"
+        _atomic_json(snapshot_path, snapshot)
+        _atomic_json(bundle_path, {"schema_version": 1, "assets": assets})
+        self._log_access(
+            method="capture",
+            kind=session.kind,
+            url=_safe_navigation_url(captured_source_url),
+            allowed=True,
+            session_id=session_id,
+            route_id=route_id,
+            asset_count=len(assets),
+            action_count=len(snapshot.get("actions") or []),
+            screenshot_path=str(screenshot_path),
+        )
+        return {
+            "session_id": session_id,
+            "route_id": route_id,
+            "snapshot_path": str(snapshot_path),
+            "screenshot_path": str(screenshot_path),
+            "asset_bundle_path": str(bundle_path),
+            "asset_count": len(assets),
+            "action_count": len(snapshot.get("actions") or []),
+            "source_auth_persisted": False,
+        }
+
+    def logs(self, session_id: str) -> dict[str, Any]:
+        session = self._session(session_id)
+        return {
+            "session_id": session_id,
+            "console_errors": session.console_errors,
+            "requests": session.requests,
+            "blocked_requests": session.blocked_requests,
+        }
+
+    def close_session(self, session_id: str) -> dict[str, Any]:
+        session = self._session(session_id)
+        if session.owns_context:
+            session.context.close()
+        else:
+            for page in reversed(session.owned_pages):
+                try:
+                    page.close()
+                except Exception:
+                    pass
+        self.sessions.pop(session_id, None)
+        return {"session_id": session_id, "closed": True}
+
+
+class WorkerHTTPServer(HTTPServer):
+    worker: BrowserWorker
+    token: str
+
+
+class WorkerHandler(BaseHTTPRequestHandler):
+    server: WorkerHTTPServer
+
+    def log_message(self, _format: str, *_args: Any) -> None:
+        return
+
+    def _send(self, status: int, value: Any) -> None:
+        encoded = json.dumps(value, ensure_ascii=False, sort_keys=True).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(encoded)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(encoded)
+
+    def _authorized(self) -> bool:
+        return secrets.compare_digest(
+            self.headers.get("Authorization", ""), f"Bearer {self.server.token}"
+        )
+
+    def do_GET(self) -> None:  # noqa: N802
+        if self.path == "/health":
+            self._send(200, {"status": "ok", "sessions": len(self.server.worker.sessions)})
+            return
+        if not self._authorized():
+            self._send(401, {"error": "unauthorized"})
+            return
+        self._send(404, {"error": "not_found"})
+
+    def do_POST(self) -> None:  # noqa: N802
+        if not self._authorized():
+            self._send(401, {"error": "unauthorized"})
+            return
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 0 or length > 1_000_000:
+                raise BrowserWorkerError("request body is too large")
+            body = json.loads(self.rfile.read(length) or b"{}")
+            if not isinstance(body, dict):
+                raise BrowserWorkerError("request body must be a JSON object")
+            worker = self.server.worker
+            if self.path == "/v1/open":
+                result = worker.open_session(
+                    kind=str(body.get("kind") or ""), url=str(body.get("url") or ""),
+                    width=int(body.get("width") or 1920), height=int(body.get("height") or 992),
+                )
+            elif self.path == "/v1/goto":
+                result = worker.goto(str(body.get("session_id") or ""), str(body.get("url") or ""))
+            elif self.path == "/v1/snapshot":
+                result = worker.snapshot(
+                    str(body.get("session_id") or ""), max_actions=int(body.get("max_actions") or 200)
+                )
+            elif self.path == "/v1/ask":
+                result = worker.ask(
+                    str(body.get("session_id") or ""),
+                    question=str(body.get("question") or ""),
+                    max_actions=int(body.get("max_actions") or 200),
+                    max_matches=int(body.get("max_matches") or 30),
+                )
+            elif self.path == "/v1/action":
+                result = worker.action(
+                    str(body.get("session_id") or ""), action=str(body.get("action") or ""),
+                    selector=str(body.get("selector") or ""), value=body.get("value"),
+                )
+            elif self.path == "/v1/screenshot":
+                result = worker.screenshot(
+                    str(body.get("session_id") or ""), name=str(body.get("name") or ""),
+                    full_page=bool(body.get("full_page")),
+                )
+            elif self.path == "/v1/capture":
+                result = worker.capture(
+                    str(body.get("session_id") or ""), route_id=str(body.get("route_id") or ""),
+                    max_actions=int(body.get("max_actions") or 200),
+                    max_assets=int(body.get("max_assets") or 250),
+                    max_asset_bytes=int(body.get("max_asset_bytes") or 8_000_000),
+                )
+            elif self.path == "/v1/logs":
+                result = worker.logs(str(body.get("session_id") or ""))
+            elif self.path == "/v1/close":
+                result = worker.close_session(str(body.get("session_id") or ""))
+            else:
+                self._send(404, {"error": "not_found"})
+                return
+            self._send(200, result)
+        except (BrowserWorkerError, ValueError, TypeError) as exc:
+            self._send(400, {"error": str(exc)})
+        except Exception as exc:  # Playwright errors are returned without a traceback or secret state.
+            self._send(500, {"error": _sanitize_text(exc, limit=2_000)})
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Run the loopback WebAnything browser worker")
+    parser.add_argument("--source-url", required=True)
+    parser.add_argument("--storage-state", required=True)
+    parser.add_argument("--artifact-root", required=True)
+    parser.add_argument("--ready-file", required=True)
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--visible", action="store_true")
+    parser.add_argument(
+        "--cdp-url",
+        help="Loopback CDP endpoint for an explicitly authorized local Chrome session",
+    )
+    parser.add_argument(
+        "--allow-source-non-read",
+        action="store_true",
+        help=(
+            "Allow non-GET source requests in an explicitly authorized CDP session; final "
+            "purchase, payment, cancellation, and refund controls remain blocked"
+        ),
+    )
+    parser.add_argument(
+        "--block-source-network",
+        action="store_true",
+        help="Hard-reject all source sessions/navigations for offline ablation arms",
+    )
+    parser.add_argument("--access-log", help="Append structured JSONL browser access audit records")
+    parser.add_argument("--stage-label", default="", help="Stage identifier recorded in access log")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.host not in {"127.0.0.1", "::1", "localhost"}:
+        raise SystemExit("browser worker must bind to loopback")
+    ready_file = Path(args.ready_file).expanduser().resolve()
+    ready_file.parent.mkdir(parents=True, exist_ok=True)
+    worker = BrowserWorker(
+        source_url=args.source_url,
+        storage_state=Path(args.storage_state),
+        artifact_root=Path(args.artifact_root),
+        headless=not args.visible,
+        cdp_url=args.cdp_url,
+        allow_source_non_read=args.allow_source_non_read,
+        block_source_network=args.block_source_network,
+        access_log=Path(args.access_log) if args.access_log else None,
+        stage_label=args.stage_label,
+    )
+    token = secrets.token_urlsafe(32)
+    server = WorkerHTTPServer((args.host, args.port), WorkerHandler)
+    server.worker = worker
+    server.token = token
+    host, port = server.server_address[:2]
+    _atomic_json(
+        ready_file,
+        {
+            "schema_version": 1,
+            "url": f"http://{host}:{port}",
+            "token": token,
+            "pid": os.getpid(),
+            "storage_state_persisted": False,
+            "browser_session_mode": (
+                "authorized_local_browser" if args.cdp_url else "isolated_playwright"
+            ),
+        },
+    )
+    ready_file.chmod(0o600)
+    previous_term = signal.getsignal(signal.SIGTERM)
+
+    def stop_worker(_signum: int, _frame: Any) -> None:
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, stop_worker)
+    try:
+        server.serve_forever(poll_interval=0.2)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        signal.signal(signal.SIGTERM, previous_term)
+        server.server_close()
+        worker.close()
+        ready_file.unlink(missing_ok=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

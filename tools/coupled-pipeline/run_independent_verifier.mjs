@@ -23,6 +23,7 @@ function parseArgs(argv) {
     siteId: "",
     storageState: "",
     taskRequest: "",
+    allowFrozenSourceEvidence: false,
     model: "gpt-5.6-sol",
     reasoningEffort: "xhigh",
     timeoutMinutes: 90,
@@ -44,6 +45,7 @@ function parseArgs(argv) {
     else if (value === "--model") args.model = next();
     else if (value === "--reasoning-effort") args.reasoningEffort = next();
     else if (value === "--timeout-minutes") args.timeoutMinutes = Number(next());
+    else if (value === "--allow-frozen-source-evidence") args.allowFrozenSourceEvidence = true;
     else throw new Error(`unknown option: ${value}`);
   }
   return args;
@@ -55,6 +57,8 @@ function safeEnvironment(codexHome) {
     "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY", "http_proxy", "https_proxy",
     "SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE",
     "PYTHONPATH", "PLAYWRIGHT_BROWSERS_PATH", "WEBHARBOR_CHROMIUM_EXECUTABLE",
+    "WEBANYTHING_BROWSER_BACKEND", "WEBANYTHING_BROWSER_WORKER_URL",
+    "WEBANYTHING_BROWSER_WORKER_TOKEN",
   ];
   const env = Object.fromEntries(
     allowed.flatMap((name) => process.env[name] ? [[name, process.env[name]]] : []),
@@ -93,10 +97,15 @@ async function taskContractPreflight(args) {
 }
 
 function buildPrompt(args, candidateRoot, before, taskRequest, previousOutput) {
+  const workerEnabled = args.browserBackend === "local-worker";
+  const workerClient = `python3 -B ${JSON.stringify(path.join(args.workspace, "scripts", "browser_worker_client.py"))}`;
+  const realBrowser = workerEnabled
+    ? "real Chromium interactions through the external browser worker"
+    : "real Playwright interactions";
   const requiredGates = taskRequest ? `
 1. Validate the Builder report and task contract against official source evidence. Inventory the
    routes and controls on the observed path from the entry URL to the terminal task state.
-2. Replay every contracted step in order through real Playwright interactions, including the
+2. Replay every contracted step in order through ${realBrowser}, including the
    entry-page discovery controls and terminal assertion. Test stateful behavior where used.
 3. Produce control -> click -> destination/state coverage for that path. Unrelated navigation
    outside the task contract is outside this run; document visible limitations without treating
@@ -114,10 +123,12 @@ function buildPrompt(args, candidateRoot, before, taskRequest, previousOutput) {
 1. Independently inventory the public same-origin route families and visible first-order controls
    reachable from the source entry. Compare them with the Builder report; fail an unexplained
    missing in-scope route or control. Document auth-gated and unbounded families precisely.
-2. Run real Playwright clicks for navigation, search/forms, menus/tabs/modals/filters, and every
+2. Run ${realBrowser} for navigation, search/forms, menus/tabs/modals/filters, and every
    site-relevant stateful workflow required by the Builder contract. When an account entry exists,
-   test fictional local login success/failure, logout/protected state, account-scoped mutations,
-   refresh persistence, negative mutation behavior, and reset; never require an upstream mutation.
+   test the source-observed authentication boundary, signed-in/signed-out presentation where evidence
+   exists, logout/protected state, account-scoped mutations, refresh persistence, negative mutation
+   behavior, and reset; never require an upstream mutation. A hidden deterministic local account
+   fixture is allowed, but an invented SIM-USER form or custom demo-login ceremony is a fidelity failure.
 3. Produce machine-readable control -> click -> destination/state assertion coverage. A visible dead
    control, placeholder link, generic leave-site notice, untested contracted control, or assertion
    without executed browser evidence is a failure.
@@ -144,6 +155,31 @@ Task contract and output:
 - Include gates.task_workflow.status in verifier-result.json. Fail this gate when the
   source task path is incomplete, any local step is unexecuted, or the terminal state differs.
 ` : "";
+  const sourceBoundary = workerEnabled ? `
+Source and candidate browser boundary:
+- Chromium is owned by a dedicated host-side worker outside this verifier sandbox. Never launch
+  Playwright, Chromium, Chrome, Selenium, or another browser process yourself.
+- Use only this client command for source comparison and candidate replay:
+  ${workerClient}
+- Open the official source with \`--kind source\` and local application URLs with
+  \`--kind candidate\`. Use snapshot, ask, click/hover/fill/press/select/check, scroll, back/reload,
+  screenshot, capture, logs, and close; run the client or subcommand --help when needed.
+- If evidence is ambiguous or a required state is missing, ask the worker a concrete question and
+  use its persisted live-page evidence pack. Repeat after state changes; never infer a pass from
+  an absent observation.
+- Source sessions may reuse an explicitly authorized local browser login, but credentials remain
+  inside that browser. Never request, inspect, print, or persist cookies or account secrets.
+- Never download or persist video/audio files, streams, segments, or manifests. Verify media pages
+  from metadata, thumbnails, DOM, and screenshots; the worker blocks source media requests.
+- The worker rejects source writes and cross-site document navigation, blocks candidate external
+  traffic, and writes screenshots/captures under the existing evidence directory.
+- Never inspect, print, copy, or persist the injected worker token.
+` : `
+Source session boundary:
+- You may use Playwright with the supplied storage state at ${args.storageState} for read-only
+  comparison with the canonical official source. It may be anonymous or user-authorized.
+- Never open, print, parse, copy, transform, or persist the storage-state contents.
+`;
   return `You are the independent final Verifier for one source-grounded WebHarbor candidate.
 
 ${previousOutput ? `This is a checkpoint continuation. Previous evidence is under ${previousOutput}.
@@ -161,6 +197,36 @@ preflight-reset.json. It will compare the frozen tree, including runtime SQLite,
 exit using ${before.algorithm}. Stop temporary servers and browsers, reset one last time, and
 report any reset or integrity failure. Never waive a mismatch.
 
+Strict source-comparison policy:
+- Judge the candidate against the canonical source in equivalent routes, viewport, scroll position,
+  interaction state, and authentication boundary. Compare persisted source and candidate screenshots,
+  DOM/control inventory, geometry, computed style, official assets, and executed workflows; do not rely
+  on the Builder's description of its own fidelity.
+- The fact that the candidate is a mock, simulation, training environment, deterministic fixture, or
+  local-only service is never a reason to waive a source-visible difference. Simulation is permitted
+  only for backend data and destructive/account mutations that cannot be exercised safely upstream.
+  It does not excuse missing or substituted branding, logos, icons, images, layout, typography, spacing,
+  responsive behavior, controls, navigation states, validation, loading/empty/error states, or workflow
+  depth that the source evidence supports.
+- Treat placeholder text or glyph logos, generic approximations, unused captured official assets,
+  simplified route shells, excessive blank space, clipping, overflow, materially different density,
+  and source controls collapsed into generic local controls as fidelity failures. A prominent disclaimer
+  cannot compensate for these gaps.
+- Treat invented visible authentication UX as a fidelity failure. The candidate may use deterministic
+  local account state internally, but its login boundary and signed-in presentation must match persisted
+  source evidence. Do not pass a custom SIM-USER identity field, a fake credential form, a demo-login
+  page, or copied private source account data merely because it makes local workflows convenient.
+- Disclosure must be proportionate and visually subordinate. Repeated "simulation", "fictional data",
+  "not official", or safety copy across the homepage and every workflow step is a material source-visible
+  mismatch when the source does not show it. Accept at most one subtle global environment badge or footer
+  notice plus documentation, provided it does not change source layout, labels, density, or task flow.
+- For every material mismatch, write a concrete repair-package failure containing the source route and
+  state, candidate route and state, expected source-observed behavior/geometry/asset, actual candidate
+  behavior/geometry/asset, severity, and persisted evidence paths. Do not soften, rationalize, average
+  away, or relabel a material mismatch as an acceptable simulation choice.
+- A pass requires affirmative source-grounded evidence for each applicable gate. Missing, ambiguous,
+  inaccessible, or unexecuted evidence is unknown or failed as appropriate, never an inferred pass.
+
 Inputs:
 - Official source: ${args.sourceUrl}
 - Site ID: ${args.siteId}
@@ -170,10 +236,7 @@ Inputs:
 - Write verifier artifacts only under: ${args.output}
 ${taskGate}
 
-Source session boundary:
-- You may use Playwright with the supplied storage state at ${args.storageState} for read-only
-  comparison with the canonical official source. It may be anonymous or user-authorized.
-- Never open, print, parse, copy, transform, or persist the storage-state contents.
+${sourceBoundary}
 - Never perform an upstream write, login submission, CAPTCHA/MFA bypass, posting, liking, editing,
   purchase, follow, or other real-account mutation.
 - Cloudflare/challenge/403/empty-shell responses are source restrictions, not visual evidence.
@@ -202,6 +265,14 @@ passed only when every independent gate is green; do not deploy or edit the cand
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
+  args.browserBackend = process.env.WEBANYTHING_BROWSER_BACKEND || "direct";
+  if (!["local-worker", "direct"].includes(args.browserBackend)) {
+    throw new Error("WEBANYTHING_BROWSER_BACKEND must be local-worker or direct");
+  }
+  if (args.browserBackend === "local-worker" &&
+      (!process.env.WEBANYTHING_BROWSER_WORKER_URL || !process.env.WEBANYTHING_BROWSER_WORKER_TOKEN)) {
+    throw new Error("local browser worker is not configured");
+  }
   for (const key of ["workspace", "output", "builderOutput", "sourceUrl", "siteId", "storageState"]) {
     if (!args[key]) throw new Error(`missing required argument: ${key}`);
   }
@@ -267,6 +338,7 @@ async function main() {
     site_id: args.siteId, model: args.model, reasoning_effort: args.reasoningEffort,
     task_request: taskRequest, candidate_sha256: before.sha256,
     builder_output: args.builderOutput, provider_url: baseUrl,
+    browser_backend: args.browserBackend,
     builder_report_sha256: createHash("sha256").update(builderReport).digest("hex"),
     task_contract_sha256: createHash("sha256").update(taskContract).digest("hex"),
   }));
@@ -312,6 +384,8 @@ async function main() {
       networkAccessEnabled: true,
       webSearchMode: "disabled",
       workingDirectory: path.dirname(args.workspace),
+      // The verifier runs from the artifact root, outside the candidate's Git repo.
+      skipGitRepoCheck: true,
     };
     const thread = checkpoint.threadId
       ? codex.resumeThread(checkpoint.threadId, threadOptions)

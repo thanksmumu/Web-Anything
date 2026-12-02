@@ -22,6 +22,11 @@ max_cycles=${4:-${WEBANYTHING_COUPLED_MAX_CYCLES:-12}}
 model=${WEBANYTHING_COUPLED_MODEL:-gpt-5.6-sol}
 reasoning_effort=${WEBANYTHING_COUPLED_REASONING_EFFORT:-xhigh}
 timeout_minutes=${WEBANYTHING_COUPLED_TIMEOUT_MINUTES:-90}
+browser_backend=${WEBANYTHING_BROWSER_BACKEND:-direct}
+browser_worker_pid=""
+browser_worker_ready="$run_root/.session/browser-worker.json"
+browser_worker_log="$run_root/browser-worker.log"
+node_bin=${WEBANYTHING_NODE:-node}
 allow_frozen_source_evidence=0
 if [[ ${WEBANYTHING_ALLOW_FROZEN_SOURCE_EVIDENCE:-0} == 1 || -f "$run_root/.allow-frozen-source-evidence.json" ]]; then
   allow_frozen_source_evidence=1
@@ -72,7 +77,7 @@ fi
 unset NORTHCUA_OPENAI_RESPONSES_API_KEY OPENAI_API_KEY
 
 log() {
-  echo "$(date -Is) [$site_id] $*"
+  echo "$(date -u '+%Y-%m-%dT%H:%M:%SZ') [$site_id] $*"
 }
 
 write_status() {
@@ -104,6 +109,108 @@ with temporary.open("w") as handle:
 os.replace(temporary, target)
 PY
 }
+
+if ! command -v "$node_bin" >/dev/null 2>&1; then
+  write_status runtime_unavailable "Node.js executable is unavailable: $node_bin" 0
+  echo "Node.js executable is unavailable: $node_bin" >&2
+  exit 69
+fi
+
+cleanup_browser_worker() {
+  if [[ -n "$browser_worker_pid" ]]; then
+    kill "$browser_worker_pid" 2>/dev/null || true
+    wait "$browser_worker_pid" 2>/dev/null || true
+  fi
+  rm -f "$browser_worker_ready"
+}
+
+handle_supervisor_signal() {
+  local signal_name=$1
+  local exit_code=$2
+  trap - HUP INT TERM
+  local previous_state="unknown"
+  local previous_detail=""
+  local previous_cycle=0
+  local status_line=""
+  status_line=$(python3 - "$status_file" <<'PY'
+from pathlib import Path
+import json, sys
+try:
+    value=json.loads(Path(sys.argv[1]).read_text())
+except Exception:
+    value={}
+print(value.get("state", "unknown"), value.get("cycle", 0),
+      json.dumps(value.get("detail", ""), ensure_ascii=False))
+PY
+  )
+  read -r previous_state previous_cycle previous_detail_json <<< "$status_line"
+  previous_detail=$(python3 - "$previous_detail_json" <<'PY'
+import json, sys
+try: print(json.loads(sys.argv[1]))
+except Exception: print("")
+PY
+  )
+  cleanup_browser_worker
+  write_status interrupted "$signal_name" "$previous_cycle" "$previous_state" "$previous_detail"
+  log "supervisor interrupted by $signal_name while state=$previous_state detail=$previous_detail"
+  exit "$exit_code"
+}
+trap cleanup_browser_worker EXIT
+trap 'handle_supervisor_signal SIGHUP 129' HUP
+trap 'handle_supervisor_signal SIGINT 130' INT
+trap 'handle_supervisor_signal SIGTERM 143' TERM
+
+if [[ "$browser_backend" == "local-worker" ]]; then
+  worker_python=${WEBANYTHING_PYTHON:-python3}
+  rm -f "$browser_worker_ready"
+  worker_args=( \
+    --source-url "$source_url" \
+    --storage-state "$storage_state" \
+    --artifact-root "$workspace/evidence/browser-worker" \
+    --ready-file "$browser_worker_ready" \
+  )
+  if [[ -n ${WEBANYTHING_BROWSER_CDP_URL:-} ]]; then
+    worker_args+=(--cdp-url "$WEBANYTHING_BROWSER_CDP_URL")
+  fi
+  if [[ ${WEBANYTHING_AUTHORIZED_SOURCE_NETWORK:-0} == 1 ]]; then
+    if [[ -z ${WEBANYTHING_BROWSER_CDP_URL:-} ]]; then
+      write_status browser_worker_unavailable \
+        "authorized source network requires WEBANYTHING_BROWSER_CDP_URL" 0
+      echo "authorized source network requires a local CDP browser" >&2
+      exit 70
+    fi
+    worker_args+=(--allow-source-non-read)
+  fi
+  "$worker_python" -B -m webanything.browser_worker "${worker_args[@]}" \
+    >"$browser_worker_log" 2>&1 &
+  browser_worker_pid=$!
+  for _worker_attempt in $(seq 1 200); do
+    [[ -f "$browser_worker_ready" ]] && break
+    if ! kill -0 "$browser_worker_pid" 2>/dev/null; then
+      write_status browser_worker_unavailable "browser worker exited during startup" 0
+      echo "browser worker exited during startup; see $browser_worker_log" >&2
+      exit 70
+    fi
+    sleep 0.1
+  done
+  if [[ ! -f "$browser_worker_ready" ]]; then
+    write_status browser_worker_unavailable "browser worker did not become ready" 0
+    echo "browser worker did not become ready; see $browser_worker_log" >&2
+    exit 70
+  fi
+  read -r WEBANYTHING_BROWSER_WORKER_URL WEBANYTHING_BROWSER_WORKER_TOKEN < <(
+    "$worker_python" -B - "$browser_worker_ready" <<'PY'
+from pathlib import Path
+import json, sys
+value=json.loads(Path(sys.argv[1]).read_text())
+print(value["url"], value["token"])
+PY
+  )
+  export WEBANYTHING_BROWSER_WORKER_URL WEBANYTHING_BROWSER_WORKER_TOKEN
+elif [[ "$browser_backend" != "direct" ]]; then
+  echo "WEBANYTHING_BROWSER_BACKEND must be local-worker or direct" >&2
+  exit 64
+fi
 
 latest_verifiable_builder_result() {
   python3 - "$run_root" "$site_id" <<'PY'
@@ -203,6 +310,18 @@ for p in [root/name/"build-result.json", root/"workspace"/name/"build-result.jso
         else:
             # An unexplained block is not permission to retry indefinitely.
             status = "handoff_blocked"
+    # A locally functional candidate can still be unable to establish source
+    # fidelity because the remaining task states are behind an upstream login.
+    # That is a user-controlled authorization boundary, not a repairable Builder
+    # failure.  Persist it as auth_required instead of burning the automatic
+    # repair budget on an unchanged candidate.
+    if status == "incomplete" and data.get("local_functional_status") == "passed":
+        limitations = data.get("limitations", [])
+        limitation_codes = {
+            item.get("code") for item in limitations if isinstance(item, dict)
+        }
+        if "UPSTREAM_AUTH_REQUIRED" in limitation_codes:
+            status = "auth_required"
     if status in {"source_blocked", "auth_required", "handoff_blocked"}:
         print(status)
         break
@@ -250,7 +369,7 @@ if status.get("site_id") != site_id:
     raise SystemExit
 state = status.get("state")
 detail = status.get("detail", "")
-if state == "blocked_retry_limit":
+if state in {"blocked_retry_limit", "interrupted"}:
     state, detail = status.get("resume_state"), status.get("resume_detail", "")
 if state in {"builder_running", "builder_retry", "repair_required"}:
     print("builder")
@@ -293,7 +412,7 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
       builder_mode_args+=(--resume)
     fi
     set +u  # Bash 3.2 treats an empty array expansion as unbound under set -u.
-    node "$script_dir/run_coupled_builder.mjs" \
+    "$node_bin" "$script_dir/run_coupled_builder.mjs" \
       --workspace "$workspace" \
       --output "$run_root/$output_name" \
       --requirements "$requirements" \
@@ -342,7 +461,7 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
     verifier_source_args+=(--allow-frozen-source-evidence)
   fi
   set +u  # Optional argument arrays may be empty on macOS Bash.
-  node "$script_dir/run_independent_verifier.mjs" \
+  "$node_bin" "$script_dir/run_independent_verifier.mjs" \
     --workspace "$workspace" \
     --output "$verifier_output" \
     --builder-output "$(dirname "$builder_result")" \
