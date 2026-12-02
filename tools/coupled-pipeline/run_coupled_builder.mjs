@@ -198,10 +198,22 @@ Required coupled loop:
 ${browserStep}
 ${exploration}
 3. Persist bounded source evidence: final URLs, DOM snapshots, computed geometry/style summaries,
-   screenshots, and successfully fetched official CSS/fonts/images/media with provenance and hash.
-4. Build a local Flask + SQLite site using captured DOM/CSS/assets as the visual base. Use local
-   deterministic fixtures for backend data, account state, mutations, persistence, reset, and
-   evaluator hooks. The released runtime must make no external requests.
+   screenshots, captured structured XHR/Fetch JSON (\`*.xhr.json\`), and successfully fetched official
+   CSS/fonts/images/media with provenance and hash (cached directly from browser responses when available).
+4. Build a local Flask + SQLite site using captured DOM/CSS/assets as the visual base and captured
+   structured data (\`*.xhr.json\` + DOM items) to seed real SQLite tables in \`seed.db\` / \`runtime.db\`.
+   Use local deterministic fixtures for backend data, account state, mutations, persistence, reset,
+   and evaluator hooks. The released runtime must make no external requests and must resolve all
+   paths relative to the candidate directory (never hardcode \`/tmp/...\`, \`/Users/...\`, or sandbox
+   evidence paths inside \`app.py\`).
+   - Do NOT create a dummy 1-row \`state(key,value)\` table just to pass reset checks while hardcoding
+     catalog/feed/listing data in Python lists. Pages must actually query SQLite (preflight verifies
+     live DB sentinel reflection and active mutation-then-reset restoration).
+   - Interactive mutations (bookmark/collect/cart/form submit/comment) must persist to SQLite and
+     survive page reload until \`/_reset\`; do not fake them with query-string flags like \`?added=1\`
+     or client-only button text toggles.
+   - Rewrite or remove raw external links in headers/footers on in-scope pages so offline navigation
+     never escapes the local mirror unexpectedly.
    Authentication UX must remain source-grounded: reproduce only a login boundary or signed-in
    state that was actually observed. Never invent a visible SIM-USER account, fake credential form,
    or custom "demo login" ceremony. If downstream testing needs an authenticated fixture, seed or

@@ -235,6 +235,36 @@ def _atomic_json(path: Path, value: Any) -> None:
     os.replace(temporary, path)
 
 
+SENSITIVE_JSON_KEY_RE = re.compile(
+    r"(?:access[_-]?token|api[_-]?key|auth|authorization|cookie|credential|csrf|email|mobile|passwd|password|phone|refresh[_-]?token|secret|session|token)",
+    re.IGNORECASE,
+)
+MAX_CACHED_ASSETS_PER_SESSION = 600
+MAX_CACHED_ASSET_TOTAL_BYTES = 64 * 1024 * 1024
+MAX_CACHED_XHR_PER_SESSION = 120
+MAX_CACHED_XHR_BYTES = 256 * 1024
+
+
+def _sanitize_json_value(value: Any, *, depth: int = 0) -> Any:
+    """Recursively redact sensitive keys/text inside captured XHR JSON payloads."""
+    if depth > 10:
+        return "<truncated-depth>"
+    if isinstance(value, dict):
+        cleaned: dict[str, Any] = {}
+        for key, item in list(value.items())[:200]:
+            key_str = str(key)
+            if SENSITIVE_JSON_KEY_RE.search(key_str):
+                cleaned[key_str] = "<redacted>"
+            else:
+                cleaned[key_str] = _sanitize_json_value(item, depth=depth + 1)
+        return cleaned
+    if isinstance(value, list):
+        return [_sanitize_json_value(item, depth=depth + 1) for item in value[:100]]
+    if isinstance(value, str):
+        return _sanitize_text(value, limit=2_000)
+    return value
+
+
 @dataclass
 class BrowserSession:
     session_id: str
@@ -246,6 +276,10 @@ class BrowserSession:
     console_errors: list[str] = field(default_factory=list)
     requests: list[dict[str, Any]] = field(default_factory=list)
     blocked_requests: list[dict[str, Any]] = field(default_factory=list)
+    cached_assets: dict[str, dict[str, Any]] = field(default_factory=dict)
+    cached_asset_bytes: int = 0
+    cached_xhr: list[dict[str, Any]] = field(default_factory=list)
+    cached_xhr_seen: set[str] = field(default_factory=set)
 
 
 class BrowserWorker:
@@ -350,15 +384,95 @@ class BrowserWorker:
             del session.console_errors[:-100]
 
     def _record_response(self, session: BrowserSession, response: Any) -> None:
+        raw_url = str(response.url or "")
+        req = response.request
+        ctype = (response.headers.get("content-type") or "").split(";")[0].strip().casefold()
         session.requests.append(
             {
-                "method": response.request.method,
-                "resource_type": response.request.resource_type,
+                "method": req.method,
+                "resource_type": req.resource_type,
                 "status": response.status,
-                "url": _safe_log_url(response.url),
+                "url": _safe_log_url(raw_url),
             }
         )
         del session.requests[:-500]
+        if session.kind != "source" or not (200 <= int(response.status) < 300):
+            return
+        parsed_url = urllib.parse.urlsplit(raw_url)
+        if parsed_url.scheme not in {"http", "https"} or not parsed_url.hostname:
+            return
+        if any(
+            SENSITIVE_QUERY_RE.search(key)
+            for key, _value in urllib.parse.parse_qsl(parsed_url.query, keep_blank_values=True)
+        ):
+            return
+        if _media_resource_url(raw_url) or ctype.startswith(("audio/", "video/")):
+            return
+        is_asset = (
+            ctype.startswith(ASSET_CONTENT_PREFIXES)
+            or ctype in ASSET_CONTENT_TYPES
+            or req.resource_type in {"image", "stylesheet", "font"}
+        )
+        is_json_xhr = (
+            ctype == "application/json"
+            or ctype.endswith("+json")
+            or (req.resource_type in {"xhr", "fetch"} and (not ctype or "json" in ctype or ctype == "text/plain"))
+        )
+        if not is_asset and not is_json_xhr:
+            return
+        if is_asset and raw_url in session.cached_assets:
+            return
+        if is_asset and (
+            len(session.cached_assets) >= MAX_CACHED_ASSETS_PER_SESSION
+            or session.cached_asset_bytes >= MAX_CACHED_ASSET_TOTAL_BYTES
+        ):
+            is_asset = False
+        if is_json_xhr and len(session.cached_xhr) >= MAX_CACHED_XHR_PER_SESSION:
+            is_json_xhr = False
+        if not is_asset and not is_json_xhr:
+            return
+        try:
+            body = response.body()
+        except Exception:
+            return
+        if not body:
+            return
+        if is_asset and len(body) <= 8_000_000 and (session.cached_asset_bytes + len(body)) <= MAX_CACHED_ASSET_TOTAL_BYTES:
+            if not ctype or ctype == "application/octet-stream":
+                guessed, _ = mimetypes.guess_type(parsed_url.path)
+                if guessed and (guessed.startswith(ASSET_CONTENT_PREFIXES) or guessed in ASSET_CONTENT_TYPES):
+                    ctype = guessed.casefold()
+            if ctype.startswith(ASSET_CONTENT_PREFIXES) or ctype in ASSET_CONTENT_TYPES:
+                session.cached_assets[raw_url] = {
+                    "bytes": body,
+                    "content_type": ctype or "application/octet-stream",
+                }
+                session.cached_asset_bytes += len(body)
+        if is_json_xhr and len(body) <= MAX_CACHED_XHR_BYTES:
+            try:
+                decoded = json.loads(body.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError):
+                return
+            if not isinstance(decoded, (dict, list)):
+                return
+            body_sha = hashlib.sha256(body).hexdigest()
+            safe_url = _safe_navigation_url(raw_url)
+            dedupe_key = f"{safe_url}:{body_sha}"
+            if dedupe_key in session.cached_xhr_seen:
+                return
+            session.cached_xhr_seen.add(dedupe_key)
+            session.cached_xhr.append(
+                {
+                    "url": safe_url,
+                    "method": req.method.upper(),
+                    "resource_type": req.resource_type,
+                    "status": int(response.status),
+                    "content_type": ctype or "application/json",
+                    "bytes": len(body),
+                    "sha256": body_sha,
+                    "data": _sanitize_json_value(decoded),
+                }
+            )
 
     def _attach_page(self, session: BrowserSession, page: Any) -> None:
         page.on("console", lambda message: self._record_console(session, message))
@@ -482,17 +596,19 @@ class BrowserWorker:
         self._log_access(method="goto", kind=session.kind, url=state["url"], allowed=True, session_id=session_id)
         return state
 
-    def snapshot(self, session_id: str, *, max_actions: int = 200) -> dict[str, Any]:
+    def snapshot(self, session_id: str, *, max_actions: int = 200, include_offscreen: bool = False) -> dict[str, Any]:
         session = self._session(session_id)
         if max_actions < 1 or max_actions > 500:
             raise BrowserWorkerError("max_actions must be between 1 and 500")
         payload = session.page.evaluate(
-            r"""({maxActions}) => {
+            r"""({maxActions, includeOffscreen}) => {
               const visible = node => {
                 const style = getComputedStyle(node); const rect = node.getBoundingClientRect();
-                return style.display !== 'none' && style.visibility !== 'hidden'
-                  && Number.parseFloat(style.opacity || '1') > 0.01
-                  && rect.width > 1 && rect.height > 1 && rect.bottom > 0 && rect.right > 0
+                if (style.display === 'none' || style.visibility === 'hidden'
+                  || Number.parseFloat(style.opacity || '1') <= 0.01
+                  || rect.width <= 1 || rect.height <= 1) return false;
+                if (includeOffscreen) return true;
+                return rect.bottom > 0 && rect.right > 0
                   && rect.top < innerHeight && rect.left < innerWidth;
               };
               const selector = ['a[href]','button','input:not([type=hidden])','select','textarea','summary',
@@ -526,7 +642,7 @@ class BrowserWorker:
                 viewport: {width: innerWidth, height: innerHeight},
                 scroll: {x: scrollX, y: scrollY, height: document.documentElement.scrollHeight}};
             }""",
-            {"maxActions": max_actions},
+            {"maxActions": max_actions, "includeOffscreen": bool(include_offscreen)},
         )
         payload["title"] = _sanitize_text(payload.get("title"), limit=500)
         payload["url"] = _safe_navigation_url(str(payload.get("url") or ""))
@@ -724,46 +840,75 @@ class BrowserWorker:
 
     def _asset_urls(self, session: BrowserSession, snapshot: dict[str, Any]) -> list[str]:
         urls = session.page.evaluate(
-            """() => {
+            r"""() => {
               const values = new Set(performance.getEntriesByType('resource').map(item => item.name));
-              for (const node of document.querySelectorAll('img[src],source[src],link[href],video[src],video[poster]')) {
-                for (const name of ['src','href','poster']) {
-                  const raw = node.getAttribute(name); if (!raw) continue;
-                  try { values.add(new URL(raw, location.href).href); } catch (_) {}
+              const add = (raw, base = location.href) => {
+                if (!raw) return;
+                const trimmed = String(raw).trim();
+                if (!trimmed || trimmed.startsWith('data:') || trimmed.startsWith('blob:') || trimmed.startsWith('#')) return;
+                try { values.add(new URL(trimmed, base).href); } catch (_) {}
+              };
+              for (const node of document.querySelectorAll('img[src],img[srcset],img[data-src],source[src],source[srcset],link[href],video[src],video[poster]')) {
+                for (const name of ['src','data-src','href','poster']) add(node.getAttribute(name));
+                const srcset = node.getAttribute('srcset');
+                if (srcset) {
+                  for (const part of srcset.split(',')) {
+                    const candidate = part.trim().split(/\s+/)[0];
+                    if (candidate) add(candidate);
+                  }
+                }
+              }
+              const cssUrlRe = /url\(\s*(['"]?)(.*?)\1\s*\)/gi;
+              for (const sheet of document.styleSheets) {
+                if (sheet.href) add(sheet.href);
+                let rules;
+                try { rules = sheet.cssRules; } catch (_) { continue; }
+                const base = sheet.href || location.href;
+                for (const rule of rules || []) {
+                  const text = rule.cssText || '';
+                  let match;
+                  while ((match = cssUrlRe.exec(text)) !== null) {
+                    add(match[2], base);
+                  }
                 }
               }
               return [...values];
             }"""
         )
         urls.extend(snapshot.get("background_assets") or [])
+        urls.extend(session.cached_assets.keys())
         return list(dict.fromkeys(str(item) for item in urls if isinstance(item, str)))
 
-    def _download_asset(self, url: str, directory: Path, *, max_bytes: int) -> dict[str, Any] | None:
-        if _media_resource_url(url) or not _public_asset_url(url):
-            return None
-        request = urllib.request.Request(
-            url,
-            headers={
-                "User-Agent": "Mozilla/5.0 (compatible; WebAnythingCapture/1.0)",
-                "Accept": "text/css,image/*,font/*,video/*;q=0.8,*/*;q=0.1",
-            },
-        )
+    def _scroll_for_lazy_assets(self, session: BrowserSession, *, max_steps: int = 4) -> None:
+        """Perform a bounded scroll sweep to hydrate lazy-loaded images and feeds, then return to top."""
         try:
-            opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-            with opener.open(request, timeout=5) as response:
-                content_type = (response.headers.get_content_type() or "application/octet-stream").casefold()
-                if not (
-                    content_type.startswith(ASSET_CONTENT_PREFIXES)
-                    or content_type in ASSET_CONTENT_TYPES
-                ):
-                    return None
-                if content_type.startswith(("audio/", "video/")):
-                    return None
-                data = response.read(max_bytes + 1)
-        except (OSError, urllib.error.URLError, ValueError):
-            return None
-        if not data or len(data) > max_bytes:
-            return None
+            metrics = session.page.evaluate(
+                "() => ({y: window.scrollY, h: window.innerHeight, total: document.documentElement.scrollHeight})"
+            )
+            orig_y = int(metrics.get("y") or 0)
+            vh = max(300, int(metrics.get("h") or 900))
+            total = int(metrics.get("total") or vh)
+            if total <= vh + 120:
+                return
+            steps = min(max_steps, max(1, (total - vh + vh - 1) // vh))
+            for step in range(1, steps + 1):
+                target_y = min(total - vh, step * vh)
+                session.page.evaluate("(y) => window.scrollTo(0, y)", target_y)
+                session.page.wait_for_timeout(250)
+            session.page.evaluate("(y) => window.scrollTo(0, y)", orig_y)
+            session.page.wait_for_timeout(250)
+        except Exception:
+            pass
+
+    def _write_asset_record(
+        self,
+        *,
+        url: str,
+        data: bytes,
+        content_type: str,
+        directory: Path,
+        source: str,
+    ) -> dict[str, Any]:
         suffix = mimetypes.guess_extension(content_type) or Path(urllib.parse.urlsplit(url).path).suffix
         if not re.fullmatch(r"\.[A-Za-z0-9]{1,8}", suffix or ""):
             suffix = ".bin"
@@ -782,7 +927,61 @@ class BrowserWorker:
             ),
             "bytes": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
+            "capture_source": source,
         }
+
+    def _download_asset(
+        self,
+        url: str,
+        directory: Path,
+        *,
+        max_bytes: int,
+        referer: str = "",
+        cached_assets: dict[str, dict[str, Any]] | None = None,
+    ) -> dict[str, Any] | None:
+        if _media_resource_url(url):
+            return None
+        if cached_assets and url in cached_assets:
+            cached = cached_assets[url]
+            data = cached.get("bytes") or b""
+            content_type = str(cached.get("content_type") or "application/octet-stream").casefold()
+            if data and len(data) <= max_bytes and not content_type.startswith(("audio/", "video/")):
+                return self._write_asset_record(
+                    url=url, data=data, content_type=content_type, directory=directory, source="browser_cache"
+                )
+        if not _public_asset_url(url):
+            return None
+        headers = {
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
+            ),
+            "Accept": "text/css,image/avif,image/webp,image/apng,image/*,font/*,*/*;q=0.1",
+        }
+        if referer and referer.startswith(("http://", "https://")):
+            headers["Referer"] = referer
+        request = urllib.request.Request(url, headers=headers)
+        try:
+            # Honor configured ambient HTTP(S) proxy for public external assets; SSRF to
+            # loopback/private IPs is already rejected by _public_asset_url().
+            opener = urllib.request.build_opener()
+            with opener.open(request, timeout=8) as response:
+                content_type = (response.headers.get_content_type() or "application/octet-stream").casefold()
+                if not (
+                    content_type.startswith(ASSET_CONTENT_PREFIXES)
+                    or content_type in ASSET_CONTENT_TYPES
+                ):
+                    return None
+                if content_type.startswith(("audio/", "video/")):
+                    return None
+                data = response.read(max_bytes + 1)
+        except (OSError, urllib.error.URLError, ValueError):
+            return None
+        if not data or len(data) > max_bytes:
+            return None
+        return self._write_asset_record(
+            url=url, data=data, content_type=content_type, directory=directory, source="http_fallback"
+        )
 
     def capture(
         self,
@@ -792,6 +991,7 @@ class BrowserWorker:
         max_actions: int = 200,
         max_assets: int = 250,
         max_asset_bytes: int = 8_000_000,
+        scroll_lazy: bool = True,
     ) -> dict[str, Any]:
         session = self._session(session_id)
         if session.kind != "source":
@@ -802,6 +1002,8 @@ class BrowserWorker:
         asset_dir = self.artifact_root / "authorized-browser-export" / "assets" / route_id
         route_dir.mkdir(parents=True, exist_ok=True)
         asset_dir.mkdir(parents=True, exist_ok=True)
+        if scroll_lazy:
+            self._scroll_for_lazy_assets(session)
         snapshot = session.page.evaluate(
             SNAPSHOT_SCRIPT,
             {"routeId": route_id, "maxActions": max_actions, "privateSelectors": []},
@@ -820,10 +1022,18 @@ class BrowserWorker:
         screenshot_path = route_dir / f"{route_id}.source-visible.png"
         session.page.screenshot(path=str(screenshot_path), full_page=False)
         assets: list[dict[str, Any]] = []
+        cached_snapshot = dict(session.cached_assets)
         asset_urls = self._asset_urls(session, snapshot)[:max_assets]
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, max(1, len(asset_urls)))) as pool:
             futures = [
-                pool.submit(self._download_asset, url, asset_dir, max_bytes=max_asset_bytes)
+                pool.submit(
+                    self._download_asset,
+                    url,
+                    asset_dir,
+                    max_bytes=max_asset_bytes,
+                    referer=captured_source_url,
+                    cached_assets=cached_snapshot,
+                )
                 for url in asset_urls
             ]
             for future in futures:
@@ -831,10 +1041,15 @@ class BrowserWorker:
                 if record is not None:
                     assets.append(record)
         assets.sort(key=lambda item: item["url"])
+        asset_cache_hits = sum(1 for item in assets if item.get("capture_source") == "browser_cache")
+        asset_fallback_fetches = sum(1 for item in assets if item.get("capture_source") == "http_fallback")
         snapshot_path = route_dir / f"{route_id}.json"
         bundle_path = route_dir / f"{route_id}.assets.json"
+        xhr_path = route_dir / f"{route_id}.xhr.json"
+        xhr_entries = list(session.cached_xhr)
         _atomic_json(snapshot_path, snapshot)
         _atomic_json(bundle_path, {"schema_version": 1, "assets": assets})
+        _atomic_json(xhr_path, {"schema_version": 1, "source_url": captured_source_url, "responses": xhr_entries})
         self._log_access(
             method="capture",
             kind=session.kind,
@@ -843,6 +1058,9 @@ class BrowserWorker:
             session_id=session_id,
             route_id=route_id,
             asset_count=len(assets),
+            asset_cache_hits=asset_cache_hits,
+            asset_fallback_fetches=asset_fallback_fetches,
+            xhr_count=len(xhr_entries),
             action_count=len(snapshot.get("actions") or []),
             screenshot_path=str(screenshot_path),
         )
@@ -852,7 +1070,11 @@ class BrowserWorker:
             "snapshot_path": str(snapshot_path),
             "screenshot_path": str(screenshot_path),
             "asset_bundle_path": str(bundle_path),
+            "xhr_bundle_path": str(xhr_path),
             "asset_count": len(assets),
+            "asset_cache_hits": asset_cache_hits,
+            "asset_fallback_fetches": asset_fallback_fetches,
+            "xhr_count": len(xhr_entries),
             "action_count": len(snapshot.get("actions") or []),
             "source_auth_persisted": False,
         }
@@ -935,7 +1157,9 @@ class WorkerHandler(BaseHTTPRequestHandler):
                 result = worker.goto(str(body.get("session_id") or ""), str(body.get("url") or ""))
             elif self.path == "/v1/snapshot":
                 result = worker.snapshot(
-                    str(body.get("session_id") or ""), max_actions=int(body.get("max_actions") or 200)
+                    str(body.get("session_id") or ""),
+                    max_actions=int(body.get("max_actions") or 200),
+                    include_offscreen=bool(body.get("include_offscreen")),
                 )
             elif self.path == "/v1/ask":
                 result = worker.ask(
@@ -960,6 +1184,7 @@ class WorkerHandler(BaseHTTPRequestHandler):
                     max_actions=int(body.get("max_actions") or 200),
                     max_assets=int(body.get("max_assets") or 250),
                     max_asset_bytes=int(body.get("max_asset_bytes") or 8_000_000),
+                    scroll_lazy=bool(body.get("scroll_lazy", True)),
                 )
             elif self.path == "/v1/logs":
                 result = worker.logs(str(body.get("session_id") or ""))

@@ -192,8 +192,14 @@ start the local application and exercise it through HTTP/browser workflows. Stat
 mutate the runtime only through the local site UI/API, but you must call the provided reset mechanism
 and restore the exact seed state before finishing. The controller froze ${before.fileCount} files
 with tree SHA-256 ${before.sha256}; it will independently hash the candidate again after you exit.
-The controller has already checked double reset and exact seed bytes before freezing; see
-preflight-reset.json. It will compare the frozen tree, including runtime SQLite, again after you
+The controller has already run deterministic local preflight checks and written preflight-reset.json
+(covering static absolute-path hygiene, active DB mutation-then-reset restoration, DB sentinel
+grounding, local static asset HTTP 200 checks, external resource-leak scanning, and internal route
+smoke checks) before freezing. Read preflight-reset.json FIRST: treat any recorded warnings
+(such as db_sentinel_not_reflected, internal_404_routes, or external_anchor_links) as high-priority
+leads, and avoid burning your budget manually re-checking static assets that preflight already proved
+so you finish writing complete verifier-result.json and repair-package.json well before timeout.
+The controller will compare the frozen tree, including runtime SQLite, again after you
 exit using ${before.algorithm}. Stop temporary servers and browsers, reset one last time, and
 report any reset or integrity failure. Never waive a mismatch.
 

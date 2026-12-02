@@ -649,10 +649,33 @@ export async function createDeterministicTarGzip(workspace, archivePath, memberP
   await rm(tarPath, { force: true });
   await rm(gzipPath, { force: true });
   try {
-    await runProcess("tar", [
-      "--format=gnu", "--sort=name", "--mtime=@0", "--owner=0", "--group=0", "--numeric-owner",
-      "--no-recursion", "-cf", tarPath, "-C", workspace, "--null", "--verbatim-files-from", "-T", listPath,
-    ], { env: environment });
+    try {
+      await runProcess("tar", [
+        "--format=gnu", "--sort=name", "--mtime=@0", "--owner=0", "--group=0", "--numeric-owner",
+        "--no-recursion", "-cf", tarPath, "-C", workspace, "--null", "--verbatim-files-from", "-T", listPath,
+      ], { env: environment });
+    } catch (error) {
+      // BSD tar on macOS lacks GNU --sort=name / --mtime=@0; fall back cleanly to Python stdlib tarfile.
+      const msg = String(error?.message || "");
+      if (!/not supported|unrecognized|illegal option|unknown option/i.test(msg)) throw error;
+      const pyScript = [
+        "import os, sys, tarfile",
+        "workspace, list_path, tar_path = sys.argv[1:4]",
+        "raw = open(list_path, 'rb').read()",
+        "members = sorted({p.decode('utf-8') for p in raw.split(b'\\x00') if p})",
+        "with tarfile.open(tar_path, 'w', format=tarfile.GNU_FORMAT) as tf:",
+        "  for rel in members:",
+        "    full = os.path.join(workspace, rel)",
+        "    info = tf.gettarinfo(full, arcname=rel)",
+        "    info.uid = 0; info.gid = 0; info.uname = ''; info.gname = ''; info.mtime = 0",
+        "    if info.isreg():",
+        "      with open(full, 'rb') as fh: tf.addfile(info, fh)",
+        "    else:",
+        "      tf.addfile(info)",
+      ].join("\n");
+      const pyBin = environment.WEBANYTHING_PYTHON || "python3";
+      await runProcess(pyBin, ["-c", pyScript, workspace, listPath, tarPath], { env: environment });
+    }
     await pipeline(
       createReadStream(tarPath),
       createGzip({ level: 6, mtime: 0 }),

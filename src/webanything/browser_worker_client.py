@@ -55,6 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
     snapshot = subparsers.add_parser("snapshot")
     snapshot.add_argument("session_id")
     snapshot.add_argument("--max-actions", type=int, default=200)
+    snapshot.add_argument("--include-offscreen", action="store_true")
     ask = subparsers.add_parser("ask")
     ask.add_argument("session_id")
     ask.add_argument("question")
@@ -86,6 +87,7 @@ def build_parser() -> argparse.ArgumentParser:
     capture.add_argument("--max-actions", type=int, default=200)
     capture.add_argument("--max-assets", type=int, default=250)
     capture.add_argument("--max-asset-bytes", type=int, default=8_000_000)
+    capture.add_argument("--no-scroll-lazy", action="store_true")
     for name in ("logs", "close"):
         command = subparsers.add_parser(name)
         command.add_argument("session_id")
@@ -102,7 +104,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         result = request("/v1/goto", {"session_id": args.session_id, "url": args.url})
     elif args.command == "snapshot":
         result = request("/v1/snapshot", {
-            "session_id": args.session_id, "max_actions": args.max_actions,
+            "session_id": args.session_id,
+            "max_actions": args.max_actions,
+            "include_offscreen": args.include_offscreen,
         })
     elif args.command == "ask":
         result = request("/v1/ask", {
@@ -139,6 +143,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             "session_id": args.session_id, "route_id": args.route_id,
             "max_actions": args.max_actions, "max_assets": args.max_assets,
             "max_asset_bytes": args.max_asset_bytes,
+            "scroll_lazy": not args.no_scroll_lazy,
         })
     elif args.command == "logs":
         result = request("/v1/logs", {"session_id": args.session_id})

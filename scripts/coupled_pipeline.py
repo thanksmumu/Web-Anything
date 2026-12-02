@@ -103,8 +103,11 @@ def install_browser_worker_client(root: Path, workspace: Path) -> None:
         Path("scripts/browser_worker_client.py"),
         Path("src/webanything/browser_worker_client.py"),
     )
+    controller_root = Path(__file__).resolve().parents[1]
     for relative in relative_paths:
         source = root / relative
+        if not source.is_file() or source.is_symlink():
+            source = controller_root / relative
         target = workspace / relative
         if not source.is_file() or source.is_symlink():
             raise SystemExit(f"browser worker client source is unavailable: {source}")
