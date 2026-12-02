@@ -40,7 +40,12 @@ from werkzeug.serving import make_server
 
 TOKEN_RE = re.compile(r"[a-z0-9]{2,}|[\u4e00-\u9fff]", re.IGNORECASE)
 BOILERPLATE_RE = re.compile(
-    r"\b(simulation|simulated|fictional data|mock site|not official|demo environment|local mirror|placeholder)\b",
+    r"(?:\b(?:simulation|simulated|fictional data|mock site|mock backend|not official|"
+    r"demo environment|demo[- ]only|local mirror|local reproduction|sim-user|placeholder|"
+    r"checkout is not connected|offline playable)\b|"
+    r"抽帧播放|抽帧预览|关键帧胶片条|视频关键帧胶片条|零大体积\s*mp4|离线可播放|"
+    r"写入本地\s*sqlite|本地\s*sqlite|全本地\s*sqlite|本地复现|模拟环境|演示模式|"
+    r"真实抓取视频|真实抽帧|webanything\s+local)",
     re.IGNORECASE,
 )
 STOPWORDS = frozenset(
@@ -102,6 +107,7 @@ def compute_text_f1(source_text: str, candidate_text: str) -> dict[str, Any]:
             "source_tokens": src_total,
             "candidate_tokens": cand_total,
             "top_missing_tokens": [],
+            "top_extra_candidate_tokens": [],
         }
     overlap = sum((src_counts & cand_counts).values())
     prec = overlap / cand_total
@@ -115,6 +121,14 @@ def compute_text_f1(source_text: str, candidate_text: str) -> dict[str, Any]:
         delta = cnt - cand_counts.get(tok, 0)
         if delta > 0:
             missing[tok] = delta
+
+    extra = Counter()
+    for tok, cnt in cand_counts.items():
+        if tok in STOPWORDS or len(tok) <= 1 and tok.isascii():
+            continue
+        if src_counts.get(tok, 0) == 0:
+            extra[tok] = cnt
+
     return {
         "precision": round(prec, 4),
         "recall": round(rec, 4),
@@ -122,6 +136,7 @@ def compute_text_f1(source_text: str, candidate_text: str) -> dict[str, Any]:
         "source_tokens": src_total,
         "candidate_tokens": cand_total,
         "top_missing_tokens": [tok for tok, _ in missing.most_common(20)],
+        "top_extra_candidate_tokens": [tok for tok, _ in extra.most_common(20)],
     }
 
 
@@ -501,13 +516,18 @@ def run_visual_diff_preflight(
                 cand_dom = page.evaluate(
                     r"""() => {
                       const text = document.body ? document.body.innerText : '';
+                      const placeholders = [];
+                      for (const el of document.querySelectorAll('input[placeholder],textarea[placeholder]')) {
+                        const ph = (el.getAttribute('placeholder') || '').trim();
+                        if (ph) placeholders.push(ph);
+                      }
                       const selector = 'a[href],button,input:not([type=hidden]),select,textarea,[role=button]';
                       let visibleControls = 0;
                       for (const el of document.querySelectorAll(selector)) {
                         const r = el.getBoundingClientRect();
                         if (r.width > 1 && r.height > 1) visibleControls += 1;
                       }
-                      return { text, visible_controls: visibleControls };
+                      return { text, placeholders: placeholders.join('\n'), visible_controls: visibleControls };
                     }"""
                 )
 
@@ -527,9 +547,18 @@ def run_visual_diff_preflight(
                         pass
 
                 text_metrics = compute_text_f1(src_text, cand_dom["text"]) if src_text else None
-                boilerplate_hits = BOILERPLATE_RE.findall(cand_dom["text"])
+                src_lower = src_text.lower()
+                scan_blob = cand_dom["text"] + "\n" + cand_dom.get("placeholders", "")
+                raw_leaks = [m.group(0).strip() for m in BOILERPLATE_RE.finditer(scan_blob)]
+                # Source whitelist subtraction: only flag engineering/simulation copy NOT present on source
+                meta_leaks = sorted({t for t in raw_leaks if not (src_lower and t.lower() in src_lower)})
                 control_delta = (
                     cand_dom["visible_controls"] - src_controls if src_controls is not None else None
+                )
+                control_bloat = bool(
+                    src_controls is not None
+                    and src_controls >= 5
+                    and cand_dom["visible_controls"] > max(int(src_controls * 1.6) + 10, src_controls + 20)
                 )
 
                 entry = {
@@ -542,7 +571,9 @@ def run_visual_diff_preflight(
                     "source_visible_controls": src_controls,
                     "candidate_visible_controls": cand_dom["visible_controls"],
                     "control_delta": control_delta,
-                    "boilerplate_disclaimer_hits": len(boilerplate_hits),
+                    "control_bloat_detected": control_bloat,
+                    "boilerplate_disclaimer_hits": len(raw_leaks),
+                    "meta_copy_leaks": meta_leaks,
                 }
                 route_diffs.append(entry)
 
@@ -587,17 +618,40 @@ def run_visual_diff_preflight(
                             "evidence_paths": ["preflight-diff.json"],
                         }
                     )
-                if len(boilerplate_hits) >= 4:
+                if meta_leaks:
                     repair_candidates.append(
                         {
-                            "id": f"VD-{idx:02d}-boilerplate",
-                            "gate": "disclosure_proportion",
-                            "severity": "minor",
+                            "id": f"VD-{idx:02d}-meta-copy",
+                            "gate": "meta_copy_leak",
+                            "severity": "major",
                             "routing_action": "local_repair",
                             "route": route_path,
-                            "expected": "At most one subtle global simulation badge; no repeated mock/simulation disclaimers",
-                            "observed": f"Found {len(boilerplate_hits)} simulation/mock boilerplate occurrences on {route_path}",
+                            "expected": "Zero leaked implementation/simulation/engineering copy not present on the source",
+                            "observed": f"Leaked non-source copy on {route_path}: {meta_leaks[:8]}",
                             "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+                if control_bloat or (
+                    text_metrics
+                    and text_metrics["source_tokens"] >= 40
+                    and text_metrics["candidate_tokens"] > int(text_metrics["source_tokens"] * 1.4)
+                    and text_metrics["precision"] < 0.45
+                ):
+                    extra_toks = (text_metrics or {}).get("top_extra_candidate_tokens", [])[:10]
+                    repair_candidates.append(
+                        {
+                            "id": f"VD-{idx:02d}-extra-ui",
+                            "gate": "hallucinated_ui",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Do not invent extra non-source strips, panels, or controls on {route_path}",
+                            "observed": (
+                                f"Possible hallucinated UI bloat on {route_path}: controls "
+                                f"{cand_dom['visible_controls']} vs source {src_controls}; "
+                                f"extra candidate-only tokens: {extra_toks}"
+                            ),
+                            "evidence_paths": [p for p in ["preflight-diff.json", vis["annotated_diff_png"]] if p],
                         }
                     )
 

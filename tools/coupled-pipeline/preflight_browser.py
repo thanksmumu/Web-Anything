@@ -44,6 +44,17 @@ FAKE_ACTION_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 
+# High-precision bilingual engineering/simulation copy that leaks internal implementation
+# into user-visible UI (subtracted against source text when --evidence-dir is provided).
+META_COPY_LEAK_RE = re.compile(
+    r"(抽帧播放|抽帧预览|关键帧胶片条|视频关键帧胶片条|零大体积\s*mp4|离线可播放|"
+    r"写入本地\s*sqlite|本地\s*sqlite|全本地\s*sqlite|本地复现|本地模拟环境|模拟环境|演示模式|"
+    r"真实抓取视频|真实抽帧|webanything\s+local|"
+    r"checkout is not connected|local reproduction|local mirror|simulation environment|"
+    r"fictional data|sim-user|demo[- ]only|mock site|mock backend|offline playable|placeholder action)",
+    re.IGNORECASE,
+)
+
 FAKE_QUERY_PARAMS = re.compile(r"[?&](added|saved|liked|subscribed|submitted|booked)=1(?:&|$)", re.IGNORECASE)
 
 SKIP_PROBE_ACTION_RE = re.compile(
@@ -446,6 +457,42 @@ def _probe_stateful_mutation(
     }
 
 
+def _load_source_corpus(evidence_dir: Path | None) -> str:
+    """Collect captured source text so legitimate domain terms on the source are never false-flagged."""
+    if not evidence_dir or not evidence_dir.is_dir():
+        return ""
+    chunks: list[str] = []
+    for jp in sorted(evidence_dir.rglob("*.json"))[:20]:
+        if jp.name.endswith((".assets.json", ".xhr.json", ".xhr-summary.json")) or "questions" in jp.parts:
+            continue
+        try:
+            data = json.loads(jp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(data, dict):
+            for key in ("title", "visible_text", "html"):
+                val = data.get(key)
+                if isinstance(val, str) and val:
+                    chunks.append(val[:200_000])
+    return "\n".join(chunks)
+
+
+def _find_meta_copy_leaks(text: str, source_corpus_lower: str = "") -> list[str]:
+    hits: list[str] = []
+    seen: set[str] = set()
+    for m in META_COPY_LEAK_RE.finditer(text or ""):
+        phrase = m.group(0).strip()
+        key = phrase.lower()
+        if key in seen:
+            continue
+        # Whitelist subtraction: never flag a phrase that legitimately appears on the official source
+        if source_corpus_lower and key in source_corpus_lower:
+            continue
+        seen.add(key)
+        hits.append(phrase)
+    return hits
+
+
 def _build_repair_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
     """Synthesize schema-valid local_repair entries directly from deterministic browser failures."""
     items: list[dict[str, Any]] = []
@@ -560,6 +607,17 @@ def _build_repair_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
             "POST /_reset restores runtime SQLite byte-identically after live browser mutations",
             "Runtime SQLite hash differed from baseline seed after live mutation + /_reset",
         )
+    leaks = report.get("meta_copy_leaks") or []
+    if leaks:
+        first = leaks[0]
+        all_terms = sorted({t for item in leaks for t in item.get("matches", [])})
+        add(
+            "meta_copy_leak",
+            "major",
+            first.get("route", "/"),
+            "Zero implementation/simulation meta copy or non-source engineering badges in visible UI/placeholders",
+            f"Leaked implementation copy not present on source: {all_terms[:8]}",
+        )
     return items
 
 
@@ -572,6 +630,7 @@ def run_browser_preflight(
     max_subroutes: int = 5,
     overflow_tolerance_px: int = 4,
     probe_mutations: bool = True,
+    evidence_dir: Path | None = None,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 
@@ -600,6 +659,8 @@ def run_browser_preflight(
         local_http_errors: list[dict[str, Any]] = []
         route_reports: list[dict[str, Any]] = []
         responsive_checks: list[dict[str, Any]] = []
+        meta_copy_leaks: list[dict[str, Any]] = []
+        source_corpus_lower = _load_source_corpus(evidence_dir).lower()
         mutation_probe: dict[str, Any] = {"status": "disabled"}
         current_route = ["/"]
 
@@ -676,9 +737,16 @@ def run_browser_preflight(
                           if (u.origin === location.origin) links.push(u.pathname + u.search);
                         } catch (_) {}
                       }
+                      const placeholders = [];
+                      for (const el of document.querySelectorAll('input[placeholder],textarea[placeholder]')) {
+                        const ph = (el.getAttribute('placeholder') || '').trim();
+                        if (ph) placeholders.push(ph);
+                      }
+                      const visibleText = document.body ? document.body.innerText.trim() : '';
                       return {
                         title: document.title || '',
-                        text_len: (document.body ? document.body.innerText.trim().length : 0),
+                        text_len: visibleText.length,
+                        scan_text: (visibleText + '\n' + placeholders.join('\n')).slice(0, 80000),
                         broken_imgs: brokenImgs.slice(0, 20),
                         overflow_px: overflowPx,
                         visible_controls: visibleControls,
@@ -686,6 +754,9 @@ def run_browser_preflight(
                       };
                     }"""
                 )
+                leaked_terms = _find_meta_copy_leaks(metrics.get("scan_text", ""), source_corpus_lower)
+                if leaked_terms:
+                    meta_copy_leaks.append({"route": path, "matches": leaked_terms})
                 return {
                     "route": path,
                     "status": resp.status if resp else 0,
@@ -694,6 +765,7 @@ def run_browser_preflight(
                     "broken_imgs": metrics["broken_imgs"],
                     "overflow_px": metrics["overflow_px"],
                     "visible_controls": metrics["visible_controls"],
+                    "meta_copy_leaks": leaked_terms,
                     "internal_links": metrics["internal_links"],
                 }
 
@@ -781,6 +853,8 @@ def run_browser_preflight(
             )
             failures.append(msg)
             critical_failures.append(msg)
+        if meta_copy_leaks:
+            failures.append(f"meta_copy_leaks: {len(meta_copy_leaks)} route(s)")
 
         report: dict[str, Any] = {
             "schema_version": 2,
@@ -798,6 +872,7 @@ def run_browser_preflight(
             "total_broken_imgs": total_broken_imgs,
             "max_overflow_px": max_overflow_px,
             "max_responsive_overflow_px": max_responsive_overflow_px,
+            "meta_copy_leaks": meta_copy_leaks[:20],
             "mutation_probe": mutation_probe,
             "failures": failures,
             "critical_failures": critical_failures,
@@ -823,6 +898,7 @@ def main() -> int:
     parser.add_argument("--no-extra-viewports", action="store_true")
     parser.add_argument("--max-subroutes", type=int, default=5)
     parser.add_argument("--no-mutation-probe", action="store_true")
+    parser.add_argument("--evidence-dir", type=Path, default=None)
     args = parser.parse_args()
 
     root = args.candidate_root.resolve()
@@ -838,6 +914,7 @@ def main() -> int:
             extra_viewports=extra_vps,
             max_subroutes=args.max_subroutes,
             probe_mutations=not args.no_mutation_probe,
+            evidence_dir=args.evidence_dir.resolve() if args.evidence_dir else None,
         )
     except Exception as exc:
         report = {"schema_version": 2, "status": "error", "error": f"{type(exc).__name__}: {exc}"}

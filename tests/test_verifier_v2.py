@@ -400,3 +400,62 @@ def test_run_independent_verifier_short_circuits_on_critical_browser_failure(tmp
     repair = json.loads((ver_out / "repair-package.json").read_text(encoding="utf-8"))
     assert repair["schema_version"] == 2
     assert any(f["gate"] == "js_runtime" and f["routing_action"] == "local_repair" for f in repair["failures"])
+
+
+def test_meta_copy_leak_whitelist_subtraction_and_hallucinated_ui_detection(tmp_path: Path):
+    pb = _load_tool("preflight_browser")
+    vd = _load_tool("preflight_visual_diff")
+
+    # Site with invented keyframe strip (25 extra buttons) + Chinese/English meta copy in DOM & placeholder
+    site = _make_stateful_site(tmp_path)
+    app_file = site / "app.py"
+    extra_strip = (
+        '<div>视频关键帧胶片条 · 零大体积 MP4 · 离线可播放</div>'
+        '<textarea placeholder="发评论（写入本地 SQLite 刷新不丢）"></textarea>'
+        + "".join(f'<button type="button">帧{i}</button>' for i in range(25))
+    )
+    app_file.write_text(
+        app_file.read_text(encoding="utf-8").replace("<div class=\"wide\"></div>", extra_strip),
+        encoding="utf-8",
+    )
+
+    # 1. Without source evidence: flags BOTH 胶片条/零大体积/离线可播放 AND 写入本地 SQLite (from placeholder!)
+    r_no_ev = pb.run_browser_preflight(site, probe_mutations=False, extra_viewports=())
+    assert r_no_ev["status"] == "failed"
+    leaked_all = {t for item in r_no_ev["meta_copy_leaks"] for t in item["matches"]}
+    assert any("胶片条" in t for t in leaked_all)
+    assert any("SQLite" in t for t in leaked_all)
+    assert any(c["gate"] == "meta_copy_leak" and c["routing_action"] == "local_repair" for c in r_no_ev["repair_candidates"])
+
+    # 2. With source evidence that legitimately talks about "写入本地 SQLite" (e.g. a tutorial video):
+    # whitelist subtraction exempts "写入本地 SQLite" while STILL catching non-source "视频关键帧胶片条" + control bloat!
+    ev = tmp_path / "evidence" / "browser-worker" / "authorized-browser-export"
+    (ev / "routes").mkdir(parents=True)
+    Image.new("RGB", (640, 400), (240, 240, 240)).save(ev / "routes" / "home.source-visible.png")
+    (ev / "routes" / "home.json").write_text(
+        json.dumps(
+            {
+                "source_url": "https://example.test/",
+                "html": "<h1>Demo Notes Board</h1><p>教程：如何写入本地 SQLite 数据库</p>",
+                "visible_action_count": 5,
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    r_with_ev = pb.run_browser_preflight(site, probe_mutations=False, extra_viewports=(), evidence_dir=tmp_path / "evidence")
+    leaked_sub = {t.lower() for item in r_with_ev["meta_copy_leaks"] for t in item["matches"]}
+    assert not any("sqlite" in t for t in leaked_sub)
+    assert any("胶片条" in t for t in leaked_sub)
+
+    # 3. preflight_visual_diff catches BOTH source-subtracted meta_copy_leak AND control bloat (hallucinated_ui) + extra tokens!
+    vd_res = vd.run_visual_diff_preflight(site, tmp_path / "evidence", tmp_path / "vd_out")
+    route_entry = vd_res["routes"][0]
+    assert route_entry["control_bloat_detected"] is True
+    assert any("胶片条" in t for t in route_entry["meta_copy_leaks"])
+    assert not any("sqlite" in t.lower() for t in route_entry["meta_copy_leaks"])
+    assert len(route_entry["text_f1"]["top_extra_candidate_tokens"]) > 0
+    vd_gates = {c["gate"] for c in vd_res["repair_candidates"]}
+    assert "meta_copy_leak" in vd_gates
+    assert "hallucinated_ui" in vd_gates
+

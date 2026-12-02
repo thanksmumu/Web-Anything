@@ -239,10 +239,14 @@ Strict source-comparison policy:
   local account state internally, but its login boundary and signed-in presentation must match persisted
   source evidence. Do not pass a custom SIM-USER identity field, a fake credential form, a demo-login
   page, or copied private source account data merely because it makes local workflows convenient.
-- Disclosure must be proportionate and visually subordinate. Repeated "simulation", "fictional data",
-  "not official", or safety copy across the homepage and every workflow step is a material source-visible
-  mismatch when the source does not show it. Accept at most one subtle global environment badge or footer
-  notice plus documentation, provided it does not change source layout, labels, density, or task flow.
+- Disclosure & Invisible-Mechanism Subtraction Audit: Repeated "simulation", "fictional data",
+  "not official", or leaked implementation copy (e.g., "SQLite", "keyframe filmstrip / 胶片条",
+  "5-10s 抽帧播放", "零大体积 MP4", "本地复现", "SIM-USER", "Checkout is not connected") OR any
+  extra invented UI strip, panel, badge, or control strip absent from the official source is a
+  material fidelity failure. Inspect \`preflight-browser.json -> meta_copy_leaks\` and
+  \`preflight-diff.json -> top_extra_candidate_tokens\` / \`control_bloat_detected\` and file a
+  \`local_repair\` failure for every hallucinated UI block or leaked engineering label. Accept at
+  most one subtle footer notice only if it does not alter source layout, labels, density, or flow.
 - For every material mismatch, write a concrete repair-package failure containing the source route and
   state, candidate route and state, expected source-observed behavior/geometry/asset, actual candidate
   behavior/geometry/asset, severity, and persisted evidence paths. Do not soften, rationalize, average
@@ -398,9 +402,15 @@ async function main() {
   // straight into a structured repair-package.json without burning a 20m LLM Verifier turn.
   if (process.env.WEBANYTHING_PREFLIGHT_BROWSER !== "0") {
     const pbPath = path.join(args.output, "preflight-browser.json");
+    const pbArgs = [
+      "-B",
+      fileURLToPath(new URL("./preflight_browser.py", import.meta.url)),
+      candidateRoot,
+      pbPath,
+    ];
+    if (existsSync(evidenceDir)) pbArgs.push("--evidence-dir", evidenceDir);
     try {
-      await promisify(execFile)(preflightPython, ["-B",
-        fileURLToPath(new URL("./preflight_browser.py", import.meta.url)), candidateRoot, pbPath], {
+      await promisify(execFile)(preflightPython, pbArgs, {
         timeout: 60_000, maxBuffer: 2 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
       });
     } catch {

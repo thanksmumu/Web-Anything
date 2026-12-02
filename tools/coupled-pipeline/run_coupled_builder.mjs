@@ -223,6 +223,14 @@ ${exploration}
    - Interactive mutations (bookmark/collect/cart/form submit/comment) must persist to SQLite and
      survive page reload until \`/_reset\`; do not fake them with query-string flags like \`?added=1\`
      or client-only button text toggles.
+   - INVISIBLE IMPLEMENTATION MECHANISM RULE (Anti-Hallucinated-UI): Strictly separate internal
+     engineering mechanisms (SQLite storage, \`/_reset\`, offline static assets, sampled 5–10s
+     keyframes replacing heavy video streams, deterministic local auth state) from source-visible
+     UI. NEVER expose implementation details as visible bars, strips, badges, banners, or input
+     placeholders not present on the official source (e.g., never add a visible "keyframe filmstrip
+     bar", "5-10s keyframe playback" pill, "writes to local SQLite" placeholder, "zero MP4 / offline
+     playable" text, or "Local Simulation" banner). Media degradation such as video keyframes MUST
+     blend invisibly into the source's own player stage and scrubber hover preview.
    - Rewrite or remove raw external links in headers/footers on in-scope pages so offline navigation
      never escapes the local mirror unexpectedly.
    Authentication UX must remain source-grounded: reproduce only a login boundary or signed-in
