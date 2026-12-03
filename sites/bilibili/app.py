@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parent
 SITE_ID = "bilibili"
 
 CHANNEL_ROWS = [
-    ["番剧", "国创", "综艺", "动画", "鬼畜", "舞蹈", "娱乐", "科技", "美食", "汽车", "运动"],
-    ["电影", "电视剧", "纪录片", "游戏", "音乐", "影视", "知识", "资讯", "生活", "时尚", "VLOG"],
+    ["番剧", "国创", "综艺", "动画", "鬼畜", "舞蹈", "娱乐", "科技数码", "美食", "汽车", "体育运动"],
+    ["电影", "电视剧", "纪录片", "游戏", "音乐", "影视", "知识", "资讯", "小剧场", "时尚美妆", "VLOG"],
 ]
 ALL_CHANNELS = [c for row in CHANNEL_ROWS for c in row]
 
@@ -38,12 +38,16 @@ CHANNEL_ALIAS = {
     "鬼畜": "音乐",
     "舞蹈": "音乐",
     "娱乐": "生活",
+    "科技数码": "科技",
     "汽车": "科技",
+    "体育运动": "生活",
     "运动": "生活",
     "电影": "影视",
     "电视剧": "影视",
     "纪录片": "知识",
     "资讯": "知识",
+    "小剧场": "影视",
+    "时尚美妆": "生活",
     "时尚": "生活",
     "VLOG": "生活",
 }
@@ -75,9 +79,49 @@ def fmt_duration(sec: int | float | None) -> str:
 
 def fmt_date(ts: int | None) -> str:
     if not ts:
-        return "12-01"
+        return "12月1日"
     dt = datetime.fromtimestamp(int(ts))
-    return dt.strftime("%m-%d")
+    return f"{dt.month}月{dt.day}日"
+
+
+_COVER_RGB_CACHE: dict[str, str] = {}
+
+
+def _cover_bottom_rgb(cover_url: str) -> str:
+    """Sample dominant bottom-band color of a cover image so carousel slides melt seamlessly into their footer."""
+    if cover_url in _COVER_RGB_CACHE:
+        return _COVER_RGB_CACHE[cover_url]
+    default = "28, 34, 48"
+    if not cover_url.startswith("/static/"):
+        _COVER_RGB_CACHE[cover_url] = default
+        return default
+    img_path = ROOT / cover_url.lstrip("/")
+    if not img_path.exists():
+        _COVER_RGB_CACHE[cover_url] = default
+        return default
+    try:
+        from PIL import Image
+
+        with Image.open(img_path) as im:
+            rgb = im.convert("RGB")
+            w, h = rgb.size
+            band = rgb.crop((0, int(h * 0.72), w, h)).resize((24, 8))
+            pixels = list(band.getdata())
+            r = sum(p[0] for p in pixels) / len(pixels)
+            g = sum(p[1] for p in pixels) / len(pixels)
+            b = sum(p[2] for p in pixels) / len(pixels)
+            # Keep footer dark enough for crisp white text contrast while preserving slide hue
+            lum = 0.299 * r + 0.587 * g + 0.114 * b
+            if lum > 82:
+                scale = 76.0 / max(lum, 1.0)
+                r, g, b = r * scale, g * scale, b * scale
+            elif lum < 24:
+                r, g, b = max(r, 22), max(g, 24), max(b, 32)
+            result = f"{int(r)}, {int(g)}, {int(b)}"
+    except Exception:
+        result = default
+    _COVER_RGB_CACHE[cover_url] = result
+    return result
 
 
 def fmt_datetime(ts: int | None) -> str:
@@ -401,6 +445,8 @@ def home(channel_name: str = ""):
         n = len(rows)
         rotated = rows[offset % n:] + rows[: offset % n] if n else []
         carousel_items = rows[:5]
+        for item in carousel_items:
+            item["slide_rgb"] = _cover_bottom_rgb(item.get("cover") or "")
         if n >= 12 and not active_channel:
             # Avoid duplicating the first carousel cover right next to it in the hero grid
             pool = rows[5:] + rows[:5]
@@ -618,12 +664,18 @@ def video_detail(bvid: str):
                 "SELECT * FROM comments WHERE bvid = ? AND parent_id IS NOT NULL ORDER BY created_at ASC", (bvid,)
             ).fetchall()
         ]
+        user_levels = {
+            r["uid"]: int(r["level"] or 5)
+            for r in conn.execute("SELECT uid, level FROM users").fetchall()
+        }
         replies_by_parent: dict[int, list[dict[str, Any]]] = {}
         for rep in reply_rows:
             rep["is_liked"] = rep["id"] in liked_comment_ids
+            rep["author_level"] = user_levels.get(rep.get("author_uid"), 4 + (rep["id"] % 3))
             replies_by_parent.setdefault(int(rep["parent_id"]), []).append(rep)
         for cm in top_comments:
             cm["is_liked"] = cm["id"] in liked_comment_ids
+            cm["author_level"] = user_levels.get(cm.get("author_uid"), 4 + (cm["id"] % 3))
             cm["replies"] = replies_by_parent.get(int(cm["id"]), [])
 
         related = [

@@ -243,7 +243,8 @@
     const scrubPreviewImg = document.getElementById('scrub-preview-img');
     const scrubPreviewTime = document.getElementById('scrub-preview-time');
     const timeLabel = document.getElementById('player-time-label');
-    const speedSelect = document.getElementById('player-speed');
+    const qualityBtn = document.getElementById('player-quality-btn');
+    const speedBtn = document.getElementById('player-speed-btn');
     const dmToggle = document.getElementById('player-dm-toggle');
     const dmLayer = document.getElementById('danmaku-layer');
 
@@ -283,13 +284,21 @@
       anim.onfinish = () => el.remove();
     }
 
-    function renderAt(sec, { triggerDanmaku = false } = {}) {
+    function updateScrubFill(sec) {
+      const pct = duration > 0 ? Math.max(0, Math.min(100, (sec / duration) * 100)) : 0;
+      scrubber.style.setProperty('--pct', `${pct.toFixed(2)}%`);
+    }
+
+    function renderAt(sec, { triggerDanmaku = false, useFrame = true } = {}) {
       currentSec = Math.max(0, Math.min(duration, Math.floor(sec)));
       scrubber.value = String(currentSec);
+      updateScrubFill(currentSec);
       timeLabel.textContent = `${fmtTime(currentSec)} / ${fmtTime(duration)}`;
-      const fIdx = frameIndexFor(currentSec);
-      if (fIdx >= 0 && frames[fIdx] && frameImg.getAttribute('src') !== frames[fIdx].src) {
-        frameImg.src = frames[fIdx].src;
+      if (useFrame) {
+        const fIdx = frameIndexFor(currentSec);
+        if (fIdx >= 0 && frames[fIdx] && frameImg.getAttribute('src') !== frames[fIdx].src) {
+          frameImg.src = frames[fIdx].src;
+        }
       }
       if (triggerDanmaku) {
         for (const dm of danmakuList) {
@@ -310,8 +319,8 @@
       }).catch(() => {});
     }
 
-    const PLAY_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>';
-    const PAUSE_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+    const PLAY_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.86a1 1 0 0 1 1.52-.85l10.8 6.64a1 1 0 0 1 0 1.7l-10.8 6.64a1 1 0 0 1-1.52-.85V4.86z"/></svg>';
+    const PAUSE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>';
 
     function setPlaying(nextState) {
       playing = nextState;
@@ -320,14 +329,15 @@
       centerBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
       if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
       if (playing) {
+        renderAt(currentSec, { triggerDanmaku: true, useFrame: true });
         tickTimer = setInterval(() => {
           if (currentSec + 1 >= duration) {
-            renderAt(duration, { triggerDanmaku: true });
+            renderAt(duration, { triggerDanmaku: true, useFrame: true });
             setPlaying(false);
             persistProgress();
             return;
           }
-          renderAt(currentSec + 1, { triggerDanmaku: true });
+          renderAt(currentSec + 1, { triggerDanmaku: true, useFrame: true });
         }, Math.max(250, Math.round(1000 / speed)));
       } else {
         persistProgress();
@@ -379,7 +389,44 @@
       });
       scrubber.addEventListener('mouseleave', () => scrubPreview.classList.remove('visible'));
     }
-    speedSelect.addEventListener('change', () => { speed = Number(speedSelect.value || 1); if (playing) setPlaying(true); });
+    // Custom floating Quality & Speed menus (replaces native <select>)
+    document.querySelectorAll('[data-quality]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        const val = opt.dataset.quality;
+        if (qualityBtn) qualityBtn.textContent = val;
+        opt.closest('.p-float-menu')?.querySelectorAll('[data-quality]').forEach((o) => o.classList.toggle('active', o === opt));
+      });
+    });
+    document.querySelectorAll('[data-speed]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        speed = Number(opt.dataset.speed || 1);
+        if (speedBtn) speedBtn.textContent = speed === 1 ? '倍速' : `${speed}x`;
+        opt.closest('.p-float-menu')?.querySelectorAll('[data-speed]').forEach((o) => o.classList.toggle('active', o === opt));
+        if (playing) setPlaying(true);
+      });
+    });
+
+    // Danmaku color popover
+    const dmSettingWrap = document.getElementById('dm-setting-wrap');
+    const dmSettingBtn = document.getElementById('dm-setting-btn');
+    const dmColorInput = document.getElementById('dm-color-input');
+    if (dmSettingWrap && dmSettingBtn) {
+      dmSettingBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        dmSettingWrap.classList.toggle('open');
+      });
+      document.addEventListener('click', (e) => {
+        if (!dmSettingWrap.contains(e.target)) dmSettingWrap.classList.remove('open');
+      });
+      dmSettingWrap.querySelectorAll('[data-dm-color]').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          if (dmColorInput) dmColorInput.value = sw.dataset.dmColor || '#ffffff';
+          dmSettingWrap.querySelectorAll('[data-dm-color]').forEach((b) => b.classList.toggle('active', b === sw));
+          dmSettingWrap.classList.remove('open');
+        });
+      });
+    }
+
     dmToggle.addEventListener('click', () => {
       danmakuEnabled = !danmakuEnabled;
       dmToggle.classList.toggle('active', danmakuEnabled);
@@ -388,10 +435,11 @@
     document.querySelectorAll('.dm-row[data-time-sec]').forEach((row) => {
       row.addEventListener('click', () => {
         firedDanmaku.clear();
-        renderAt(Number(row.dataset.timeSec || 0), { triggerDanmaku: true });
+        renderAt(Number(row.dataset.timeSec || 0), { triggerDanmaku: true, useFrame: true });
       });
     });
-    renderAt(currentSec);
+    // Initial render keeps crisp HD cover poster until play/scrub begins
+    renderAt(currentSec, { triggerDanmaku: false, useFrame: false });
 
     // Send Danmaku
     const dmForm = document.getElementById('danmaku-form');
@@ -400,7 +448,8 @@
       dmForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const input = dmForm.querySelector('input[name="text"]');
-        const color = dmForm.querySelector('select[name="color"]').value;
+        const colorEl = dmForm.querySelector('[name="color"]');
+        const color = colorEl ? colorEl.value : '#ffffff';
         const text = (input.value || '').trim();
         if (!text) return;
         const { data } = await apiPost(`/api/video/${encodeURIComponent(bvid)}/danmaku`, { text, color, time_sec: currentSec });
@@ -409,14 +458,18 @@
           danmakuList.push(data.danmaku);
           spawnDanmaku(data.danmaku);
           const cntEl = document.getElementById('dm-count-label');
-          if (cntEl) cntEl.textContent = `${data.danmaku_count} 条弹幕`;
+          if (cntEl) {
+            const sp = cntEl.querySelector('span');
+            if (sp) sp.textContent = String(data.danmaku_count);
+            else cntEl.textContent = String(data.danmaku_count);
+          }
           if (dmListBox) {
             const row = document.createElement('div');
             row.className = 'dm-row';
             row.dataset.timeSec = String(data.danmaku.time_sec);
             row.innerHTML = `<span class="t">${fmtTime(data.danmaku.time_sec)}</span><span class="txt"></span>`;
             row.querySelector('.txt').textContent = data.danmaku.text;
-            row.addEventListener('click', () => renderAt(data.danmaku.time_sec, { triggerDanmaku: true }));
+            row.addEventListener('click', () => renderAt(data.danmaku.time_sec, { triggerDanmaku: true, useFrame: true }));
             dmListBox.prepend(row);
           }
         }
@@ -448,7 +501,8 @@
       const fBtn = document.querySelector('[data-video-action="follow"]');
       if (fBtn && data.is_followed !== undefined) {
         fBtn.classList.toggle('active', Boolean(data.is_followed));
-        fBtn.textContent = data.is_followed ? '已关注' : '+ 关注';
+        const suffix = fBtn.dataset.followerFmt ? ` ${fBtn.dataset.followerFmt}` : '';
+        fBtn.textContent = data.is_followed ? `已关注${suffix}` : `+ 关注${suffix}`;
       }
       const coinEl = document.getElementById('pop-coin-count');
       if (coinEl && data.coins_left !== undefined) coinEl.textContent = String(data.coins_left);
@@ -477,6 +531,23 @@
         };
         showToast(labels[action] || '操作成功');
       });
+    });
+
+    // Description expand/collapse & right-side utility feedback
+    const descToggle = document.getElementById('desc-toggle-btn');
+    const descText = document.getElementById('watch-desc-text');
+    if (descToggle && descText) {
+      descToggle.addEventListener('click', () => {
+        const clamped = descText.classList.toggle('clamped');
+        descToggle.textContent = clamped ? '展开更多' : '收起';
+      });
+    }
+    const complaintBtn = document.getElementById('video-complaint-btn');
+    if (complaintBtn) complaintBtn.addEventListener('click', () => showToast('已收到稿件反馈'));
+    const noteBtn = document.getElementById('video-note-btn');
+    if (noteBtn) noteBtn.addEventListener('click', () => showToast('笔记时间戳 ' + fmtTime(currentSec) + ' 已记录'));
+    document.querySelectorAll('[data-comment-dislike]').forEach((b) => {
+      b.addEventListener('click', () => b.classList.toggle('active'));
     });
 
     // Coin Modal Confirmation
@@ -637,7 +708,7 @@
     });
   }
 
-  const creatorForm = document.getElementById('creator-publish-form');
+    const creatorForm = document.getElementById('creator-publish-form');
   if (creatorForm) {
     creatorForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -648,5 +719,14 @@
       const { data } = await apiPost('/api/creator/publish', { title, channel, cover, description });
       if (data.ok && data.url) window.location.href = data.url;
     });
+  }
+
+  // ---------------- 6. Back-to-top floating utility button ----------------
+  const backTopBtn = document.getElementById('bili-back-top');
+  if (backTopBtn) {
+    const syncBackTop = () => backTopBtn.classList.toggle('visible', window.scrollY > 320);
+    window.addEventListener('scroll', syncBackTop, { passive: true });
+    syncBackTop();
+    backTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 })();

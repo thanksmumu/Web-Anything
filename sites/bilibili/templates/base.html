@@ -12,8 +12,8 @@
     <div class="bili-topbar">
       <nav class="bili-nav-left" aria-label="主导航">
         {% if compact_header %}
-        <a class="bili-logo-inline" href="/">{{ ic.bili_logo('#00aeec', 26) }}</a>
-        <a href="/">首页</a>
+        <a class="bili-logo-inline" href="/">{{ ic.bili_logo('#00aeec', 60, 27) }}</a>
+        <a href="/" class="nav-home-compact"><span>首页</span><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
         {% else %}
         <a href="/" class="nav-home-link">{{ ic.tv_mini() }}<span>首页</span></a>
         {% endif %}
@@ -121,7 +121,9 @@
 
     {% if not compact_header %}
     <div class="bili-banner-logo">
-      <a class="bili-wordmark" href="/" aria-label="哔哩哔哩首页">{{ ic.bili_logo('#ffffff', 42) }}</a>
+      <a class="bili-wordmark" href="/" aria-label="哔哩哔哩首页">
+        <img src="/static/banners/bili_banner_logo.png" alt="bilibili" width="162" height="78">
+      </a>
     </div>
     {% endif %}
   </header>
@@ -205,6 +207,7 @@
     </div>
   </div>
 
+  <button type="button" class="bili-back-top" id="bili-back-top" title="返回顶部" aria-label="返回顶部">{{ ic.arrow_up() }}<span>顶部</span></button>
   <footer class="bili-footer">
     bilibili
   </footer>

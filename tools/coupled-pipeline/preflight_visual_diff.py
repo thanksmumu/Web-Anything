@@ -429,6 +429,12 @@ def run_visual_diff_preflight(
     from playwright.sync_api import sync_playwright
 
     t0 = time.perf_counter()
+    candidate_root = candidate_root.resolve()
+    output_dir = output_dir.resolve()
+    if evidence_dir is not None:
+        evidence_dir = evidence_dir.resolve()
+    if source_screenshot is not None:
+        source_screenshot = source_screenshot.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
     captures: list[dict[str, Any]] = []
     if source_screenshot is not None and source_screenshot.is_file():

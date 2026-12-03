@@ -34,7 +34,7 @@
     <div class="bili-hero-grid">
       <div class="bili-carousel" id="bili-carousel">
         {% for item in carousel_items %}
-        <a class="bili-slide {% if loop.first %}active{% endif %}" href="/video/{{ item.bvid }}">
+        <a class="bili-slide {% if loop.first %}active{% endif %}" href="/video/{{ item.bvid }}" style="--slide-rgb: {{ item.slide_rgb }}">
           <div class="bili-slide-media">
             <img src="{{ item.cover }}" alt="{{ item.title }}">
           </div>
@@ -69,7 +69,11 @@
         </a>
         <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
         <div class="bili-card-meta">
+          {% if v.likes >= 55000 %}
+          <span class="bili-like-tag">{{ (v.likes // 10000) }}万点赞</span>
+          {% else %}
           <span class="bili-up-svg">{{ ic.up_badge() }}</span>
+          {% endif %}
           <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
           <span>· {{ v.pubdate | fmt_date }}</span>
         </div>
@@ -100,7 +104,11 @@
       </a>
       <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
       <div class="bili-card-meta">
+        {% if v.likes >= 55000 %}
+        <span class="bili-like-tag">{{ (v.likes // 10000) }}万点赞</span>
+        {% else %}
         <span class="bili-up-svg">{{ ic.up_badge() }}</span>
+        {% endif %}
         <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
         <span>· {{ v.pubdate | fmt_date }}</span>
       </div>

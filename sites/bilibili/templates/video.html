@@ -16,7 +16,7 @@
 
     <div class="player-shell" id="bili-player" data-bvid="{{ video.bvid }}" data-duration="{{ video.duration }}" data-resume-sec="{{ resume_sec }}">
       <div class="player-stage" id="player-stage">
-        <img id="player-frame-img" class="player-frame-img" src="{{ frames[0].src if frames else video.cover }}" alt="{{ video.title }}">
+        <img id="player-frame-img" class="player-frame-img" src="{{ video.cover }}" data-cover="{{ video.cover }}" alt="{{ video.title }}">
         <div class="danmaku-layer" id="danmaku-layer"></div>
         <button type="button" class="player-center-btn" id="player-center-btn" aria-label="播放或暂停">{{ ic.player_play() }}</button>
 
@@ -33,19 +33,26 @@
             <button type="button" class="p-ico-btn" id="player-play-btn" aria-label="播放或暂停">{{ ic.player_play() }}</button>
             <span class="p-time" id="player-time-label">{{ resume_sec | fmt_duration }} / {{ video.duration | fmt_duration }}</span>
             <div class="player-right-ctrls">
-              <select class="p-ghost-select" aria-label="清晰度">
-                <option value="1080p" selected>1080P 高清</option>
-                <option value="720p">720P 高清</option>
-                <option value="auto">自动</option>
-              </select>
-              <select id="player-speed" class="p-ghost-select" aria-label="倍速">
-                <option value="2">2.0x</option>
-                <option value="1.5">1.5x</option>
-                <option value="1.25">1.25x</option>
-                <option value="1" selected>倍速</option>
-                <option value="0.75">0.75x</option>
-                <option value="0.5">0.5x</option>
-              </select>
+              <div class="p-menu-wrap" data-player-menu>
+                <button type="button" class="p-text-btn" id="player-quality-btn">1080P 高清</button>
+                <div class="p-float-menu">
+                  <button type="button" class="p-menu-opt active" data-quality="1080P 高清">1080P 高清</button>
+                  <button type="button" class="p-menu-opt" data-quality="720P 高清">720P 高清</button>
+                  <button type="button" class="p-menu-opt" data-quality="480P 清晰">480P 清晰</button>
+                  <button type="button" class="p-menu-opt" data-quality="自动">自动</button>
+                </div>
+              </div>
+              <div class="p-menu-wrap" data-player-menu>
+                <button type="button" class="p-text-btn" id="player-speed-btn">倍速</button>
+                <div class="p-float-menu">
+                  <button type="button" class="p-menu-opt" data-speed="2">2.0x</button>
+                  <button type="button" class="p-menu-opt" data-speed="1.5">1.5x</button>
+                  <button type="button" class="p-menu-opt" data-speed="1.25">1.25x</button>
+                  <button type="button" class="p-menu-opt active" data-speed="1">1.0x</button>
+                  <button type="button" class="p-menu-opt" data-speed="0.75">0.75x</button>
+                  <button type="button" class="p-menu-opt" data-speed="0.5">0.5x</button>
+                </div>
+              </div>
               <button type="button" class="p-ico-btn" id="player-mute-btn" title="音量">{{ ic.player_vol() }}</button>
               <button type="button" class="p-ico-btn" id="player-wide-btn" title="宽屏模式">{{ ic.player_wide() }}</button>
               <button type="button" class="p-ico-btn" id="player-full-btn" title="全屏">{{ ic.player_full() }}</button>
@@ -56,15 +63,28 @@
 
       <div class="danmaku-bar">
         <span class="dm-stat">已装填 {{ danmaku_list | length }} 条弹幕</span>
-        <button type="button" class="dm-toggle-svg active" id="player-dm-toggle" title="关闭/开启弹幕" aria-label="弹幕开关">{{ ic.dm_switch(True) }}</button>
+        <div class="dm-ctrl-icons">
+          <button type="button" class="dm-toggle-svg active" id="player-dm-toggle" title="关闭/开启弹幕" aria-label="弹幕开关">
+            <span class="dm-svg-on">{{ ic.dm_switch(True) }}</span>
+            <span class="dm-svg-off">{{ ic.dm_switch(False) }}</span>
+          </button>
+          <div class="dm-setting-wrap" id="dm-setting-wrap">
+            <button type="button" class="dm-setting-btn" id="dm-setting-btn" title="弹幕显示设置" aria-label="弹幕颜色设置">{{ ic.dm_setting() }}</button>
+            <div class="dm-color-popover" id="dm-color-popover">
+              <div class="dm-pop-label">弹幕颜色</div>
+              <div class="dm-swatch-row">
+                <button type="button" class="dm-swatch active" data-dm-color="#ffffff" style="background:#ffffff" title="白色"></button>
+                <button type="button" class="dm-swatch" data-dm-color="#fb7299" style="background:#fb7299" title="粉色"></button>
+                <button type="button" class="dm-swatch" data-dm-color="#00aeec" style="background:#00aeec" title="蓝色"></button>
+                <button type="button" class="dm-swatch" data-dm-color="#ffd04b" style="background:#ffd04b" title="金色"></button>
+                <button type="button" class="dm-swatch" data-dm-color="#52c41a" style="background:#52c41a" title="绿色"></button>
+                <button type="button" class="dm-swatch" data-dm-color="#fe0302" style="background:#fe0302" title="红色"></button>
+              </div>
+            </div>
+          </div>
+        </div>
         <form class="dm-form" id="danmaku-form">
-          <select name="color" aria-label="弹幕颜色" title="弹幕颜色">
-            <option value="#ffffff">白</option>
-            <option value="#fb7299">粉</option>
-            <option value="#00aeec">蓝</option>
-            <option value="#ffd04b">金</option>
-            <option value="#52c41a">绿</option>
-          </select>
+          <input type="hidden" name="color" id="dm-color-input" value="#ffffff">
           {% if current_user %}
           <input name="text" type="text" placeholder="发个友善的弹幕见证当下" autocomplete="off">
           <span class="dm-etiquette">弹幕礼仪 &gt;</span>
@@ -79,26 +99,35 @@
       </div>
     </div>
 
-    <!-- Authentic Bilibili 三连 Toolbar -->
+    <!-- Authentic Bilibili 三连 + Right Utility Toolbar -->
     <div class="action-bar">
-      <button type="button" class="act-btn {% if user_action.is_liked %}active{% endif %}" data-video-action="like" title="点赞">
-        <span class="act-ico">{{ ic.thumb_up(26) }}</span><span class="cnt">{{ video.likes | fmt_count }}</span>
-      </button>
-      <button type="button" class="act-btn {% if user_action.coin_count > 0 %}active{% endif %}" data-video-action="coin" title="投币">
-        <span class="act-ico">{{ ic.bili_coin(26) }}</span><span class="cnt">{{ video.coins | fmt_count }}</span>
-      </button>
-      <button type="button" class="act-btn {% if user_action.is_favorited %}active{% endif %}" data-video-action="favorite" title="收藏">
-        <span class="act-ico">{{ ic.star_solid(26) }}</span><span class="cnt">{{ video.favorites | fmt_count }}</span>
-      </button>
-      <button type="button" class="act-btn" data-video-action="share" title="分享">
-        <span class="act-ico">{{ ic.share_arrow(26) }}</span><span class="cnt">{{ video.shares | fmt_count }}</span>
-      </button>
-      <span class="action-toast" id="action-toast" aria-live="polite"></span>
-      <button type="button" class="act-right-btn {% if user_action.is_watch_later %}active{% endif %}" data-video-action="watch_later">{{ ic.watch_later_clock() }}<span>稍后再看</span></button>
+      <div class="action-bar-left">
+        <button type="button" class="act-btn {% if user_action.is_liked %}active{% endif %}" data-video-action="like" title="点赞">
+          <span class="act-ico">{{ ic.thumb_up(28) }}</span><span class="cnt">{{ video.likes | fmt_count }}</span>
+        </button>
+        <button type="button" class="act-btn {% if user_action.coin_count > 0 %}active{% endif %}" data-video-action="coin" title="投币">
+          <span class="act-ico">{{ ic.bili_coin(28) }}</span><span class="cnt">{{ video.coins | fmt_count }}</span>
+        </button>
+        <button type="button" class="act-btn {% if user_action.is_favorited %}active{% endif %}" data-video-action="favorite" title="收藏">
+          <span class="act-ico">{{ ic.star_solid(28) }}</span><span class="cnt">{{ video.favorites | fmt_count }}</span>
+        </button>
+        <button type="button" class="act-btn" data-video-action="share" title="转发">
+          <span class="act-ico">{{ ic.share_arrow(28) }}</span><span class="cnt">{{ video.shares | fmt_count }}</span>
+        </button>
+        <span class="action-toast" id="action-toast" aria-live="polite"></span>
+      </div>
+      <div class="action-bar-right">
+        <button type="button" class="act-right-btn" id="video-complaint-btn">{{ ic.complaint() }}<span>稿件举报</span></button>
+        <button type="button" class="act-right-btn" id="video-note-btn">{{ ic.note() }}<span>记笔记</span></button>
+        <button type="button" class="act-right-btn {% if user_action.is_watch_later %}active{% endif %}" data-video-action="watch_later" title="稍后再看">{{ ic.tool_watchlater() }}<span>稍后再看</span></button>
+      </div>
     </div>
 
     <div class="watch-desc">
-      <div>{{ video.description or video.title }}</div>
+      <div class="watch-desc-text clamped" id="watch-desc-text">{{ video.description or video.title }}</div>
+      {% if (video.description or '') | length > 90 %}
+      <button type="button" class="desc-toggle-btn" id="desc-toggle-btn">展开更多</button>
+      {% endif %}
       <div class="watch-tags">
         <a class="watch-tag" href="/channel/{{ video.channel }}">{{ video.channel }}</a>
         {% if video.tname and video.tname != video.channel %}<a class="watch-tag" href="/search?q={{ video.tname | urlencode }}">{{ video.tname }}</a>{% endif %}
@@ -125,11 +154,15 @@
         <article class="comment-item" data-comment-id="{{ cm.id }}">
           <img class="comment-avatar" src="{{ cm.author_avatar or '/static/avatars/user_alt.jpg' }}" alt="">
           <div class="comment-main">
-            <div class="comment-author">{{ cm.author }}</div>
+            <div class="comment-author-row">
+              <span class="comment-author">{{ cm.author }}</span>
+              <span class="cm-lv lv-{{ cm.author_level or 5 }}">LV{{ cm.author_level or 5 }}</span>
+            </div>
             <p class="comment-body">{{ cm.content }}</p>
             <div class="comment-foot">
               <span>{{ cm.created_at | fmt_datetime }}</span>
               <button type="button" class="comment-action-btn {% if cm.is_liked %}active{% endif %}" data-comment-like="{{ cm.id }}">{{ ic.thumb_up(14) }} <span class="cnt">{{ cm.likes }}</span></button>
+              <button type="button" class="comment-action-btn" data-comment-dislike aria-label="点踩">{{ ic.thumb_down(14) }}</button>
               <button type="button" class="comment-action-btn" data-reply-toggle="{{ cm.id }}">回复</button>
               {% if current_user and cm.author_uid == current_user.uid %}
               <button type="button" class="comment-action-btn" data-comment-delete="{{ cm.id }}">删除</button>
@@ -142,10 +175,11 @@
             {% if cm.replies %}
             <div class="reply-list">
               {% for rep in cm.replies %}
-              <div>
-                <span style="font-weight:600;color:#61666d;font-size:13px">{{ rep.author }}</span>
-                <span style="font-size:13px;margin-left:6px">{{ rep.content }}</span>
-                <span style="font-size:12px;color:#9499a0;margin-left:8px">{{ rep.created_at | fmt_datetime }}</span>
+              <div class="reply-item">
+                <span class="reply-author">{{ rep.author }}</span>
+                <span class="cm-lv lv-{{ rep.author_level or 4 }}">LV{{ rep.author_level or 4 }}</span>
+                <span class="reply-content">{{ rep.content }}</span>
+                <span class="reply-time">{{ rep.created_at | fmt_datetime }}</span>
               </div>
               {% endfor %}
             </div>
@@ -171,7 +205,7 @@
         </div>
         <div class="up-bio">{{ creator.bio }}</div>
         <div class="up-actions">
-          <button type="button" class="follow-btn {% if is_followed %}active{% endif %}" data-video-action="follow">{% if is_followed %}已关注 {{ creator.follower_count | fmt_count }}{% else %}+ 关注 {{ creator.follower_count | fmt_count }}{% endif %}</button>
+          <button type="button" class="follow-btn {% if is_followed %}active{% endif %}" data-video-action="follow" data-follower-fmt="{{ creator.follower_count | fmt_count }}">{% if is_followed %}已关注 {{ creator.follower_count | fmt_count }}{% else %}+ 关注 {{ creator.follower_count | fmt_count }}{% endif %}</button>
         </div>
       </div>
     </div>
@@ -179,8 +213,8 @@
     <!-- Collapsible Danmaku List (collapsed cleanly by default just like real Bilibili!) -->
     <div class="side-panel dm-collapsible" id="dm-side-panel">
       <button type="button" class="side-panel-head dm-collapse-trigger" id="dm-collapse-btn" aria-expanded="false">
-        <span>弹幕列表</span>
-        <span class="dm-chevron">⌄</span>
+        <span class="dm-panel-title">弹幕列表 <span class="dm-more-dots">⋮</span></span>
+        <span class="dm-chevron"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6L8 10.5L12.5 6"/></svg></span>
       </button>
       <div class="dm-table-wrap" id="dm-table-wrap">
         {% for dm in danmaku_list %}
