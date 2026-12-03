@@ -88,9 +88,15 @@ def build_parser() -> argparse.ArgumentParser:
     capture.add_argument("--max-assets", type=int, default=250)
     capture.add_argument("--max-asset-bytes", type=int, default=8_000_000)
     capture.add_argument("--no-scroll-lazy", action="store_true")
-    for name in ("logs", "close"):
+    for name in ("tabs", "logs", "close"):
         command = subparsers.add_parser(name)
         command.add_argument("session_id")
+    switch_tab = subparsers.add_parser("switch-tab")
+    switch_tab.add_argument("session_id")
+    switch_tab.add_argument("index", type=int)
+    close_tab = subparsers.add_parser("close-tab")
+    close_tab.add_argument("session_id")
+    close_tab.add_argument("--index", type=int, default=None)
     return parser
 
 
@@ -145,6 +151,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             "max_asset_bytes": args.max_asset_bytes,
             "scroll_lazy": not args.no_scroll_lazy,
         })
+    elif args.command == "tabs":
+        result = request("/v1/tabs", {"session_id": args.session_id})
+    elif args.command == "switch-tab":
+        result = request("/v1/switch-tab", {"session_id": args.session_id, "index": args.index})
+    elif args.command == "close-tab":
+        payload: dict[str, Any] = {"session_id": args.session_id}
+        if args.index is not None:
+            payload["index"] = args.index
+        result = request("/v1/close-tab", payload)
     elif args.command == "logs":
         result = request("/v1/logs", {"session_id": args.session_id})
     else:

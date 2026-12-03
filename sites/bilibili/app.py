@@ -5,11 +5,13 @@ from __future__ import annotations
 from datetime import datetime
 import os
 from pathlib import Path
+import re
 import secrets
 import time
 from typing import Any
 
 from flask import Flask, abort, jsonify, make_response, redirect, render_template, request, url_for
+from markupsafe import Markup, escape
 
 from db import (
     DEFAULT_ACTIVE_UID,
@@ -130,10 +132,31 @@ def fmt_datetime(ts: int | None) -> str:
     return datetime.fromtimestamp(int(ts)).strftime("%Y-%m-%d %H:%M")
 
 
+def highlight_kw(text: str | None, keyword: str | None) -> Markup:
+    raw = str(text or "")
+    kw = str(keyword or "").strip()
+    if not kw:
+        return Markup(escape(raw))
+    tokens = [t for t in kw.split() if t]
+    if not tokens:
+        return Markup(escape(raw))
+    pattern = re.compile("(" + "|".join(re.escape(t) for t in tokens) + ")", re.IGNORECASE)
+    parts = pattern.split(raw)
+    out: list[str] = []
+    for idx, part in enumerate(parts):
+        esc = str(escape(part))
+        if idx % 2 == 1:
+            out.append(f'<em class="kw-hl">{esc}</em>')
+        else:
+            out.append(esc)
+    return Markup("".join(out))
+
+
 app.jinja_env.filters["fmt_count"] = fmt_count
 app.jinja_env.filters["fmt_duration"] = fmt_duration
 app.jinja_env.filters["fmt_date"] = fmt_date
 app.jinja_env.filters["fmt_datetime"] = fmt_datetime
+app.jinja_env.filters["highlight_kw"] = highlight_kw
 
 
 def get_current_user(conn: Any) -> dict[str, Any] | None:
@@ -469,30 +492,85 @@ def home(channel_name: str = ""):
         conn.close()
 
 
+POPULAR_RANK_PARTITIONS = [
+    "全部", "番剧", "国创", "纪录片", "电影", "电视剧", "综艺", "动画", "游戏",
+    "鬼畜", "音乐", "舞蹈", "影视", "娱乐", "知识", "科技数码", "美食", "汽车", "时尚美妆", "体育运动",
+]
+
+
 @app.route("/popular")
-def popular():
+@app.route("/v/popular/all")
+@app.route("/v/popular/<tab_name>")
+@app.route("/v/popular/rank/<channel_name>")
+def popular(tab_name: str = "all", channel_name: str = ""):
+    if request.path.startswith("/v/popular/rank"):
+        active_tab = "rank"
+        active_partition = "全部" if channel_name in {"", "all"} else channel_name
+    else:
+        active_tab = tab_name if tab_name in {"all", "weekly", "history", "rank", "music", "game"} else "all"
+        active_partition = request.args.get("partition", "全部").strip() or "全部"
+
+    mapped_channel = CHANNEL_ALIAS.get(active_partition, active_partition)
     conn = get_conn()
     try:
         user = get_current_user(conn)
-        videos = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC").fetchall()]
+        sql = "SELECT * FROM videos WHERE 1=1"
+        params: list[Any] = []
+        if active_tab == "music":
+            sql += " AND (channel = '音乐' OR tname LIKE '%音乐%')"
+        elif active_tab == "game":
+            sql += " AND (channel = '游戏' OR tname LIKE '%游戏%')"
+        elif active_tab == "rank" and active_partition != "全部":
+            sql += " AND (channel = ? OR tname LIKE ?)"
+            params.extend([mapped_channel, f"%{active_partition}%"])
+
+        if active_tab == "weekly":
+            sql += " ORDER BY likes DESC, views DESC"
+        elif active_tab == "history":
+            sql += " ORDER BY favorites DESC, views DESC"
+        else:
+            sql += " ORDER BY views DESC, likes DESC"
+
+        videos = [dict(r) for r in conn.execute(sql, params).fetchall()]
+        if not videos:
+            videos = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC").fetchall()]
         _attach_preview_frames(conn, videos, uid=user["uid"] if user else None)
-        return render_template("popular.html", videos=videos, query="")
+        for v in videos:
+            if v["views"] >= 1_000_000:
+                v["pop_reason"] = "百万播放"
+            elif v["likes"] >= 50_000:
+                v["pop_reason"] = f"{v['likes'] // 10_000}万点赞"
+            elif v["danmaku_count"] >= 1_500:
+                v["pop_reason"] = "人气飙升"
+            else:
+                v["pop_reason"] = ""
+        return render_template(
+            "popular.html",
+            videos=videos,
+            active_tab=active_tab,
+            active_partition=active_partition,
+            rank_partitions=POPULAR_RANK_PARTITIONS,
+            query="",
+        )
     finally:
         conn.close()
 
 
 @app.route("/search")
+@app.route("/all")
 def search():
-    q = request.args.get("q", "").strip()
+    q = (request.args.get("q") or request.args.get("keyword") or "").strip()
     tab = request.args.get("tab", "all").strip()
     order = request.args.get("order", "default").strip()
     channel = request.args.get("channel", "全部").strip()
+    duration_filter = request.args.get("duration", "0").strip()
     mapped_channel = CHANNEL_ALIAS.get(channel, channel)
 
     order_sql = {
         "views": "views DESC",
         "pubdate": "pubdate DESC",
         "danmaku": "danmaku_count DESC",
+        "fav": "favorites DESC",
     }.get(order, "views DESC, likes DESC")
 
     conn = get_conn()
@@ -517,6 +595,14 @@ def search():
         if channel and channel != "全部":
             sql += " AND (channel = ? OR tname LIKE ?)"
             params.extend([mapped_channel, f"%{channel}%"])
+        if duration_filter == "1":
+            sql += " AND duration < 600"
+        elif duration_filter == "2":
+            sql += " AND duration >= 600 AND duration < 1800"
+        elif duration_filter == "3":
+            sql += " AND duration >= 1800 AND duration < 3600"
+        elif duration_filter == "4":
+            sql += " AND duration >= 3600"
         sql += f" ORDER BY {order_sql}"
         videos = [dict(r) for r in conn.execute(sql, params).fetchall()]
         _attach_preview_frames(conn, videos, uid=uid)
@@ -551,6 +637,7 @@ def search():
             active_tab=tab,
             active_order=order,
             active_channel=channel,
+            active_duration=duration_filter,
             videos=videos,
             creators=up_rows,
             filter_channels=["全部", "游戏", "动画", "科技", "知识", "生活", "音乐", "美食", "影视"],
@@ -706,8 +793,18 @@ def video_detail(bvid: str):
 
 
 @app.route("/space/<int:uid>")
-def user_space(uid: int):
-    tab = request.args.get("tab", "home").strip()
+@app.route("/space/<int:uid>/<subtab>")
+def user_space(uid: int, subtab: str = ""):
+    subtab_map = {
+        "video": "videos",
+        "videos": "videos",
+        "dynamic": "dynamic",
+        "favlist": "fav",
+        "fans": "following",
+        "follow": "following",
+    }
+    tab = subtab_map.get(subtab.strip().lower(), request.args.get("tab", "home").strip())
+    kw = request.args.get("kw", "").strip()
     conn = get_conn()
     try:
         profile_row = conn.execute("SELECT * FROM users WHERE uid = ?", (uid,)).fetchone()
@@ -724,11 +821,30 @@ def user_space(uid: int):
             ).fetchone()
         )
         p_stats = _user_stats(conn, uid)
-        uploaded = [
-            dict(r)
-            for r in conn.execute("SELECT * FROM videos WHERE owner_mid = ? ORDER BY pubdate DESC", (uid,)).fetchall()
-        ]
+        if kw:
+            uploaded = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM videos WHERE owner_mid = ? AND (title LIKE ? OR description LIKE ?) ORDER BY pubdate DESC",
+                    (uid, f"%{kw}%", f"%{kw}%"),
+                ).fetchall()
+            ]
+        else:
+            uploaded = [
+                dict(r)
+                for r in conn.execute("SELECT * FROM videos WHERE owner_mid = ? ORDER BY pubdate DESC", (uid,)).fetchall()
+            ]
         _attach_preview_frames(conn, uploaded, uid=viewer["uid"] if viewer else None)
+        # Channel collection so creator space always shows a rich "合集推荐" row like real space.bilibili.com
+        primary_ch = uploaded[0]["channel"] if uploaded else "知识"
+        collection_videos = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM videos ORDER BY (channel = ?) DESC, views DESC LIMIT 5",
+                (primary_ch,),
+            ).fetchall()
+        ]
+        _attach_preview_frames(conn, collection_videos, uid=viewer["uid"] if viewer else None)
         fav_videos = [
             dict(r)
             for r in conn.execute(
@@ -756,17 +872,22 @@ def user_space(uid: int):
                 (uid,),
             ).fetchall()
         ]
+        total_likes = sum(int(v.get("likes") or 0) for v in uploaded) + 12800
         return render_template(
             "space.html",
             profile=profile,
             p_stats=p_stats,
             active_tab=tab,
+            space_kw=kw,
             is_self=is_self,
             is_followed=is_followed,
             uploaded=uploaded,
+            collection_videos=collection_videos,
+            primary_channel=primary_ch,
             fav_videos=fav_videos,
             dynamics=dyn_rows,
             following_list=following_list,
+            total_likes=total_likes,
             query="",
         )
     finally:
@@ -774,8 +895,10 @@ def user_space(uid: int):
 
 
 @app.route("/dynamic")
+@app.route("/t")
 def dynamic_page():
     scope = request.args.get("scope", "all").strip()
+    filter_up = request.args.get("up", "").strip()
     conn = get_conn()
     try:
         user = get_current_user(conn)
@@ -795,8 +918,32 @@ def dynamic_page():
                 r["dynamic_id"]
                 for r in conn.execute("SELECT dynamic_id FROM dynamic_likes WHERE uid = ?", (uid,)).fetchall()
             }
+        # Fallback showcase UP strip when logged out or few follows so avatar bar looks lively
+        strip_users = list(followed_users)
+        if len(strip_users) < 8:
+            seen = {u["uid"] for u in strip_users}
+            extra_ups = [
+                dict(r)
+                for r in conn.execute("SELECT * FROM users WHERE is_creator = 1 ORDER BY follower_count DESC LIMIT 12").fetchall()
+            ]
+            for u in extra_ups:
+                if u["uid"] not in seen and len(strip_users) < 9:
+                    strip_users.append(u)
+                    seen.add(u["uid"])
 
-        if scope == "following" and uid is not None:
+        if filter_up.isdigit():
+            dyn_rows = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT d.*, u.uname, u.avatar, u.vip_label, v.title AS video_title, v.cover AS video_cover, v.views AS video_views, v.duration AS video_duration
+                       FROM dynamics d JOIN users u ON u.uid = d.uid
+                       LEFT JOIN videos v ON v.bvid = d.bvid
+                       WHERE d.uid = ?
+                       ORDER BY d.created_at DESC LIMIT 30""",
+                    (int(filter_up),),
+                ).fetchall()
+            ]
+        elif scope == "following" and uid is not None:
             dyn_rows = [
                 dict(r)
                 for r in conn.execute(
@@ -806,6 +953,17 @@ def dynamic_page():
                        WHERE d.uid = ? OR d.uid IN (SELECT target_uid FROM follows WHERE follower_uid = ?)
                        ORDER BY d.created_at DESC LIMIT 30""",
                     (uid, uid),
+                ).fetchall()
+            ]
+        elif scope == "video":
+            dyn_rows = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT d.*, u.uname, u.avatar, u.vip_label, v.title AS video_title, v.cover AS video_cover, v.views AS video_views, v.duration AS video_duration
+                       FROM dynamics d JOIN users u ON u.uid = d.uid
+                       LEFT JOIN videos v ON v.bvid = d.bvid
+                       WHERE d.bvid IS NOT NULL AND d.bvid != ''
+                       ORDER BY d.created_at DESC LIMIT 30"""
                 ).fetchall()
             ]
         else:
@@ -824,7 +982,9 @@ def dynamic_page():
             "dynamic.html",
             dynamics=dyn_rows,
             followed_users=followed_users,
+            strip_users=strip_users,
             active_scope=scope,
+            active_up=int(filter_up) if filter_up.isdigit() else 0,
             query="",
         )
     finally:
@@ -832,6 +992,7 @@ def dynamic_page():
 
 
 @app.route("/favorites")
+@app.route("/favlist")
 def favorites_page():
     tab = request.args.get("tab", "fav").strip()
     folder_id_raw = request.args.get("folder_id", "").strip()
@@ -889,6 +1050,7 @@ def favorites_page():
 
 
 @app.route("/history")
+@app.route("/account/history")
 def history_page():
     kw = request.args.get("kw", "").strip()
     conn = get_conn()
@@ -989,6 +1151,7 @@ def message_page():
 
 
 @app.route("/creator")
+@app.route("/member/platform/home")
 def creator_page():
     conn = get_conn()
     try:
@@ -1005,10 +1168,17 @@ def creator_page():
             r["cover"]
             for r in conn.execute("SELECT cover FROM videos ORDER BY pubdate DESC LIMIT 6").fetchall()
         ]
+        creator_metrics = {
+            "views": sum(int(v.get("views") or 0) for v in my_videos) + 3420,
+            "likes": sum(int(v.get("likes") or 0) for v in my_videos) + 218,
+            "coins": sum(int(v.get("coins") or 0) for v in my_videos) + 64,
+            "followers": int(user.get("follower_count") or 0),
+        }
         return render_template(
             "creator.html",
             my_videos=my_videos,
             sample_covers=sample_covers,
+            creator_metrics=creator_metrics,
             channels=["生活", "游戏", "科技", "知识", "动画", "音乐", "美食", "影视"],
             query="",
         )
@@ -1017,6 +1187,7 @@ def creator_page():
 
 
 @app.route("/vip")
+@app.route("/big")
 def vip_page():
     return render_template("vip.html", query="")
 

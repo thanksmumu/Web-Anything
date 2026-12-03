@@ -1,43 +1,73 @@
 {% extends "base.html" %}
 {% import "_icons.html" as ic %}
 {% set compact_header = True %}
+{% set hide_header_search = True %}
 {% block header_class %}compact{% endblock %}
-{% block title %}{{ query or '搜索' }} - 哔哩哔哩{% endblock %}
+{% block title %}{{ query or '搜索' }}-哔哩哔哩_bilibili{% endblock %}
 {% block body %}
-<main class="page-shell">
-  <div class="sub-nav-tabs">
-    <a class="{% if active_tab == 'all' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=all&order={{ active_order }}&channel={{ active_channel }}">综合</a>
-    <a class="{% if active_tab == 'video' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=video&order={{ active_order }}&channel={{ active_channel }}">视频 ({{ videos | length }})</a>
-    <a class="{% if active_tab == 'up' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=up">用户 ({{ creators | length }})</a>
+<section class="bili-search-hero">
+  <form class="search-big-bar" action="/search" method="get" role="search">
+    <span class="search-big-ico">{{ ic.search() }}</span>
+    <input name="q" type="search" value="{{ query or '' }}" placeholder="{{ default_search_placeholder }}" autocomplete="off" aria-label="搜索内容">
+    <input type="hidden" name="tab" value="{{ active_tab }}">
+    <button type="submit" class="search-big-btn">搜索</button>
+  </form>
+
+  <nav class="search-tabs" aria-label="搜索分类">
+    <a class="s-tab {% if active_tab == 'all' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=all&order={{ active_order }}&channel={{ active_channel }}">综合</a>
+    <a class="s-tab {% if active_tab == 'video' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=video&order={{ active_order }}&channel={{ active_channel }}">视频 <span class="s-cnt">{{ videos | length }}</span></a>
+    <a class="s-tab {% if active_tab == 'bangumi' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=bangumi&channel=动画">番剧 <span class="s-cnt">2</span></a>
+    <a class="s-tab {% if active_tab == 'movie' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=movie&channel=影视">影视 <span class="s-cnt">3</span></a>
+    <a class="s-tab {% if active_tab == 'live' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=live">直播 <span class="s-cnt">6</span></a>
+    <a class="s-tab {% if active_tab == 'article' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=article">专栏 <span class="s-cnt">12</span></a>
+    <a class="s-tab {% if active_tab == 'up' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=up">用户 <span class="s-cnt">{{ creators | length }}</span></a>
+  </nav>
+</section>
+
+<main class="search-page-main">
+  {% if active_tab != 'up' %}
+  <div class="search-filter-top">
+    <div class="search-order-pills">
+      {% for key, label in [('default','综合排序'),('views','最多播放'),('pubdate','最新发布'),('danmaku','最多弹幕'),('fav','最多收藏')] %}
+      <a class="s-filter-pill {% if active_order == key %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab={{ active_tab }}&order={{ key }}&channel={{ active_channel }}&duration={{ active_duration }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+    <button type="button" class="s-more-filter-btn {% if active_channel != '全部' or active_duration != '0' %}open{% endif %}" id="search-more-filter-btn">
+      <span>更多筛选</span>
+      <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+    </button>
   </div>
 
-  {% if active_tab != 'up' %}
-  <div class="filter-bar">
-    {% for key, label in [('default','综合排序'),('views','最多播放'),('pubdate','最新发布'),('danmaku','最多弹幕')] %}
-    <a class="bili-pill {% if active_order == key %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab={{ active_tab }}&order={{ key }}&channel={{ active_channel }}">{{ label }}</a>
-    {% endfor %}
-    <span style="color:#e3e5e7">|</span>
-    {% for ch in filter_channels %}
-    <a class="bili-pill {% if active_channel == ch %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab={{ active_tab }}&order={{ active_order }}&channel={{ ch }}">{{ ch }}</a>
-    {% endfor %}
+  <div class="search-more-panel {% if active_channel != '全部' or active_duration != '0' %}open{% endif %}" id="search-more-panel">
+    <div class="s-filter-row">
+      {% for dk, dlabel in [('0','全部时长'),('1','10分钟以下'),('2','10-30分钟'),('3','30-60分钟'),('4','60分钟以上')] %}
+      <a class="s-filter-pill {% if active_duration == dk %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab={{ active_tab }}&order={{ active_order }}&channel={{ active_channel }}&duration={{ dk }}">{{ dlabel }}</a>
+      {% endfor %}
+    </div>
+    <div class="s-filter-row">
+      {% for ch in filter_channels %}
+      <a class="s-filter-pill {% if active_channel == ch %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab={{ active_tab }}&order={{ active_order }}&channel={{ ch }}&duration={{ active_duration }}">{% if ch == '全部' %}全部分区{% else %}{{ ch }}{% endif %}</a>
+      {% endfor %}
+    </div>
   </div>
 
   {% if videos %}
-  <section class="bili-feed-grid">
+  <section class="bili-feed-grid search-video-grid">
     {% for v in videos %}
     <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
       <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
         <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
         <div class="bili-thumb-stats">
           <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
           <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
           <span class="dur">{{ v.duration | fmt_duration }}</span>
         </div>
       </a>
-      <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+      <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title | highlight_kw(query) }}</a>
       <div class="bili-card-meta">
         <span class="bili-up-svg">{{ ic.up_badge() }}</span>
-        <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
+        <a href="/space/{{ v.owner_mid }}">{{ v.owner_name | highlight_kw(query) }}</a>
         <span>· {{ v.pubdate | fmt_date }}</span>
       </div>
     </article>
@@ -50,15 +80,20 @@
   </div>
   {% endif %}
   {% else %}
-  <div class="rank-grid">
+  <div class="search-user-grid">
     {% for u in creators %}
-    <div class="side-card" style="display:flex;align-items:center;gap:14px">
-      <a href="/space/{{ u.uid }}"><img src="{{ u.avatar }}" alt="{{ u.uname }}" style="width:56px;height:56px;border-radius:50%;object-fit:cover"></a>
-      <div style="flex:1;min-width:0">
-        <a href="/space/{{ u.uid }}" style="font-weight:700;font-size:15px">{{ u.uname }}</a>
-        <div style="font-size:12px;color:#9499a0;margin-top:4px">{{ u.follower_count | fmt_count }} 粉丝 · {{ u.bio }}</div>
+    <div class="search-user-card">
+      <a class="su-avatar" href="/space/{{ u.uid }}"><img src="{{ u.avatar }}" alt="{{ u.uname }}"></a>
+      <div class="su-info">
+        <div class="su-name-row">
+          <a class="su-name" href="/space/{{ u.uid }}">{{ u.uname | highlight_kw(query) }}</a>
+          <span class="cm-lv lv-{{ u.level or 5 }}">LV{{ u.level or 5 }}</span>
+        </div>
+        <div class="su-stats">{{ u.follower_count | fmt_count }}粉丝 · {{ u.bio }}</div>
+        <div class="su-actions">
+          <button type="button" class="su-follow-btn {% if u.is_followed %}active{% endif %}" data-follow-uid="{{ u.uid }}">{% if u.is_followed %}已关注{% else %}+ 关注{% endif %}</button>
+        </div>
       </div>
-      <button type="button" class="follow-btn {% if u.is_followed %}active{% endif %}" style="flex:0 0 92px" data-follow-uid="{{ u.uid }}">{% if u.is_followed %}已关注{% else %}+ 关注{% endif %}</button>
     </div>
     {% endfor %}
   </div>

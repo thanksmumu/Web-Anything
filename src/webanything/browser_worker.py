@@ -101,13 +101,132 @@ def _loopback_host(hostname: str) -> bool:
         return False
 
 
-def _same_site(left: str, right: str) -> bool:
+AUTH_WALL_HOST_PREFIXES = ("passport.", "login.", "signin.", "auth.", "accounts.", "sso.")
+AUTH_WALL_PATH_RE = re.compile(
+    r"^/(?:login|signin|sign-in|passport|oauth|sso|account/login)(?:/|$)",
+    re.IGNORECASE,
+)
+SUBDOMAIN_INDEX_COLLAPSE = {
+    "search": {"/", "/all", "/index", "/index.html"},
+}
+
+
+def _host_matches_whitelist(hostname: str, extra_allowed_hosts: Sequence[str] | None = None) -> bool:
+    if not hostname or not extra_allowed_hosts:
+        return False
+    host = hostname.casefold().strip(".")
+    for raw_rule in extra_allowed_hosts:
+        rule = str(raw_rule or "").strip().casefold().strip(".")
+        if not rule:
+            continue
+        if rule.startswith("*."):
+            suffix = rule[2:]
+            if host == suffix or host.endswith("." + suffix):
+                return True
+        elif host == rule or _site_domain(host) == rule:
+            return True
+    return False
+
+
+def _same_site(left: str, right: str, *, extra_allowed_hosts: Sequence[str] | None = None) -> bool:
     left_host = urllib.parse.urlsplit(left).hostname or ""
     right_host = urllib.parse.urlsplit(right).hostname or ""
-    return bool(left_host and right_host and _site_domain(left_host) == _site_domain(right_host))
+    if not left_host or not right_host:
+        return False
+    if _site_domain(left_host) == _site_domain(right_host):
+        return True
+    return _host_matches_whitelist(right_host, extra_allowed_hosts)
 
 
-def _validate_url(raw: str, *, kind: str, seed_url: str) -> str:
+def subdomain_info(source_url: str, *, seed_url: str) -> dict[str, Any]:
+    """Classify whether `source_url` lives on a sibling subdomain relative to `seed_url`."""
+    src_host = (urllib.parse.urlsplit(source_url).hostname or "").casefold()
+    seed_host = (urllib.parse.urlsplit(seed_url).hostname or "").casefold()
+    site_dom = _site_domain(seed_host) if seed_host else _site_domain(src_host)
+    if not src_host or src_host == seed_host or src_host == f"www.{site_dom}" or src_host == site_dom:
+        return {
+            "source_host": src_host,
+            "seed_host": seed_host,
+            "is_subdomain": False,
+            "subdomain_label": "",
+        }
+    suffix = "." + site_dom
+    if site_dom and src_host.endswith(suffix):
+        prefix = src_host[: -len(suffix)].strip(".")
+        label = prefix.split(".")[-1] if prefix else ""
+    else:
+        label = src_host.split(".")[0]
+    is_sub = bool(label and label != "www")
+    return {
+        "source_host": src_host,
+        "seed_host": seed_host,
+        "is_subdomain": is_sub,
+        "subdomain_label": label if is_sub else "",
+    }
+
+
+def canonical_local_route(source_url: str, *, seed_url: str) -> str:
+    """Map multi-subdomain source URLs into collision-free single-origin local routes.
+
+    Examples (seed_url = https://www.bilibili.com/):
+      - https://www.bilibili.com/v/popular/all          -> /v/popular/all
+      - https://search.bilibili.com/all?keyword=李白    -> /search?keyword=李白
+      - https://space.bilibili.com/532741557            -> /space/532741557
+      - https://t.bilibili.com/                         -> /t
+      - https://member.bilibili.com/platform/home       -> /member/platform/home
+    """
+    parsed = urllib.parse.urlsplit(str(source_url or ""))
+    path = parsed.path or "/"
+    if not path.startswith("/"):
+        path = "/" + path
+    info = subdomain_info(source_url, seed_url=seed_url)
+    label = info["subdomain_label"]
+    if info["is_subdomain"] and label:
+        collapsed = SUBDOMAIN_INDEX_COLLAPSE.get(label, set())
+        if path in collapsed or path == "/":
+            mapped_path = f"/{label}"
+        elif path == f"/{label}" or path.startswith(f"/{label}/"):
+            mapped_path = path
+        else:
+            mapped_path = f"/{label}{path}"
+    else:
+        mapped_path = path
+    if len(mapped_path) > 1:
+        mapped_path = mapped_path.rstrip("/") or "/"
+    if parsed.query:
+        safe_pairs = [
+            (k, v)
+            for k, v in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+            if not SENSITIVE_QUERY_RE.search(k)
+        ]
+        if safe_pairs:
+            return f"{mapped_path}?{urllib.parse.urlencode(safe_pairs)}"
+    return mapped_path
+
+
+def is_auth_redirect(url: str, *, requested_url: str = "") -> bool:
+    """Return True when a navigation landed on a login/SSO wall instead of the requested page."""
+    parsed = urllib.parse.urlsplit(str(url or ""))
+    host = (parsed.hostname or "").casefold()
+    path = parsed.path or "/"
+    req_parsed = urllib.parse.urlsplit(str(requested_url or ""))
+    req_host = (req_parsed.hostname or "").casefold()
+    req_path = req_parsed.path or "/"
+    if host and any(host.startswith(prefix) for prefix in AUTH_WALL_HOST_PREFIXES):
+        if not req_host or not any(req_host.startswith(prefix) for prefix in AUTH_WALL_HOST_PREFIXES):
+            return True
+    if AUTH_WALL_PATH_RE.search(path) and not AUTH_WALL_PATH_RE.search(req_path):
+        return True
+    return False
+
+
+def _validate_url(
+    raw: str,
+    *,
+    kind: str,
+    seed_url: str,
+    extra_allowed_hosts: Sequence[str] | None = None,
+) -> str:
     parsed = urllib.parse.urlsplit(str(raw or ""))
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
         raise BrowserWorkerError("browser URL must be absolute HTTP(S)")
@@ -117,7 +236,7 @@ def _validate_url(raw: str, *, kind: str, seed_url: str) -> str:
         if SENSITIVE_QUERY_RE.search(key):
             raise BrowserWorkerError("browser URL contains a sensitive query parameter")
     if kind == "source":
-        if not _same_site(seed_url, raw):
+        if not _same_site(seed_url, raw, extra_allowed_hosts=extra_allowed_hosts):
             raise BrowserWorkerError("source navigation must remain on the authorized site")
     elif kind == "candidate":
         if not _loopback_host(parsed.hostname):
@@ -388,8 +507,17 @@ class BrowserWorker:
         block_source_network: bool = False,
         access_log: Path | None = None,
         stage_label: str = "",
+        extra_allowed_hosts: Sequence[str] | None = None,
     ) -> None:
-        self.source_url = _validate_url(source_url, kind="source", seed_url=source_url)
+        self.extra_allowed_hosts = tuple(
+            str(h).strip() for h in (extra_allowed_hosts or ()) if str(h).strip()
+        )
+        self.source_url = _validate_url(
+            source_url,
+            kind="source",
+            seed_url=source_url,
+            extra_allowed_hosts=self.extra_allowed_hosts,
+        )
         self.storage_state = storage_state.expanduser().resolve()
         self.artifact_root = artifact_root.expanduser().resolve()
         self.block_source_network = bool(block_source_network)
@@ -568,9 +696,20 @@ class BrowserWorker:
             )
 
     def _attach_page(self, session: BrowserSession, page: Any) -> None:
+        if getattr(page, "_webanything_attached", False):
+            return
+        try:
+            setattr(page, "_webanything_attached", True)
+        except Exception:
+            pass
         page.on("console", lambda message: self._record_console(session, message))
         page.on("response", lambda response: self._record_response(session, response))
         page.route("**/*", lambda route, request: self._route(session, route, request))
+
+    def _on_new_page(self, session: BrowserSession, opened_page: Any) -> None:
+        if opened_page not in session.owned_pages:
+            session.owned_pages.append(opened_page)
+        self._attach_page(session, opened_page)
 
     def _route(self, session: BrowserSession, route: Any, request: Any) -> None:
         method = request.method.upper()
@@ -582,7 +721,11 @@ class BrowserWorker:
             elif request.resource_type == "media" or _media_resource_url(request.url):
                 allowed, reason = False, "source_media_blocked"
             elif request.resource_type == "document":
-                if not _same_site(self.source_url, request.url):
+                if not _same_site(
+                    self.source_url,
+                    request.url,
+                    extra_allowed_hosts=self.extra_allowed_hosts,
+                ):
                     allowed, reason = False, "source_cross_site_document"
                 elif any(
                     SENSITIVE_QUERY_RE.search(key)
@@ -630,7 +773,12 @@ class BrowserWorker:
         if kind == "source" and self.block_source_network:
             self._log_access(method="open", kind=kind, url=_safe_log_url(url), allowed=False, reason="source_network_disabled_in_offline_arm")
             raise BrowserWorkerError("source_network_disabled_in_offline_arm")
-        target = _validate_url(url, kind=kind, seed_url=self.source_url)
+        target = _validate_url(
+            url,
+            kind=kind,
+            seed_url=self.source_url,
+            extra_allowed_hosts=self.extra_allowed_hosts,
+        )
         if width < 320 or height < 240 or width > 3840 or height > 2160:
             raise BrowserWorkerError("viewport is outside the supported range")
         options: dict[str, Any] = {
@@ -659,7 +807,7 @@ class BrowserWorker:
         self.sessions[session_id] = session
         self._attach_page(session, page)
         if owns_context:
-            context.on("page", lambda opened_page: self._attach_page(session, opened_page))
+            context.on("page", lambda opened_page: self._on_new_page(session, opened_page))
         try:
             page.goto(target, wait_until="domcontentloaded", timeout=60_000)
             self._settle_page(page)
@@ -670,7 +818,7 @@ class BrowserWorker:
                 page.close()
             self.sessions.pop(session_id, None)
             raise
-        state = self._page_state(session)
+        state = self._page_state(session, requested_url=target)
         self._log_access(method="open", kind=kind, url=state["url"], allowed=True, session_id=session_id)
         return state
 
@@ -680,23 +828,102 @@ class BrowserWorker:
         except KeyError as exc:
             raise BrowserWorkerError("unknown browser session") from exc
 
-    def _page_state(self, session: BrowserSession) -> dict[str, Any]:
-        return {
+    def _live_pages(self, session: BrowserSession) -> list[Any]:
+        alive = [p for p in session.owned_pages if not p.is_closed()]
+        if not alive and not session.page.is_closed():
+            alive = [session.page]
+        session.owned_pages = alive
+        if alive and session.page not in alive:
+            session.page = alive[-1]
+        return alive
+
+    def _page_state(self, session: BrowserSession, *, requested_url: str = "", opened_new_tab: bool = False) -> dict[str, Any]:
+        alive = self._live_pages(session)
+        safe_url = _safe_navigation_url(session.page.url)
+        state: dict[str, Any] = {
             "session_id": session.session_id,
             "kind": session.kind,
             "title": _sanitize_text(session.page.title(), limit=500),
-            "url": _safe_navigation_url(session.page.url),
+            "url": safe_url,
+            "tab_count": len(alive),
+            "active_tab_index": alive.index(session.page) if session.page in alive else 0,
+            "opened_new_tab": bool(opened_new_tab),
         }
+        if session.kind == "source":
+            sub = subdomain_info(session.page.url, seed_url=self.source_url)
+            state.update(sub)
+            state["canonical_local_route"] = canonical_local_route(
+                session.page.url, seed_url=self.source_url
+            )
+            state["auth_redirect_detected"] = is_auth_redirect(
+                session.page.url, requested_url=requested_url
+            )
+        return state
+
+    def list_tabs(self, session_id: str) -> dict[str, Any]:
+        session = self._session(session_id)
+        alive = self._live_pages(session)
+        tabs: list[dict[str, Any]] = []
+        for idx, page in enumerate(alive):
+            tab_entry: dict[str, Any] = {
+                "index": idx,
+                "active": page is session.page,
+                "title": _sanitize_text(page.title(), limit=300),
+                "url": _safe_navigation_url(page.url),
+            }
+            if session.kind == "source":
+                tab_entry["canonical_local_route"] = canonical_local_route(
+                    page.url, seed_url=self.source_url
+                )
+                tab_entry["auth_redirect_detected"] = is_auth_redirect(page.url)
+            tabs.append(tab_entry)
+        return {
+            "session_id": session_id,
+            "active_tab_index": alive.index(session.page) if session.page in alive else 0,
+            "tabs": tabs,
+        }
+
+    def switch_tab(self, session_id: str, index: int) -> dict[str, Any]:
+        session = self._session(session_id)
+        alive = self._live_pages(session)
+        if index < 0 or index >= len(alive):
+            raise BrowserWorkerError(f"tab index {index} out of range (0..{max(0, len(alive) - 1)})")
+        session.page = alive[index]
+        try:
+            session.page.bring_to_front()
+        except Exception:
+            pass
+        return self._page_state(session)
+
+    def close_tab(self, session_id: str, index: int | None = None) -> dict[str, Any]:
+        session = self._session(session_id)
+        alive = self._live_pages(session)
+        if len(alive) <= 1:
+            raise BrowserWorkerError("cannot close the last remaining tab in a session; use close instead")
+        target_idx = alive.index(session.page) if index is None else index
+        if target_idx < 0 or target_idx >= len(alive):
+            raise BrowserWorkerError(f"tab index {target_idx} out of range")
+        victim = alive[target_idx]
+        victim.close()
+        remaining = self._live_pages(session)
+        if victim is session.page and remaining:
+            session.page = remaining[max(0, min(target_idx - 1, len(remaining) - 1))]
+        return self._page_state(session)
 
     def goto(self, session_id: str, url: str) -> dict[str, Any]:
         session = self._session(session_id)
         if session.kind == "source" and self.block_source_network:
             self._log_access(method="goto", kind=session.kind, url=_safe_log_url(url), allowed=False, reason="source_network_disabled_in_offline_arm")
             raise BrowserWorkerError("source_network_disabled_in_offline_arm")
-        target = _validate_url(url, kind=session.kind, seed_url=self.source_url)
+        target = _validate_url(
+            url,
+            kind=session.kind,
+            seed_url=self.source_url,
+            extra_allowed_hosts=self.extra_allowed_hosts,
+        )
         session.page.goto(target, wait_until="domcontentloaded", timeout=60_000)
         self._settle_page(session.page)
-        state = self._page_state(session)
+        state = self._page_state(session, requested_url=target)
         self._log_access(method="goto", kind=session.kind, url=state["url"], allowed=True, session_id=session_id)
         return state
 
@@ -733,6 +960,7 @@ class BrowserWorker:
                   selector: `[data-webanything-worker-id="${id}"]`,
                   tag: node.tagName.toLowerCase(), role: node.getAttribute('role'),
                   type: node.getAttribute('type'),
+                  target: node.getAttribute('target') || null,
                   label: String(node.getAttribute('aria-label') || node.getAttribute('title')
                     || node.textContent || node.getAttribute('placeholder') || node.tagName)
                     .replace(/\s+/g, ' ').trim().slice(0, 200),
@@ -754,7 +982,16 @@ class BrowserWorker:
         for action in payload.get("actions") or []:
             action["label"] = _sanitize_text(action.get("label"), limit=200)
             if action.get("href"):
-                action["href"] = _safe_navigation_url(str(action["href"]))
+                raw_href = str(action["href"])
+                action["href"] = _safe_navigation_url(raw_href)
+                if session.kind == "source" and _same_site(
+                    self.source_url, raw_href, extra_allowed_hosts=self.extra_allowed_hosts
+                ):
+                    sub = subdomain_info(raw_href, seed_url=self.source_url)
+                    action["is_subdomain"] = sub["is_subdomain"]
+                    action["canonical_local_route"] = canonical_local_route(
+                        raw_href, seed_url=self.source_url
+                    )
         payload.update(
             {
                 "session_id": session_id,
@@ -908,19 +1145,24 @@ class BrowserWorker:
         else:
             raise BrowserWorkerError("unsupported browser action")
         session.page.wait_for_timeout(500)
-        new_pages = [page for page in session.context.pages if page not in pages_before]
+        new_pages = [page for page in session.context.pages if page not in pages_before and not page.is_closed()]
+        opened_new_tab = False
         if new_pages:
+            opened_new_tab = True
+            for opened_page in new_pages:
+                self._on_new_page(session, opened_page)
             session.page = new_pages[-1]
-            session.owned_pages.extend(page for page in new_pages if page not in session.owned_pages)
-            if not session.owns_context:
-                for opened_page in new_pages:
-                    self._attach_page(session, opened_page)
+            # Wait briefly for a target="_blank" popup to leave about:blank and finish settling
+            deadline = time.monotonic() + 2.5
+            while session.page.url in {"", "about:blank"} and time.monotonic() < deadline:
+                session.page.wait_for_timeout(100)
             try:
                 session.page.wait_for_load_state("domcontentloaded", timeout=30_000)
             except Exception:
                 pass
-        state = self._page_state(session)
-        self._log_access(method=f"action:{action}", kind=session.kind, url=state["url"], allowed=True, session_id=session_id, selector=selector[:120])
+            self._settle_page(session.page)
+        state = self._page_state(session, opened_new_tab=opened_new_tab)
+        self._log_access(method=f"action:{action}", kind=session.kind, url=state["url"], allowed=True, session_id=session_id, selector=selector[:120], opened_new_tab=opened_new_tab)
         return state
 
     def screenshot(self, session_id: str, *, name: str, full_page: bool = False) -> dict[str, Any]:
@@ -1119,11 +1361,23 @@ class BrowserWorker:
             {"routeId": route_id, "maxActions": max_actions, "privateSelectors": []},
         )
         captured_source_url = _validate_url(
-            session.page.url, kind="source", seed_url=self.source_url
+            session.page.url,
+            kind="source",
+            seed_url=self.source_url,
+            extra_allowed_hosts=self.extra_allowed_hosts,
         )
+        sub_meta = subdomain_info(captured_source_url, seed_url=self.source_url)
+        mapped_local_route = canonical_local_route(captured_source_url, seed_url=self.source_url)
+        auth_redirected = is_auth_redirect(captured_source_url)
         snapshot.update(
             {
                 "source_url": captured_source_url,
+                "source_host": sub_meta["source_host"],
+                "seed_host": sub_meta["seed_host"],
+                "is_subdomain": sub_meta["is_subdomain"],
+                "subdomain_label": sub_meta["subdomain_label"],
+                "canonical_local_route": mapped_local_route,
+                "auth_redirect_detected": auth_redirected,
                 "title": session.page.title(),
                 "captured_at_epoch": time.time(),
                 "source_auth_persisted": False,
@@ -1183,6 +1437,11 @@ class BrowserWorker:
         return {
             "session_id": session_id,
             "route_id": route_id,
+            "source_url": _safe_navigation_url(captured_source_url),
+            "canonical_local_route": mapped_local_route,
+            "is_subdomain": sub_meta["is_subdomain"],
+            "subdomain_label": sub_meta["subdomain_label"],
+            "auth_redirect_detected": auth_redirected,
             "snapshot_path": str(snapshot_path),
             "screenshot_path": str(screenshot_path),
             "asset_bundle_path": str(bundle_path),
@@ -1304,6 +1563,16 @@ class WorkerHandler(BaseHTTPRequestHandler):
                     max_asset_bytes=int(body.get("max_asset_bytes") or 8_000_000),
                     scroll_lazy=bool(body.get("scroll_lazy", True)),
                 )
+            elif self.path == "/v1/tabs":
+                result = worker.list_tabs(str(body.get("session_id") or ""))
+            elif self.path == "/v1/switch-tab":
+                result = worker.switch_tab(str(body.get("session_id") or ""), int(body.get("index", 0)))
+            elif self.path == "/v1/close-tab":
+                idx = body.get("index")
+                result = worker.close_tab(
+                    str(body.get("session_id") or ""),
+                    int(idx) if idx is not None else None,
+                )
             elif self.path == "/v1/logs":
                 result = worker.logs(str(body.get("session_id") or ""))
             elif self.path == "/v1/close":
@@ -1346,6 +1615,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--access-log", help="Append structured JSONL browser access audit records")
     parser.add_argument("--stage-label", default="", help="Stage identifier recorded in access log")
+    parser.add_argument(
+        "--allow-host",
+        action="append",
+        default=[],
+        help="Additional authorized source host/domain or *.domain.com wildcard (repeatable)",
+    )
     return parser
 
 
@@ -1365,6 +1640,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         block_source_network=args.block_source_network,
         access_log=Path(args.access_log) if args.access_log else None,
         stage_label=args.stage_label,
+        extra_allowed_hosts=args.allow_host,
     )
     token = secrets.token_urlsafe(32)
     server = WorkerHTTPServer((args.host, args.port), WorkerHandler)

@@ -2,46 +2,73 @@
 {% import "_icons.html" as ic %}
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
-{% block title %}我的收藏 - 哔哩哔哩{% endblock %}
+{% block title %}我的收藏-哔哩哔哩{% endblock %}
 {% block body %}
-<main class="page-shell two-col-shell">
-  <aside class="side-card">
-    <h3 style="margin:0 0 12px;font-size:15px">我的收藏夹</h3>
-    <div class="side-list">
+<main class="fav-workspace">
+  <aside class="fav-sidebar">
+    <div class="fav-side-head">我创建的收藏夹</div>
+    <nav class="fav-folder-list">
       {% for f in folders %}
-      <a class="{% if active_tab != 'watch_later' and active_folder and active_folder.id == f.id %}active{% endif %}" href="/favorites?folder_id={{ f.id }}">
-        <span>{{ f.name }}</span><span>{{ f.item_count }}</span>
+      <a class="fav-folder-item {% if active_tab != 'watch_later' and active_folder and active_folder.id == f.id %}active{% endif %}" href="/favorites?folder_id={{ f.id }}">
+        <span class="ff-left">{{ ic.fav() }}<span>{{ f.name }}</span></span>
+        <span class="ff-cnt">{{ f.item_count }}</span>
       </a>
       {% endfor %}
-      <a class="{% if active_tab == 'watch_later' %}active{% endif %}" href="/favorites?tab=watch_later">
-        <span>稍后再看</span><span>{{ user_stats.watch_later }}</span>
+      <div class="fav-divider"></div>
+      <a class="fav-folder-item {% if active_tab == 'watch_later' %}active{% endif %}" href="/favorites?tab=watch_later">
+        <span class="ff-left">{{ ic.watch_later_clock() }}<span>稍后再看</span></span>
+        <span class="ff-cnt">{{ user_stats.watch_later }}</span>
       </a>
-    </div>
-    <form id="new-folder-form" style="margin-top:14px;display:flex;gap:6px">
-      <input name="name" type="text" placeholder="新建收藏夹" style="flex:1;min-width:0;border:1px solid #e3e5e7;border-radius:6px;padding:6px 8px;font-size:12px" required>
-      <button type="submit" class="primary-btn" style="padding:6px 10px;font-size:12px">新建</button>
+    </nav>
+    <form id="new-folder-form" class="fav-new-form">
+      <input name="name" type="text" placeholder="+ 新建收藏夹" required>
+      <button type="submit">新建</button>
     </form>
   </aside>
 
-  <section>
-    <div class="filter-bar">
-      <h2 style="margin:0;font-size:19px">{% if active_tab == 'watch_later' %}稍后再看{% elif active_folder %}{{ active_folder.name }}{% else %}我的收藏{% endif %}（{{ videos | length }}）</h2>
+  <section class="fav-main">
+    <div class="fav-hero-header">
+      <div class="fav-hero-cover">
+        {% if videos %}
+        <img src="{{ videos[0].cover }}" alt="">
+        {% else %}
+        <div class="fav-cover-empty">{{ ic.fav() }}</div>
+        {% endif %}
+      </div>
+      <div class="fav-hero-info">
+        <h1>{% if active_tab == 'watch_later' %}稍后再看{% elif active_folder %}{{ active_folder.name }}{% else %}默认收藏夹{% endif %}</h1>
+        <div class="fav-hero-meta">创建者：{{ current_user.uname }} · 共 {{ videos | length }} 个内容 · 公开</div>
+        <div class="fav-hero-btns">
+          {% if videos %}
+          <a class="primary-btn" href="/video/{{ videos[0].bvid }}">播放全部</a>
+          {% endif %}
+          <a class="secondary-btn" href="/space/{{ current_user.uid }}">返回个人空间</a>
+        </div>
+      </div>
     </div>
+
     {% if videos %}
-    <section class="bili-feed-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+    <section class="fav-video-grid">
       {% for v in videos %}
       <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
         <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
           <img src="{{ v.cover }}" alt="{{ v.title }}">
-          <div class="bili-thumb-stats"><span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span><span class="dur">{{ v.duration | fmt_duration }}</span></div>
+          <div class="bili-thumb-stats">
+            <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+            <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+            <span class="dur">{{ v.duration | fmt_duration }}</span>
+          </div>
         </a>
-        <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
-        <div class="bili-card-meta"><span class="bili-up-svg">{{ ic.up_badge() }}</span><a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a></div>
+        <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
+        <div class="bili-card-meta">
+          <span class="bili-up-svg">{{ ic.up_badge() }}</span>
+          <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
+        </div>
       </article>
       {% endfor %}
     </section>
     {% else %}
-    <div class="auth-gate-box"><h3>这里还没有视频</h3><p><a class="primary-btn" href="/">去首页逛逛</a></p></div>
+    <div class="auth-gate-box"><h3>该收藏夹还没有内容</h3><p><a class="primary-btn" href="/">去首页发现好视频</a></p></div>
     {% endif %}
   </section>
 </main>

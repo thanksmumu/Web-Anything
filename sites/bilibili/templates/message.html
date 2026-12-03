@@ -1,54 +1,115 @@
 {% extends "base.html" %}
+{% import "_icons.html" as ic %}
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
-{% block title %}消息中心 - 哔哩哔哩{% endblock %}
+{% block body_class %}message-page-body{% endblock %}
+{% block title %}消息中心-哔哩哔哩{% endblock %}
 {% block body %}
-<main class="page-shell two-col-shell">
-  <aside class="side-card">
-    <h3 style="margin:0 0 12px;font-size:15px">消息中心</h3>
-    <div class="side-list">
-      <a class="{% if active_tab == 'reply' %}active{% endif %}" href="/message?tab=reply"><span>回复我的</span>{% if unread_by_cat.get('reply') %}<span class="sd-badge">{{ unread_by_cat.get('reply') }}</span>{% endif %}</a>
-      <a class="{% if active_tab == 'like' %}active{% endif %}" href="/message?tab=like"><span>收到的赞</span>{% if unread_by_cat.get('like') %}<span class="sd-badge">{{ unread_by_cat.get('like') }}</span>{% endif %}</a>
-      <a class="{% if active_tab == 'system' %}active{% endif %}" href="/message?tab=system"><span>系统通知</span>{% if unread_by_cat.get('system') %}<span class="sd-badge">{{ unread_by_cat.get('system') }}</span>{% endif %}</a>
-      <a class="{% if active_tab == 'chat' %}active{% endif %}" href="/message?tab=chat"><span>我的消息</span>{% if unread_by_cat.get('chat') %}<span class="sd-badge">{{ unread_by_cat.get('chat') }}</span>{% endif %}</a>
-    </div>
-  </aside>
-
-  <section class="side-card" style="padding:0;overflow:hidden">
-    <div style="padding:14px 16px;border-bottom:1px solid #f1f2f3;font-weight:700">
-      {% if active_tab == 'reply' %}回复我的{% elif active_tab == 'like' %}收到的赞{% elif active_tab == 'system' %}系统通知{% else %}我的消息{% endif %}
-    </div>
-    <div>
-      {% for m in messages %}
-      <div class="msg-item">
-        <a href="/space/{{ m.sender_uid }}"><img src="{{ m.sender_avatar }}" alt=""></a>
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;justify-content:space-between;gap:10px">
-            <strong>{{ m.sender_name }}{% if active_tab == 'chat' %} → {{ m.receiver_name }}{% endif %}</strong>
-            <span style="font-size:12px;color:#9499a0">{{ m.created_at | fmt_datetime }}</span>
-          </div>
-          <div style="margin-top:4px;color:#18191c">{{ m.content }}</div>
-          {% if m.related_bvid and m.video_title %}
-          <div style="margin-top:6px"><a href="/video/{{ m.related_bvid }}" style="font-size:12px;color:#00aeec">查看视频：{{ m.video_title }}</a></div>
-          {% endif %}
-        </div>
-      </div>
-      {% else %}
-      <div style="padding:40px;text-align:center;color:#9499a0">暂无消息</div>
-      {% endfor %}
-    </div>
+<main class="msg-shell-wrap">
+  <div class="msg-floating-shell">
+    <!-- Left Navigation Sidebar (message.bilibili.com) -->
+    <aside class="msg-sidebar">
+      <div class="msg-sidebar-title">{{ ic.message() }}<span>消息中心</span></div>
+      <nav class="msg-nav">
+        <a class="{% if active_tab == 'chat' %}active{% endif %}" href="/message?tab=chat">
+          <span class="msg-dot"></span><span>我的消息</span>
+          {% if unread_by_cat.get('chat') %}<span class="sd-badge">{{ unread_by_cat.get('chat') }}</span>{% endif %}
+        </a>
+        <a class="{% if active_tab == 'reply' %}active{% endif %}" href="/message?tab=reply">
+          <span class="msg-dot"></span><span>回复我的</span>
+          {% if unread_by_cat.get('reply') %}<span class="sd-badge">{{ unread_by_cat.get('reply') }}</span>{% endif %}
+        </a>
+        <a class="{% if active_tab == 'like' %}active{% endif %}" href="/message?tab=like">
+          <span class="msg-dot"></span><span>收到的赞</span>
+          {% if unread_by_cat.get('like') %}<span class="sd-badge">{{ unread_by_cat.get('like') }}</span>{% endif %}
+        </a>
+        <a class="{% if active_tab == 'system' %}active{% endif %}" href="/message?tab=system">
+          <span class="msg-dot"></span><span>系统通知</span>
+          {% if unread_by_cat.get('system') %}<span class="sd-badge">{{ unread_by_cat.get('system') }}</span>{% endif %}
+        </a>
+      </nav>
+    </aside>
 
     {% if active_tab == 'chat' %}
-    <form class="chat-composer" id="chat-send-form">
-      <select name="to_uid" aria-label="收件人">
-        {% for c in contacts %}
-        <option value="{{ c.uid }}" {% if c.uid == selected_to %}selected{% endif %}>{{ c.uname }}</option>
+    <!-- Middle Contacts Column + Right Live Chat Window -->
+    <section class="msg-chat-split">
+      <div class="msg-contacts-col">
+        <div class="msg-col-head">近期消息</div>
+        <div class="msg-contact-list">
+          {% for c in contacts %}
+          <a class="msg-contact-item {% if c.uid == selected_to %}active{% endif %}" href="/message?tab=chat&to={{ c.uid }}">
+            <img src="{{ c.avatar }}" alt="{{ c.uname }}">
+            <div class="mci-info">
+              <div class="mci-name">{{ c.uname }}</div>
+              <div class="mci-sub">点击发起私信对话</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="msg-dialog-col">
+        <div class="msg-col-head">
+          {% set active_peer = (contacts | selectattr('uid', 'equalto', selected_to) | list | first) %}
+          <span>{{ active_peer.uname if active_peer else '我的私信' }}</span>
+        </div>
+        <div class="msg-bubble-stream">
+          {% for m in messages | reverse %}
+          {% set is_me = (current_user and m.sender_uid == current_user.uid) %}
+          <div class="msg-bubble-row {% if is_me %}me{% endif %}">
+            <a href="/space/{{ m.sender_uid }}"><img class="mb-avatar" src="{{ m.sender_avatar }}" alt=""></a>
+            <div class="mb-body">
+              <div class="mb-meta">{{ m.sender_name }} → {{ m.receiver_name }} · {{ m.created_at | fmt_datetime }}</div>
+              <div class="mb-bubble">{{ m.content }}</div>
+            </div>
+          </div>
+          {% else %}
+          <div class="msg-empty">还没有私信记录，在下方发一条打个招呼吧~</div>
+          {% endfor %}
+        </div>
+        <form class="msg-chat-composer" id="chat-send-form">
+          <div class="mcc-top">
+            <label style="font-size:12px;color:#9499a0">发送给：</label>
+            <select name="to_uid" aria-label="收件人">
+              {% for c in contacts %}
+              <option value="{{ c.uid }}" {% if c.uid == selected_to %}selected{% endif %}>{{ c.uname }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mcc-input-row">
+            <input name="content" type="text" placeholder="发个消息聊聊呗~" autocomplete="off" required>
+            <button type="submit">发送</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    {% else %}
+    <!-- Notification List Column -->
+    <section class="msg-notif-col">
+      <div class="msg-col-head">
+        {% if active_tab == 'reply' %}回复我的{% elif active_tab == 'like' %}收到的赞{% else %}系统通知{% endif %}
+      </div>
+      <div class="msg-notif-list">
+        {% for m in messages %}
+        <div class="msg-item">
+          <a href="/space/{{ m.sender_uid }}"><img src="{{ m.sender_avatar }}" alt=""></a>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;gap:10px">
+              <a href="/space/{{ m.sender_uid }}" style="font-weight:600;color:#18191c">{{ m.sender_name }}</a>
+              <span style="font-size:12px;color:#9499a0">{{ m.created_at | fmt_datetime }}</span>
+            </div>
+            <div style="margin-top:6px;color:#18191c;line-height:1.6">{{ m.content }}</div>
+            {% if m.related_bvid and m.video_title %}
+            <div style="margin-top:8px"><a class="msg-video-ref" href="/video/{{ m.related_bvid }}">{{ ic.play_stat() }}<span>{{ m.video_title }}</span></a></div>
+            {% endif %}
+          </div>
+        </div>
+        {% else %}
+        <div class="msg-empty">暂无消息通知</div>
         {% endfor %}
-      </select>
-      <input name="content" type="text" placeholder="发一条私信消息..." autocomplete="off" required>
-      <button type="submit">发送</button>
-    </form>
+      </div>
+    </section>
     {% endif %}
-  </section>
+  </div>
 </main>
 {% endblock %}

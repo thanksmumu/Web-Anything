@@ -1,117 +1,226 @@
 {% extends "base.html" %}
-{% set compact_header = True %}
-{% block header_class %}compact{% endblock %}
-{% block title %}{{ profile.uname }}的个人空间 - 哔哩哔哩{% endblock %}
-{% block body %}
-<main class="page-shell">
-  <section class="space-banner">
-    <img src="{{ profile.avatar }}" alt="{{ profile.uname }}">
-    <div>
-      <div style="display:flex;align-items:center;gap:8px">
-        <h1 style="margin:0;font-size:22px">{{ profile.uname }}</h1>
-        <span class="lv-badge">LV{{ profile.level }}</span>
-        {% if profile.is_vip %}<span class="vip-badge">{{ profile.vip_label or '大会员' }}</span>{% endif %}
-      </div>
-      <div style="margin-top:6px;font-size:13px;opacity:.9">{{ profile.bio }}</div>
-    </div>
-    <div class="space-meta-row">
-      <div><span class="num">{{ p_stats.following }}</span><span class="lbl">关注数</span></div>
-      <div><span class="num" id="space-follower-count">{{ profile.follower_count }}</span><span class="lbl">粉丝数</span></div>
-      <div><span class="num">{{ p_stats.dynamics }}</span><span class="lbl">动态</span></div>
-      {% if not is_self %}
-      <div style="display:flex;gap:8px;align-items:center">
-        <button type="button" class="follow-btn {% if is_followed %}active{% endif %}" style="padding:0 16px" data-follow-uid="{{ profile.uid }}">{% if is_followed %}已关注{% else %}+ 关注{% endif %}</button>
-        <a class="msg-link-btn" href="/message?to={{ profile.uid }}">发消息</a>
-      </div>
+{% import "_icons.html" as ic %}
+{% set compact_header = False %}
+{% set space_header = True %}
+{% block header_class %}space-top-header{% endblock %}
+{% block title %}{{ profile.uname }}的个人空间-{{ profile.uname }}个人主页-哔哩哔哩视频{% endblock %}
+
+{% block header_extra %}
+<div class="space-hero-inner">
+  <div class="space-user-left">
+    <div class="space-avatar-wrap">
+      <img src="{{ profile.avatar }}" alt="{{ profile.uname }}">
+      {% if profile.is_creator %}
+      <span class="space-verify-badge" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></span>
       {% endif %}
     </div>
-  </section>
-
-  <div class="sub-nav-tabs">
-    <a class="{% if active_tab == 'home' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=home">主页</a>
-    <a class="{% if active_tab == 'dynamic' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=dynamic">动态 ({{ dynamics | length }})</a>
-    <a class="{% if active_tab == 'videos' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=videos">投稿 ({{ uploaded | length }})</a>
-    <a class="{% if active_tab == 'fav' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=fav">收藏 ({{ fav_videos | length }})</a>
-    <a class="{% if active_tab == 'following' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=following">关注 ({{ following_list | length }})</a>
-    {% if is_self %}
-    <a class="{% if active_tab == 'settings' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=settings">编辑资料</a>
+    <div class="space-user-text">
+      <div class="space-name-row">
+        <h1>{{ profile.uname }}</h1>
+        <span class="cm-lv lv-{{ profile.level or 6 }}">LV{{ profile.level or 6 }}</span>
+        {% if profile.is_vip %}<span class="vip-badge">{{ profile.vip_label or '年度大会员' }}</span>{% endif %}
+      </div>
+      <div class="space-bio-line">{{ profile.bio }}</div>
+    </div>
+  </div>
+  <div class="space-hero-actions">
+    {% if not is_self %}
+    <button type="button" class="space-follow-btn {% if is_followed %}active{% endif %}" data-follow-uid="{{ profile.uid }}">{% if is_followed %}已关注{% else %}+ 关注{% endif %}</button>
+    <a class="space-msg-btn" href="/message?to={{ profile.uid }}">发消息</a>
+    {% else %}
+    <a class="space-msg-btn" href="/space/{{ profile.uid }}?tab=settings">编辑资料</a>
+    <a class="space-follow-btn" href="/creator">前往创作中心</a>
     {% endif %}
   </div>
+</div>
+{% endblock %}
 
-  {% if active_tab == 'settings' and is_self %}
-  <div class="side-card" style="max-width:540px">
-    <h3 style="margin-top:0">个人资料设置</h3>
-    <form id="profile-edit-form" style="display:flex;flex-direction:column;gap:12px">
-      <label style="font-size:13px;color:#61666d">昵称
-        <input name="uname" type="text" value="{{ profile.uname }}" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid #e3e5e7;border-radius:6px" required>
-      </label>
-      <label style="font-size:13px;color:#61666d">个人签名
-        <input name="bio" type="text" value="{{ profile.bio }}" style="width:100%;margin-top:4px;padding:8px 10px;border:1px solid #e3e5e7;border-radius:6px">
-      </label>
-      <div><button type="submit" class="primary-btn">保存修改</button></div>
+{% block body %}
+<section class="space-subnav-wrap">
+  <div class="space-subnav">
+    <nav class="space-tabs" aria-label="空间导航">
+      <a class="sp-tab {% if active_tab == 'home' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=home">
+        <span class="sp-ico green"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5v10a1 1 0 0 1-1 1h-5.5v-6.5h-5V21.5H4a1 1 0 0 1-1-1v-10L12 3z"/></svg></span><span>主页</span>
+      </a>
+      <a class="sp-tab {% if active_tab == 'dynamic' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=dynamic">
+        <span class="sp-ico pink">{{ ic.dynamic() }}</span><span>动态</span>
+      </a>
+      <a class="sp-tab {% if active_tab == 'videos' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=videos">
+        <span class="sp-ico blue">{{ ic.play_stat() }}</span><span>投稿</span><span class="sp-num">{{ uploaded | length }}</span>
+      </a>
+      <a class="sp-tab {% if active_tab == 'fav' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=fav">
+        <span class="sp-ico orange">{{ ic.fav() }}</span><span>收藏</span><span class="sp-num">{{ fav_videos | length }}</span>
+      </a>
+      <a class="sp-tab {% if active_tab == 'following' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=following">
+        <span class="sp-ico cyan">{{ ic.quick_icon('community') }}</span><span>关注</span><span class="sp-num">{{ following_list | length }}</span>
+      </a>
+      {% if is_self %}
+      <a class="sp-tab {% if active_tab == 'settings' %}active{% endif %}" href="/space/{{ profile.uid }}?tab=settings">
+        <span>设置</span>
+      </a>
+      {% endif %}
+    </nav>
+
+    <form class="space-inline-search" action="/space/{{ profile.uid }}" method="get">
+      <input type="hidden" name="tab" value="videos">
+      <input name="kw" type="search" value="{{ space_kw or '' }}" placeholder="搜索视频、动态">
+      <button type="submit" aria-label="搜索空间">{{ ic.search() }}</button>
     </form>
-  </div>
-  {% elif active_tab == 'dynamic' %}
-  {% for d in dynamics %}
-  <article class="dyn-card">
-    <div class="dyn-head">
-      <img src="{{ d.avatar }}" alt="">
-      <div>
-        <div style="font-weight:600">{{ d.uname }}</div>
-        <div style="font-size:12px;color:#9499a0">{{ d.created_at | fmt_datetime }}</div>
-      </div>
+
+    <div class="space-right-stats">
+      <a href="/space/{{ profile.uid }}?tab=following"><span class="lbl">关注数</span><span class="num">{{ p_stats.following }}</span></a>
+      <div><span class="lbl">粉丝数</span><span class="num" id="space-follower-count">{{ profile.follower_count | fmt_count }}</span></div>
+      <div><span class="lbl">获赞数</span><span class="num">{{ total_likes | fmt_count }}</span></div>
     </div>
-    <div>{{ d.content }}</div>
-    {% if d.bvid %}
-    <a class="dyn-video-attach" href="/video/{{ d.bvid }}">
-      <img src="{{ d.video_cover }}" alt="">
-      <div style="padding:12px"><strong>{{ d.video_title }}</strong></div>
-    </a>
+  </div>
+</section>
+
+<main class="space-workspace">
+  <div class="space-main-col">
+    {% if active_tab == 'settings' and is_self %}
+    <div class="space-panel-card" style="max-width:560px">
+      <h2 class="space-section-title" style="margin-top:0">个人资料设置</h2>
+      <form id="profile-edit-form" style="display:flex;flex-direction:column;gap:14px">
+        <label style="font-size:13px;color:#61666d">昵称
+          <input name="uname" type="text" value="{{ profile.uname }}" style="width:100%;margin-top:6px;padding:9px 12px;border:1px solid #e3e5e7;border-radius:6px" required>
+        </label>
+        <label style="font-size:13px;color:#61666d">个人签名
+          <input name="bio" type="text" value="{{ profile.bio }}" style="width:100%;margin-top:6px;padding:9px 12px;border:1px solid #e3e5e7;border-radius:6px">
+        </label>
+        <div><button type="submit" class="primary-btn">保存修改</button></div>
+      </form>
+    </div>
+    {% elif active_tab == 'dynamic' %}
+    {% for d in dynamics %}
+    <article class="dyn-card">
+      <div class="dyn-head">
+        <img src="{{ d.avatar }}" alt="">
+        <div>
+          <div style="font-weight:600;color:#18191c">{{ d.uname }}</div>
+          <div style="font-size:12px;color:#9499a0">{{ d.created_at | fmt_datetime }}</div>
+        </div>
+      </div>
+      <div style="font-size:14px;line-height:1.65">{{ d.content }}</div>
+      {% if d.bvid %}
+      <a class="dyn-video-attach" href="/video/{{ d.bvid }}">
+        <img src="{{ d.video_cover }}" alt="">
+        <div style="padding:12px"><strong>{{ d.video_title }}</strong></div>
+      </a>
+      {% endif %}
+    </article>
+    {% else %}
+    <div class="auth-gate-box"><h3>暂无动态</h3></div>
+    {% endfor %}
+    {% elif active_tab == 'following' %}
+    <div class="search-user-grid">
+      {% for u in following_list %}
+      <div class="search-user-card">
+        <a class="su-avatar" href="/space/{{ u.uid }}"><img src="{{ u.avatar }}" alt=""></a>
+        <div class="su-info">
+          <a class="su-name" href="/space/{{ u.uid }}">{{ u.uname }}</a>
+          <div class="su-stats">{{ u.bio }}</div>
+          <div class="su-actions"><a class="secondary-btn" href="/space/{{ u.uid }}">查看空间</a></div>
+        </div>
+      </div>
+      {% else %}
+      <div class="auth-gate-box"><h3>还没有关注任何人</h3></div>
+      {% endfor %}
+    </div>
+    {% elif active_tab == 'fav' %}
+    <h2 class="space-section-title">TA 的收藏 · {{ fav_videos | length }}</h2>
+    <section class="space-grid-5">
+      {% for v in fav_videos %}
+      <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+        <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+          <img src="{{ v.cover }}" alt="{{ v.title }}">
+          <div class="bili-thumb-stats">
+            <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+            <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+            <span class="dur">{{ v.duration | fmt_duration }}</span>
+          </div>
+        </a>
+        <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span></div>
+      </article>
+      {% else %}
+      <div style="color:#9499a0;padding:24px 0">暂无公开收藏视频</div>
+      {% endfor %}
+    </section>
+    {% else %}
+    {% if uploaded %}
+    <div class="space-section-head">
+      <h2 class="space-section-title">{% if active_tab == 'videos' %}TA 的投稿 · {{ uploaded | length }}{% else %}代表作{% endif %}</h2>
+    </div>
+    <section class="{% if active_tab == 'videos' %}space-grid-5{% else %}space-featured-grid{% endif %}">
+      {% for v in (uploaded if active_tab == 'videos' else uploaded[:3]) %}
+      <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+        <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+          <img src="{{ v.cover }}" alt="{{ v.title }}">
+          <div class="bili-thumb-stats">
+            <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+            <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+            <span class="dur">{{ v.duration | fmt_duration }}</span>
+          </div>
+        </a>
+        <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span></div>
+      </article>
+      {% endfor %}
+    </section>
     {% endif %}
-  </article>
-  {% else %}
-  <div class="auth-gate-box"><h3>暂无动态</h3></div>
-  {% endfor %}
-  {% elif active_tab == 'following' %}
-  <div class="rank-grid">
-    {% for u in following_list %}
-    <div class="side-card" style="display:flex;align-items:center;gap:12px">
-      <a href="/space/{{ u.uid }}"><img src="{{ u.avatar }}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"></a>
-      <div style="flex:1;min-width:0">
-        <a href="/space/{{ u.uid }}" style="font-weight:600">{{ u.uname }}</a>
-        <div style="font-size:12px;color:#9499a0">{{ u.bio }}</div>
+
+    {% if active_tab == 'home' and collection_videos %}
+    <div class="space-section-head" style="margin-top:30px">
+      <h2 class="space-section-title">合集·{{ primary_channel }}精选 <span class="sp-sec-cnt">· {{ collection_videos | length }}</span></h2>
+      <div class="space-sec-btns">
+        <a class="space-outline-btn" href="/video/{{ collection_videos[0].bvid }}">▶ 播放全部</a>
+        <a class="space-outline-btn" href="/channel/{{ primary_channel }}">查看更多 ›</a>
       </div>
-      <a class="secondary-btn" href="/space/{{ u.uid }}">查看空间</a>
     </div>
-    {% else %}
-    <div class="auth-gate-box"><h3>还没有关注任何人</h3></div>
-    {% endfor %}
+    <section class="space-grid-5">
+      {% for v in collection_videos %}
+      <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+        <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+          <img src="{{ v.cover }}" alt="{{ v.title }}">
+          <div class="bili-thumb-stats">
+            <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+            <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+            <span class="dur">{{ v.duration | fmt_duration }}</span>
+          </div>
+        </a>
+        <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span></div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% endif %}
   </div>
-  {% elif active_tab == 'fav' %}
-  <section class="bili-feed-grid">
-    {% for v in fav_videos %}
-    <article class="bili-card"><a class="bili-thumb-wrap" href="/video/{{ v.bvid }}"><img src="{{ v.cover }}" alt=""><div class="bili-thumb-stats"><span>▶ {{ v.views | fmt_count }}</span><span class="dur">{{ v.duration | fmt_duration }}</span></div></a><a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a></article>
-    {% else %}
-    <div style="color:#9499a0">暂无收藏视频</div>
-    {% endfor %}
-  </section>
-  {% else %}
-  {% if uploaded %}
-  <h3 style="margin-top:0">TA 的投稿</h3>
-  <section class="bili-feed-grid" style="margin-bottom:28px">
-    {% for v in uploaded %}
-    <article class="bili-card"><a class="bili-thumb-wrap" href="/video/{{ v.bvid }}"><img src="{{ v.cover }}" alt=""><div class="bili-thumb-stats"><span>▶ {{ v.views | fmt_count }}</span><span class="dur">{{ v.duration | fmt_duration }}</span></div></a><a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a></article>
-    {% endfor %}
-  </section>
-  {% endif %}
-  {% if fav_videos %}
-  <h3>最近收藏</h3>
-  <section class="bili-feed-grid">
-    {% for v in fav_videos %}
-    <article class="bili-card"><a class="bili-thumb-wrap" href="/video/{{ v.bvid }}"><img src="{{ v.cover }}" alt=""><div class="bili-thumb-stats"><span>▶ {{ v.views | fmt_count }}</span><span class="dur">{{ v.duration | fmt_duration }}</span></div></a><a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a></article>
-    {% endfor %}
-  </section>
-  {% endif %}
-  {% endif %}
+
+  <aside class="space-side-col">
+    {% if profile.is_creator %}
+    <div class="space-side-box">
+      <div class="ssb-title"><span class="ssb-v-dot">⚡</span> bilibili个人认证：</div>
+      <div class="ssb-text">{{ primary_channel }}区优质创作者 · {{ profile.uname }}官方账号</div>
+    </div>
+    {% endif %}
+    <div class="space-side-box">
+      <div class="ssb-title">公告</div>
+      <div class="ssb-text">{{ profile.bio or '欢迎来到我的哔哩哔哩个人空间，感谢大家一键三连支持！' }}</div>
+    </div>
+    <div class="space-side-box">
+      <div class="ssb-title-row">
+        <span class="ssb-title" style="margin:0">直播间</span>
+        {% if not is_self %}<button type="button" class="ssb-mini-btn" data-follow-uid="{{ profile.uid }}">{% if is_followed %}已关注{% else %}+ 关注{% endif %}</button>{% endif %}
+      </div>
+      <div class="ssb-text" style="color:#9499a0;margin-top:8px">主播不在，关注后就能在动态收到开播的通知哦~</div>
+      <a class="ssb-link" href="/popular">前往TA的直播间 ›</a>
+    </div>
+    <div class="space-side-box">
+      <div class="ssb-title">个人资料</div>
+      <div class="ssb-meta-line"><span class="ssb-uid-tag">UID</span> <span>{{ profile.uid }}</span></div>
+      <div class="ssb-meta-line"><span class="ssb-uid-tag">LV</span> <span>LV{{ profile.level or 5 }}</span></div>
+    </div>
+  </aside>
 </main>
 {% endblock %}

@@ -316,13 +316,19 @@ def _discover_source_captures(evidence_dir: Path) -> list[dict[str, Any]]:
             continue
         if not isinstance(payload, dict):
             continue
+        if payload.get("auth_redirect_detected"):
+            continue
         source_url = payload.get("source_url") or payload.get("url") or ""
         if not isinstance(source_url, str) or not source_url.startswith(("http://", "https://")):
             continue
-        parsed = urlsplit(source_url)
-        route_path = parsed.path or "/"
-        if parsed.query:
-            route_path = f"{route_path}?{parsed.query}"
+        canonical_route = payload.get("canonical_local_route")
+        if isinstance(canonical_route, str) and canonical_route.startswith("/"):
+            route_path = canonical_route
+        else:
+            parsed = urlsplit(source_url)
+            route_path = parsed.path or "/"
+            if parsed.query:
+                route_path = f"{route_path}?{parsed.query}"
         if route_path in seen_paths:
             continue
         seen_paths.add(route_path)
@@ -424,7 +430,7 @@ def run_visual_diff_preflight(
     source_route: str = "/",
     width: int = 1440,
     height: int = 1000,
-    max_routes: int = 4,
+    max_routes: int = 8,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 

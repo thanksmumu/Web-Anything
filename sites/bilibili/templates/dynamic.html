@@ -2,70 +2,144 @@
 {% import "_icons.html" as ic %}
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
-{% block title %}动态首页 - 哔哩哔哩{% endblock %}
+{% block body_class %}dynamic-page-body{% endblock %}
+{% block title %}动态首页-哔哩哔哩{% endblock %}
 {% block body %}
-<main class="page-shell two-col-shell">
-  <aside class="side-card">
-    {% if current_user %}
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
-      <a href="/space/{{ current_user.uid }}"><img src="{{ current_user.avatar }}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"></a>
-      <div>
-        <a href="/space/{{ current_user.uid }}" style="font-weight:700">{{ current_user.uname }}</a>
-        <div style="font-size:12px;color:#9499a0">LV{{ current_user.level }} · {{ current_user.coins }} 硬币</div>
+<main class="dyn-three-col">
+  <!-- Left Column: 244px Profile / Guest Card (t.bilibili.com) -->
+  <aside class="dyn-col-left">
+    <div class="dyn-profile-card">
+      {% if current_user %}
+      <div class="dpc-head">
+        <a href="/space/{{ current_user.uid }}"><img src="{{ current_user.avatar }}" alt="{{ current_user.uname }}"></a>
+        <div class="dpc-meta">
+          <a class="dpc-name" href="/space/{{ current_user.uid }}">{{ current_user.uname }}</a>
+          <div class="dpc-badges">
+            <span class="cm-lv lv-{{ current_user.level or 5 }}">LV{{ current_user.level or 5 }}</span>
+            {% if current_user.is_vip %}<span class="vip-badge">{{ current_user.vip_label or '大会员' }}</span>{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="dpc-stats">
+        <a href="/space/{{ current_user.uid }}?tab=following"><span class="num">{{ user_stats.following }}</span><span class="lbl">关注</span></a>
+        <a href="/space/{{ current_user.uid }}"><span class="num">{{ current_user.follower_count }}</span><span class="lbl">粉丝</span></a>
+        <a href="/space/{{ current_user.uid }}?tab=dynamic"><span class="num">{{ user_stats.dynamics }}</span><span class="lbl">动态</span></a>
+      </div>
+      {% else %}
+      <div class="dpc-guest">
+        <div class="dpc-guest-title">探索属于你的新世界</div>
+        <div class="dpc-guest-sub">赶快注册或登录吧</div>
+        <div class="dpc-guest-btns">
+          <button type="button" class="secondary-btn" data-open-login="register">注册</button>
+          <button type="button" class="primary-btn" data-open-login="password">登录</button>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="dyn-side-box">
+      <div class="dyn-side-title">正在直播</div>
+      <div class="dyn-live-list">
+        {% for u in strip_users[:4] %}
+        <a class="dyn-live-item" href="/space/{{ u.uid }}">
+          <img src="{{ u.avatar }}" alt="{{ u.uname }}">
+          <div class="dyn-live-info">
+            <div class="dyn-live-name">{{ u.uname }}</div>
+            <div class="dyn-live-bio">{{ u.bio }}</div>
+          </div>
+        </a>
+        {% endfor %}
       </div>
     </div>
-    <div class="pop-stats">
-      <a href="/space/{{ current_user.uid }}?tab=following"><span class="num">{{ user_stats.following }}</span><span class="lbl">关注</span></a>
-      <a href="/space/{{ current_user.uid }}"><span class="num">{{ current_user.follower_count }}</span><span class="lbl">粉丝</span></a>
-      <a href="/space/{{ current_user.uid }}?tab=dynamic"><span class="num">{{ user_stats.dynamics }}</span><span class="lbl">动态</span></a>
-    </div>
-    {% else %}
-    <div style="text-align:center;padding:12px 0">
-      <p style="color:#61666d;margin:0 0 12px">登录后关注 UP 主，第一时间看最新动态</p>
-      <button type="button" class="primary-btn" data-open-login="password">立即登录</button>
-    </div>
-    {% endif %}
   </aside>
 
-  <section>
-    <div class="dyn-composer">
+  <!-- Center Column: 632px UP Strip + Composer + Feed -->
+  <section class="dyn-col-center">
+    <div class="dyn-up-strip">
+      <a class="dyn-up-item {% if not active_up %}active{% endif %}" href="/dynamic?scope={{ active_scope }}">
+        <span class="dyn-up-all-circle">{{ ic.pinwheel_big() }}</span>
+        <span>全部动态</span>
+      </a>
+      {% for u in strip_users[:8] %}
+      <a class="dyn-up-item {% if active_up == u.uid %}active{% endif %}" href="/dynamic?up={{ u.uid }}">
+        <img src="{{ u.avatar }}" alt="{{ u.uname }}">
+        <span>{{ u.uname }}</span>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="dyn-composer-card">
       <form id="dynamic-post-form">
         <textarea name="content" placeholder="{% if current_user %}有什么想和大家分享的？{% else %}请先登录后发布动态{% endif %}"></textarea>
-        <div style="display:flex;justify-content:flex-end;margin-top:10px">
-          <button type="submit" class="primary-btn">发布动态</button>
+        <div class="dyn-composer-foot">
+          <div class="dyn-composer-tools">
+            <span class="dyn-tool-chip"># 话题</span>
+            <span class="dyn-tool-chip">@ 好友</span>
+          </div>
+          <button type="submit" class="dyn-publish-btn">发布</button>
         </div>
       </form>
     </div>
 
-    <div class="sub-nav-tabs">
-      <a class="{% if active_scope == 'all' %}active{% endif %}" href="/dynamic?scope=all">全部动态</a>
+    <div class="dyn-feed-tabs">
+      <a class="{% if active_scope == 'all' and not active_up %}active{% endif %}" href="/dynamic?scope=all">全部</a>
+      <a class="{% if active_scope == 'video' %}active{% endif %}" href="/dynamic?scope=video">视频投稿</a>
       <a class="{% if active_scope == 'following' %}active{% endif %}" href="/dynamic?scope=following">关注的人</a>
     </div>
 
     {% for d in dynamics %}
-    <article class="dyn-card">
+    <article class="dyn-feed-card">
       <div class="dyn-head">
-        <a href="/space/{{ d.uid }}"><img src="{{ d.avatar }}" alt=""></a>
+        <a href="/space/{{ d.uid }}"><img src="{{ d.avatar }}" alt="{{ d.uname }}"></a>
         <div>
-          <a href="/space/{{ d.uid }}" style="font-weight:600">{{ d.uname }}</a>
-          <div style="font-size:12px;color:#9499a0">{{ d.created_at | fmt_datetime }}</div>
+          <a class="dyn-author-name" href="/space/{{ d.uid }}">{{ d.uname }}</a>
+          <div class="dyn-time-line">{{ d.created_at | fmt_datetime }}{% if d.bvid %} · 投稿了视频{% endif %}</div>
         </div>
       </div>
-      <div style="font-size:14px;line-height:1.6">{{ d.content }}</div>
+      <div class="dyn-content-text">{{ d.content }}</div>
       {% if d.bvid %}
       <a class="dyn-video-attach" href="/video/{{ d.bvid }}">
-        <img src="{{ d.video_cover }}" alt="">
-        <div style="padding:12px;display:flex;flex-direction:column;justify-content:center">
-          <div style="font-weight:600;margin-bottom:6px">{{ d.video_title }}</div>
-          <div style="font-size:12px;color:#9499a0">▶ {{ d.video_views | fmt_count }} · {{ d.video_duration | fmt_duration }}</div>
+        <div class="dyn-attach-thumb">
+          <img src="{{ d.video_cover }}" alt="{{ d.video_title }}">
+          <span class="dur">{{ d.video_duration | fmt_duration }}</span>
+        </div>
+        <div class="dyn-attach-info">
+          <div class="dyn-attach-title">{{ d.video_title }}</div>
+          <div class="dyn-attach-stats">
+            <span class="stat-item">{{ ic.play_stat() }}<span>{{ d.video_views | fmt_count }}</span></span>
+          </div>
         </div>
       </a>
       {% endif %}
-      <div style="margin-top:12px;display:flex;gap:18px">
-        <button type="button" class="comment-action-btn {% if d.is_liked %}active{% endif %}" data-dyn-like="{{ d.id }}">{{ ic.thumb_up(14) }} <span class="cnt">{{ d.likes }}</span></button>
+      <div class="dyn-card-actions">
+        <button type="button" class="comment-action-btn" onclick="window.location='/video/{{ d.bvid or 'BV12CyUzVEBP' }}'">{{ ic.share_arrow(15) }} <span>转发</span></button>
+        <button type="button" class="comment-action-btn" onclick="window.location='/video/{{ d.bvid or 'BV12CyUzVEBP' }}'">{{ ic.dm_stat() }} <span>评论</span></button>
+        <button type="button" class="comment-action-btn {% if d.is_liked %}active{% endif %}" data-dyn-like="{{ d.id }}">{{ ic.thumb_up(15) }} <span class="cnt">{{ d.likes }}</span></button>
       </div>
     </article>
+    {% else %}
+    <div class="dyn-feed-card" style="text-align:center;color:#9499a0;padding:42px 20px">暂无相关动态</div>
     {% endfor %}
   </section>
+
+  <!-- Right Column: 268px Community Banner + Hot Topics -->
+  <aside class="dyn-col-right">
+    <a class="dyn-comm-banner" href="/popular">
+      <div class="dcb-title">bilibili 社区中心</div>
+      <div class="dcb-sub">共同维护友善温暖的社区氛围</div>
+    </a>
+    <div class="dyn-side-box">
+      <div class="dyn-side-title">话题热议</div>
+      <div class="dyn-topic-list">
+        {% for hs in hot_searches[:8] %}
+        <a class="dyn-topic-item" href="/search?q={{ hs.keyword | urlencode }}">
+          <span class="dyn-topic-hash">#</span>
+          <span class="dyn-topic-kw">{{ hs.keyword }}</span>
+          {% if hs.badge %}<span class="sd-badge {% if hs.badge == '新' %}new{% endif %}">{{ hs.badge }}</span>{% endif %}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
 </main>
 {% endblock %}

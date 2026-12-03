@@ -88,8 +88,16 @@ Browser worker boundary:
   ${workerClient}
 - Start with \`${workerClient} open --kind source --url ${JSON.stringify(args.sourceUrl)}\`, retain the returned
   session_id, then use snapshot, ask, click/hover/fill/press/select/check, scroll, back/reload,
-  screenshot, capture, logs, and close.
+  tabs, switch-tab, close-tab, screenshot, capture, logs, and close.
   Run \`${workerClient} --help\` or a subcommand's --help when needed.
+- Multi-subdomain & \`target="_blank"\` navigation: large sites frequently host search, profiles, feeds,
+  messages, or creator hubs on sibling subdomains (e.g., \`search.*\`, \`space.*\`, \`t.*\`) and open them
+  in new tabs. The worker automatically allows same-site subdomains, follows newly opened tabs, and
+  returns \`opened_new_tab\`, \`canonical_local_route\`, \`is_subdomain\`, and \`auth_redirect_detected\`.
+  Use \`tabs\` / \`switch-tab\` / \`close-tab\` to return to the original tab after capturing a subpage.
+  Map every captured subdomain page to its unified local single-origin route (\`canonical_local_route\`
+  and clean aliases), never leave external subdomain URLs or broken \`target="_blank"\` links in the replica.
+  If a route returns \`auth_redirect_detected: true\`, do NOT mistake the login wall for the target page.
 - When the visible state, next control, or result is unclear, run
   \`${workerClient} ask SESSION_ID "your concrete evidence question"\`. The worker persists a
   live-page evidence pack with relevant text, controls, and a screenshot. Continue with bounded

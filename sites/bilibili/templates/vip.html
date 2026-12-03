@@ -1,30 +1,35 @@
 {% extends "base.html" %}
+{% import "_icons.html" as ic %}
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
-{% block title %}大会员 - 哔哩哔哩{% endblock %}
+{% block title %}大会员-哔哩哔哩{% endblock %}
 {% block body %}
 <main class="page-shell">
-  <div class="space-banner" style="background:linear-gradient(120deg,#fb7299 0%,#f59ab4 100%)">
+  <div class="vip-hero-card">
     {% if current_user %}
-    <img src="{{ current_user.avatar }}" alt="">
-    <div>
-      <h1 style="margin:0;font-size:22px">{{ current_user.uname }} · {{ current_user.vip_label or '普通会员' }}</h1>
-      <div style="margin-top:6px;font-size:14px">当前持有 {{ current_user.coins }} 枚硬币 · {{ current_user.b_coins }} B币</div>
+    <img class="vip-avatar" src="{{ current_user.avatar }}" alt="{{ current_user.uname }}">
+    <div class="vip-hero-text">
+      <div class="vip-title-row">
+        <h1>{{ current_user.uname }}</h1>
+        <span class="vip-pill-tag">{{ current_user.vip_label or '普通会员' }}</span>
+      </div>
+      <div class="vip-sub-row">当前持有 <strong>{{ current_user.coins }}</strong> 枚硬币 · <strong>{{ current_user.b_coins }}</strong> B币 · LV{{ current_user.level }}</div>
     </div>
+    <a class="vip-cta-btn" href="/popular">去热门片库</a>
     {% else %}
-    <div>
-      <h1 style="margin:0;font-size:22px">哔哩哔哩大会员</h1>
-      <div style="margin-top:6px;font-size:14px">登录后查看你的大会员权益与专属片库</div>
+    <div class="vip-hero-text">
+      <h1>哔哩哔哩大会员</h1>
+      <div class="vip-sub-row">登录后查看你的大会员权益、B币券与专属高清片库</div>
     </div>
-    <button type="button" class="primary-btn" style="margin-left:auto;background:#fff;color:#fb7299" data-open-login="password">立即登录</button>
+    <button type="button" class="vip-cta-btn" data-open-login="password">立即登录</button>
     {% endif %}
   </div>
 
-  <div class="rank-grid">
-    <div class="side-card"><h3 style="margin-top:0">4K / 高帧率画质</h3><p style="color:#61666d;margin-bottom:0">畅享站内高清片源、杜比全景声与高码率体验。</p></div>
-    <div class="side-card"><h3 style="margin-top:0">番剧国创抢先看</h3><p style="color:#61666d;margin-bottom:0">热门新番、纪录片与院线电影专享片库。</p></div>
-    <div class="side-card"><h3 style="margin-top:0">每月 B 币券福利</h3><p style="color:#61666d;margin-bottom:0">年度大会员每月赠送 B 币券、装扮折扣与专属铭牌。</p></div>
-    <div class="side-card"><h3 style="margin-top:0">专属彩色弹幕</h3><p style="color:#61666d;margin-bottom:0">解锁自定义彩色弹幕、评论区专属标识与头像挂件。</p></div>
+  <div class="vip-perk-grid">
+    <div class="vip-perk-card"><div class="vp-ico">{{ ic.play_stat() }}</div><h3>4K / 高帧率画质</h3><p>畅享站内高清片源、高码率与杜比视听体验。</p></div>
+    <div class="vip-perk-card"><div class="vp-ico">{{ ic.flame() }}</div><h3>番剧国创抢先看</h3><p>热门新番、纪录片与院线影视专享片库。</p></div>
+    <div class="vip-perk-card"><div class="vp-ico">{{ ic.bili_coin(22) }}</div><h3>每月 B 币券福利</h3><p>年度大会员每月赠送 B 币券、装扮折扣与专属铭牌。</p></div>
+    <div class="vip-perk-card"><div class="vp-ico">{{ ic.dm_stat() }}</div><h3>专属彩色弹幕</h3><p>解锁自定义彩色弹幕、评论区专属标识与头像挂件。</p></div>
   </div>
 </main>
 {% endblock %}

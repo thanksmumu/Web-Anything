@@ -177,10 +177,10 @@
     if (next) next.addEventListener('click', () => show(idx + 1));
   }
 
-  document.querySelectorAll('.bili-card[data-preview-frames]').forEach((card) => {
+  document.querySelectorAll('[data-preview-frames]').forEach((card) => {
     let frames = [];
     try { frames = JSON.parse(card.getAttribute('data-preview-frames') || '[]'); } catch (_) {}
-    const img = card.querySelector('.bili-thumb-wrap img');
+    const img = card.querySelector('.bili-thumb-wrap img, .pop-thumb img');
     if (!img || frames.length < 2) return;
     const origSrc = img.getAttribute('src');
     let timer = null;
@@ -721,7 +721,16 @@
     });
   }
 
-  // ---------------- 6. Back-to-top floating utility button ----------------
+  // ---------------- 6. Search More-Filter Drawer & Back-to-top ----------------
+  const moreFilterBtn = document.getElementById('search-more-filter-btn');
+  const moreFilterPanel = document.getElementById('search-more-panel');
+  if (moreFilterBtn && moreFilterPanel) {
+    moreFilterBtn.addEventListener('click', () => {
+      const open = moreFilterPanel.classList.toggle('open');
+      moreFilterBtn.classList.toggle('open', open);
+    });
+  }
+
   const backTopBtn = document.getElementById('bili-back-top');
   if (backTopBtn) {
     const syncBackTop = () => backTopBtn.classList.toggle('visible', window.scrollY > 320);

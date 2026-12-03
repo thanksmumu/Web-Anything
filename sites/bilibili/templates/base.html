@@ -6,12 +6,12 @@
   <title>{% block title %}哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}</title>
   <link rel="stylesheet" href="/static/bili.css">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="bili-header {% block header_class %}{% endblock %}">
     {% if not compact_header %}<div class="bili-header-mask"></div>{% endif %}
     <div class="bili-topbar">
       <nav class="bili-nav-left" aria-label="主导航">
-        {% if compact_header %}
+        {% if compact_header or space_header %}
         <a class="bili-logo-inline" href="/">{{ ic.bili_logo('#00aeec', 60, 27) }}</a>
         <a href="/" class="nav-home-compact"><span>首页</span><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
         {% else %}
@@ -26,6 +26,7 @@
         <a href="/popular" class="nav-dl-link">{{ ic.download() }}<span>下载客户端</span></a>
       </nav>
 
+      {% if not hide_header_search %}
       <div class="bili-search-wrap" id="bili-search-wrap">
         <form class="bili-search" action="/search" method="get" role="search">
           <input name="q" type="search" value="{{ query or '' }}" placeholder="{{ default_search_placeholder }}" autocomplete="off" aria-label="搜索视频">
@@ -57,6 +58,7 @@
           </div>
         </div>
       </div>
+      {% endif %}
 
       <div class="bili-nav-right">
         <div class="bili-user-wrap {% if current_user %}is-logged-in{% endif %}" id="bili-user-wrap">
@@ -119,13 +121,14 @@
       </div>
     </div>
 
-    {% if not compact_header %}
+    {% if not compact_header and not space_header %}
     <div class="bili-banner-logo">
       <a class="bili-wordmark" href="/" aria-label="哔哩哔哩首页">
         <img src="/static/banners/bili_banner_logo.png" alt="bilibili" width="162" height="78">
       </a>
     </div>
     {% endif %}
+    {% block header_extra %}{% endblock %}
   </header>
 
   {% block body %}{% endblock %}
