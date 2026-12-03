@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% import "_icons.html" as ic %}
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
 {% block title %}{{ page_title }} - 哔哩哔哩{% endblock %}
 {% block body %}
 <main class="page-shell">
   <div class="auth-gate-box">
-    <div style="font-size:40px;margin-bottom:10px">📺</div>
+    <div style="color:#00aeec;display:flex;justify-content:center;margin-bottom:12px">{{ ic.bili_logo('#00aeec', 36) }}</div>
     <h2 style="margin:0 0 8px">{{ page_title }}</h2>
     <p style="color:#61666d;margin:0 0 22px">{{ prompt }}</p>
     <button type="button" class="primary-btn" data-open-login="password">立即登录</button>

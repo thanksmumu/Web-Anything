@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% import "_icons.html" as ic %}
 {% set compact_header = False %}
 {% block body %}
 <section class="bili-channel-bar" aria-label="频道分区">
   <div class="bili-channel-icons">
-    <a class="bili-icon-link" href="/dynamic"><span class="bili-circle orange">🌀</span><span>动态</span></a>
-    <a class="bili-icon-link" href="/popular"><span class="bili-circle coral">🔥</span><span>热门</span></a>
+    <a class="bili-icon-link" href="/dynamic"><span class="bili-circle orange">{{ ic.pinwheel_big() }}</span><span>动态</span></a>
+    <a class="bili-icon-link" href="/popular"><span class="bili-circle coral">{{ ic.flame() }}</span><span>热门</span></a>
   </div>
 
   <div class="bili-channel-grid">
@@ -18,12 +19,12 @@
   </div>
 
   <div class="bili-channel-extra">
-    <a href="/dynamic">专栏</a>
-    <a href="/popular">活动</a>
-    <a href="/dynamic">社区中心</a>
-    <a href="/popular">直播</a>
-    <a href="/channel/知识">课堂</a>
-    <a href="/channel/音乐">新歌热榜</a>
+    <a href="/dynamic">{{ ic.quick_icon('article') }}<span>专栏</span></a>
+    <a href="/popular">{{ ic.quick_icon('activity') }}<span>活动</span></a>
+    <a href="/dynamic">{{ ic.quick_icon('community') }}<span>社区中心</span></a>
+    <a href="/popular">{{ ic.quick_icon('live') }}<span>直播</span></a>
+    <a href="/channel/知识">{{ ic.quick_icon('class') }}<span>课堂</span></a>
+    <a href="/channel/音乐">{{ ic.quick_icon('music') }}<span>新歌热榜</span></a>
   </div>
 </section>
 
@@ -34,8 +35,10 @@
       <div class="bili-carousel" id="bili-carousel">
         {% for item in carousel_items %}
         <a class="bili-slide {% if loop.first %}active{% endif %}" href="/video/{{ item.bvid }}">
-          <img src="{{ item.cover }}" alt="{{ item.title }}">
-          <div class="bili-slide-caption">
+          <div class="bili-slide-media">
+            <img src="{{ item.cover }}" alt="{{ item.title }}">
+          </div>
+          <div class="bili-slide-footer">
             <h2>{{ item.title }}</h2>
           </div>
         </a>
@@ -57,16 +60,16 @@
       <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
         <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
           <img src="{{ v.cover }}" alt="{{ v.title }}">
-          <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{% if v.is_watch_later %}✓{% else %}+{% endif %}</button>
+          <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
           <div class="bili-thumb-stats">
-            <span>▶ {{ v.views | fmt_count }}</span>
-            <span>💬 {{ v.danmaku_count | fmt_count }}</span>
+            <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+            <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
             <span class="dur">{{ v.duration | fmt_duration }}</span>
           </div>
         </a>
         <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
         <div class="bili-card-meta">
-          <span class="bili-up-tag">UP</span>
+          <span class="bili-up-svg">{{ ic.up_badge() }}</span>
           <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
           <span>· {{ v.pubdate | fmt_date }}</span>
         </div>
@@ -74,12 +77,12 @@
       {% endfor %}
     </div>
 
-    <a class="bili-float-refresh" href="/?offset={{ next_offset }}" title="换一换">↻<span>换<br>一<br>换</span></a>
+    <a class="bili-float-refresh" href="/?offset={{ next_offset }}" title="换一换">{{ ic.refresh() }}<span>换<br>一<br>换</span></a>
   </section>
   {% else %}
   <div class="filter-bar" style="padding-top:4px">
     <h1 style="margin:0;font-size:20px">{{ active_channel }}</h1>
-    <a class="bili-pill" href="/" style="margin-left:auto">返回全部推荐</a>
+    <a class="bili-pill" href="/" style="margin-left:auto;padding:0 12px">返回全部推荐</a>
   </div>
   {% endif %}
 
@@ -88,16 +91,16 @@
     <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
       <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
         <img src="{{ v.cover }}" alt="{{ v.title }}">
-        <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{% if v.is_watch_later %}✓{% else %}+{% endif %}</button>
+        <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
         <div class="bili-thumb-stats">
-          <span>▶ {{ v.views | fmt_count }}</span>
-          <span>💬 {{ v.danmaku_count | fmt_count }}</span>
+          <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+          <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
           <span class="dur">{{ v.duration | fmt_duration }}</span>
         </div>
       </a>
       <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
       <div class="bili-card-meta">
-        <span class="bili-up-tag">UP</span>
+        <span class="bili-up-svg">{{ ic.up_badge() }}</span>
         <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
         <span>· {{ v.pubdate | fmt_date }}</span>
       </div>

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_icons.html" as ic %}
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
 {% block title %}动态首页 - 哔哩哔哩{% endblock %}
@@ -61,7 +62,7 @@
       </a>
       {% endif %}
       <div style="margin-top:12px;display:flex;gap:18px">
-        <button type="button" class="comment-action-btn {% if d.is_liked %}active{% endif %}" data-dyn-like="{{ d.id }}">👍 <span class="cnt">{{ d.likes }}</span></button>
+        <button type="button" class="comment-action-btn {% if d.is_liked %}active{% endif %}" data-dyn-like="{{ d.id }}">{{ ic.thumb_up(14) }} <span class="cnt">{{ d.likes }}</span></button>
       </div>
     </article>
     {% endfor %}

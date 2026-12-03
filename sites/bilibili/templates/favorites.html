@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_icons.html" as ic %}
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
 {% block title %}我的收藏 - 哔哩哔哩{% endblock %}
@@ -32,10 +33,10 @@
       <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
         <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
           <img src="{{ v.cover }}" alt="{{ v.title }}">
-          <div class="bili-thumb-stats"><span>▶ {{ v.views | fmt_count }}</span><span class="dur">{{ v.duration | fmt_duration }}</span></div>
+          <div class="bili-thumb-stats"><span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span><span class="dur">{{ v.duration | fmt_duration }}</span></div>
         </a>
         <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
-        <div class="bili-card-meta"><span class="bili-up-tag">UP</span><a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a></div>
+        <div class="bili-card-meta"><span class="bili-up-svg">{{ ic.up_badge() }}</span><a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a></div>
       </article>
       {% endfor %}
     </section>

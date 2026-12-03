@@ -1,4 +1,4 @@
-<!doctype html>
+{% import "_icons.html" as ic %}<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -11,20 +11,25 @@
     {% if not compact_header %}<div class="bili-header-mask"></div>{% endif %}
     <div class="bili-topbar">
       <nav class="bili-nav-left" aria-label="主导航">
-        <a class="bili-logo-inline" href="/">bilibili</a>
+        {% if compact_header %}
+        <a class="bili-logo-inline" href="/">{{ ic.bili_logo('#00aeec', 26) }}</a>
         <a href="/">首页</a>
+        {% else %}
+        <a href="/" class="nav-home-link">{{ ic.tv_mini() }}<span>首页</span></a>
+        {% endif %}
         <a href="/channel/番剧">番剧</a>
         <a href="/popular">直播</a>
         <a href="/channel/游戏">游戏中心</a>
         <a href="/vip">会员购</a>
         <a href="/channel/动画">漫画</a>
         <a href="/channel/运动">赛事</a>
+        <a href="/popular" class="nav-dl-link">{{ ic.download() }}<span>下载客户端</span></a>
       </nav>
 
       <div class="bili-search-wrap" id="bili-search-wrap">
         <form class="bili-search" action="/search" method="get" role="search">
           <input name="q" type="search" value="{{ query or '' }}" placeholder="{{ default_search_placeholder }}" autocomplete="off" aria-label="搜索视频">
-          <button type="submit" aria-label="搜索">🔍</button>
+          <button type="submit" aria-label="搜索">{{ ic.search() }}</button>
         </form>
         <div class="search-dropdown">
           {% if search_history %}
@@ -54,7 +59,7 @@
       </div>
 
       <div class="bili-nav-right">
-        <div class="bili-user-wrap" id="bili-user-wrap">
+        <div class="bili-user-wrap {% if current_user %}is-logged-in{% endif %}" id="bili-user-wrap">
           {% if current_user %}
           <a class="bili-avatar-btn" href="/space/{{ current_user.uid }}" title="{{ current_user.uname }}" id="nav-user-avatar">
             <img src="{{ current_user.avatar }}" alt="{{ current_user.uname }}">
@@ -82,7 +87,7 @@
               <a href="/favorites"><span>收藏与稍后再看</span><span>›</span></a>
               <a href="/message"><span>消息中心</span><span>›</span></a>
               <div class="pop-divider"></div>
-              <button type="button" data-logout-btn id="nav-logout-btn"><span>退出登录</span><span>↪</span></button>
+              <button type="button" data-logout-btn id="nav-logout-btn"><span>退出登录</span><span>›</span></button>
             </div>
           </div>
           {% else %}
@@ -90,10 +95,10 @@
           <div class="bili-popover" id="guest-popover">
             <div class="guest-pop-title">登录后你可以：</div>
             <div class="guest-benefits">
-              <span>📺 免费看高清视频</span>
-              <span>🕒 多端同步播放记录</span>
-              <span>💬 发表弹幕/评论</span>
-              <span>🎬 热门番剧影视看不停</span>
+              <span>{{ ic.play_stat() }} 免费看高清视频</span>
+              <span>{{ ic.history() }} 多端同步播放记录</span>
+              <span>{{ ic.dm_stat() }} 发表弹幕/评论</span>
+              <span>{{ ic.vip() }} 热门番剧影视看不停</span>
             </div>
             <button type="button" class="guest-login-btn" data-open-login="password">立即登录</button>
             <div class="guest-reg-row">首次使用？<button type="button" data-open-login="register">点我注册</button></div>
@@ -101,22 +106,22 @@
           {% endif %}
         </div>
 
-        <a class="bili-entry" href="/vip"><span class="ico">👑</span><span>大会员</span></a>
+        <a class="bili-entry" href="/vip"><span class="ico">{{ ic.vip() }}</span><span>大会员</span></a>
         <a class="bili-entry" href="/message">
-          <span class="ico">✉</span><span>消息</span>
+          <span class="ico">{{ ic.message() }}</span><span>消息</span>
           {% if current_user and user_stats.unread_msgs > 0 %}<span class="nav-unread-badge">{{ user_stats.unread_msgs }}</span>{% endif %}
         </a>
-        <a class="bili-entry" href="/dynamic"><span class="ico">🌀</span><span>动态</span></a>
-        <a class="bili-entry" href="/favorites"><span class="ico">☆</span><span>收藏</span></a>
-        <a class="bili-entry" href="/history"><span class="ico">🕒</span><span>历史</span></a>
-        <a class="bili-entry" href="/creator"><span class="ico">💡</span><span>创作中心</span></a>
-        <a class="bili-upload-btn" href="/creator">↑ 投稿</a>
+        <a class="bili-entry" href="/dynamic"><span class="ico">{{ ic.dynamic() }}</span><span>动态</span></a>
+        <a class="bili-entry" href="/favorites"><span class="ico">{{ ic.fav() }}</span><span>收藏</span></a>
+        <a class="bili-entry" href="/history"><span class="ico">{{ ic.history() }}</span><span>历史</span></a>
+        <a class="bili-entry" href="/creator"><span class="ico">{{ ic.creator() }}</span><span>创作中心</span></a>
+        <a class="bili-upload-btn" href="/creator">{{ ic.upload() }}<span>投稿</span></a>
       </div>
     </div>
 
     {% if not compact_header %}
     <div class="bili-banner-logo">
-      <a class="bili-wordmark" href="/">bilibili</a>
+      <a class="bili-wordmark" href="/" aria-label="哔哩哔哩首页">{{ ic.bili_logo('#ffffff', 42) }}</a>
     </div>
     {% endif %}
   </header>

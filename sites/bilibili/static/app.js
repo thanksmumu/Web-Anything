@@ -208,7 +208,6 @@
       if (data.ok) {
         const active = Boolean(data.video.is_watch_later);
         btn.classList.toggle('active', active);
-        btn.textContent = active ? '✓' : '+';
       }
     });
   });
@@ -311,11 +310,14 @@
       }).catch(() => {});
     }
 
+    const PLAY_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5-11-6.5z"/></svg>';
+    const PAUSE_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+
     function setPlaying(nextState) {
       playing = nextState;
       stage.classList.toggle('playing', playing);
-      playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
-      centerBtn.textContent = playing ? '⏸' : '▶';
+      playBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+      centerBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
       if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
       if (playing) {
         tickTimer = setInterval(() => {
@@ -332,9 +334,31 @@
       }
     }
 
-    playBtn.addEventListener('click', () => setPlaying(!playing));
+    const controlsBar = document.getElementById('player-controls-bar');
+    if (controlsBar) controlsBar.addEventListener('click', (e) => e.stopPropagation());
+    playBtn.addEventListener('click', (e) => { e.stopPropagation(); setPlaying(!playing); });
     centerBtn.addEventListener('click', (e) => { e.stopPropagation(); setPlaying(!playing); });
     stage.addEventListener('click', () => setPlaying(!playing));
+    const wideBtn = document.getElementById('player-wide-btn');
+    const watchLayout = document.getElementById('watch-layout');
+    if (wideBtn && watchLayout) {
+      wideBtn.addEventListener('click', () => watchLayout.classList.toggle('widescreen'));
+    }
+    const fullBtn = document.getElementById('player-full-btn');
+    if (fullBtn && stage) {
+      fullBtn.addEventListener('click', () => {
+        if (!document.fullscreenElement) stage.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      });
+    }
+    const dmCollapseBtn = document.getElementById('dm-collapse-btn');
+    const dmSidePanel = document.getElementById('dm-side-panel');
+    if (dmCollapseBtn && dmSidePanel) {
+      dmCollapseBtn.addEventListener('click', () => {
+        const open = dmSidePanel.classList.toggle('expanded');
+        dmCollapseBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
     scrubber.addEventListener('input', () => {
       firedDanmaku.clear();
       renderAt(Number(scrubber.value), { triggerDanmaku: true });
@@ -359,7 +383,6 @@
     dmToggle.addEventListener('click', () => {
       danmakuEnabled = !danmakuEnabled;
       dmToggle.classList.toggle('active', danmakuEnabled);
-      dmToggle.textContent = danmakuEnabled ? '弹幕 开' : '弹幕 关';
       if (!danmakuEnabled) dmLayer.innerHTML = '';
     });
     document.querySelectorAll('.dm-row[data-time-sec]').forEach((row) => {
@@ -491,7 +514,7 @@
           const item = document.createElement('article');
           item.className = 'comment-item';
           item.dataset.commentId = String(c.id);
-          item.innerHTML = `<img class="comment-avatar" src="${c.author_avatar}" alt=""><div class="comment-main"><div class="comment-author"></div><p class="comment-body"></p><div class="comment-foot"><span>${c.created_str}</span><button type="button" class="comment-action-btn" data-comment-like="${c.id}">👍 <span class="cnt">0</span></button><button type="button" class="comment-action-btn" data-comment-delete="${c.id}">删除</button></div></div>`;
+          item.innerHTML = `<img class="comment-avatar" src="${c.author_avatar}" alt=""><div class="comment-main"><div class="comment-author"></div><p class="comment-body"></p><div class="comment-foot"><span>${c.created_str}</span><button type="button" class="comment-action-btn" data-comment-like="${c.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 21H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h4.5v11zm2 0V9.7l3.1-5.8A1.7 1.7 0 0 1 17.7 5l-.8 4H20a2 2 0 0 1 1.95 2.45l-1.5 7A2.4 2.4 0 0 1 18.1 21H11.5z"/></svg> <span class="cnt">0</span></button><button type="button" class="comment-action-btn" data-comment-delete="${c.id}">删除</button></div></div>`;
           item.querySelector('.comment-author').textContent = c.author;
           item.querySelector('.comment-body').textContent = c.content;
           item.querySelector('[data-comment-like]').addEventListener('click', handleCommentLike);
