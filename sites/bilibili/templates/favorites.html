@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}我的收藏 - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="page-shell two-col-shell">
+  <aside class="side-card">
+    <h3 style="margin:0 0 12px;font-size:15px">我的收藏夹</h3>
+    <div class="side-list">
+      {% for f in folders %}
+      <a class="{% if active_tab != 'watch_later' and active_folder and active_folder.id == f.id %}active{% endif %}" href="/favorites?folder_id={{ f.id }}">
+        <span>{{ f.name }}</span><span>{{ f.item_count }}</span>
+      </a>
+      {% endfor %}
+      <a class="{% if active_tab == 'watch_later' %}active{% endif %}" href="/favorites?tab=watch_later">
+        <span>稍后再看</span><span>{{ user_stats.watch_later }}</span>
+      </a>
+    </div>
+    <form id="new-folder-form" style="margin-top:14px;display:flex;gap:6px">
+      <input name="name" type="text" placeholder="新建收藏夹" style="flex:1;min-width:0;border:1px solid #e3e5e7;border-radius:6px;padding:6px 8px;font-size:12px" required>
+      <button type="submit" class="primary-btn" style="padding:6px 10px;font-size:12px">新建</button>
+    </form>
+  </aside>
+
+  <section>
+    <div class="filter-bar">
+      <h2 style="margin:0;font-size:19px">{% if active_tab == 'watch_later' %}稍后再看{% elif active_folder %}{{ active_folder.name }}{% else %}我的收藏{% endif %}（{{ videos | length }}）</h2>
+    </div>
+    {% if videos %}
+    <section class="bili-feed-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      {% for v in videos %}
+      <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+        <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+          <img src="{{ v.cover }}" alt="{{ v.title }}">
+          <div class="bili-thumb-stats"><span>▶ {{ v.views | fmt_count }}</span><span class="dur">{{ v.duration | fmt_duration }}</span></div>
+        </a>
+        <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+        <div class="bili-card-meta"><span class="bili-up-tag">UP</span><a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a></div>
+      </article>
+      {% endfor %}
+    </section>
+    {% else %}
+    <div class="auth-gate-box"><h3>这里还没有视频</h3><p><a class="primary-btn" href="/">去首页逛逛</a></p></div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

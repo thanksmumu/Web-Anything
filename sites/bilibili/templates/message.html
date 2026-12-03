@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}消息中心 - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="page-shell two-col-shell">
+  <aside class="side-card">
+    <h3 style="margin:0 0 12px;font-size:15px">消息中心</h3>
+    <div class="side-list">
+      <a class="{% if active_tab == 'reply' %}active{% endif %}" href="/message?tab=reply"><span>回复我的</span>{% if unread_by_cat.get('reply') %}<span class="sd-badge">{{ unread_by_cat.get('reply') }}</span>{% endif %}</a>
+      <a class="{% if active_tab == 'like' %}active{% endif %}" href="/message?tab=like"><span>收到的赞</span>{% if unread_by_cat.get('like') %}<span class="sd-badge">{{ unread_by_cat.get('like') }}</span>{% endif %}</a>
+      <a class="{% if active_tab == 'system' %}active{% endif %}" href="/message?tab=system"><span>系统通知</span>{% if unread_by_cat.get('system') %}<span class="sd-badge">{{ unread_by_cat.get('system') }}</span>{% endif %}</a>
+      <a class="{% if active_tab == 'chat' %}active{% endif %}" href="/message?tab=chat"><span>我的消息</span>{% if unread_by_cat.get('chat') %}<span class="sd-badge">{{ unread_by_cat.get('chat') }}</span>{% endif %}</a>
+    </div>
+  </aside>
+
+  <section class="side-card" style="padding:0;overflow:hidden">
+    <div style="padding:14px 16px;border-bottom:1px solid #f1f2f3;font-weight:700">
+      {% if active_tab == 'reply' %}回复我的{% elif active_tab == 'like' %}收到的赞{% elif active_tab == 'system' %}系统通知{% else %}我的消息{% endif %}
+    </div>
+    <div>
+      {% for m in messages %}
+      <div class="msg-item">
+        <a href="/space/{{ m.sender_uid }}"><img src="{{ m.sender_avatar }}" alt=""></a>
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;justify-content:space-between;gap:10px">
+            <strong>{{ m.sender_name }}{% if active_tab == 'chat' %} → {{ m.receiver_name }}{% endif %}</strong>
+            <span style="font-size:12px;color:#9499a0">{{ m.created_at | fmt_datetime }}</span>
+          </div>
+          <div style="margin-top:4px;color:#18191c">{{ m.content }}</div>
+          {% if m.related_bvid and m.video_title %}
+          <div style="margin-top:6px"><a href="/video/{{ m.related_bvid }}" style="font-size:12px;color:#00aeec">查看视频：{{ m.video_title }}</a></div>
+          {% endif %}
+        </div>
+      </div>
+      {% else %}
+      <div style="padding:40px;text-align:center;color:#9499a0">暂无消息</div>
+      {% endfor %}
+    </div>
+
+    {% if active_tab == 'chat' %}
+    <form class="chat-composer" id="chat-send-form">
+      <select name="to_uid" aria-label="收件人">
+        {% for c in contacts %}
+        <option value="{{ c.uid }}" {% if c.uid == selected_to %}selected{% endif %}>{{ c.uname }}</option>
+        {% endfor %}
+      </select>
+      <input name="content" type="text" placeholder="发一条私信消息..." autocomplete="off" required>
+      <button type="submit">发送</button>
+    </form>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,629 @@
+/* Bilibili Web interactive client: auth modal/session, search dropdown, keyframe player, danmaku, 三连, comments, dynamics, messages */
+(function () {
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    const h = Math.floor(m / 60);
+    const mm = m % 60;
+    if (h > 0) return `${h}:${String(mm).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    return `${String(mm).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  // ---------------- 1. Login / Register Modal & Logout ----------------
+  const loginBackdrop = document.getElementById('login-modal-backdrop');
+  const loginError = document.getElementById('login-error');
+  const loginTabs = [...document.querySelectorAll('[data-login-tab]')];
+  const loginPanels = [...document.querySelectorAll('[data-login-panel]')];
+
+  function switchLoginTab(name) {
+    loginTabs.forEach((t) => t.classList.toggle('active', t.dataset.loginTab === name));
+    loginPanels.forEach((p) => { p.style.display = p.dataset.loginPanel === name ? 'block' : 'none'; });
+    if (loginError) loginError.textContent = '';
+  }
+  function openLoginModal(tab = 'password') {
+    if (!loginBackdrop) return;
+    switchLoginTab(tab);
+    loginBackdrop.classList.add('open');
+  }
+  function closeLoginModal() {
+    if (loginBackdrop) loginBackdrop.classList.remove('open');
+  }
+
+  window.openBiliLogin = openLoginModal;
+  document.querySelectorAll('[data-open-login]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openLoginModal(btn.dataset.openLogin || 'password');
+    });
+  });
+  loginTabs.forEach((t) => t.addEventListener('click', () => switchLoginTab(t.dataset.loginTab)));
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.closest('.modal-backdrop');
+      if (target) target.classList.remove('open');
+    });
+  });
+  document.querySelectorAll('.modal-backdrop').forEach((bd) => {
+    bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+  });
+
+  async function apiPost(url, payload = {}) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({ ok: false, error: '请求失败' }));
+    if (res.status === 401 && data.auth_required) {
+      openLoginModal('password');
+    }
+    return { status: res.status, data };
+  }
+
+  // Password Login
+  const pwForm = document.getElementById('login-password-form');
+  if (pwForm) {
+    pwForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const account = pwForm.querySelector('input[name="account"]').value.trim();
+      const password = pwForm.querySelector('input[name="password"]').value;
+      const { data } = await apiPost('/api/auth/login', { mode: 'password', account, password });
+      if (data.ok) {
+        closeLoginModal();
+        window.location.reload();
+      } else if (loginError) {
+        loginError.textContent = data.error || '登录失败';
+      }
+    });
+  }
+
+  // SMS Login
+  const smsSendBtn = document.getElementById('sms-send-btn');
+  const smsForm = document.getElementById('login-sms-form');
+  if (smsSendBtn && smsForm) {
+    smsSendBtn.addEventListener('click', async () => {
+      const phone = smsForm.querySelector('input[name="phone"]').value.trim();
+      const { data } = await apiPost('/api/auth/send-code', { phone });
+      if (data.ok) {
+        smsSendBtn.textContent = '已发送';
+        if (loginError) { loginError.style.color = '#00aeec'; loginError.textContent = data.message; }
+      } else if (loginError) {
+        loginError.style.color = '#f85a54';
+        loginError.textContent = data.error || '发送失败';
+      }
+    });
+    smsForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const phone = smsForm.querySelector('input[name="phone"]').value.trim();
+      const code = smsForm.querySelector('input[name="code"]').value.trim();
+      const { data } = await apiPost('/api/auth/login', { mode: 'sms', phone, code });
+      if (data.ok) {
+        closeLoginModal();
+        window.location.reload();
+      } else if (loginError) {
+        loginError.style.color = '#f85a54';
+        loginError.textContent = data.error || '验证失败';
+      }
+    });
+  }
+
+  // Register New Account
+  const regForm = document.getElementById('login-register-form');
+  if (regForm) {
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = regForm.querySelector('input[name="username"]').value.trim();
+      const uname = regForm.querySelector('input[name="uname"]').value.trim();
+      const password = regForm.querySelector('input[name="password"]').value;
+      const { data } = await apiPost('/api/auth/register', { username, uname, password });
+      if (data.ok) {
+        closeLoginModal();
+        window.location.reload();
+      } else if (loginError) {
+        loginError.style.color = '#f85a54';
+        loginError.textContent = data.error || '注册失败';
+      }
+    });
+  }
+
+  // Logout
+  document.querySelectorAll('[data-logout-btn]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      await apiPost('/api/auth/logout');
+      window.location.reload();
+    });
+  });
+
+  // ---------------- 2. Search Bar Hot-Search Dropdown ----------------
+  const searchWrap = document.getElementById('bili-search-wrap');
+  if (searchWrap) {
+    const sInput = searchWrap.querySelector('input[name="q"]');
+    if (sInput) {
+      sInput.addEventListener('focus', () => searchWrap.classList.add('open'));
+    }
+    document.addEventListener('click', (e) => {
+      if (!searchWrap.contains(e.target)) searchWrap.classList.remove('open');
+    });
+    const clearHistBtn = document.getElementById('clear-search-hist-btn');
+    if (clearHistBtn) {
+      clearHistBtn.addEventListener('click', async () => {
+        const { data } = await apiPost('/api/search/history/clear');
+        if (data.ok) {
+          const box = document.getElementById('sd-hist-section');
+          if (box) box.remove();
+        }
+      });
+    }
+  }
+
+  // ---------------- 3. Homepage Carousel & Card Hover Preview + Watch Later ----------------
+  const carousel = document.getElementById('bili-carousel');
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll('.bili-slide')];
+    const dots = [...carousel.querySelectorAll('.bili-dot')];
+    let idx = 0;
+    function show(n) {
+      if (!slides.length) return;
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+    const prev = carousel.querySelector('[data-carousel-prev]');
+    const next = carousel.querySelector('[data-carousel-next]');
+    if (prev) prev.addEventListener('click', () => show(idx - 1));
+    if (next) next.addEventListener('click', () => show(idx + 1));
+  }
+
+  document.querySelectorAll('.bili-card[data-preview-frames]').forEach((card) => {
+    let frames = [];
+    try { frames = JSON.parse(card.getAttribute('data-preview-frames') || '[]'); } catch (_) {}
+    const img = card.querySelector('.bili-thumb-wrap img');
+    if (!img || frames.length < 2) return;
+    const origSrc = img.getAttribute('src');
+    let timer = null;
+    let frameIdx = 0;
+    card.addEventListener('mouseenter', () => {
+      frameIdx = 0;
+      timer = setInterval(() => {
+        frameIdx = (frameIdx + 1) % frames.length;
+        img.src = frames[frameIdx];
+      }, 700);
+    });
+    card.addEventListener('mouseleave', () => {
+      if (timer) clearInterval(timer);
+      timer = null;
+      img.src = origSrc;
+    });
+  });
+
+  document.querySelectorAll('[data-card-wl]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const bvid = btn.dataset.cardWl;
+      const { data } = await apiPost(`/api/video/${encodeURIComponent(bvid)}/action`, { action: 'watch_later' });
+      if (data.ok) {
+        const active = Boolean(data.video.is_watch_later);
+        btn.classList.toggle('active', active);
+        btn.textContent = active ? '✓' : '+';
+      }
+    });
+  });
+
+  // Follow user buttons on /space and /search
+  document.querySelectorAll('[data-follow-uid]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const uid = btn.dataset.followUid;
+      const { data } = await apiPost(`/api/users/${encodeURIComponent(uid)}/follow`);
+      if (data.ok) {
+        btn.classList.toggle('active', Boolean(data.is_followed));
+        btn.textContent = data.is_followed ? '已关注' : '+ 关注';
+        const fcEl = document.getElementById('space-follower-count');
+        if (fcEl && data.follower_count !== undefined) fcEl.textContent = String(data.follower_count);
+      }
+    });
+  });
+
+  // ---------------- 4. Video Watch Page Player, Danmaku, 三连, Modals & Comments ----------------
+  const playerRoot = document.getElementById('bili-player');
+  if (playerRoot) {
+    const bvid = playerRoot.dataset.bvid;
+    const duration = Math.max(10, Number(playerRoot.dataset.duration || 60));
+    const frames = JSON.parse(document.getElementById('frames-data').textContent || '[]');
+    let danmakuList = JSON.parse(document.getElementById('danmaku-data').textContent || '[]');
+
+    const stage = document.getElementById('player-stage');
+    const frameImg = document.getElementById('player-frame-img');
+    const centerBtn = document.getElementById('player-center-btn');
+    const playBtn = document.getElementById('player-play-btn');
+    const scrubber = document.getElementById('player-scrubber');
+    const scrubPreview = document.getElementById('scrub-preview');
+    const scrubPreviewImg = document.getElementById('scrub-preview-img');
+    const scrubPreviewTime = document.getElementById('scrub-preview-time');
+    const timeLabel = document.getElementById('player-time-label');
+    const speedSelect = document.getElementById('player-speed');
+    const dmToggle = document.getElementById('player-dm-toggle');
+    const dmLayer = document.getElementById('danmaku-layer');
+
+    let currentSec = Math.min(duration, Math.max(0, Number(playerRoot.dataset.resumeSec || 0)));
+    let playing = false;
+    let speed = 1;
+    let danmakuEnabled = true;
+    let tickTimer = null;
+    let firedDanmaku = new Set();
+
+    function frameIndexFor(sec) {
+      if (!frames.length) return -1;
+      let best = 0;
+      for (let i = 0; i < frames.length; i += 1) {
+        if (frames[i].time_sec <= sec) best = i;
+        else break;
+      }
+      return best;
+    }
+
+    function spawnDanmaku(item) {
+      if (!danmakuEnabled || !dmLayer) return;
+      const el = document.createElement('div');
+      el.className = 'dm-item';
+      el.textContent = item.text;
+      el.style.color = item.color || '#ffffff';
+      const lane = Math.floor(Math.random() * 6);
+      el.style.top = `${14 + lane * 30}px`;
+      el.style.left = '100%';
+      dmLayer.appendChild(el);
+      const width = stage.clientWidth || 800;
+      const travel = width + el.offsetWidth + 80;
+      const anim = el.animate(
+        [{ transform: 'translateX(0px)' }, { transform: `translateX(-${travel}px)` }],
+        { duration: Math.max(4500, 7500 / speed), easing: 'linear' }
+      );
+      anim.onfinish = () => el.remove();
+    }
+
+    function renderAt(sec, { triggerDanmaku = false } = {}) {
+      currentSec = Math.max(0, Math.min(duration, Math.floor(sec)));
+      scrubber.value = String(currentSec);
+      timeLabel.textContent = `${fmtTime(currentSec)} / ${fmtTime(duration)}`;
+      const fIdx = frameIndexFor(currentSec);
+      if (fIdx >= 0 && frames[fIdx] && frameImg.getAttribute('src') !== frames[fIdx].src) {
+        frameImg.src = frames[fIdx].src;
+      }
+      if (triggerDanmaku) {
+        for (const dm of danmakuList) {
+          const key = `${dm.id}:${dm.time_sec}`;
+          if (!firedDanmaku.has(key) && Math.abs(dm.time_sec - currentSec) <= 2) {
+            firedDanmaku.add(key);
+            spawnDanmaku(dm);
+          }
+        }
+      }
+    }
+
+    function persistProgress() {
+      fetch(`/api/video/${encodeURIComponent(bvid)}/progress`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ time_sec: currentSec }),
+      }).catch(() => {});
+    }
+
+    function setPlaying(nextState) {
+      playing = nextState;
+      stage.classList.toggle('playing', playing);
+      playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+      centerBtn.textContent = playing ? '⏸' : '▶';
+      if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+      if (playing) {
+        tickTimer = setInterval(() => {
+          if (currentSec + 1 >= duration) {
+            renderAt(duration, { triggerDanmaku: true });
+            setPlaying(false);
+            persistProgress();
+            return;
+          }
+          renderAt(currentSec + 1, { triggerDanmaku: true });
+        }, Math.max(250, Math.round(1000 / speed)));
+      } else {
+        persistProgress();
+      }
+    }
+
+    playBtn.addEventListener('click', () => setPlaying(!playing));
+    centerBtn.addEventListener('click', (e) => { e.stopPropagation(); setPlaying(!playing); });
+    stage.addEventListener('click', () => setPlaying(!playing));
+    scrubber.addEventListener('input', () => {
+      firedDanmaku.clear();
+      renderAt(Number(scrubber.value), { triggerDanmaku: true });
+    });
+    scrubber.addEventListener('change', persistProgress);
+    if (scrubPreview && scrubPreviewImg && scrubPreviewTime) {
+      scrubber.addEventListener('mousemove', (e) => {
+        const rect = scrubber.getBoundingClientRect();
+        if (rect.width <= 0) return;
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const hoverSec = Math.round(ratio * duration);
+        const fIdx = frameIndexFor(hoverSec);
+        if (fIdx >= 0 && frames[fIdx]) scrubPreviewImg.src = frames[fIdx].src;
+        scrubPreviewTime.textContent = fmtTime(hoverSec);
+        const clampedPx = Math.max(84, Math.min(rect.width - 84, ratio * rect.width));
+        scrubPreview.style.left = `${clampedPx}px`;
+        scrubPreview.classList.add('visible');
+      });
+      scrubber.addEventListener('mouseleave', () => scrubPreview.classList.remove('visible'));
+    }
+    speedSelect.addEventListener('change', () => { speed = Number(speedSelect.value || 1); if (playing) setPlaying(true); });
+    dmToggle.addEventListener('click', () => {
+      danmakuEnabled = !danmakuEnabled;
+      dmToggle.classList.toggle('active', danmakuEnabled);
+      dmToggle.textContent = danmakuEnabled ? '弹幕 开' : '弹幕 关';
+      if (!danmakuEnabled) dmLayer.innerHTML = '';
+    });
+    document.querySelectorAll('.dm-row[data-time-sec]').forEach((row) => {
+      row.addEventListener('click', () => {
+        firedDanmaku.clear();
+        renderAt(Number(row.dataset.timeSec || 0), { triggerDanmaku: true });
+      });
+    });
+    renderAt(currentSec);
+
+    // Send Danmaku
+    const dmForm = document.getElementById('danmaku-form');
+    const dmListBox = document.getElementById('dm-table-wrap');
+    if (dmForm) {
+      dmForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = dmForm.querySelector('input[name="text"]');
+        const color = dmForm.querySelector('select[name="color"]').value;
+        const text = (input.value || '').trim();
+        if (!text) return;
+        const { data } = await apiPost(`/api/video/${encodeURIComponent(bvid)}/danmaku`, { text, color, time_sec: currentSec });
+        if (data.ok) {
+          input.value = '';
+          danmakuList.push(data.danmaku);
+          spawnDanmaku(data.danmaku);
+          const cntEl = document.getElementById('dm-count-label');
+          if (cntEl) cntEl.textContent = `${data.danmaku_count} 条弹幕`;
+          if (dmListBox) {
+            const row = document.createElement('div');
+            row.className = 'dm-row';
+            row.dataset.timeSec = String(data.danmaku.time_sec);
+            row.innerHTML = `<span class="t">${fmtTime(data.danmaku.time_sec)}</span><span class="txt"></span>`;
+            row.querySelector('.txt').textContent = data.danmaku.text;
+            row.addEventListener('click', () => renderAt(data.danmaku.time_sec, { triggerDanmaku: true }));
+            dmListBox.prepend(row);
+          }
+        }
+      });
+    }
+
+    // 三连 Actions + Coin Modal + Favorite Folder Modal
+    const toastEl = document.getElementById('action-toast');
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      setTimeout(() => { if (toastEl.textContent === msg) toastEl.textContent = ''; }, 2800);
+    }
+    function syncVideoStats(data) {
+      const v = data.video;
+      if (!v) return;
+      const syncBtn = (act, active, countText) => {
+        const el = document.querySelector(`[data-video-action="${act}"]`);
+        if (!el) return;
+        el.classList.toggle('active', Boolean(active));
+        const span = el.querySelector('.cnt');
+        if (span && countText !== undefined) span.textContent = String(countText);
+      };
+      syncBtn('like', v.is_liked, v.likes);
+      syncBtn('coin', Number(v.coin_count) > 0, v.coins);
+      syncBtn('favorite', v.is_favorited, v.favorites);
+      syncBtn('watch_later', v.is_watch_later);
+      syncBtn('share', false, v.shares);
+      const fBtn = document.querySelector('[data-video-action="follow"]');
+      if (fBtn && data.is_followed !== undefined) {
+        fBtn.classList.toggle('active', Boolean(data.is_followed));
+        fBtn.textContent = data.is_followed ? '已关注' : '+ 关注';
+      }
+      const coinEl = document.getElementById('pop-coin-count');
+      if (coinEl && data.coins_left !== undefined) coinEl.textContent = String(data.coins_left);
+    }
+
+    document.querySelectorAll('[data-video-action]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const action = btn.dataset.videoAction;
+        if (action === 'coin' && document.getElementById('coin-modal-backdrop')) {
+          // If logged out, trigger auth check first
+          const { data: me } = await fetch('/api/auth/me').then((r) => r.json()).then((d) => ({ data: d }));
+          if (!me.logged_in) { openLoginModal('password'); return; }
+          document.getElementById('coin-modal-backdrop').classList.add('open');
+          return;
+        }
+        const { data } = await apiPost(`/api/video/${encodeURIComponent(bvid)}/action`, { action });
+        if (!data.ok) { if (!data.auth_required) showToast(data.error || '操作失败'); return; }
+        syncVideoStats(data);
+        const v = data.video;
+        const labels = {
+          like: v.is_liked ? '点赞成功' : '已取消点赞',
+          favorite: v.is_favorited ? '已加入默认收藏夹' : '已取消收藏',
+          watch_later: v.is_watch_later ? '已加入稍后再看' : '已移出稍后再看',
+          share: '链接已复制',
+          follow: data.is_followed ? '关注成功' : '已取消关注',
+        };
+        showToast(labels[action] || '操作成功');
+      });
+    });
+
+    // Coin Modal Confirmation
+    let selectedCoins = 1;
+    document.querySelectorAll('[data-coin-amount]').forEach((opt) => {
+      opt.addEventListener('click', () => {
+        selectedCoins = Number(opt.dataset.coinAmount || 1);
+        document.querySelectorAll('[data-coin-amount]').forEach((o) => o.classList.toggle('selected', o === opt));
+      });
+    });
+    const confirmCoinBtn = document.getElementById('confirm-coin-btn');
+    if (confirmCoinBtn) {
+      confirmCoinBtn.addEventListener('click', async () => {
+        const { data } = await apiPost(`/api/video/${encodeURIComponent(bvid)}/action`, { action: 'coin', amount: selectedCoins });
+        document.getElementById('coin-modal-backdrop').classList.remove('open');
+        if (!data.ok) { if (!data.auth_required) showToast(data.error || '投币失败'); return; }
+        syncVideoStats(data);
+        showToast(data.already_coined ? '本视频已达到投币上限' : `投币 ${selectedCoins} 枚成功`);
+      });
+    }
+
+    // Comments: Post, Reply, Like, Delete
+    const commentForm = document.getElementById('comment-form');
+    const commentList = document.getElementById('comment-list');
+    if (commentForm && commentList) {
+      commentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const ta = commentForm.querySelector('textarea[name="content"]');
+        const content = (ta.value || '').trim();
+        if (!content) return;
+        const { data } = await apiPost(`/api/video/${encodeURIComponent(bvid)}/comments`, { content });
+        if (data.ok) {
+          ta.value = '';
+          const c = data.comment;
+          const item = document.createElement('article');
+          item.className = 'comment-item';
+          item.dataset.commentId = String(c.id);
+          item.innerHTML = `<img class="comment-avatar" src="${c.author_avatar}" alt=""><div class="comment-main"><div class="comment-author"></div><p class="comment-body"></p><div class="comment-foot"><span>${c.created_str}</span><button type="button" class="comment-action-btn" data-comment-like="${c.id}">👍 <span class="cnt">0</span></button><button type="button" class="comment-action-btn" data-comment-delete="${c.id}">删除</button></div></div>`;
+          item.querySelector('.comment-author').textContent = c.author;
+          item.querySelector('.comment-body').textContent = c.content;
+          item.querySelector('[data-comment-like]').addEventListener('click', handleCommentLike);
+          item.querySelector('[data-comment-delete]').addEventListener('click', handleCommentDelete);
+          commentList.prepend(item);
+          const totalEl = document.getElementById('comment-total');
+          if (totalEl) totalEl.textContent = String(Number(totalEl.textContent || 0) + 1);
+        }
+      });
+    }
+
+    async function handleCommentLike(e) {
+      const btn = e.currentTarget;
+      const cid = btn.dataset.commentLike;
+      const { data } = await apiPost(`/api/comments/${encodeURIComponent(cid)}/like`);
+      if (data.ok) {
+        btn.classList.toggle('active', Boolean(data.comment.is_liked));
+        btn.querySelector('.cnt').textContent = String(data.comment.likes);
+      }
+    }
+    async function handleCommentDelete(e) {
+      const btn = e.currentTarget;
+      const cid = btn.dataset.commentDelete;
+      const { data } = await apiPost(`/api/comments/${encodeURIComponent(cid)}/delete`);
+      if (data.ok) {
+        const item = btn.closest('.comment-item');
+        if (item) item.remove();
+      }
+    }
+    document.querySelectorAll('[data-comment-like]').forEach((b) => b.addEventListener('click', handleCommentLike));
+    document.querySelectorAll('[data-comment-delete]').forEach((b) => b.addEventListener('click', handleCommentDelete));
+    document.querySelectorAll('[data-reply-toggle]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const box = document.getElementById(`reply-box-${b.dataset.replyToggle}`);
+        if (box) box.classList.toggle('open');
+      });
+    });
+    document.querySelectorAll('[data-reply-submit]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const pid = b.dataset.replySubmit;
+        const box = document.getElementById(`reply-box-${pid}`);
+        const inp = box ? box.querySelector('input') : null;
+        const content = inp ? inp.value.trim() : '';
+        if (!content) return;
+        const { data } = await apiPost(`/api/video/${encodeURIComponent(bvid)}/comments`, { content, parent_id: Number(pid) });
+        if (data.ok) window.location.reload();
+      });
+    });
+  }
+
+  // ---------------- 5. Dynamics, Messages, Favorites, History, Profile, Creator ----------------
+  const dynForm = document.getElementById('dynamic-post-form');
+  if (dynForm) {
+    dynForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ta = dynForm.querySelector('textarea[name="content"]');
+      const content = (ta.value || '').trim();
+      if (!content) return;
+      const { data } = await apiPost('/api/dynamics', { content });
+      if (data.ok) window.location.reload();
+    });
+  }
+  document.querySelectorAll('[data-dyn-like]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const { data } = await apiPost(`/api/dynamics/${encodeURIComponent(btn.dataset.dynLike)}/like`);
+      if (data.ok) {
+        btn.classList.toggle('active', Boolean(data.is_liked));
+        btn.querySelector('.cnt').textContent = String(data.likes);
+      }
+    });
+  });
+
+  const chatForm = document.getElementById('chat-send-form');
+  if (chatForm) {
+    chatForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const toUid = Number(chatForm.querySelector('select[name="to_uid"]').value);
+      const input = chatForm.querySelector('input[name="content"]');
+      const content = (input.value || '').trim();
+      if (!content) return;
+      const { data } = await apiPost('/api/messages/send', { to_uid: toUid, content });
+      if (data.ok) window.location.reload();
+    });
+  }
+
+  const folderForm = document.getElementById('new-folder-form');
+  if (folderForm) {
+    folderForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = folderForm.querySelector('input[name="name"]').value.trim();
+      if (!name) return;
+      const { data } = await apiPost('/api/favorites/folders', { name });
+      if (data.ok) window.location.reload();
+    });
+  }
+
+  const clearHistoryBtn = document.getElementById('clear-history-btn');
+  if (clearHistoryBtn) {
+    clearHistoryBtn.addEventListener('click', async () => {
+      const { data } = await apiPost('/api/history/clear');
+      if (data.ok) window.location.reload();
+    });
+  }
+  document.querySelectorAll('[data-remove-history]').forEach((btn) => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const { data } = await apiPost('/api/history/clear', { bvid: btn.dataset.removeHistory });
+      if (data.ok) window.location.reload();
+    });
+  });
+
+  const profileForm = document.getElementById('profile-edit-form');
+  if (profileForm) {
+    profileForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const uname = profileForm.querySelector('input[name="uname"]').value.trim();
+      const bio = profileForm.querySelector('input[name="bio"]').value.trim();
+      const { data } = await apiPost('/api/user/profile', { uname, bio });
+      if (data.ok) window.location.reload();
+    });
+  }
+
+  const creatorForm = document.getElementById('creator-publish-form');
+  if (creatorForm) {
+    creatorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = creatorForm.querySelector('input[name="title"]').value.trim();
+      const channel = creatorForm.querySelector('select[name="channel"]').value;
+      const cover = creatorForm.querySelector('select[name="cover"]').value;
+      const description = creatorForm.querySelector('textarea[name="description"]').value.trim();
+      const { data } = await apiPost('/api/creator/publish', { title, channel, cover, description });
+      if (data.ok && data.url) window.location.href = data.url;
+    });
+  }
+})();

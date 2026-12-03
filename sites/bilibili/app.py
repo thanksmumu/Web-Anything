@@ -1,0 +1,1493 @@
+"""Bilibili Web Application — Source-grounded local Flask + SQLite site with full login state."""
+
+from __future__ import annotations
+
+from datetime import datetime
+import os
+from pathlib import Path
+import secrets
+import time
+from typing import Any
+
+from flask import Flask, abort, jsonify, make_response, redirect, render_template, request, url_for
+
+from db import (
+    DEFAULT_ACTIVE_UID,
+    ensure_runtime_db,
+    get_conn,
+    hash_password,
+    reset_runtime_db,
+    verify_password,
+)
+
+
+ROOT = Path(__file__).resolve().parent
+SITE_ID = "bilibili"
+
+CHANNEL_ROWS = [
+    ["番剧", "国创", "综艺", "动画", "鬼畜", "舞蹈", "娱乐", "科技", "美食", "汽车", "运动"],
+    ["电影", "电视剧", "纪录片", "游戏", "音乐", "影视", "知识", "资讯", "生活", "时尚", "VLOG"],
+]
+ALL_CHANNELS = [c for row in CHANNEL_ROWS for c in row]
+
+# Map finer Bilibili partitions onto our seeded macro channels so every partition pill renders real videos
+CHANNEL_ALIAS = {
+    "番剧": "动画",
+    "国创": "动画",
+    "综艺": "影视",
+    "鬼畜": "音乐",
+    "舞蹈": "音乐",
+    "娱乐": "生活",
+    "汽车": "科技",
+    "运动": "生活",
+    "电影": "影视",
+    "电视剧": "影视",
+    "纪录片": "知识",
+    "资讯": "知识",
+    "时尚": "生活",
+    "VLOG": "生活",
+}
+
+app = Flask(
+    __name__,
+    template_folder=str(ROOT / "templates"),
+    static_folder=str(ROOT / "static"),
+)
+
+
+def fmt_count(num: int | float | None) -> str:
+    n = int(num or 0)
+    if n >= 100_000_000:
+        return f"{n / 100_000_000:.1f}亿"
+    if n >= 10_000:
+        return f"{n / 10_000:.1f}万"
+    return str(n)
+
+
+def fmt_duration(sec: int | float | None) -> str:
+    s = max(0, int(sec or 0))
+    m, r = divmod(s, 60)
+    h, m = divmod(m, 60)
+    if h > 0:
+        return f"{h}:{m:02d}:{r:02d}"
+    return f"{m:02d}:{r:02d}"
+
+
+def fmt_date(ts: int | None) -> str:
+    if not ts:
+        return "12-01"
+    dt = datetime.fromtimestamp(int(ts))
+    return dt.strftime("%m-%d")
+
+
+def fmt_datetime(ts: int | None) -> str:
+    if not ts:
+        return "2026-12-01 12:00"
+    return datetime.fromtimestamp(int(ts)).strftime("%Y-%m-%d %H:%M")
+
+
+app.jinja_env.filters["fmt_count"] = fmt_count
+app.jinja_env.filters["fmt_duration"] = fmt_duration
+app.jinja_env.filters["fmt_date"] = fmt_date
+app.jinja_env.filters["fmt_datetime"] = fmt_datetime
+
+
+def get_current_user(conn: Any) -> dict[str, Any] | None:
+    """Resolve authenticated user from SQLite session cookie, respecting explicit logout."""
+    if request.cookies.get("bili_logged_out") == "1":
+        return None
+    token = request.cookies.get("bili_session", "").strip()
+    if token:
+        row = conn.execute(
+            """SELECT u.* FROM sessions s JOIN users u ON u.uid = s.uid WHERE s.token = ?""",
+            (token,),
+        ).fetchone()
+        if row:
+            return dict(row)
+    # Default signed-in state when user has not explicitly logged out
+    row = conn.execute("SELECT * FROM users WHERE uid = ?", (DEFAULT_ACTIVE_UID,)).fetchone()
+    return dict(row) if row else None
+
+
+def _user_stats(conn: Any, uid: int) -> dict[str, int]:
+    following = conn.execute("SELECT COUNT(*) FROM follows WHERE follower_uid = ?", (uid,)).fetchone()[0]
+    dynamics_cnt = conn.execute("SELECT COUNT(*) FROM dynamics WHERE uid = ?", (uid,)).fetchone()[0]
+    unread_msgs = conn.execute(
+        "SELECT COUNT(*) FROM messages WHERE receiver_uid = ? AND is_read = 0", (uid,)
+    ).fetchone()[0]
+    fav_cnt = conn.execute(
+        "SELECT COUNT(DISTINCT bvid) FROM favorite_items WHERE uid = ?", (uid,)
+    ).fetchone()[0]
+    wl_cnt = conn.execute(
+        "SELECT COUNT(*) FROM user_video_actions WHERE uid = ? AND is_watch_later = 1", (uid,)
+    ).fetchone()[0]
+    hist_cnt = conn.execute("SELECT COUNT(*) FROM watch_history WHERE uid = ?", (uid,)).fetchone()[0]
+    return {
+        "following": following,
+        "dynamics": dynamics_cnt,
+        "unread_msgs": unread_msgs,
+        "fav": fav_cnt,
+        "watch_later": wl_cnt,
+        "history": hist_cnt,
+    }
+
+
+def _attach_preview_frames(conn: Any, videos: list[dict[str, Any]], uid: int | None = None) -> list[dict[str, Any]]:
+    if not videos:
+        return videos
+    bvids = [v["bvid"] for v in videos]
+    placeholders = ",".join("?" for _ in bvids)
+    rows = conn.execute(
+        f"SELECT bvid, src FROM video_frames WHERE bvid IN ({placeholders}) ORDER BY bvid, seq",
+        bvids,
+    ).fetchall()
+    by_bvid: dict[str, list[str]] = {}
+    for r in rows:
+        by_bvid.setdefault(r["bvid"], []).append(r["src"])
+
+    wl_set: set[str] = set()
+    if uid is not None:
+        wl_rows = conn.execute(
+            f"SELECT bvid FROM user_video_actions WHERE uid = ? AND is_watch_later = 1 AND bvid IN ({placeholders})",
+            [uid, *bvids],
+        ).fetchall()
+        wl_set = {r["bvid"] for r in wl_rows}
+
+    for v in videos:
+        v["preview_frames"] = by_bvid.get(v["bvid"], [v["cover"]])[:6]
+        v["is_watch_later"] = v["bvid"] in wl_set
+    return videos
+
+
+@app.context_processor
+def inject_globals() -> dict[str, Any]:
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        hot_rows = [dict(r) for r in conn.execute("SELECT rank, keyword, badge FROM hot_searches ORDER BY rank LIMIT 10").fetchall()]
+        search_hist: list[str] = []
+        stats = {"following": 0, "dynamics": 0, "unread_msgs": 0, "fav": 0, "watch_later": 0, "history": 0}
+        if user:
+            stats = _user_stats(conn, user["uid"])
+            h_rows = conn.execute(
+                "SELECT keyword FROM search_history WHERE uid = ? ORDER BY searched_at DESC LIMIT 8",
+                (user["uid"],),
+            ).fetchall()
+            search_hist = [r["keyword"] for r in h_rows]
+        default_placeholder = hot_rows[0]["keyword"] if hot_rows else "搜索你感兴趣的视频"
+        return {
+            "site_id": SITE_ID,
+            "current_user": user,
+            "user_stats": stats,
+            "channel_rows": CHANNEL_ROWS,
+            "hot_searches": hot_rows,
+            "search_history": search_hist,
+            "default_search_placeholder": default_placeholder,
+        }
+    finally:
+        conn.close()
+
+
+# ---------------------------------------------------------------------------
+# Auth APIs (Real SQLite session login, register, SMS login, logout, profile)
+# ---------------------------------------------------------------------------
+
+@app.route("/api/auth/me")
+def api_auth_me():
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": True, "logged_in": False, "user": None})
+        return jsonify(
+            {
+                "ok": True,
+                "logged_in": True,
+                "user": {
+                    "uid": user["uid"],
+                    "uname": user["uname"],
+                    "avatar": user["avatar"],
+                    "level": user["level"],
+                    "coins": user["coins"],
+                    "b_coins": user["b_coins"],
+                    "is_vip": bool(user["is_vip"]),
+                    "vip_label": user["vip_label"],
+                    "bio": user["bio"],
+                },
+                "stats": _user_stats(conn, user["uid"]),
+            }
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/api/auth/send-code", methods=["POST"])
+def api_auth_send_code():
+    data = request.get_json(silent=True) or {}
+    phone = str(data.get("phone") or "").strip()
+    if len(phone) < 6:
+        return jsonify({"ok": False, "error": "请输入正确的手机号"}), 400
+    return jsonify({"ok": True, "message": "验证码已发送，请输入短信验证码"})
+
+
+@app.route("/api/auth/login", methods=["POST"])
+def api_auth_login():
+    data = request.get_json(silent=True) or {}
+    mode = str(data.get("mode") or "password").strip().lower()
+    conn = get_conn()
+    try:
+        user_row = None
+        if mode == "sms":
+            phone = str(data.get("phone") or "").strip()
+            code = str(data.get("code") or "").strip()
+            if not phone or not code:
+                return jsonify({"ok": False, "error": "请输入手机号和验证码"}), 400
+            if code != "123456":
+                return jsonify({"ok": False, "error": "验证码错误，请重新输入"}), 401
+            user_row = conn.execute("SELECT * FROM users WHERE phone = ?", (phone,)).fetchone()
+            if not user_row:
+                # Auto-provision new phone account seamlessly (standard Bilibili SMS login UX)
+                now = int(time.time())
+                next_uid = int(conn.execute("SELECT COALESCE(MAX(uid), 354672100) + 1 FROM users").fetchone()[0])
+                uname = f"bili_{phone[-4:]}"
+                conn.execute(
+                    """INSERT INTO users(uid, username, phone, password_hash, uname, avatar, level, coins, b_coins, is_vip, vip_label, bio, follower_count, is_creator)
+                       VALUES (?, ?, ?, ?, ?, '/static/avatars/user_alt.jpg', 2, 10, 0, 0, '', '这个人很懒，什么都没有写', 0, 0)""",
+                    (next_uid, f"u_{phone}", phone, hash_password("bili2026"), uname),
+                )
+                conn.execute(
+                    "INSERT INTO favorite_folders(uid, name, is_default, created_at) VALUES (?, '默认收藏夹', 1, ?)",
+                    (next_uid, now),
+                )
+                conn.commit()
+                user_row = conn.execute("SELECT * FROM users WHERE uid = ?", (next_uid,)).fetchone()
+        else:
+            account = str(data.get("account") or data.get("username") or "").strip()
+            password = str(data.get("password") or "")
+            if not account or not password:
+                return jsonify({"ok": False, "error": "请输入账号和密码"}), 400
+            user_row = conn.execute(
+                "SELECT * FROM users WHERE username = ? OR phone = ? OR uname = ?",
+                (account, account, account),
+            ).fetchone()
+            if not user_row or not verify_password(password, user_row["password_hash"]):
+                return jsonify({"ok": False, "error": "账号或密码错误"}), 401
+
+        token = secrets.token_urlsafe(24)
+        conn.execute(
+            "INSERT INTO sessions(token, uid, created_at) VALUES (?, ?, ?)",
+            (token, int(user_row["uid"]), int(time.time())),
+        )
+        conn.commit()
+        user = dict(user_row)
+        resp = make_response(
+            jsonify(
+                {
+                    "ok": True,
+                    "user": {
+                        "uid": user["uid"],
+                        "uname": user["uname"],
+                        "avatar": user["avatar"],
+                        "level": user["level"],
+                        "coins": user["coins"],
+                    },
+                }
+            )
+        )
+        resp.set_cookie("bili_session", token, httponly=True, samesite="Lax", path="/")
+        resp.delete_cookie("bili_logged_out", path="/")
+        return resp
+    finally:
+        conn.close()
+
+
+@app.route("/api/auth/register", methods=["POST"])
+def api_auth_register():
+    data = request.get_json(silent=True) or {}
+    username = str(data.get("username") or "").strip()
+    uname = str(data.get("uname") or username).strip()
+    password = str(data.get("password") or "")
+    if len(username) < 3 or len(password) < 6:
+        return jsonify({"ok": False, "error": "用户名至少3位，密码至少6位"}), 400
+    conn = get_conn()
+    try:
+        exists = conn.execute("SELECT 1 FROM users WHERE username = ? OR uname = ?", (username, uname)).fetchone()
+        if exists:
+            return jsonify({"ok": False, "error": "该账号或昵称已被注册"}), 409
+        now = int(time.time())
+        next_uid = int(conn.execute("SELECT COALESCE(MAX(uid), 354672200) + 1 FROM users").fetchone()[0])
+        conn.execute(
+            """INSERT INTO users(uid, username, phone, password_hash, uname, avatar, level, coins, b_coins, is_vip, vip_label, bio, follower_count, is_creator)
+               VALUES (?, ?, NULL, ?, ?, '/static/avatars/user_alt.jpg', 2, 20, 0, 0, '', '你好，bilibili！', 0, 0)""",
+            (next_uid, username, hash_password(password), uname),
+        )
+        conn.execute(
+            "INSERT INTO favorite_folders(uid, name, is_default, created_at) VALUES (?, '默认收藏夹', 1, ?)",
+            (next_uid, now),
+        )
+        token = secrets.token_urlsafe(24)
+        conn.execute("INSERT INTO sessions(token, uid, created_at) VALUES (?, ?, ?)", (token, next_uid, now))
+        conn.commit()
+        resp = make_response(jsonify({"ok": True, "user": {"uid": next_uid, "uname": uname, "coins": 20}}))
+        resp.set_cookie("bili_session", token, httponly=True, samesite="Lax", path="/")
+        resp.delete_cookie("bili_logged_out", path="/")
+        return resp
+    finally:
+        conn.close()
+
+
+@app.route("/api/auth/logout", methods=["POST"])
+def api_auth_logout():
+    token = request.cookies.get("bili_session", "").strip()
+    conn = get_conn()
+    try:
+        if token:
+            conn.execute("DELETE FROM sessions WHERE token = ?", (token,))
+            conn.commit()
+    finally:
+        conn.close()
+    resp = make_response(jsonify({"ok": True, "logged_in": False}))
+    resp.delete_cookie("bili_session", path="/")
+    resp.set_cookie("bili_logged_out", "1", httponly=True, samesite="Lax", path="/")
+    return resp
+
+
+@app.route("/api/user/profile", methods=["POST"])
+def api_update_profile():
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        data = request.get_json(silent=True) or {}
+        uname = str(data.get("uname") or user["uname"]).strip()[:24]
+        bio = str(data.get("bio") if data.get("bio") is not None else user["bio"]).strip()[:140]
+        if not uname:
+            return jsonify({"ok": False, "error": "昵称不能为空"}), 400
+        conn.execute("UPDATE users SET uname = ?, bio = ? WHERE uid = ?", (uname, bio, user["uid"]))
+        conn.commit()
+        return jsonify({"ok": True, "uname": uname, "bio": bio})
+    finally:
+        conn.close()
+
+
+# ---------------------------------------------------------------------------
+# Primary Bilibili Pages
+# ---------------------------------------------------------------------------
+
+@app.route("/")
+@app.route("/channel/<channel_name>")
+def home(channel_name: str = ""):
+    active_channel = channel_name.strip()
+    mapped_channel = CHANNEL_ALIAS.get(active_channel, active_channel)
+    offset = max(0, int(request.args.get("offset", "0") or 0))
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        uid = user["uid"] if user else None
+        if not active_channel or active_channel == "全部":
+            rows = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY pubdate DESC").fetchall()]
+        else:
+            rows = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM videos WHERE channel = ? OR tname LIKE ? ORDER BY views DESC",
+                    (mapped_channel, f"%{active_channel}%"),
+                ).fetchall()
+            ]
+            if not rows:
+                rows = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC LIMIT 10").fetchall()]
+        _attach_preview_frames(conn, rows, uid=uid)
+        n = len(rows)
+        rotated = rows[offset % n:] + rows[: offset % n] if n else []
+        carousel_items = rows[:5]
+        if n >= 12 and not active_channel:
+            # Avoid duplicating the first carousel cover right next to it in the hero grid
+            pool = rows[5:] + rows[:5]
+            rot_pool = pool[offset % len(pool):] + pool[: offset % len(pool)]
+            hero_grid = rot_pool[:6]
+            feed_videos = rot_pool[6:]
+        else:
+            hero_grid = rotated[:6]
+            feed_videos = rotated[6:] if len(rotated) > 6 else rotated
+        return render_template(
+            "home.html",
+            active_channel=active_channel,
+            carousel_items=carousel_items,
+            hero_grid=hero_grid,
+            feed_videos=feed_videos,
+            next_offset=(offset + 6) % max(1, n),
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/popular")
+def popular():
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        videos = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC").fetchall()]
+        _attach_preview_frames(conn, videos, uid=user["uid"] if user else None)
+        return render_template("popular.html", videos=videos, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/search")
+def search():
+    q = request.args.get("q", "").strip()
+    tab = request.args.get("tab", "all").strip()
+    order = request.args.get("order", "default").strip()
+    channel = request.args.get("channel", "全部").strip()
+    mapped_channel = CHANNEL_ALIAS.get(channel, channel)
+
+    order_sql = {
+        "views": "views DESC",
+        "pubdate": "pubdate DESC",
+        "danmaku": "danmaku_count DESC",
+    }.get(order, "views DESC, likes DESC")
+
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        uid = user["uid"] if user else None
+        if q and uid is not None:
+            conn.execute("DELETE FROM search_history WHERE uid = ? AND keyword = ?", (uid, q))
+            conn.execute(
+                "INSERT INTO search_history(uid, keyword, searched_at) VALUES (?, ?, ?)",
+                (uid, q, int(time.time())),
+            )
+            conn.commit()
+
+        sql = "SELECT * FROM videos WHERE 1=1"
+        params: list[Any] = []
+        if q:
+            for tok in q.split():
+                like = f"%{tok}%"
+                sql += " AND (title LIKE ? OR description LIKE ? OR owner_name LIKE ? OR channel LIKE ? OR tname LIKE ? OR bvid LIKE ?)"
+                params.extend([like, like, like, like, like, like])
+        if channel and channel != "全部":
+            sql += " AND (channel = ? OR tname LIKE ?)"
+            params.extend([mapped_channel, f"%{channel}%"])
+        sql += f" ORDER BY {order_sql}"
+        videos = [dict(r) for r in conn.execute(sql, params).fetchall()]
+        _attach_preview_frames(conn, videos, uid=uid)
+
+        # Matching UP主
+        if q:
+            up_rows = [
+                dict(r)
+                for r in conn.execute(
+                    "SELECT * FROM users WHERE uname LIKE ? OR bio LIKE ? ORDER BY follower_count DESC LIMIT 12",
+                    (f"%{q}%", f"%{q}%"),
+                ).fetchall()
+            ]
+        else:
+            up_rows = [
+                dict(r)
+                for r in conn.execute("SELECT * FROM users WHERE is_creator = 1 ORDER BY follower_count DESC LIMIT 10").fetchall()
+            ]
+
+        followed_uids: set[int] = set()
+        if uid is not None:
+            followed_uids = {
+                r["target_uid"]
+                for r in conn.execute("SELECT target_uid FROM follows WHERE follower_uid = ?", (uid,)).fetchall()
+            }
+        for u in up_rows:
+            u["is_followed"] = u["uid"] in followed_uids
+
+        return render_template(
+            "search.html",
+            query=q,
+            active_tab=tab,
+            active_order=order,
+            active_channel=channel,
+            videos=videos,
+            creators=up_rows,
+            filter_channels=["全部", "游戏", "动画", "科技", "知识", "生活", "音乐", "美食", "影视"],
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/api/search/history/clear", methods=["POST"])
+def api_clear_search_history():
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        conn.execute("DELETE FROM search_history WHERE uid = ?", (user["uid"],))
+        conn.commit()
+        return jsonify({"ok": True})
+    finally:
+        conn.close()
+
+
+@app.route("/video/<bvid>")
+def video_detail(bvid: str):
+    comment_sort = request.args.get("sort", "hot")
+    conn = get_conn()
+    try:
+        row = conn.execute("SELECT * FROM videos WHERE bvid = ?", (bvid,)).fetchone()
+        if not row:
+            abort(404)
+        video = dict(row)
+        user = get_current_user(conn)
+        uid = user["uid"] if user else None
+
+        resume_sec = 0
+        user_action = {"is_liked": 0, "coin_count": 0, "is_favorited": 0, "is_watch_later": 0}
+        is_followed = False
+        user_folders: list[dict[str, Any]] = []
+        liked_comment_ids: set[int] = set()
+
+        if uid is not None:
+            now = int(time.time())
+            conn.execute(
+                """INSERT INTO watch_history(uid, bvid, last_sec, watched_at) VALUES (?, ?, 0, ?)
+                   ON CONFLICT(uid, bvid) DO UPDATE SET watched_at = excluded.watched_at""",
+                (uid, bvid, now),
+            )
+            conn.commit()
+            h_row = conn.execute(
+                "SELECT last_sec FROM watch_history WHERE uid = ? AND bvid = ?", (uid, bvid)
+            ).fetchone()
+            resume_sec = int(h_row["last_sec"]) if h_row else 0
+
+            act_row = conn.execute(
+                "SELECT * FROM user_video_actions WHERE uid = ? AND bvid = ?", (uid, bvid)
+            ).fetchone()
+            if act_row:
+                user_action = dict(act_row)
+            is_followed = bool(
+                conn.execute(
+                    "SELECT 1 FROM follows WHERE follower_uid = ? AND target_uid = ?", (uid, video["owner_mid"])
+                ).fetchone()
+            )
+            user_folders = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT f.id, f.name, f.is_default,
+                              (SELECT COUNT(*) FROM favorite_items fi WHERE fi.folder_id = f.id) AS item_count,
+                              EXISTS(SELECT 1 FROM favorite_items fi WHERE fi.folder_id = f.id AND fi.bvid = ?) AS has_video
+                       FROM favorite_folders f WHERE f.uid = ? ORDER BY f.is_default DESC, f.id ASC""",
+                    (bvid, uid),
+                ).fetchall()
+            ]
+            liked_comment_ids = {
+                r["comment_id"]
+                for r in conn.execute("SELECT comment_id FROM comment_likes WHERE uid = ?", (uid,)).fetchall()
+            }
+
+        creator_row = conn.execute("SELECT * FROM users WHERE uid = ?", (video["owner_mid"],)).fetchone()
+        creator = dict(creator_row) if creator_row else {
+            "uid": video["owner_mid"],
+            "uname": video["owner_name"],
+            "avatar": video["owner_avatar"],
+            "bio": f"{video['channel']}区创作者",
+            "follower_count": 25000,
+        }
+
+        frames = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT seq, time_sec, src FROM video_frames WHERE bvid = ? ORDER BY seq", (bvid,)
+            ).fetchall()
+        ]
+        danmaku_list = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT id, time_sec, text, color, mode, author, created_at FROM danmaku WHERE bvid = ? ORDER BY time_sec, id",
+                (bvid,),
+            ).fetchall()
+        ]
+        order_clause = "created_at DESC, id DESC" if comment_sort == "new" else "likes DESC, id DESC"
+        top_comments = [
+            dict(r)
+            for r in conn.execute(
+                f"SELECT * FROM comments WHERE bvid = ? AND parent_id IS NULL ORDER BY {order_clause}", (bvid,)
+            ).fetchall()
+        ]
+        reply_rows = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM comments WHERE bvid = ? AND parent_id IS NOT NULL ORDER BY created_at ASC", (bvid,)
+            ).fetchall()
+        ]
+        replies_by_parent: dict[int, list[dict[str, Any]]] = {}
+        for rep in reply_rows:
+            rep["is_liked"] = rep["id"] in liked_comment_ids
+            replies_by_parent.setdefault(int(rep["parent_id"]), []).append(rep)
+        for cm in top_comments:
+            cm["is_liked"] = cm["id"] in liked_comment_ids
+            cm["replies"] = replies_by_parent.get(int(cm["id"]), [])
+
+        related = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM videos WHERE bvid != ? ORDER BY (channel = ?) DESC, views DESC LIMIT 10",
+                (bvid, video["channel"]),
+            ).fetchall()
+        ]
+        return render_template(
+            "video.html",
+            video=video,
+            creator=creator,
+            user_action=user_action,
+            is_followed=is_followed,
+            user_folders=user_folders,
+            frames=frames,
+            danmaku_list=danmaku_list,
+            comments=top_comments,
+            total_comments=len(top_comments) + len(reply_rows),
+            comment_sort=comment_sort,
+            related=related,
+            resume_sec=resume_sec,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/space/<int:uid>")
+def user_space(uid: int):
+    tab = request.args.get("tab", "home").strip()
+    conn = get_conn()
+    try:
+        profile_row = conn.execute("SELECT * FROM users WHERE uid = ?", (uid,)).fetchone()
+        if not profile_row:
+            abort(404)
+        profile = dict(profile_row)
+        viewer = get_current_user(conn)
+        is_self = bool(viewer and viewer["uid"] == uid)
+        is_followed = bool(
+            viewer
+            and not is_self
+            and conn.execute(
+                "SELECT 1 FROM follows WHERE follower_uid = ? AND target_uid = ?", (viewer["uid"], uid)
+            ).fetchone()
+        )
+        p_stats = _user_stats(conn, uid)
+        uploaded = [
+            dict(r)
+            for r in conn.execute("SELECT * FROM videos WHERE owner_mid = ? ORDER BY pubdate DESC", (uid,)).fetchall()
+        ]
+        _attach_preview_frames(conn, uploaded, uid=viewer["uid"] if viewer else None)
+        fav_videos = [
+            dict(r)
+            for r in conn.execute(
+                """SELECT DISTINCT v.* FROM favorite_items fi JOIN videos v ON v.bvid = fi.bvid
+                   WHERE fi.uid = ? ORDER BY fi.added_at DESC LIMIT 12""",
+                (uid,),
+            ).fetchall()
+        ]
+        _attach_preview_frames(conn, fav_videos, uid=viewer["uid"] if viewer else None)
+        dyn_rows = [
+            dict(r)
+            for r in conn.execute(
+                """SELECT d.*, u.uname, u.avatar, v.title AS video_title, v.cover AS video_cover
+                   FROM dynamics d JOIN users u ON u.uid = d.uid
+                   LEFT JOIN videos v ON v.bvid = d.bvid
+                   WHERE d.uid = ? ORDER BY d.created_at DESC LIMIT 20""",
+                (uid,),
+            ).fetchall()
+        ]
+        following_list = [
+            dict(r)
+            for r in conn.execute(
+                """SELECT u.* FROM follows f JOIN users u ON u.uid = f.target_uid
+                   WHERE f.follower_uid = ? ORDER BY f.created_at DESC""",
+                (uid,),
+            ).fetchall()
+        ]
+        return render_template(
+            "space.html",
+            profile=profile,
+            p_stats=p_stats,
+            active_tab=tab,
+            is_self=is_self,
+            is_followed=is_followed,
+            uploaded=uploaded,
+            fav_videos=fav_videos,
+            dynamics=dyn_rows,
+            following_list=following_list,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/dynamic")
+def dynamic_page():
+    scope = request.args.get("scope", "all").strip()
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        uid = user["uid"] if user else None
+        followed_users: list[dict[str, Any]] = []
+        liked_dyn_ids: set[int] = set()
+        if uid is not None:
+            followed_users = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT u.* FROM follows f JOIN users u ON u.uid = f.target_uid
+                       WHERE f.follower_uid = ? ORDER BY f.created_at DESC""",
+                    (uid,),
+                ).fetchall()
+            ]
+            liked_dyn_ids = {
+                r["dynamic_id"]
+                for r in conn.execute("SELECT dynamic_id FROM dynamic_likes WHERE uid = ?", (uid,)).fetchall()
+            }
+
+        if scope == "following" and uid is not None:
+            dyn_rows = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT d.*, u.uname, u.avatar, u.vip_label, v.title AS video_title, v.cover AS video_cover, v.views AS video_views, v.duration AS video_duration
+                       FROM dynamics d JOIN users u ON u.uid = d.uid
+                       LEFT JOIN videos v ON v.bvid = d.bvid
+                       WHERE d.uid = ? OR d.uid IN (SELECT target_uid FROM follows WHERE follower_uid = ?)
+                       ORDER BY d.created_at DESC LIMIT 30""",
+                    (uid, uid),
+                ).fetchall()
+            ]
+        else:
+            dyn_rows = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT d.*, u.uname, u.avatar, u.vip_label, v.title AS video_title, v.cover AS video_cover, v.views AS video_views, v.duration AS video_duration
+                       FROM dynamics d JOIN users u ON u.uid = d.uid
+                       LEFT JOIN videos v ON v.bvid = d.bvid
+                       ORDER BY d.created_at DESC LIMIT 30"""
+                ).fetchall()
+            ]
+        for d in dyn_rows:
+            d["is_liked"] = d["id"] in liked_dyn_ids
+        return render_template(
+            "dynamic.html",
+            dynamics=dyn_rows,
+            followed_users=followed_users,
+            active_scope=scope,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/favorites")
+def favorites_page():
+    tab = request.args.get("tab", "fav").strip()
+    folder_id_raw = request.args.get("folder_id", "").strip()
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return render_template("auth_required.html", page_title="我的收藏", prompt="登录后即可查看和管理你的收藏夹与稍后再看", query="")
+        uid = user["uid"]
+        folders = [
+            dict(r)
+            for r in conn.execute(
+                """SELECT f.*, (SELECT COUNT(*) FROM favorite_items fi WHERE fi.folder_id = f.id) AS item_count
+                   FROM favorite_folders f WHERE f.uid = ? ORDER BY f.is_default DESC, f.id ASC""",
+                (uid,),
+            ).fetchall()
+        ]
+        active_folder = None
+        if tab == "watch_later":
+            videos = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT v.* FROM user_video_actions a JOIN videos v ON v.bvid = a.bvid
+                       WHERE a.uid = ? AND a.is_watch_later = 1 ORDER BY a.updated_at DESC""",
+                    (uid,),
+                ).fetchall()
+            ]
+        else:
+            if folder_id_raw.isdigit():
+                active_folder = next((f for f in folders if f["id"] == int(folder_id_raw)), None)
+            if active_folder is None and folders:
+                active_folder = folders[0]
+            if active_folder:
+                videos = [
+                    dict(r)
+                    for r in conn.execute(
+                        """SELECT v.*, fi.added_at FROM favorite_items fi JOIN videos v ON v.bvid = fi.bvid
+                           WHERE fi.folder_id = ? AND fi.uid = ? ORDER BY fi.added_at DESC""",
+                        (active_folder["id"], uid),
+                    ).fetchall()
+                ]
+            else:
+                videos = []
+        _attach_preview_frames(conn, videos, uid=uid)
+        return render_template(
+            "favorites.html",
+            folders=folders,
+            active_folder=active_folder,
+            active_tab=tab,
+            videos=videos,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/history")
+def history_page():
+    kw = request.args.get("kw", "").strip()
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return render_template("auth_required.html", page_title="历史记录", prompt="登录后即可多端同步查看历史播放记录", query="")
+        uid = user["uid"]
+        sql = """SELECT v.*, h.last_sec, h.watched_at
+                 FROM watch_history h JOIN videos v ON v.bvid = h.bvid
+                 WHERE h.uid = ?"""
+        params: list[Any] = [uid]
+        if kw:
+            sql += " AND (v.title LIKE ? OR v.owner_name LIKE ?)"
+            params.extend([f"%{kw}%", f"%{kw}%"])
+        sql += " ORDER BY h.watched_at DESC"
+        videos = [dict(r) for r in conn.execute(sql, params).fetchall()]
+        _attach_preview_frames(conn, videos, uid=uid)
+        return render_template("history.html", videos=videos, kw=kw, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/message")
+def message_page():
+    tab = request.args.get("tab", "reply").strip()
+    to_uid_raw = request.args.get("to", "").strip()
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return render_template("auth_required.html", page_title="消息中心", prompt="登录后即可查看回复、点赞通知和私信消息", query="")
+        uid = user["uid"]
+        if to_uid_raw.isdigit():
+            tab = "chat"
+
+        # Mark messages in current viewed tab as read
+        if tab in {"reply", "like", "system", "chat"}:
+            conn.execute(
+                "UPDATE messages SET is_read = 1 WHERE receiver_uid = ? AND category = ?",
+                (uid, tab),
+            )
+            conn.commit()
+
+        unread_by_cat = {
+            r["category"]: r["cnt"]
+            for r in conn.execute(
+                "SELECT category, COUNT(*) AS cnt FROM messages WHERE receiver_uid = ? AND is_read = 0 GROUP BY category",
+                (uid,),
+            ).fetchall()
+        }
+        if tab == "chat":
+            msgs = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT m.*, su.uname AS sender_name, su.avatar AS sender_avatar,
+                              ru.uname AS receiver_name, ru.avatar AS receiver_avatar
+                       FROM messages m
+                       JOIN users su ON su.uid = m.sender_uid
+                       JOIN users ru ON ru.uid = m.receiver_uid
+                       WHERE m.category = 'chat' AND (m.receiver_uid = ? OR m.sender_uid = ?)
+                       ORDER BY m.created_at DESC LIMIT 40""",
+                    (uid, uid),
+                ).fetchall()
+            ]
+        else:
+            msgs = [
+                dict(r)
+                for r in conn.execute(
+                    """SELECT m.*, su.uname AS sender_name, su.avatar AS sender_avatar, v.title AS video_title
+                       FROM messages m JOIN users su ON su.uid = m.sender_uid
+                       LEFT JOIN videos v ON v.bvid = m.related_bvid
+                       WHERE m.receiver_uid = ? AND m.category = ?
+                       ORDER BY m.created_at DESC LIMIT 40""",
+                    (uid, tab),
+                ).fetchall()
+            ]
+
+        contacts = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT uid, uname, avatar FROM users WHERE uid != ? ORDER BY is_creator ASC, follower_count DESC LIMIT 12",
+                (uid,),
+            ).fetchall()
+        ]
+        selected_to = int(to_uid_raw) if to_uid_raw.isdigit() else (contacts[0]["uid"] if contacts else 0)
+        return render_template(
+            "message.html",
+            active_tab=tab,
+            messages=msgs,
+            unread_by_cat=unread_by_cat,
+            contacts=contacts,
+            selected_to=selected_to,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/creator")
+def creator_page():
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return render_template("auth_required.html", page_title="创作中心", prompt="登录后即可投稿视频并管理稿件数据", query="")
+        my_videos = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM videos WHERE owner_mid = ? ORDER BY pubdate DESC", (user["uid"],)
+            ).fetchall()
+        ]
+        sample_covers = [
+            r["cover"]
+            for r in conn.execute("SELECT cover FROM videos ORDER BY pubdate DESC LIMIT 6").fetchall()
+        ]
+        return render_template(
+            "creator.html",
+            my_videos=my_videos,
+            sample_covers=sample_covers,
+            channels=["生活", "游戏", "科技", "知识", "动画", "音乐", "美食", "影视"],
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/vip")
+def vip_page():
+    return render_template("vip.html", query="")
+
+
+# ---------------------------------------------------------------------------
+# Stateful Account-Scoped Write APIs (All require signed-in session!)
+# ---------------------------------------------------------------------------
+
+@app.route("/api/video/<bvid>/action", methods=["POST"])
+def api_video_action(bvid: str):
+    data = request.get_json(silent=True) or {}
+    action = str(data.get("action") or "").strip()
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        uid = user["uid"]
+        v_row = conn.execute("SELECT * FROM videos WHERE bvid = ?", (bvid,)).fetchone()
+        if not v_row:
+            return jsonify({"ok": False, "error": "视频不存在"}), 404
+        v = dict(v_row)
+        now = int(time.time())
+
+        act_row = conn.execute(
+            "SELECT * FROM user_video_actions WHERE uid = ? AND bvid = ?", (uid, bvid)
+        ).fetchone()
+        if not act_row:
+            conn.execute(
+                "INSERT INTO user_video_actions(uid, bvid, updated_at) VALUES (?, ?, ?)", (uid, bvid, now)
+            )
+            act = {"is_liked": 0, "coin_count": 0, "is_favorited": 0, "is_watch_later": 0}
+        else:
+            act = dict(act_row)
+
+        already_coined = False
+        if action == "like":
+            new_val = 0 if act["is_liked"] else 1
+            delta = 1 if new_val else -1
+            conn.execute("UPDATE user_video_actions SET is_liked = ?, updated_at = ? WHERE uid = ? AND bvid = ?", (new_val, now, uid, bvid))
+            conn.execute("UPDATE videos SET likes = MAX(0, likes + ?) WHERE bvid = ?", (delta, bvid))
+        elif action == "coin":
+            amount = max(1, min(2, int(data.get("amount") or 1)))
+            if act["coin_count"] >= 2:
+                already_coined = True
+            else:
+                add_amt = min(amount, 2 - act["coin_count"])
+                if user["coins"] < add_amt:
+                    return jsonify({"ok": False, "error": "硬币余额不足"}), 400
+                conn.execute("UPDATE users SET coins = coins - ? WHERE uid = ?", (add_amt, uid))
+                conn.execute(
+                    "UPDATE user_video_actions SET coin_count = coin_count + ?, is_liked = 1, updated_at = ? WHERE uid = ? AND bvid = ?",
+                    (add_amt, now, uid, bvid),
+                )
+                like_delta = 0 if act["is_liked"] else 1
+                conn.execute(
+                    "UPDATE videos SET coins = coins + ?, likes = likes + ? WHERE bvid = ?",
+                    (add_amt, like_delta, bvid),
+                )
+        elif action == "favorite":
+            folder_id = data.get("folder_id")
+            if folder_id is not None and str(folder_id).isdigit():
+                fid = int(folder_id)
+                exists = conn.execute(
+                    "SELECT 1 FROM favorite_items WHERE folder_id = ? AND bvid = ?", (fid, bvid)
+                ).fetchone()
+                if exists:
+                    conn.execute("DELETE FROM favorite_items WHERE folder_id = ? AND bvid = ?", (fid, bvid))
+                else:
+                    conn.execute(
+                        "INSERT OR IGNORE INTO favorite_items(folder_id, uid, bvid, added_at) VALUES (?, ?, ?, ?)",
+                        (fid, uid, bvid, now),
+                    )
+            else:
+                def_f = conn.execute(
+                    "SELECT id FROM favorite_folders WHERE uid = ? ORDER BY is_default DESC, id ASC LIMIT 1", (uid,)
+                ).fetchone()
+                if def_f:
+                    fid = int(def_f["id"])
+                    if act["is_favorited"]:
+                        conn.execute("DELETE FROM favorite_items WHERE uid = ? AND bvid = ?", (uid, bvid))
+                    else:
+                        conn.execute(
+                            "INSERT OR IGNORE INTO favorite_items(folder_id, uid, bvid, added_at) VALUES (?, ?, ?, ?)",
+                            (fid, uid, bvid, now),
+                        )
+            still_fav = 1 if conn.execute("SELECT 1 FROM favorite_items WHERE uid = ? AND bvid = ?", (uid, bvid)).fetchone() else 0
+            delta = still_fav - int(act["is_favorited"])
+            conn.execute("UPDATE user_video_actions SET is_favorited = ?, updated_at = ? WHERE uid = ? AND bvid = ?", (still_fav, now, uid, bvid))
+            if delta:
+                conn.execute("UPDATE videos SET favorites = MAX(0, favorites + ?) WHERE bvid = ?", (delta, bvid))
+        elif action == "watch_later":
+            new_val = 0 if act["is_watch_later"] else 1
+            conn.execute("UPDATE user_video_actions SET is_watch_later = ?, updated_at = ? WHERE uid = ? AND bvid = ?", (new_val, now, uid, bvid))
+        elif action == "share":
+            conn.execute("UPDATE videos SET shares = shares + 1 WHERE bvid = ?", (bvid,))
+        elif action == "follow":
+            target_uid = int(v["owner_mid"])
+            exists = conn.execute(
+                "SELECT 1 FROM follows WHERE follower_uid = ? AND target_uid = ?", (uid, target_uid)
+            ).fetchone()
+            if exists:
+                conn.execute("DELETE FROM follows WHERE follower_uid = ? AND target_uid = ?", (uid, target_uid))
+                conn.execute("UPDATE users SET follower_count = MAX(0, follower_count - 1) WHERE uid = ?", (target_uid,))
+            else:
+                conn.execute(
+                    "INSERT INTO follows(follower_uid, target_uid, created_at) VALUES (?, ?, ?)", (uid, target_uid, now)
+                )
+                conn.execute("UPDATE users SET follower_count = follower_count + 1 WHERE uid = ?", (target_uid,))
+        else:
+            return jsonify({"ok": False, "error": "未知操作"}), 400
+
+        conn.commit()
+        updated_v = dict(conn.execute("SELECT * FROM videos WHERE bvid = ?", (bvid,)).fetchone())
+        updated_act = dict(conn.execute("SELECT * FROM user_video_actions WHERE uid = ? AND bvid = ?", (uid, bvid)).fetchone())
+        is_followed = bool(
+            conn.execute("SELECT 1 FROM follows WHERE follower_uid = ? AND target_uid = ?", (uid, v["owner_mid"])).fetchone()
+        )
+        coins_left = int(conn.execute("SELECT coins FROM users WHERE uid = ?", (uid,)).fetchone()[0])
+        return jsonify(
+            {
+                "ok": True,
+                "already_coined": already_coined,
+                "coins_left": coins_left,
+                "is_followed": is_followed,
+                "video": {**updated_v, **updated_act},
+            }
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/api/users/<int:target_uid>/follow", methods=["POST"])
+def api_follow_user(target_uid: int):
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        uid = user["uid"]
+        if uid == target_uid:
+            return jsonify({"ok": False, "error": "不能关注自己"}), 400
+        exists = conn.execute(
+            "SELECT 1 FROM follows WHERE follower_uid = ? AND target_uid = ?", (uid, target_uid)
+        ).fetchone()
+        if exists:
+            conn.execute("DELETE FROM follows WHERE follower_uid = ? AND target_uid = ?", (uid, target_uid))
+            conn.execute("UPDATE users SET follower_count = MAX(0, follower_count - 1) WHERE uid = ?", (target_uid,))
+            followed = False
+        else:
+            conn.execute(
+                "INSERT INTO follows(follower_uid, target_uid, created_at) VALUES (?, ?, ?)",
+                (uid, target_uid, int(time.time())),
+            )
+            conn.execute("UPDATE users SET follower_count = follower_count + 1 WHERE uid = ?", (target_uid,))
+            followed = True
+        conn.commit()
+        fc = int(conn.execute("SELECT follower_count FROM users WHERE uid = ?", (target_uid,)).fetchone()[0])
+        return jsonify({"ok": True, "is_followed": followed, "follower_count": fc})
+    finally:
+        conn.close()
+
+
+@app.route("/api/video/<bvid>/danmaku", methods=["POST"])
+def api_send_danmaku(bvid: str):
+    data = request.get_json(silent=True) or {}
+    text = str(data.get("text") or "").strip()[:60]
+    color = str(data.get("color") or "#ffffff").strip()
+    time_sec = max(0, int(data.get("time_sec") or 0))
+    if not text:
+        return jsonify({"ok": False, "error": "弹幕内容不能为空"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录后发送弹幕"}), 401
+        if not conn.execute("SELECT 1 FROM videos WHERE bvid = ?", (bvid,)).fetchone():
+            return jsonify({"ok": False, "error": "视频不存在"}), 404
+        now = int(time.time())
+        cur = conn.execute(
+            """INSERT INTO danmaku(bvid, time_sec, text, color, mode, author_uid, author, created_at)
+               VALUES (?, ?, ?, ?, 'scroll', ?, ?, ?)""",
+            (bvid, time_sec, text, color, user["uid"], user["uname"], now),
+        )
+        conn.execute("UPDATE videos SET danmaku_count = danmaku_count + 1 WHERE bvid = ?", (bvid,))
+        conn.commit()
+        dm_count = int(conn.execute("SELECT danmaku_count FROM videos WHERE bvid = ?", (bvid,)).fetchone()[0])
+        return jsonify(
+            {
+                "ok": True,
+                "danmaku_count": dm_count,
+                "danmaku": {
+                    "id": cur.lastrowid,
+                    "time_sec": time_sec,
+                    "text": text,
+                    "color": color,
+                    "author": user["uname"],
+                },
+            }
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/api/video/<bvid>/comments", methods=["POST"])
+def api_post_comment(bvid: str):
+    data = request.get_json(silent=True) or {}
+    content = str(data.get("content") or "").strip()[:500]
+    parent_id = data.get("parent_id")
+    if parent_id is not None and str(parent_id).isdigit():
+        parent_id = int(parent_id)
+    else:
+        parent_id = None
+    if not content:
+        return jsonify({"ok": False, "error": "评论内容不能为空"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录后发表评论"}), 401
+        if not conn.execute("SELECT 1 FROM videos WHERE bvid = ?", (bvid,)).fetchone():
+            return jsonify({"ok": False, "error": "视频不存在"}), 404
+        now = int(time.time())
+        cur = conn.execute(
+            """INSERT INTO comments(bvid, parent_id, author_uid, author, author_avatar, content, likes, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, 0, ?)""",
+            (bvid, parent_id, user["uid"], user["uname"], user["avatar"], content, now),
+        )
+        conn.commit()
+        return jsonify(
+            {
+                "ok": True,
+                "comment": {
+                    "id": cur.lastrowid,
+                    "parent_id": parent_id,
+                    "author_uid": user["uid"],
+                    "author": user["uname"],
+                    "author_avatar": user["avatar"],
+                    "content": content,
+                    "likes": 0,
+                    "created_str": fmt_datetime(now),
+                },
+            }
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/api/comments/<int:comment_id>/like", methods=["POST"])
+def api_like_comment(comment_id: int):
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        uid = user["uid"]
+        row = conn.execute("SELECT * FROM comments WHERE id = ?", (comment_id,)).fetchone()
+        if not row:
+            return jsonify({"ok": False, "error": "评论不存在"}), 404
+        exists = conn.execute(
+            "SELECT 1 FROM comment_likes WHERE uid = ? AND comment_id = ?", (uid, comment_id)
+        ).fetchone()
+        if exists:
+            conn.execute("DELETE FROM comment_likes WHERE uid = ? AND comment_id = ?", (uid, comment_id))
+            conn.execute("UPDATE comments SET likes = MAX(0, likes - 1) WHERE id = ?", (comment_id,))
+            liked = False
+        else:
+            conn.execute("INSERT INTO comment_likes(uid, comment_id) VALUES (?, ?)", (uid, comment_id))
+            conn.execute("UPDATE comments SET likes = likes + 1 WHERE id = ?", (comment_id,))
+            liked = True
+        conn.commit()
+        likes = int(conn.execute("SELECT likes FROM comments WHERE id = ?", (comment_id,)).fetchone()[0])
+        return jsonify({"ok": True, "comment": {"id": comment_id, "likes": likes, "is_liked": liked}})
+    finally:
+        conn.close()
+
+
+@app.route("/api/comments/<int:comment_id>/delete", methods=["POST"])
+def api_delete_comment(comment_id: int):
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        row = conn.execute("SELECT author_uid FROM comments WHERE id = ?", (comment_id,)).fetchone()
+        if not row:
+            return jsonify({"ok": False, "error": "评论不存在"}), 404
+        if int(row["author_uid"]) != user["uid"]:
+            return jsonify({"ok": False, "error": "只能删除自己的评论"}), 403
+        conn.execute("DELETE FROM comments WHERE id = ? OR parent_id = ?", (comment_id, comment_id))
+        conn.commit()
+        return jsonify({"ok": True})
+    finally:
+        conn.close()
+
+
+@app.route("/api/video/<bvid>/progress", methods=["POST"])
+def api_save_progress(bvid: str):
+    data = request.get_json(silent=True) or {}
+    sec = max(0, int(data.get("time_sec") or 0))
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": True, "persisted": False})
+        now = int(time.time())
+        conn.execute(
+            """INSERT INTO watch_history(uid, bvid, last_sec, watched_at) VALUES (?, ?, ?, ?)
+               ON CONFLICT(uid, bvid) DO UPDATE SET last_sec = excluded.last_sec, watched_at = excluded.watched_at""",
+            (user["uid"], bvid, sec, now),
+        )
+        conn.commit()
+        return jsonify({"ok": True, "persisted": True, "time_sec": sec})
+    finally:
+        conn.close()
+
+
+@app.route("/api/favorites/folders", methods=["POST"])
+def api_create_folder():
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name") or "").strip()[:24]
+    if not name:
+        return jsonify({"ok": False, "error": "收藏夹名称不能为空"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        cur = conn.execute(
+            "INSERT INTO favorite_folders(uid, name, is_default, created_at) VALUES (?, ?, 0, ?)",
+            (user["uid"], name, int(time.time())),
+        )
+        conn.commit()
+        return jsonify({"ok": True, "folder": {"id": cur.lastrowid, "name": name}})
+    finally:
+        conn.close()
+
+
+@app.route("/api/history/clear", methods=["POST"])
+def api_clear_history():
+    data = request.get_json(silent=True) or {}
+    bvid = str(data.get("bvid") or "").strip()
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        if bvid:
+            conn.execute("DELETE FROM watch_history WHERE uid = ? AND bvid = ?", (user["uid"], bvid))
+        else:
+            conn.execute("DELETE FROM watch_history WHERE uid = ?", (user["uid"],))
+        conn.commit()
+        return jsonify({"ok": True})
+    finally:
+        conn.close()
+
+
+@app.route("/api/dynamics", methods=["POST"])
+def api_post_dynamic():
+    data = request.get_json(silent=True) or {}
+    content = str(data.get("content") or "").strip()[:400]
+    if not content:
+        return jsonify({"ok": False, "error": "动态内容不能为空"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录后发布动态"}), 401
+        now = int(time.time())
+        cur = conn.execute(
+            "INSERT INTO dynamics(uid, content, bvid, likes, created_at) VALUES (?, ?, NULL, 0, ?)",
+            (user["uid"], content, now),
+        )
+        conn.commit()
+        return jsonify(
+            {
+                "ok": True,
+                "dynamic": {
+                    "id": cur.lastrowid,
+                    "uid": user["uid"],
+                    "uname": user["uname"],
+                    "avatar": user["avatar"],
+                    "content": content,
+                    "likes": 0,
+                    "created_str": fmt_datetime(now),
+                },
+            }
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/api/dynamics/<int:dyn_id>/like", methods=["POST"])
+def api_like_dynamic(dyn_id: int):
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        uid = user["uid"]
+        exists = conn.execute("SELECT 1 FROM dynamic_likes WHERE uid = ? AND dynamic_id = ?", (uid, dyn_id)).fetchone()
+        if exists:
+            conn.execute("DELETE FROM dynamic_likes WHERE uid = ? AND dynamic_id = ?", (uid, dyn_id))
+            conn.execute("UPDATE dynamics SET likes = MAX(0, likes - 1) WHERE id = ?", (dyn_id,))
+            liked = False
+        else:
+            conn.execute("INSERT INTO dynamic_likes(uid, dynamic_id) VALUES (?, ?)", (uid, dyn_id))
+            conn.execute("UPDATE dynamics SET likes = likes + 1 WHERE id = ?", (dyn_id,))
+            liked = True
+        conn.commit()
+        likes = int(conn.execute("SELECT likes FROM dynamics WHERE id = ?", (dyn_id,)).fetchone()[0])
+        return jsonify({"ok": True, "likes": likes, "is_liked": liked})
+    finally:
+        conn.close()
+
+
+@app.route("/api/messages/send", methods=["POST"])
+def api_send_message():
+    data = request.get_json(silent=True) or {}
+    to_uid = int(data.get("to_uid") or 0)
+    content = str(data.get("content") or "").strip()[:400]
+    if not to_uid or not content:
+        return jsonify({"ok": False, "error": "请选择收件人并输入消息内容"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录"}), 401
+        target = conn.execute("SELECT uid, uname, avatar FROM users WHERE uid = ?", (to_uid,)).fetchone()
+        if not target:
+            return jsonify({"ok": False, "error": "目标用户不存在"}), 404
+        now = int(time.time())
+        cur = conn.execute(
+            """INSERT INTO messages(sender_uid, receiver_uid, category, content, related_bvid, is_read, created_at)
+               VALUES (?, ?, 'chat', ?, NULL, 0, ?)""",
+            (user["uid"], to_uid, content, now),
+        )
+        conn.commit()
+        return jsonify(
+            {
+                "ok": True,
+                "message": {
+                    "id": cur.lastrowid,
+                    "sender_name": user["uname"],
+                    "sender_avatar": user["avatar"],
+                    "receiver_name": target["uname"],
+                    "content": content,
+                    "created_str": fmt_datetime(now),
+                },
+            }
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/api/creator/publish", methods=["POST"])
+def api_creator_publish():
+    data = request.get_json(silent=True) or {}
+    title = str(data.get("title") or "").strip()[:80]
+    channel = str(data.get("channel") or "生活").strip()
+    desc = str(data.get("description") or "").strip()[:400]
+    cover = str(data.get("cover") or "").strip()
+    if not title:
+        return jsonify({"ok": False, "error": "请填写稿件标题"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "auth_required": True, "error": "请先登录后投稿"}), 401
+        if not cover.startswith("/static/"):
+            row = conn.execute("SELECT cover FROM videos ORDER BY pubdate DESC LIMIT 1").fetchone()
+            cover = row["cover"] if row else "/static/banners/header_banner.jpg"
+        now = int(time.time())
+        bvid = f"BV1u{secrets.token_hex(4).upper()}"
+        conn.execute(
+            """INSERT INTO videos(
+                bvid, aid, cid, title, description, channel, tname, duration, pubdate,
+                cover, owner_mid, owner_name, owner_avatar, views, danmaku_count,
+                likes, coins, favorites, shares
+            ) VALUES (?, 0, 0, ?, ?, ?, ?, 180, ?, ?, ?, ?, ?, 1, 0, 0, 0, 0, 0)""",
+            (bvid, title, desc, channel, channel, now, cover, user["uid"], user["uname"], user["avatar"]),
+        )
+        conn.execute("INSERT INTO video_frames(bvid, seq, time_sec, src) VALUES (?, 0, 0, ?)", (bvid, cover))
+        conn.execute(
+            "INSERT INTO dynamics(uid, content, bvid, likes, created_at) VALUES (?, ?, ?, 0, ?)",
+            (user["uid"], f"发布了新投稿《{title}》，欢迎三连支持！", bvid, now),
+        )
+        conn.commit()
+        return jsonify({"ok": True, "bvid": bvid, "url": f"/video/{bvid}"})
+    finally:
+        conn.close()
+
+
+@app.route("/_reset", methods=["POST", "GET"])
+@app.route("/api/reset", methods=["POST", "GET"])
+def reset_site():
+    digest = reset_runtime_db()
+    resp = make_response(jsonify({"ok": True, "site_id": SITE_ID, "runtime_sha256": digest}))
+    resp.delete_cookie("bili_session", path="/")
+    resp.delete_cookie("bili_logged_out", path="/")
+    return resp
+
+
+@app.route("/_health")
+def health():
+    ensure_runtime_db()
+    conn = get_conn()
+    try:
+        v_count = conn.execute("SELECT COUNT(*) FROM videos").fetchone()[0]
+        f_count = conn.execute("SELECT COUNT(*) FROM video_frames").fetchone()[0]
+        u_count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        return jsonify({"ok": True, "site_id": SITE_ID, "videos": v_count, "keyframes": f_count, "users": u_count})
+    finally:
+        conn.close()
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return ("", 204)
+
+
+ensure_runtime_db()
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5188")), debug=False)

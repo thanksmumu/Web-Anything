@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}创作中心 - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="page-shell two-col-shell">
+  <aside class="side-card">
+    <h3 style="margin:0 0 12px;font-size:15px">创作中心</h3>
+    <div style="font-size:13px;color:#61666d;margin-bottom:12px">当前账号：<strong>{{ current_user.uname }}</strong></div>
+    <div class="side-list">
+      <a class="active" href="/creator"><span>投稿发布</span><span>{{ my_videos | length }}</span></a>
+      <a href="/space/{{ current_user.uid }}?tab=videos"><span>稿件管理</span><span>›</span></a>
+      <a href="/dynamic"><span>互动管理</span><span>›</span></a>
+    </div>
+  </aside>
+
+  <section style="display:flex;flex-direction:column;gap:20px">
+    <div class="side-card">
+      <h2 style="margin:0 0 14px;font-size:18px">发布视频稿件</h2>
+      <form id="creator-publish-form" style="display:flex;flex-direction:column;gap:12px">
+        <label style="font-size:13px;color:#61666d">标题
+          <input name="title" type="text" placeholder="请输入稿件标题" style="width:100%;margin-top:4px;padding:9px 12px;border:1px solid #e3e5e7;border-radius:6px" required>
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <label style="font-size:13px;color:#61666d">分区
+            <select name="channel" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #e3e5e7;border-radius:6px;background:#fff">
+              {% for ch in channels %}<option value="{{ ch }}">{{ ch }}</option>{% endfor %}
+            </select>
+          </label>
+          <label style="font-size:13px;color:#61666d">封面
+            <select name="cover" style="width:100%;margin-top:4px;padding:9px 10px;border:1px solid #e3e5e7;border-radius:6px;background:#fff">
+              {% for cov in sample_covers %}<option value="{{ cov }}">封面模板 {{ loop.index }}</option>{% endfor %}
+            </select>
+          </label>
+        </div>
+        <label style="font-size:13px;color:#61666d">简介
+          <textarea name="description" placeholder="填写更全面的相关信息，让更多的人能找到你的视频吧" style="width:100%;margin-top:4px;padding:9px 12px;border:1px solid #e3e5e7;border-radius:6px;min-height:80px"></textarea>
+        </label>
+        <div><button type="submit" class="primary-btn">立即投稿</button></div>
+      </form>
+    </div>
+
+    <div class="side-card">
+      <h3 style="margin:0 0 14px;font-size:16px">我的稿件（{{ my_videos | length }}）</h3>
+      {% if my_videos %}
+      <div class="rank-grid">
+        {% for v in my_videos %}
+        <article class="rank-card" style="grid-template-columns:160px 1fr">
+          <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}"><img src="{{ v.cover }}" alt=""></a>
+          <div>
+            <a class="bili-card-title" style="margin-top:0" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+            <div style="font-size:12px;color:#9499a0;margin-top:6px">{{ v.channel }} · ▶ {{ v.views }} · {{ v.pubdate | fmt_datetime }}</div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div style="color:#9499a0;padding:16px 0">你还没有发布过视频稿件，快试试发布第一条吧！</div>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

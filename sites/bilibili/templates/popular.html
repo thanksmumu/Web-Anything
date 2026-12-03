@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}综合热门 - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="page-shell">
+  <div class="sub-nav-tabs">
+    <a class="active" href="/popular">综合热门</a>
+    <a href="/channel/游戏">游戏热门</a>
+    <a href="/channel/科技">科技热门</a>
+    <a href="/channel/动画">动画热门</a>
+  </div>
+  <div class="rank-grid">
+    {% for v in videos %}
+    <article class="rank-card">
+      <div class="rank-num {% if loop.index <= 3 %}top{% endif %}">{{ loop.index }}</div>
+      <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <div class="bili-thumb-stats">
+          <span class="dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <div style="min-width:0">
+        <a class="bili-card-title" style="margin-top:0" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+        <div class="bili-card-meta" style="margin-top:6px">
+          <span class="bili-up-tag">UP</span>
+          <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
+        </div>
+        <div style="font-size:12px;color:#9499a0;margin-top:4px">▶ {{ v.views | fmt_count }} · 💬 {{ v.danmaku_count | fmt_count }} · 👍 {{ v.likes | fmt_count }}</div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

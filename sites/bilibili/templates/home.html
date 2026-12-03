@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% set compact_header = False %}
+{% block body %}
+<section class="bili-channel-bar" aria-label="频道分区">
+  <div class="bili-channel-icons">
+    <a class="bili-icon-link" href="/dynamic"><span class="bili-circle orange">🌀</span><span>动态</span></a>
+    <a class="bili-icon-link" href="/popular"><span class="bili-circle coral">🔥</span><span>热门</span></a>
+  </div>
+
+  <div class="bili-channel-grid">
+    {% for row in channel_rows %}
+    <div class="bili-channel-row">
+      {% for ch in row %}
+      <a class="bili-pill {% if active_channel == ch %}active{% endif %}" href="/channel/{{ ch }}">{{ ch }}</a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="bili-channel-extra">
+    <a href="/dynamic">专栏</a>
+    <a href="/popular">活动</a>
+    <a href="/dynamic">社区中心</a>
+    <a href="/popular">直播</a>
+    <a href="/channel/知识">课堂</a>
+    <a href="/channel/音乐">新歌热榜</a>
+  </div>
+</section>
+
+<main class="bili-container">
+  {% if not active_channel %}
+  <section class="bili-hero-wrap">
+    <div class="bili-hero-grid">
+      <div class="bili-carousel" id="bili-carousel">
+        {% for item in carousel_items %}
+        <a class="bili-slide {% if loop.first %}active{% endif %}" href="/video/{{ item.bvid }}">
+          <img src="{{ item.cover }}" alt="{{ item.title }}">
+          <div class="bili-slide-caption">
+            <h2>{{ item.title }}</h2>
+          </div>
+        </a>
+        {% endfor %}
+        <div class="bili-carousel-controls">
+          <div class="bili-dots">
+            {% for item in carousel_items %}
+            <button type="button" class="bili-dot {% if loop.first %}active{% endif %}" aria-label="轮播图 {{ loop.index }}"></button>
+            {% endfor %}
+          </div>
+          <div class="bili-arrow-group">
+            <button type="button" class="bili-arrow" data-carousel-prev aria-label="上一张">‹</button>
+            <button type="button" class="bili-arrow" data-carousel-next aria-label="下一张">›</button>
+          </div>
+        </div>
+      </div>
+
+      {% for v in hero_grid %}
+      <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+        <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+          <img src="{{ v.cover }}" alt="{{ v.title }}">
+          <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{% if v.is_watch_later %}✓{% else %}+{% endif %}</button>
+          <div class="bili-thumb-stats">
+            <span>▶ {{ v.views | fmt_count }}</span>
+            <span>💬 {{ v.danmaku_count | fmt_count }}</span>
+            <span class="dur">{{ v.duration | fmt_duration }}</span>
+          </div>
+        </a>
+        <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
+        <div class="bili-card-meta">
+          <span class="bili-up-tag">UP</span>
+          <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
+          <span>· {{ v.pubdate | fmt_date }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <a class="bili-float-refresh" href="/?offset={{ next_offset }}" title="换一换">↻<span>换<br>一<br>换</span></a>
+  </section>
+  {% else %}
+  <div class="filter-bar" style="padding-top:4px">
+    <h1 style="margin:0;font-size:20px">{{ active_channel }}</h1>
+    <a class="bili-pill" href="/" style="margin-left:auto">返回全部推荐</a>
+  </div>
+  {% endif %}
+
+  <section class="bili-feed-grid">
+    {% for v in feed_videos %}
+    <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+      <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{% if v.is_watch_later %}✓{% else %}+{% endif %}</button>
+        <div class="bili-thumb-stats">
+          <span>▶ {{ v.views | fmt_count }}</span>
+          <span>💬 {{ v.danmaku_count | fmt_count }}</span>
+          <span class="dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
+      <div class="bili-card-meta">
+        <span class="bili-up-tag">UP</span>
+        <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
+        <span>· {{ v.pubdate | fmt_date }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

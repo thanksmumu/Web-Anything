@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}{{ query or '搜索' }} - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="page-shell">
+  <div class="sub-nav-tabs">
+    <a class="{% if active_tab == 'all' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=all&order={{ active_order }}&channel={{ active_channel }}">综合</a>
+    <a class="{% if active_tab == 'video' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=video&order={{ active_order }}&channel={{ active_channel }}">视频 ({{ videos | length }})</a>
+    <a class="{% if active_tab == 'up' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=up">用户 ({{ creators | length }})</a>
+  </div>
+
+  {% if active_tab != 'up' %}
+  <div class="filter-bar">
+    {% for key, label in [('default','综合排序'),('views','最多播放'),('pubdate','最新发布'),('danmaku','最多弹幕')] %}
+    <a class="bili-pill {% if active_order == key %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab={{ active_tab }}&order={{ key }}&channel={{ active_channel }}">{{ label }}</a>
+    {% endfor %}
+    <span style="color:#e3e5e7">|</span>
+    {% for ch in filter_channels %}
+    <a class="bili-pill {% if active_channel == ch %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab={{ active_tab }}&order={{ active_order }}&channel={{ ch }}">{{ ch }}</a>
+    {% endfor %}
+  </div>
+
+  {% if videos %}
+  <section class="bili-feed-grid">
+    {% for v in videos %}
+    <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+      <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <div class="bili-thumb-stats">
+          <span>▶ {{ v.views | fmt_count }}</span>
+          <span>💬 {{ v.danmaku_count | fmt_count }}</span>
+          <span class="dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+      <div class="bili-card-meta">
+        <span class="bili-up-tag">UP</span>
+        <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
+        <span>· {{ v.pubdate | fmt_date }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}
+  <div class="auth-gate-box">
+    <h3>没有找到与“{{ query }}”相关的视频</h3>
+    <p><a class="primary-btn" href="/">返回首页</a></p>
+  </div>
+  {% endif %}
+  {% else %}
+  <div class="rank-grid">
+    {% for u in creators %}
+    <div class="side-card" style="display:flex;align-items:center;gap:14px">
+      <a href="/space/{{ u.uid }}"><img src="{{ u.avatar }}" alt="{{ u.uname }}" style="width:56px;height:56px;border-radius:50%;object-fit:cover"></a>
+      <div style="flex:1;min-width:0">
+        <a href="/space/{{ u.uid }}" style="font-weight:700;font-size:15px">{{ u.uname }}</a>
+        <div style="font-size:12px;color:#9499a0;margin-top:4px">{{ u.follower_count | fmt_count }} 粉丝 · {{ u.bio }}</div>
+      </div>
+      <button type="button" class="follow-btn {% if u.is_followed %}active{% endif %}" style="flex:0 0 92px" data-follow-uid="{{ u.uid }}">{% if u.is_followed %}已关注{% else %}+ 关注{% endif %}</button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

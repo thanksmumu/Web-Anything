@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}</title>
+  <link rel="stylesheet" href="/static/bili.css">
+</head>
+<body>
+  <header class="bili-header {% block header_class %}{% endblock %}">
+    {% if not compact_header %}<div class="bili-header-mask"></div>{% endif %}
+    <div class="bili-topbar">
+      <nav class="bili-nav-left" aria-label="主导航">
+        <a class="bili-logo-inline" href="/">bilibili</a>
+        <a href="/">首页</a>
+        <a href="/channel/番剧">番剧</a>
+        <a href="/popular">直播</a>
+        <a href="/channel/游戏">游戏中心</a>
+        <a href="/vip">会员购</a>
+        <a href="/channel/动画">漫画</a>
+        <a href="/channel/运动">赛事</a>
+      </nav>
+
+      <div class="bili-search-wrap" id="bili-search-wrap">
+        <form class="bili-search" action="/search" method="get" role="search">
+          <input name="q" type="search" value="{{ query or '' }}" placeholder="{{ default_search_placeholder }}" autocomplete="off" aria-label="搜索视频">
+          <button type="submit" aria-label="搜索">🔍</button>
+        </form>
+        <div class="search-dropdown">
+          {% if search_history %}
+          <div id="sd-hist-section">
+            <div class="sd-head">
+              <span>搜索历史</span>
+              <button type="button" class="sd-clear-btn" id="clear-search-hist-btn">清空</button>
+            </div>
+            <div class="sd-hist-tags">
+              {% for kw in search_history %}
+              <a class="sd-hist-tag" href="/search?q={{ kw | urlencode }}">{{ kw }}</a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+          <div class="sd-head"><span>bilibili热搜</span></div>
+          <div class="sd-hot-grid">
+            {% for hs in hot_searches %}
+            <a class="sd-hot-item" href="/search?q={{ hs.keyword | urlencode }}">
+              <span class="sd-rank {% if hs.rank <= 3 %}top{% endif %}">{{ hs.rank }}</span>
+              <span class="sd-kw">{{ hs.keyword }}</span>
+              {% if hs.badge %}<span class="sd-badge {% if hs.badge == '新' %}new{% endif %}">{{ hs.badge }}</span>{% endif %}
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="bili-nav-right">
+        <div class="bili-user-wrap" id="bili-user-wrap">
+          {% if current_user %}
+          <a class="bili-avatar-btn" href="/space/{{ current_user.uid }}" title="{{ current_user.uname }}" id="nav-user-avatar">
+            <img src="{{ current_user.avatar }}" alt="{{ current_user.uname }}">
+          </a>
+          <div class="bili-popover" id="user-popover">
+            <div class="pop-user-head">
+              <div class="pop-uname" id="pop-uname">{{ current_user.uname }}</div>
+              <div class="pop-badges">
+                <span class="lv-badge">LV{{ current_user.level }}</span>
+                {% if current_user.is_vip %}<span class="vip-badge">{{ current_user.vip_label or '大会员' }}</span>{% endif %}
+              </div>
+              <div class="pop-coins">
+                <span>硬币: <strong id="pop-coin-count">{{ current_user.coins }}</strong></span>
+                <span>B币: <strong>{{ current_user.b_coins }}</strong></span>
+              </div>
+            </div>
+            <div class="pop-stats">
+              <a href="/space/{{ current_user.uid }}?tab=following"><span class="num">{{ user_stats.following }}</span><span class="lbl">关注</span></a>
+              <a href="/space/{{ current_user.uid }}"><span class="num">{{ current_user.follower_count }}</span><span class="lbl">粉丝</span></a>
+              <a href="/space/{{ current_user.uid }}?tab=dynamic"><span class="num">{{ user_stats.dynamics }}</span><span class="lbl">动态</span></a>
+            </div>
+            <div class="pop-menu">
+              <a href="/space/{{ current_user.uid }}"><span>个人中心</span><span>›</span></a>
+              <a href="/creator"><span>投稿管理</span><span>›</span></a>
+              <a href="/favorites"><span>收藏与稍后再看</span><span>›</span></a>
+              <a href="/message"><span>消息中心</span><span>›</span></a>
+              <div class="pop-divider"></div>
+              <button type="button" data-logout-btn id="nav-logout-btn"><span>退出登录</span><span>↪</span></button>
+            </div>
+          </div>
+          {% else %}
+          <button type="button" class="bili-login-circle" data-open-login="password" id="nav-login-btn">登录</button>
+          <div class="bili-popover" id="guest-popover">
+            <div class="guest-pop-title">登录后你可以：</div>
+            <div class="guest-benefits">
+              <span>📺 免费看高清视频</span>
+              <span>🕒 多端同步播放记录</span>
+              <span>💬 发表弹幕/评论</span>
+              <span>🎬 热门番剧影视看不停</span>
+            </div>
+            <button type="button" class="guest-login-btn" data-open-login="password">立即登录</button>
+            <div class="guest-reg-row">首次使用？<button type="button" data-open-login="register">点我注册</button></div>
+          </div>
+          {% endif %}
+        </div>
+
+        <a class="bili-entry" href="/vip"><span class="ico">👑</span><span>大会员</span></a>
+        <a class="bili-entry" href="/message">
+          <span class="ico">✉</span><span>消息</span>
+          {% if current_user and user_stats.unread_msgs > 0 %}<span class="nav-unread-badge">{{ user_stats.unread_msgs }}</span>{% endif %}
+        </a>
+        <a class="bili-entry" href="/dynamic"><span class="ico">🌀</span><span>动态</span></a>
+        <a class="bili-entry" href="/favorites"><span class="ico">☆</span><span>收藏</span></a>
+        <a class="bili-entry" href="/history"><span class="ico">🕒</span><span>历史</span></a>
+        <a class="bili-entry" href="/creator"><span class="ico">💡</span><span>创作中心</span></a>
+        <a class="bili-upload-btn" href="/creator">↑ 投稿</a>
+      </div>
+    </div>
+
+    {% if not compact_header %}
+    <div class="bili-banner-logo">
+      <a class="bili-wordmark" href="/">bilibili</a>
+    </div>
+    {% endif %}
+  </header>
+
+  {% block body %}{% endblock %}
+
+  <!-- Authentic Bilibili Login / Register Modal -->
+  <div class="modal-backdrop" id="login-modal-backdrop" role="dialog" aria-modal="true" aria-label="登录哔哩哔哩">
+    <div class="bili-modal login-modal">
+      <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+      <div class="login-qr-col">
+        <div class="login-qr-title">扫描二维码登录</div>
+        <div class="login-qr-box" aria-hidden="true">
+          {% for i in range(49) %}
+          <span class="qr-cell {% if (i in [1,2,3,5,8,10,12,15,17,19,21,23,25,27,29,31,33,36,38,40,43,45,47]) %}w{% endif %}"></span>
+          {% endfor %}
+        </div>
+        <div class="login-qr-tip">请使用 <strong>哔哩哔哩客户端</strong><br>扫码登录或扫码下载APP</div>
+      </div>
+
+      <div class="login-form-col">
+        <div class="login-tabs">
+          <button type="button" class="login-tab active" data-login-tab="password">密码登录</button>
+          <button type="button" class="login-tab" data-login-tab="sms">短信登录</button>
+          <button type="button" class="login-tab" data-login-tab="register">注册账号</button>
+        </div>
+
+        <form id="login-password-form" data-login-panel="password">
+          <div class="login-form-box">
+            <div class="login-field">
+              <label>账号</label>
+              <input name="account" type="text" placeholder="请输入账号或手机号" autocomplete="username" required>
+            </div>
+            <div class="login-field">
+              <label>密码</label>
+              <input name="password" type="password" placeholder="请输入密码" autocomplete="current-password" required>
+            </div>
+          </div>
+          <div class="login-error" id="login-error"></div>
+          <div class="login-btn-row">
+            <button type="button" class="secondary-btn" data-login-tab="register">注册</button>
+            <button type="submit" class="primary-btn" id="login-submit-btn">登录</button>
+          </div>
+        </form>
+
+        <form id="login-sms-form" data-login-panel="sms" style="display:none">
+          <div class="login-form-box">
+            <div class="login-field">
+              <label>+86</label>
+              <input name="phone" type="tel" placeholder="请输入手机号" required>
+              <button type="button" class="sms-code-btn" id="sms-send-btn">获取验证码</button>
+            </div>
+            <div class="login-field">
+              <label>验证码</label>
+              <input name="code" type="text" placeholder="请输入验证码" required>
+            </div>
+          </div>
+          <button type="submit" class="primary-btn" style="width:100%;height:40px;border-radius:8px">登录/注册</button>
+        </form>
+
+        <form id="login-register-form" data-login-panel="register" style="display:none">
+          <div class="login-form-box">
+            <div class="login-field">
+              <label>账号</label>
+              <input name="username" type="text" placeholder="请输入登录用户名（至少3位）" required>
+            </div>
+            <div class="login-field">
+              <label>昵称</label>
+              <input name="uname" type="text" placeholder="请输入显示昵称" required>
+            </div>
+            <div class="login-field">
+              <label>密码</label>
+              <input name="password" type="password" placeholder="请设置登录密码（至少6位）" required>
+            </div>
+          </div>
+          <button type="submit" class="primary-btn" style="width:100%;height:40px;border-radius:8px">注册并登录</button>
+        </form>
+
+        <div class="login-agreement">登录或完成注册即代表你同意用户协议和隐私政策</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bili-footer">
+    bilibili
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

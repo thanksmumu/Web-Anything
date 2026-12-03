@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}{{ video.title }} - bilibili{% endblock %}
+{% block body %}
+<main class="watch-layout">
+  <section class="watch-main">
+    <h1 class="watch-title">{{ video.title }}</h1>
+    <div class="watch-meta">
+      <span>▶ {{ video.views | fmt_count }}</span>
+      <span id="dm-count-label">{{ video.danmaku_count }} 条弹幕</span>
+      <span>{{ video.pubdate | fmt_datetime }}</span>
+      <span>未经作者授权，禁止转载</span>
+    </div>
+
+    <div class="player-shell" id="bili-player" data-bvid="{{ video.bvid }}" data-duration="{{ video.duration }}" data-resume-sec="{{ resume_sec }}">
+      <div class="player-stage" id="player-stage">
+        <img id="player-frame-img" class="player-frame-img" src="{{ frames[0].src if frames else video.cover }}" alt="{{ video.title }}">
+        <div class="danmaku-layer" id="danmaku-layer"></div>
+        <button type="button" class="player-center-btn" id="player-center-btn" aria-label="播放或暂停">▶</button>
+      </div>
+
+      <div class="player-controls">
+        <div class="player-scrub-row">
+          <div class="scrub-preview" id="scrub-preview" aria-hidden="true">
+            <img id="scrub-preview-img" src="{{ frames[0].src if frames else video.cover }}" alt="">
+            <span id="scrub-preview-time">00:00</span>
+          </div>
+          <input id="player-scrubber" class="player-scrubber" type="range" min="0" max="{{ video.duration }}" value="{{ resume_sec }}" aria-label="视频进度条">
+        </div>
+        <div class="player-btn-row">
+          <button type="button" class="p-btn" id="player-play-btn">▶ 播放</button>
+          <span class="p-time" id="player-time-label">{{ resume_sec | fmt_duration }} / {{ video.duration | fmt_duration }}</span>
+          <button type="button" class="p-btn active" id="player-dm-toggle" style="margin-left:auto">弹幕 开</button>
+          <select class="p-select" aria-label="清晰度">
+            <option value="1080p" selected>1080P 高清</option>
+            <option value="720p">720P 高清</option>
+            <option value="480p">480P 清晰</option>
+          </select>
+          <select id="player-speed" class="p-select" aria-label="倍速">
+            <option value="0.5">0.5x</option>
+            <option value="1" selected>倍速 1.0x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="danmaku-bar">
+      <span class="dm-stat">已装填 {{ danmaku_list | length }} 条弹幕</span>
+      <form class="dm-form" id="danmaku-form">
+        <select name="color" aria-label="弹幕颜色">
+          <option value="#ffffff">白色</option>
+          <option value="#fb7299">粉色</option>
+          <option value="#00aeec">蓝青</option>
+          <option value="#ffd04b">金色</option>
+          <option value="#52c41a">亮绿</option>
+        </select>
+        <input name="text" type="text" placeholder="{% if current_user %}发个友善的弹幕见证当下{% else %}请先登录后发送弹幕{% endif %}" autocomplete="off">
+        <button type="submit">发送</button>
+      </form>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="act-btn {% if user_action.is_liked %}active{% endif %}" data-video-action="like"><span class="act-ico">👍</span> <span class="cnt">{{ video.likes }}</span></button>
+      <button type="button" class="act-btn {% if user_action.coin_count > 0 %}active{% endif %}" data-video-action="coin"><span class="act-ico">🪙</span> <span class="cnt">{{ video.coins }}</span></button>
+      <button type="button" class="act-btn {% if user_action.is_favorited %}active{% endif %}" data-video-action="favorite"><span class="act-ico">⭐</span> <span class="cnt">{{ video.favorites }}</span></button>
+      <button type="button" class="act-btn" data-video-action="share"><span class="act-ico">↗</span> <span class="cnt">{{ video.shares }}</span></button>
+      <button type="button" class="act-btn {% if user_action.is_watch_later %}active{% endif %}" data-video-action="watch_later">稍后再看</button>
+      <span class="action-toast" id="action-toast" aria-live="polite"></span>
+    </div>
+
+    <div class="watch-desc">
+      <div>{{ video.description or video.title }}</div>
+      <div class="watch-tags">
+        <a class="watch-tag" href="/channel/{{ video.channel }}">{{ video.channel }}</a>
+        {% if video.tname and video.tname != video.channel %}<a class="watch-tag" href="/search?q={{ video.tname | urlencode }}">{{ video.tname }}</a>{% endif %}
+        <a class="watch-tag" href="/search?q={{ video.owner_name | urlencode }}">{{ video.owner_name }}</a>
+      </div>
+    </div>
+
+    <section class="comment-section">
+      <div class="comment-head">
+        <h3>评论 <span id="comment-total">{{ total_comments }}</span></h3>
+        <a class="sort-tab {% if comment_sort == 'hot' %}active{% endif %}" href="/video/{{ video.bvid }}?sort=hot">最热</a>
+        <a class="sort-tab {% if comment_sort == 'new' %}active{% endif %}" href="/video/{{ video.bvid }}?sort=new">最新</a>
+      </div>
+
+      <form class="comment-form" id="comment-form">
+        <img class="comment-avatar" src="{{ current_user.avatar if current_user else '/static/avatars/user_alt.jpg' }}" alt="">
+        <textarea name="content" placeholder="{% if current_user %}发一条友善的评论{% else %}请先登录后发表评论{% endif %}"></textarea>
+        <button type="submit">发布</button>
+      </form>
+
+      <div class="comment-list" id="comment-list">
+        {% for cm in comments %}
+        <article class="comment-item" data-comment-id="{{ cm.id }}">
+          <img class="comment-avatar" src="{{ cm.author_avatar or '/static/avatars/user_alt.jpg' }}" alt="">
+          <div class="comment-main">
+            <div class="comment-author">{{ cm.author }}</div>
+            <p class="comment-body">{{ cm.content }}</p>
+            <div class="comment-foot">
+              <span>{{ cm.created_at | fmt_datetime }}</span>
+              <button type="button" class="comment-action-btn {% if cm.is_liked %}active{% endif %}" data-comment-like="{{ cm.id }}">👍 <span class="cnt">{{ cm.likes }}</span></button>
+              <button type="button" class="comment-action-btn" data-reply-toggle="{{ cm.id }}">回复</button>
+              {% if current_user and cm.author_uid == current_user.uid %}
+              <button type="button" class="comment-action-btn" data-comment-delete="{{ cm.id }}">删除</button>
+              {% endif %}
+            </div>
+            <div class="reply-box" id="reply-box-{{ cm.id }}">
+              <input type="text" placeholder="回复 @{{ cm.author }}：">
+              <button type="button" data-reply-submit="{{ cm.id }}">发送</button>
+            </div>
+            {% if cm.replies %}
+            <div class="reply-list">
+              {% for rep in cm.replies %}
+              <div>
+                <span style="font-weight:600;color:#61666d;font-size:13px">{{ rep.author }}</span>
+                <span style="font-size:13px;margin-left:6px">{{ rep.content }}</span>
+                <span style="font-size:12px;color:#9499a0;margin-left:8px">{{ rep.created_at | fmt_datetime }}</span>
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </section>
+
+  <aside class="watch-side">
+    <div class="up-card">
+      <a href="/space/{{ creator.uid }}"><img src="{{ creator.avatar }}" alt="{{ creator.uname }}"></a>
+      <div class="up-info">
+        <a class="up-name" href="/space/{{ creator.uid }}">{{ creator.uname }}</a>
+        <div class="up-bio">{{ creator.bio }}</div>
+        <div class="up-actions">
+          <button type="button" class="follow-btn {% if is_followed %}active{% endif %}" data-video-action="follow">{% if is_followed %}已关注{% else %}+ 关注 {{ creator.follower_count | fmt_count }}{% endif %}</button>
+          <a class="msg-link-btn" href="/message?to={{ creator.uid }}">发消息</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="side-panel-head"><span>弹幕列表</span><span style="font-size:12px;color:#9499a0;font-weight:400">共 {{ danmaku_list | length }} 条</span></div>
+      <div class="dm-table-wrap" id="dm-table-wrap">
+        {% for dm in danmaku_list %}
+        <div class="dm-row" data-time-sec="{{ dm.time_sec }}">
+          <span class="t">{{ dm.time_sec | fmt_duration }}</span>
+          <span class="txt">{{ dm.text }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <h3 style="margin:0 0 12px;font-size:15px">接下来播放</h3>
+    <div class="rel-list">
+      {% for rv in related %}
+      <a class="rel-card" href="/video/{{ rv.bvid }}">
+        <div class="thumb">
+          <img src="{{ rv.cover }}" alt="{{ rv.title }}">
+          <span class="dur">{{ rv.duration | fmt_duration }}</span>
+        </div>
+        <div>
+          <div class="title">{{ rv.title }}</div>
+          <div class="meta">UP {{ rv.owner_name }}</div>
+          <div class="meta">▶ {{ rv.views | fmt_count }} · 💬 {{ rv.danmaku_count | fmt_count }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </aside>
+</main>
+
+<!-- Coin Selection Modal -->
+<div class="modal-backdrop" id="coin-modal-backdrop" role="dialog" aria-modal="true" aria-label="给UP主投币">
+  <div class="bili-modal small-modal">
+    <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+    <h3 style="margin:0;text-align:center;font-size:17px">给UP主投上 <span style="color:#00aeec">1~2</span> 枚硬币</h3>
+    <div class="coin-options">
+      <button type="button" class="coin-opt selected" data-coin-amount="1">
+        <div style="font-size:28px">🪙</div>
+        <div style="font-weight:600;margin-top:6px">1 硬币</div>
+      </button>
+      <button type="button" class="coin-opt" data-coin-amount="2">
+        <div style="font-size:28px">🪙🪙</div>
+        <div style="font-weight:600;margin-top:6px">2 硬币</div>
+      </button>
+    </div>
+    <button type="button" class="primary-btn" id="confirm-coin-btn" style="width:100%">确定投币</button>
+  </div>
+</div>
+
+<script id="frames-data" type="application/json">{{ frames | tojson }}</script>
+<script id="danmaku-data" type="application/json">{{ danmaku_list | tojson }}</script>
+{% endblock %}

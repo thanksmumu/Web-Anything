@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}动态首页 - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="page-shell two-col-shell">
+  <aside class="side-card">
+    {% if current_user %}
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+      <a href="/space/{{ current_user.uid }}"><img src="{{ current_user.avatar }}" alt="" style="width:48px;height:48px;border-radius:50%;object-fit:cover"></a>
+      <div>
+        <a href="/space/{{ current_user.uid }}" style="font-weight:700">{{ current_user.uname }}</a>
+        <div style="font-size:12px;color:#9499a0">LV{{ current_user.level }} · {{ current_user.coins }} 硬币</div>
+      </div>
+    </div>
+    <div class="pop-stats">
+      <a href="/space/{{ current_user.uid }}?tab=following"><span class="num">{{ user_stats.following }}</span><span class="lbl">关注</span></a>
+      <a href="/space/{{ current_user.uid }}"><span class="num">{{ current_user.follower_count }}</span><span class="lbl">粉丝</span></a>
+      <a href="/space/{{ current_user.uid }}?tab=dynamic"><span class="num">{{ user_stats.dynamics }}</span><span class="lbl">动态</span></a>
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:12px 0">
+      <p style="color:#61666d;margin:0 0 12px">登录后关注 UP 主，第一时间看最新动态</p>
+      <button type="button" class="primary-btn" data-open-login="password">立即登录</button>
+    </div>
+    {% endif %}
+  </aside>
+
+  <section>
+    <div class="dyn-composer">
+      <form id="dynamic-post-form">
+        <textarea name="content" placeholder="{% if current_user %}有什么想和大家分享的？{% else %}请先登录后发布动态{% endif %}"></textarea>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px">
+          <button type="submit" class="primary-btn">发布动态</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="sub-nav-tabs">
+      <a class="{% if active_scope == 'all' %}active{% endif %}" href="/dynamic?scope=all">全部动态</a>
+      <a class="{% if active_scope == 'following' %}active{% endif %}" href="/dynamic?scope=following">关注的人</a>
+    </div>
+
+    {% for d in dynamics %}
+    <article class="dyn-card">
+      <div class="dyn-head">
+        <a href="/space/{{ d.uid }}"><img src="{{ d.avatar }}" alt=""></a>
+        <div>
+          <a href="/space/{{ d.uid }}" style="font-weight:600">{{ d.uname }}</a>
+          <div style="font-size:12px;color:#9499a0">{{ d.created_at | fmt_datetime }}</div>
+        </div>
+      </div>
+      <div style="font-size:14px;line-height:1.6">{{ d.content }}</div>
+      {% if d.bvid %}
+      <a class="dyn-video-attach" href="/video/{{ d.bvid }}">
+        <img src="{{ d.video_cover }}" alt="">
+        <div style="padding:12px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-weight:600;margin-bottom:6px">{{ d.video_title }}</div>
+          <div style="font-size:12px;color:#9499a0">▶ {{ d.video_views | fmt_count }} · {{ d.video_duration | fmt_duration }}</div>
+        </div>
+      </a>
+      {% endif %}
+      <div style="margin-top:12px;display:flex;gap:18px">
+        <button type="button" class="comment-action-btn {% if d.is_liked %}active{% endif %}" data-dyn-like="{{ d.id }}">👍 <span class="cnt">{{ d.likes }}</span></button>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}
