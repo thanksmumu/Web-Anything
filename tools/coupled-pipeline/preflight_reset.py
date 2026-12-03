@@ -427,6 +427,9 @@ def reset_candidate(root: Path) -> dict[str, Any]:
     previous = Path.cwd()
     try:
         os.chdir(root)
+        for py_file in root.glob("*.py"):
+            if py_file.stem not in {"app", "__init__"}:
+                sys.modules.pop(py_file.stem, None)
         sys.path.insert(0, str(root))
         spec = importlib.util.spec_from_file_location("_webanything_preflight_app", root / "app.py")
         module = importlib.util.module_from_spec(spec)

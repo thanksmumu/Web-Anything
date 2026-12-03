@@ -82,6 +82,9 @@ def _is_loopback(hostname: str | None) -> bool:
 
 
 def _load_flask_app(candidate_root: Path) -> Any:
+    for py_file in candidate_root.glob("*.py"):
+        if py_file.stem not in {"app", "__init__"}:
+            sys.modules.pop(py_file.stem, None)
     sys.path.insert(0, str(candidate_root))
     spec = importlib.util.spec_from_file_location("_webanything_browser_preflight_app", candidate_root / "app.py")
     module = importlib.util.module_from_spec(spec)
@@ -618,6 +621,34 @@ def _build_repair_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
             "Zero implementation/simulation meta copy or non-source engineering badges in visible UI/placeholders",
             f"Leaked implementation copy not present on source: {all_terms[:8]}",
         )
+    vh = report.get("visual_hygiene") or {}
+    if vh.get("severe_upscaled_images"):
+        bad = vh["severe_upscaled_images"][0]
+        add(
+            "visual_quality",
+            "major",
+            bad.get("route", "/"),
+            "Hero/player/stage images render crisp assets without severe low-res upscaling (ratio <= 3.0x)",
+            f"Severely upscaled blurry image {bad.get('src')} ({bad.get('natural')} -> {bad.get('rendered')}, {bad.get('upscale_ratio')}x)",
+        )
+    if vh.get("synthetic_svg_text_logos"):
+        bad = vh["synthetic_svg_text_logos"][0]
+        add(
+            "visual_fidelity",
+            "major",
+            bad.get("route", "/"),
+            "Use captured official brand logo SVG/PNG from *.svgs.json or assets/ instead of synthetic <svg><text> wordmarks",
+            f"Detected synthetic header <svg><text> logo: {bad.get('text')!r}",
+        )
+    if vh.get("native_selects_in_media"):
+        bad = vh["native_selects_in_media"][0]
+        add(
+            "visual_fidelity",
+            "minor",
+            bad.get("route", "/"),
+            "Use custom floating menus inside media player/overlay toolbars instead of raw browser <select> widgets",
+            f"Detected {bad.get('count')} native <select> control(s) inside media player container",
+        )
     return items
 
 
@@ -635,6 +666,9 @@ def run_browser_preflight(
     from playwright.sync_api import sync_playwright
 
     t0 = time.perf_counter()
+    candidate_root = candidate_root.resolve()
+    if evidence_dir is not None:
+        evidence_dir = evidence_dir.resolve()
     previous = Path.cwd()
     server = None
     server_thread = None
@@ -660,6 +694,11 @@ def run_browser_preflight(
         route_reports: list[dict[str, Any]] = []
         responsive_checks: list[dict[str, Any]] = []
         meta_copy_leaks: list[dict[str, Any]] = []
+        upscaled_images: list[dict[str, Any]] = []
+        severe_upscaled_images: list[dict[str, Any]] = []
+        synthetic_svg_text_logos: list[dict[str, Any]] = []
+        emoji_icon_controls: list[dict[str, Any]] = []
+        native_selects_in_media: list[dict[str, Any]] = []
         source_corpus_lower = _load_source_corpus(evidence_dir).lower()
         mutation_probe: dict[str, Any] = {"status": "disabled"}
         current_route = ["/"]
@@ -714,13 +753,48 @@ def run_browser_preflight(
                 metrics = page.evaluate(
                     r"""() => {
                       const brokenImgs = [];
+                      const upscaled = [];
                       for (const img of document.querySelectorAll('img')) {
                         const style = getComputedStyle(img);
                         if (style.display === 'none' || style.visibility === 'hidden') continue;
                         if (img.complete && img.naturalWidth === 0) {
                           brokenImgs.push(img.getAttribute('src') || '<empty-src>');
+                        } else if (img.complete && img.naturalWidth > 0) {
+                          const r = img.getBoundingClientRect();
+                          if (r.width >= 240 && r.height >= 120) {
+                            const ratio = r.width / img.naturalWidth;
+                            if (ratio > 2.2) {
+                              upscaled.push({
+                                src: (img.getAttribute('src') || '').slice(0, 140),
+                                natural: [img.naturalWidth, img.naturalHeight],
+                                rendered: [Math.round(r.width), Math.round(r.height)],
+                                upscale_ratio: Math.round(ratio * 100) / 100,
+                              });
+                            }
+                          }
                         }
                       }
+                      const svgTextLogos = [];
+                      for (const svg of document.querySelectorAll('header svg, nav svg')) {
+                        const style = getComputedStyle(svg);
+                        if (style.display === 'none' || style.visibility === 'hidden') continue;
+                        const textNodes = [...svg.querySelectorAll('text')];
+                        const txt = textNodes.map(t => (t.textContent || '').trim()).filter(Boolean).join(' ');
+                        if (txt.length >= 3) {
+                          svgTextLogos.push({ text: txt.slice(0, 40) });
+                        }
+                      }
+                      const emojiRe = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u25B6\u2605\u2606]/u;
+                      const emojiCtrls = [];
+                      for (const el of document.querySelectorAll('header a, header button, nav a, nav button, .action-bar button, .toolbar button')) {
+                        const r = el.getBoundingClientRect();
+                        if (r.width <= 1 || r.height <= 1) continue;
+                        const t = (el.innerText || '').trim();
+                        if (t && t.length <= 24 && emojiRe.test(t)) {
+                          emojiCtrls.push(t);
+                        }
+                      }
+                      const mediaSelects = document.querySelectorAll('[class*="player"] select, [class*="video-stage"] select, [class*="danmaku"] select').length;
                       const overflowPx = Math.max(0, Math.round(document.documentElement.scrollWidth - window.innerWidth));
                       const selector = 'a[href],button,input:not([type=hidden]),select,textarea,[role=button]';
                       let visibleControls = 0;
@@ -748,6 +822,10 @@ def run_browser_preflight(
                         text_len: visibleText.length,
                         scan_text: (visibleText + '\n' + placeholders.join('\n')).slice(0, 80000),
                         broken_imgs: brokenImgs.slice(0, 20),
+                        upscaled_imgs: upscaled.slice(0, 10),
+                        svg_text_logos: svgTextLogos.slice(0, 5),
+                        emoji_controls: [...new Set(emojiCtrls)].slice(0, 15),
+                        media_selects: mediaSelects,
                         overflow_px: overflowPx,
                         visible_controls: visibleControls,
                         internal_links: [...new Set(links)].slice(0, 60),
@@ -757,6 +835,17 @@ def run_browser_preflight(
                 leaked_terms = _find_meta_copy_leaks(metrics.get("scan_text", ""), source_corpus_lower)
                 if leaked_terms:
                     meta_copy_leaks.append({"route": path, "matches": leaked_terms})
+                for u_img in metrics.get("upscaled_imgs") or []:
+                    entry = {"route": path, **u_img}
+                    upscaled_images.append(entry)
+                    if u_img["rendered"][0] >= 400 and u_img["upscale_ratio"] > 3.0:
+                        severe_upscaled_images.append(entry)
+                for logo in metrics.get("svg_text_logos") or []:
+                    synthetic_svg_text_logos.append({"route": path, **logo})
+                if metrics.get("emoji_controls"):
+                    emoji_icon_controls.append({"route": path, "samples": metrics["emoji_controls"]})
+                if metrics.get("media_selects", 0) > 0:
+                    native_selects_in_media.append({"route": path, "count": int(metrics["media_selects"])})
                 return {
                     "route": path,
                     "status": resp.status if resp else 0,
@@ -855,6 +944,21 @@ def run_browser_preflight(
             critical_failures.append(msg)
         if meta_copy_leaks:
             failures.append(f"meta_copy_leaks: {len(meta_copy_leaks)} route(s)")
+        if severe_upscaled_images:
+            failures.append(f"severe_upscaled_images: {len(severe_upscaled_images)} hero/player image(s)")
+
+        visual_hygiene = {
+            "status": (
+                "failed"
+                if severe_upscaled_images
+                else ("warning" if (upscaled_images or synthetic_svg_text_logos or emoji_icon_controls or native_selects_in_media) else "passed")
+            ),
+            "upscaled_images": upscaled_images[:15],
+            "severe_upscaled_images": severe_upscaled_images[:10],
+            "synthetic_svg_text_logos": synthetic_svg_text_logos[:10],
+            "emoji_icon_controls": emoji_icon_controls[:10],
+            "native_selects_in_media": native_selects_in_media[:10],
+        }
 
         report: dict[str, Any] = {
             "schema_version": 2,
@@ -873,6 +977,7 @@ def run_browser_preflight(
             "max_overflow_px": max_overflow_px,
             "max_responsive_overflow_px": max_responsive_overflow_px,
             "meta_copy_leaks": meta_copy_leaks[:20],
+            "visual_hygiene": visual_hygiene,
             "mutation_probe": mutation_probe,
             "failures": failures,
             "critical_failures": critical_failures,

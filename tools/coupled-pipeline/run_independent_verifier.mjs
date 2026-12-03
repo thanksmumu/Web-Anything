@@ -173,7 +173,7 @@ Source and candidate browser boundary:
   ${workerClient}
 - Open the official source with \`--kind source\` and local application URLs with
   \`--kind candidate\`. Use snapshot, ask, click/hover/fill/press/select/check, scroll, back/reload,
-  screenshot, capture, logs, and close; run the client or subcommand --help when needed.
+  tabs, switch-tab, close-tab, screenshot, capture, logs, and close; run the client or subcommand --help when needed.
 - If evidence is ambiguous or a required state is missing, ask the worker a concrete question and
   use its persisted live-page evidence pack. Repeat after state changes; never infer a pass from
   an absent observation.
@@ -207,11 +207,14 @@ The controller has already run deterministic local preflight checks and written:
    DB sentinel grounding, local static asset HTTP 200 checks, external resource-leak scanning, and
    internal route smoke checks),
 2. preflight-browser.json (Chromium 1440x1000 + 1280x800 audit covering JS console/page errors,
-   dynamic external requests, broken <img> naturalWidth===0, desktop/responsive overflow, and live
-   stateful write -> reload persistence -> USE -> /_reset probing), and
+   dynamic external requests, broken <img> naturalWidth===0, desktop/responsive overflow,
+   visual_hygiene [severe upscaled blurry hero/player images, synthetic <svg><text> header logos,
+   emoji icon controls, raw native <select> inside media players], and live stateful write ->
+   reload persistence -> USE -> /_reset probing), and
 3. when frozen source captures exist under evidence/, preflight-diff.json + annotated side-by-side
    preflight-diff-*.png images (global SSIM, Top-K mismatch red bounding boxes, Text F1 missing
-   tokens, visible control count delta, and captured official asset utilization).
+   tokens, visible control count delta, subpage_coverage [uncaptured candidate nav route families
+   lacking source evidence], and captured official asset + inline *.svgs.json utilization).
 Read preflight-reset.json, preflight-browser.json, and preflight-diff.json FIRST: jump straight to
 recorded failures, worst-diff visual zones, and missing tokens/assets instead of burning your budget
 re-checking static assets or eyeballing whole pages blindly so you finish writing complete
@@ -231,10 +234,13 @@ Strict source-comparison policy:
   It does not excuse missing or substituted branding, logos, icons, images, layout, typography, spacing,
   responsive behavior, controls, navigation states, validation, loading/empty/error states, or workflow
   depth that the source evidence supports.
-- Treat placeholder text or glyph logos, generic approximations, unused captured official assets,
-  simplified route shells, excessive blank space, clipping, overflow, materially different density,
-  and source controls collapsed into generic local controls as fidelity failures. A prominent disclaimer
-  cannot compensate for these gaps.
+- Treat placeholder text or glyph logos, synthetic <svg><text> wordmarks, emoji icon substitutes,
+  severely upscaled blurry hero/player images (visual_hygiene.severe_upscaled_images), generic
+  approximations, unused captured official assets or inline *.svgs.json icons, simplified/uncaptured
+  subpage shells (subpage_coverage.uncaptured_nav_families -> routing_action="evidence_gap"),
+  excessive blank space, clipping, overflow, materially different density, and source controls
+  collapsed into generic local controls (such as raw native <select> inside dark media players) as
+  fidelity failures. A prominent disclaimer cannot compensate for these gaps.
 - Treat invented visible authentication UX as a fidelity failure. The candidate may use deterministic
   local account state internally, but its login boundary and signed-in presentation must match persisted
   source evidence. Do not pass a custom SIM-USER identity field, a fake credential form, a demo-login

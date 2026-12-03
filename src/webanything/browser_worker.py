@@ -1334,6 +1334,112 @@ class BrowserWorker:
             url=url, data=data, content_type=content_type, directory=directory, source="http_fallback"
         )
 
+    def _extract_inline_svgs(self, session: BrowserSession, *, max_svgs: int = 120) -> list[dict[str, Any]]:
+        """Extract deduplicated, standalone official inline <svg> logos & UI icons from live DOM."""
+        raw_items = session.page.evaluate(
+            r"""({maxSvgs}) => {
+              const out = [];
+              const nodes = document.querySelectorAll('svg');
+              const classifyZone = (el) => {
+                if (el.closest('header, [class*="header"], [class*="topbar"], [id*="header"]')) return 'header';
+                if (el.closest('nav, [role="navigation"]')) return 'nav';
+                if (el.closest('[class*="player"], [class*="video-stage"], video')) return 'player';
+                if (el.closest('[class*="toolbar"], [class*="action-bar"], [role="toolbar"]')) return 'toolbar';
+                if (el.closest('footer, [class*="footer"]')) return 'footer';
+                if (el.closest('article, [class*="card"]')) return 'card';
+                return 'main';
+              };
+              const resolveSvgMarkup = (svg) => {
+                const clone = svg.cloneNode(true);
+                // Resolve local <use href="#symId"> into standalone vector markup when possible
+                const uses = [...clone.querySelectorAll('use')];
+                for (const u of uses) {
+                  const ref = u.getAttribute('href') || u.getAttribute('xlink:href') || '';
+                  if (ref.startsWith('#') && ref.length > 1) {
+                    const sym = document.getElementById(ref.slice(1));
+                    if (sym) {
+                      if (!clone.getAttribute('viewBox') && sym.getAttribute('viewBox')) {
+                        clone.setAttribute('viewBox', sym.getAttribute('viewBox'));
+                      }
+                      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                      g.innerHTML = sym.innerHTML;
+                      u.replaceWith(g);
+                    }
+                  }
+                }
+                return clone.outerHTML || '';
+              };
+              for (const svg of nodes) {
+                const style = getComputedStyle(svg);
+                if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity || '1') <= 0.01) {
+                  continue;
+                }
+                const rect = svg.getBoundingClientRect();
+                if (rect.width < 8 || rect.height < 8 || rect.width > 600 || rect.height > 400) continue;
+                if (!svg.querySelector('path,circle,rect,polygon,polyline,line,ellipse,use')) continue;
+                const markup = resolveSvgMarkup(svg);
+                if (!markup || markup.length > 24000) continue;
+                const host = svg.closest('a,button,[role="button"],li,div') || svg.parentElement;
+                const label = String(
+                  svg.getAttribute('aria-label')
+                  || host?.getAttribute?.('aria-label')
+                  || host?.getAttribute?.('title')
+                  || host?.innerText
+                  || ''
+                ).replace(/\s+/g, ' ').trim().slice(0, 60);
+                const cls = typeof svg.className === 'string' ? svg.className : (svg.getAttribute('class') || '');
+                out.push({
+                  zone: classifyZone(svg),
+                  label,
+                  class_hint: cls.slice(0, 80),
+                  viewBox: svg.getAttribute('viewBox') || '',
+                  width: Math.round(rect.width),
+                  height: Math.round(rect.height),
+                  svg: markup,
+                });
+                if (out.length >= maxSvgs * 4) break;
+              }
+              return out;
+            }""",
+            {"maxSvgs": max_svgs},
+        )
+        deduped: dict[str, dict[str, Any]] = {}
+        for item in raw_items or []:
+            raw_svg = str(item.get("svg") or "")
+            cleaned = re.sub(r"<!--.*?-->", "", raw_svg, flags=re.S)
+            cleaned = re.sub(r'\s+data-webanything-[a-z0-9-]+="[^"]*"', "", cleaned)
+            cleaned = re.sub(r'\s+data-v-[a-z0-9-]+="[^"]*"', "", cleaned)
+            cleaned = re.sub(r'\s+data-pointer="[^"]*"', "", cleaned)
+            cleaned = re.sub(r'\s+(?:t|p-id)="\d+"', "", cleaned)
+            cleaned = re.sub(r'\s+xmlns:xlink="[^"]*"', "", cleaned)
+            cleaned = re.sub(r"\s+", " ", cleaned).strip()
+            if not cleaned:
+                continue
+            digest = hashlib.sha256(cleaned.encode("utf-8")).hexdigest()[:20]
+            if digest in deduped:
+                deduped[digest]["occurrence_count"] += 1
+                continue
+            if len(deduped) >= max_svgs:
+                break
+            path_sig_matches = re.findall(r'd="([^"]{8,48})', cleaned)
+            deduped[digest] = {
+                "id": digest,
+                "zone": item.get("zone") or "main",
+                "label": _sanitize_text(item.get("label") or "", limit=60),
+                "class_hint": _sanitize_text(item.get("class_hint") or "", limit=80),
+                "viewBox": str(item.get("viewBox") or ""),
+                "width": int(item.get("width") or 0),
+                "height": int(item.get("height") or 0),
+                "occurrence_count": 1,
+                "path_prefixes": path_sig_matches[:4],
+                "svg": cleaned,
+            }
+        zone_rank = {"header": 0, "nav": 1, "toolbar": 2, "player": 3, "card": 4, "main": 5, "footer": 6}
+        return sorted(
+            deduped.values(),
+            key=lambda x: (zone_rank.get(x["zone"], 9), -x["occurrence_count"], -x["width"]),
+        )
+
     def capture(
         self,
         session_id: str,
@@ -1411,12 +1517,24 @@ class BrowserWorker:
         asset_fallback_fetches = sum(1 for item in assets if item.get("capture_source") == "http_fallback")
         snapshot_path = route_dir / f"{route_id}.json"
         bundle_path = route_dir / f"{route_id}.assets.json"
+        svg_bundle_path = route_dir / f"{route_id}.svgs.json"
         xhr_path = route_dir / f"{route_id}.xhr.json"
         xhr_summary_path = route_dir / f"{route_id}.xhr-summary.json"
         xhr_entries = list(session.cached_xhr)
         xhr_summary = _summarize_xhr_entities(xhr_entries)
+        inline_svgs = self._extract_inline_svgs(session)
         _atomic_json(snapshot_path, snapshot)
         _atomic_json(bundle_path, {"schema_version": 1, "assets": assets})
+        _atomic_json(
+            svg_bundle_path,
+            {
+                "schema_version": 1,
+                "source_url": captured_source_url,
+                "canonical_local_route": mapped_local_route,
+                "svg_count": len(inline_svgs),
+                "svgs": inline_svgs,
+            },
+        )
         _atomic_json(xhr_path, {"schema_version": 1, "source_url": captured_source_url, "responses": xhr_entries})
         _atomic_json(xhr_summary_path, xhr_summary)
         self._log_access(
@@ -1427,6 +1545,7 @@ class BrowserWorker:
             session_id=session_id,
             route_id=route_id,
             asset_count=len(assets),
+            inline_svg_count=len(inline_svgs),
             asset_cache_hits=asset_cache_hits,
             asset_fallback_fetches=asset_fallback_fetches,
             xhr_count=len(xhr_entries),
@@ -1445,9 +1564,11 @@ class BrowserWorker:
             "snapshot_path": str(snapshot_path),
             "screenshot_path": str(screenshot_path),
             "asset_bundle_path": str(bundle_path),
+            "svg_bundle_path": str(svg_bundle_path),
             "xhr_bundle_path": str(xhr_path),
             "xhr_summary_path": str(xhr_summary_path),
             "asset_count": len(assets),
+            "inline_svg_count": len(inline_svgs),
             "asset_cache_hits": asset_cache_hits,
             "asset_fallback_fetches": asset_fallback_fetches,
             "xhr_count": len(xhr_entries),

@@ -297,7 +297,7 @@ def _discover_source_captures(evidence_dir: Path) -> list[dict[str, Any]]:
     # Pattern 1: authorized-browser-export/routes/<stem>.json + <stem>.source-visible.png
     for json_path in sorted(evidence_dir.rglob("*.json")):
         name = json_path.name
-        if name.endswith((".assets.json", ".xhr.json", ".xhr-summary.json")):
+        if name.endswith((".assets.json", ".xhr.json", ".xhr-summary.json", ".svgs.json")):
             continue
         if "questions" in json_path.parts:
             continue
@@ -334,6 +334,7 @@ def _discover_source_captures(evidence_dir: Path) -> list[dict[str, Any]]:
         seen_paths.add(route_path)
 
         assets_json = json_path.with_name(f"{stem}.assets.json")
+        svgs_json = json_path.with_name(f"{stem}.svgs.json")
         assets_dir = json_path.parent.parent / "assets" / stem
         captures.append(
             {
@@ -343,6 +344,7 @@ def _discover_source_captures(evidence_dir: Path) -> list[dict[str, Any]]:
                 "json_path": json_path,
                 "png_path": png_path,
                 "assets_json": assets_json if assets_json.is_file() else None,
+                "svgs_json": svgs_json if svgs_json.is_file() else None,
                 "assets_dir": assets_dir if assets_dir.is_dir() else None,
             }
         )
@@ -352,8 +354,86 @@ def _discover_source_captures(evidence_dir: Path) -> list[dict[str, Any]]:
     return captures
 
 
+def _discover_auth_gated_routes(evidence_dir: Path | None) -> list[str]:
+    """List source captures explicitly marked as auth_redirect_detected."""
+    if evidence_dir is None or not evidence_dir.exists():
+        return []
+    gated: list[str] = []
+    for json_path in sorted(evidence_dir.rglob("*.json")):
+        if json_path.name.endswith((".assets.json", ".xhr.json", ".xhr-summary.json", ".svgs.json")):
+            continue
+        if "questions" in json_path.parts:
+            continue
+        try:
+            payload = json.loads(json_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(payload, dict) and payload.get("auth_redirect_detected"):
+            route = payload.get("canonical_local_route") or payload.get("source_url") or json_path.stem
+            gated.append(str(route))
+    return sorted(set(gated))
+
+
+def _route_family(path: str) -> str:
+    clean = urlsplit(path).path.strip("/")
+    if not clean:
+        return "/"
+    return "/" + clean.split("/", 1)[0]
+
+
+def _audit_inline_svgs(candidate_root: Path, captures: list[dict[str, Any]]) -> dict[str, Any]:
+    """Check whether official inline SVGs captured in *.svgs.json were reused in candidate templates/static."""
+    captured_svgs: dict[str, list[str]] = {}
+    for cap in captures:
+        sj = cap.get("svgs_json")
+        if not sj or not Path(sj).is_file():
+            continue
+        try:
+            data = json.loads(Path(sj).read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for item in data.get("svgs") or []:
+            svg_id = str(item.get("id") or "")
+            prefixes = [str(p) for p in (item.get("path_prefixes") or []) if len(str(p)) >= 8]
+            if svg_id and prefixes:
+                captured_svgs.setdefault(svg_id, prefixes)
+
+    total = len(captured_svgs)
+    if total == 0:
+        return {
+            "status": "not_applicable",
+            "captured_inline_svgs": 0,
+            "reused_inline_svgs": 0,
+            "utilization_ratio": None,
+        }
+
+    cand_corpus_parts: list[str] = []
+    for sub in ("templates", "static"):
+        d = candidate_root / sub
+        if d.is_dir():
+            for p in d.rglob("*"):
+                if p.is_file() and p.suffix.lower() in {".html", ".jinja", ".jinja2", ".svg", ".js"}:
+                    try:
+                        cand_corpus_parts.append(p.read_text(encoding="utf-8", errors="ignore"))
+                    except Exception:
+                        pass
+    cand_corpus = "\n".join(cand_corpus_parts)
+
+    reused = 0
+    for prefixes in captured_svgs.values():
+        if any(pref in cand_corpus for pref in prefixes):
+            reused += 1
+    ratio = round(reused / total, 4)
+    return {
+        "status": "warning" if (total >= 5 and reused == 0) else "passed",
+        "captured_inline_svgs": total,
+        "reused_inline_svgs": reused,
+        "utilization_ratio": ratio,
+    }
+
+
 def _audit_asset_utilization(candidate_root: Path, captures: list[dict[str, Any]]) -> dict[str, Any]:
-    """Check how many captured official visual assets (img/svg/font) were actually used in candidate/static/."""
+    """Check how many captured official visual assets (img/svg/font + inline SVGs) were actually used."""
     cand_hashes: set[str] = set()
     cand_names: set[str] = set()
     static_dir = candidate_root / "static"
@@ -376,9 +456,17 @@ def _audit_asset_utilization(candidate_root: Path, captures: list[dict[str, Any]
                     h = hashlib.sha256(p.read_bytes()).hexdigest()
                     captured_files.setdefault(h, p)
 
+    inline_svg_audit = _audit_inline_svgs(candidate_root, captures)
     total = len(captured_files)
     if total == 0:
-        return {"status": "not_applicable", "captured_assets": 0, "reused_assets": 0, "utilization_ratio": None, "unused_sample": []}
+        return {
+            "status": inline_svg_audit["status"],
+            "captured_assets": 0,
+            "reused_assets": 0,
+            "utilization_ratio": None,
+            "unused_sample": [],
+            "inline_svgs": inline_svg_audit,
+        }
 
     reused = 0
     unused_sample: list[str] = []
@@ -388,12 +476,14 @@ def _audit_asset_utilization(candidate_root: Path, captures: list[dict[str, Any]
         elif len(unused_sample) < 12:
             unused_sample.append(p.name)
     ratio = round(reused / total, 4)
+    file_warn = total >= 4 and ratio < 0.25
     return {
-        "status": "warning" if (total >= 4 and ratio < 0.25) else "passed",
+        "status": "warning" if (file_warn or inline_svg_audit["status"] == "warning") else "passed",
         "captured_assets": total,
         "reused_assets": reused,
         "utilization_ratio": ratio,
         "unused_sample": unused_sample,
+        "inline_svgs": inline_svg_audit,
     }
 
 
@@ -410,6 +500,9 @@ def _is_loopback(hostname: str | None) -> bool:
 
 
 def _load_flask_app(candidate_root: Path) -> Any:
+    for py_file in candidate_root.glob("*.py"):
+        if py_file.stem not in {"app", "__init__"}:
+            sys.modules.pop(py_file.stem, None)
     sys.path.insert(0, str(candidate_root))
     spec = importlib.util.spec_from_file_location("_webanything_visual_diff_app", candidate_root / "app.py")
     module = importlib.util.module_from_spec(spec)
@@ -490,6 +583,18 @@ def run_visual_diff_preflight(
         server_thread = threading.Thread(target=server.serve_forever, daemon=True)
         server_thread.start()
 
+        if evidence_dir is not None:
+            auth_gated_routes = _discover_auth_gated_routes(evidence_dir)
+        else:
+            auth_gated_routes = []
+        subpage_coverage: dict[str, Any] = {
+            "status": "not_applicable",
+            "candidate_nav_families": [],
+            "captured_route_families": sorted({_route_family(c["route"]) for c in captures}),
+            "auth_gated_source_routes": auth_gated_routes,
+            "uncaptured_nav_families": [],
+        }
+
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             context = browser.new_context(viewport={"width": width, "height": height}, service_workers="block")
@@ -503,6 +608,40 @@ def run_visual_diff_preflight(
                     route_obj.abort("blockedbyclient")
 
             page.route("**/*", on_route)
+
+            # Audit primary nav subpage visual coverage when comparing against an evidence directory
+            if evidence_dir is not None:
+                try:
+                    page.goto(base_url + "/", wait_until="domcontentloaded", timeout=10_000)
+                    nav_paths = page.evaluate(
+                        r"""() => {
+                          const out = [];
+                          for (const a of document.querySelectorAll('header a[href], nav a[href]')) {
+                            const raw = (a.getAttribute('href') || '').trim();
+                            if (!raw || raw.startsWith('#') || raw.startsWith('javascript:') || raw.startsWith('mailto:')) continue;
+                            try {
+                              const u = new URL(raw, location.href);
+                              if (u.origin === location.origin) out.push(u.pathname);
+                            } catch (_) {}
+                          }
+                          return [...new Set(out)];
+                        }"""
+                    )
+                    nav_fams = sorted(
+                        {
+                            _route_family(p_item)
+                            for p_item in (nav_paths or [])
+                            if _route_family(p_item) not in {"/", "/_reset", "/api", "/static"}
+                        }
+                    )
+                    captured_fams = set(subpage_coverage["captured_route_families"])
+                    gated_fams = {_route_family(r) for r in auth_gated_routes}
+                    uncaptured = [f for f in nav_fams if f not in captured_fams and f not in gated_fams]
+                    subpage_coverage["candidate_nav_families"] = nav_fams
+                    subpage_coverage["uncaptured_nav_families"] = uncaptured
+                    subpage_coverage["status"] = "warning" if uncaptured else "passed"
+                except Exception:
+                    pass
 
             for idx, cap in enumerate(captures, 1):
                 src_png: Path = cap["png_path"]
@@ -675,18 +814,50 @@ def run_visual_diff_preflight(
                 app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
 
         if asset_util.get("status") == "warning":
+            inline_info = asset_util.get("inline_svgs") or {}
+            if inline_info.get("status") == "warning":
+                repair_candidates.append(
+                    {
+                        "id": "VD-inline-svgs-unused",
+                        "gate": "asset_utilization",
+                        "severity": "major",
+                        "routing_action": "local_repair",
+                        "route": "/",
+                        "expected": "Reuse captured official inline <svg> logos/icons from *.svgs.json instead of emojis or hand-drawn placeholders",
+                        "observed": (
+                            f"0/{inline_info['captured_inline_svgs']} captured official inline SVGs "
+                            "were reused in candidate templates"
+                        ),
+                        "evidence_paths": ["preflight-diff.json"],
+                    }
+                )
+            if asset_util.get("captured_assets", 0) >= 4 and (asset_util.get("utilization_ratio") or 0) < 0.25:
+                repair_candidates.append(
+                    {
+                        "id": "VD-assets-unused",
+                        "gate": "asset_utilization",
+                        "severity": "major",
+                        "routing_action": "local_repair",
+                        "route": "/",
+                        "expected": "Candidate uses captured official visual assets instead of placeholders",
+                        "observed": (
+                            f"Only {asset_util['reused_assets']}/{asset_util['captured_assets']} "
+                            f"({asset_util['utilization_ratio']:.0%}) captured visual assets appear in static/"
+                        ),
+                        "evidence_paths": ["preflight-diff.json"],
+                    }
+                )
+        if subpage_coverage.get("status") == "warning":
+            uncap = subpage_coverage["uncaptured_nav_families"]
             repair_candidates.append(
                 {
-                    "id": "VD-assets-unused",
-                    "gate": "asset_utilization",
+                    "id": "VD-subpage-coverage",
+                    "gate": "subpage_visual_coverage",
                     "severity": "major",
-                    "routing_action": "local_repair",
-                    "route": "/",
-                    "expected": "Candidate uses captured official visual assets instead of placeholders",
-                    "observed": (
-                        f"Only {asset_util['reused_assets']}/{asset_util['captured_assets']} "
-                        f"({asset_util['utilization_ratio']:.0%}) captured visual assets appear in static/"
-                    ),
+                    "routing_action": "evidence_gap",
+                    "route": uncap[0],
+                    "expected": "Every public primary-navigation subpage family is backed by a live source capture before template construction",
+                    "observed": f"Uncaptured candidate nav subpage families lacking source screenshots: {uncap[:10]}",
                     "evidence_paths": ["preflight-diff.json"],
                 }
             )
@@ -705,6 +876,7 @@ def run_visual_diff_preflight(
             "mean_ssim": mean_ssim,
             "mean_text_f1": mean_f1,
             "routes": route_diffs,
+            "subpage_coverage": subpage_coverage,
             "asset_utilization": asset_util,
             "repair_candidates": repair_candidates,
         }
@@ -726,7 +898,7 @@ def main() -> int:
     parser.add_argument("--route", type=str, default="/")
     parser.add_argument("--width", type=int, default=1440)
     parser.add_argument("--height", type=int, default=1000)
-    parser.add_argument("--max-routes", type=int, default=4)
+    parser.add_argument("--max-routes", type=int, default=8)
     args = parser.parse_args()
 
     root = args.candidate_root.resolve()

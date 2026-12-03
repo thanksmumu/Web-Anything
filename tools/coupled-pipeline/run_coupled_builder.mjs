@@ -211,12 +211,31 @@ Required coupled loop:
 ${browserStep}
 ${exploration}
 3. Persist bounded source evidence: final URLs, DOM snapshots, computed geometry/style summaries,
-   screenshots, captured structured XHR/Fetch JSON (\`*.xhr.json\` and compact \`*.xhr-summary.json\`),
+   screenshots, captured official inline SVG icons/logos (\`*.svgs.json\`, deduplicated with local
+   \`<symbol>\` inlining), captured structured XHR/Fetch JSON (\`*.xhr.json\` and compact \`*.xhr-summary.json\`),
    and successfully fetched official CSS/fonts/images/media with provenance and hash (cached directly
    from browser responses when available).
-4. Build a local Flask + SQLite site using captured DOM/CSS/assets as the visual base and captured
+   - SUBPAGE EVIDENCE-BEFORE-TEMPLATE RULE: Do NOT polish only the homepage and one detail page while
+     improvising generic card layouts for the remaining top-nav/sub-nav routes (search, rankings/popular,
+     profiles/spaces, feeds, categories). Capture a live source screenshot + \`*.svgs.json\` + assets for
+     every public primary-navigation route family (following \`target="_blank"\` and sibling subdomains via
+     \`tabs\` / \`switch-tab\`) BEFORE authoring its template. If a sub-app redirects to login
+     (\`auth_redirect_detected: true\`), record that boundary explicitly instead of overwriting evidence
+     with a login wall.
+4. Build a local Flask + SQLite site using captured DOM/CSS/assets/\`*.svgs.json\` as the visual base and captured
    structured data (\`*.xhr-summary.json\` / \`*.xhr.json\` + DOM items) to seed real SQLite tables in
    \`instance_seed/seed.db\` / \`instance/app.db\`.
+   - OFFICIAL INLINE SVG & LOGO RULE: Always reuse extracted official vector wordmarks and UI icons from
+     \`*.svgs.json\` (and official banner/logo images from \`*.assets.json\`) in a shared icon macro partial
+     (e.g. \`templates/_icons.html\`). NEVER substitute pictograph emojis (\`▶\`, \`🔥\`, \`★\`, \`👍\`) or
+     synthetic \`<svg><text>BrandName</text></svg>\` wordmarks when official icons/logos were captured.
+   - MEDIA CLARITY & CUSTOM CONTROLS RULE: Never stretch low-resolution sprites/thumbnails onto large hero
+     or player stages (\`renderedWidth / naturalWidth\` must stay crisp, <= 2.2x); for video/media detail
+     pages, render the crisp HD cover poster initially at \`t=0\` and transition seamlessly into sampled
+     5–10s keyframes on playback/scrubbing. Inside custom dark overlay media players or toolbars, build
+     custom sleek progress tracks and floating menus instead of raw native browser \`<select>\` dropdowns
+     or unstyled default range sliders. Match source visual craft (e.g., per-slide color-matched carousel
+     gradients, distinct sub-app headers/backgrounds, and compact collapsible descriptions).
    - For a new empty candidate, you may bootstrap a clean preflight-passing skeleton in 1 command:
      \`python3 -B ${JSON.stringify(path.join(args.workspace, "scripts", "scaffold_site.py"))} ${JSON.stringify(siteRoot)} --site-id ${JSON.stringify(args.siteId)} [--from-xhr-bundle <route.xhr.json>]\`
      then replace templates/CSS/routes with the source-grounded UI while keeping \`db.py\` reset hygiene.
@@ -252,7 +271,8 @@ ${exploration}
    observed logo/icon/image, an unused captured official asset, materially different geometry/density,
    clipping, overflow, or a simplified shell is a failed self-check, not an acceptable simulation.
    Backend fixtures may be fictional, but source-visible presentation and interaction depth must remain
-   source-grounded. Compare source and candidate side by side at 1920x992 before reporting a local pass.
+   source-grounded. Compare source and candidate side by side at 1440x1000 (and 1280x800 compact check)
+   across homepage, detail, AND captured primary subpages before reporting a local pass.
    Keep safety/legal disclosure concise and non-obstructive: use at most one subtle environment badge
    or footer disclosure plus repository documentation. Do not repeat simulation warnings in headers,
    forms, cards, dialogs, and workflow steps, and do not let disclosure text alter source geometry,
