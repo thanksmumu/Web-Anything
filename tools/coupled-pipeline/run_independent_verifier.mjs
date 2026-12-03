@@ -236,8 +236,7 @@ Strict source-comparison policy:
   depth that the source evidence supports.
 - Treat placeholder text or glyph logos, synthetic <svg><text> wordmarks, emoji icon substitutes,
   severely upscaled blurry hero/player images (visual_hygiene.severe_upscaled_images), generic
-  approximations, unused captured official assets or inline *.svgs.json icons, simplified/uncaptured
-  subpage shells (subpage_coverage.uncaptured_nav_families -> routing_action="evidence_gap"),
+  approximations, unused captured official assets or inline *.svgs.json icons, ${taskRequest ? "simplified task-route shells," : "simplified/uncaptured subpage shells (subpage_coverage.uncaptured_nav_families -> routing_action=\"evidence_gap\"),"}
   excessive blank space, clipping, overflow, materially different density, and source controls
   collapsed into generic local controls (such as raw native <select> inside dark media players) as
   fidelity failures. A prominent disclaimer cannot compensate for these gaps.
@@ -468,11 +467,13 @@ async function main() {
   // Best-effort deterministic Visual + DOM + Asset Diff packet (~3-4s) when source captures exist.
   if (process.env.WEBANYTHING_PREFLIGHT_DIFF !== "0" && existsSync(evidenceDir)) {
     try {
-      await promisify(execFile)(preflightPython, ["-B",
+      const diffArgs = ["-B",
         fileURLToPath(new URL("./preflight_visual_diff.py", import.meta.url)),
         candidateRoot,
         path.join(args.output, "preflight-diff.json"),
-        "--evidence-dir", evidenceDir], {
+        "--evidence-dir", evidenceDir];
+      if (args.taskRequest) diffArgs.push("--jit-mode");
+      await promisify(execFile)(preflightPython, diffArgs, {
         timeout: 60_000, maxBuffer: 2 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
       });
     } catch {

@@ -212,6 +212,13 @@ def message(): return "<h1>Message</h1>"
     assert rc_by_id["VD-subpage-coverage"]["routing_action"] == "evidence_gap"
     assert rc_by_id["VD-inline-svgs-unused"]["routing_action"] == "local_repair"
 
+    # In JIT task-focused mode, unrelated nav subpage coverage is skipped while inline SVG reuse stays active
+    jit_report = pvd.run_visual_diff_preflight(site, ev, tmp_path / "diff_out_jit", jit_mode=True)
+    assert jit_report["subpage_coverage"]["status"] == "skipped_jit_mode"
+    jit_rc_ids = {r["id"] for r in jit_report["repair_candidates"]}
+    assert "VD-subpage-coverage" not in jit_rc_ids
+    assert "VD-inline-svgs-unused" in jit_rc_ids
+
 
 def test_bilibili_site_passes_strict_visual_hygiene_gate() -> None:
     bili_root = ROOT / "sites" / "bilibili"

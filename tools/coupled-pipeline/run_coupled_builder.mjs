@@ -215,13 +215,15 @@ ${exploration}
    \`<symbol>\` inlining), captured structured XHR/Fetch JSON (\`*.xhr.json\` and compact \`*.xhr-summary.json\`),
    and successfully fetched official CSS/fonts/images/media with provenance and hash (cached directly
    from browser responses when available).
-   - SUBPAGE EVIDENCE-BEFORE-TEMPLATE RULE: Do NOT polish only the homepage and one detail page while
-     improvising generic card layouts for the remaining top-nav/sub-nav routes (search, rankings/popular,
-     profiles/spaces, feeds, categories). Capture a live source screenshot + \`*.svgs.json\` + assets for
-     every public primary-navigation route family (following \`target="_blank"\` and sibling subdomains via
-     \`tabs\` / \`switch-tab\`) BEFORE authoring its template. If a sub-app redirects to login
-     (\`auth_redirect_detected: true\`), record that boundary explicitly instead of overwriting evidence
-     with a login wall.
+   ${taskGrounded ? `- JIT TASK-PATH EVIDENCE RULE: Capture a live source screenshot + \`*.svgs.json\` + assets for every
+     route/subpage actually touched along the user task path (following \`target="_blank"\` and sibling
+     subdomains via \`tabs\` / \`switch-tab\`). Do NOT crawl unrelated navigation tabs outside the task path.` : `- FULL-MODE SUBPAGE EVIDENCE-BEFORE-TEMPLATE RULE: Do NOT polish only the homepage and one detail
+     page while improvising generic card layouts for the remaining top-nav/sub-nav routes (search,
+     rankings/popular, profiles/spaces, feeds, categories). Capture a live source screenshot +
+     \`*.svgs.json\` + assets for every public primary-navigation route family (following \`target="_blank"\`
+     and sibling subdomains via \`tabs\` / \`switch-tab\`) BEFORE authoring its template. If a sub-app
+     redirects to login (\`auth_redirect_detected: true\`), record that boundary explicitly instead of
+     overwriting evidence with a login wall.`}
 4. Build a local Flask + SQLite site using captured DOM/CSS/assets/\`*.svgs.json\` as the visual base and captured
    structured data (\`*.xhr-summary.json\` / \`*.xhr.json\` + DOM items) to seed real SQLite tables in
    \`instance_seed/seed.db\` / \`instance/app.db\`.

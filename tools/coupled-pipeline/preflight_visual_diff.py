@@ -524,6 +524,7 @@ def run_visual_diff_preflight(
     width: int = 1440,
     height: int = 1000,
     max_routes: int = 8,
+    jit_mode: bool = False,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 
@@ -609,8 +610,10 @@ def run_visual_diff_preflight(
 
             page.route("**/*", on_route)
 
-            # Audit primary nav subpage visual coverage when comparing against an evidence directory
-            if evidence_dir is not None:
+            # Audit primary nav subpage visual coverage in Full mode only (skip in JIT task-focused mode)
+            if evidence_dir is not None and jit_mode:
+                subpage_coverage["status"] = "skipped_jit_mode"
+            elif evidence_dir is not None:
                 try:
                     page.goto(base_url + "/", wait_until="domcontentloaded", timeout=10_000)
                     nav_paths = page.evaluate(
@@ -899,6 +902,7 @@ def main() -> int:
     parser.add_argument("--width", type=int, default=1440)
     parser.add_argument("--height", type=int, default=1000)
     parser.add_argument("--max-routes", type=int, default=8)
+    parser.add_argument("--jit-mode", action="store_true", help="Skip whole-site nav subpage coverage audit for task-focused JIT runs")
     args = parser.parse_args()
 
     root = args.candidate_root.resolve()
@@ -915,6 +919,7 @@ def main() -> int:
             width=args.width,
             height=args.height,
             max_routes=args.max_routes,
+            jit_mode=bool(args.jit_mode),
         )
     except Exception as exc:
         report = {"schema_version": 1, "status": "error", "error": f"{type(exc).__name__}: {exc}"}
