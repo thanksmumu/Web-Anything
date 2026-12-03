@@ -1,0 +1,1202 @@
+"""0-LLM Deterministic Web Breadth Pre-Scanner, Risk-Gate Classifier, and DSW AppGraph v2 Exporter.
+
+Brings the highest-leverage deterministic engineering patterns from Digital-Society-World's
+Stage 1 Explorer into WebAnything's Full mode without breaking the Coupled Explorer+Builder
+architecture or fast JIT mode:
+
+1. Step 0 Web Static Prior (entry-page nav route families, sibling subdomains, search forms,
+   CSS palette hints, and inline SVG inventory).
+2. Content-free DOM structure hashing (G2) + repeating-card folding + bounded sibling-family
+   throttling (`max_family_deep`) so large commercial sites never explode into duplicate pages.
+3. `sandbox_bold` Web risk-gate classification (`risk_gates.json`) — allows safe exploration
+   of cart/VIP/profile/editor views while intercepting irreversible upstream mutations.
+4. Resumable `checkpoint.json` + human `login-bridge` workflow (`--resume` automatically
+   re-probes previously auth-gated routes after login).
+5. 4-class Web coverage audit (`coverage_report.json`) + DSW Inspector Dashboard-compatible
+   `graph.json` (schema_version 2.0.0) so WebAnything captures can be inspected natively in
+   the DSW 6-Skill Workbench.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import time
+import urllib.parse
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Sequence
+
+from .browser_worker import (
+    BrowserWorker,
+    BrowserWorkerError,
+    canonical_local_route,
+    is_auth_redirect,
+    subdomain_info,
+    _same_site,
+)
+
+# Parameterized path segment detectors for content-free route-family normalization
+_BVID_RE = re.compile(r"^BV[0-9A-Za-z]{6,}$")
+_AVID_RE = re.compile(r"^(?:av|ep|ss|cv|au|md)\d+$", re.IGNORECASE)
+_UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.IGNORECASE)
+_HEX_SLUG_RE = re.compile(r"^[0-9a-f]{12,}$", re.IGNORECASE)
+_NUMERIC_RE = re.compile(r"^\d{2,}$")
+_MIXED_ID_RE = re.compile(r"^(?=.*[0-9])(?=.*[A-Za-z])[A-Za-z0-9_-]{12,}$")
+
+# `sandbox_bold` Web risk-gate rules: ONLY intercept final irreversible upstream mutations.
+_RISK_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "payment",
+        re.compile(
+            r"(立即支付|确认支付|去付款|提交订单|确认下单|立即开通并支付|确认充值|立即购买并支付"
+            r"|pay\s*now|confirm\s*payment|place\s*order|complete\s*purchase|submit\s*order)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "logout_or_delete",
+        re.compile(
+            r"(退出登录|注销账号|永久注销|删除账号|确认删除|清空全部|sign\s*out|log\s*out"
+            r"|delete\s*account|deactivate\s*account|confirm\s*delete)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "public_submit",
+        re.compile(
+            r"(发布动态|发表评论|发送弹幕|提交投稿|确认发布|立即发布|发送私信|提交评价"
+            r"|post\s*comment|publish\s*post|submit\s*post|send\s*message|submit\s*review)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "account_security",
+        re.compile(
+            r"(修改密码|重置密码|解绑手机|更换手机号|绑定银行卡|实名认证提交"
+            r"|change\s*password|unlink\s*phone|bind\s*card)",
+            re.IGNORECASE,
+        ),
+    ),
+)
+
+# Safe entry/browsing labels that must NEVER be false-flagged under `sandbox_bold`
+_SAFE_ENTRY_ALLOW_RE = re.compile(
+    r"(购物车|我的订单|大会员|会员中心|钱包|创作中心|消息|动态|收藏|历史|登录|注册|搜索|设置|评论"
+    r"|cart|orders|vip|wallet|creator|messages|favorites|history|login|sign\s*in|search|settings|comments)",
+    re.IGNORECASE,
+)
+
+_SKIP_LINK_SCHEMES = ("javascript:", "mailto:", "tel:", "data:", "blob:", "#")
+_STATIC_FILE_EXT_RE = re.compile(
+    r"\.(?:png|jpe?g|gif|webp|svg|ico|pdf|zip|tar|gz|apk|dmg|exe|mp4|mp3|m3u8|css|js|woff2?)(?:$|\?)",
+    re.IGNORECASE,
+)
+
+
+def _atomic_write_json(path: Path, payload: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f".{path.name}.tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+
+
+def _safe_route_id(local_route: str, existing: set[str]) -> str:
+    """Create a filesystem-safe, `BrowserWorker`-compatible route_id."""
+    path_only = (local_route or "/").split("?", 1)[0].strip("/")
+    if not path_only:
+        base = "home"
+    else:
+        slug = re.sub(r"[^A-Za-z0-9]+", "_", path_only).strip("_").lower()
+        base = (slug or "page")[:42]
+    if not re.match(r"^[A-Za-z0-9]", base):
+        base = f"p_{base}"
+    cand = base
+    seq = 2
+    while cand in existing:
+        suffix = f"_{seq}"
+        cand = f"{base[: max(1, 56 - len(suffix))]}{suffix}"
+        seq += 1
+    return cand
+
+
+def normalize_route_family(local_route: str) -> str:
+    """Collapse parameterized IDs and query values into a canonical route-family pattern.
+
+    Examples:
+      /video/BV1xx411c7mD          -> /video/{bvid}
+      /space/532741557/video       -> /space/{id}/video
+      /search?keyword=李白&page=2   -> /search?keyword={q}&page={q}
+      /v/popular/rank/all          -> /v/popular/rank/all
+    """
+    raw = str(local_route or "/").strip() or "/"
+    parsed = urllib.parse.urlsplit(raw)
+    path = parsed.path or "/"
+    segments = [seg for seg in path.split("/") if seg]
+    norm_segs: list[str] = []
+    for seg in segments:
+        if _BVID_RE.match(seg):
+            norm_segs.append("{bvid}")
+        elif _AVID_RE.match(seg):
+            norm_segs.append("{media_id}")
+        elif _UUID_RE.match(seg):
+            norm_segs.append("{uuid}")
+        elif _NUMERIC_RE.match(seg):
+            norm_segs.append("{id}")
+        elif _HEX_SLUG_RE.match(seg) or _MIXED_ID_RE.match(seg):
+            norm_segs.append("{slug}")
+        else:
+            norm_segs.append(seg.lower())
+    norm_path = "/" + "/".join(norm_segs) if norm_segs else "/"
+    if parsed.query:
+        keys = sorted({k for k, _ in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True) if k})
+        if keys:
+            query_sig = "&".join(f"{k}={{q}}" for k in keys[:4])
+            return f"{norm_path}?{query_sig}"
+    return norm_path
+
+
+def _infer_web_region(bbox: dict[str, Any] | None, *, viewport_w: int = 1440, viewport_h: int = 1000) -> str:
+    if not isinstance(bbox, dict):
+        return "content"
+    x = float(bbox.get("x") or 0.0)
+    y = float(bbox.get("y") or 0.0)
+    w = float(bbox.get("width") or 0.0)
+    h = float(bbox.get("height") or 0.0)
+    if viewport_h > 0 and (y + h) <= viewport_h * 0.14:
+        return "top_bar"
+    if viewport_h > 0 and y >= viewport_h * 0.88:
+        return "bottom_tab"
+    if viewport_w > 0 and viewport_h > 0 and x >= viewport_w * 0.84 and y >= viewport_h * 0.72 and w <= viewport_w * 0.14:
+        return "fab"
+    return "content"
+
+
+def _norm_bounds_from_bbox(
+    bbox: dict[str, Any] | None,
+    *,
+    viewport_w: int = 1440,
+    viewport_h: int = 1000,
+) -> tuple[list[int], list[float]]:
+    if not isinstance(bbox, dict):
+        return [0, 0, 0, 0], [0.0, 0.0, 0.0, 0.0]
+    x1 = max(0, int(round(float(bbox.get("x") or 0.0))))
+    y1 = max(0, int(round(float(bbox.get("y") or 0.0))))
+    w = max(0, int(round(float(bbox.get("width") or 0.0))))
+    h = max(0, int(round(float(bbox.get("height") or 0.0))))
+    x2 = x1 + w
+    y2 = y1 + h
+    vw = max(1, viewport_w)
+    vh = max(1, viewport_h)
+    norm = [
+        round(max(0.0, min(1.0, x1 / vw)), 4),
+        round(max(0.0, min(1.0, y1 / vh)), 4),
+        round(max(0.0, min(1.0, x2 / vw)), 4),
+        round(max(0.0, min(1.0, y2 / vh)), 4),
+    ]
+    return [x1, y1, x2, y2], norm
+
+
+def classify_web_risk_control(action: dict[str, Any], *, safety_mode: str = "sandbox_bold") -> str | None:
+    """Classify irreversible upstream Web controls under `sandbox_bold` (or `strict`)."""
+    text = " ".join(
+        str(action.get(k) or "").strip()
+        for k in ("label", "text", "aria_label", "name", "title", "placeholder")
+        if action.get(k)
+    ).strip()
+    href = str(action.get("href") or "").strip()
+    tag = str(action.get("tag") or "").lower()
+    role = str(action.get("role") or "").lower()
+    combined = f"{text} {href}".strip()
+    if not combined:
+        return None
+
+    for category, pattern in _RISK_RULES:
+        if pattern.search(text):
+            return category
+        if category in ("payment", "logout_or_delete") and href and re.search(
+            r"/(?:logout|signout|pay/confirm|checkout/confirm|account/delete)(?:$|[/?#])",
+            href,
+            re.IGNORECASE,
+        ):
+            return category
+
+    if safety_mode == "strict":
+        if tag == "button" or role == "button":
+            if re.search(r"(submit|confirm|pay|delete|post|publish|发送|提交|确认|支付|删除)", text, re.IGNORECASE):
+                if not _SAFE_ENTRY_ALLOW_RE.fullmatch(text):
+                    return "strict_mutation"
+    return None
+
+
+def compute_dom_structure_hash(snapshot: dict[str, Any], *, seed_url: str) -> str:
+    """Compute a content-free G2 structural hash for a captured Web DOM snapshot."""
+    source_url = str(snapshot.get("source_url") or snapshot.get("url") or seed_url)
+    local_route = str(snapshot.get("canonical_local_route") or canonical_local_route(source_url, seed_url=seed_url))
+    route_family = normalize_route_family(local_route)
+    sub = subdomain_info(source_url, seed_url=seed_url)
+
+    viewport = snapshot.get("viewport") or {}
+    vw = int(viewport.get("width") or 1440)
+    vh = int(viewport.get("height") or 1000)
+
+    actions = snapshot.get("actions") or []
+    region_counts: dict[str, int] = {"top_bar": 0, "content": 0, "bottom_tab": 0, "fab": 0}
+    tag_buckets: dict[str, int] = {}
+    link_families: set[str] = set()
+    editable_count = 0
+
+    for act in actions:
+        if not isinstance(act, dict):
+            continue
+        reg = _infer_web_region(act.get("bbox"), viewport_w=vw, viewport_h=vh)
+        region_counts[reg] = region_counts.get(reg, 0) + 1
+        tag = str(act.get("tag") or act.get("role") or "node").lower()
+        tag_buckets[tag] = tag_buckets.get(tag, 0) + 1
+        if tag in ("input", "textarea", "select") or act.get("role") in ("textbox", "searchbox", "combobox"):
+            editable_count += 1
+        href = str(act.get("href") or "").strip()
+        if href and href.startswith(("http://", "https://", "/")):
+            abs_href = urllib.parse.urljoin(source_url, href)
+            if _same_site(abs_href, seed_url):
+                link_families.add(normalize_route_family(canonical_local_route(abs_href, seed_url=seed_url)))
+
+    # Bucket counts coarsely (0, 1-3, 4-10, 11-30, 31+) so item-count variance doesn't split families
+    def _bucket(n: int) -> str:
+        if n <= 0:
+            return "0"
+        if n <= 3:
+            return "1-3"
+        if n <= 10:
+            return "4-10"
+        if n <= 30:
+            return "11-30"
+        return "31+"
+
+    sig_payload = {
+        "route_family": route_family,
+        "subdomain": sub.get("subdomain_label") or "",
+        "auth_wall": bool(snapshot.get("auth_redirect_detected")),
+        "regions": {k: _bucket(v) for k, v in sorted(region_counts.items())},
+        "tags": {k: _bucket(v) for k, v in sorted(tag_buckets.items())[:12]},
+        "editable_bucket": _bucket(editable_count),
+        "top_link_families": sorted(link_families)[:10],
+    }
+    raw = json.dumps(sig_payload, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def fold_repeating_cards(
+    actions: list[dict[str, Any]],
+    *,
+    source_url: str,
+    seed_url: str,
+    viewport_w: int = 1440,
+    viewport_h: int = 1000,
+) -> tuple[list[dict[str, Any]], int]:
+    """Fold repeated content-region cards sharing the same parameterized target route family.
+
+    Keeps the first card in each repeating group as the representative (`folded=False`) and
+    marks subsequent sibling cards `folded=True` with `group_representative_id`, matching
+    DSW Stage 1's repeating-group compression.
+    """
+    annotated: list[dict[str, Any]] = []
+    group_rep: dict[tuple[str, str, str], str] = {}
+    folded_count = 0
+
+    for idx, act in enumerate(actions):
+        if not isinstance(act, dict):
+            continue
+        item = dict(act)
+        eid = str(item.get("node_id") or item.get("element_id") or f"el_{idx + 1:03d}")
+        item["element_id"] = eid
+        region = _infer_web_region(item.get("bbox"), viewport_w=viewport_w, viewport_h=viewport_h)
+        item["region"] = region
+        href = str(item.get("href") or "").strip()
+        target_family = ""
+        if href and not href.startswith(_SKIP_LINK_SCHEMES):
+            abs_href = urllib.parse.urljoin(source_url, href)
+            if abs_href.startswith(("http://", "https://")) and _same_site(abs_href, seed_url):
+                target_family = normalize_route_family(canonical_local_route(abs_href, seed_url=seed_url))
+        item["target_route_family"] = target_family
+
+        # Only fold content-area links targeting parameterized families (containing `{...}`)
+        is_parameterized = "{" in target_family
+        if region == "content" and is_parameterized:
+            key = (region, str(item.get("tag") or "a").lower(), target_family)
+            if key in group_rep:
+                item["folded"] = True
+                item["group_representative_id"] = group_rep[key]
+                folded_count += 1
+            else:
+                group_rep[key] = eid
+                item["folded"] = False
+                item["group_representative_id"] = None
+        else:
+            item["folded"] = False
+            item["group_representative_id"] = None
+
+        item["safety_tag"] = classify_web_risk_control(item)
+        annotated.append(item)
+
+    return annotated, folded_count
+
+
+def _candidate_internal_links(
+    snapshot: dict[str, Any],
+    *,
+    source_url: str,
+    seed_url: str,
+    extra_allowed_hosts: Sequence[str] = (),
+) -> list[dict[str, Any]]:
+    viewport = snapshot.get("viewport") or {}
+    vw = int(viewport.get("width") or 1440)
+    vh = int(viewport.get("height") or 1000)
+
+    seen_urls: set[str] = set()
+    candidates: list[dict[str, Any]] = []
+    actions = snapshot.get("actions") or []
+    for idx, act in enumerate(actions):
+        if not isinstance(act, dict):
+            continue
+        href = str(act.get("href") or "").strip()
+        if not href or href.startswith(_SKIP_LINK_SCHEMES) or _STATIC_FILE_EXT_RE.search(href):
+            continue
+        abs_url = urllib.parse.urljoin(source_url, href)
+        parsed = urllib.parse.urlsplit(abs_url)
+        if parsed.scheme not in ("http", "https"):
+            continue
+        # Strip fragment
+        clean_url = urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, parsed.path or "/", parsed.query, ""))
+        if not _same_site(clean_url, seed_url, extra_allowed_hosts=extra_allowed_hosts):
+            continue
+        if clean_url in seen_urls:
+            continue
+        seen_urls.add(clean_url)
+
+        local_route = canonical_local_route(clean_url, seed_url=seed_url)
+        family = normalize_route_family(local_route)
+        sub = subdomain_info(clean_url, seed_url=seed_url)
+        region = _infer_web_region(act.get("bbox"), viewport_w=vw, viewport_h=vh)
+        label = str(act.get("label") or act.get("text") or act.get("aria_label") or "").strip()[:48]
+        safety_tag = classify_web_risk_control(act)
+        candidates.append(
+            {
+                "element_id": str(act.get("node_id") or act.get("element_id") or f"el_{idx + 1:03d}"),
+                "label": label or local_route,
+                "url": clean_url,
+                "canonical_local_route": local_route,
+                "route_family": family,
+                "subdomain_label": sub.get("subdomain_label") or "",
+                "is_subdomain": bool(sub.get("is_subdomain")),
+                "region": region,
+                "safety_tag": safety_tag,
+                "is_parameterized": "{" in family,
+            }
+        )
+    return candidates
+
+
+def extract_web_static_prior(
+    root_snapshot: dict[str, Any],
+    *,
+    seed_url: str,
+    extra_allowed_hosts: Sequence[str] = (),
+    inline_svgs: Sequence[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Step 0 Web Static Prior extracted from the entry DOM & SVG bundle (0-LLM)."""
+    source_url = str(root_snapshot.get("source_url") or root_snapshot.get("url") or seed_url)
+    links = _candidate_internal_links(
+        root_snapshot,
+        source_url=source_url,
+        seed_url=seed_url,
+        extra_allowed_hosts=extra_allowed_hosts,
+    )
+
+    nav_families: dict[str, dict[str, Any]] = {}
+    all_families: dict[str, dict[str, Any]] = {}
+    subdomains: set[str] = set()
+
+    for link in links:
+        fam = link["route_family"]
+        if link["subdomain_label"]:
+            subdomains.add(link["subdomain_label"])
+        if fam not in all_families:
+            all_families[fam] = link
+        # Treat top_bar/bottom_tab links and non-parameterized top-level routes as primary nav families
+        is_primary_nav = link["region"] in ("top_bar", "bottom_tab") or (
+            not link["is_parameterized"] and link["canonical_local_route"].count("/") <= 2
+        )
+        if is_primary_nav and fam not in nav_families and fam != "/":
+            nav_families[fam] = link
+
+    search_forms: list[dict[str, Any]] = []
+    for idx, act in enumerate(root_snapshot.get("actions") or []):
+        if not isinstance(act, dict):
+            continue
+        tag = str(act.get("tag") or "").lower()
+        role = str(act.get("role") or "").lower()
+        label = str(act.get("label") or act.get("placeholder") or act.get("aria_label") or "").strip()
+        if tag in ("input", "textarea") or role in ("searchbox", "textbox"):
+            search_forms.append(
+                {
+                    "element_id": str(act.get("node_id") or f"el_{idx + 1:03d}"),
+                    "tag": tag,
+                    "label": label[:64],
+                }
+            )
+
+    # Extract observed palette colors from snapshot style summary if present
+    palette: list[str] = []
+    style_summary = root_snapshot.get("style_summary") or root_snapshot.get("computed_styles") or {}
+    if isinstance(style_summary, dict):
+        raw_blob = json.dumps(style_summary, ensure_ascii=False)
+        palette = sorted(set(re.findall(r"#[0-9a-fA-F]{3,8}\b|rgb\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*\)", raw_blob)))[:24]
+
+    return {
+        "schema_version": 1,
+        "seed_url": seed_url,
+        "source_url": source_url,
+        "title": str(root_snapshot.get("title") or ""),
+        "nav_route_families": list(nav_families.values()),
+        "all_entry_route_families_count": len(all_families),
+        "discovered_subdomains": sorted(subdomains),
+        "search_forms": search_forms[:8],
+        "inline_svg_count": len(inline_svgs or []),
+        "palette_colors": palette,
+    }
+
+
+def _tab_partition_for_route(local_route: str, subdomain_label: str) -> str:
+    if subdomain_label:
+        return subdomain_label
+    cleaned = (local_route or "/").split("?", 1)[0].strip("/")
+    if not cleaned:
+        return "home"
+    first = cleaned.split("/", 1)[0]
+    return first or "home"
+
+
+def _snapshot_to_dsw_elements(snapshot: dict[str, Any], *, source_url: str, seed_url: str) -> tuple[list[dict[str, Any]], int]:
+    viewport = snapshot.get("viewport") or {}
+    vw = int(viewport.get("width") or 1440)
+    vh = int(viewport.get("height") or 1000)
+    folded_actions, folded_count = fold_repeating_cards(
+        list(snapshot.get("actions") or []),
+        source_url=source_url,
+        seed_url=seed_url,
+        viewport_w=vw,
+        viewport_h=vh,
+    )
+    elements: list[dict[str, Any]] = []
+    for idx, act in enumerate(folded_actions):
+        bounds, norm_bounds = _norm_bounds_from_bbox(act.get("bbox"), viewport_w=vw, viewport_h=vh)
+        tag = str(act.get("tag") or "div").lower()
+        role = str(act.get("role") or "")
+        label = str(act.get("label") or act.get("text") or act.get("aria_label") or "").strip()
+        view_key = f"{act['region']}|{tag}|{role}|{act.get('target_route_family') or ''}|{label[:24]}"
+        view_str = hashlib.md5(view_key.encode("utf-8")).hexdigest()[:12]
+        elements.append(
+            {
+                "element_id": act["element_id"],
+                "view_str": view_str,
+                "class_name": f"web.{tag}",
+                "resource_id": str(act.get("href") or act.get("name") or "")[:160],
+                "text": label[:120],
+                "content_desc": str(act.get("aria_label") or act.get("title") or "")[:120],
+                "bounds": bounds,
+                "norm_bounds": norm_bounds,
+                "region": act["region"],
+                "clickable": tag in ("a", "button", "summary") or role in ("button", "link", "tab", "menuitem") or bool(act.get("href")),
+                "editable": tag in ("input", "textarea", "select") or role in ("textbox", "searchbox", "combobox"),
+                "scrollable": False,
+                "scroll_axis": "none",
+                "selected": bool(act.get("selected") or act.get("aria_current")),
+                "folded": bool(act.get("folded")),
+                "group_representative_id": act.get("group_representative_id"),
+                "safety_tag": act.get("safety_tag"),
+            }
+        )
+    return elements, folded_count
+
+
+def _build_risk_gates_manifest(
+    *,
+    site_id: str,
+    seed_url: str,
+    templates: Sequence[dict[str, Any]],
+    safety_blocked_events: Sequence[dict[str, Any]],
+) -> dict[str, Any]:
+    gates: list[dict[str, Any]] = []
+    seen: set[tuple[str, str, str]] = set()
+    for tpl in templates:
+        tpl_id = str(tpl.get("template_id") or "")
+        route = str(tpl.get("activity") or "/")
+        for el in tpl.get("elements") or []:
+            tag = el.get("safety_tag")
+            if not tag:
+                continue
+            label = str(el.get("text") or el.get("content_desc") or el.get("element_id") or "")
+            key = (tpl_id, str(tag), label)
+            if key in seen:
+                continue
+            seen.add(key)
+            gates.append(
+                {
+                    "gate_id": f"rg_{len(gates) + 1:03d}",
+                    "template_id": tpl_id,
+                    "route": route,
+                    "element_id": el.get("element_id"),
+                    "label": label,
+                    "category": tag,
+                    "policy": "sandbox_bold",
+                    "required_local_behavior": "Implement as deterministic local SQLite state mutation (reversible via /_reset); block external upstream mutation.",
+                }
+            )
+    for ev in safety_blocked_events:
+        key = (str(ev.get("from_template_id") or ""), str(ev.get("safety_tag") or ""), str(ev.get("element_label") or ""))
+        if key in seen:
+            continue
+        seen.add(key)
+        gates.append(
+            {
+                "gate_id": f"rg_{len(gates) + 1:03d}",
+                "template_id": ev.get("from_template_id") or "",
+                "route": ev.get("route") or "/",
+                "element_id": ev.get("element_id") or "",
+                "label": ev.get("element_label") or "",
+                "category": ev.get("safety_tag") or "mutation",
+                "policy": "sandbox_bold",
+                "required_local_behavior": "Implement as deterministic local SQLite state mutation (reversible via /_reset); block external upstream mutation.",
+            }
+        )
+    return {
+        "schema_version": 1,
+        "site_id": site_id,
+        "seed_url": seed_url,
+        "safety_mode": "sandbox_bold",
+        "risk_gate_count": len(gates),
+        "risk_gates": gates,
+    }
+
+
+def audit_web_coverage(
+    graph: dict[str, Any],
+    static_prior: dict[str, Any],
+    *,
+    captured_records: Sequence[dict[str, Any]],
+) -> dict[str, Any]:
+    """0-LLM 4-class Web coverage audit modeled after DSW Stage 1 `coverage_report.json`."""
+    captured_families: set[str] = set()
+    auth_gated_routes: list[dict[str, Any]] = []
+    blank_or_error_routes: list[dict[str, Any]] = []
+
+    for rec in captured_records:
+        fam = str(rec.get("route_family") or normalize_route_family(rec.get("canonical_local_route") or "/"))
+        if rec.get("auth_redirect_detected"):
+            auth_gated_routes.append(
+                {
+                    "requested_url": rec.get("requested_url") or rec.get("source_url") or "",
+                    "landed_url": rec.get("source_url") or "",
+                    "canonical_local_route": rec.get("canonical_local_route") or "/",
+                    "route_family": fam,
+                }
+            )
+            continue
+        if rec.get("status") == "error" or rec.get("is_blank"):
+            blank_or_error_routes.append(
+                {
+                    "route_id": rec.get("route_id") or "",
+                    "canonical_local_route": rec.get("canonical_local_route") or "/",
+                    "reason": rec.get("error") or "low_content_or_blank",
+                }
+            )
+            continue
+        captured_families.add(fam)
+
+    nav_prior = static_prior.get("nav_route_families") or []
+    uncaptured_nav: list[dict[str, Any]] = []
+    auth_fam_set = {r["route_family"] for r in auth_gated_routes}
+    for nav in nav_prior:
+        fam = str(nav.get("route_family") or "")
+        if not fam or fam == "/":
+            continue
+        if fam not in captured_families and fam not in auth_fam_set:
+            uncaptured_nav.append(
+                {
+                    "label": nav.get("label") or fam,
+                    "url": nav.get("url") or "",
+                    "canonical_local_route": nav.get("canonical_local_route") or fam,
+                    "route_family": fam,
+                }
+            )
+
+    nav_total = max(1, len([n for n in nav_prior if n.get("route_family") not in ("", "/")]))
+    nav_covered = sum(
+        1
+        for n in nav_prior
+        if n.get("route_family") not in ("", "/")
+        and (n.get("route_family") in captured_families or n.get("route_family") in auth_fam_set)
+    )
+
+    suggested_recapture: list[dict[str, Any]] = []
+    for item in auth_gated_routes[:8]:
+        suggested_recapture.append(
+            {
+                "kind": "auth_gated_after_login",
+                "url": item["requested_url"],
+                "route_family": item["route_family"],
+                "action": "Run `web_prescan.py login-bridge` then `web_prescan.py scan --resume`.",
+            }
+        )
+    for item in uncaptured_nav[:8]:
+        suggested_recapture.append(
+            {
+                "kind": "uncaptured_nav_family",
+                "url": item["url"],
+                "route_family": item["route_family"],
+                "action": "Expand scan budget or run targeted recapture.",
+            }
+        )
+
+    templates = graph.get("templates") or []
+    edges = graph.get("edges") or []
+    safety_events = graph.get("safety_blocked_events") or []
+
+    return {
+        "schema_version": 1,
+        "templates_total": len(templates),
+        "edges_total": len(edges),
+        "nav_family_total": len([n for n in nav_prior if n.get("route_family") not in ("", "/")]),
+        "nav_family_coverage_pct": round(nav_covered * 100.0 / nav_total, 1),
+        "uncaptured_nav_families_count": len(uncaptured_nav),
+        "uncaptured_nav_families": uncaptured_nav,
+        "auth_gated_routes_count": len(auth_gated_routes),
+        "auth_gated_routes": auth_gated_routes,
+        "blank_or_error_routes_count": len(blank_or_error_routes),
+        "blank_or_error_routes": blank_or_error_routes,
+        "risk_intercepts_count": len(safety_events),
+        "suggested_recapture_count": len(suggested_recapture),
+        "suggested_recapture": suggested_recapture,
+    }
+
+
+def export_evidence_dir_to_dsw_graph(
+    evidence_dir: Path,
+    out_dir: Path,
+    *,
+    site_id: str,
+    display_name: str,
+    seed_url: str,
+) -> dict[str, Any]:
+    """Offline converter: transform any existing WebAnything `evidence/` directory into a
+    DSW-Inspector-compatible AppGraph v2 bundle (`graph.json`, `risk_gates.json`,
+    `coverage_report.json`, `static_prior.json`, `screenshots/`).
+    """
+    routes_dir = evidence_dir / "authorized-browser-export" / "routes"
+    if not routes_dir.is_dir():
+        raise FileNotFoundError(f"No routes directory found under {routes_dir}")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    screenshots_out = out_dir / "screenshots"
+    screenshots_out.mkdir(parents=True, exist_ok=True)
+
+    route_jsons = sorted(
+        p for p in routes_dir.glob("*.json")
+        if not any(p.name.endswith(suf) for suf in (".assets.json", ".svgs.json", ".xhr.json", ".xhr-summary.json"))
+    )
+
+    templates: list[dict[str, Any]] = []
+    edges: list[dict[str, Any]] = []
+    safety_blocked_events: list[dict[str, Any]] = []
+    captured_records: list[dict[str, Any]] = []
+    hash_to_tpl: dict[str, dict[str, Any]] = {}
+    family_to_tpl_id: dict[str, str] = {}
+    root_snapshot: dict[str, Any] | None = None
+    root_svgs: list[dict[str, Any]] = []
+    total_folded = 0
+
+    for rpath in route_jsons:
+        route_id = rpath.stem
+        snap = json.loads(rpath.read_text(encoding="utf-8"))
+        src_url = str(snap.get("source_url") or snap.get("url") or seed_url)
+        local_route = str(snap.get("canonical_local_route") or canonical_local_route(src_url, seed_url=seed_url))
+        fam = normalize_route_family(local_route)
+        sub = subdomain_info(src_url, seed_url=seed_url)
+        auth_wall = bool(snap.get("auth_redirect_detected")) or is_auth_redirect(src_url)
+        struct_hash = compute_dom_structure_hash(snap, seed_url=seed_url)
+
+        svg_path = routes_dir / f"{route_id}.svgs.json"
+        svgs = []
+        if svg_path.exists():
+            try:
+                svgs = json.loads(svg_path.read_text(encoding="utf-8")).get("svgs") or []
+            except Exception:
+                svgs = []
+
+        if root_snapshot is None and (local_route == "/" or route_id in ("home", "index", "root")):
+            root_snapshot = snap
+            root_svgs = svgs
+
+        src_png = routes_dir / f"{route_id}.source-visible.png"
+        rel_png = ""
+        if src_png.exists():
+            dst_png = screenshots_out / f"{route_id}.png"
+            if not dst_png.exists() or dst_png.stat().st_mtime < src_png.stat().st_mtime:
+                shutil.copy2(src_png, dst_png)
+            rel_png = f"screenshots/{route_id}.png"
+
+        text_len = len(str(snap.get("visible_text") or snap.get("text") or ""))
+        action_count = len(snap.get("actions") or [])
+        is_blank = (text_len < 12 and action_count == 0)
+
+        captured_records.append(
+            {
+                "route_id": route_id,
+                "source_url": src_url,
+                "requested_url": src_url,
+                "canonical_local_route": local_route,
+                "route_family": fam,
+                "auth_redirect_detected": auth_wall,
+                "is_blank": is_blank,
+                "status": "ok",
+            }
+        )
+
+        elements, folded_count = _snapshot_to_dsw_elements(snap, source_url=src_url, seed_url=seed_url)
+        total_folded += folded_count
+
+        if struct_hash in hash_to_tpl:
+            tpl = hash_to_tpl[struct_hash]
+            tpl["instance_count"] = int(tpl.get("instance_count") or 1) + 1
+            tpl["sample_variants"].append(
+                {
+                    "route_id": route_id,
+                    "canonical_local_route": local_route,
+                    "title_hint": str(snap.get("title") or route_id)[:60],
+                    "screenshot": rel_png,
+                }
+            )
+            continue
+
+        tpl_id = f"tpl_{len(templates) + 1:03d}"
+        depth = 0 if local_route == "/" else (1 if local_route.count("/") <= 2 else 2)
+        tab_part = _tab_partition_for_route(local_route, sub.get("subdomain_label") or "")
+        tpl = {
+            "template_id": tpl_id,
+            "structure_hash": struct_hash,
+            "activity": local_route,
+            "title_hint": str(snap.get("title") or route_id)[:40],
+            "tab_partition": tab_part,
+            "depth": depth,
+            "sample_screenshot": rel_png,
+            "ui_tree_path": str(rpath),
+            "instance_count": 1,
+            "page_archetype": "feed" if depth == 0 else ("detail" if "{" in fam else "catalog"),
+            "card_fields": [],
+            "family_kind": "parameterized_channel" if "{" in fam else "unique_feature",
+            "canonical_family_name": fam,
+            "tier": "core" if depth <= 1 else "secondary",
+            "interactive_mechanics": [],
+            "fragment_stack": [sub.get("source_host") or ""],
+            "scroll_exhausted": True,
+            "sample_variants": [],
+            "elements": elements,
+            "inline_svg_count": len(svgs),
+            "auth_redirect_detected": auth_wall,
+        }
+        templates.append(tpl)
+        hash_to_tpl[struct_hash] = tpl
+        family_to_tpl_id.setdefault(fam, tpl_id)
+
+        for el in elements:
+            if el.get("safety_tag"):
+                ev = {
+                    "from_template_id": tpl_id,
+                    "route": local_route,
+                    "element_id": el["element_id"],
+                    "element_label": el["text"] or el["element_id"],
+                    "safety_tag": el["safety_tag"],
+                }
+                safety_blocked_events.append(ev)
+                edges.append(
+                    {
+                        "edge_id": f"edge_{len(edges) + 1:04d}",
+                        "from_template_id": tpl_id,
+                        "to_template_id": None,
+                        "element_id": el["element_id"],
+                        "element_label": el["text"] or el["element_id"],
+                        "action_type": "tap",
+                        "result_type": "safety_blocked",
+                        "safety_tag": el["safety_tag"],
+                        "transition_frames": [],
+                        "edge_kind": "safety_blocked",
+                    }
+                )
+
+    # Synthesize navigation edges between captured templates using observed links
+    seen_edges: set[tuple[str, str]] = set()
+    for tpl in templates:
+        from_id = tpl["template_id"]
+        src_route = tpl["activity"]
+        for el in tpl["elements"]:
+            href = str(el.get("resource_id") or "")
+            if not href or href.startswith(_SKIP_LINK_SCHEMES):
+                continue
+            abs_href = urllib.parse.urljoin(seed_url, href)
+            if not _same_site(abs_href, seed_url):
+                continue
+            target_fam = normalize_route_family(canonical_local_route(abs_href, seed_url=seed_url))
+            to_id = family_to_tpl_id.get(target_fam)
+            if to_id and to_id != from_id and (from_id, to_id) not in seen_edges:
+                seen_edges.add((from_id, to_id))
+                edges.append(
+                    {
+                        "edge_id": f"edge_{len(edges) + 1:04d}",
+                        "from_template_id": from_id,
+                        "to_template_id": to_id,
+                        "element_id": el["element_id"],
+                        "element_label": (el.get("text") or target_fam)[:48],
+                        "action_type": "tap",
+                        "result_type": "existing_template",
+                        "safety_tag": None,
+                        "transition_frames": [],
+                        "edge_kind": "tab_switch" if el.get("region") in ("top_bar", "bottom_tab") else "tap",
+                    }
+                )
+
+    if root_snapshot is None and route_jsons:
+        root_snapshot = json.loads(route_jsons[0].read_text(encoding="utf-8"))
+
+    static_prior = (
+        extract_web_static_prior(root_snapshot, seed_url=seed_url, inline_svgs=root_svgs)
+        if root_snapshot is not None
+        else {"schema_version": 1, "seed_url": seed_url, "nav_route_families": [], "discovered_subdomains": []}
+    )
+    bottom_tabs = [
+        {"label": part, "tab_partition": part}
+        for part in dict.fromkeys(t["tab_partition"] for t in templates)
+    ]
+    parsed_seed = urllib.parse.urlsplit(seed_url)
+    graph = {
+        "schema_version": "2.0.0",
+        "app_id": site_id,
+        "display_name": display_name,
+        "package_name": parsed_seed.hostname or site_id,
+        "platform": "web",
+        "capture_id": f"{site_id}_web_v1",
+        "root_template_id": templates[0]["template_id"] if templates else None,
+        "bottom_tabs": bottom_tabs,
+        "templates": templates,
+        "edges": edges,
+        "assets": [],
+        "safety_blocked_events": safety_blocked_events,
+        "stats": {
+            "raw_states_observed": len(captured_records),
+            "unique_templates": len(templates),
+            "edges_total": len(edges),
+            "folded_repeating_items": total_folded,
+            "safety_blocked": len(safety_blocked_events),
+        },
+    }
+    risk_gates = _build_risk_gates_manifest(
+        site_id=site_id,
+        seed_url=seed_url,
+        templates=templates,
+        safety_blocked_events=safety_blocked_events,
+    )
+    coverage = audit_web_coverage(graph, static_prior, captured_records=captured_records)
+
+    _atomic_write_json(out_dir / "static_prior.json", static_prior)
+    _atomic_write_json(out_dir / "graph.json", graph)
+    _atomic_write_json(out_dir / "risk_gates.json", risk_gates)
+    _atomic_write_json(out_dir / "coverage_report.json", coverage)
+    return {
+        "out_dir": str(out_dir),
+        "templates_total": len(templates),
+        "edges_total": len(edges),
+        "risk_gate_count": risk_gates["risk_gate_count"],
+        "coverage": coverage,
+    }
+
+
+@dataclass
+class WebPrescanConfig:
+    site_id: str
+    display_name: str
+    seed_url: str
+    evidence_dir: Path
+    storage_state_path: Path | None = None
+    extra_allowed_hosts: tuple[str, ...] = ()
+    max_pages: int = 16
+    max_depth: int = 2
+    max_family_deep: int = 2
+    viewport_width: int = 1440
+    viewport_height: int = 1000
+    resume: bool = False
+    dsw_graph_out: Path | None = None
+    safety_mode: str = "sandbox_bold"
+
+
+class WebGraphExplorer:
+    """0-LLM deterministic Playwright breadth pre-scanner backed by WebAnything's BrowserWorker."""
+
+    def __init__(self, config: WebPrescanConfig) -> None:
+        self.cfg = config
+        self.graph_dir = config.evidence_dir / "web_graph"
+        self.checkpoint_path = self.graph_dir / "checkpoint.json"
+        self.screenshots_dir = self.graph_dir / "screenshots"
+
+    def _load_checkpoint(self) -> dict[str, Any]:
+        if not self.cfg.resume or not self.checkpoint_path.exists():
+            return {
+                "visited_urls": [],
+                "family_counts": {},
+                "captured_records": [],
+                "auth_gated_urls": [],
+            }
+        try:
+            return json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
+        except Exception:
+            return {
+                "visited_urls": [],
+                "family_counts": {},
+                "captured_records": [],
+                "auth_gated_urls": [],
+            }
+
+    def scan(self) -> dict[str, Any]:
+        t0 = time.monotonic()
+        self.cfg.evidence_dir.mkdir(parents=True, exist_ok=True)
+        self.graph_dir.mkdir(parents=True, exist_ok=True)
+        self.screenshots_dir.mkdir(parents=True, exist_ok=True)
+
+        ckpt = self._load_checkpoint()
+        visited_urls: set[str] = set(ckpt.get("visited_urls") or [])
+        family_counts: dict[str, int] = {str(k): int(v) for k, v in (ckpt.get("family_counts") or {}).items()}
+        captured_records: list[dict[str, Any]] = list(ckpt.get("captured_records") or [])
+        used_route_ids: set[str] = {str(r.get("route_id") or "") for r in captured_records if r.get("route_id")}
+
+        # On --resume, re-queue previously auth-gated URLs so newly logged-in sessions unlock them!
+        prior_auth_urls = list(ckpt.get("auth_gated_urls") or [])
+        for u in prior_auth_urls:
+            visited_urls.discard(u)
+
+        # Queue items: (priority, depth, url, parent_route_id, label)
+        # Lower priority number runs first: 0=root, 1=re-probe auth, 2=primary nav, 3=content representative
+        queue: list[tuple[int, int, str, str | None, str]] = []
+        if self.cfg.seed_url not in visited_urls:
+            queue.append((0, 0, self.cfg.seed_url, None, "Home"))
+        for u in prior_auth_urls:
+            queue.append((1, 1, u, "home", "auth_resume"))
+
+        storage_path = self.cfg.storage_state_path
+        if storage_path is None or not storage_path.is_file():
+            storage_path = self.graph_dir / ".anonymous-storage-state.json"
+            if not storage_path.exists():
+                _atomic_write_json(storage_path, {"cookies": [], "origins": []})
+
+        worker = BrowserWorker(
+            source_url=self.cfg.seed_url,
+            storage_state=storage_path,
+            artifact_root=self.cfg.evidence_dir,
+            extra_allowed_hosts=self.cfg.extra_allowed_hosts,
+        )
+        pages_scanned_this_run = 0
+        auth_gated_now: list[str] = []
+        session_id: str | None = None
+
+        try:
+            opened = worker.open_session(
+                kind="source",
+                url=self.cfg.seed_url,
+                width=self.cfg.viewport_width,
+                height=self.cfg.viewport_height,
+            )
+            session_id = opened["session_id"]
+
+            while queue and len(captured_records) < self.cfg.max_pages:
+                queue.sort(key=lambda x: (x[0], x[1]))
+                prio, depth, target_url, parent_rid, label = queue.pop(0)
+                if target_url in visited_urls:
+                    continue
+
+                est_local = canonical_local_route(target_url, seed_url=self.cfg.seed_url)
+                est_family = normalize_route_family(est_local)
+                if depth > 0 and family_counts.get(est_family, 0) >= self.cfg.max_family_deep:
+                    continue
+
+                visited_urls.add(target_url)
+                route_id = _safe_route_id(est_local, used_route_ids)
+                used_route_ids.add(route_id)
+
+                try:
+                    if pages_scanned_this_run > 0 or target_url != self.cfg.seed_url:
+                        worker.goto(session_id, target_url)
+                    cap = worker.capture(
+                        session_id,
+                        route_id=route_id,
+                        max_actions=160,
+                        max_assets=80,
+                        scroll_lazy=(depth <= 1),
+                    )
+                except BrowserWorkerError as exc:
+                    captured_records.append(
+                        {
+                            "route_id": route_id,
+                            "requested_url": target_url,
+                            "source_url": target_url,
+                            "canonical_local_route": est_local,
+                            "route_family": est_family,
+                            "depth": depth,
+                            "parent_route_id": parent_rid,
+                            "label": label,
+                            "auth_redirect_detected": False,
+                            "is_blank": False,
+                            "status": "error",
+                            "error": str(exc),
+                        }
+                    )
+                    continue
+
+                pages_scanned_this_run += 1
+                landed_url = str(cap.get("source_url") or target_url)
+                landed_local = str(cap.get("canonical_local_route") or est_local)
+                landed_family = normalize_route_family(landed_local)
+                auth_wall = bool(cap.get("auth_redirect_detected")) or is_auth_redirect(
+                    landed_url, requested_url=target_url
+                )
+                if auth_wall:
+                    auth_gated_now.append(target_url)
+                else:
+                    family_counts[landed_family] = family_counts.get(landed_family, 0) + 1
+
+                snap = json.loads(Path(cap["snapshot_path"]).read_text(encoding="utf-8"))
+                snap["requested_url"] = target_url
+                snap["auth_redirect_detected"] = auth_wall
+                _atomic_write_json(Path(cap["snapshot_path"]), snap)
+
+                captured_records.append(
+                    {
+                        "route_id": route_id,
+                        "requested_url": target_url,
+                        "source_url": landed_url,
+                        "canonical_local_route": landed_local,
+                        "route_family": landed_family,
+                        "depth": depth,
+                        "parent_route_id": parent_rid,
+                        "label": label,
+                        "auth_redirect_detected": auth_wall,
+                        "inline_svg_count": int(cap.get("inline_svg_count") or 0),
+                        "asset_count": int(cap.get("asset_count") or 0),
+                        "action_count": int(cap.get("action_count") or 0),
+                        "is_blank": int(cap.get("action_count") or 0) == 0 and len(str(snap.get("title") or "")) == 0,
+                        "status": "ok",
+                    }
+                )
+
+                # Enqueue newly discovered same-site links (respecting depth & family caps)
+                if not auth_wall and depth < self.cfg.max_depth:
+                    links = _candidate_internal_links(
+                        snap,
+                        source_url=landed_url,
+                        seed_url=self.cfg.seed_url,
+                        extra_allowed_hosts=self.cfg.extra_allowed_hosts,
+                    )
+                    for lk in links:
+                        if lk["safety_tag"]:
+                            # Never navigate irreversible risk controls
+                            continue
+                        if lk["url"] in visited_urls:
+                            continue
+                        if family_counts.get(lk["route_family"], 0) >= self.cfg.max_family_deep:
+                            continue
+                        next_prio = 2 if lk["region"] in ("top_bar", "bottom_tab") or not lk["is_parameterized"] else 3
+                        queue.append((next_prio, depth + 1, lk["url"], route_id, lk["label"]))
+
+                # Persist live checkpoint after every page
+                _atomic_write_json(
+                    self.checkpoint_path,
+                    {
+                        "schema_version": 1,
+                        "site_id": self.cfg.site_id,
+                        "seed_url": self.cfg.seed_url,
+                        "updated_at_epoch": time.time(),
+                        "visited_urls": sorted(visited_urls),
+                        "family_counts": family_counts,
+                        "auth_gated_urls": sorted(set(auth_gated_now)),
+                        "captured_records": captured_records,
+                    },
+                )
+        finally:
+            if session_id:
+                try:
+                    worker.close_session(session_id)
+                except Exception:
+                    pass
+            worker.close()
+
+        summary = export_evidence_dir_to_dsw_graph(
+            self.cfg.evidence_dir,
+            self.graph_dir,
+            site_id=self.cfg.site_id,
+            display_name=self.cfg.display_name,
+            seed_url=self.cfg.seed_url,
+        )
+        if self.cfg.dsw_graph_out is not None and self.cfg.dsw_graph_out.resolve() != self.graph_dir.resolve():
+            export_evidence_dir_to_dsw_graph(
+                self.cfg.evidence_dir,
+                self.cfg.dsw_graph_out,
+                site_id=self.cfg.site_id,
+                display_name=self.cfg.display_name,
+                seed_url=self.cfg.seed_url,
+            )
+
+        summary["elapsed_seconds"] = round(time.monotonic() - t0, 2)
+        summary["pages_scanned_this_run"] = pages_scanned_this_run
+        summary["auth_gated_urls"] = sorted(set(auth_gated_now))
+        summary["checkpoint_path"] = str(self.checkpoint_path)
+        return summary
+
+
+def run_login_bridge(
+    *,
+    url: str,
+    storage_state_path: Path,
+    viewport_width: int = 1440,
+    viewport_height: int = 1000,
+) -> dict[str, Any]:
+    """Open a headed Chromium login window so the user can authenticate manually,
+    then persist Playwright storage_state without printing any cookies or secrets.
+    """
+    from playwright.sync_api import sync_playwright
+
+    storage_state_path.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(headless=False)
+        ctx_kwargs: dict[str, Any] = {"viewport": {"width": viewport_width, "height": viewport_height}}
+        if storage_state_path.exists():
+            ctx_kwargs["storage_state"] = str(storage_state_path)
+        context = browser.new_context(**ctx_kwargs)
+        page = context.new_page()
+        page.goto(url, wait_until="domcontentloaded", timeout=30_000)
+        print(
+            f"[login-bridge] Browser opened at {url}.\n"
+            f"[login-bridge] Complete sign-in in the browser window, then press ENTER here to save state...",
+            flush=True,
+        )
+        try:
+            input()
+        except EOFError:
+            pass
+        context.storage_state(path=str(storage_state_path))
+        final_url = page.url
+        browser.close()
+    return {
+        "ok": True,
+        "saved_to": str(storage_state_path),
+        "final_url_origin": urllib.parse.urlsplit(final_url).netloc,
+        "secrets_printed": False,
+    }

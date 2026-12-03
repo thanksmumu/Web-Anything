@@ -1,0 +1,369 @@
+"""Tests for WebAnything's DSW-Hybrid 0-LLM Web Pre-Scanner, Risk Gates & DSW AppGraph v2 Exporter."""
+
+from __future__ import annotations
+
+import json
+import socket
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+
+import pytest
+from flask import Flask, redirect, render_template_string
+from werkzeug.serving import make_server
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = REPO_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from webanything.web_graph_explorer import (  # noqa: E402
+    WebGraphExplorer,
+    WebPrescanConfig,
+    audit_web_coverage,
+    classify_web_risk_control,
+    compute_dom_structure_hash,
+    export_evidence_dir_to_dsw_graph,
+    extract_web_static_prior,
+    fold_repeating_cards,
+    normalize_route_family,
+)
+
+
+def test_normalize_route_family_collapses_ids_and_queries() -> None:
+    assert normalize_route_family("/video/BV1xx411c7mD") == "/video/{bvid}"
+    assert normalize_route_family("/video/BV1ab999z8kQ") == "/video/{bvid}"
+    assert normalize_route_family("/space/532741557/video") == "/space/{id}/video"
+    assert normalize_route_family("/search?keyword=%E6%9D%8E%E7%99%BD&page=2") == "/search?keyword={q}&page={q}"
+    assert normalize_route_family("/v/popular/rank/all") == "/v/popular/rank/all"
+    assert normalize_route_family("/") == "/"
+
+
+def test_dom_structure_hash_is_content_free_across_siblings() -> None:
+    seed = "https://www.bilibili.com/"
+    snap_a = {
+        "source_url": "https://www.bilibili.com/video/BV1aa1111111",
+        "canonical_local_route": "/video/BV1aa1111111",
+        "title": "Video Alpha - Bilibili",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": [
+            {"node_id": "n1", "tag": "a", "label": "首页", "href": "/", "bbox": {"x": 20, "y": 16, "width": 60, "height": 30}},
+            {"node_id": "n2", "tag": "input", "label": "搜索", "bbox": {"x": 300, "y": 16, "width": 320, "height": 36}},
+            {"node_id": "n3", "tag": "a", "label": "UP主A", "href": "https://space.bilibili.com/111111", "bbox": {"x": 1000, "y": 240, "width": 120, "height": 40}},
+            {"node_id": "n4", "tag": "a", "label": "相关视频1", "href": "/video/BV1cc3333333", "bbox": {"x": 1000, "y": 360, "width": 260, "height": 80}},
+        ],
+    }
+    snap_b = {
+        "source_url": "https://www.bilibili.com/video/BV1bb2222222",
+        "canonical_local_route": "/video/BV1bb2222222",
+        "title": "Completely Different Video Title",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": [
+            {"node_id": "m1", "tag": "a", "label": "首页", "href": "/", "bbox": {"x": 20, "y": 16, "width": 60, "height": 30}},
+            {"node_id": "m2", "tag": "input", "label": "搜索", "bbox": {"x": 300, "y": 16, "width": 320, "height": 36}},
+            {"node_id": "m3", "tag": "a", "label": "UP主B", "href": "https://space.bilibili.com/999999", "bbox": {"x": 1000, "y": 240, "width": 120, "height": 40}},
+            {"node_id": "m4", "tag": "a", "label": "相关视频2", "href": "/video/BV1dd4444444", "bbox": {"x": 1000, "y": 360, "width": 260, "height": 80}},
+        ],
+    }
+    snap_search = {
+        "source_url": "https://search.bilibili.com/all?keyword=test",
+        "canonical_local_route": "/search?keyword=test",
+        "title": "Search",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": snap_a["actions"],
+    }
+    assert compute_dom_structure_hash(snap_a, seed_url=seed) == compute_dom_structure_hash(snap_b, seed_url=seed)
+    assert compute_dom_structure_hash(snap_a, seed_url=seed) != compute_dom_structure_hash(snap_search, seed_url=seed)
+
+
+def test_fold_repeating_cards_and_sandbox_bold_risk_gates() -> None:
+    seed = "https://www.bilibili.com/"
+    actions = [
+        {"node_id": "nav_1", "tag": "a", "label": "热门", "href": "/v/popular/all", "bbox": {"x": 100, "y": 20, "width": 60, "height": 32}},
+        {"node_id": "nav_2", "tag": "a", "label": "大会员", "href": "/vip", "bbox": {"x": 900, "y": 20, "width": 70, "height": 32}},
+        {"node_id": "card_1", "tag": "a", "label": "视频1", "href": "/video/BV1aa1111111", "bbox": {"x": 40, "y": 260, "width": 240, "height": 180}},
+        {"node_id": "card_2", "tag": "a", "label": "视频2", "href": "/video/BV1bb2222222", "bbox": {"x": 300, "y": 260, "width": 240, "height": 180}},
+        {"node_id": "card_3", "tag": "a", "label": "视频3", "href": "/video/BV1cc3333333", "bbox": {"x": 560, "y": 260, "width": 240, "height": 180}},
+        {"node_id": "btn_pay", "tag": "button", "label": "立即支付 ¥15", "bbox": {"x": 500, "y": 600, "width": 160, "height": 44}},
+        {"node_id": "btn_logout", "tag": "button", "label": "退出登录", "bbox": {"x": 700, "y": 600, "width": 120, "height": 44}},
+        {"node_id": "btn_post", "tag": "button", "label": "发布动态", "bbox": {"x": 850, "y": 600, "width": 120, "height": 44}},
+    ]
+    annotated, folded = fold_repeating_cards(actions, source_url=seed, seed_url=seed)
+    assert folded == 2
+    by_id = {item["element_id"]: item for item in annotated}
+    assert by_id["card_1"]["folded"] is False
+    assert by_id["card_2"]["folded"] is True
+    assert by_id["card_2"]["group_representative_id"] == "card_1"
+    assert by_id["card_3"]["folded"] is True
+    assert by_id["nav_1"]["folded"] is False
+    assert by_id["nav_2"]["safety_tag"] is None  # VIP entry is SAFE under sandbox_bold
+    assert by_id["btn_pay"]["safety_tag"] == "payment"
+    assert by_id["btn_logout"]["safety_tag"] == "logout_or_delete"
+    assert by_id["btn_post"]["safety_tag"] == "public_submit"
+
+    # Extra unit assertions on sandbox_bold boundaries
+    assert classify_web_risk_control({"tag": "a", "label": "购物车"}) is None
+    assert classify_web_risk_control({"tag": "a", "label": "我的订单"}) is None
+    assert classify_web_risk_control({"tag": "button", "label": "Confirm Payment"}) == "payment"
+    assert classify_web_risk_control({"tag": "button", "label": "修改密码"}) == "account_security"
+
+
+def test_offline_export_to_dsw_app_graph_v2_and_coverage_audit(tmp_path: Path) -> None:
+    seed = "https://www.bilibili.com/"
+    routes_dir = tmp_path / "evidence" / "authorized-browser-export" / "routes"
+    routes_dir.mkdir(parents=True)
+
+    # Create dummy screenshots & route snapshots
+    (routes_dir / "home.source-visible.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (routes_dir / "video_1.source-visible.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (routes_dir / "video_2.source-visible.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+    (routes_dir / "member.source-visible.png").write_bytes(b"\x89PNG\r\n\x1a\n")
+
+    home_snap = {
+        "source_url": "https://www.bilibili.com/",
+        "canonical_local_route": "/",
+        "title": "哔哩哔哩首页",
+        "visible_text": "哔哩哔哩 热门 排行榜 动态 创作中心",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": [
+            {"node_id": "n1", "tag": "a", "label": "热门", "href": "/v/popular/all", "bbox": {"x": 80, "y": 20, "width": 50, "height": 30}},
+            {"node_id": "n2", "tag": "a", "label": "动态", "href": "https://t.bilibili.com/", "bbox": {"x": 150, "y": 20, "width": 50, "height": 30}},
+            {"node_id": "n3", "tag": "a", "label": "创作中心", "href": "https://member.bilibili.com/platform/home", "bbox": {"x": 220, "y": 20, "width": 70, "height": 30}},
+            {"node_id": "n4", "tag": "a", "label": "视频A", "href": "/video/BV1aa1111111", "bbox": {"x": 40, "y": 260, "width": 240, "height": 180}},
+            {"node_id": "n5", "tag": "input", "label": "搜索", "bbox": {"x": 400, "y": 20, "width": 300, "height": 36}},
+        ],
+    }
+    v1 = {
+        "source_url": "https://www.bilibili.com/video/BV1aa1111111",
+        "canonical_local_route": "/video/BV1aa1111111",
+        "title": "视频A",
+        "visible_text": "视频详情 弹幕 评论",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": [
+            {"node_id": "v1", "tag": "button", "label": "发送弹幕", "bbox": {"x": 600, "y": 600, "width": 90, "height": 36}},
+        ],
+    }
+    v2 = {
+        "source_url": "https://www.bilibili.com/video/BV1bb2222222",
+        "canonical_local_route": "/video/BV1bb2222222",
+        "title": "视频B",
+        "visible_text": "另一个视频详情",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": [
+            {"node_id": "v1", "tag": "button", "label": "发送弹幕", "bbox": {"x": 600, "y": 600, "width": 90, "height": 36}},
+        ],
+    }
+    member_auth = {
+        "source_url": "https://passport.bilibili.com/login",
+        "canonical_local_route": "/member/platform/home",
+        "auth_redirect_detected": True,
+        "title": "登录",
+        "visible_text": "请先登录",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": [],
+    }
+    (routes_dir / "home.json").write_text(json.dumps(home_snap), encoding="utf-8")
+    (routes_dir / "home.svgs.json").write_text(json.dumps({"svgs": [{"id": "s1"}, {"id": "s2"}]}), encoding="utf-8")
+    (routes_dir / "video_1.json").write_text(json.dumps(v1), encoding="utf-8")
+    (routes_dir / "video_2.json").write_text(json.dumps(v2), encoding="utf-8")
+    (routes_dir / "member.json").write_text(json.dumps(member_auth), encoding="utf-8")
+
+    out_dir = tmp_path / "dsw_graph"
+    res = export_evidence_dir_to_dsw_graph(
+        tmp_path / "evidence",
+        out_dir,
+        site_id="bilibili",
+        display_name="哔哩哔哩 Web",
+        seed_url=seed,
+    )
+    graph = json.loads((out_dir / "graph.json").read_text(encoding="utf-8"))
+    risk = json.loads((out_dir / "risk_gates.json").read_text(encoding="utf-8"))
+    cov = json.loads((out_dir / "coverage_report.json").read_text(encoding="utf-8"))
+
+    assert graph["schema_version"] == "2.0.0"
+    assert graph["platform"] == "web"
+    # video_1 and video_2 deduplicated into 1 template with instance_count == 2
+    assert res["templates_total"] == 3
+    video_tpls = [t for t in graph["templates"] if t["canonical_family_name"] == "/video/{bvid}"]
+    assert len(video_tpls) == 1
+    assert video_tpls[0]["instance_count"] == 2
+    assert len(video_tpls[0]["sample_variants"]) == 1
+    assert risk["risk_gate_count"] == 1
+    assert risk["risk_gates"][0]["category"] == "public_submit"
+    assert cov["auth_gated_routes_count"] == 1
+    # /v/popular/all and /t were in Step 0 nav prior but not captured
+    uncaptured = {x["route_family"] for x in cov["uncaptured_nav_families"]}
+    assert "/v/popular/all" in uncaptured
+    assert "/t" in uncaptured
+
+
+def test_live_0_llm_web_prescan_and_resume_against_local_server(tmp_path: Path) -> None:
+    app = Flask(__name__)
+
+    @app.get("/")
+    def index():
+        return render_template_string(
+            """<!doctype html><html><head><title>Demo Bili</title></head><body>
+            <header style="height:60px;display:flex;gap:16px">
+              <a href="/">首页</a>
+              <a href="/popular">热门</a>
+              <a href="/member">创作中心</a>
+              <input type="search" placeholder="搜索视频" />
+              <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+            </header>
+            <main style="margin-top:160px">
+              <a href="/video/BV1aa1111111" style="display:block;height:40px">视频1</a>
+              <a href="/video/BV1bb2222222" style="display:block;height:40px">视频2</a>
+              <a href="/video/BV1cc3333333" style="display:block;height:40px">视频3</a>
+              <a href="/video/BV1dd4444444" style="display:block;height:40px">视频4</a>
+            </main></body></html>"""
+        )
+
+    @app.get("/popular")
+    def popular():
+        return render_template_string(
+            """<!doctype html><html><head><title>热门榜</title></head><body>
+            <header style="height:60px"><a href="/">首页</a></header>
+            <main style="margin-top:160px"><h1>热门视频</h1><button>立即支付</button></main>
+            </body></html>"""
+        )
+
+    @app.get("/video/<bvid>")
+    def video(bvid: str):
+        return render_template_string(
+            f"""<!doctype html><html><head><title>播放 {bvid}</title></head><body>
+            <header style="height:60px"><a href="/">首页</a></header>
+            <main style="margin-top:160px"><h1>{bvid}</h1><button>发送弹幕</button></main>
+            </body></html>"""
+        )
+
+    @app.get("/member")
+    def member():
+        return redirect("/passport/login")
+
+    @app.get("/passport/login")
+    def login():
+        return "<!doctype html><html><head><title>登录</title></head><body><h1>请登录</h1></body></html>"
+
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+
+    server = make_server("127.0.0.1", port, app, threaded=True)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base_url = f"http://127.0.0.1:{port}/"
+        ev_dir = tmp_path / "evidence"
+        cfg = WebPrescanConfig(
+            site_id="demo_bili",
+            display_name="Demo Bili",
+            seed_url=base_url,
+            evidence_dir=ev_dir,
+            max_pages=10,
+            max_depth=2,
+            max_family_deep=2,
+        )
+        summary = WebGraphExplorer(cfg).scan()
+        assert summary["pages_scanned_this_run"] >= 4
+        # Max 2 videos captured out of 4 sibling video links due to max_family_deep=2
+        ckpt = json.loads((ev_dir / "web_graph" / "checkpoint.json").read_text(encoding="utf-8"))
+        assert ckpt["family_counts"].get("/video/{bvid}", 0) == 2
+        assert any("/member" in u for u in ckpt["auth_gated_urls"])
+        risk = json.loads((ev_dir / "web_graph" / "risk_gates.json").read_text(encoding="utf-8"))
+        cats = {g["category"] for g in risk["risk_gates"]}
+        assert "payment" in cats
+        assert "public_submit" in cats
+        # Resume run re-probes ONLY the auth-gated URL and skips already captured public pages
+        cfg_resume = WebPrescanConfig(
+            site_id="demo_bili",
+            display_name="Demo Bili",
+            seed_url=base_url,
+            evidence_dir=ev_dir,
+            max_pages=12,
+            max_depth=2,
+            max_family_deep=2,
+            resume=True,
+        )
+        resumed = WebGraphExplorer(cfg_resume).scan()
+        assert resumed["pages_scanned_this_run"] == 1
+    finally:
+        server.shutdown()
+        thread.join(timeout=3)
+
+
+def _find_node_binary() -> str:
+    import shutil
+
+    found = shutil.which("node")
+    if found:
+        return found
+    try:
+        import playwright
+
+        pw_node = Path(playwright.__file__).resolve().parent / "driver" / "node"
+        if pw_node.is_file():
+            return str(pw_node)
+    except Exception:
+        pass
+    pytest.skip("Node.js binary not available in test environment")
+    return "node"
+
+
+def test_coupled_builder_prompt_consumes_prescan_in_full_mode_only(tmp_path: Path) -> None:
+    ws = tmp_path / "ws"
+    graph_dir = ws / "evidence" / "web_graph"
+    graph_dir.mkdir(parents=True)
+    (graph_dir / "graph.json").write_text(
+        json.dumps(
+            {
+                "schema_version": "2.0.0",
+                "templates": [
+                    {
+                        "template_id": "tpl_001",
+                        "activity": "/",
+                        "title_hint": "Home",
+                        "inline_svg_count": 12,
+                        "sample_screenshot": "screenshots/home.png",
+                    }
+                ],
+                "edges": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (graph_dir / "risk_gates.json").write_text(
+        json.dumps(
+            {
+                "risk_gates": [
+                    {"category": "payment", "route": "/vip", "label": "立即支付", "element_id": "btn_1"}
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    helper_js = (REPO_ROOT / "tools" / "coupled-pipeline" / "prescan_context.mjs").as_uri()
+    builder_path = REPO_ROOT / "tools" / "coupled-pipeline" / "run_coupled_builder.mjs"
+    script = f"""
+import {{ buildPrescanPromptSection }} from {json.dumps(helper_js)};
+const evRoot = {json.dumps(str(ws / "evidence"))};
+const fullSection = buildPrescanPromptSection(evRoot, {{ taskGrounded: false }});
+const jitSection = buildPrescanPromptSection(evRoot, {{ taskGrounded: true }});
+console.log(JSON.stringify({{
+  fullHasPrescan: fullSection.includes("Pre-scanned 0-LLM Web Site Map & Risk Gates"),
+  fullHasRiskGate: fullSection.includes("立即支付"),
+  jitIsEmpty: jitSection === "",
+}}));
+"""
+    node_bin = _find_node_binary()
+    subprocess.run([node_bin, "--check", str(builder_path)], check=True)
+    proc = subprocess.run([node_bin, "--input-type=module", "-e", script], capture_output=True, text=True, check=True)
+    data = json.loads(proc.stdout.strip())
+    assert data["fullHasPrescan"] is True
+    assert data["fullHasRiskGate"] is True
+    assert data["jitIsEmpty"] is True
+    builder_src = builder_path.read_text(encoding="utf-8")
+    assert "buildPrescanPromptSection(evidenceRoot, { taskGrounded })" in builder_src

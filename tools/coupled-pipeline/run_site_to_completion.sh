@@ -411,6 +411,28 @@ if [[ ${WEBANYTHING_PROVIDER_PREFLIGHT:-1} != 0 ]]; then
 fi
 
 for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
+  if [[ $cycle -eq 1 && ${WEBANYTHING_FULL_PRESCAN:-0} == 1 && ! -f "$run_root/task-request.json" && -f "$script_dir/web_prescan.py" ]]; then
+    if ! head -n 1 "$requirements" | grep -q '^# Task-grounded reconstruction'; then
+      prescan_py=${WEBANYTHING_PYTHON:-python3}
+      prescan_resume_args=()
+      if [[ -f "$workspace/evidence/web_graph/checkpoint.json" ]]; then
+        prescan_resume_args+=(--resume)
+      fi
+      log "running opt-in 0-LLM Full-mode breadth pre-scan (web_prescan.py)"
+      set +u
+      "$prescan_py" "$script_dir/web_prescan.py" scan \
+        --site-id "$site_id" \
+        --url "$source_url" \
+        --evidence-dir "$workspace/evidence" \
+        --storage-state "$storage_state" \
+        --max-pages "${WEBANYTHING_PRESCAN_MAX_PAGES:-16}" \
+        --max-depth "${WEBANYTHING_PRESCAN_MAX_DEPTH:-2}" \
+        --max-family-deep "${WEBANYTHING_PRESCAN_MAX_FAMILY_DEEP:-2}" \
+        "${prescan_resume_args[@]}" \
+        >"$run_root/web-prescan.json" 2>"$run_root/web-prescan.log" || log "warning: web_prescan exited non-zero; continuing with Coupled Builder"
+      set -u
+    fi
+  fi
   if [[ -z "$builder_result" || $force_builder -eq 1 ]]; then
     output_name="sdk-output-auto-b${cycle}-$(date +%s)"
     log "starting/resuming Builder in $output_name"
