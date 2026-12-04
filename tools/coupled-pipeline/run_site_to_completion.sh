@@ -430,6 +430,13 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
         --max-family-deep "${WEBANYTHING_PRESCAN_MAX_FAMILY_DEEP:-2}" \
         "${prescan_resume_args[@]}" \
         >"$run_root/web-prescan.json" 2>"$run_root/web-prescan.log" || log "warning: web_prescan exited non-zero; continuing with Coupled Builder"
+      if [[ -f "$workspace/evidence/web_graph/graph.json" && -f "$script_dir/wave_planner.py" ]]; then
+        "$prescan_py" "$script_dir/wave_planner.py" plan \
+          --graph-dir "$workspace/evidence/web_graph" \
+          --out "$workspace/evidence/web_graph/wave-plan.json" \
+          --max-shards "${WEBANYTHING_WAVE_MAX_SHARDS:-3}" \
+          >"$run_root/wave-plan-summary.json" 2>"$run_root/wave-plan.log" || log "warning: wave_planner exited non-zero; continuing"
+      fi
       set -u
     fi
   fi

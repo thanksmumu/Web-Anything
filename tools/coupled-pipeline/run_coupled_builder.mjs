@@ -241,9 +241,13 @@ ${exploration}
      custom sleek progress tracks and floating menus instead of raw native browser \`<select>\` dropdowns
      or unstyled default range sliders. Match source visual craft (e.g., per-slide color-matched carousel
      gradients, distinct sub-app headers/backgrounds, and compact collapsible descriptions).
-   - For a new empty candidate, you may bootstrap a clean preflight-passing skeleton in 1 command:
+   - For a new empty candidate, you may bootstrap a clean Fork-Join preflight-passing skeleton in 1 command:
      \`python3 -B ${JSON.stringify(path.join(args.workspace, "scripts", "scaffold_site.py"))} ${JSON.stringify(siteRoot)} --site-id ${JSON.stringify(args.siteId)} [--from-xhr-bundle <route.xhr.json>]\`
      then replace templates/CSS/routes with the source-grounded UI while keeping \`db.py\` reset hygiene.
+   - SHARED SHELL, SINGLE CLOCK & DATA-TEMPLATE SEPARATION RULE:
+     * Keep the shared header, sidebar, footer, auth bar, and single \`baseline_clock\` in \`site_config.json\` + Jinja partials (\`templates/_header.html\`, \`_sidebar.html\`, \`_footer.html\`, \`base.html\`); NEVER duplicate full captured headers across dozens of templates with conflicting login states or clocks, and ALWAYS serve mutable local \`.js\`/\`.css\` with \`Cache-Control: no-store\`.
+     * For catalog, search, listing, and detail pages, extract ONLY the CSS shell and single-card DOM template from captures — load entities dynamically from declarative \`seeds/*.py::apply_seed(conn)\` SQLite tables (merged by \`tools/build_seed.py\`) and register feature routes via \`modules/<family>.py::install(app, get_conn)\`. Never hardcode static result lists or leave dead CTA buttons (\`预订/立即购买/去支付/Checkout\`) unbound.
+     * In \`coverage-manifest.json\`, classify every implemented family with a 3-tier \`depth_tier\`: \`boundary_shell\` (only for source-verified QR-only/auth/external boundaries), \`interactive_read\` (working search/filter/detail), or \`stateful_closed_loop\` (SQLite write + reload persistence + \`/_reset\` restoration).
    - Strict time budget: ${args.timeoutMinutes} minutes wall-clock (a graceful wrap-up phase triggers near the end; finish all required JSON reports cleanly before timeout).
    Use local deterministic fixtures for backend data, account state, mutations, persistence, reset,
    and evaluator hooks. The released runtime must make no external requests and must resolve all

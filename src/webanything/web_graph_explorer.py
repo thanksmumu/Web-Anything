@@ -94,6 +94,89 @@ _STATIC_FILE_EXT_RE = re.compile(
     r"\.(?:png|jpe?g|gif|webp|svg|ico|pdf|zip|tar|gz|apk|dmg|exe|mp4|mp3|m3u8|css|js|woff2?)(?:$|\?)",
     re.IGNORECASE,
 )
+_QR_BOUNDARY_RE = re.compile(
+    r"(扫码预订|扫码下载|用.{0,8}扫一扫|客户端下载|小程序扫码|下载.{0,8}app|scan\s+qr|download\s+the\s+app)",
+    re.IGNORECASE,
+)
+_TRANSACTIONAL_HINT_RE = re.compile(
+    r"(预订|购票|立即购买|下单|去支付|订单|购物车|结账|酒店|机票|火车票|旅游|度假|礼品卡|"
+    r"book|checkout|cart|order|hotel|flight|train|vacation|ticket|buy)",
+    re.IGNORECASE,
+)
+
+
+def classify_page_archetype(
+    snapshot: dict[str, Any],
+    *,
+    auth_wall: bool = False,
+) -> tuple[str, str]:
+    """Classify a captured page into a source-grounded archetype and recommended 3-tier depth.
+
+    Returns ``(page_archetype, recommended_depth_tier)`` where:
+      - ``page_archetype`` in ``{"auth_wall", "qr_only_boundary", "interactive_app", "editorial"}``
+      - ``recommended_depth_tier`` in ``{"boundary_shell", "interactive_read", "stateful_closed_loop"}``
+    """
+    if auth_wall or bool(snapshot.get("auth_redirect_detected")):
+        return "auth_wall", "boundary_shell"
+
+    actions = snapshot.get("actions") or []
+    visible_text = str(snapshot.get("visible_text") or snapshot.get("text") or "")
+    title = str(snapshot.get("title") or "")
+    combined_text = f"{title}\n{visible_text[:4000]}"
+
+    form_controls = 0
+    content_buttons = 0
+    risk_hits = 0
+    for act in actions:
+        tag = str(act.get("tag") or "").lower()
+        role = str(act.get("role") or "").lower()
+        bbox = act.get("bbox")
+        region = _infer_web_region(bbox)
+        if tag in ("input", "select", "textarea") and region == "content":
+            form_controls += 1
+        elif (tag == "button" or role == "button") and region == "content":
+            content_buttons += 1
+        if classify_web_risk_control(act):
+            risk_hits += 1
+
+    # Desktop QR-only mobile redirect boundary (e.g. Ctrip huodong/car/bus/ship)
+    if _QR_BOUNDARY_RE.search(combined_text) and form_controls == 0 and content_buttons <= 2 and risk_hits == 0:
+        return "qr_only_boundary", "boundary_shell"
+
+    if risk_hits > 0 or (form_controls >= 2 and _TRANSACTIONAL_HINT_RE.search(combined_text)):
+        return "interactive_app", "stateful_closed_loop"
+
+    if form_controls >= 1 or content_buttons >= 3:
+        tier = "stateful_closed_loop" if _TRANSACTIONAL_HINT_RE.search(title) else "interactive_read"
+        return "interactive_app", tier
+
+    return "editorial", "interactive_read"
+
+
+def detect_seo_directory_noise(actions: Sequence[dict[str, Any]]) -> dict[str, Any]:
+    """Detect bloated SEO footer/directory link dumps (massive href-less or unrouted <a> walls)."""
+    total_anchors = 0
+    hrefless_anchors = 0
+    for act in actions or []:
+        if str(act.get("tag") or "").lower() != "a":
+            continue
+        total_anchors += 1
+        href = str(act.get("href") or "").strip()
+        if not href:
+            hrefless_anchors += 1
+    ratio = round(hrefless_anchors / max(1, total_anchors), 3)
+    detected = (hrefless_anchors >= 50 and ratio >= 0.35) or total_anchors >= 400
+    return {
+        "total_anchors": total_anchors,
+        "hrefless_anchors": hrefless_anchors,
+        "hrefless_ratio": ratio,
+        "seo_noise_detected": detected,
+        "recommended_pruning": (
+            "Prune/collapse dead SEO directory links or map them deterministically to local routes"
+            if detected
+            else ""
+        ),
+    }
 
 
 def _atomic_write_json(path: Path, payload: Any) -> None:
@@ -664,6 +747,21 @@ def audit_web_coverage(
     templates = graph.get("templates") or []
     edges = graph.get("edges") or []
     safety_events = graph.get("safety_blocked_events") or []
+    qr_boundaries = [
+        {"template_id": t.get("template_id"), "route": t.get("activity"), "title_hint": t.get("title_hint", "")}
+        for t in templates
+        if t.get("page_archetype") == "qr_only_boundary"
+    ]
+    seo_noise_routes = [
+        {
+            "template_id": t.get("template_id"),
+            "route": t.get("activity"),
+            "hrefless_anchors": (t.get("seo_noise") or {}).get("hrefless_anchors", 0),
+            "total_anchors": (t.get("seo_noise") or {}).get("total_anchors", 0),
+        }
+        for t in templates
+        if (t.get("seo_noise") or {}).get("seo_noise_detected")
+    ]
 
     return {
         "schema_version": 1,
@@ -675,6 +773,10 @@ def audit_web_coverage(
         "uncaptured_nav_families": uncaptured_nav,
         "auth_gated_routes_count": len(auth_gated_routes),
         "auth_gated_routes": auth_gated_routes,
+        "qr_only_boundaries_count": len(qr_boundaries),
+        "qr_only_boundaries": qr_boundaries,
+        "seo_noise_routes_count": len(seo_noise_routes),
+        "seo_noise_routes": seo_noise_routes,
         "blank_or_error_routes_count": len(blank_or_error_routes),
         "blank_or_error_routes": blank_or_error_routes,
         "risk_intercepts_count": len(safety_events),
@@ -784,6 +886,8 @@ def export_evidence_dir_to_dsw_graph(
         tpl_id = f"tpl_{len(templates) + 1:03d}"
         depth = 0 if local_route == "/" else (1 if local_route.count("/") <= 2 else 2)
         tab_part = _tab_partition_for_route(local_route, sub.get("subdomain_label") or "")
+        archetype, rec_depth_tier = classify_page_archetype(snap, auth_wall=auth_wall)
+        seo_noise = detect_seo_directory_noise(snap.get("actions") or [])
         tpl = {
             "template_id": tpl_id,
             "structure_hash": struct_hash,
@@ -794,7 +898,9 @@ def export_evidence_dir_to_dsw_graph(
             "sample_screenshot": rel_png,
             "ui_tree_path": str(rpath),
             "instance_count": 1,
-            "page_archetype": "feed" if depth == 0 else ("detail" if "{" in fam else "catalog"),
+            "page_archetype": archetype,
+            "recommended_depth_tier": rec_depth_tier,
+            "seo_noise": seo_noise,
             "card_fields": [],
             "family_kind": "parameterized_channel" if "{" in fam else "unique_feature",
             "canonical_family_name": fam,

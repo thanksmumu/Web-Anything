@@ -129,9 +129,14 @@ function buildPrompt(args, candidateRoot, before, taskRequest, previousOutput) {
    exists, logout/protected state, account-scoped mutations, refresh persistence, negative mutation
    behavior, and reset; never require an upstream mutation. A hidden deterministic local account
    fixture is allowed, but an invented SIM-USER form or custom demo-login ceremony is a fidelity failure.
-3. Produce machine-readable control -> click -> destination/state assertion coverage. A visible dead
-   control, placeholder link, generic leave-site notice, untested contracted control, or assertion
-   without executed browser evidence is a failure.
+3. Produce machine-readable control -> click -> destination/state assertion coverage and enforce the
+   3-tier \`coverage-manifest.json\` depth contract (\`boundary_shell\` only when source-verified as
+   QR-only/auth/external boundary; \`interactive_read\` for search/filter/detail; \`stateful_closed_loop\`
+   with SQLite write + reload persistence + \`/_reset\` for every transactional family). A visible dead
+   CTA, href-less/self-loop link storm, collapsed 0px thumbnail, placeholder/hero text overlap,
+   generic leave-site notice, or shallow shell masquerading as a transactional family is a failure.
+   When verifying large sites, separate read-only visual/navigation checks from the serial stateful
+   write + \`/_reset\` pass so state mutations never race with read-only checks.
 4. Trace the complete runtime request graph. Any external request, missing CSS/JS/font/icon/image/
    media/data resource, broken asset, source-dependent UI, console error, HTTP error, or desktop
    overflow is a failure.
@@ -209,8 +214,10 @@ The controller has already run deterministic local preflight checks and written:
 2. preflight-browser.json (Chromium 1440x1000 + 1280x800 audit covering JS console/page errors,
    dynamic external requests, broken <img> naturalWidth===0, desktop/responsive overflow,
    visual_hygiene [severe upscaled blurry hero/player images, synthetic <svg><text> header logos,
-   emoji icon controls, raw native <select> inside media players], and live stateful write ->
-   reload persistence -> USE -> /_reset probing), and
+   emoji icon controls, raw native <select> inside media players], interaction_and_layout_audit
+   [dead conversion CTAs, href-less / self-loop dead-link storms, 0px collapsed card media,
+   overlapping hero/placeholder text, and stale .js/.css Cache-Control headers], and live stateful
+   write -> reload persistence -> USE -> /_reset probing), and
 3. when frozen source captures exist under evidence/, preflight-diff.json + annotated side-by-side
    preflight-diff-*.png images (global SSIM, Top-K mismatch red bounding boxes, Text F1 missing
    tokens, visible control count delta, subpage_coverage [uncaptured candidate nav route families

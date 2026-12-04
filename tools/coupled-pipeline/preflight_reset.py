@@ -70,8 +70,8 @@ def is_seed(name: str) -> bool:
     return (
         "instance_seed" in p.parts
         or p.stem == "seed"
-        or p.stem.endswith("_seed")
-        or p.stem.startswith("seed_")
+        or p.stem.endswith(("_seed", "-seed"))
+        or p.stem.startswith(("seed_", "seed-"))
     )
 
 

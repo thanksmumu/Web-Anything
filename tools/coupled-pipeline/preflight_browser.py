@@ -68,6 +68,14 @@ STATEFUL_BUTTON_RE = re.compile(
     re.IGNORECASE,
 )
 
+PRIMARY_CTA_RE = re.compile(
+    r"(预订|领券订|立即预订|立即购买|去支付|提交订单|确认下单|加入购物车|"
+    r"book\s*now|buy\s*now|checkout|place\s*order|add\s*to\s*cart|submit\s*order)",
+    re.IGNORECASE,
+)
+
+CACHE_MAX_AGE_RE = re.compile(r"max-age\s*=\s*(\d+)", re.IGNORECASE)
+
 
 def _is_loopback(hostname: str | None) -> bool:
     if not hostname:
@@ -460,6 +468,139 @@ def _probe_stateful_mutation(
     }
 
 
+def _probe_dead_ctas(
+    page: Any,
+    base_url: str,
+    candidate_routes: list[str],
+    app: Any,
+    reset_route: str | None,
+    reset_method: str,
+    *,
+    max_probes: int = 3,
+) -> dict[str, Any]:
+    """Click up to `max_probes` primary conversion CTAs to catch completely unbound/dead buttons."""
+    probed: list[dict[str, Any]] = []
+    dead_ctas: list[dict[str, Any]] = []
+    mutated_any = False
+
+    for route in candidate_routes:
+        if len(probed) >= max_probes:
+            break
+        try:
+            page.goto(base_url + route, wait_until="domcontentloaded", timeout=10_000)
+            try:
+                page.wait_for_load_state("networkidle", timeout=1_000)
+            except Exception:
+                pass
+            page.wait_for_timeout(100)
+        except Exception:
+            continue
+
+        cta_candidates = page.evaluate(
+            r"""() => {
+              const out = [];
+              const nodes = document.querySelectorAll('button, a, [role="button"], input[type="submit"]');
+              nodes.forEach((el, idx) => {
+                const st = getComputedStyle(el);
+                if (st.display === 'none' || st.visibility === 'hidden' || Number(st.opacity) === 0) return;
+                if (el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+                const r = el.getBoundingClientRect();
+                if (r.width < 20 || r.height < 16) return;
+                const text = (el.innerText || el.value || el.getAttribute('aria-label') || '').trim();
+                if (!text || text.length > 24) return;
+                out.push({
+                  index: idx,
+                  tag: el.tagName.toLowerCase(),
+                  text,
+                  href: (el.getAttribute('href') || '').trim(),
+                });
+              });
+              return out;
+            }"""
+        )
+
+        for cand in cta_candidates or []:
+            if len(probed) >= max_probes:
+                break
+            text = str(cand.get("text") or "").strip()
+            if not PRIMARY_CTA_RE.search(text) or SKIP_PROBE_ACTION_RE.search(text):
+                continue
+
+            req_count = [0]
+
+            def _on_req(req: Any) -> None:
+                parsed = urlsplit(req.url)
+                if _is_loopback(parsed.hostname):
+                    req_count[0] += 1
+
+            page.on("request", _on_req)
+            try:
+                url_before = page.url
+                sig_before = page.evaluate(
+                    r"""() => {
+                      const dialogs = document.querySelectorAll('dialog[open], [role="dialog"]:not([hidden])').length;
+                      const invalids = document.querySelectorAll(':invalid').length;
+                      const txt = (document.body ? document.body.innerText : '').trim();
+                      return { len: txt.length, head: txt.slice(0, 600), tail: txt.slice(-400), dialogs, invalids };
+                    }"""
+                )
+                loc = page.locator('button, a, [role="button"], input[type="submit"]').nth(cand["index"])
+                loc.click(timeout=2_500)
+                page.wait_for_timeout(320)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=800)
+                except Exception:
+                    pass
+                url_after = page.url
+                sig_after = page.evaluate(
+                    r"""() => {
+                      const dialogs = document.querySelectorAll('dialog[open], [role="dialog"]:not([hidden])').length;
+                      const invalids = document.querySelectorAll(':invalid').length;
+                      const txt = (document.body ? document.body.innerText : '').trim();
+                      return { len: txt.length, head: txt.slice(0, 600), tail: txt.slice(-400), dialogs, invalids };
+                    }"""
+                )
+                url_changed = url_after != url_before
+                dom_changed = sig_after != sig_before
+                reqs = req_count[0]
+                if url_changed or reqs > 0:
+                    mutated_any = True
+                is_dead = (not url_changed) and (reqs == 0) and (not dom_changed) and (sig_after.get("invalids", 0) == 0)
+                entry = {
+                    "route": route,
+                    "tag": cand["tag"],
+                    "label": text,
+                    "href": cand["href"],
+                    "url_changed": url_changed,
+                    "requests_fired": reqs,
+                    "dom_changed": dom_changed,
+                    "is_dead": is_dead,
+                }
+                probed.append(entry)
+                if is_dead:
+                    dead_ctas.append(entry)
+                break  # One CTA probe per route keeps audit fast and deterministic
+            except Exception as exc:
+                probed.append({"route": route, "label": text, "error": f"{type(exc).__name__}: {exc}"[:160]})
+                break
+            finally:
+                try:
+                    page.remove_listener("request", _on_req)
+                except Exception:
+                    pass
+
+    if mutated_any and reset_route:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
+
+    return {
+        "status": "failed" if dead_ctas else ("passed" if probed else "not_applicable"),
+        "probed_count": len(probed),
+        "dead_ctas": dead_ctas,
+        "probed": probed,
+    }
+
+
 def _load_source_corpus(evidence_dir: Path | None) -> str:
     """Collect captured source text so legitimate domain terms on the source are never false-flagged."""
     if not evidence_dir or not evidence_dir.is_dir():
@@ -649,6 +790,53 @@ def _build_repair_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
             "Use custom floating menus inside media player/overlay toolbars instead of raw browser <select> widgets",
             f"Detected {bad.get('count')} native <select> control(s) inside media player container",
         )
+    il = report.get("interaction_and_layout_audit") or {}
+    if il.get("dead_ctas"):
+        bad = il["dead_ctas"][0]
+        add(
+            "dead_cta",
+            "critical",
+            bad.get("route", "/"),
+            "Every primary conversion CTA (预订/立即购买/去支付/提交订单/Checkout) triggers navigation, network request, or visible UI feedback",
+            f"Unbound/dead CTA {bad.get('label')!r} on {bad.get('route')} (url_changed=false, requests=0, dom_changed=false)",
+        )
+    if il.get("collapsed_media"):
+        bad = il["collapsed_media"][0]
+        add(
+            "collapsed_media",
+            "major",
+            bad.get("route", "/"),
+            "Loaded card/hero images inside visible containers must render with non-zero width and height",
+            f"Collapsed 0px image(s) on {bad.get('route')}: {bad.get('samples', [])[:3]}",
+        )
+    if il.get("dead_link_storms"):
+        bad = il["dead_link_storms"][0]
+        add(
+            "dead_links",
+            "major",
+            bad.get("route", "/"),
+            "Route must not accumulate massive href-less <a> tags or self-looping product/directory links",
+            f"Dead-link storm on {bad.get('route')}: hrefless={bad.get('hrefless_anchors')}/{bad.get('total_anchors')}, "
+            f"self_loops={bad.get('self_loop_anchors')}/{bad.get('total_anchors')}",
+        )
+    if il.get("text_overlaps"):
+        bad = il["text_overlaps"][0]
+        add(
+            "text_overlap",
+            "major",
+            bad.get("route", "/"),
+            "Visible headings/hero copy and input placeholders must not overlap sibling content",
+            f"Layout text overlap on {bad.get('route')}: {bad.get('samples', [])[:2]}",
+        )
+    if il.get("stale_cache_headers"):
+        bad = il["stale_cache_headers"][0]
+        add(
+            "static_cache_hygiene",
+            "minor",
+            bad.get("route", "/"),
+            "Serve mutable local .js/.css assets with Cache-Control: no-store during iterative verification",
+            f"Long Cache-Control ({bad.get('cache_control')}) on {bad.get('url')}",
+        )
     return items
 
 
@@ -661,6 +849,7 @@ def run_browser_preflight(
     max_subroutes: int = 5,
     overflow_tolerance_px: int = 4,
     probe_mutations: bool = True,
+    probe_ctas: bool = True,
     evidence_dir: Path | None = None,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
@@ -699,8 +888,14 @@ def run_browser_preflight(
         synthetic_svg_text_logos: list[dict[str, Any]] = []
         emoji_icon_controls: list[dict[str, Any]] = []
         native_selects_in_media: list[dict[str, Any]] = []
+        collapsed_media_routes: list[dict[str, Any]] = []
+        dead_link_storms: list[dict[str, Any]] = []
+        text_overlap_routes: list[dict[str, Any]] = []
+        stale_cache_headers: list[dict[str, Any]] = []
+        seen_stale_cache: set[str] = set()
         source_corpus_lower = _load_source_corpus(evidence_dir).lower()
         mutation_probe: dict[str, Any] = {"status": "disabled"}
+        cta_probe: dict[str, Any] = {"status": "disabled", "probed_count": 0, "dead_ctas": [], "probed": []}
         current_route = ["/"]
 
         with sync_playwright() as p:
@@ -721,6 +916,15 @@ def run_browser_preflight(
                     local_http_errors.append(
                         {"route": current_route[0], "url": parsed.path, "status": resp.status}
                     )
+                if _is_loopback(parsed.hostname) and resp.status == 200 and parsed.path.lower().endswith((".js", ".css")):
+                    cc = str(resp.headers.get("cache-control") or "")
+                    if cc and "no-store" not in cc.lower() and "no-cache" not in cc.lower():
+                        m_age = CACHE_MAX_AGE_RE.search(cc)
+                        if m_age and int(m_age.group(1)) > 60 and parsed.path not in seen_stale_cache:
+                            seen_stale_cache.add(parsed.path)
+                            stale_cache_headers.append(
+                                {"route": current_route[0], "url": parsed.path, "cache_control": cc}
+                            )
 
             def on_route(route_obj: Any, req: Any) -> None:
                 parsed = urlsplit(req.url)
@@ -803,13 +1007,104 @@ def run_browser_preflight(
                         if (r.width > 1 && r.height > 1) visibleControls += 1;
                       }
                       const links = [];
-                      for (const a of document.querySelectorAll('a[href]')) {
+                      let totalAnchors = 0;
+                      let hreflessAnchors = 0;
+                      let selfLoopAnchors = 0;
+                      const currentRel = location.pathname + location.search;
+                      for (const a of document.querySelectorAll('a')) {
+                        const st = getComputedStyle(a);
+                        if (st.display === 'none' || st.visibility === 'hidden') continue;
+                        totalAnchors += 1;
+                        const hasHref = a.hasAttribute('href');
                         const raw = (a.getAttribute('href') || '').trim();
+                        if (!hasHref) {
+                          const role = (a.getAttribute('role') || '').toLowerCase();
+                          if (role !== 'button' && !a.hasAttribute('tabindex')) {
+                            hreflessAnchors += 1;
+                          }
+                          continue;
+                        }
                         if (!raw || raw.startsWith('#') || raw.startsWith('javascript:') || raw.startsWith('mailto:')) continue;
                         try {
                           const u = new URL(raw, location.href);
-                          if (u.origin === location.origin) links.push(u.pathname + u.search);
+                          if (u.origin === location.origin) {
+                            const rel = u.pathname + u.search;
+                            links.push(rel);
+                            const inNav = !!a.closest('header, nav, [role="navigation"], .pagination, .pager');
+                            if (rel === currentRel && !inNav && !a.classList.contains('active') && a.getAttribute('aria-current') !== 'page') {
+                              selfLoopAnchors += 1;
+                            }
+                          }
                         } catch (_) {}
+                      }
+                      // Collapsed media probe: loaded img (naturalWidth>=40) with 0px rendered box inside a visible card container where NO sibling img is visible
+                      const collapsedMedia = [];
+                      const checkedContainers = new Set();
+                      for (const img of document.querySelectorAll('img')) {
+                        if (!img.complete || img.naturalWidth < 40) continue;
+                        const st = getComputedStyle(img);
+                        if (st.display === 'none' || st.visibility === 'hidden' || Number(st.opacity) === 0) continue;
+                        const r = img.getBoundingClientRect();
+                        if (r.width >= 8 && r.height >= 8) continue;
+                        const host = img.closest('.listcard, .hotel-card, .card, [class*="card"], [class*="thumb"], [class*="cover"], article');
+                        if (!host || checkedContainers.has(host)) continue;
+                        const hst = getComputedStyle(host);
+                        if (hst.display === 'none' || hst.visibility === 'hidden') continue;
+                        const hr = host.getBoundingClientRect();
+                        if (hr.width < 80 || hr.height < 80) continue;
+                        const anyVisibleSibling = [...host.querySelectorAll('img')].some(other => {
+                          const or = other.getBoundingClientRect();
+                          const ost = getComputedStyle(other);
+                          return ost.display !== 'none' && ost.visibility !== 'hidden' && or.width >= 16 && or.height >= 16;
+                        });
+                        if (!anyVisibleSibling) {
+                          checkedContainers.add(host);
+                          collapsedMedia.push((img.getAttribute('src') || '<img-collapsed>').slice(0, 120));
+                        }
+                      }
+                      // Text & placeholder overlap probe
+                      const textOverlaps = [];
+                      for (const ph of document.querySelectorAll('[class*="placeholder"]')) {
+                        const pst = getComputedStyle(ph);
+                        if (pst.display === 'none' || pst.visibility === 'hidden' || Number(pst.opacity) === 0) continue;
+                        const pr = ph.getBoundingClientRect();
+                        if (pr.width < 12 || pr.height < 8) continue;
+                        const parent = ph.parentElement;
+                        const inp = parent ? parent.querySelector('input, textarea') : null;
+                        if (inp && (inp.value || '').trim().length > 0) {
+                          const ir = inp.getBoundingClientRect();
+                          const iw = Math.min(pr.right, ir.right) - Math.max(pr.left, ir.left);
+                          const ih = Math.min(pr.bottom, ir.bottom) - Math.max(pr.top, ir.top);
+                          if (iw >= 10 && ih >= 8) {
+                            textOverlaps.push('placeholder_overlap:' + (ph.textContent || '').trim().slice(0, 30));
+                          }
+                        }
+                      }
+                      const heroBlocks = [...document.querySelectorAll('[class*="hero"] h1, [class*="hero"] p, [class*="banner"] h1, [class*="banner"] p, main h1, main h2')]
+                        .filter(el => {
+                          if (el.closest('dialog, [role="dialog"], [role="tooltip"], .carousel, [class*="slide"], [class*="popup"], [class*="dropdown"]')) return false;
+                          const st = getComputedStyle(el);
+                          if (st.display === 'none' || st.visibility === 'hidden' || Number(st.opacity) < 0.1 || st.position === 'fixed') return false;
+                          const r = el.getBoundingClientRect();
+                          return r.width >= 30 && r.height >= 14 && (el.innerText || '').trim().length >= 4;
+                        })
+                        .slice(0, 24);
+                      for (let i = 0; i < heroBlocks.length; i++) {
+                        const a = heroBlocks[i];
+                        const ra = a.getBoundingClientRect();
+                        for (let j = i + 1; j < heroBlocks.length; j++) {
+                          const b = heroBlocks[j];
+                          if (a.contains(b) || b.contains(a)) continue;
+                          const rb = b.getBoundingClientRect();
+                          const ow = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+                          const oh = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+                          if (ow >= 16 && oh >= 12) {
+                            const minArea = Math.max(1, Math.min(ra.width * ra.height, rb.width * rb.height));
+                            if ((ow * oh) / minArea >= 0.25) {
+                              textOverlaps.push((a.innerText || '').trim().slice(0, 20) + ' <-> ' + (b.innerText || '').trim().slice(0, 20));
+                            }
+                          }
+                        }
                       }
                       const placeholders = [];
                       for (const el of document.querySelectorAll('input[placeholder],textarea[placeholder]')) {
@@ -829,6 +1124,11 @@ def run_browser_preflight(
                         overflow_px: overflowPx,
                         visible_controls: visibleControls,
                         internal_links: [...new Set(links)].slice(0, 60),
+                        total_anchors: totalAnchors,
+                        hrefless_anchors: hreflessAnchors,
+                        self_loop_anchors: selfLoopAnchors,
+                        collapsed_media: collapsedMedia.slice(0, 10),
+                        text_overlaps: [...new Set(textOverlaps)].slice(0, 10),
                       };
                     }"""
                 )
@@ -846,6 +1146,26 @@ def run_browser_preflight(
                     emoji_icon_controls.append({"route": path, "samples": metrics["emoji_controls"]})
                 if metrics.get("media_selects", 0) > 0:
                     native_selects_in_media.append({"route": path, "count": int(metrics["media_selects"])})
+                if metrics.get("collapsed_media"):
+                    collapsed_media_routes.append({"route": path, "samples": metrics["collapsed_media"]})
+                if metrics.get("text_overlaps"):
+                    text_overlap_routes.append({"route": path, "samples": metrics["text_overlaps"]})
+                tot_a = int(metrics.get("total_anchors") or 0)
+                hl_a = int(metrics.get("hrefless_anchors") or 0)
+                sl_a = int(metrics.get("self_loop_anchors") or 0)
+                hl_ratio = round(hl_a / max(1, tot_a), 3)
+                sl_ratio = round(sl_a / max(1, tot_a), 3)
+                if (hl_a >= 25 and hl_ratio >= 0.40) or (sl_a >= 30 and sl_ratio >= 0.45):
+                    dead_link_storms.append(
+                        {
+                            "route": path,
+                            "total_anchors": tot_a,
+                            "hrefless_anchors": hl_a,
+                            "hrefless_ratio": hl_ratio,
+                            "self_loop_anchors": sl_a,
+                            "self_loop_ratio": sl_ratio,
+                        }
+                    )
                 return {
                     "route": path,
                     "status": resp.status if resp else 0,
@@ -854,6 +1174,11 @@ def run_browser_preflight(
                     "broken_imgs": metrics["broken_imgs"],
                     "overflow_px": metrics["overflow_px"],
                     "visible_controls": metrics["visible_controls"],
+                    "total_anchors": tot_a,
+                    "hrefless_anchors": hl_a,
+                    "self_loop_anchors": sl_a,
+                    "collapsed_media_count": len(metrics.get("collapsed_media") or []),
+                    "text_overlap_count": len(metrics.get("text_overlaps") or []),
                     "meta_copy_leaks": leaked_terms,
                     "internal_links": metrics["internal_links"],
                 }
@@ -862,7 +1187,15 @@ def run_browser_preflight(
             route_reports.append({k: v for k, v in home.items() if k != "internal_links"})
 
             visited = {"/", "/_reset", "/api/reset", "/reset", "/reset/", "/_health", "/favicon.ico"}
-            to_visit = _select_diverse_subroutes(home["internal_links"], visited, max_subroutes)
+            static_flask_gets = [
+                r.rule
+                for r in sorted(app.url_map.iter_rules(), key=lambda x: x.rule)
+                if "GET" in (r.methods or set())
+                and "<" not in r.rule
+                and not r.rule.startswith(("/static/", "/assets/", "/api/", "/_"))
+                and r.rule not in visited
+            ]
+            to_visit = _select_diverse_subroutes(home["internal_links"] + static_flask_gets, visited, max_subroutes)
             for sub in to_visit:
                 sub_res = audit_one(sub)
                 route_reports.append({k: v for k, v in sub_res.items() if k != "internal_links"})
@@ -884,14 +1217,20 @@ def run_browser_preflight(
                         )
                 page.set_viewport_size({"width": width, "height": height})
 
-            # Restore clean seed before running stateful mutation probe (in case GET routes logged history)
+            # Restore clean seed before running interactive CTA & stateful mutation probes
             if reset_route:
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
 
+            ok_routes = [r["route"] for r in route_reports if r["status"] == 200]
+            # Dead CTA click-liveness probe (catches unbound 预订/立即购买/去支付/Checkout buttons)
+            if probe_ctas:
+                cta_probe = _probe_dead_ctas(
+                    page, base_url, ok_routes, app, reset_route, reset_method, max_probes=3
+                )
+
             # Stateful Mutation -> Reload Persistence -> USE -> Reset probe (P1-4)
             if probe_mutations:
-                ok_routes = [r["route"] for r in route_reports if r["status"] == 200]
                 mutation_probe = _probe_stateful_mutation(
                     page, base_url, candidate_root, ok_routes, app, reset_route, reset_method
                 )
@@ -946,6 +1285,16 @@ def run_browser_preflight(
             failures.append(f"meta_copy_leaks: {len(meta_copy_leaks)} route(s)")
         if severe_upscaled_images:
             failures.append(f"severe_upscaled_images: {len(severe_upscaled_images)} hero/player image(s)")
+        if cta_probe.get("dead_ctas"):
+            msg = f"dead_ctas: {len(cta_probe['dead_ctas'])} unbound conversion CTA(s)"
+            failures.append(msg)
+            critical_failures.append(msg)
+        if collapsed_media_routes:
+            failures.append(f"collapsed_media: {len(collapsed_media_routes)} route(s)")
+        if dead_link_storms:
+            failures.append(f"dead_link_storms: {len(dead_link_storms)} route(s)")
+        if text_overlap_routes:
+            failures.append(f"text_overlaps: {len(text_overlap_routes)} route(s)")
 
         visual_hygiene = {
             "status": (
@@ -958,6 +1307,19 @@ def run_browser_preflight(
             "synthetic_svg_text_logos": synthetic_svg_text_logos[:10],
             "emoji_icon_controls": emoji_icon_controls[:10],
             "native_selects_in_media": native_selects_in_media[:10],
+        }
+        interaction_and_layout_audit = {
+            "status": (
+                "failed"
+                if (cta_probe.get("dead_ctas") or collapsed_media_routes or dead_link_storms or text_overlap_routes)
+                else ("warning" if stale_cache_headers else "passed")
+            ),
+            "cta_probe": cta_probe,
+            "dead_ctas": cta_probe.get("dead_ctas") or [],
+            "collapsed_media": collapsed_media_routes[:10],
+            "dead_link_storms": dead_link_storms[:10],
+            "text_overlaps": text_overlap_routes[:10],
+            "stale_cache_headers": stale_cache_headers[:10],
         }
 
         report: dict[str, Any] = {
@@ -978,6 +1340,7 @@ def run_browser_preflight(
             "max_responsive_overflow_px": max_responsive_overflow_px,
             "meta_copy_leaks": meta_copy_leaks[:20],
             "visual_hygiene": visual_hygiene,
+            "interaction_and_layout_audit": interaction_and_layout_audit,
             "mutation_probe": mutation_probe,
             "failures": failures,
             "critical_failures": critical_failures,
@@ -1003,6 +1366,7 @@ def main() -> int:
     parser.add_argument("--no-extra-viewports", action="store_true")
     parser.add_argument("--max-subroutes", type=int, default=5)
     parser.add_argument("--no-mutation-probe", action="store_true")
+    parser.add_argument("--no-cta-probe", action="store_true")
     parser.add_argument("--evidence-dir", type=Path, default=None)
     args = parser.parse_args()
 
@@ -1019,6 +1383,7 @@ def main() -> int:
             extra_viewports=extra_vps,
             max_subroutes=args.max_subroutes,
             probe_mutations=not args.no_mutation_probe,
+            probe_ctas=not args.no_cta_probe,
             evidence_dir=args.evidence_dir.resolve() if args.evidence_dir else None,
         )
     except Exception as exc:

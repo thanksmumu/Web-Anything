@@ -25,14 +25,41 @@ export function loadPrescanContext(evidenceRoot) {
     ];
     for (const tpl of templates.slice(0, 18)) {
       const authNote = tpl.auth_redirect_detected ? " [AUTH_GATED]" : "";
+      const arch = tpl.page_archetype ? ` [${tpl.page_archetype}->${tpl.recommended_depth_tier || "interactive_read"}]` : "";
+      const seoNote = tpl.seo_noise && tpl.seo_noise.seo_noise_detected ? " [SEO_NOISE_PRUNE]" : "";
       lines.push(
-        `  * ${tpl.template_id} ${tpl.activity || "/"} (${tpl.title_hint || ""}${authNote}) — svgs=${tpl.inline_svg_count ?? 0}, screenshot=${tpl.sample_screenshot || "none"}`,
+        `  * ${tpl.template_id} ${tpl.activity || "/"} (${tpl.title_hint || ""}${authNote})${arch}${seoNote} — svgs=${tpl.inline_svg_count ?? 0}, screenshot=${tpl.sample_screenshot || "none"}`,
+      );
+    }
+    if (coverage && Array.isArray(coverage.qr_only_boundaries) && coverage.qr_only_boundaries.length > 0) {
+      lines.push(
+        `- Official QR-only desktop boundaries (${coverage.qr_only_boundaries.length}): ${coverage.qr_only_boundaries.map((r) => r.route).slice(0, 8).join(", ")}. Keep faithful QR-boundary copy wrapped inside the shared site header/sidebar/footer shell (depth_tier="boundary_shell").`,
+      );
+    }
+    if (coverage && Array.isArray(coverage.seo_noise_routes) && coverage.seo_noise_routes.length > 0) {
+      lines.push(
+        `- SEO directory noise detected (${coverage.seo_noise_routes.length} routes): prune or deterministically rewrite href-less directory <a> dumps so preflight_browser dead-link audit passes cleanly.`,
       );
     }
     if (coverage && Array.isArray(coverage.auth_gated_routes) && coverage.auth_gated_routes.length > 0) {
       lines.push(
         `- Auth-gated routes (${coverage.auth_gated_routes.length}): ${coverage.auth_gated_routes.map((r) => r.canonical_local_route || r.requested_url).slice(0, 8).join(", ")}. Do NOT mistake login walls for page content.`,
       );
+    }
+    const wavePlanPath = path.join(graphDir, "wave-plan.json");
+    if (existsSync(wavePlanPath)) {
+      try {
+        const wp = JSON.parse(readFileSync(wavePlanPath, "utf8"));
+        const w1 = ((wp.wave1_base || {}).families || []).map((f) => f.id).join(", ");
+        const shards = ((wp.wave2_parallel || {}).shards || [])
+          .map((s) => `${s.shard_id}(${(s.families || []).map((f) => f.id).join("+")})`)
+          .join("; ");
+        lines.push(
+          `- Fork-Join Wave Plan (${wavePlanPath}): Wave 1 shared base=[${w1 || "home"}]; Wave 2 disjoint shards=[${shards || "none"}]. Follow modular \`modules/<shard>.py::install(app, get_conn)\` + declarative \`seeds/<idx>_<shard>.py::apply_seed(conn)\` contracts.`,
+        );
+      } catch {
+        // Ignore malformed optional wave plan
+      }
     }
     if (riskGates && Array.isArray(riskGates.risk_gates) && riskGates.risk_gates.length > 0) {
       lines.push(

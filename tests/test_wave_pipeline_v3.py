@@ -1,0 +1,358 @@
+"""Tests for WebAnything v3 Wave Pipeline & Anti-Fake-Green Upgrades:
+1. preflight_browser.py: Dead CTA, Dead-Link/Self-Loop Storm, Collapsed Media,
+   Text/Placeholder Overlap, and Stale JS/CSS Cache-Control probes.
+2. scaffold_site.py: Fork-Join plugin `modules/` + declarative `seeds/` +
+   `site_config.json` + Shared Shell partials + Cache-Control no-store +
+   zero-collision Wave 2 drop-in shard merge.
+3. wave_planner.py: Fork-Join DAG planning, disjoint write-set verification,
+   3-tier coverage-manifest depth contract, and Split Verifier scheduling.
+4. web_graph_explorer.py + prescan_context.mjs: page archetype classification
+   (`qr_only_boundary` / `auth_wall` / `interactive_app` / `editorial`),
+   SEO directory noise detection, and Full-mode Wave Plan prompt injection.
+"""
+
+from __future__ import annotations
+
+import importlib.util
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+from webanything.web_graph_explorer import (  # noqa: E402
+    classify_page_archetype,
+    detect_seo_directory_noise,
+    export_evidence_dir_to_dsw_graph,
+)
+
+
+def _load_mod(name: str, rel: str):
+    spec = importlib.util.spec_from_file_location(name, ROOT / rel)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+pb = _load_mod("preflight_browser_v3", "tools/coupled-pipeline/preflight_browser.py")
+pr = _load_mod("preflight_reset_v3", "tools/coupled-pipeline/preflight_reset.py")
+wp = _load_mod("wave_planner_v3", "tools/coupled-pipeline/wave_planner.py")
+sc = _load_mod("scaffold_site_v3", "scripts/scaffold_site.py")
+
+
+def _png_bytes(w: int, h: int, color: tuple[int, int, int] = (30, 110, 220)) -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGB", (w, h), color).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def _find_node_bin() -> str | None:
+    if shutil.which("node"):
+        return "node"
+    try:
+        import playwright  # type: ignore
+
+        driver_dir = Path(playwright.__file__).resolve().parent / "driver"
+        for cand in (driver_dir / "node", driver_dir / "node.exe"):
+            if cand.is_file():
+                return str(cand)
+    except Exception:
+        pass
+    return None
+
+
+def test_preflight_browser_catches_dead_cta_collapsed_media_dead_links_overlaps_and_cache(tmp_path: Path) -> None:
+    site = tmp_path / "fake_green_site"
+    (site / "static").mkdir(parents=True)
+    (site / "static" / "photo.png").write_bytes(_png_bytes(320, 240))
+    (site / "static" / "noop.js").write_text("console.log('loaded');\n", encoding="utf-8")
+
+    hrefless = "".join(f"<a>目录城市{i}</a>" for i in range(35))
+    selfloops = "".join(f'<a href="/results">重复线路{i}</a>' for i in range(35))
+
+    (site / "app.py").write_text(
+        f"""from flask import Flask, make_response
+app = Flask(__name__)
+
+@app.after_request
+def add_stale_cache(resp):
+    if resp.mimetype == "application/javascript" or "noop.js" in str(resp.headers):
+        resp.headers["Cache-Control"] = "public, max-age=3600"
+    return resp
+
+@app.get("/")
+def home():
+    return '''<!doctype html><html><body style="margin:0;font-family:sans-serif">
+    <main style="padding:20px">
+      <div class="hero" style="position:relative;height:140px;width:500px">
+        <h1 style="position:absolute;left:0;top:10px;width:300px;margin:0">安心自驾出游标题</h1>
+        <p style="position:absolute;left:0;top:12px;width:300px;margin:0">重叠副标题压住主标题文字</p>
+      </div>
+      <div style="position:relative;width:240px;height:36px;margin:12px 0">
+        <span class="taro-input_placeholder" style="position:absolute;left:6px;top:6px">搜索目的地</span>
+        <input value="外滩" style="width:240px;height:36px">
+      </div>
+      <div class="hotel-card" style="width:300px;height:220px;border:1px solid #ddd">
+        <div style="height:0;overflow:hidden"><img src="/static/photo.png" style="width:220px;height:0;display:block"></div>
+        <button type="button" style="padding:8px 16px">预订</button>
+      </div>
+      <a href="/results">查看列表</a>
+    </main>
+    <script src="/static/noop.js"></script>
+    </body></html>'''
+
+@app.get("/results")
+def results():
+    return '''<!doctype html><html><body><main>{hrefless}{selfloops}</main></body></html>'''
+""",
+        encoding="utf-8",
+    )
+
+    rep = pb.run_browser_preflight(site, probe_mutations=False, probe_ctas=True, extra_viewports=())
+    assert rep["status"] == "failed"
+    il = rep["interaction_and_layout_audit"]
+    assert il["status"] == "failed"
+    assert len(il["dead_ctas"]) == 1
+    assert il["dead_ctas"][0]["label"] == "预订"
+    assert len(il["collapsed_media"]) == 1
+    assert len(il["dead_link_storms"]) == 1
+    assert len(il["text_overlaps"]) == 1
+    assert len(il["stale_cache_headers"]) == 1
+
+    gates = {rc["gate"] for rc in rep["repair_candidates"]}
+    assert {"dead_cta", "collapsed_media", "dead_links", "text_overlap", "static_cache_hygiene"} <= gates
+
+
+def test_scaffold_site_fork_join_shard_dropin_and_preflight_pass(tmp_path: Path) -> None:
+    site_dir = tmp_path / "demo_travel"
+    res = sc.scaffold_site(site_dir, site_id="demo_travel")
+    assert res["architecture"] == "fork_join_v2"
+    assert (site_dir / "site_config.json").is_file()
+    assert (site_dir / "modules" / "core.py").is_file()
+    assert (site_dir / "seeds" / "00_core.py").is_file()
+    assert (site_dir / "tools" / "build_seed.py").is_file()
+    assert (site_dir / "templates" / "_header.html").is_file()
+    assert (site_dir / "templates" / "_sidebar.html").is_file()
+    assert (site_dir / "templates" / "_footer.html").is_file()
+
+    # Drop in a simulated parallel Wave 2 shard WITHOUT editing app.py or seed.db!
+    (site_dir / "seeds" / "10_hotels.py").write_text(
+        """import sqlite3
+def apply_seed(conn: sqlite3.Connection) -> None:
+    conn.execute('CREATE TABLE IF NOT EXISTS hotels (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, city TEXT, price INTEGER)')
+    conn.execute('DELETE FROM hotels')
+    conn.execute('INSERT INTO hotels (name, city, price) VALUES (?, ?, ?)', ('外滩悦景酒店', '上海', 688))
+    conn.execute('INSERT INTO hotels (name, city, price) VALUES (?, ?, ?)', ('国贸商务酒店', '北京', 820))
+""",
+        encoding="utf-8",
+    )
+    (site_dir / "modules" / "hotels.py").write_text(
+        """from flask import jsonify, render_template_string
+def install(app, get_conn):
+    @app.get('/hotels')
+    def hotels_list():
+        conn = get_conn()
+        try:
+            rows = [dict(r) for r in conn.execute('SELECT * FROM hotels').fetchall()]
+        finally:
+            conn.close()
+        return render_template_string(
+            '{% extends "base.html" %}{% block content %}<h1>Hotels</h1>'
+            '{% for h in rows %}<div>{{ h.name }} - {{ h.city }} ¥{{ h.price }}</div>{% endfor %}{% endblock %}',
+            rows=rows,
+            active_nav='hotels',
+        )
+    @app.get('/api/hotels')
+    def api_hotels():
+        conn = get_conn()
+        try:
+            rows = [dict(r) for r in conn.execute('SELECT * FROM hotels').fetchall()]
+        finally:
+            conn.close()
+        return jsonify({'hotels': rows})
+""",
+        encoding="utf-8",
+    )
+
+    # Run reproducible seed integrator script
+    proc = subprocess.run(
+        [sys.executable, "-B", str(site_dir / "tools" / "build_seed.py")],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    built = json.loads(proc.stdout)
+    assert built["ok"] is True
+    assert built["tables"]["hotels"] == 2
+    assert built["tables"]["items"] == 2
+    assert (site_dir / "instance_seed" / "seed.db").read_bytes() == (site_dir / "instance" / "app.db").read_bytes()
+
+    # Confirm auto-discovery + no-store CSS cache header + both preflight gates pass
+    app = pb._load_flask_app(site_dir)
+    client = app.test_client()
+    r_hotels = client.get("/hotels")
+    assert r_hotels.status_code == 200
+    assert "外滩悦景酒店" in r_hotels.get_data(as_text=True)
+    r_css = client.get("/static/style.css")
+    assert r_css.status_code == 200
+    assert "no-store" in (r_css.headers.get("Cache-Control") or "")
+
+    browser_rep = pb.run_browser_preflight(site_dir, probe_mutations=False, extra_viewports=((1280, 800),))
+    assert browser_rep["status"] == "passed", browser_rep["failures"]
+    assert browser_rep["interaction_and_layout_audit"]["status"] == "passed"
+
+
+def test_wave_planner_disjoint_shards_and_3_tier_coverage_contract(tmp_path: Path) -> None:
+    families = [
+        {"id": "home", "routes": ["/"], "source_archetype": "interactive_app"},
+        {"id": "orders-account", "routes": ["/orders", "/my/home"], "source_archetype": "interactive_app"},
+        {"id": "hotels", "routes": ["/hotels", "/hotels/results"], "source_archetype": "interactive_app"},
+        {"id": "vacations", "routes": ["/vacations", "/vacations/results"], "source_archetype": "interactive_app"},
+        {"id": "help-center", "routes": ["/help", "/help/search"], "source_archetype": "editorial"},
+        {"id": "corporate", "routes": ["/corporate", "/about"], "source_archetype": "editorial"},
+        {"id": "buses", "routes": ["/buses"], "source_archetype": "qr_only_boundary"},
+        {"id": "cars", "routes": ["/cars/rental"], "source_archetype": "qr_only_boundary"},
+    ]
+    plan = wp.plan_waves_from_families("ctrip", families, max_shards=3, readonly_verifier_batches=2)
+    assert plan["disjoint_check"]["passed"] is True
+    assert plan["wave2_parallel"]["shard_count"] == 3
+    w1_ids = {f["id"] for f in plan["wave1_base"]["families"]}
+    assert {"home", "orders-account"} <= w1_ids
+    assert len(plan["wave4_verifier"]["parallel_readonly_batches"]) == 2
+    assert "hotels" in plan["wave4_verifier"]["serial_stateful_batch"]["families"]
+    assert "vacations" in plan["wave4_verifier"]["serial_stateful_batch"]["families"]
+
+    # Strict 3-tier coverage validation catches shallow fake-complete manifests
+    bad_manifest = {
+        "site_id": "ctrip",
+        "families": [
+            {"id": "hotels", "status": "implemented", "depth_tier": "interactive_read", "source_archetype": "interactive_app"},
+            {"id": "vacations", "status": "implemented", "depth_tier": "boundary_shell", "source_archetype": "interactive_app"},
+            {"id": "orders", "status": "implemented", "depth_tier": "stateful_closed_loop", "write_routes": [], "tables": []},
+        ],
+    }
+    bad_res = wp.validate_coverage_manifest(bad_manifest, strict=True)
+    assert bad_res["passed"] is False
+    codes = {v["code"] for v in bad_res["violations"]}
+    assert codes == {"SHALLOW_TRANSACTIONAL_FAMILY", "UNJUSTIFIED_BOUNDARY_SHELL", "MISSING_STATEFUL_EVIDENCE"}
+
+    good_manifest = {
+        "site_id": "ctrip",
+        "families": [
+            {
+                "id": "hotels",
+                "status": "implemented",
+                "depth_tier": "stateful_closed_loop",
+                "source_archetype": "interactive_app",
+                "write_routes": ["/hotels/create-order"],
+                "tables": ["hotels", "orders"],
+            },
+            {
+                "id": "buses",
+                "status": "implemented",
+                "depth_tier": "boundary_shell",
+                "source_archetype": "qr_only_boundary",
+            },
+            {
+                "id": "help-center",
+                "status": "implemented",
+                "depth_tier": "interactive_read",
+                "source_archetype": "editorial",
+            },
+        ],
+    }
+    good_res = wp.validate_coverage_manifest(good_manifest, strict=True)
+    assert good_res["passed"] is True
+    assert good_res["tier_counts"] == {"boundary_shell": 1, "interactive_read": 1, "stateful_closed_loop": 1}
+
+
+def test_web_graph_archetype_seo_noise_and_prescan_wave_context(tmp_path: Path) -> None:
+    qr_snap = {
+        "title": "门票·当地活动",
+        "visible_text": "携程旅行 客户端 让旅行更幸福 携程App扫码预订 微信小程序扫码预订",
+        "actions": [{"tag": "a", "label": "首页", "href": "/", "bbox": {"x": 20, "y": 15, "width": 60, "height": 30}}],
+    }
+    assert classify_page_archetype(qr_snap) == ("qr_only_boundary", "boundary_shell")
+
+    tx_snap = {
+        "title": "上海酒店预订查询",
+        "visible_text": "入住 离店 预订酒店",
+        "actions": [
+            {"tag": "input", "label": "目的地", "bbox": {"x": 100, "y": 240, "width": 200, "height": 40}},
+            {"tag": "input", "label": "关键词", "bbox": {"x": 320, "y": 240, "width": 200, "height": 40}},
+            {"tag": "button", "label": "立即支付", "bbox": {"x": 540, "y": 240, "width": 100, "height": 40}},
+        ],
+    }
+    assert classify_page_archetype(tx_snap) == ("interactive_app", "stateful_closed_loop")
+
+    seo_actions = [{"tag": "a", "label": f"城市{i}", "href": ""} for i in range(60)]
+    seo = detect_seo_directory_noise(seo_actions)
+    assert seo["seo_noise_detected"] is True
+    assert seo["hrefless_anchors"] == 60
+
+    # End-to-end export -> wave_planner -> prescan_context.mjs rendering
+    routes_dir = tmp_path / "evidence" / "authorized-browser-export" / "routes"
+    routes_dir.mkdir(parents=True)
+    (routes_dir / "home.json").write_text(
+        json.dumps({"source_url": "https://www.ctrip.com/", "canonical_local_route": "/", **tx_snap}),
+        encoding="utf-8",
+    )
+    (routes_dir / "buses.json").write_text(
+        json.dumps({"source_url": "https://bus.ctrip.com/", "canonical_local_route": "/bus", **qr_snap}),
+        encoding="utf-8",
+    )
+    (routes_dir / "guides.json").write_text(
+        json.dumps(
+            {
+                "source_url": "https://you.ctrip.com/",
+                "canonical_local_route": "/you",
+                "title": "攻略社区",
+                "visible_text": "旅游攻略",
+                "actions": seo_actions,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    graph_dir = tmp_path / "evidence" / "web_graph"
+    export_evidence_dir_to_dsw_graph(
+        tmp_path / "evidence",
+        graph_dir,
+        site_id="ctrip",
+        display_name="携程",
+        seed_url="https://www.ctrip.com/",
+    )
+    cov = json.loads((graph_dir / "coverage_report.json").read_text(encoding="utf-8"))
+    assert cov["qr_only_boundaries_count"] == 1
+    assert cov["seo_noise_routes_count"] == 1
+
+    plan = wp.plan_waves_from_prescan(graph_dir, max_shards=2)
+    (graph_dir / "wave-plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    node_bin = _find_node_bin()
+    if node_bin:
+        ctx_mjs = (ROOT / "tools" / "coupled-pipeline" / "prescan_context.mjs").as_uri()
+        out = subprocess.check_output(
+            [
+                node_bin,
+                "--input-type=module",
+                "-e",
+                f'import {{ buildPrescanPromptSection }} from "{ctx_mjs}";'
+                f'console.log(JSON.stringify({{ full: buildPrescanPromptSection({json.dumps(str(tmp_path / "evidence"))}, {{ taskGrounded: false }}), '
+                f'jit: buildPrescanPromptSection({json.dumps(str(tmp_path / "evidence"))}, {{ taskGrounded: true }}) }}));',
+            ],
+            text=True,
+        )
+        rendered = json.loads(out)
+        assert rendered["jit"] == ""
+        assert "qr_only_boundary->boundary_shell" in rendered["full"]
+        assert "SEO_NOISE_PRUNE" in rendered["full"]
+        assert "Fork-Join Wave Plan" in rendered["full"]
