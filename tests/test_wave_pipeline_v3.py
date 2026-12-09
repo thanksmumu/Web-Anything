@@ -43,6 +43,7 @@ def _load_mod(name: str, rel: str):
 
 
 pb = _load_mod("preflight_browser_v3", "tools/coupled-pipeline/preflight_browser.py")
+agd = _load_mod("artifact_gap_detector_v3", "tools/coupled-pipeline/artifact_gap_detector.py")
 pr = _load_mod("preflight_reset_v3", "tools/coupled-pipeline/preflight_reset.py")
 wp = _load_mod("wave_planner_v3", "tools/coupled-pipeline/wave_planner.py")
 sc = _load_mod("scaffold_site_v3", "scripts/scaffold_site.py")
@@ -583,5 +584,98 @@ def reset():
     assert good_fpa["status"] == "passed"
     assert good_fpa["shared_fake_panels"] == []
     assert good_fpa["semantic_destination_mismatches"] == []
+
+
+def test_artifact_gap_detector_discovers_missing_l2_and_closes_after_recapture(tmp_path: Path) -> None:
+    web_dir = tmp_path / "web_site"
+    (web_dir / "assets" / "hotels").mkdir(parents=True)
+    Image.new("RGB", (64, 64), (20, 80, 160)).save(web_dir / "assets" / "hotels" / "real_hotel_01.png")
+    (web_dir / "coverage_report.json").write_text(
+        json.dumps(
+            {
+                "auth_gated_routes": [
+                    {"requested_url": "https://my.ctrip.com/myinfo/home", "route_family": "/myinfo/home"}
+                ],
+                "uncaptured_nav_families": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    mob_dir = tmp_path / "mobile_apk"
+    mob_dir.mkdir(parents=True)
+    Image.new("RGB", (108, 240), (245, 245, 245)).save(mob_dir / "apk_04_after_login.png")
+    (mob_dir / "apk_04_after_login.xml").write_text(
+        """<?xml version='1.0' encoding='UTF-8'?>
+<hierarchy rotation="0">
+  <node class="android.widget.FrameLayout" package="ctrip.android.view" clickable="false" bounds="[0,0][1080,2400]">
+    <node class="android.widget.RelativeLayout" package="ctrip.android.view" clickable="true" bounds="[438,1090][641,1234]">
+      <node class="android.widget.TextView" text="礼品卡" package="ctrip.android.view" clickable="false" bounds="[491,1180][587,1218]" />
+    </node>
+    <node class="android.widget.FrameLayout" package="ctrip.android.view" clickable="true" bounds="[367,1589][713,1744]">
+      <node class="android.widget.TextView" text="老友亲情卡" package="ctrip.android.view" clickable="false" bounds="[410,1625][595,1668]" />
+      <node class="android.widget.TextView" text="帮长辈解锁福利" package="ctrip.android.view" clickable="false" bounds="[410,1669][634,1707]" />
+    </node>
+    <node resource-id="o_uc_ctriphome_navigation_show" class="android.view.ViewGroup" package="ctrip.android.view" clickable="false" bounds="[34,1855][356,1967]">
+      <node class="android.widget.TextView" text="有奖任务" package="ctrip.android.view" clickable="false" bounds="[146,1884][306,1938]" />
+    </node>
+  </node>
+</hierarchy>""",
+        encoding="utf-8",
+    )
+
+    fe_dir = tmp_path / "frontend"
+    fe_dir.mkdir(parents=True)
+    (fe_dir / "CtripSubpages.tsx").write_text(
+        """export const L2_SUBPAGE_TITLES: Record<string, string> = {
+  gift_cards: "携程礼品卡 · 任我行",
+  elder_card: "老友亲情卡 · 长辈关怀",
+};
+""",
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "gap_out"
+    rep = agd.scan_artifact_gaps(
+        app_id="ctrip",
+        seed_url="https://www.ctrip.com/",
+        web_dirs=[web_dir],
+        mobile_dirs=[mob_dir],
+        frontend_dirs=[fe_dir],
+        out_dir=out_dir,
+    )
+    assert rep["is_evidence_complete"] is False
+    assert rep["summary"]["reusable_web_media_assets_count"] == 1
+    assert rep["summary"]["ungrounded_frontend_subpages_count"] == 2
+    by_fk = {m["feature_key"]: m for m in rep["missing_entries"]}
+    assert set(by_fk.keys()) == {"gift_cards", "elder_card", "creator_tasks"}
+    assert by_fk["gift_cards"]["surface_scope"] == "web_and_mobile"
+    assert "https://lipin.ctrip.com/" in by_fk["gift_cards"]["web_urls_to_capture"]
+    assert by_fk["elder_card"]["surface_scope"] == "mobile_exclusive"
+    assert by_fk["creator_tasks"]["surface_scope"] == "mobile_exclusive"
+
+    web_reqs = json.loads((out_dir / "web_recapture_requests.json").read_text(encoding="utf-8"))
+    web_urls = {r["url"] for r in web_reqs["suggested_recapture"]}
+    assert "https://my.ctrip.com/myinfo/home" in web_urls
+    assert "https://lipin.ctrip.com/" in web_urls
+
+    mob_reqs = json.loads((out_dir / "mobile_recapture_requests.json").read_text(encoding="utf-8"))
+    assert len(mob_reqs["requests"]) == 3
+
+    # Simulate completing Mobile L2 supplemental capture -> gap closes to is_evidence_complete=True
+    for fk in ("gift_cards", "elder_card", "creator_tasks"):
+        Image.new("RGB", (108, 240), (255, 255, 255)).save(mob_dir / f"l2_{fk}.png")
+    rep_after = agd.scan_artifact_gaps(
+        app_id="ctrip",
+        seed_url="https://www.ctrip.com/",
+        web_dirs=[web_dir],
+        mobile_dirs=[mob_dir],
+        frontend_dirs=[fe_dir],
+        out_dir=out_dir,
+    )
+    assert rep_after["is_evidence_complete"] is True
+    assert rep_after["summary"]["missing_l2_entries_count"] == 0
+    assert rep_after["summary"]["ungrounded_frontend_subpages_count"] == 0
+
 
 

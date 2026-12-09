@@ -113,6 +113,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_recap.add_argument("--max-in-page-probes", type=int, default=4)
     p_recap.add_argument("--width", type=int, default=1440)
     p_recap.add_argument("--height", type=int, default=1000)
+    p_recap.add_argument(
+        "--converge",
+        action="store_true",
+        help="Continue crawling newly discovered authenticated child links & in-page states until natural convergence",
+    )
     p_recap.add_argument("--dsw-graph-out", default="", help="Optional extra export directory for DSW Inspector Dashboard")
 
     p_login = sub.add_parser("login-bridge", help="Open headed Chromium to log in manually and save storage_state")
@@ -204,7 +209,9 @@ def main(argv: list[str] | None = None) -> int:
                 prior_count = len(json.loads(ckpt_path.read_text(encoding="utf-8")).get("captured_records") or [])
             except Exception:
                 prior_count = 0
-        max_pages = args.max_pages if args.max_pages > 0 else (prior_count + len(target_urls) + 8)
+        converge_recap = bool(getattr(args, "converge", False))
+        default_cap = prior_count + len(target_urls) + (48 if converge_recap else 8)
+        max_pages = args.max_pages if args.max_pages > 0 else default_cap
         cfg = WebPrescanConfig(
             site_id=args.site_id,
             display_name=args.name or args.site_id,
@@ -213,13 +220,13 @@ def main(argv: list[str] | None = None) -> int:
             storage_state_path=Path(args.storage_state).resolve() if args.storage_state else None,
             extra_allowed_hosts=tuple(args.allow_host or ()),
             max_pages=max_pages,
-            max_depth=args.max_depth,
+            max_depth=max(args.max_depth, 3) if converge_recap else args.max_depth,
             max_family_deep=args.max_family_deep,
             viewport_width=args.width,
             viewport_height=args.height,
             resume=True,
             dsw_graph_out=Path(args.dsw_graph_out).resolve() if args.dsw_graph_out else None,
-            converge=False,
+            converge=converge_recap,
             probe_in_page=True,
             max_in_page_probes_per_page=max(0, int(args.max_in_page_probes)),
             recapture_urls=tuple(target_urls),

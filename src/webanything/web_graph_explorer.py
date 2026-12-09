@@ -1975,11 +1975,14 @@ def run_login_bridge(
     viewport_height: int = 1000,
 ) -> dict[str, Any]:
     """Open a headed Chromium login window so the user can authenticate manually,
-    then persist Playwright storage_state without printing any cookies or secrets.
+    continuously auto-saving Playwright storage_state every 2.5s (without printing
+    any cookies or secrets) until the window is closed or terminated.
     """
+    import sys as _sys
     from playwright.sync_api import sync_playwright
 
     storage_state_path.parent.mkdir(parents=True, exist_ok=True)
+    final_url = url
     with sync_playwright() as pw:
         browser = pw.chromium.launch(headless=False)
         ctx_kwargs: dict[str, Any] = {"viewport": {"width": viewport_width, "height": viewport_height}}
@@ -1989,17 +1992,35 @@ def run_login_bridge(
         page = context.new_page()
         page.goto(url, wait_until="domcontentloaded", timeout=30_000)
         print(
-            f"[login-bridge] Browser opened at {url}.\n"
-            f"[login-bridge] Complete sign-in in the browser window, then press ENTER here to save state...",
+            f"[login-bridge] Headed Chromium opened at {url}.\n"
+            f"[login-bridge] Auto-saving authenticated session to {storage_state_path} every 2.5s.\n"
+            f"[login-bridge] Sign in directly in the window (you may leave it open or close it when done).",
             flush=True,
         )
+        if _sys.stdin is not None and _sys.stdin.isatty():
+            try:
+                input()
+            except EOFError:
+                pass
+            try:
+                context.storage_state(path=str(storage_state_path))
+                final_url = page.url
+            except Exception:
+                pass
+        else:
+            # Daemon / non-TTY mode: keep window open and continuously sync storage_state
+            while browser.is_connected() and len(context.pages) > 0:
+                try:
+                    active_page = context.pages[-1]
+                    final_url = active_page.url or final_url
+                    context.storage_state(path=str(storage_state_path))
+                    active_page.wait_for_timeout(2_500)
+                except Exception:
+                    break
         try:
-            input()
-        except EOFError:
+            browser.close()
+        except Exception:
             pass
-        context.storage_state(path=str(storage_state_path))
-        final_url = page.url
-        browser.close()
     return {
         "ok": True,
         "saved_to": str(storage_state_path),
