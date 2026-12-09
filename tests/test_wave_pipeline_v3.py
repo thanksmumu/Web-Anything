@@ -453,3 +453,135 @@ def test_wave_planner_4way_disjoint_subgraph_sharding_and_exploration_gate(tmp_p
     rc_bad = wp.main(["plan", "--graph-dir", str(graph_dir), "--out", str(out_bad), "--require-complete"])
     assert rc_bad == 3
 
+
+def test_preflight_browser_catches_fake_shared_sheet_and_semantic_mismatch(tmp_path: Path) -> None:
+    bad_site = tmp_path / "bad_fake_sheets"
+    bad_site.mkdir(parents=True)
+    (bad_site / "app.py").write_text(
+        """from flask import Flask, jsonify
+app = Flask(__name__)
+
+@app.get("/")
+def home():
+    return '<html><body><h1>携程旅行首页</h1><a href="/m/my">进入手机端我的</a></body></html>'
+
+@app.get("/m/hotels")
+def m_hotels():
+    return '<html><body><header><a href="/m/my">‹ 返回</a><h1>上海酒店预订</h1></header><p>精选商旅特惠酒店</p></body></html>'
+
+@app.get("/m/favorites")
+def m_favorites():
+    return '<html><body><header><a href="/m/my">‹ 返回</a><h1>我的收藏</h1></header><p>外滩华尔道夫酒店</p></body></html>'
+
+@app.get("/m/my")
+def m_my():
+    return '''<html><body>
+      <h1>张爱丽 · 黄金贵宾</h1>
+      <div>
+        <a href="/m/favorites">1<br>收藏</a>
+        <a href="/m/hotels">7<br>浏览历史</a>
+        <button type="button" onclick="openFakeSheet()">3<br>优惠券</button>
+        <button type="button" onclick="openFakeSheet()">礼品卡</button>
+        <a href="/m/favorites">购物车</a>
+      </div>
+      <div id="fake-sheet" class="modal-sheet" style="display:none;width:320px;height:180px;">
+        <strong>我的优惠券 (3)</strong>
+        <p>商旅酒店满500减30 · 国内机票立减25</p>
+      </div>
+      <script>
+        function openFakeSheet() {
+          document.getElementById('fake-sheet').style.display = 'block';
+        }
+      </script>
+    </body></html>'''
+
+@app.post("/_reset")
+def reset():
+    return jsonify(ok=True)
+""",
+        encoding="utf-8",
+    )
+
+    bad_report = pb.run_browser_preflight(
+        bad_site,
+        extra_viewports=(),
+        probe_mutations=False,
+        probe_ctas=True,
+    )
+    assert bad_report["status"] == "failed"
+    fpa = bad_report["interaction_and_layout_audit"]["fake_panel_audit"]
+    assert fpa["status"] == "failed"
+    assert len(fpa["shared_fake_panels"]) >= 1
+    shared_buckets = fpa["shared_fake_panels"][0]["distinct_buckets"]
+    assert "coupons" in shared_buckets and "gift_card" in shared_buckets
+
+    mismatched_buckets = {m["bucket"] for m in fpa["semantic_destination_mismatches"]}
+    assert {"gift_card", "history", "cart"}.issubset(mismatched_buckets)
+    repair_gates = {r["gate"] for r in bad_report["repair_candidates"]}
+    assert "fake_panel" in repair_gates
+    assert "semantic_destination_mismatch" in repair_gates
+
+    # Repaired site with dedicated full-page L2 subpages passes cleanly
+    good_site = tmp_path / "good_dedicated_subpages"
+    good_site.mkdir(parents=True)
+    (good_site / "app.py").write_text(
+        """from flask import Flask, jsonify
+app = Flask(__name__)
+
+@app.get("/")
+def home():
+    return '<html><body><h1>携程旅行首页</h1><a href="/m/my">进入手机端我的</a></body></html>'
+
+@app.get("/m/my")
+def m_my():
+    return '''<html><body>
+      <h1>张爱丽 · 黄金贵宾</h1>
+      <div>
+        <a href="/m/favorites">1<br>收藏</a>
+        <a href="/m/history">7<br>浏览历史</a>
+        <a href="/m/coupons">3<br>优惠券</a>
+        <a href="/m/gift-cards">礼品卡</a>
+        <a href="/m/cart">购物车</a>
+      </div>
+    </body></html>'''
+
+@app.get("/m/favorites")
+def m_favorites():
+    return '<html><body><header><a href="/m/my">‹ 返回</a><h1>我的收藏</h1></header><p>已收藏1家酒店</p></body></html>'
+
+@app.get("/m/history")
+def m_history():
+    return '<html><body><header><a href="/m/my">‹ 返回</a><h1>浏览历史</h1></header><p>最近浏览7条足迹</p></body></html>'
+
+@app.get("/m/coupons")
+def m_coupons():
+    return '<html><body><header><a href="/m/my">‹ 返回</a><h1>优惠券与领券中心</h1></header><p>满500减30酒店券</p></body></html>'
+
+@app.get("/m/gift-cards")
+def m_gift_cards():
+    return '<html><body><header><a href="/m/my">‹ 返回</a><h1>携程礼品卡 · 任我行</h1></header><p>购卡与卡密绑定</p></body></html>'
+
+@app.get("/m/cart")
+def m_cart():
+    return '<html><body><header><a href="/m/my">‹ 返回</a><h1>旅行购物车</h1></header><p>待结算行程清单</p></body></html>'
+
+@app.post("/_reset")
+def reset():
+    return jsonify(ok=True)
+""",
+        encoding="utf-8",
+    )
+
+    good_report = pb.run_browser_preflight(
+        good_site,
+        extra_viewports=(),
+        probe_mutations=False,
+        probe_ctas=True,
+    )
+    assert good_report["status"] == "passed", good_report["failures"]
+    good_fpa = good_report["interaction_and_layout_audit"]["fake_panel_audit"]
+    assert good_fpa["status"] == "passed"
+    assert good_fpa["shared_fake_panels"] == []
+    assert good_fpa["semantic_destination_mismatches"] == []
+
+

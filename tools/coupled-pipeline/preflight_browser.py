@@ -76,6 +76,81 @@ PRIMARY_CTA_RE = re.compile(
 
 CACHE_MAX_AGE_RE = re.compile(r"max-age\s*=\s*(\d+)", re.IGNORECASE)
 
+PROFILE_HUB_ROUTE_RE = re.compile(
+    r"(?:^|/)(?:m/)?(?:my|me|profile|account|user|mine|center)(?:/|$)",
+    re.IGNORECASE,
+)
+
+SEMANTIC_ACTION_EXCLUDE_RE = re.compile(
+    r"(加入|添加|立即|一键|去领|取消|删除|清空|导出|分享|已收藏|已签到|add\s*to|remove|clear|delete|claim\s*now)",
+    re.IGNORECASE,
+)
+
+AUTH_GATE_DEST_RE = re.compile(
+    r"(/login|/signin|/auth|请先登录|账号登录|扫码登录|sign\s*in|log\s*in)",
+    re.IGNORECASE,
+)
+
+# (bucket_id, trigger_pattern, expected_destination_pattern, profile_only_extra_trigger_pattern)
+SEMANTIC_DOMAIN_BUCKETS: tuple[
+    tuple[str, re.Pattern[str], re.Pattern[str], re.Pattern[str] | None], ...
+] = (
+    (
+        "cart",
+        re.compile(r"^(?:旅行|我的)?购物车$|^shopping\s*cart$", re.IGNORECASE),
+        re.compile(r"(购物车|待结算|合并下单|shopping\s*cart|\bcart\b|shopping\s*bag)", re.IGNORECASE),
+        None,
+    ),
+    (
+        "history",
+        re.compile(r"^(?:浏览历史|浏览足迹|最近浏览|我的足迹)$|^browsing\s*history$", re.IGNORECASE),
+        re.compile(r"(浏览历史|浏览足迹|最近浏览|历史记录|足迹|history|footprint)", re.IGNORECASE),
+        None,
+    ),
+    (
+        "gift_card",
+        re.compile(r"^(?:携程)?(?:礼品卡|任我行)(?:商城)?$|^gift\s*cards?$", re.IGNORECASE),
+        re.compile(r"(礼品卡|任我行|任我住|gift[_\-\s]*card|购卡|绑卡|卡密)", re.IGNORECASE),
+        None,
+    ),
+    (
+        "coupons",
+        re.compile(r"^(?:我的|可用)?优惠券$|^领券中心$|^coupons?$", re.IGNORECASE),
+        re.compile(r"(优惠券|领券|券包|coupon|立减券|满\s*\d+\s*减|折扣券)", re.IGNORECASE),
+        None,
+    ),
+    (
+        "voucher_invoice",
+        re.compile(r"^(?:报销凭证|电子发票|发票中心|报销发票)$|^invoices?$", re.IGNORECASE),
+        re.compile(r"(报销|凭证|电子发票|发票抬头|开票|税号|invoice|voucher|receipt)", re.IGNORECASE),
+        None,
+    ),
+    (
+        "favorites",
+        re.compile(r"^(?:我的收藏|收藏夹)$|^favorites?$|^saved$", re.IGNORECASE),
+        re.compile(r"(收藏|心愿单|favorites?|saved|bookmarks?)", re.IGNORECASE),
+        re.compile(r"^收藏$", re.IGNORECASE),
+    ),
+    (
+        "wallet",
+        re.compile(r"^(?:我的钱包|拿去花|生意人贷|信用贷)$|^my\s*wallet$", re.IGNORECASE),
+        re.compile(r"(钱包|余额|拿去花|生意人贷|信用贷|额度|银行卡|账单|wallet|balance|credit|loan)", re.IGNORECASE),
+        None,
+    ),
+    (
+        "reviews",
+        re.compile(r"^(?:待点评|评价中心|我的点评)$|^pending\s*reviews?$", re.IGNORECASE),
+        re.compile(r"(待点评|点评|评价|写评价|晒单|reviews?)", re.IGNORECASE),
+        None,
+    ),
+    (
+        "checklist",
+        re.compile(r"^(?:商旅)?(?:出行清单|出行检查清单|行李清单)$|^packing\s*list$", re.IGNORECASE),
+        re.compile(r"(清单|行李|待办|准备事项|checklist|packing)", re.IGNORECASE),
+        None,
+    ),
+)
+
 
 def _is_loopback(hostname: str | None) -> bool:
     if not hostname:
@@ -801,13 +876,15 @@ def _probe_engine_closure(
             continue
 
     # 3: Mobile (/m*) namespace escape audit (ensure mobile pages don't leak links to PC routes lacking back nav)
-    mobile_routes = [
+    all_mobile_routes = [
         r.rule
         for r in sorted(app.url_map.iter_rules(), key=lambda x: x.rule)
         if "GET" in (r.methods or set())
         and "<" not in r.rule
         and (r.rule == "/m" or r.rule.startswith("/m/"))
-    ][:6]
+    ]
+    priority_mobile = [r for r in all_mobile_routes if PROFILE_HUB_ROUTE_RE.search(r) or r in {"/m", "/m/", "/m/trips", "/m/messages"}]
+    mobile_routes = list(dict.fromkeys(priority_mobile + all_mobile_routes))[:16]
     if mobile_routes:
         orig_vp = page.viewport_size or {"width": 1440, "height": 1000}
         page.set_viewport_size({"width": 390, "height": 844})
@@ -848,6 +925,304 @@ def _probe_engine_closure(
         "dead_engine_controls": dead_engine_controls[:12],
         "duplicate_card_hrefs": duplicate_card_hrefs[:10],
         "mobile_route_escapes": mobile_route_escapes[:10],
+    }
+
+
+def _match_semantic_bucket(raw_text: str, *, is_profile_hub: bool) -> str | None:
+    clean_full = re.sub(r"\s+", " ", (raw_text or "").strip())
+    if not clean_full or len(clean_full) > 40:
+        return None
+    if PRIMARY_CTA_RE.search(clean_full) or SKIP_PROBE_ACTION_RE.search(clean_full):
+        return None
+    if SEMANTIC_ACTION_EXCLUDE_RE.search(clean_full):
+        return None
+    lines = [
+        re.sub(r"[›>»→]+$", "", ln.strip()).strip()
+        for ln in re.split(r"[\r\n·|]+", raw_text or "")
+        if ln.strip()
+    ]
+    # Also strip standalone numeric/unit counters like "3 张" or "(2)"
+    candidates: list[str] = []
+    for ln in lines:
+        stripped = re.sub(r"\(\d+\)$", "", ln).strip()
+        if 2 <= len(stripped) <= 16:
+            candidates.append(stripped)
+    norm_full = re.sub(r"[›>»→\(\)\d]+$", "", clean_full).strip()
+    if 2 <= len(norm_full) <= 16 and norm_full not in candidates:
+        candidates.append(norm_full)
+
+    for token in candidates:
+        for bucket_id, trig_re, _dest_re, profile_re in SEMANTIC_DOMAIN_BUCKETS:
+            if trig_re.search(token):
+                return bucket_id
+            if is_profile_hub and profile_re is not None and profile_re.search(token):
+                return bucket_id
+    return None
+
+
+def _probe_fake_panels_and_semantics(
+    page: Any,
+    base_url: str,
+    candidate_routes: list[str],
+    app: Any,
+    reset_route: str | None,
+    reset_method: str,
+    *,
+    max_routes: int = 4,
+    max_probes_per_route: int = 8,
+) -> dict[str, Any]:
+    """Anti-Fake-Sheet & Semantic Destination Audit Gate:
+    1) shared_fake_panels: >=2 distinct semantic domain triggers on the same page opening the
+       exact same generic in-page modal/sheet signature (sheet stuffing) OR collapsing onto the
+       same unrelated fallback URL.
+    2) semantic_destination_mismatches: secondary domain entries (购物车, 浏览历史, 礼品卡, 优惠券,
+       报销凭证, 收藏, 我的钱包, 待点评, 出行清单) landing on a modal or page with zero semantic
+       overlap with the clicked domain feature.
+    """
+    bucket_dest_map = {b_id: dest_re for b_id, _t, dest_re, _p in SEMANTIC_DOMAIN_BUCKETS}
+    hub_routes: list[str] = []
+    for r in sorted(app.url_map.iter_rules(), key=lambda x: x.rule):
+        if "GET" not in (r.methods or set()) or "<" in r.rule:
+            continue
+        if r.rule.startswith(("/api/", "/static/", "/assets/", "/_")):
+            continue
+        if PROFILE_HUB_ROUTE_RE.search(r.rule):
+            hub_routes.append(r.rule)
+    scan_routes = list(dict.fromkeys(hub_routes + list(candidate_routes[:2])))[:max_routes]
+
+    probed: list[dict[str, Any]] = []
+    shared_fake_panels: list[dict[str, Any]] = []
+    semantic_mismatches: list[dict[str, Any]] = []
+    orig_vp = page.viewport_size or {"width": 1440, "height": 1000}
+
+    try:
+        for route in scan_routes:
+            is_mobile_route = route == "/m" or route.startswith("/m/")
+            is_profile_hub = bool(PROFILE_HUB_ROUTE_RE.search(route))
+            target_vp = {"width": 390, "height": 844} if is_mobile_route else orig_vp
+            page.set_viewport_size(target_vp)
+            try:
+                page.goto(base_url + route, wait_until="domcontentloaded", timeout=10_000)
+                page.wait_for_timeout(140)
+            except Exception:
+                continue
+
+            raw_controls = page.evaluate(
+                r"""() => {
+                  const out = [];
+                  const nodes = document.querySelectorAll('a[href], button, [role="button"]');
+                  nodes.forEach((el, idx) => {
+                    if (el.closest('footer, [class*="tabbar"], [class*="bottom-nav"]')) return;
+                    const st = getComputedStyle(el);
+                    if (st.display === 'none' || st.visibility === 'hidden' || Number(st.opacity) === 0) return;
+                    if (el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+                    const r = el.getBoundingClientRect();
+                    if (r.width < 18 || r.height < 14) return;
+                    const rawText = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('title') || '').trim();
+                    if (!rawText || rawText.length > 48) return;
+                    out.push({
+                      dom_index: idx,
+                      raw_text: rawText,
+                      href: (el.getAttribute('href') || '').trim(),
+                    });
+                  });
+                  return out;
+                }"""
+            )
+
+            picked_by_bucket: dict[str, dict[str, Any]] = {}
+            for ctrl in raw_controls or []:
+                b_id = _match_semantic_bucket(ctrl.get("raw_text", ""), is_profile_hub=is_profile_hub)
+                if not b_id or b_id in picked_by_bucket:
+                    continue
+                picked_by_bucket[b_id] = {**ctrl, "bucket": b_id}
+                if len(picked_by_bucket) >= max_probes_per_route:
+                    break
+
+            if not picked_by_bucket:
+                continue
+
+            route_outcomes: list[dict[str, Any]] = []
+            for b_id, item in picked_by_bucket.items():
+                try:
+                    page.goto(base_url + route, wait_until="domcontentloaded", timeout=10_000)
+                    page.wait_for_timeout(120)
+                    before = page.evaluate(
+                        r"""() => {
+                          const lines = (document.body ? document.body.innerText : '')
+                            .split(/\n+/).map(s => s.trim()).filter(Boolean);
+                          return {
+                            path: location.pathname + location.search + location.hash,
+                            lines: lines.slice(0, 600),
+                          };
+                        }"""
+                    )
+                    loc = page.locator('a[href], button, [role="button"]').nth(int(item["dom_index"]))
+                    loc.scroll_into_view_if_needed(timeout=2_000)
+                    loc.click(timeout=2_500)
+                    page.wait_for_timeout(240)
+                    try:
+                        page.wait_for_load_state("domcontentloaded", timeout=1_500)
+                    except Exception:
+                        pass
+                    after = page.evaluate(
+                        r"""(beforeLines) => {
+                          const beforeSet = new Set(beforeLines || []);
+                          const bodyText = document.body ? document.body.innerText : '';
+                          const lines = bodyText.split(/\n+/).map(s => s.trim()).filter(Boolean);
+                          const added = lines.filter(l => !beforeSet.has(l)).slice(0, 40).join(' ');
+                          const modalSel = 'dialog[open], [role="dialog"], [class*="modal"], [class*="sheet"], [class*="drawer"], [class*="popup"]';
+                          let modalHeading = '';
+                          let modalText = '';
+                          for (const m of document.querySelectorAll(modalSel)) {
+                            const st = getComputedStyle(m);
+                            const r = m.getBoundingClientRect();
+                            if (st.display === 'none' || st.visibility === 'hidden' || Number(st.opacity) === 0) continue;
+                            if (r.width < 80 || r.height < 50) continue;
+                            const h = m.querySelector('h1, h2, h3, h4, strong, [class*="title"], [class*="header"]');
+                            if (h && !modalHeading) modalHeading = (h.innerText || '').trim().slice(0, 80);
+                            modalText += ' ' + (m.innerText || '').trim().slice(0, 500);
+                          }
+                          const headings = [...document.querySelectorAll('h1, h2, h3, header, [class*="page-title"], [class*="nav-title"], [class*="sub-head"]')]
+                            .filter(e => {
+                              const st = getComputedStyle(e);
+                              return st.display !== 'none' && st.visibility !== 'hidden';
+                            })
+                            .map(e => (e.innerText || '').trim().replace(/\s+/g, ' '))
+                            .filter(Boolean)
+                            .slice(0, 8)
+                            .join(' | ');
+                          return {
+                            path: location.pathname + location.search + location.hash,
+                            title: document.title || '',
+                            modal_heading: modalHeading,
+                            modal_text: modalText.trim(),
+                            headings: headings.slice(0, 400),
+                            added_text: added.slice(0, 800),
+                            body_sample: bodyText.replace(/\s+/g, ' ').trim().slice(0, 1800),
+                          };
+                        }""",
+                        before.get("lines") or [],
+                    )
+                except Exception:
+                    continue
+
+                before_path = str(before.get("path") or route)
+                after_path = str(after.get("path") or before_path)
+                path_changed = after_path != before_path
+                modal_heading = str(after.get("modal_heading") or "")
+                modal_text = str(after.get("modal_text") or "")
+                added_text = str(after.get("added_text") or "")
+                headings = str(after.get("headings") or "")
+                title = str(after.get("title") or "")
+                body_sample = str(after.get("body_sample") or "")
+
+                if not path_changed and not modal_text and not added_text:
+                    # Dead/no-op control (handled by engine_closure / dead_cta or self-link)
+                    if item.get("href") and item["href"].split("#")[0] == route:
+                        semantic_mismatches.append(
+                            {
+                                "route": route,
+                                "bucket": b_id,
+                                "label": re.sub(r"\s+", " ", item["raw_text"])[:32],
+                                "after_path": after_path,
+                                "reason": "self_loop_no_subpage",
+                                "observed": f"Self-looped onto {after_path} with zero subpage or panel change",
+                            }
+                        )
+                    continue
+
+                auth_hay = f"{after_path} {title} {modal_heading}"
+                is_auth_gate = bool(AUTH_GATE_DEST_RE.search(auth_hay))
+                dest_haystack = (
+                    f"{after_path} {title} {headings} {body_sample}"
+                    if path_changed
+                    else f"{modal_heading} {modal_text} {added_text}"
+                )
+                expected_re = bucket_dest_map[b_id]
+                sem_matched = is_auth_gate or bool(expected_re.search(dest_haystack))
+
+                raw_sig = (modal_heading or modal_text[:180] or added_text[:180]).strip()
+                norm_sig = re.sub(r"\s+", " ", raw_sig)[:160]
+                outcome = {
+                    "route": route,
+                    "bucket": b_id,
+                    "label": re.sub(r"\s+", " ", item["raw_text"])[:32],
+                    "before_path": before_path,
+                    "after_path": after_path,
+                    "path_changed": path_changed,
+                    "panel_sig": norm_sig if not path_changed else "",
+                    "semantic_match": sem_matched,
+                    "observed_heading": (headings or modal_heading or title)[:120],
+                }
+                probed.append(outcome)
+                route_outcomes.append(outcome)
+
+                if not sem_matched:
+                    semantic_mismatches.append(
+                        {
+                            "route": route,
+                            "bucket": b_id,
+                            "label": outcome["label"],
+                            "after_path": after_path,
+                            "reason": "semantic_destination_mismatch",
+                            "observed": (
+                                f"Navigated to {after_path} ({outcome['observed_heading'] or body_sample[:80]})"
+                                if path_changed
+                                else f"Opened panel {norm_sig[:100]!r}"
+                            ),
+                        }
+                    )
+
+            # Group 1: In-page shared fake modal/sheet reuse across >=2 distinct semantic buckets
+            by_panel: dict[str, list[dict[str, Any]]] = {}
+            for oc in route_outcomes:
+                if not oc["path_changed"] and oc["panel_sig"]:
+                    by_panel.setdefault(oc["panel_sig"], []).append(oc)
+            for sig, group in by_panel.items():
+                buckets = sorted({g["bucket"] for g in group})
+                if len(buckets) >= 2:
+                    shared_fake_panels.append(
+                        {
+                            "route": route,
+                            "kind": "in_page_fake_sheet_reuse",
+                            "distinct_buckets": buckets,
+                            "labels": [g["label"] for g in group],
+                            "shared_signature": sig[:120],
+                        }
+                    )
+
+            # Group 2: Multiple distinct semantic buckets collapsing onto the exact same unrelated fallback URL
+            by_dest_url: dict[str, list[dict[str, Any]]] = {}
+            for oc in route_outcomes:
+                if oc["path_changed"]:
+                    by_dest_url.setdefault(oc["after_path"], []).append(oc)
+            for dest_url, group in by_dest_url.items():
+                buckets = sorted({g["bucket"] for g in group})
+                if len(buckets) >= 2 and any(not g["semantic_match"] for g in group):
+                    shared_fake_panels.append(
+                        {
+                            "route": route,
+                            "kind": "duplicate_fallback_route",
+                            "distinct_buckets": buckets,
+                            "labels": [g["label"] for g in group],
+                            "shared_destination": dest_url,
+                        }
+                    )
+    finally:
+        page.set_viewport_size(orig_vp)
+
+    if reset_route:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
+
+    has_fail = bool(shared_fake_panels or semantic_mismatches)
+    return {
+        "status": "failed" if has_fail else ("passed" if probed else "not_applicable"),
+        "probed_count": len(probed),
+        "shared_fake_panels": shared_fake_panels[:10],
+        "semantic_destination_mismatches": semantic_mismatches[:12],
+        "probed": probed[:20],
     }
 
 
@@ -1105,6 +1480,26 @@ def _build_repair_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
             bad.get("route", "/m"),
             "Mobile (/m*) pages must keep users inside the /m/* navigation stack with working back buttons instead of leaking to PC pages",
             f"Mobile page {bad.get('route')} leaks {bad.get('count')} link(s) to PC routes: {bad.get('escapes', [])[:3]}",
+        )
+    fpa = il.get("fake_panel_audit") or {}
+    if fpa.get("shared_fake_panels"):
+        bad = fpa["shared_fake_panels"][0]
+        target_desc = bad.get("shared_signature") or bad.get("shared_destination")
+        add(
+            "fake_panel",
+            "major",
+            bad.get("route", "/"),
+            "Distinct L2 feature entries (优惠券/礼品卡/购物车/浏览历史/报销凭证/收藏/钱包) must open dedicated subpages or domain-specific panels rather than sharing one generic fake sheet or fallback route",
+            f"Shared fake panel/fallback ({bad.get('kind')}) on {bad.get('route')}: triggers {bad.get('labels')} collapsed onto {target_desc!r}",
+        )
+    if fpa.get("semantic_destination_mismatches"):
+        bad = fpa["semantic_destination_mismatches"][0]
+        add(
+            "semantic_destination_mismatch",
+            "major",
+            bad.get("route", "/"),
+            "Secondary feature entry must navigate to a destination view matching its domain semantics (with working back navigation)",
+            f"Trigger {bad.get('label')!r} (bucket={bad.get('bucket')}) on {bad.get('route')} mismatched: {bad.get('observed')}",
         )
     if il.get("stale_cache_headers"):
         bad = il["stale_cache_headers"][0]
@@ -1512,6 +1907,21 @@ def run_browser_preflight(
                 page, base_url, ok_routes, app, reset_route, reset_method
             )
 
+            # Anti-Fake-Sheet & Semantic Destination Audit Gate
+            fake_panel_audit = (
+                _probe_fake_panels_and_semantics(
+                    page, base_url, ok_routes, app, reset_route, reset_method
+                )
+                if probe_ctas
+                else {
+                    "status": "disabled",
+                    "probed_count": 0,
+                    "shared_fake_panels": [],
+                    "semantic_destination_mismatches": [],
+                    "probed": [],
+                }
+            )
+
             # Stateful Mutation -> Reload Persistence -> USE -> Reset probe (P1-4)
             if probe_mutations:
                 mutation_probe = _probe_stateful_mutation(
@@ -1584,6 +1994,14 @@ def run_browser_preflight(
             failures.append(f"duplicate_card_hrefs: {len(engine_closure['duplicate_card_hrefs'])} collapsed card group(s)")
         if engine_closure.get("mobile_route_escapes"):
             failures.append(f"mobile_route_escapes: {len(engine_closure['mobile_route_escapes'])} mobile route(s) leaking to PC")
+        if fake_panel_audit.get("shared_fake_panels"):
+            failures.append(
+                f"shared_fake_panels: {len(fake_panel_audit['shared_fake_panels'])} collapsed fake sheet/fallback group(s)"
+            )
+        if fake_panel_audit.get("semantic_destination_mismatches"):
+            failures.append(
+                f"semantic_destination_mismatches: {len(fake_panel_audit['semantic_destination_mismatches'])} semantic mismatch(es)"
+            )
 
         visual_hygiene = {
             "status": (
@@ -1606,12 +2024,14 @@ def run_browser_preflight(
                     or dead_link_storms
                     or text_overlap_routes
                     or engine_closure.get("status") == "failed"
+                    or fake_panel_audit.get("status") == "failed"
                 )
                 else ("warning" if stale_cache_headers else "passed")
             ),
             "cta_probe": cta_probe,
             "dead_ctas": cta_probe.get("dead_ctas") or [],
             "engine_closure": engine_closure,
+            "fake_panel_audit": fake_panel_audit,
             "collapsed_media": collapsed_media_routes[:10],
             "dead_link_storms": dead_link_storms[:10],
             "text_overlaps": text_overlap_routes[:10],
