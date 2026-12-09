@@ -29,6 +29,7 @@ from webanything.web_graph_explorer import (  # noqa: E402
     extract_web_static_prior,
     fold_repeating_cards,
     normalize_route_family,
+    select_in_page_probe_candidates,
 )
 
 
@@ -36,6 +37,9 @@ def test_normalize_route_family_collapses_ids_and_queries() -> None:
     assert normalize_route_family("/video/BV1xx411c7mD") == "/video/{bvid}"
     assert normalize_route_family("/video/BV1ab999z8kQ") == "/video/{bvid}"
     assert normalize_route_family("/space/532741557/video") == "/space/{id}/video"
+    assert normalize_route_family("/help/question/2") == "/help/question/{id}"
+    assert normalize_route_family("/orders/ct260001") == "/orders/{id}"
+    assert normalize_route_family("/vacations/detail/p28615681") == "/vacations/detail/{id}"
     assert normalize_route_family("/search?keyword=%E6%9D%8E%E7%99%BD&page=2") == "/search?keyword={q}&page={q}"
     assert normalize_route_family("/v/popular/rank/all") == "/v/popular/rank/all"
     assert normalize_route_family("/") == "/"
@@ -367,3 +371,171 @@ console.log(JSON.stringify({{
     assert data["jitIsEmpty"] is True
     builder_src = builder_path.read_text(encoding="utf-8")
     assert "buildPrescanPromptSection(evidenceRoot, { taskGrounded })" in builder_src
+
+
+def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) -> None:
+    from flask import request
+
+    app = Flask(__name__)
+    state = {"logout_clicked": False}
+
+    @app.get("/")
+    def index():
+        return render_template_string(
+            """<!doctype html><html><head><title>PreLogin Demo</title></head><body>
+            <header style="height:60px;display:flex;gap:16px">
+              <a href="/">首页</a>
+              <a href="/guides">攻略广场</a>
+              <a href="/vip">会员中心</a>
+              <button type="button" onclick="fetch('/api/logout')">退出登录</button>
+            </header>
+            <main style="margin-top:160px">
+              <div role="tablist" style="display:flex;gap:12px">
+                <button role="tab" type="button" id="tab-hot" onclick="document.getElementById('panel').innerHTML='<h3>热门实测推荐</h3><button type=button>展开更多筛选</button><a href=/events>限定活动</a>'">筛选热门</button>
+              </div>
+              <div id="panel"><p>默认广场内容</p></div>
+              <button type="button" onclick="window.location.href='/guides/101'">查看攻略详情</button>
+            </main></body></html>"""
+        )
+
+    @app.get("/guides")
+    def guides():
+        cards = "".join(
+            f'<a href="/guides/{101 + i}" style="display:block;height:36px">攻略条目 {i + 1}</a>'
+            for i in range(5)
+        )
+        return render_template_string(
+            f"""<!doctype html><html><head><title>攻略广场</title></head><body>
+            <header style="height:60px"><a href="/">首页</a></header>
+            <main style="margin-top:160px">{cards}</main></body></html>"""
+        )
+
+    @app.get("/guides/<int:gid>")
+    def guide_detail(gid: int):
+        return render_template_string(
+            f"""<!doctype html><html><head><title>攻略 {gid}</title></head><body>
+            <header style="height:60px"><a href="/">首页</a></header>
+            <main style="margin-top:160px"><h1>攻略详情 #{gid}</h1><button type="button">发表评论</button></main>
+            </body></html>"""
+        )
+
+    @app.get("/events")
+    def events():
+        return render_template_string(
+            """<!doctype html><html><head><title>限定活动</title></head><body>
+            <header style="height:60px"><a href="/">首页</a></header>
+            <main style="margin-top:160px"><h1>隐藏Tab揭示的活动页</h1></main></body></html>"""
+        )
+
+    @app.get("/vip")
+    def vip():
+        if request.cookies.get("demo_auth") != "logged_in_ok":
+            return redirect("/passport/login")
+        return render_template_string(
+            """<!doctype html><html><head><title>会员中心</title></head><body>
+            <header style="height:60px"><a href="/">首页</a></header>
+            <main style="margin-top:160px"><h1>尊享会员权益</h1><button type="button">立即支付 ¥29</button></main>
+            </body></html>"""
+        )
+
+    @app.get("/passport/login")
+    def login():
+        return "<!doctype html><html><head><title>登录</title></head><body><h1>请先登录</h1></body></html>"
+
+    @app.get("/api/logout")
+    def api_logout():
+        state["logout_clicked"] = True
+        return "logged_out"
+
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+
+    server = make_server("127.0.0.1", port, app, threaded=True)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        base_url = f"http://127.0.0.1:{port}/"
+        # Pre-seed logged-in Playwright storage_state upfront (user logs in once before scan)
+        storage_path = tmp_path / "storage_state.json"
+        storage_path.write_text(
+            json.dumps(
+                {
+                    "cookies": [
+                        {
+                            "name": "demo_auth",
+                            "value": "logged_in_ok",
+                            "domain": "127.0.0.1",
+                            "path": "/",
+                            "expires": -1,
+                            "httpOnly": False,
+                            "secure": False,
+                            "sameSite": "Lax",
+                        }
+                    ],
+                    "origins": [],
+                }
+            ),
+            encoding="utf-8",
+        )
+        ev_dir = tmp_path / "evidence"
+        cfg = WebPrescanConfig(
+            site_id="prelogin_demo",
+            display_name="PreLogin Demo",
+            seed_url=base_url,
+            evidence_dir=ev_dir,
+            storage_state_path=storage_path,
+            max_pages=30,
+            max_depth=3,
+            max_family_deep=2,
+            converge=True,
+            probe_in_page=True,
+            max_in_page_probes_per_page=4,
+        )
+        summary = WebGraphExplorer(cfg).scan()
+        cov = summary["coverage"]
+        conv = summary["convergence"]
+
+        # 1. Pre-login unlocked /vip without hitting any auth wall
+        assert cov["auth_gated_routes_count"] == 0
+        # 2. Natural convergence drained the entire route-family frontier
+        assert conv["stop_reason"] == "frontier_exhausted"
+        assert cov["is_exploration_complete"] is True
+        assert cov["uncaptured_nav_families_count"] == 0
+        # 3. In-page L1 -> L2 probing discovered both DOM tab switch + JS navigation + hidden /events route
+        assert cov["in_page_states_total"] >= 1
+        assert cov["js_discovered_routes_total"] >= 1
+        graph = json.loads((ev_dir / "web_graph" / "graph.json").read_text(encoding="utf-8"))
+        captured_routes = {t["activity"] for t in graph["templates"]}
+        assert "/vip" in captured_routes
+        assert "/events" in captured_routes
+        assert any(r.startswith("/guides/") for r in captured_routes)
+        # 4. Sibling folding capped /guides/{id} to 2 instances out of 5
+        ckpt = json.loads((ev_dir / "web_graph" / "checkpoint.json").read_text(encoding="utf-8"))
+        assert ckpt["family_counts"].get("/guides/{id}", 0) == 2
+        # 5. sandbox_bold NEVER clicked 退出登录 (session remained intact!)
+        assert state["logout_clicked"] is False
+
+        # 6. Targeted incremental recapture adds /guides/105 cleanly on top of checkpoint
+        recap_cfg = WebPrescanConfig(
+            site_id="prelogin_demo",
+            display_name="PreLogin Demo",
+            seed_url=base_url,
+            evidence_dir=ev_dir,
+            storage_state_path=storage_path,
+            max_pages=40,
+            max_depth=2,
+            max_family_deep=2,
+            resume=True,
+            probe_in_page=False,
+            recapture_urls=(f"{base_url}guides/105",),
+        )
+        recap_summary = WebGraphExplorer(recap_cfg).scan()
+        assert recap_summary["pages_scanned_this_run"] == 1
+        ckpt_after = json.loads((ev_dir / "web_graph" / "checkpoint.json").read_text(encoding="utf-8"))
+        assert f"{base_url}guides/105" in ckpt_after["visited_urls"]
+    finally:
+        server.shutdown()
+        thread.join(timeout=3)
+

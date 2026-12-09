@@ -91,25 +91,52 @@ def infer_required_depth_tier(family: dict[str, Any]) -> str:
     return "interactive_read"
 
 
+def _load_exploration_gate(graph_dir: Path) -> dict[str, Any] | None:
+    cov_path = graph_dir / "coverage_report.json"
+    if not cov_path.is_file():
+        return None
+    try:
+        cov = json.loads(cov_path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return {
+        "stop_reason": str(cov.get("stop_reason") or "unknown"),
+        "is_exploration_complete": bool(cov.get("is_exploration_complete")),
+        "nav_family_coverage_pct": float(cov.get("nav_family_coverage_pct") or 0.0),
+        "uncaptured_nav_families_count": int(cov.get("uncaptured_nav_families_count") or 0),
+        "auth_gated_routes_count": int(cov.get("auth_gated_routes_count") or 0),
+        "remaining_frontier_count": int(cov.get("remaining_frontier_count") or 0),
+        "in_page_states_total": int(cov.get("in_page_states_total") or 0),
+        "js_discovered_routes_total": int(cov.get("js_discovered_routes_total") or 0),
+    }
+
+
 def _families_from_prescan(graph_dir: Path) -> tuple[str, list[dict[str, Any]]]:
     graph_path = graph_dir / "graph.json"
     graph = json.loads(graph_path.read_text(encoding="utf-8"))
     site_id = str(graph.get("app_id") or graph.get("site_id") or graph_dir.name)
     risk_path = graph_dir / "risk_gates.json"
     risk_by_route: dict[str, int] = {}
+    risk_ids_by_route: dict[str, list[str]] = {}
     if risk_path.is_file():
         try:
             rg = json.loads(risk_path.read_text(encoding="utf-8"))
             for item in rg.get("risk_gates") or []:
                 r = str(item.get("route") or "/")
                 risk_by_route[r] = risk_by_route.get(r, 0) + 1
+                gid = str(item.get("gate_id") or "").strip()
+                if gid:
+                    risk_ids_by_route.setdefault(r, [])
+                    if gid not in risk_ids_by_route[r]:
+                        risk_ids_by_route[r].append(gid)
         except Exception:
             pass
 
     grouped: dict[str, dict[str, Any]] = {}
     for tpl in graph.get("templates") or []:
         route = str(tpl.get("activity") or tpl.get("canonical_family_name") or "/")
-        seg = route.strip("/").split("/", 1)[0] if route.strip("/") else "home"
+        path_only = route.split("?", 1)[0].strip("/")
+        seg = path_only.split("/", 1)[0] if path_only else "home"
         fam_id = _slug(seg, fallback="home")
         archetype = str(tpl.get("page_archetype") or ("auth_wall" if tpl.get("auth_redirect_detected") else "interactive_app"))
         entry = grouped.setdefault(
@@ -117,15 +144,35 @@ def _families_from_prescan(graph_dir: Path) -> tuple[str, list[dict[str, Any]]]:
             {
                 "id": fam_id,
                 "routes": [],
+                "template_ids": [],
                 "source_archetype": archetype,
                 "risk_gate_count": 0,
+                "risk_gates": [],
+                "in_page_states": [],
+                "in_page_states_count": 0,
                 "title_hints": [],
                 "seo_noise_detected": False,
             },
         )
         if route not in entry["routes"]:
             entry["routes"].append(route)
-        entry["risk_gate_count"] += risk_by_route.get(route, 0)
+            entry["risk_gate_count"] += risk_by_route.get(route, 0)
+            for gid in risk_ids_by_route.get(route, ()):
+                if gid not in entry["risk_gates"]:
+                    entry["risk_gates"].append(gid)
+        tpl_id = str(tpl.get("template_id") or "").strip()
+        if tpl_id and tpl_id not in entry["template_ids"]:
+            entry["template_ids"].append(tpl_id)
+        for st in tpl.get("in_page_states") or []:
+            if isinstance(st, dict):
+                entry["in_page_states"].append(
+                    {
+                        "state_id": str(st.get("state_id") or ""),
+                        "trigger_label": str(st.get("trigger_label") or "")[:60],
+                        "transition_kind": str(st.get("transition_kind") or "in_page_update"),
+                    }
+                )
+        entry["in_page_states_count"] = len(entry["in_page_states"])
         if tpl.get("title_hint"):
             entry["title_hints"].append(str(tpl["title_hint"])[:60])
         if tpl.get("seo_noise", {}).get("seo_noise_detected"):
@@ -146,23 +193,40 @@ def plan_waves_from_families(
     *,
     max_shards: int = 3,
     readonly_verifier_batches: int = 2,
+    exploration_gate: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Generate a deterministic Fork-Join Wave Plan with disjoint write-set ownership."""
+    """Generate a deterministic Fork-Join Wave Plan with 4-way disjoint subgraph ownership."""
     max_shards = max(1, min(6, int(max_shards)))
     readonly_verifier_batches = max(1, min(4, int(readonly_verifier_batches)))
+    tier_weight = {"stateful_closed_loop": 3, "interactive_read": 2, "boundary_shell": 1}
 
     wave1_families: list[dict[str, Any]] = []
     shardable_families: list[dict[str, Any]] = []
 
     for fam in families:
         fid = str(fam.get("id") or fam.get("name") or "family")
-        routes = list(fam.get("routes") or [])
+        routes = list(dict.fromkeys(str(r) for r in (fam.get("routes") or []) if str(r)))
         tier = infer_required_depth_tier(fam)
+        risk_gates = list(dict.fromkeys(str(g) for g in (fam.get("risk_gates") or []) if str(g)))
+        risk_gate_count = max(len(risk_gates), int(fam.get("risk_gate_count") or 0))
+        in_page_states = list(fam.get("in_page_states") or [])
+        in_page_states_count = max(len(in_page_states), int(fam.get("in_page_states_count") or 0))
+        complexity_weight = (
+            tier_weight.get(tier, 1) * 3
+            + max(1, len(routes))
+            + in_page_states_count
+            + risk_gate_count * 2
+        )
         enriched = {
             "id": fid,
             "routes": routes,
+            "template_ids": list(fam.get("template_ids") or []),
             "source_archetype": fam.get("source_archetype") or fam.get("page_archetype") or "interactive_app",
             "target_depth_tier": tier,
+            "risk_gate_count": risk_gate_count,
+            "risk_gates": risk_gates,
+            "in_page_states_count": in_page_states_count,
+            "complexity_weight": complexity_weight,
             "seo_noise_detected": bool(fam.get("seo_noise_detected")),
         }
         is_base = (
@@ -175,9 +239,11 @@ def plan_waves_from_families(
         else:
             shardable_families.append(enriched)
 
-    # Sort shardable families so heavier stateful modules spread evenly across shards
-    tier_weight = {"stateful_closed_loop": 3, "interactive_read": 2, "boundary_shell": 1}
-    shardable_families.sort(key=lambda f: (-tier_weight.get(f["target_depth_tier"], 1), f["id"]))
+    # Sort shardable families by descending complexity weight (LPT bin-packing) so heavier
+    # stateful/interactive subgraphs spread evenly across mutually-exclusive Wave 2 shards.
+    shardable_families.sort(
+        key=lambda f: (-int(f["complexity_weight"]), -tier_weight.get(f["target_depth_tier"], 1), f["id"])
+    )
 
     num_shards = min(max_shards, len(shardable_families)) if shardable_families else 0
     buckets: list[list[dict[str, Any]]] = [[] for _ in range(num_shards)]
@@ -185,7 +251,7 @@ def plan_waves_from_families(
     for fam in shardable_families:
         target_idx = min(range(num_shards), key=lambda i: (bucket_loads[i], i))
         buckets[target_idx].append(fam)
-        bucket_loads[target_idx] += tier_weight.get(fam["target_depth_tier"], 1)
+        bucket_loads[target_idx] += int(fam["complexity_weight"])
 
     wave2_shards: list[dict[str, Any]] = []
     for idx, fams in enumerate(buckets):
@@ -198,13 +264,32 @@ def plan_waves_from_families(
             f"static/{shard_id}.css",
             f"static/{shard_id}.js",
         ]
+        owned_families: list[str] = []
+        owned_routes: list[str] = []
+        owned_risk_gates: list[str] = []
+        owned_in_page_count = 0
+        shard_weight = 0
         for fam in fams:
             fslug = _slug(fam["id"])
             owned_files.append(f"templates/{fslug}_*.html")
+            owned_families.append(fam["id"])
+            for r in fam["routes"]:
+                if r not in owned_routes:
+                    owned_routes.append(r)
+            for g in fam["risk_gates"]:
+                if g not in owned_risk_gates:
+                    owned_risk_gates.append(g)
+            owned_in_page_count += int(fam["in_page_states_count"])
+            shard_weight += int(fam["complexity_weight"])
         wave2_shards.append(
             {
                 "shard_id": shard_id,
                 "families": fams,
+                "owned_families": owned_families,
+                "owned_routes": owned_routes,
+                "owned_risk_gates": owned_risk_gates,
+                "owned_in_page_states_count": owned_in_page_count,
+                "complexity_weight": shard_weight,
                 "owned_files": owned_files,
                 "forbidden_shared_files": list(SHARED_HOTSPOT_FILES),
                 "exports": {
@@ -213,6 +298,12 @@ def plan_waves_from_families(
                 },
             }
         )
+
+    wave1_owned_families = [f["id"] for f in wave1_families]
+    wave1_owned_routes = list(dict.fromkeys(r for f in wave1_families for r in f["routes"]))
+    wave1_owned_risk_gates = list(dict.fromkeys(g for f in wave1_families for g in f["risk_gates"]))
+    wave1_in_page_count = sum(int(f["in_page_states_count"]) for f in wave1_families)
+    wave1_weight = sum(int(f["complexity_weight"]) for f in wave1_families)
 
     # Build Wave 4 Split Independent Verifier plan (Parallel Read-Only + Serial Stateful)
     all_families = wave1_families + shardable_families
@@ -248,13 +339,18 @@ def plan_waves_from_families(
         },
     }
 
-    plan = {
-        "schema_version": 1,
+    plan: dict[str, Any] = {
+        "schema_version": 2,
         "site_id": site_id,
-        "architecture": "fork_join_wave_v1",
+        "architecture": "fork_join_wave_v2_disjoint_subgraph",
         "wave1_base": {
             "execution": "serial",
             "families": wave1_families,
+            "owned_families": wave1_owned_families,
+            "owned_routes": wave1_owned_routes,
+            "owned_risk_gates": wave1_owned_risk_gates,
+            "owned_in_page_states_count": wave1_in_page_count,
+            "complexity_weight": wave1_weight,
             "owned_shared_files": list(SHARED_HOTSPOT_FILES),
             "exit_gates": ["preflight_reset.py", "preflight_browser.py"],
         },
@@ -274,6 +370,8 @@ def plan_waves_from_families(
         },
         "wave4_verifier": verifier_plan,
     }
+    if exploration_gate is not None:
+        plan["exploration_gate"] = exploration_gate
     plan["disjoint_check"] = verify_disjoint_shards(plan)
     return plan
 
@@ -285,37 +383,131 @@ def plan_waves_from_prescan(
     readonly_verifier_batches: int = 2,
 ) -> dict[str, Any]:
     site_id, families = _families_from_prescan(graph_dir)
+    gate = _load_exploration_gate(graph_dir)
     return plan_waves_from_families(
         site_id,
         families,
         max_shards=max_shards,
         readonly_verifier_batches=readonly_verifier_batches,
+        exploration_gate=gate,
     )
 
 
 def verify_disjoint_shards(wave_plan: dict[str, Any]) -> dict[str, Any]:
-    """Confirm Wave 2 parallel shards have zero overlapping owned files and zero hotspot collisions."""
+    """Confirm strict 4-way mutual exclusion across Wave 1 + Wave 2 shards:
+      1. Owned code/template/seed files (zero overlap + zero shared hotspot violations)
+      2. Owned route families
+      3. Owned concrete routes
+      4. Owned risk gates
+    """
+    wave1 = wave_plan.get("wave1_base") or {}
     shards = (wave_plan.get("wave2_parallel") or {}).get("shards") or []
-    owner_map: dict[str, str] = {}
+
+    file_owner: dict[str, str] = {}
     collisions: list[dict[str, str]] = []
     hotspot_violations: list[dict[str, str]] = []
     hotspots = set(SHARED_HOTSPOT_FILES)
 
+    family_owner: dict[str, str] = {}
+    family_collisions: list[dict[str, str]] = []
+
+    route_owner: dict[str, str] = {}
+    route_collisions: list[dict[str, str]] = []
+
+    gate_owner: dict[str, str] = {}
+    risk_gate_collisions: list[dict[str, str]] = []
+
+    def _extract_ownership(unit: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:
+        fams = [str(x) for x in (unit.get("owned_families") or []) if str(x)]
+        routes = [str(x) for x in (unit.get("owned_routes") or []) if str(x)]
+        gates = [str(x) for x in (unit.get("owned_risk_gates") or []) if str(x)]
+        if not fams and unit.get("families"):
+            fams = [str(f.get("id")) for f in unit["families"] if isinstance(f, dict) and f.get("id")]
+        if not routes and unit.get("families"):
+            routes = list(
+                dict.fromkeys(
+                    str(r)
+                    for f in unit["families"]
+                    if isinstance(f, dict)
+                    for r in (f.get("routes") or [])
+                    if str(r)
+                )
+            )
+        if not gates and unit.get("families"):
+            gates = list(
+                dict.fromkeys(
+                    str(g)
+                    for f in unit["families"]
+                    if isinstance(f, dict)
+                    for g in (f.get("risk_gates") or [])
+                    if str(g)
+                )
+            )
+        return fams, routes, gates
+
+    def _register_subgraph(owner_id: str, unit: dict[str, Any]) -> None:
+        fams, routes, gates = _extract_ownership(unit)
+        for fid in fams:
+            if fid in family_owner and family_owner[fid] != owner_id:
+                family_collisions.append({"family": fid, "owner_a": family_owner[fid], "owner_b": owner_id})
+            else:
+                family_owner[fid] = owner_id
+        for route in routes:
+            if route in route_owner and route_owner[route] != owner_id:
+                route_collisions.append({"route": route, "owner_a": route_owner[route], "owner_b": owner_id})
+            else:
+                route_owner[route] = owner_id
+        for gid in gates:
+            if gid in gate_owner and gate_owner[gid] != owner_id:
+                risk_gate_collisions.append({"gate_id": gid, "owner_a": gate_owner[gid], "owner_b": owner_id})
+            else:
+                gate_owner[gid] = owner_id
+
+    if wave1:
+        _register_subgraph("wave1_base", wave1)
+
+    shard_weights: dict[str, int] = {}
     for shard in shards:
         sid = str(shard.get("shard_id") or "unknown")
+        shard_weights[sid] = int(shard.get("complexity_weight") or len(shard.get("families") or []))
+        _register_subgraph(sid, shard)
         for fpath in shard.get("owned_files") or []:
             norm = str(fpath).strip().lstrip("./")
             if norm in hotspots:
                 hotspot_violations.append({"shard_id": sid, "file": norm})
-            if norm in owner_map and owner_map[norm] != sid:
-                collisions.append({"file": norm, "shard_a": owner_map[norm], "shard_b": sid})
+            if norm in file_owner and file_owner[norm] != sid:
+                collisions.append({"file": norm, "shard_a": file_owner[norm], "shard_b": sid})
             else:
-                owner_map[norm] = sid
+                file_owner[norm] = sid
 
+    positive_weights = [w for w in shard_weights.values() if w > 0]
+    load_balance_ratio = (
+        round(max(positive_weights) / min(positive_weights), 2)
+        if len(positive_weights) >= 2
+        else 1.0
+    )
+
+    passed = (
+        not collisions
+        and not hotspot_violations
+        and not family_collisions
+        and not route_collisions
+        and not risk_gate_collisions
+    )
     return {
-        "passed": not collisions and not hotspot_violations,
+        "passed": passed,
         "collisions": collisions,
         "hotspot_violations": hotspot_violations,
+        "family_collisions": family_collisions,
+        "route_collisions": route_collisions,
+        "risk_gate_collisions": risk_gate_collisions,
+        "partition_summary": {
+            "total_families": len(family_owner),
+            "total_routes": len(route_owner),
+            "total_risk_gates": len(gate_owner),
+            "shard_weights": shard_weights,
+            "load_balance_ratio": load_balance_ratio,
+        },
     }
 
 
@@ -406,6 +598,11 @@ def _build_parser() -> argparse.ArgumentParser:
     p_plan.add_argument("--out", type=Path, required=True, help="Output wave-plan.json path")
     p_plan.add_argument("--max-shards", type=int, default=3)
     p_plan.add_argument("--readonly-batches", type=int, default=2)
+    p_plan.add_argument(
+        "--require-complete",
+        action="store_true",
+        help="Fail with exit code 3 if coverage_report.json reports exploration is not yet complete",
+    )
 
     p_disjoint = sub.add_parser("check-disjoint", help="Verify Wave 2 shards have zero write collisions")
     p_disjoint.add_argument("wave_plan", type=Path)
@@ -438,8 +635,28 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(json.dumps({"status": "ok", "out": str(args.out), "shards": plan["wave2_parallel"]["shard_count"], "disjoint": plan["disjoint_check"]["passed"]}, ensure_ascii=False))
-        return 0 if plan["disjoint_check"]["passed"] else 2
+        gate = plan.get("exploration_gate")
+        gate_ok = True
+        if args.require_complete and isinstance(gate, dict) and not gate.get("is_exploration_complete"):
+            gate_ok = False
+        print(
+            json.dumps(
+                {
+                    "status": "ok" if (plan["disjoint_check"]["passed"] and gate_ok) else "gated",
+                    "out": str(args.out),
+                    "shards": plan["wave2_parallel"]["shard_count"],
+                    "disjoint": plan["disjoint_check"]["passed"],
+                    "exploration_complete": gate.get("is_exploration_complete") if isinstance(gate, dict) else None,
+                    "partition_summary": plan["disjoint_check"].get("partition_summary"),
+                },
+                ensure_ascii=False,
+            )
+        )
+        if not plan["disjoint_check"]["passed"]:
+            return 2
+        if not gate_ok:
+            return 3
+        return 0
 
     if args.cmd == "check-disjoint":
         plan = json.loads(args.wave_plan.read_text(encoding="utf-8"))

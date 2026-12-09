@@ -43,7 +43,8 @@ _BVID_RE = re.compile(r"^BV[0-9A-Za-z]{6,}$")
 _AVID_RE = re.compile(r"^(?:av|ep|ss|cv|au|md)\d+$", re.IGNORECASE)
 _UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.IGNORECASE)
 _HEX_SLUG_RE = re.compile(r"^[0-9a-f]{12,}$", re.IGNORECASE)
-_NUMERIC_RE = re.compile(r"^\d{2,}$")
+_NUMERIC_RE = re.compile(r"^\d+$")
+_PREFIXED_ID_RE = re.compile(r"^[A-Za-z]{1,4}\d{4,}$")
 _MIXED_ID_RE = re.compile(r"^(?=.*[0-9])(?=.*[A-Za-z])[A-Za-z0-9_-]{12,}$")
 
 # `sandbox_bold` Web risk-gate rules: ONLY intercept final irreversible upstream mutations.
@@ -226,7 +227,7 @@ def normalize_route_family(local_route: str) -> str:
             norm_segs.append("{media_id}")
         elif _UUID_RE.match(seg):
             norm_segs.append("{uuid}")
-        elif _NUMERIC_RE.match(seg):
+        elif _NUMERIC_RE.match(seg) or _PREFIXED_ID_RE.match(seg):
             norm_segs.append("{id}")
         elif _HEX_SLUG_RE.match(seg) or _MIXED_ID_RE.match(seg):
             norm_segs.append("{slug}")
@@ -665,11 +666,122 @@ def _build_risk_gates_manifest(
     }
 
 
+def select_in_page_probe_candidates(
+    snapshot: dict[str, Any],
+    *,
+    max_probes: int = 4,
+    max_per_cluster: int = 2,
+) -> list[dict[str, Any]]:
+    """Select safe, non-link interactive controls for L1 -> L2 in-page state probing.
+
+    Filters out controls with normal HTTP hrefs (already covered by URL BFS) and any
+    `sandbox_bold` risk-gated controls (protecting logged-in sessions from logout and
+    preventing irreversible upstream mutations). Clusters repeating sibling controls by
+    structural skeleton so at most `max_per_cluster` representatives are clicked.
+    """
+    if max_probes <= 0:
+        return []
+    viewport = snapshot.get("viewport") or {}
+    vw = int(viewport.get("width") or 1440)
+    vh = int(viewport.get("height") or 1000)
+    actions = snapshot.get("actions") or []
+
+    scored: list[tuple[int, int, dict[str, Any]]] = []
+    cluster_counts: dict[str, int] = {}
+    seen_selectors: set[str] = set()
+    seen_labels: set[str] = set()
+
+    for idx, act in enumerate(actions):
+        if not isinstance(act, dict):
+            continue
+        selector = str(act.get("selector") or "").strip()
+        if not selector or selector in seen_selectors:
+            continue
+        tag = str(act.get("tag") or "").lower()
+        role = str(act.get("role") or "").lower()
+        href = str(act.get("href") or "").strip()
+        label = str(act.get("label") or act.get("text") or act.get("aria_label") or "").strip()
+        if not label or len(label) < 1:
+            continue
+
+        # Skip normal cross-page links (URL BFS already explores them), but keep same-page hash/JS anchors
+        if tag == "a" and href and not href.startswith(_SKIP_LINK_SCHEMES):
+            parsed = urllib.parse.urlsplit(href)
+            if parsed.scheme in ("http", "https") and not href.endswith("#"):
+                cur_url = str(snapshot.get("url") or snapshot.get("source_url") or "")
+                cur_parsed = urllib.parse.urlsplit(cur_url) if cur_url else None
+                same_page_hash = bool(
+                    parsed.fragment
+                    and cur_parsed is not None
+                    and parsed.netloc == cur_parsed.netloc
+                    and parsed.path == cur_parsed.path
+                    and parsed.query == cur_parsed.query
+                )
+                if not same_page_hash:
+                    continue
+
+        # Skip form inputs (handled separately) and risk-gated controls (logout/pay/submit)
+        if tag in ("input", "textarea", "select"):
+            continue
+        if classify_web_risk_control(act) is not None:
+            continue
+
+        clickable = (
+            tag in ("button", "summary", "a")
+            or role in ("button", "tab", "menuitem", "link")
+            or tag in ("div", "li", "span", "article")
+        )
+        if not clickable:
+            continue
+
+        bbox = act.get("bbox") or act.get("rect")
+        region = _infer_web_region(bbox, viewport_w=vw, viewport_h=vh)
+        w_bucket = int(float((bbox or {}).get("width") or 0) // 48)
+        h_bucket = int(float((bbox or {}).get("height") or 0) // 24)
+        cluster_key = f"{region}|{tag}|{role}|{w_bucket}x{h_bucket}"
+        if cluster_counts.get(cluster_key, 0) >= max_per_cluster:
+            continue
+
+        norm_lbl = label.lower()[:40]
+        if norm_lbl in seen_labels:
+            continue
+
+        # Priority: 0 = tabs/filters, 1 = L1->L2 detail/card/modal triggers, 2 = other safe controls
+        if role == "tab" or any(k in label for k in ("全部", "筛选", "排序", "广场", "关注", "推荐", "详情", "房型", "套票", "更多")):
+            prio = 0
+        elif any(k in label for k in ("查看", "预订", "选座", "展开", "全文", "攻略", "求助", "评论", "约伴")):
+            prio = 1
+        else:
+            prio = 2
+
+        cluster_counts[cluster_key] = cluster_counts.get(cluster_key, 0) + 1
+        seen_selectors.add(selector)
+        seen_labels.add(norm_lbl)
+        scored.append(
+            (
+                prio,
+                idx,
+                {
+                    "selector": selector,
+                    "label": label[:80],
+                    "tag": tag,
+                    "role": role,
+                    "region": region,
+                    "cluster_key": cluster_key,
+                },
+            )
+        )
+
+    scored.sort(key=lambda item: (item[0], item[1]))
+    return [item[2] for item in scored[:max_probes]]
+
+
 def audit_web_coverage(
     graph: dict[str, Any],
     static_prior: dict[str, Any],
     *,
     captured_records: Sequence[dict[str, Any]],
+    convergence_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """0-LLM 4-class Web coverage audit modeled after DSW Stage 1 `coverage_report.json`."""
     captured_families: set[str] = set()
@@ -763,10 +875,26 @@ def audit_web_coverage(
         if (t.get("seo_noise") or {}).get("seo_noise_detected")
     ]
 
+    in_page_states_total = sum(len(t.get("in_page_states") or []) for t in templates)
+    conv = dict(convergence_meta or {})
+    stop_reason = str(conv.get("stop_reason") or "offline_export")
+    remaining_frontier = int(conv.get("remaining_frontier_count") or 0)
+    js_discovered_routes = int(conv.get("js_discovered_routes_total") or 0)
+    is_exploration_complete = (
+        stop_reason in {"frontier_exhausted", "zero_gain_converged"}
+        and len(uncaptured_nav) == 0
+        and len(auth_gated_routes) == 0
+    )
+
     return {
         "schema_version": 1,
         "templates_total": len(templates),
         "edges_total": len(edges),
+        "in_page_states_total": in_page_states_total,
+        "js_discovered_routes_total": js_discovered_routes,
+        "stop_reason": stop_reason,
+        "remaining_frontier_count": remaining_frontier,
+        "is_exploration_complete": is_exploration_complete,
         "nav_family_total": len([n for n in nav_prior if n.get("route_family") not in ("", "/")]),
         "nav_family_coverage_pct": round(nav_covered * 100.0 / nav_total, 1),
         "uncaptured_nav_families_count": len(uncaptured_nav),
@@ -792,6 +920,7 @@ def export_evidence_dir_to_dsw_graph(
     site_id: str,
     display_name: str,
     seed_url: str,
+    convergence_meta: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Offline converter: transform any existing WebAnything `evidence/` directory into a
     DSW-Inspector-compatible AppGraph v2 bundle (`graph.json`, `risk_gates.json`,
@@ -827,7 +956,11 @@ def export_evidence_dir_to_dsw_graph(
         local_route = str(snap.get("canonical_local_route") or canonical_local_route(src_url, seed_url=seed_url))
         fam = normalize_route_family(local_route)
         sub = subdomain_info(src_url, seed_url=seed_url)
-        auth_wall = bool(snap.get("auth_redirect_detected")) or is_auth_redirect(src_url)
+        auth_wall = (
+            bool(snap.get("auth_redirect_detected"))
+            if "auth_redirect_detected" in snap
+            else is_auth_redirect(src_url)
+        )
         struct_hash = compute_dom_structure_hash(snap, seed_url=seed_url)
 
         svg_path = routes_dir / f"{route_id}.svgs.json"
@@ -888,6 +1021,7 @@ def export_evidence_dir_to_dsw_graph(
         tab_part = _tab_partition_for_route(local_route, sub.get("subdomain_label") or "")
         archetype, rec_depth_tier = classify_page_archetype(snap, auth_wall=auth_wall)
         seo_noise = detect_seo_directory_noise(snap.get("actions") or [])
+        in_page_states = list(snap.get("in_page_states") or [])
         tpl = {
             "template_id": tpl_id,
             "structure_hash": struct_hash,
@@ -905,7 +1039,8 @@ def export_evidence_dir_to_dsw_graph(
             "family_kind": "parameterized_channel" if "{" in fam else "unique_feature",
             "canonical_family_name": fam,
             "tier": "core" if depth <= 1 else "secondary",
-            "interactive_mechanics": [],
+            "interactive_mechanics": [str(st.get("trigger_label") or "")[:40] for st in in_page_states if st.get("trigger_label")],
+            "in_page_states": in_page_states,
             "fragment_stack": [sub.get("source_host") or ""],
             "scroll_exhausted": True,
             "sample_variants": [],
@@ -916,6 +1051,23 @@ def export_evidence_dir_to_dsw_graph(
         templates.append(tpl)
         hash_to_tpl[struct_hash] = tpl
         family_to_tpl_id.setdefault(fam, tpl_id)
+
+        for st in in_page_states:
+            edges.append(
+                {
+                    "edge_id": f"edge_{len(edges) + 1:04d}",
+                    "from_template_id": tpl_id,
+                    "to_template_id": tpl_id,
+                    "element_id": str(st.get("state_id") or "in_page"),
+                    "element_label": str(st.get("trigger_label") or "in_page_click")[:48],
+                    "action_type": "tap",
+                    "result_type": "in_page_update",
+                    "safety_tag": None,
+                    "transition_frames": [],
+                    "edge_kind": "in_page_state",
+                    "after_structure_hash": st.get("structure_hash") or "",
+                }
+            )
 
         for el in elements:
             if el.get("safety_tag"):
@@ -1013,7 +1165,15 @@ def export_evidence_dir_to_dsw_graph(
         templates=templates,
         safety_blocked_events=safety_blocked_events,
     )
-    coverage = audit_web_coverage(graph, static_prior, captured_records=captured_records)
+    coverage = audit_web_coverage(
+        graph,
+        static_prior,
+        captured_records=captured_records,
+        convergence_meta=convergence_meta,
+    )
+    graph["stats"]["in_page_states_total"] = coverage["in_page_states_total"]
+    graph["stats"]["stop_reason"] = coverage["stop_reason"]
+    graph["stats"]["is_exploration_complete"] = coverage["is_exploration_complete"]
 
     _atomic_write_json(out_dir / "static_prior.json", static_prior)
     _atomic_write_json(out_dir / "graph.json", graph)
@@ -1044,6 +1204,11 @@ class WebPrescanConfig:
     resume: bool = False
     dsw_graph_out: Path | None = None
     safety_mode: str = "sandbox_bold"
+    converge: bool = False
+    probe_in_page: bool = False
+    max_in_page_probes_per_page: int = 4
+    max_zero_gain_streak: int = 8
+    recapture_urls: tuple[str, ...] = ()
 
 
 class WebGraphExplorer:
@@ -1062,6 +1227,7 @@ class WebGraphExplorer:
                 "family_counts": {},
                 "captured_records": [],
                 "auth_gated_urls": [],
+                "seen_dom_hashes": [],
             }
         try:
             return json.loads(self.checkpoint_path.read_text(encoding="utf-8"))
@@ -1071,7 +1237,199 @@ class WebGraphExplorer:
                 "family_counts": {},
                 "captured_records": [],
                 "auth_gated_urls": [],
+                "seen_dom_hashes": [],
             }
+
+    def _probe_in_page_interactions(
+        self,
+        worker: BrowserWorker,
+        session_id: str,
+        *,
+        landed_url: str,
+        route_id: str,
+        max_probes: int,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+        """Safely click top representative non-link controls (tabs, filters, JS cards/modals)
+        to uncover L1 -> L2 in-page states and JS-routed URLs without triggering risk controls.
+        """
+        if max_probes <= 0:
+            return [], []
+        try:
+            live_snap = worker.snapshot(session_id, max_actions=160)
+        except Exception:
+            return [], []
+
+        candidates = select_in_page_probe_candidates(live_snap, max_probes=max_probes)
+        if not candidates:
+            return [], []
+
+        before_url_base = urllib.parse.urldefrag(landed_url).url
+        before_hash = compute_dom_structure_hash(live_snap, seed_url=self.cfg.seed_url)
+        before_labels = {
+            str(a.get("label") or "").strip()
+            for a in (live_snap.get("actions") or [])
+            if str(a.get("label") or "").strip()
+        }
+        before_text_sig = hashlib.sha1(
+            str(live_snap.get("body_text") or "")[:4000].encode("utf-8")
+        ).hexdigest()[:12]
+
+        in_page_states: list[dict[str, Any]] = []
+        discovered_links: list[dict[str, Any]] = []
+        seen_state_sigs: set[tuple[str, str, str]] = set()
+        seen_disc_urls: set[str] = set()
+        need_re_snapshot = False
+
+        def _resolve_selector(cand: dict[str, Any]) -> str | None:
+            nonlocal need_re_snapshot
+            if not need_re_snapshot:
+                return cand["selector"]
+            try:
+                refreshed = worker.snapshot(session_id, max_actions=160)
+            except Exception:
+                return None
+            need_re_snapshot = False
+            want_label = cand["label"].strip().lower()
+            want_tag = cand["tag"]
+            for act in refreshed.get("actions") or []:
+                lbl = str(act.get("label") or "").strip().lower()[:80]
+                if lbl == want_label and str(act.get("tag") or "").lower() == want_tag:
+                    if classify_web_risk_control(act) is not None:
+                        return None
+                    return str(act.get("selector") or "") or None
+            return None
+
+        for idx, cand in enumerate(candidates):
+            selector = _resolve_selector(cand)
+            if not selector:
+                continue
+            try:
+                state = worker.action(session_id, action="click", selector=selector, timeout_ms=3_000)
+            except Exception:
+                # Previous probe or hover menu may have obscured the control; reload and retry once
+                try:
+                    worker.goto(session_id, landed_url)
+                    need_re_snapshot = True
+                    selector = _resolve_selector(cand)
+                    if not selector:
+                        continue
+                    state = worker.action(session_id, action="click", selector=selector, timeout_ms=3_000)
+                except Exception:
+                    continue
+
+            after_url = str(state.get("url") or landed_url)
+            after_url_base = urllib.parse.urldefrag(after_url).url
+            opened_new_tab = bool(state.get("opened_new_tab"))
+
+            try:
+                after_snap = worker.snapshot(session_id, max_actions=160)
+            except Exception:
+                after_snap = {"url": after_url, "actions": [], "body_text": ""}
+
+            after_hash = compute_dom_structure_hash(after_snap, seed_url=self.cfg.seed_url)
+            after_labels = {
+                str(a.get("label") or "").strip()
+                for a in (after_snap.get("actions") or [])
+                if str(a.get("label") or "").strip()
+            }
+            new_labels = sorted(after_labels - before_labels)
+            after_text_sig = hashlib.sha1(
+                str(after_snap.get("body_text") or "")[:4000].encode("utf-8")
+            ).hexdigest()[:12]
+
+            if after_url_base != before_url_base:
+                same_site = _same_site(
+                    after_url,
+                    self.cfg.seed_url,
+                    extra_allowed_hosts=self.cfg.extra_allowed_hosts,
+                )
+                auth_wall = is_auth_redirect(after_url, requested_url=landed_url)
+                local_target = canonical_local_route(after_url, seed_url=self.cfg.seed_url) if same_site else after_url
+                fam_target = normalize_route_family(local_target) if same_site else ""
+                sig = ("js_navigation", local_target, after_hash)
+                if sig not in seen_state_sigs:
+                    seen_state_sigs.add(sig)
+                    in_page_states.append(
+                        {
+                            "state_id": f"{route_id}_probe_{idx + 1}",
+                            "trigger_label": cand["label"],
+                            "trigger_selector": cand["selector"],
+                            "region": cand["region"],
+                            "transition_kind": "js_navigation",
+                            "target_url": after_url,
+                            "target_local_route": local_target,
+                            "structure_hash": after_hash,
+                            "action_count": len(after_snap.get("actions") or []),
+                            "new_labels_sample": new_labels[:6],
+                        }
+                    )
+                if same_site and not auth_wall and after_url_base not in seen_disc_urls:
+                    seen_disc_urls.add(after_url_base)
+                    discovered_links.append(
+                        {
+                            "url": after_url_base,
+                            "label": cand["label"],
+                            "route_family": fam_target,
+                            "region": cand["region"],
+                            "is_parameterized": "{" in fam_target,
+                            "safety_tag": None,
+                            "source": "in_page_js_click",
+                        }
+                    )
+                # Restore back to landed_url so subsequent probes run cleanly
+                try:
+                    if opened_new_tab:
+                        worker.close_tab(session_id)
+                    else:
+                        worker.goto(session_id, landed_url)
+                        need_re_snapshot = True
+                except Exception:
+                    break
+            else:
+                changed = (
+                    after_hash != before_hash
+                    or after_text_sig != before_text_sig
+                    or len(new_labels) >= 1
+                )
+                if changed:
+                    sig = ("in_page_update", after_hash, after_text_sig)
+                    if sig not in seen_state_sigs:
+                        seen_state_sigs.add(sig)
+                        in_page_states.append(
+                            {
+                                "state_id": f"{route_id}_probe_{idx + 1}",
+                                "trigger_label": cand["label"],
+                                "trigger_selector": cand["selector"],
+                                "region": cand["region"],
+                                "transition_kind": "in_page_update",
+                                "target_url": landed_url,
+                                "target_local_route": canonical_local_route(landed_url, seed_url=self.cfg.seed_url),
+                                "structure_hash": after_hash,
+                                "action_count": len(after_snap.get("actions") or []),
+                                "new_labels_sample": new_labels[:6],
+                            }
+                        )
+                    # Harvest any links revealed inside the opened tab/modal/drawer
+                    for lk in _candidate_internal_links(
+                        after_snap,
+                        source_url=landed_url,
+                        seed_url=self.cfg.seed_url,
+                        extra_allowed_hosts=self.cfg.extra_allowed_hosts,
+                    ):
+                        if lk["safety_tag"]:
+                            continue
+                        if lk["url"] not in seen_disc_urls:
+                            seen_disc_urls.add(lk["url"])
+                            lk_copy = dict(lk)
+                            lk_copy["source"] = "in_page_dom_reveal"
+                            discovered_links.append(lk_copy)
+                if opened_new_tab:
+                    try:
+                        worker.close_tab(session_id)
+                    except Exception:
+                        break
+
+        return in_page_states, discovered_links
 
     def scan(self) -> dict[str, Any]:
         t0 = time.monotonic()
@@ -1084,19 +1442,34 @@ class WebGraphExplorer:
         family_counts: dict[str, int] = {str(k): int(v) for k, v in (ckpt.get("family_counts") or {}).items()}
         captured_records: list[dict[str, Any]] = list(ckpt.get("captured_records") or [])
         used_route_ids: set[str] = {str(r.get("route_id") or "") for r in captured_records if r.get("route_id")}
+        seen_dom_hashes: set[str] = set(ckpt.get("seen_dom_hashes") or [])
+        seen_families: set[str] = set(family_counts.keys())
 
         # On --resume, re-queue previously auth-gated URLs so newly logged-in sessions unlock them!
         prior_auth_urls = list(ckpt.get("auth_gated_urls") or [])
         for u in prior_auth_urls:
             visited_urls.discard(u)
 
+        recapture_urls = [u.strip() for u in self.cfg.recapture_urls if str(u).strip()]
+        recapture_set = set(recapture_urls)
+        for u in recapture_urls:
+            visited_urls.discard(u)
+
         # Queue items: (priority, depth, url, parent_route_id, label)
-        # Lower priority number runs first: 0=root, 1=re-probe auth, 2=primary nav, 3=content representative
+        # Lower priority number runs first: 0=root, 1=recapture/auth_resume, 2=primary nav/JS discovery, 3=content representative
         queue: list[tuple[int, int, str, str | None, str]] = []
+        queued_urls: set[str] = set()
         if self.cfg.seed_url not in visited_urls:
             queue.append((0, 0, self.cfg.seed_url, None, "Home"))
+            queued_urls.add(self.cfg.seed_url)
+        for u in recapture_urls:
+            if u not in queued_urls:
+                queue.append((1, 1, u, "home", "targeted_recapture"))
+                queued_urls.add(u)
         for u in prior_auth_urls:
-            queue.append((1, 1, u, "home", "auth_resume"))
+            if u not in queued_urls:
+                queue.append((1, 1, u, "home", "auth_resume"))
+                queued_urls.add(u)
 
         storage_path = self.cfg.storage_state_path
         if storage_path is None or not storage_path.is_file():
@@ -1113,6 +1486,31 @@ class WebGraphExplorer:
         pages_scanned_this_run = 0
         auth_gated_now: list[str] = []
         session_id: str | None = None
+        do_in_page = bool(self.cfg.probe_in_page or self.cfg.converge)
+        zero_gain_streak = 0
+        js_discovered_routes_total = 0
+        stop_reason = ""
+        failed_family_counts: dict[str, int] = {}
+        path_query_counts: dict[str, int] = {}
+        for fam_k, fam_cnt in family_counts.items():
+            if "?" in fam_k:
+                base_p = fam_k.split("?", 1)[0]
+                path_query_counts[base_p] = path_query_counts.get(base_p, 0) + fam_cnt
+        ok_captured_count = sum(1 for r in captured_records if r.get("status") == "ok")
+        max_query_variants_per_path = max(2, self.cfg.max_family_deep)
+
+        def _is_family_capped(fam: str, *, depth_val: int, url_val: str) -> bool:
+            if depth_val <= 0 or url_val in recapture_set:
+                return False
+            if family_counts.get(fam, 0) >= self.cfg.max_family_deep:
+                return True
+            if failed_family_counts.get(fam, 0) >= self.cfg.max_family_deep:
+                return True
+            if "?" in fam:
+                base_p = fam.split("?", 1)[0]
+                if path_query_counts.get(base_p, 0) >= max_query_variants_per_path:
+                    return True
+            return False
 
         try:
             opened = worker.open_session(
@@ -1123,7 +1521,7 @@ class WebGraphExplorer:
             )
             session_id = opened["session_id"]
 
-            while queue and len(captured_records) < self.cfg.max_pages:
+            while queue and ok_captured_count < self.cfg.max_pages:
                 queue.sort(key=lambda x: (x[0], x[1]))
                 prio, depth, target_url, parent_rid, label = queue.pop(0)
                 if target_url in visited_urls:
@@ -1131,7 +1529,7 @@ class WebGraphExplorer:
 
                 est_local = canonical_local_route(target_url, seed_url=self.cfg.seed_url)
                 est_family = normalize_route_family(est_local)
-                if depth > 0 and family_counts.get(est_family, 0) >= self.cfg.max_family_deep:
+                if _is_family_capped(est_family, depth_val=depth, url_val=target_url):
                     continue
 
                 visited_urls.add(target_url)
@@ -1148,7 +1546,8 @@ class WebGraphExplorer:
                         max_assets=80,
                         scroll_lazy=(depth <= 1),
                     )
-                except BrowserWorkerError as exc:
+                except Exception as exc:
+                    failed_family_counts[est_family] = failed_family_counts.get(est_family, 0) + 1
                     captured_records.append(
                         {
                             "route_id": route_id,
@@ -1168,20 +1567,57 @@ class WebGraphExplorer:
                     continue
 
                 pages_scanned_this_run += 1
+                ok_captured_count += 1
                 landed_url = str(cap.get("source_url") or target_url)
                 landed_local = str(cap.get("canonical_local_route") or est_local)
                 landed_family = normalize_route_family(landed_local)
-                auth_wall = bool(cap.get("auth_redirect_detected")) or is_auth_redirect(
-                    landed_url, requested_url=target_url
+                req_path = urllib.parse.urlsplit(target_url).path.rstrip("/") or "/"
+                land_path = urllib.parse.urlsplit(landed_url).path.rstrip("/") or "/"
+                explicit_auth_page = (req_path == land_path) and is_auth_redirect(target_url)
+                auth_wall = (
+                    False
+                    if explicit_auth_page
+                    else (
+                        bool(cap.get("auth_redirect_detected"))
+                        or is_auth_redirect(landed_url, requested_url=target_url)
+                    )
                 )
+                is_new_family = False
                 if auth_wall:
                     auth_gated_now.append(target_url)
                 else:
+                    is_new_family = landed_family not in seen_families
+                    seen_families.add(landed_family)
                     family_counts[landed_family] = family_counts.get(landed_family, 0) + 1
+                    if est_family != landed_family:
+                        family_counts[est_family] = family_counts.get(est_family, 0) + 1
+                    if "?" in landed_family:
+                        base_p = landed_family.split("?", 1)[0]
+                        path_query_counts[base_p] = path_query_counts.get(base_p, 0) + 1
+                    elif "?" in est_family:
+                        base_p = est_family.split("?", 1)[0]
+                        path_query_counts[base_p] = path_query_counts.get(base_p, 0) + 1
 
                 snap = json.loads(Path(cap["snapshot_path"]).read_text(encoding="utf-8"))
                 snap["requested_url"] = target_url
                 snap["auth_redirect_detected"] = auth_wall
+                dom_hash = compute_dom_structure_hash(snap, seed_url=self.cfg.seed_url)
+                is_new_dom_hash = (not auth_wall) and (dom_hash not in seen_dom_hashes)
+                if not auth_wall:
+                    seen_dom_hashes.add(dom_hash)
+
+                in_page_states: list[dict[str, Any]] = []
+                in_page_links: list[dict[str, Any]] = []
+                if do_in_page and not auth_wall and self.cfg.max_in_page_probes_per_page > 0:
+                    in_page_states, in_page_links = self._probe_in_page_interactions(
+                        worker,
+                        session_id,
+                        landed_url=landed_url,
+                        route_id=route_id,
+                        max_probes=self.cfg.max_in_page_probes_per_page,
+                    )
+                if in_page_states:
+                    snap["in_page_states"] = in_page_states
                 _atomic_write_json(Path(cap["snapshot_path"]), snap)
 
                 captured_records.append(
@@ -1198,11 +1634,13 @@ class WebGraphExplorer:
                         "inline_svg_count": int(cap.get("inline_svg_count") or 0),
                         "asset_count": int(cap.get("asset_count") or 0),
                         "action_count": int(cap.get("action_count") or 0),
+                        "in_page_states_count": len(in_page_states),
                         "is_blank": int(cap.get("action_count") or 0) == 0 and len(str(snap.get("title") or "")) == 0,
                         "status": "ok",
                     }
                 )
 
+                js_added_this_page = 0
                 # Enqueue newly discovered same-site links (respecting depth & family caps)
                 if not auth_wall and depth < self.cfg.max_depth:
                     links = _candidate_internal_links(
@@ -1215,12 +1653,34 @@ class WebGraphExplorer:
                         if lk["safety_tag"]:
                             # Never navigate irreversible risk controls
                             continue
-                        if lk["url"] in visited_urls:
+                        if lk["url"] in visited_urls or lk["url"] in queued_urls:
                             continue
-                        if family_counts.get(lk["route_family"], 0) >= self.cfg.max_family_deep:
+                        if _is_family_capped(lk["route_family"], depth_val=depth + 1, url_val=lk["url"]):
                             continue
                         next_prio = 2 if lk["region"] in ("top_bar", "bottom_tab") or not lk["is_parameterized"] else 3
                         queue.append((next_prio, depth + 1, lk["url"], route_id, lk["label"]))
+                        queued_urls.add(lk["url"])
+
+                    for jlk in in_page_links:
+                        if jlk.get("safety_tag"):
+                            continue
+                        jurl = str(jlk.get("url") or "")
+                        if not jurl or jurl in visited_urls or jurl in queued_urls:
+                            continue
+                        jfam = str(jlk.get("route_family") or "")
+                        if jfam and _is_family_capped(jfam, depth_val=depth + 1, url_val=jurl):
+                            continue
+                        queue.append((2, depth + 1, jurl, route_id, str(jlk.get("label") or "js_route")))
+                        queued_urls.add(jurl)
+                        js_added_this_page += 1
+                        js_discovered_routes_total += 1
+
+                # Track information gain for natural convergence
+                has_gain = is_new_family or is_new_dom_hash or bool(in_page_states) or js_added_this_page > 0
+                if has_gain:
+                    zero_gain_streak = 0
+                else:
+                    zero_gain_streak += 1
 
                 # Persist live checkpoint after every page
                 _atomic_write_json(
@@ -1232,10 +1692,26 @@ class WebGraphExplorer:
                         "updated_at_epoch": time.time(),
                         "visited_urls": sorted(visited_urls),
                         "family_counts": family_counts,
+                        "seen_dom_hashes": sorted(seen_dom_hashes),
                         "auth_gated_urls": sorted(set(auth_gated_now)),
                         "captured_records": captured_records,
                     },
                 )
+
+                if self.cfg.converge and zero_gain_streak >= self.cfg.max_zero_gain_streak:
+                    has_pending_high_prio = any(
+                        p <= 2
+                        and u not in visited_urls
+                        and not _is_family_capped(
+                            normalize_route_family(canonical_local_route(u, seed_url=self.cfg.seed_url)),
+                            depth_val=d,
+                            url_val=u,
+                        )
+                        for p, d, u, _pr, _lbl in queue
+                    )
+                    if not has_pending_high_prio:
+                        stop_reason = "zero_gain_converged"
+                        break
         finally:
             if session_id:
                 try:
@@ -1244,12 +1720,37 @@ class WebGraphExplorer:
                     pass
             worker.close()
 
+        remaining_frontier: list[str] = []
+        seen_rem: set[str] = set()
+        for _p, d, u, _pr, _lbl in queue:
+            if u in visited_urls or u in seen_rem:
+                continue
+            fam = normalize_route_family(canonical_local_route(u, seed_url=self.cfg.seed_url))
+            if _is_family_capped(fam, depth_val=d, url_val=u):
+                continue
+            seen_rem.add(u)
+            remaining_frontier.append(u)
+
+        if not stop_reason:
+            stop_reason = "frontier_exhausted" if not remaining_frontier else "budget_cap_hit"
+
+        convergence_meta = {
+            "stop_reason": stop_reason,
+            "remaining_frontier_count": len(remaining_frontier),
+            "remaining_frontier_sample": remaining_frontier[:12],
+            "js_discovered_routes_total": js_discovered_routes_total,
+            "converge_mode": bool(self.cfg.converge),
+            "in_page_probing_enabled": do_in_page,
+            "zero_gain_streak_at_stop": zero_gain_streak,
+        }
+
         summary = export_evidence_dir_to_dsw_graph(
             self.cfg.evidence_dir,
             self.graph_dir,
             site_id=self.cfg.site_id,
             display_name=self.cfg.display_name,
             seed_url=self.cfg.seed_url,
+            convergence_meta=convergence_meta,
         )
         if self.cfg.dsw_graph_out is not None and self.cfg.dsw_graph_out.resolve() != self.graph_dir.resolve():
             export_evidence_dir_to_dsw_graph(
@@ -1258,12 +1759,14 @@ class WebGraphExplorer:
                 site_id=self.cfg.site_id,
                 display_name=self.cfg.display_name,
                 seed_url=self.cfg.seed_url,
+                convergence_meta=convergence_meta,
             )
 
         summary["elapsed_seconds"] = round(time.monotonic() - t0, 2)
         summary["pages_scanned_this_run"] = pages_scanned_this_run
         summary["auth_gated_urls"] = sorted(set(auth_gated_now))
         summary["checkpoint_path"] = str(self.checkpoint_path)
+        summary["convergence"] = convergence_meta
         return summary
 
 

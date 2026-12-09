@@ -1098,6 +1098,7 @@ class BrowserWorker:
         action: str,
         selector: str,
         value: Any = None,
+        timeout_ms: int = 15_000,
     ) -> dict[str, Any]:
         session = self._session(session_id)
         if action == "scroll":
@@ -1130,18 +1131,19 @@ class BrowserWorker:
                     "final upstream purchase, payment, cancellation, or refund action is blocked"
                 )
         pages_before = set(session.context.pages)
+        action_timeout = max(500, min(60_000, int(timeout_ms)))
         if action == "click":
-            locator.click(timeout=15_000)
+            locator.click(timeout=action_timeout)
         elif action == "hover":
-            locator.hover(timeout=15_000)
+            locator.hover(timeout=action_timeout)
         elif action == "fill":
-            locator.fill(str(value or ""), timeout=15_000)
+            locator.fill(str(value or ""), timeout=action_timeout)
         elif action == "press":
-            locator.press(str(value or ""), timeout=15_000)
+            locator.press(str(value or ""), timeout=action_timeout)
         elif action == "select":
-            locator.select_option(str(value or ""), timeout=15_000)
+            locator.select_option(str(value or ""), timeout=action_timeout)
         elif action == "check":
-            locator.set_checked(bool(value), timeout=15_000)
+            locator.set_checked(bool(value), timeout=action_timeout)
         else:
             raise BrowserWorkerError("unsupported browser action")
         session.page.wait_for_timeout(500)

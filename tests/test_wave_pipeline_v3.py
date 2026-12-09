@@ -356,3 +356,100 @@ def test_web_graph_archetype_seo_noise_and_prescan_wave_context(tmp_path: Path) 
         assert "qr_only_boundary->boundary_shell" in rendered["full"]
         assert "SEO_NOISE_PRUNE" in rendered["full"]
         assert "Fork-Join Wave Plan" in rendered["full"]
+
+
+def test_wave_planner_4way_disjoint_subgraph_sharding_and_exploration_gate(tmp_path: Path) -> None:
+    graph_dir = tmp_path / "web_graph"
+    graph_dir.mkdir(parents=True)
+    graph = {
+        "schema_version": "2.0.0",
+        "app_id": "ctrip_full",
+        "templates": [
+            {"template_id": "tpl_001", "activity": "/", "title_hint": "首页", "page_archetype": "interactive_app", "in_page_states": [{"state_id": "s1", "trigger_label": "精选"}]},
+            {"template_id": "tpl_002", "activity": "/orders", "title_hint": "我的订单", "page_archetype": "interactive_app", "in_page_states": []},
+            {"template_id": "tpl_003", "activity": "/hotels", "title_hint": "酒店列表", "page_archetype": "interactive_app", "in_page_states": [{"state_id": "h1", "trigger_label": "筛选星级"}, {"state_id": "h2", "trigger_label": "价格排序"}]},
+            {"template_id": "tpl_004", "activity": "/hotels/101", "title_hint": "酒店详情", "page_archetype": "interactive_app", "in_page_states": [{"state_id": "h3", "trigger_label": "房型展开"}]},
+            {"template_id": "tpl_005", "activity": "/flights", "title_hint": "机票查询", "page_archetype": "interactive_app", "in_page_states": [{"state_id": "f1", "trigger_label": "往返"}]},
+            {"template_id": "tpl_006", "activity": "/trains", "title_hint": "火车票", "page_archetype": "interactive_app", "in_page_states": []},
+            {"template_id": "tpl_007", "activity": "/guides/community", "title_hint": "旅拍社区", "page_archetype": "editorial", "in_page_states": [{"state_id": "g1", "trigger_label": "找搭子"}]},
+            {"template_id": "tpl_008", "activity": "/attractions", "title_hint": "门票玩乐", "page_archetype": "interactive_app", "in_page_states": []},
+            {"template_id": "tpl_009", "activity": "/buses", "title_hint": "汽车票", "page_archetype": "qr_only_boundary", "in_page_states": []},
+        ],
+        "edges": [],
+    }
+    risk_gates = {
+        "schema_version": 1,
+        "risk_gate_count": 3,
+        "risk_gates": [
+            {"gate_id": "rg_001", "route": "/hotels/101", "category": "payment", "label": "立即支付"},
+            {"gate_id": "rg_002", "route": "/flights", "category": "payment", "label": "确认下单"},
+            {"gate_id": "rg_003", "route": "/guides/community", "category": "public_submit", "label": "发表评论"},
+        ],
+    }
+    coverage = {
+        "schema_version": 1,
+        "stop_reason": "frontier_exhausted",
+        "is_exploration_complete": True,
+        "nav_family_coverage_pct": 100.0,
+        "uncaptured_nav_families_count": 0,
+        "auth_gated_routes_count": 0,
+        "remaining_frontier_count": 0,
+        "in_page_states_total": 6,
+        "js_discovered_routes_total": 2,
+    }
+    (graph_dir / "graph.json").write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
+    (graph_dir / "risk_gates.json").write_text(json.dumps(risk_gates, ensure_ascii=False), encoding="utf-8")
+    (graph_dir / "coverage_report.json").write_text(json.dumps(coverage, ensure_ascii=False), encoding="utf-8")
+
+    plan = wp.plan_waves_from_prescan(graph_dir, max_shards=3)
+    assert plan["exploration_gate"]["is_exploration_complete"] is True
+    dc = plan["disjoint_check"]
+    assert dc["passed"] is True
+    assert dc["collisions"] == []
+    assert dc["hotspot_violations"] == []
+    assert dc["family_collisions"] == []
+    assert dc["route_collisions"] == []
+    assert dc["risk_gate_collisions"] == []
+    assert dc["partition_summary"]["total_routes"] == 9
+    assert dc["partition_summary"]["total_risk_gates"] == 3
+    assert plan["wave2_parallel"]["shard_count"] == 3
+
+    # Verify strict pairwise disjointness + 100% route & risk-gate union across wave1 + wave2 shards
+    all_units = [plan["wave1_base"]] + plan["wave2_parallel"]["shards"]
+    seen_routes: set[str] = set()
+    seen_gates: set[str] = set()
+    for u in all_units:
+        rset = set(u["owned_routes"])
+        gset = set(u["owned_risk_gates"])
+        assert seen_routes.isdisjoint(rset)
+        assert seen_gates.isdisjoint(gset)
+        seen_routes |= rset
+        seen_gates |= gset
+    assert seen_routes == {t["activity"] for t in graph["templates"]}
+    assert seen_gates == {"rg_001", "rg_002", "rg_003"}
+
+    # Inject a route collision and a risk-gate collision and prove verify_disjoint_shards catches both
+    tampered = json.loads(json.dumps(plan))
+    tampered["wave2_parallel"]["shards"][1]["owned_routes"].append(
+        tampered["wave2_parallel"]["shards"][0]["owned_routes"][0]
+    )
+    tampered["wave2_parallel"]["shards"][1]["owned_risk_gates"].append("rg_001")
+    tampered["wave2_parallel"]["shards"][0]["owned_risk_gates"] = list(
+        dict.fromkeys(tampered["wave2_parallel"]["shards"][0]["owned_risk_gates"] + ["rg_001"])
+    )
+    bad = wp.verify_disjoint_shards(tampered)
+    assert bad["passed"] is False
+    assert len(bad["route_collisions"]) >= 1
+    assert len(bad["risk_gate_collisions"]) >= 1
+
+    # CLI --require-complete succeeds on complete graph and fails with exit code 3 on incomplete graph
+    out_ok = tmp_path / "wave-plan-ok.json"
+    rc_ok = wp.main(["plan", "--graph-dir", str(graph_dir), "--out", str(out_ok), "--require-complete"])
+    assert rc_ok == 0
+
+    coverage_incomplete = dict(coverage, stop_reason="budget_cap_hit", is_exploration_complete=False, remaining_frontier_count=5)
+    (graph_dir / "coverage_report.json").write_text(json.dumps(coverage_incomplete, ensure_ascii=False), encoding="utf-8")
+    out_bad = tmp_path / "wave-plan-bad.json"
+    rc_bad = wp.main(["plan", "--graph-dir", str(graph_dir), "--out", str(out_bad), "--require-complete"])
+    assert rc_bad == 3
+

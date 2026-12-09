@@ -18,17 +18,23 @@ export function loadPrescanContext(evidenceRoot) {
     const riskGates = existsSync(riskPath) ? JSON.parse(readFileSync(riskPath, "utf8")) : null;
     const coverage = existsSync(covPath) ? JSON.parse(readFileSync(covPath, "utf8")) : null;
     const templates = Array.isArray(graph.templates) ? graph.templates : [];
+    const convLine =
+      coverage && coverage.stop_reason
+        ? `- Exploration convergence: stop_reason=${coverage.stop_reason}, complete=${Boolean(coverage.is_exploration_complete)}, in_page_states=${coverage.in_page_states_total ?? 0}, js_routes=${coverage.js_discovered_routes_total ?? 0}, remaining_frontier=${coverage.remaining_frontier_count ?? 0}.`
+        : null;
     const lines = [
       "Pre-scanned 0-LLM Web Site Map & Risk Gates (DSW-Hybrid Full-Mode Accelerator):",
       `- Graph manifest: ${graphPath} (${templates.length} deduplicated route families, ${(graph.edges || []).length} edges).`,
+      ...(convLine ? [convLine] : []),
       "- These public routes, screenshots, assets, and inline SVG bundles (*.svgs.json) are ALREADY captured under evidence/authorized-browser-export/routes/. Do NOT waste turns mechanically re-crawling them; jump straight into building and revisit the live source only on demand for interactive details or uncaptured gaps.",
     ];
     for (const tpl of templates.slice(0, 18)) {
       const authNote = tpl.auth_redirect_detected ? " [AUTH_GATED]" : "";
       const arch = tpl.page_archetype ? ` [${tpl.page_archetype}->${tpl.recommended_depth_tier || "interactive_read"}]` : "";
       const seoNote = tpl.seo_noise && tpl.seo_noise.seo_noise_detected ? " [SEO_NOISE_PRUNE]" : "";
+      const statesNote = Array.isArray(tpl.in_page_states) && tpl.in_page_states.length > 0 ? `, in_page_states=${tpl.in_page_states.length}` : "";
       lines.push(
-        `  * ${tpl.template_id} ${tpl.activity || "/"} (${tpl.title_hint || ""}${authNote})${arch}${seoNote} — svgs=${tpl.inline_svg_count ?? 0}, screenshot=${tpl.sample_screenshot || "none"}`,
+        `  * ${tpl.template_id} ${tpl.activity || "/"} (${tpl.title_hint || ""}${authNote})${arch}${seoNote} — svgs=${tpl.inline_svg_count ?? 0}${statesNote}, screenshot=${tpl.sample_screenshot || "none"}`,
       );
     }
     if (coverage && Array.isArray(coverage.qr_only_boundaries) && coverage.qr_only_boundaries.length > 0) {
@@ -52,10 +58,16 @@ export function loadPrescanContext(evidenceRoot) {
         const wp = JSON.parse(readFileSync(wavePlanPath, "utf8"));
         const w1 = ((wp.wave1_base || {}).families || []).map((f) => f.id).join(", ");
         const shards = ((wp.wave2_parallel || {}).shards || [])
-          .map((s) => `${s.shard_id}(${(s.families || []).map((f) => f.id).join("+")})`)
+          .map((s) => {
+            const fams = (s.families || []).map((f) => f.id).join("+");
+            const rCount = Array.isArray(s.owned_routes) ? s.owned_routes.length : (s.families || []).length;
+            const gCount = Array.isArray(s.owned_risk_gates) ? s.owned_risk_gates.length : 0;
+            return `${s.shard_id}(${fams}; routes=${rCount}, gates=${gCount}, weight=${s.complexity_weight ?? rCount})`;
+          })
           .join("; ");
+        const disjointOk = wp.disjoint_check && wp.disjoint_check.passed ? "4-way_disjoint=PASS" : "4-way_disjoint=CHECK";
         lines.push(
-          `- Fork-Join Wave Plan (${wavePlanPath}): Wave 1 shared base=[${w1 || "home"}]; Wave 2 disjoint shards=[${shards || "none"}]. Follow modular \`modules/<shard>.py::install(app, get_conn)\` + declarative \`seeds/<idx>_<shard>.py::apply_seed(conn)\` contracts.`,
+          `- Fork-Join Wave Plan (${wavePlanPath}, ${disjointOk}): Wave 1 shared base=[${w1 || "home"}]; Wave 2 disjoint shards=[${shards || "none"}]. Follow modular \`modules/<shard>.py::install(app, get_conn)\` + declarative \`seeds/<idx>_<shard>.py::apply_seed(conn)\` contracts.`,
         );
       } catch {
         // Ignore malformed optional wave plan
