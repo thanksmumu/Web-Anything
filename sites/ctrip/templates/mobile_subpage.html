@@ -99,11 +99,15 @@
 {% elif mode == 'wallet' %}
 <section class="m-sec">
   <div class="m-card" style="padding:16px;background:linear-gradient(135deg,#0F294D 0%,#1E4B8A 100%);color:#FFFFFF;">
-    <div style="font-size:12px;opacity:0.85;">黄金贵宾 · 携程钱包</div>
-    <div style="font-size:26px;font-weight:800;margin:6px 0 12px;">¥{{ profile.wallet_balance | default(260) }}</div>
+    <div style="font-size:12px;opacity:0.85;">黄金贵宾 · 携程钱包（PC与手机实时同步）</div>
+    <div id="m-wallet-balance" style="font-size:26px;font-weight:800;margin:6px 0 10px;">¥{{ '%.2f'|format(profile.wallet_balance | default(260)) }}</div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button type="button" class="m-btn m-btn--sm" data-m-topup="500" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.35);">+ 充值 ¥500</button>
+      <button type="button" class="m-btn m-btn--sm" data-m-topup="1000" style="background:#FF6B00;border:none;">+ 充值 ¥1000</button>
+    </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;border-top:1px solid rgba(255,255,255,0.18);padding-top:10px;">
       <div><div style="opacity:0.75;">可用积分</div><strong>{{ sync.points }}</strong></div>
-      <div><div style="opacity:0.75;">积分可抵</div><strong>¥{{ sync.points // 100 }}</strong></div>
+      <div><div style="opacity:0.75;">优惠券</div><strong id="m-wallet-coupons">{{ sync.coupons_count }} 张</strong></div>
       <div><div style="opacity:0.75;">拿去花额度</div><strong>¥100,000</strong></div>
     </div>
   </div>
@@ -116,14 +120,14 @@
       <div style="font-size:14px;font-weight:800;color:#FF5A1F;">¥30 酒店满减券</div>
       <div style="font-size:11.5px;color:#66758C;">满 ¥300 可用 · 下单自动抵扣</div>
     </div>
-    <a href="/m/hotels" class="m-btn m-btn--sm">去使用</a>
+    <button type="button" class="m-btn m-btn--sm" data-m-claim-coupon="¥30 酒店满减券">领取</button>
   </div>
   <div class="m-card" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
     <div>
       <div style="font-size:14px;font-weight:800;color:#0086F6;">¥15 门票/接送机立减券</div>
       <div style="font-size:11.5px;color:#66758C;">适用于上海迪士尼、东方明珠与专车接送</div>
     </div>
-    <a href="/m/tickets" class="m-btn m-btn--sm">去使用</a>
+    <button type="button" class="m-btn m-btn--sm" data-m-claim-coupon="¥15 门票/接送机立减券">领取</button>
   </div>
 </section>
 

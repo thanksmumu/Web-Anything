@@ -1512,20 +1512,30 @@ function wireDeadCaptureLinks() {
     if (link.getAttribute('role') === 'button' || link.classList.contains('search_close') || link.classList.contains('history_link')) return;
     const href = (link.getAttribute('href') || '').trim();
     const isLocalPath = href.startsWith('/') && !href.startsWith('//');
-    const isOut = link.dataset.outOfScope !== undefined && !isLocalPath;
+    const isExternalUrl = /^https?:\/\//i.test(href) && !href.startsWith(location.origin);
+    const isOut = (link.dataset.outOfScope !== undefined && !isLocalPath) || isExternalUrl;
     if (!href || href === '#' || href.startsWith('javascript:') || isOut) {
       const text = (link.textContent || link.getAttribute('title') || link.getAttribute('aria-label') || '').trim();
-      const src = (link.dataset.sourceHref || '').toLowerCase();
+      const src = ((link.dataset.sourceHref || href || '')).toLowerCase();
       let target = '';
-      if (src.includes('vacations.ctrip.com/travel/detail')) target = '/vacations/detail/p3541461';
-      else if (src.includes('vacations.ctrip.com')) target = '/vacations/results';
+      if (src.includes('vacations.ctrip.com/travel/detail') || src.includes('vacations.ctrip.com/tour/detail')) target = '/vacations/detail/p3541461';
+      else if (src.includes('vacations.ctrip.com') || src.includes('cruise.ctrip.com') || src.includes('weekend.ctrip.com')) target = '/vacations/results';
       else if (src.includes('hotels.ctrip.com')) target = '/hotels/results';
+      else if (src.includes('flights.ctrip.com/booking/airport-guides') || src.includes('hot-airport')) target = '/flights/airports';
       else if (src.includes('flights.ctrip.com')) target = '/flights';
       else if (src.includes('trains.ctrip.com')) target = '/trains';
-      else if (src.includes('you.ctrip.com')) target = '/guides/community';
-      else if (src.includes('ct.ctrip.com')) target = '/corporate';
+      else if (src.includes('piao.ctrip.com') || src.includes('huodong.ctrip.com')) target = '/attractions';
+      else if (src.includes('car.ctrip.com/airport-transfers')) target = '/cars/transfers';
+      else if (src.includes('car.ctrip.com/chartered')) target = '/cars/charter';
+      else if (src.includes('car.ctrip.com')) target = '/cars/rental';
+      else if (src.includes('bus.ctrip.com')) target = '/buses';
+      else if (src.includes('ship.ctrip.com')) target = '/ferries';
+      else if (src.includes('lipin.ctrip.com')) target = '/gifts';
+      else if (src.includes('you.ctrip.com') || src.includes('travel-guide')) target = '/guides/community';
+      else if (src.includes('ct.ctrip.com') || src.includes('mice.ctrip.com')) target = '/corporate';
       else if (src.includes('kefu.ctrip.com')) target = '/customer-service';
       else if (src.includes('help.ctrip.com')) target = '/help';
+      else if (src.includes('my.ctrip.com')) target = '/orders';
       else {
         const hit = routeByText.find(([re]) => re.test(text));
         target = hit ? hit[1] : '/about';

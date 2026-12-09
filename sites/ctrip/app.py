@@ -59,52 +59,9 @@ def home():
     return render_template('capture-home.html')
 
 
-@app.get('/finance')
-def finance():
-    return render_template('capture-finance-home.html')
-
-
-@app.get('/attractions')
-def attractions():
-    return render_template('capture-attractions-boundary.html')
-
-
-@app.get('/buses')
-def buses():
-    return render_template('capture-bus-boundary.html')
-
-
-@app.get('/ferries')
-def ferries():
-    return render_template('capture-ferry-boundary.html')
-
-
-@app.get('/cars/rental')
-def car_rental():
-    return render_template('capture-car-domestic-boundary.html')
-
-
-@app.get('/cars/transfers')
-def car_transfers():
-    return render_template('capture-car-transfer-boundary.html')
-
-
-@app.get('/cars/charter')
-def car_charter():
-    return render_template('capture-car-charter-boundary.html')
-
-
 @app.get('/guides/shanghai')
 def shanghai_guide():
     return _render_attraction_guide('capture-shanghai-guide.html')
-
-
-@app.get('/guides/community')
-def guide_community():
-    return render_template('capture-guide-community.html').replace(
-        'data-local-status="missing-local-destination" data-source-href="/place/shanghai2.html"',
-        'href="/guides/shanghai" target="_blank" data-source-href="/place/shanghai2.html"',
-    )
 
 
 @app.get('/guides/shanghai/disneyland')
@@ -249,6 +206,8 @@ from airport_guides import install as install_airport_guides
 install_airport_guides(app)
 from guides_extra import install as install_guides_extra, render_global_search_suggestions
 install_guides_extra(app, connect)
+from pc_verticals import install as install_pc_verticals
+install_pc_verticals(app, connect)
 from corporate import install as install_corporate
 install_corporate(app, connect)
 from mobile import install as install_mobile

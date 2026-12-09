@@ -1,0 +1,105 @@
+{% extends 'pc_vertical_layout.html' %}
+
+{% block content %}
+<section class="pv-hero">
+  <div class="pv-hero-top">
+    <div>
+      <h1>门票·玩乐预订</h1>
+      <p>覆盖全国 8 大热门旅游城市 {{ total_available }} 个精选景区与主题乐园 · 刷身份证极速入园 · 支持随时退</p>
+    </div>
+    <form method="get" action="/attractions" style="display:flex;gap:8px;align-items:center;">
+      <input type="hidden" name="city" value="{{ selected_city }}">
+      <input type="hidden" name="category" value="{{ selected_category }}">
+      <input type="text" name="q" value="{{ search_q }}" placeholder="搜索景区名称、城市或玩法..." class="pv-input" style="min-width:250px;border:none;">
+      <button type="submit" class="pv-btn pv-btn--orange">搜门票</button>
+    </form>
+  </div>
+</section>
+
+<section class="pv-card pv-filter-bar">
+  <div class="pv-filter-row">
+    <span class="pv-filter-label">热门城市</span>
+    {% for c in cities %}
+    <a href="/attractions?city={{ c|urlencode }}&category={{ selected_category|urlencode }}&sort={{ sort|urlencode }}{% if search_q %}&q={{ search_q|urlencode }}{% endif %}"
+       class="pv-chip {% if selected_city == c %}is-active{% endif %}">{{ c }}</a>
+    {% endfor %}
+  </div>
+  <div class="pv-filter-row">
+    <span class="pv-filter-label">游玩主题</span>
+    {% for cat in categories %}
+    <a href="/attractions?city={{ selected_city|urlencode }}&category={{ cat|urlencode }}&sort={{ sort|urlencode }}{% if search_q %}&q={{ search_q|urlencode }}{% endif %}"
+       class="pv-chip {% if selected_category == cat %}is-active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+  </div>
+  <div class="pv-filter-row" style="justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="pv-filter-label">排序方式</span>
+      <a href="/attractions?city={{ selected_city|urlencode }}&category={{ selected_category|urlencode }}&sort=heat{% if search_q %}&q={{ search_q|urlencode }}{% endif %}"
+         class="pv-chip {% if sort == 'heat' %}is-active{% endif %}">人气最旺</a>
+      <a href="/attractions?city={{ selected_city|urlencode }}&category={{ selected_category|urlencode }}&sort=score_desc{% if search_q %}&q={{ search_q|urlencode }}{% endif %}"
+         class="pv-chip {% if sort == 'score_desc' %}is-active{% endif %}">口碑高分</a>
+      <a href="/attractions?city={{ selected_city|urlencode }}&category={{ selected_category|urlencode }}&sort=price_asc{% if search_q %}&q={{ search_q|urlencode }}{% endif %}"
+         class="pv-chip {% if sort == 'price_asc' %}is-active{% endif %}">低价优先</a>
+    </div>
+    <span style="font-size:12.5px;color:#64748b;">共找到 <strong>{{ tickets|length }}</strong> 个可订景区</span>
+  </div>
+</section>
+
+{% if not tickets %}
+<section class="pv-card" style="text-align:center;padding:42px 20px;">
+  <div style="font-size:15px;font-weight:700;color:#0f294d;margin-bottom:8px;">当前筛选条件下暂无景点门票</div>
+  <a href="/attractions" class="pv-btn pv-btn--blue">查看全部 {{ total_available }} 个景区</a>
+</section>
+{% else %}
+<section class="pv-grid-3">
+  {% for t in tickets %}
+  <article class="pv-ticket-card" data-ticket-id="{{ t.id }}">
+    <a href="/attractions/ticket/{{ t.id }}" class="pv-ticket-media" style="display:block;text-decoration:none;">
+      <img src="{{ t.image }}" alt="{{ t.name }}">
+      {% if t.rank_badge %}
+      <span class="pv-rank-badge">{{ t.rank_badge }}</span>
+      {% endif %}
+      <span class="pv-score-badge">{{ t.score }} 分</span>
+    </a>
+    <div class="pv-ticket-body">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+        <a href="/attractions/ticket/{{ t.id }}" style="text-decoration:none;">
+          <h2 class="pv-ticket-title">{{ t.name }}</h2>
+        </a>
+        <span style="font-size:11.5px;color:#64748b;white-space:nowrap;">{{ t.city }} · {{ t.level or t.category }}</span>
+      </div>
+      <div style="font-size:12.5px;color:#475569;line-height:1.55;">{{ t.summary }}</div>
+      <div class="pv-tag-row">
+        {% for tag in t.tag_list[:3] %}
+        <span class="pv-tag">{{ tag }}</span>
+        {% endfor %}
+        <span class="pv-tag pv-tag--warm">热度 {{ t.heat }}</span>
+      </div>
+      <div style="font-size:11.5px;color:#64748b;">开放时间：{{ t.open_hours }} · {{ t.review_count }} 条点评</div>
+      <div class="pv-price-row">
+        <div>
+          <span class="pv-price">¥{{ t.price|int }} <small>起</small></span>
+          {% if t.original_price and t.original_price > t.price %}
+          <span class="pv-orig-price">¥{{ t.original_price|int }}</span>
+          {% endif %}
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button"
+                  class="pv-btn pv-btn--sm {% if t.is_fav %}pv-btn--liked{% else %}pv-btn--ghost{% endif %}"
+                  data-pc-fav-ticket="{{ t.id }}"
+                  data-title="{{ t.name }}"
+                  data-city="{{ t.city }}"
+                  data-price="{{ t.price }}"
+                  data-score="{{ t.score }}"
+                  data-image="{{ t.image }}">
+            {{ '♥ 已收藏' if t.is_fav else '♡ 收藏' }}
+          </button>
+          <a href="/attractions/ticket/{{ t.id }}" class="pv-btn pv-btn--orange pv-btn--sm">选票预订 ›</a>
+        </div>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

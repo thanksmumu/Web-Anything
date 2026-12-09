@@ -1373,6 +1373,49 @@
     }
   }
 
+  function initWalletPage() {
+    qsa('[data-m-topup]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var amount = Number(btn.getAttribute('data-m-topup') || 0);
+        if (amount <= 0) return;
+        fetch('/api/wallet/topup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ amount: amount })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) return;
+            var bal = qs('#m-wallet-balance');
+            if (bal) bal.textContent = '¥' + Number(data.wallet_balance).toFixed(2);
+            showToast('充值成功 +¥' + amount + '（PC同步）');
+            notifyDual('wallet-topup', { amount: amount });
+          })
+          .catch(function () { showToast('充值失败，请重试'); });
+      });
+    });
+    qsa('[data-m-claim-coupon]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-m-claim-coupon') || '满减券';
+        fetch('/api/wallet/coupon-claim', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ name: name })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) return;
+            var cnt = qs('#m-wallet-coupons');
+            if (cnt) cnt.textContent = data.coupons_count + ' 张';
+            btn.textContent = '已领取 ✓';
+            btn.disabled = true;
+            showToast('领券成功：' + name);
+          })
+          .catch(function () { showToast('领券失败'); });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initKingKong();
     initV2NativeEnhancements();
@@ -1385,6 +1428,7 @@
     initMessagesPage();
     initTripsPage();
     initCommunityPage();
+    initWalletPage();
     notifyDual('mobile-navigate', { path: window.location.pathname + window.location.search });
   });
 })();

@@ -1,0 +1,156 @@
+{% extends 'pc_vertical_layout.html' %}
+
+{% block content %}
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap;">
+  <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#64748b;">
+    <a href="/guides/community" class="pv-btn pv-btn--ghost pv-btn--sm">‹ 返回社区广场</a>
+    <span>同路人社区 › {{ post.city }} › <strong style="color:#0f294d;">{{ post.post_title }}</strong></span>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button type="button"
+            class="pv-btn pv-btn--sm {% if post.liked %}pv-btn--liked{% else %}pv-btn--ghost{% endif %}"
+            data-pc-like="{{ post.slug }}">
+      👍 <span data-pc-like-label>{{ '已点赞' if post.liked else '点赞' }}</span>
+      <span data-pc-like-count>{{ post.likes_count }}</span>
+    </button>
+    <a href="/m/community/{{ post.slug }}" class="pv-btn pv-btn--ghost pv-btn--sm">在手机端查看本文 ›</a>
+  </div>
+</div>
+
+<section class="pv-detail-split">
+  <!-- Left: Full Article + Interactive Multi-Photo Gallery -->
+  <article class="pv-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <img src="{{ post.post_avatar }}" alt="{{ post.post_author }}" style="width:42px;height:42px;border-radius:50%;object-fit:cover;">
+        <div>
+          <div style="font-size:15px;font-weight:800;color:#0f294d;">{{ post.post_author }}</div>
+          <div style="font-size:12px;color:#64748b;">{{ post.post_time }} · {{ post.city }}当地人深度实测 · 评分 {{ post.score }}</div>
+        </div>
+      </div>
+      <button type="button"
+              class="pv-btn pv-btn--sm {% if post.followed %}pv-btn--blue{% else %}pv-btn--ghost{% endif %}"
+              data-pc-follow="{{ post.post_author }}">
+        {{ '已关注 ✓' if post.followed else '+ 关注' }}
+      </button>
+    </div>
+
+    <h1 style="margin:0 0 12px;font-size:22px;font-weight:800;color:#0f294d;line-height:1.35;">{{ post.post_title }}</h1>
+
+    <div style="background:#f8fafc;border:1px solid #e5ecf5;border-radius:10px;padding:10px 14px;font-size:13px;color:#475569;margin-bottom:14px;">
+      最佳季节：<strong>{{ post.best_season }}</strong> &nbsp;·&nbsp; 建议游玩：<strong>{{ post.suggested_days }}</strong> &nbsp;·&nbsp; 人均预算：<strong>{{ post.avg_budget }}</strong>
+    </div>
+
+    <img id="pc-comm-detail-hero" src="{{ post.post_photos[0] }}" alt="{{ post.post_title }}" class="pv-detail-hero">
+    {% if post.post_photos|length > 1 %}
+    <div class="pv-thumbs">
+      {% for img in post.post_photos %}
+      <button type="button" class="pv-thumb-btn {% if loop.first %}is-active{% endif %}" data-pc-gallery-thumb="{{ img }}">
+        <img src="{{ img }}" alt="配图{{ loop.index }}">
+      </button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:18px;font-size:14.5px;color:#334155;line-height:1.8;">
+      {% for para in post.post_body %}
+      <p style="margin:0;">{{ para }}</p>
+      {% endfor %}
+    </div>
+
+    {% if post.highlights %}
+    <div style="margin-top:18px;">
+      <h3 style="margin:0 0 8px;font-size:15px;color:#0f294d;">必体验亮点</h3>
+      <div class="pv-tag-row">
+        {% for h in post.highlights %}
+        <span class="pv-tag">{{ h }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if post.foods %}
+    <div style="margin-top:16px;">
+      <h3 style="margin:0 0 8px;font-size:15px;color:#0f294d;">地道美食推荐</h3>
+      <div class="pv-tag-row">
+        {% for f in post.foods %}
+        <span class="pv-tag pv-tag--warm">{{ f }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if post.itinerary %}
+    <div style="margin-top:18px;">
+      <h3 style="margin:0 0 10px;font-size:15px;color:#0f294d;">推荐行程节奏</h3>
+      {% for d in post.itinerary[:3] %}
+      <div style="padding:12px 14px;background:#f8fafc;border-radius:10px;border:1px solid #e5ecf5;margin-bottom:8px;">
+        <div style="font-size:13.5px;font-weight:800;color:#0f294d;">{{ d.day }} · {{ d.title }}</div>
+        <div style="font-size:13px;color:#475569;margin-top:4px;line-height:1.6;">{{ d.morning or d.summary or '' }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </article>
+
+  <!-- Right Column: Booking CTAs + Live SQLite Comments -->
+  <aside style="display:flex;flex-direction:column;gap:16px;">
+    <div class="pv-card">
+      <h3 style="margin:0 0 8px;font-size:15.5px;color:#006ce0;">预订 {{ post.city }} 同款行程</h3>
+      <p style="margin:0 0 12px;font-size:12.5px;color:#64748b;">直接衔接同城口碑酒店、景区门票与接送专车，支持随时退</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="/hotels/results?destination={{ post.city|urlencode }}" class="pv-btn pv-btn--blue">预订 {{ post.city }} 高分酒店 ›</a>
+        <a href="/attractions?city={{ post.city|urlencode }}" class="pv-btn pv-btn--orange">预订 {{ post.city }} 热门门票 ›</a>
+        <a href="/cars/rental?city={{ post.city|urlencode }}" class="pv-btn pv-btn--ghost">预订 {{ post.city }} 租车 / 接送机 ›</a>
+      </div>
+    </div>
+
+    <div class="pv-card" id="comments">
+      <h3 style="margin:0 0 12px;font-size:15.5px;color:#0f294d;">
+        住客讨论 (<span data-pc-comment-count>{{ comments|length }}</span>)
+      </h3>
+
+      <form id="pc-comm-comment-form" data-slug="{{ post.slug }}" style="display:flex;gap:8px;margin-bottom:14px;">
+        <input type="text" name="content" placeholder="写下你的实测体验或提问..." class="pv-input" style="flex:1;min-width:0;">
+        <button type="submit" class="pv-btn pv-btn--blue">发送</button>
+      </form>
+
+      <div id="pc-comm-comments-list" style="display:flex;flex-direction:column;gap:10px;max-height:460px;overflow-y:auto;">
+        {% if not comments %}
+        <div id="pc-comm-empty" style="text-align:center;padding:24px 0;font-size:13px;color:#94a3b8;">暂无评论，来发表第一条实测点评吧～</div>
+        {% else %}
+        {% for c in comments %}
+        <div style="padding:12px 14px;background:#f8fafc;border-radius:10px;border:1px solid #e5ecf5;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <img src="{{ c.avatar }}" alt="{{ c.author }}" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+              <strong style="font-size:13px;color:#0f294d;">{{ c.author }}</strong>
+            </div>
+            <span style="font-size:11.5px;color:#94a3b8;">{{ c.created_at }}</span>
+          </div>
+          <div style="font-size:13px;color:#334155;line-height:1.6;">{{ c.content }}</div>
+        </div>
+        {% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    {% if related %}
+    <div class="pv-card">
+      <h3 style="margin:0 0 10px;font-size:14.5px;color:#0f294d;">更多热门实测攻略</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        {% for r in related %}
+        <a href="/guides/community/{{ r.slug }}" style="display:flex;gap:10px;text-decoration:none;align-items:center;padding:6px;border-radius:8px;border:1px solid #f1f5f9;">
+          <img src="{{ r.post_photos[0] }}" alt="{{ r.post_title }}" style="width:68px;height:48px;object-fit:cover;border-radius:6px;flex-shrink:0;">
+          <div style="min-width:0;">
+            <div style="font-size:12.5px;font-weight:700;color:#0f294d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ r.post_title }}</div>
+            <div style="font-size:11px;color:#64748b;margin-top:2px;">{{ r.city }} · 👍 {{ r.likes_count }} · 💬 {{ r.comment_count }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </aside>
+</section>
+{% endblock %}

@@ -447,7 +447,7 @@ def install(app, connect):
         order = _get_order_or_404(ident)
         fee = 0 if order['kind'] in ('hotel', 'ticket', 'car') else 20
         refund_amount = max(order['total'] - fee, 0)
-        return _transition_order(
+        resp = _transition_order(
             ident,
             '退款中',
             '已退款',
@@ -455,6 +455,17 @@ def install(app, connect):
             f'退款到账通知：订单 {ident} 已退款 ¥{refund_amount:g}',
             f'您的订单 {ident}（{order["title"]}）退款 ¥{refund_amount:g} 已完成原路退回，请注意查收账户明细。',
         )
+        if not isinstance(resp, tuple) and refund_amount > 0:
+            conn = connect()
+            try:
+                conn.execute(
+                    'UPDATE user_profile SET wallet_balance = ROUND(wallet_balance + ?, 2) WHERE id = 1',
+                    (refund_amount,),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+        return resp
 
     @app.post('/orders/<ident>/delete')
     def delete_order(ident):

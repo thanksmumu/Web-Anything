@@ -1,0 +1,133 @@
+{% extends 'pc_vertical_layout.html' %}
+
+{% block content %}
+<section class="pv-hero pv-hero--emerald">
+  <div class="pv-hero-top">
+    <div>
+      <h1>{{ '汽车票 · 长途客运专线' if service_type == 'bus' else '船票 · 热门轮渡与海岛航线' }}</h1>
+      <p>实时余票查询 · 扫码/刷身份证乘车登船 · 下单同步至 PC 与手机行程</p>
+    </div>
+    <div class="pv-tabs" role="tablist">
+      <a href="/buses" class="pv-tab {% if service_type == 'bus' %}is-active{% endif %}">汽车票</a>
+      <a href="/ferries" class="pv-tab {% if service_type == 'ferry' %}is-active{% endif %}">船票·轮渡</a>
+    </div>
+  </div>
+</section>
+
+<section class="pv-card pv-filter-bar">
+  <form method="get" action="{{ '/buses' if service_type == 'bus' else '/ferries' }}" class="pv-inline-form">
+    <div class="pv-field">
+      <label for="pc-bf-origin">出发城市 / 站点</label>
+      <input id="pc-bf-origin" type="text" name="origin" value="{{ origin }}" placeholder="如：上海、厦门、北海" class="pv-input">
+    </div>
+    <button type="button" id="pc-bf-swap" class="pv-btn pv-btn--ghost" title="互换出发到达" style="height:38px;">⇄</button>
+    <div class="pv-field">
+      <label for="pc-bf-dest">到达城市 / 码头</label>
+      <input id="pc-bf-dest" type="text" name="destination" value="{{ destination }}" placeholder="如：乌镇、鼓浪屿、涠洲岛" class="pv-input">
+    </div>
+    <div class="pv-field">
+      <label for="pc-bf-date">出发日期</label>
+      <input id="pc-bf-date" type="date" name="date" value="{{ travel_date }}" class="pv-input">
+    </div>
+    <button type="submit" class="pv-btn pv-btn--blue" style="height:38px;">查询班次</button>
+    {% if origin or destination %}
+    <a href="{{ '/buses' if service_type == 'bus' else '/ferries' }}" class="pv-btn pv-btn--ghost" style="height:38px;">重置</a>
+    {% endif %}
+  </form>
+
+  <div class="pv-filter-row">
+    <span class="pv-filter-label">热门航线</span>
+    {% for o, d in hot_pairs %}
+    <a href="{{ '/buses' if service_type == 'bus' else '/ferries' }}?origin={{ o|urlencode }}&destination={{ d|urlencode }}&date={{ travel_date }}"
+       class="pv-chip {% if origin == o and destination == d %}is-active{% endif %}">{{ o }} → {{ d }}</a>
+    {% endfor %}
+  </div>
+</section>
+
+{% if not routes %}
+<section class="pv-card" style="text-align:center;padding:42px 20px;">
+  <div style="font-size:15px;font-weight:700;color:#0f294d;margin-bottom:8px;">暂无匹配该路线的班次</div>
+  <a href="{{ '/buses' if service_type == 'bus' else '/ferries' }}" class="pv-btn pv-btn--blue">查看全部可订班次</a>
+</section>
+{% else %}
+<section>
+  {% for r in routes %}
+  <article class="pv-route-card" data-route-id="{{ r.id }}">
+    <div>
+      <div class="pv-time-big">{{ r.depart_time }}</div>
+      <div style="font-size:12px;color:#64748b;">约 {{ r.duration }} · 抵 {{ r.arrive_time }}</div>
+    </div>
+    <div>
+      <div style="font-size:15.5px;font-weight:800;color:#0f294d;">{{ r.origin }}（{{ r.station }}） → {{ r.destination }}（{{ r.arrive_station }}）</div>
+      <div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;">
+        <span class="pv-tag">{{ r.vehicle }}</span>
+        <span class="pv-tag pv-tag--warm">余票 {{ r.seats }} 张</span>
+        <span class="pv-tag">电子票直进</span>
+      </div>
+    </div>
+    <div style="text-align:right;">
+      <div class="pv-price">¥{{ r.price|int }} <small>/ 人</small></div>
+      <div style="font-size:11.5px;color:#64748b;">{{ travel_date }} 出发</div>
+    </div>
+    <div style="text-align:right;">
+      <button type="button"
+              class="pv-btn pv-btn--orange"
+              data-pc-book-route="{{ r.id }}"
+              data-label="{{ r.origin }} → {{ r.destination }} ({{ r.depart_time }})"
+              data-sub="{{ r.station }} → {{ r.arrive_station }} · {{ r.vehicle }} · 单价 ¥{{ r.price|int }}"
+              data-price="{{ r.price }}">
+        立即预订
+      </button>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Bus / Ferry Booking Modal -->
+<div class="pv-modal-backdrop" id="pc-bf-modal" role="dialog" aria-modal="true">
+  <div class="pv-modal">
+    <div class="pv-modal-head">
+      <h3 id="pc-bf-modal-title">确认购票</h3>
+      <button type="button" class="pv-btn pv-btn--ghost pv-btn--sm" data-pv-close-modal>关闭</button>
+    </div>
+    <div id="pc-bf-modal-sub" style="font-size:12.5px;color:#64748b;margin-bottom:14px;"></div>
+
+    <form method="post" action="/bus-ferry/create-order" style="display:flex;flex-direction:column;gap:11px;">
+      <input type="hidden" name="route_id" id="pc-bf-modal-id">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="pv-field">
+          <label for="pc-bf-mdate">出发日期</label>
+          <input id="pc-bf-mdate" type="date" name="travel_date" value="{{ travel_date }}" class="pv-input" required>
+        </div>
+        <div class="pv-field">
+          <label for="pc-bf-qty">购票张数</label>
+          <input id="pc-bf-qty" type="number" name="quantity" min="1" max="6" value="1" class="pv-input" required>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="pv-field">
+          <label for="pc-bf-pax">乘客姓名</label>
+          <input id="pc-bf-pax" type="text" name="passenger" value="{{ passengers[0].name }}" class="pv-input" required>
+        </div>
+        <div class="pv-field">
+          <label for="pc-bf-phone">联系手机</label>
+          <input id="pc-bf-phone" type="text" name="phone" value="{{ passengers[0].phone }}" class="pv-input" required>
+        </div>
+      </div>
+      <div class="pv-field">
+        <label for="pc-bf-pay">支付方式</label>
+        <select id="pc-bf-pay" name="pay_method" class="pv-select">
+          <option value="wallet">携程钱包余额支付（当前 ¥{{ '%.0f'|format(session_state.profile.wallet_balance if session_state.profile else 260) }}）</option>
+          <option value="card">银行卡快捷支付</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff7ed;border-radius:10px;border:1px solid #fed7aa;">
+        <span style="font-size:13px;color:#9a3412;">实付票款</span>
+        <strong id="pc-bf-modal-total" style="font-size:22px;color:#ea580c;">¥0</strong>
+      </div>
+      <button type="submit" id="pc-bf-submit" class="pv-btn pv-btn--orange" style="padding:11px;font-size:14.5px;">确认出票</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

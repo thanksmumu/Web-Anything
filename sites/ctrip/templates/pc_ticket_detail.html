@@ -1,0 +1,142 @@
+{% extends 'pc_vertical_layout.html' %}
+
+{% block content %}
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px;flex-wrap:wrap;">
+  <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#64748b;">
+    <a href="/attractions" class="pv-btn pv-btn--ghost pv-btn--sm">‹ 返回门票列表</a>
+    <span>门票·玩乐 › {{ ticket.city }} › <strong style="color:#0f294d;">{{ ticket.name }}</strong></span>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <button type="button"
+            class="pv-btn pv-btn--sm {% if is_fav %}pv-btn--liked{% else %}pv-btn--ghost{% endif %}"
+            data-pc-fav-ticket="{{ ticket.id }}"
+            data-title="{{ ticket.name }}"
+            data-city="{{ ticket.city }}"
+            data-price="{{ ticket.price }}"
+            data-score="{{ ticket.score }}"
+            data-image="{{ ticket.image }}">
+      {{ '♥ 已收藏' if is_fav else '♡ 收藏景点' }}
+    </button>
+    <a href="/hotels/results?destination={{ ticket.city|urlencode }}" class="pv-btn pv-btn--ghost pv-btn--sm">查{{ ticket.city }}周边酒店</a>
+  </div>
+</div>
+
+<section class="pv-detail-split">
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div class="pv-card">
+      <div style="position:relative;">
+        <img src="{{ ticket.image }}" alt="{{ ticket.name }}" class="pv-detail-hero">
+        {% if ticket.rank_badge %}
+        <span class="pv-rank-badge">{{ ticket.rank_badge }}</span>
+        {% endif %}
+        <span class="pv-score-badge">{{ ticket.score }} 分 · 热度 {{ ticket.heat }}</span>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+          <h1 style="margin:0;font-size:22px;font-weight:800;color:#0f294d;">{{ ticket.name }}</h1>
+          <span class="pv-tag">{{ ticket.city }}</span>
+          {% if ticket.level %}<span class="pv-tag pv-tag--warm">{{ ticket.level }}</span>{% endif %}
+          <span class="pv-tag">{{ ticket.category }}</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:14px;color:#334155;line-height:1.7;">{{ ticket.summary }}</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border-radius:10px;padding:12px 14px;font-size:13px;border:1px solid #e5ecf5;">
+          <div><span style="color:#64748b;">开放时间：</span><strong>{{ ticket.open_hours }}</strong></div>
+          <div><span style="color:#64748b;">住客评价：</span><strong>{{ ticket.review_count }} 条真实点评</strong></div>
+          <div style="grid-column:1 / -1;"><span style="color:#64748b;">景区地址：</span><strong>{{ ticket.address }}</strong></div>
+        </div>
+        <div class="pv-tag-row" style="margin-top:12px;">
+          {% for tag in ticket.tag_list %}
+          <span class="pv-tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {% if related %}
+    <div class="pv-card">
+      <h3 style="margin:0 0 12px;font-size:15.5px;color:#0f294d;">同城与热门推荐景区</h3>
+      <div class="pv-grid-2">
+        {% for r in related %}
+        <a href="/attractions/ticket/{{ r.id }}" style="display:flex;gap:12px;padding:10px;border:1px solid #e5ecf5;border-radius:10px;text-decoration:none;align-items:center;">
+          <img src="{{ r.image }}" alt="{{ r.name }}" style="width:84px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:13.5px;font-weight:700;color:#0f294d;">{{ r.name }}</div>
+            <div style="font-size:12px;color:#64748b;margin-top:2px;">{{ r.city }} · {{ r.score }}分</div>
+            <div style="font-size:14px;font-weight:800;color:#ff6b00;margin-top:3px;">¥{{ r.price|int }} 起</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Right Sticky Booking Form -->
+  <aside class="pv-card" style="position:sticky;top:124px;">
+    <h2 style="margin:0 0 4px;font-size:17px;color:#0f294d;">选择票种并预订</h2>
+    <p style="margin:0 0 14px;font-size:12px;color:#64748b;">订单实时同步至 PC「我的订单」与手机端「行程」</p>
+
+    <form id="pc-ticket-book-form" method="post" action="/attractions/create-order">
+      <input type="hidden" name="ticket_id" value="{{ ticket.id }}">
+
+      <div style="margin-bottom:12px;">
+        <div style="font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px;">选择门票套餐</div>
+        {% for sku in ticket.skus %}
+        <label class="pv-sku-item {% if loop.first %}is-selected{% endif %}">
+          <div style="display:flex;align-items:flex-start;gap:8px;">
+            <input type="radio" name="sku_idx" value="{{ loop.index0 }}" data-price="{{ sku.price }}" {% if loop.first %}checked{% endif %} style="margin-top:3px;">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:#0f294d;">{{ sku.name }}</div>
+              <div style="font-size:11.5px;color:#64748b;margin-top:2px;">{{ sku.rule or '官方直连出票 · 凭身份证刷证入园' }}</div>
+            </div>
+          </div>
+          <div style="font-size:17px;font-weight:800;color:#ff6b00;white-space:nowrap;">¥{{ sku.price|int }}</div>
+        </label>
+        {% endfor %}
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="pv-field">
+          <label for="pc-ticket-date">入园日期</label>
+          <input id="pc-ticket-date" type="date" name="visit_date" value="{{ default_date }}" class="pv-input" required>
+        </div>
+        <div class="pv-field">
+          <label for="pc-ticket-qty">购票张数</label>
+          <input id="pc-ticket-qty" type="number" name="quantity" min="1" max="10" value="1" class="pv-input" required>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <div class="pv-field">
+          <label for="pc-ticket-pax">游玩人姓名</label>
+          <input id="pc-ticket-pax" type="text" name="passenger" value="{{ passengers[0].name }}" class="pv-input" required>
+        </div>
+        <div class="pv-field">
+          <label for="pc-ticket-phone">联系手机</label>
+          <input id="pc-ticket-phone" type="text" name="phone" value="{{ passengers[0].phone }}" class="pv-input" required>
+        </div>
+      </div>
+
+      <div class="pv-field" style="margin-bottom:14px;">
+        <label for="pc-ticket-pay">支付方式</label>
+        <select id="pc-ticket-pay" name="pay_method" class="pv-select">
+          <option value="wallet">携程钱包余额支付（当前 ¥{{ '%.0f'|format(session_state.profile.wallet_balance if session_state.profile else 260) }}）</option>
+          <option value="card">银行卡快捷支付</option>
+        </select>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:#fff7ed;border-radius:10px;margin-bottom:14px;border:1px solid #fed7aa;">
+        <div>
+          <div style="font-size:12px;color:#9a3412;">订单实付总额</div>
+          <div style="font-size:11px;color:#c2410c;">下单即返积分 · 支持退改保障</div>
+        </div>
+        <strong id="pc-ticket-total" style="font-size:24px;color:#ea580c;">¥{{ ticket.skus[0].price|int }}</strong>
+      </div>
+
+      <button type="submit" id="pc-ticket-submit" class="pv-btn pv-btn--orange" style="width:100%;padding:12px;font-size:15px;">
+        立即支付并出票
+      </button>
+    </form>
+  </aside>
+</section>
+{% endblock %}

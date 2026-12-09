@@ -1,0 +1,141 @@
+{% extends 'pc_vertical_layout.html' %}
+
+{% block content %}
+<section class="pv-hero pv-hero--warm">
+  <div class="pv-hero-top">
+    <div>
+      <h1>携程用车 · {{ mode_meta.label }}</h1>
+      <p>信用免押取车 · 机场/高铁站专车免费等延误 · 金牌司导包车随走随停</p>
+    </div>
+    <div class="pv-tabs" role="tablist">
+      <a href="/cars/rental" class="pv-tab {% if mode == 'rental' %}is-active{% endif %}">国内/境外租车</a>
+      <a href="/cars/transfers" class="pv-tab {% if mode == 'transfer' %}is-active{% endif %}">接送机·接送站</a>
+      <a href="/cars/charter" class="pv-tab {% if mode == 'charter' %}is-active{% endif %}">按天包车游</a>
+    </div>
+  </div>
+</section>
+
+<section class="pv-card pv-filter-bar">
+  <div class="pv-filter-row">
+    <span class="pv-filter-label">用车城市</span>
+    {% for c in cities %}
+    <a href="/cars/{{ 'rental' if mode == 'rental' else ('transfers' if mode == 'transfer' else 'charter') }}?city={{ c|urlencode }}&category={{ selected_category|urlencode }}"
+       class="pv-chip {% if selected_city == c %}is-active{% endif %}">{{ c }}</a>
+    {% endfor %}
+  </div>
+  <div class="pv-filter-row" style="justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="pv-filter-label">车型级别</span>
+      {% for cat in categories %}
+      <a href="/cars/{{ 'rental' if mode == 'rental' else ('transfers' if mode == 'transfer' else 'charter') }}?city={{ selected_city|urlencode }}&category={{ cat|urlencode }}"
+         class="pv-chip {% if selected_category == cat %}is-active{% endif %}">{{ cat }}</a>
+      {% endfor %}
+    </div>
+    <form method="get" style="display:flex;gap:6px;">
+      <input type="hidden" name="city" value="{{ selected_city }}">
+      <input type="text" name="q" value="{{ search_q }}" placeholder="搜车型、门店或配置..." class="pv-input" style="padding:6px 10px;font-size:12.5px;">
+      <button type="submit" class="pv-btn pv-btn--blue pv-btn--sm">筛选</button>
+    </form>
+  </div>
+</section>
+
+{% if not cars %}
+<section class="pv-card" style="text-align:center;padding:42px 20px;">
+  <div style="font-size:15px;font-weight:700;color:#0f294d;margin-bottom:8px;">当前筛选条件下暂无可用车辆</div>
+  <a href="/cars/{{ 'rental' if mode == 'rental' else ('transfers' if mode == 'transfer' else 'charter') }}" class="pv-btn pv-btn--blue">查看全部车型</a>
+</section>
+{% else %}
+<section>
+  {% for car in cars %}
+  <article class="pv-car-card" data-car-id="{{ car.id }}">
+    <img src="{{ car.image }}" alt="{{ car.name }}" class="pv-car-img">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <h2 style="margin:0;font-size:17px;font-weight:800;color:#0f294d;">{{ car.name }}</h2>
+        <span class="pv-tag">{{ car.city }} · {{ car.category }}</span>
+        {% if car.badge %}<span class="pv-tag pv-tag--warm">{{ car.badge }}</span>{% endif %}
+      </div>
+      <div style="font-size:13px;color:#475569;margin-bottom:6px;">车型配置：{{ car.spec }}</div>
+      <div style="font-size:12.5px;color:#64748b;margin-bottom:8px;">取车 / 上车地点：<strong>{{ car.pickup }}</strong></div>
+      <div class="pv-tag-row">
+        {% for t in car.tag_list %}
+        <span class="pv-tag">{{ t }}</span>
+        {% endfor %}
+        {% if car.vip_save %}
+        <span class="pv-tag pv-tag--warm">会员立省 ¥{{ car.vip_save|int }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+      <div>
+        <span class="pv-price">¥{{ car.price|int }} <small>/ {{ mode_meta.unit }}</small></span>
+        {% if car.orig_price and car.orig_price > car.price %}
+        <div class="pv-orig-price">原价 ¥{{ car.orig_price|int }}</div>
+        {% endif %}
+      </div>
+      <button type="button"
+              class="pv-btn pv-btn--orange"
+              data-pc-book-car="{{ car.id }}"
+              data-name="{{ car.name }}"
+              data-pickup="{{ car.pickup }}"
+              data-price="{{ car.price }}"
+              data-mode="{{ car.mode }}">
+        立即预订
+      </button>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Instant Booking Modal -->
+<div class="pv-modal-backdrop" id="pc-car-modal" role="dialog" aria-modal="true">
+  <div class="pv-modal">
+    <div class="pv-modal-head">
+      <h3 id="pc-car-modal-title">确认用车预订</h3>
+      <button type="button" class="pv-btn pv-btn--ghost pv-btn--sm" data-pv-close-modal>关闭</button>
+    </div>
+    <div id="pc-car-modal-sub" style="font-size:12.5px;color:#64748b;margin-bottom:14px;"></div>
+
+    <form method="post" action="/cars/create-order" style="display:flex;flex-direction:column;gap:11px;">
+      <input type="hidden" name="car_id" id="pc-car-modal-id">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="pv-field">
+          <label for="pc-car-date">用车日期</label>
+          <input id="pc-car-date" type="date" name="use_date" value="{{ default_date }}" class="pv-input" required>
+        </div>
+        <div class="pv-field" id="pc-car-days-wrap">
+          <label for="pc-car-days">租期 / 包车天数</label>
+          <input id="pc-car-days" type="number" name="days" min="1" max="14" value="2" class="pv-input">
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="pv-field">
+          <label for="pc-car-pax">用车人姓名</label>
+          <input id="pc-car-pax" type="text" name="passenger" value="{{ passengers[0].name }}" class="pv-input" required>
+        </div>
+        <div class="pv-field">
+          <label for="pc-car-phone">联系手机</label>
+          <input id="pc-car-phone" type="text" name="phone" value="{{ passengers[0].phone }}" class="pv-input" required>
+        </div>
+      </div>
+      <div class="pv-field">
+        <label for="pc-car-note">航班号 / 送达地址备注（选填）</label>
+        <input id="pc-car-note" type="text" name="extra_note" placeholder="如：MU5101 虹桥T2 / 陆家嘴国金中心" class="pv-input">
+      </div>
+      <div class="pv-field">
+        <label for="pc-car-pay">支付方式</label>
+        <select id="pc-car-pay" name="pay_method" class="pv-select">
+          <option value="wallet">携程钱包余额支付（当前 ¥{{ '%.0f'|format(session_state.profile.wallet_balance if session_state.profile else 260) }}）</option>
+          <option value="card">银行卡快捷支付</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff7ed;border-radius:10px;border:1px solid #fed7aa;">
+        <span style="font-size:13px;color:#9a3412;">预计总价（支持免费取消）</span>
+        <strong id="pc-car-modal-total" style="font-size:22px;color:#ea580c;">¥0</strong>
+      </div>
+      <button type="submit" id="pc-car-submit" class="pv-btn pv-btn--orange" style="padding:11px;font-size:14.5px;">确认预订并支付</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

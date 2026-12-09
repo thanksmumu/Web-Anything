@@ -1,0 +1,136 @@
+{% extends 'pc_vertical_layout.html' %}
+
+{% block content %}
+<section class="pv-hero">
+  <div class="pv-hero-top">
+    <div>
+      <h1>同路人社区 · 真点评 · 真感受</h1>
+      <p>8 城本地达人深度实测攻略 · 点赞、关注、评论与问答和手机端实时共用 SQLite 数据库</p>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div class="pv-tabs" role="tablist">
+        <a href="/guides/community{% if selected_city != '全部' %}?city={{ selected_city|urlencode }}{% endif %}" class="pv-tab {% if active_comm_tab == 'plaza' %}is-active{% endif %}">广场</a>
+        <a href="/guides/community?tab=buddy" class="pv-tab {% if active_comm_tab == 'buddy' %}is-active{% endif %}">找搭子</a>
+        <a href="/guides/community?tab=follow" class="pv-tab {% if active_comm_tab == 'follow' %}is-active{% endif %}">我的关注</a>
+      </div>
+      <form method="get" action="/guides/community" style="display:flex;gap:6px;">
+        <input type="text" name="q" value="{{ search_q }}" placeholder="搜目的地、攻略或达人..." class="pv-input" style="min-width:210px;border:none;">
+        <button type="submit" class="pv-btn pv-btn--orange">搜索</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- City Filter Strip -->
+<section class="pv-card pv-filter-bar" style="padding:14px 18px;">
+  <div class="pv-filter-row" style="justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="pv-filter-label">精选城市</span>
+      {% for c in all_cities %}
+      <a href="/guides/community?city={{ c|urlencode }}{% if active_comm_tab != 'plaza' %}&tab={{ active_comm_tab }}{% endif %}"
+         class="pv-chip {% if selected_city == c %}is-active{% endif %}">{{ c }}</a>
+      {% endfor %}
+    </div>
+    <a href="/m/community" class="pv-btn pv-btn--ghost pv-btn--sm">在手机端查看同步效果 ›</a>
+  </div>
+</section>
+
+<!-- TripAsk Interactive Banner -->
+<section class="pv-card" style="margin-bottom:18px;background:linear-gradient(135deg,#eef6ff 0%,#f8fbff 100%);border-color:#d6e8ff;">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:12px;">
+    <div>
+      <strong style="font-size:16px;color:#0f294d;">帮帮 <em style="color:#0086f6;">TripAsk</em> · 同路人问答</strong>
+      <span style="font-size:12.5px;color:#64748b;margin-left:10px;">38.7w 人求助 · 61.5w 人解答 · 实时持久化</span>
+    </div>
+    <form id="pc-trip-ask-form" style="display:flex;gap:8px;flex:1;max-width:520px;">
+      <input type="text" name="question" placeholder="发布你的行程求助（如：虹桥站到外滩怎么坐地铁最快？）" class="pv-input" style="flex:1;">
+      <button type="submit" class="pv-btn pv-btn--blue">发布求助</button>
+    </form>
+  </div>
+  <div id="pc-trip-ask-list" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+    {% for a in trip_asks[:4] %}
+    <div style="padding:10px 12px;background:#ffffff;border-radius:9px;border:1px solid #dbeafe;">
+      <div style="font-size:13px;font-weight:700;color:#0f294d;">{{ a.question }}</div>
+      <div style="font-size:12px;color:#475569;margin-top:4px;line-height:1.55;">{{ a.answer }}</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:3px;">{{ a.author }} · {{ a.created_at }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% if active_comm_tab == 'buddy' %}
+<section class="pv-grid-2">
+  {% for b in buddies %}
+  <article class="pv-card" style="display:flex;justify-content:space-between;align-items:center;gap:14px;">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+        <strong style="font-size:15px;color:#0f294d;">{{ b.name }}</strong>
+        <span class="pv-tag">{{ b.city }}搭子</span>
+        <span style="font-size:12px;color:#64748b;">{{ b.date }}</span>
+      </div>
+      <div style="font-size:13.5px;color:#475569;line-height:1.6;">{{ b.text }}</div>
+    </div>
+    <button type="button" class="pv-btn pv-btn--blue pv-btn--sm" data-pc-buddy="{{ b.name }}" style="flex-shrink:0;">约伴同行</button>
+  </article>
+  {% endfor %}
+</section>
+{% elif not guides %}
+<section class="pv-card" style="text-align:center;padding:44px 20px;">
+  <div style="font-size:15px;font-weight:700;color:#0f294d;margin-bottom:10px;">
+    {% if active_comm_tab == 'follow' %}还没有关注的旅拍达人，切回「广场」关注你喜欢的作者吧～{% else %}当前筛选条件下暂无攻略笔记{% endif %}
+  </div>
+  <a href="/guides/community" class="pv-btn pv-btn--blue">查看全部 8 城攻略</a>
+</section>
+{% else %}
+<section class="pv-grid-2">
+  {% for g in guides %}
+  <article class="pv-comm-card" data-pc-post-slug="{{ g.slug }}">
+    <div class="pv-comm-head">
+      <a href="/guides/community/{{ g.slug }}" class="pv-comm-author">
+        <img src="{{ g.post_avatar }}" alt="{{ g.post_author }}" class="pv-comm-ava">
+        <div>
+          <div style="font-size:13.5px;font-weight:800;color:#0f294d;">{{ g.post_author }}</div>
+          <div style="font-size:11.5px;color:#64748b;">{{ g.post_time }} · {{ g.city }}当地人实测 · {{ g.score }}分</div>
+        </div>
+      </a>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button"
+                class="pv-btn pv-btn--sm {% if g.followed %}pv-btn--blue{% else %}pv-btn--ghost{% endif %}"
+                data-pc-follow="{{ g.post_author }}">
+          {{ '已关注 ✓' if g.followed else '+ 关注' }}
+        </button>
+        <a href="/guides/community/{{ g.slug }}" style="font-size:12px;color:#0086f6;font-weight:700;text-decoration:none;white-space:nowrap;">阅读全文 ›</a>
+      </div>
+    </div>
+
+    <a href="/guides/community/{{ g.slug }}" style="text-decoration:none;display:block;">
+      <h2 style="margin:0 0 6px;font-size:16.5px;font-weight:800;color:#0f294d;line-height:1.4;">{{ g.post_title }}</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:#475569;line-height:1.6;">{{ g.post_prose }}</p>
+      <div class="pv-photo-3">
+        {% for img in g.post_photos %}
+        <img src="{{ img }}" alt="{{ g.city }}攻略配图{{ loop.index }}">
+        {% endfor %}
+      </div>
+    </a>
+
+    <div class="pv-comm-foot">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <a href="/guides/community/{{ g.slug }}#comments" class="pv-btn pv-btn--ghost pv-btn--sm">
+          💬 {{ g.comment_count }} 条评论
+        </a>
+        <a href="/hotels/results?destination={{ g.city|urlencode }}" class="pv-btn pv-btn--ghost pv-btn--sm">
+          查{{ g.city }}酒店
+        </a>
+      </div>
+      <button type="button"
+              class="pv-btn pv-btn--sm {% if g.liked %}pv-btn--liked{% else %}pv-btn--ghost{% endif %}"
+              data-pc-like="{{ g.slug }}">
+        👍 <span data-pc-like-label>{{ '已点赞' if g.liked else '点赞' }}</span>
+        <span data-pc-like-count>{{ g.likes_count }}</span>
+      </button>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
