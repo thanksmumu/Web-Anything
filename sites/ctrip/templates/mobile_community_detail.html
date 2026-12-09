@@ -1,0 +1,146 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<header class="m-sub-hdr" style="position:sticky;top:0;z-index:20;background:#FFFFFF;border-bottom:1px solid #EDF0F5;display:flex;align-items:center;justify-content:space-between;padding:10px 12px;">
+  <a href="/m/community" class="m-back-btn" style="width:auto;height:auto;min-width:0;display:inline-flex;align-items:center;gap:3px;padding:5px 11px;border-radius:999px;border:1px solid #E2E8F0;background:#F8FAFC;color:#0F294D;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;">
+    ‹ 返回
+  </a>
+  <strong style="font-size:14px;color:#0F294D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:55%;">{{ post.city }}实测攻略</strong>
+  <a href="/m/hotels?city={{ post.city|urlencode }}" style="font-size:11.5px;color:#0086F6;font-weight:700;text-decoration:none;">同城酒店</a>
+</header>
+
+<div style="padding-bottom:84px;background:#F5F7FB;">
+  <!-- Hero Photo + Gallery Switcher -->
+  <div style="position:relative;height:216px;background:#0F294D;overflow:hidden;">
+    <img id="m-comm-detail-hero" src="{{ post.post_photos[0] }}" alt="{{ post.post_title }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+    <span style="position:absolute;left:12px;bottom:10px;padding:3px 10px;border-radius:999px;background:rgba(15,41,77,0.78);color:#FFFFFF;font-size:11px;font-weight:700;">
+      {{ post.city }} · {{ post.score }}分精选攻略
+    </span>
+  </div>
+
+  {% if post.post_photos|length > 1 %}
+  <div style="display:grid;grid-template-columns:repeat({{ post.post_photos|length }}, 1fr);gap:6px;padding:8px 12px 0;">
+    {% for img_url in post.post_photos %}
+    <button type="button" data-comm-gallery-thumb="{{ img_url }}"
+            style="padding:0;height:62px;border-radius:8px;overflow:hidden;cursor:pointer;background:transparent;border:2px solid {{ '#0086F6' if loop.first else 'transparent' }};">
+      <img src="{{ img_url }}" alt="攻略配图{{ loop.index }}" style="width:100%;height:100%;object-fit:cover;display:block;">
+    </button>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Article Card -->
+  <section style="margin:10px 12px;background:#FFFFFF;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+        <img src="{{ post.post_avatar }}" alt="{{ post.post_author }}" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+        <div style="min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:#0F294D;">{{ post.post_author }}</div>
+          <div style="font-size:11px;color:#8592A6;">{{ post.post_time }} · {{ post.city }}当地人实测</div>
+        </div>
+      </div>
+      <button type="button"
+              class="m-comm-follow-btn m-comm-follow-btn--v5 {% if post.followed %}is-followed{% endif %}"
+              data-comm-follow="1"
+              data-author="{{ post.post_author }}"
+              style="padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;cursor:pointer;{% if post.followed %}background:#0086F6;color:#FFFFFF;border-color:#0086F6;{% endif %}">
+        {{ '已关注 ✓' if post.followed else '+ 关注' }}
+      </button>
+    </div>
+
+    <h1 style="font-size:16.5px;font-weight:800;color:#0F294D;line-height:1.4;margin:0 0 10px;">{{ post.post_title }}</h1>
+
+    <div style="font-size:11.5px;color:#64748B;background:#F8FAFC;border-radius:8px;padding:7px 10px;margin-bottom:10px;">
+      最佳季节：<strong>{{ post.best_season }}</strong> · 建议 <strong>{{ post.suggested_days }}</strong> · 人均预算 <strong>{{ post.avg_budget }}</strong>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:9px;font-size:13px;color:#334155;line-height:1.7;">
+      {% for para in post.post_body %}
+      <p style="margin:0;">{{ para }}</p>
+      {% endfor %}
+    </div>
+
+    {% if post.highlights %}
+    <div style="margin-top:12px;">
+      <div style="font-size:12.5px;font-weight:800;color:#0F294D;margin-bottom:6px;">必体验亮点</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        {% for h in post.highlights %}
+        <span class="m-tag">{{ h }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if post.foods %}
+    <div style="margin-top:12px;">
+      <div style="font-size:12.5px;font-weight:800;color:#0F294D;margin-bottom:6px;">地道美食</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        {% for f in post.foods %}
+        <span class="m-tag m-tag--warm">{{ f }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if post.itinerary %}
+    <div style="margin-top:12px;">
+      <div style="font-size:12.5px;font-weight:800;color:#0F294D;margin-bottom:6px;">推荐行程节奏</div>
+      {% for d in post.itinerary[:3] %}
+      <div style="padding:9px 10px;background:#F6F8FB;border-radius:9px;margin-bottom:6px;border:1px solid #EDF0F5;">
+        <div style="font-size:12px;font-weight:700;color:#0F294D;">{{ d.day }} · {{ d.title }}</div>
+        <div style="font-size:11.5px;color:#455873;margin-top:3px;line-height:1.5;">{{ d.morning or d.summary or '' }}</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Action Bar: Real SQLite Like + Hotel/Ticket CTAs -->
+    <div style="display:flex;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #EDF0F5;">
+      <button type="button"
+              data-comm-like="{{ post.slug }}"
+              class="{% if post.liked %}is-liked{% endif %}"
+              style="display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 14px;border-radius:999px;border:1px solid {{ '#FF4D4F' if post.liked else '#CBD5E1' }};background:{{ '#FFF1F2' if post.liked else '#FFFFFF' }};color:{{ '#FF4D4F' if post.liked else '#0F294D' }};font-size:12.5px;font-weight:700;cursor:pointer;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="{{ '#FF4D4F' if post.liked else 'none' }}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 9V5.5a2.5 2.5 0 0 0-2.5-2.5L7.5 11v9.5h10.2a2 2 0 0 0 2-1.7l1.2-7.5A2 2 0 0 0 18.9 9H14z"></path>
+          <rect x="3" y="10.5" width="4.5" height="10" rx="1.2"></rect>
+        </svg>
+        <span data-like-label="{{ post.slug }}">{{ '已点赞' if post.liked else '点赞' }}</span>
+        <span data-like-count="{{ post.slug }}">{{ post.likes_count }}</span>
+      </button>
+      <a href="/m/hotels?city={{ post.city|urlencode }}" class="m-btn m-btn--ghost" style="flex:1;text-align:center;font-size:12px;">查{{ post.city }}酒店</a>
+      <a href="/m/tickets?city={{ post.city|urlencode }}" class="m-btn" style="flex:1;text-align:center;font-size:12px;">订{{ post.city }}门票</a>
+    </div>
+  </section>
+
+  <!-- Live SQLite Comments Section -->
+  <section id="comments" style="margin:10px 12px;background:#FFFFFF;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+    <div style="font-size:14px;font-weight:800;color:#0F294D;margin-bottom:10px;">
+      住客评论 (<span id="m-comm-detail-count" data-comment-count="{{ post.slug }}">{{ comments|length }}</span>)
+    </div>
+
+    <form id="m-comm-detail-comment-form" data-slug="{{ post.slug }}" style="display:flex;gap:6px;margin-bottom:12px;">
+      <input type="text" id="m-comm-detail-input" name="content" placeholder="写下你的实测体验或提问..." style="flex:1;min-width:0;border:1px solid #CBD5E1;border-radius:999px;padding:7px 12px;font-size:12.5px;outline:none;">
+      <button type="submit" class="m-btn" style="border-radius:999px;padding:7px 16px;font-size:12px;flex-shrink:0;">发送</button>
+    </form>
+
+    <div id="m-comm-comments-list" style="display:flex;flex-direction:column;gap:8px;">
+      {% if not comments %}
+      <div id="m-comm-empty-msg" style="text-align:center;padding:16px 0;font-size:12px;color:#8592A6;">暂无评论，来抢第一个沙发吧～</div>
+      {% else %}
+      {% for c in comments %}
+      <div style="padding:9px 10px;background:#F8FAFC;border-radius:9px;border:1px solid #EDF0F5;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <img src="{{ c.avatar }}" alt="{{ c.author }}" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">
+            <strong style="font-size:12px;color:#0F294D;">{{ c.author }}</strong>
+          </div>
+          <span style="font-size:10.5px;color:#94A3B8;">{{ c.created_at }}</span>
+        </div>
+        <div style="font-size:12.5px;color:#334155;line-height:1.55;">{{ c.content }}</div>
+      </div>
+      {% endfor %}
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

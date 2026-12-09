@@ -1528,51 +1528,386 @@ def install(app, connect):
         return _order_response(ident, total)
 
     # ------------------------------------------------------------------
-    # 8. 底部核心 Tab：社区 / 消息 / 行程 / 我的
+    # 8. 底部核心 Tab：社区 / 攻略详情 / 点赞评论关注 / 消息 / 行程 / 我的
     # ------------------------------------------------------------------
+    COMMUNITY_POST_META = {
+        'shanghai': {
+            'author': 'YoYo_旅拍日记',
+            'avatar': '/assets/community/abd4ed84a2188ae22a43127e.jpg',
+            'time_label': '1天前',
+            'base_likes': 1428,
+            'title': '上海2日深度实测：迪士尼早享卡+外滩夜景太丝滑了',
+            'prose': '在携程订了早享卡套票7点半刷身份证入园，直冲疯狂动物城只排15分钟👍 晚上顺路去外滩和东方明珠看江景，路线衔接特别舒服！',
+            'body': [
+                'Day 1 上午强烈建议直接在携程提前锁定迪士尼早享卡，7:30 刷身份证入园，第一时间冲疯狂动物城与创极速光轮，实测排队都不超过 15 分钟，比常规入园省下近 2 小时。',
+                '中午在宝藏湾附近错峰用餐后，下午看 15:45 花车巡游 + 加勒比海盗，傍晚 18:30 坐地铁 11 号线转 2 号线直达陆家嘴与外滩，刚好接上 19:00 整点亮灯！',
+                'Day 2 睡到自然醒去武康路与安福路 Citywalk，午后登东方明珠或乘十六铺码头黄浦江游船，晚上选静安寺/南京西路商圈酒店，次日去虹桥机场或虹桥火车站都很方便。',
+            ],
+            'photos': [
+                '/assets/vacations/a93890ddd46416f85271621c.jpg',
+                '/assets/guides/cd1373ec159c294d3bcdd35f.jpg',
+                '/assets/guides/6f758da52be4a76a858dd781.jpg',
+            ],
+        },
+        'beijing': {
+            'author': '阿嘎日',
+            'avatar': '/assets/community/6bf65136b5160eb64872f4f4.jpg',
+            'time_label': '2天前',
+            'base_likes': 986,
+            'title': '北京3日精华实测：故宫红墙与环球影城一篇搞定',
+            'prose': '在携程买了故宫上午场讲解和环球影城早享票，整体体验都很不错👍 故宫红墙机位超绝，环球哈利波特园区也刷满，建议大家一定穿舒服运动鞋！',
+            'body': [
+                'Day 1 约故宫上午 8:30 场次，从午门进、神武门出，顺路登景山公园万春亭俯瞰故宫全景，下午逛南锣鼓巷与什刹海，日落时分红墙光影绝美。',
+                'Day 2 全天留给北京环球影城，提前在携程买好早享入园，8:00 进园直冲哈利波特禁忌之旅 + 霸天虎过山车 + 侏罗纪大冒险，一天轻松刷完 8 个热门项目。',
+                'Day 3 选八达岭长城直通车含往返缆车，中午回市区吃四季民福烤鸭，建议住国贸或王府井地铁沿线四钻酒店，离店还能一键开具电子报销凭证。',
+            ],
+            'photos': [
+                '/assets/community/32366c0db9f16f62ab3339f9.jpg',
+                '/assets/guides/87ed823e04f243a45fc5f60a.jpg',
+                '/assets/hotels/08624dbe1f5648b693bcc002.jpg',
+            ],
+        },
+        'hangzhou': {
+            'author': '江畔小橘子',
+            'avatar': '/assets/community/8adad589b9339cb6d3084d5d.jpg',
+            'time_label': '3天前',
+            'base_likes': 764,
+            'title': '11月西湖梧桐大道与雷峰塔日落，附环湖骑行路线',
+            'prose': '下午三点从湖滨坐画舫登三潭印月，回来刚好赶上雷峰塔绝美晚霞，人少风轻特别治愈，强烈建议顺着杨公堤骑一段！',
+            'body': [
+                '上午坐高铁到杭州东站转地铁 1 号线直达龙翔桥，从断桥残雪沿白堤漫步至孤山，沿途梧桐大道金黄一片，随手拍都很出片。',
+                '下午 15:00 乘西湖画舫登三潭印月，打卡 1 元人民币同款机位；返程选花港观鱼码头下船，步行 10 分钟到雷峰塔守一场西湖晚霞。',
+                '第二天可以自驾或租车去灵隐寺、龙井村或莫干山轻度假，在携程选信用免押新能源车，杭州东站/萧山机场 10 分钟就能自助取还。',
+            ],
+            'photos': [
+                '/assets/guides/7423a63a4da727a711001f11.jpg',
+                '/assets/vacations/1f11635947ea5cea17224b93.jpg',
+                '/assets/vacations/6338aeeed2cb36c96aca63d8.jpg',
+            ],
+        },
+        'chengdu': {
+            'author': '山野追风客',
+            'avatar': '/assets/vacations/e99a77dae62c4499fe332a1a.jpg',
+            'time_label': '4天前',
+            'base_likes': 852,
+            'title': '早起冲大熊猫基地看花花！顺路逛完锦里宽窄巷子',
+            'prose': '听劝买了上午场门票加观光车，7点半进园正好赶上花花干饭，胖嘟嘟太可爱了，下午回市区喝盖碗茶吃老火锅超满足！',
+            'body': [
+                '大熊猫基地一定选南门 7:30 上午场，进门直奔幼年大熊猫别墅区排花花，8:30 之前熊猫最活跃，干饭爬树全都能拍到！',
+                '中午回春熙路/太古里吃正宗川菜或串串，下午去人民公园鹤鸣茶社喝盖碗茶、采耳晒太阳，傍晚顺路打卡宽窄巷子与锦里红灯笼夜景。',
+                '如果时间充裕，强烈推荐第 2 天报个都江堰+青城山纯玩小团或租四驱 SUV 走川西轻自驾。',
+            ],
+            'photos': [
+                '/assets/guides/50790037cf18b767002b75f4.jpg',
+                '/assets/vacations/6338aeeed2cb36c96aca63d8.jpg',
+                '/assets/guides/7423a63a4da727a711001f11.jpg',
+            ],
+        },
+        'sanya': {
+            'author': '海岛日记本',
+            'avatar': '/assets/community/abd4ed84a2188ae22a43127e.jpg',
+            'time_label': '5天前',
+            'base_likes': 1120,
+            'title': '12月三亚亚龙湾实拍，这片玻璃海直接把心情治愈',
+            'prose': '冬天躲进26度的海风里太舒服了，蜈支洲岛门船票提前在携程订好直接扫码登船，浮潜看到好多小丑鱼，强烈推荐！',
+            'body': [
+                '冬季三亚气温稳定在 24–28°C，建议海棠湾住 2 晚（打卡亚特兰蒂斯水世界 + 免税城）再换亚龙湾住 1 晚看玻璃海。',
+                '蜈支洲岛提前在携程订含往返船票与电瓶车的套票，早上 8:30 上岛海水透明度最高，情人桥和观日岩出片率拉满。',
+                '凤凰机场落地直接选携程信用免押租车，环太阳湾沿海公路兜风一圈太解压了！',
+            ],
+            'photos': [
+                '/assets/vacations/128185c3e550ae98bf22ec7e.jpg',
+                '/assets/community/e42b8776d7157cb7b1b08f30.jpg',
+                '/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg',
+            ],
+        },
+    }
+
+    def _ensure_community_tables(conn):
+        conn.execute(
+            '''
+            CREATE TABLE IF NOT EXISTS community_likes (
+                slug TEXT PRIMARY KEY,
+                liked INTEGER NOT NULL DEFAULT 0,
+                updated_at TEXT NOT NULL
+            )
+            '''
+        )
+        conn.execute(
+            '''
+            CREATE TABLE IF NOT EXISTS community_follows (
+                author TEXT PRIMARY KEY,
+                followed INTEGER NOT NULL DEFAULT 0,
+                updated_at TEXT NOT NULL
+            )
+            '''
+        )
+        conn.execute(
+            '''
+            CREATE TABLE IF NOT EXISTS community_comments (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                slug TEXT NOT NULL,
+                author TEXT NOT NULL,
+                avatar TEXT NOT NULL,
+                content TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            '''
+        )
+        conn.execute(
+            '''
+            CREATE TABLE IF NOT EXISTS community_trip_asks (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                author TEXT NOT NULL,
+                question TEXT NOT NULL,
+                answer TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            '''
+        )
+        cnt = int(conn.execute('SELECT COUNT(*) FROM community_comments').fetchone()[0])
+        if cnt == 0:
+            seed_cmts = [
+                ('shanghai', '旅友小陈', '/assets/community/6bf65136b5160eb64872f4f4.jpg', '照着这篇买了早享卡，疯狂动物城真的只排了12分钟，太香了！', '2026-11-03 19:20'),
+                ('shanghai', '林小雨', '/assets/community/8adad589b9339cb6d3084d5d.jpg', '外滩19点亮灯那刻太震撼，十六铺夜游船票建议提前一天订。', '2026-11-04 08:15'),
+                ('beijing', '行者阿明', '/assets/community/abd4ed84a2188ae22a43127e.jpg', '故宫上午场+景山俯瞰的衔接太丝滑了，避开了人潮高峰！', '2026-11-03 15:40'),
+                ('beijing', '丸子爱旅行', '/assets/vacations/e99a77dae62c4499fe332a1a.jpg', '环球影城早享卡值回票价，禁忌之旅连刷两遍。', '2026-11-04 07:50'),
+                ('hangzhou', '江南听雨', '/assets/community/6bf65136b5160eb64872f4f4.jpg', '11月杨公堤梧桐真的绝美，租电车绕西湖一圈非常舒服。', '2026-11-03 16:10'),
+                ('chengdu', '熊猫控小葵', '/assets/community/8adad589b9339cb6d3084d5d.jpg', '早上7:30冲南门真的看到了干饭的花花，攻略太实用了！', '2026-11-03 11:30'),
+                ('sanya', '海风轻拂', '/assets/community/abd4ed84a2188ae22a43127e.jpg', '太阳湾公路自驾视野无敌，蜈支洲岛海水像果冻一样。', '2026-11-03 20:05'),
+            ]
+            conn.executemany(
+                'INSERT INTO community_comments (slug, author, avatar, content, created_at) VALUES (?, ?, ?, ?, ?)',
+                seed_cmts,
+            )
+        ask_cnt = int(conn.execute('SELECT COUNT(*) FROM community_trip_asks').fetchone()[0])
+        if ask_cnt == 0:
+            conn.execute(
+                'INSERT INTO community_trip_asks (author, question, answer, created_at) VALUES (?, ?, ?, ?)',
+                (
+                    '东**日',
+                    '「上海迪士尼」早享卡值不值得买？',
+                    '非常值得！7:30 刷身份证提前入园，可先冲疯狂动物城与创极速光轮，实测省下 1.5~2 小时排队。',
+                    '2026-11-04 08:30',
+                ),
+            )
+        conn.commit()
+
+    def _enrich_guide_post(g: dict, idx: int, liked_set: set, followed_set: set, cmt_counts: dict) -> dict:
+        fallback_avatars = [
+            '/assets/community/abd4ed84a2188ae22a43127e.jpg',
+            '/assets/community/6bf65136b5160eb64872f4f4.jpg',
+            '/assets/community/8adad589b9339cb6d3084d5d.jpg',
+            '/assets/vacations/e99a77dae62c4499fe332a1a.jpg',
+        ]
+        fallback_authors = ['YoYo_旅拍日记', '阿嘎日', '江畔小橘子', '山野追风客', '城市漫步家', '海岛日记本', '长安寻味记', '鼓浪听涛']
+        meta = COMMUNITY_POST_META.get(g['slug'])
+        g['highlights'] = _safe_json(g.get('highlights_json'), [])
+        g['sights'] = _safe_json(g.get('sights_json'), [])
+        g['itinerary'] = _safe_json(g.get('itinerary_json'), [])
+        g['foods'] = _safe_json(g.get('foods_json'), [])
+        g['tips'] = _safe_json(g.get('tips_json'), [])
+        author = meta['author'] if meta else fallback_authors[idx % len(fallback_authors)]
+        base_likes = meta['base_likes'] if meta else (380 + idx * 72)
+        is_liked = g['slug'] in liked_set
+        g['post_author'] = author
+        g['post_avatar'] = meta['avatar'] if meta else fallback_avatars[idx % len(fallback_avatars)]
+        g['post_time'] = meta['time_label'] if meta else f'{idx + 1}天前'
+        g['post_title'] = meta['title'] if meta else f"{g['city']}深度实测：{g['tagline']}"
+        g['post_prose'] = meta['prose'] if meta else (g.get('summary') or f"在携程提前订好了{g['city']}门票与酒店，行程衔接非常顺心👍")
+        g['post_body'] = meta['body'] if meta else [g['post_prose'], g.get('summary') or '建议提前在携程预订支持免费取消的酒店与早享门票。']
+        g['post_photos'] = meta['photos'] if meta else [g['hero_image'], '/assets/guides/cd1373ec159c294d3bcdd35f.jpg', '/assets/guides/7423a63a4da727a711001f11.jpg']
+        g['liked'] = is_liked
+        g['likes_count'] = base_likes + (1 if is_liked else 0)
+        g['followed'] = author in followed_set
+        g['comment_count'] = int(cmt_counts.get(g['slug'], 0))
+        return g
+
     @app.get('/m/community')
     def mobile_community():
         ctx = _base_ctx(connect, 'community', '旅拍社区·目的地攻略 - 携程旅行')
         city = (request.args.get('city') or '全部').strip()
+        tab = (request.args.get('tab') or 'plaza').strip()
+        q = (request.args.get('q') or '').strip()
         conn = connect()
         try:
-            guides = [dict(r) for r in conn.execute('SELECT * FROM travel_guides ORDER BY review_count DESC').fetchall()]
-            hot_spots = [
-                dict(r) for r in conn.execute("SELECT * FROM scenic_tickets WHERE city = '上海' ORDER BY heat DESC LIMIT 4").fetchall()
-            ]
+            _ensure_community_tables(conn)
+            raw_guides = [dict(r) for r in conn.execute('SELECT * FROM travel_guides ORDER BY review_count DESC').fetchall()]
+            liked_set = {r['slug'] for r in conn.execute('SELECT slug FROM community_likes WHERE liked = 1').fetchall()}
+            followed_set = {r['author'] for r in conn.execute('SELECT author FROM community_follows WHERE followed = 1').fetchall()}
+            cmt_counts = {
+                r['slug']: int(r['cnt'])
+                for r in conn.execute('SELECT slug, COUNT(*) AS cnt FROM community_comments GROUP BY slug').fetchall()
+            }
+            asks = [dict(r) for r in conn.execute('SELECT * FROM community_trip_asks ORDER BY id DESC LIMIT 10').fetchall()]
         finally:
             conn.close()
 
-        for g in guides:
-            g['highlights'] = _safe_json(g.get('highlights_json'), [])
-            g['sights'] = _safe_json(g.get('sights_json'), [])
-            g['itinerary'] = _safe_json(g.get('itinerary_json'), [])
-            g['foods'] = _safe_json(g.get('foods_json'), [])
-            g['tips'] = _safe_json(g.get('tips_json'), [])
-            g['detail_payload'] = json.dumps({
-                'slug': g['slug'],
-                'city': g['city'],
-                'tagline': g['tagline'],
-                'summary': g['summary'],
-                'best_season': g['best_season'],
-                'suggested_days': g['suggested_days'],
-                'avg_budget': g['avg_budget'],
-                'hero_image': g['hero_image'],
-                'score': g['score'],
-                'highlights': g['highlights'],
-                'foods': g['foods'],
-                'itinerary': g['itinerary'][:3],
-                'tips': g['tips'][:3],
-            }, ensure_ascii=False)
+        ordered = [g for g in raw_guides if g['city'] == '上海'] + [g for g in raw_guides if g['city'] != '上海']
+        guides = [_enrich_guide_post(g, idx, liked_set, followed_set, cmt_counts) for idx, g in enumerate(ordered)]
 
-        filtered_guides = [g for g in guides if city == '全部' or g['city'] == city]
+        filtered_guides = []
+        for g in guides:
+            if city != '全部' and g['city'] != city:
+                continue
+            if tab == 'follow' and not g['followed']:
+                continue
+            if q:
+                ql = q.lower()
+                hay = f"{g['city']} {g['post_title']} {g['post_prose']} {g['post_author']} {g['tagline']}".lower()
+                if ql not in hay:
+                    continue
+            filtered_guides.append(g)
+
         ctx.update({
             'guides': filtered_guides,
             'all_cities': ['全部'] + [g['city'] for g in guides],
             'selected_city': city,
-            'hot_spots': hot_spots,
+            'active_comm_tab': tab,
+            'search_q': q,
+            'trip_asks': asks,
         })
         return render_template('mobile_community.html', **ctx)
+
+    @app.get('/m/community/<slug>')
+    def mobile_community_detail(slug: str):
+        conn = connect()
+        try:
+            _ensure_community_tables(conn)
+            raw_guides = [dict(r) for r in conn.execute('SELECT * FROM travel_guides ORDER BY review_count DESC').fetchall()]
+            liked_set = {r['slug'] for r in conn.execute('SELECT slug FROM community_likes WHERE liked = 1').fetchall()}
+            followed_set = {r['author'] for r in conn.execute('SELECT author FROM community_follows WHERE followed = 1').fetchall()}
+            cmt_counts = {
+                r['slug']: int(r['cnt'])
+                for r in conn.execute('SELECT slug, COUNT(*) AS cnt FROM community_comments GROUP BY slug').fetchall()
+            }
+            comments = [
+                dict(r)
+                for r in conn.execute(
+                    'SELECT id, slug, author, avatar, content, created_at FROM community_comments WHERE slug = ? ORDER BY id DESC',
+                    (slug,),
+                ).fetchall()
+            ]
+        finally:
+            conn.close()
+
+        ordered = [g for g in raw_guides if g['city'] == '上海'] + [g for g in raw_guides if g['city'] != '上海']
+        post = None
+        for idx, g in enumerate(ordered):
+            if g['slug'] == slug:
+                post = _enrich_guide_post(g, idx, liked_set, followed_set, cmt_counts)
+                break
+        if not post:
+            abort(404)
+
+        ctx = _base_ctx(connect, 'community', f"{post['post_title']} - 携程社区")
+        ctx.update({
+            'post': post,
+            'comments': comments,
+        })
+        return render_template('mobile_community_detail.html', **ctx)
+
+    @app.post('/api/mobile/community/<slug>/like')
+    def api_mobile_community_like(slug: str):
+        conn = connect()
+        try:
+            _ensure_community_tables(conn)
+            g_row = conn.execute('SELECT slug FROM travel_guides WHERE slug = ?', (slug,)).fetchone()
+            if not g_row:
+                return jsonify({'ok': False, 'error': '未找到该攻略'}), 404
+            row = conn.execute('SELECT liked FROM community_likes WHERE slug = ?', (slug,)).fetchone()
+            new_liked = 0 if (row and int(row['liked']) == 1) else 1
+            now_ts = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+            conn.execute(
+                'INSERT INTO community_likes (slug, liked, updated_at) VALUES (?, ?, ?) '
+                'ON CONFLICT(slug) DO UPDATE SET liked = excluded.liked, updated_at = excluded.updated_at',
+                (slug, new_liked, now_ts),
+            )
+            conn.commit()
+            meta = COMMUNITY_POST_META.get(slug)
+            base_likes = meta['base_likes'] if meta else 380
+            return jsonify({'ok': True, 'slug': slug, 'liked': bool(new_liked), 'likes_count': base_likes + new_liked})
+        finally:
+            conn.close()
+
+    @app.post('/api/mobile/community/<slug>/comment')
+    def api_mobile_community_comment(slug: str):
+        payload = request.get_json(silent=True) or request.form or {}
+        content = str(payload.get('content') or '').strip()
+        if not content:
+            return jsonify({'ok': False, 'error': '评论内容不能为空'}), 400
+        conn = connect()
+        try:
+            _ensure_community_tables(conn)
+            g_row = conn.execute('SELECT slug FROM travel_guides WHERE slug = ?', (slug,)).fetchone()
+            if not g_row:
+                return jsonify({'ok': False, 'error': '未找到该攻略'}), 404
+            prof = conn.execute('SELECT nickname, real_name, avatar FROM user_profile WHERE id = 1').fetchone()
+            author = str((prof['nickname'] or prof['real_name']) if prof else '旅途星辰')
+            avatar = str(prof['avatar'] if prof and prof['avatar'] else '/assets/hotels/a7c43f81c4478e3125047b19.jpg')
+            now_ts = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+            cur = conn.execute(
+                'INSERT INTO community_comments (slug, author, avatar, content, created_at) VALUES (?, ?, ?, ?, ?)',
+                (slug, author, avatar, content[:300], now_ts),
+            )
+            cid = cur.lastrowid
+            conn.commit()
+            comments = [
+                dict(r)
+                for r in conn.execute(
+                    'SELECT id, slug, author, avatar, content, created_at FROM community_comments WHERE slug = ? ORDER BY id DESC',
+                    (slug,),
+                ).fetchall()
+            ]
+            created = next((c for c in comments if c['id'] == cid), comments[0] if comments else None)
+            return jsonify({'ok': True, 'slug': slug, 'comment': created, 'comments': comments, 'comment_count': len(comments)})
+        finally:
+            conn.close()
+
+    @app.post('/api/mobile/community/follow')
+    def api_mobile_community_follow():
+        payload = request.get_json(silent=True) or request.form or {}
+        author = str(payload.get('author') or '').strip()
+        if not author:
+            return jsonify({'ok': False, 'error': '缺少作者名称'}), 400
+        conn = connect()
+        try:
+            _ensure_community_tables(conn)
+            row = conn.execute('SELECT followed FROM community_follows WHERE author = ?', (author,)).fetchone()
+            new_followed = 0 if (row and int(row['followed']) == 1) else 1
+            now_ts = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+            conn.execute(
+                'INSERT INTO community_follows (author, followed, updated_at) VALUES (?, ?, ?) '
+                'ON CONFLICT(author) DO UPDATE SET followed = excluded.followed, updated_at = excluded.updated_at',
+                (author, new_followed, now_ts),
+            )
+            conn.commit()
+            return jsonify({'ok': True, 'author': author, 'followed': bool(new_followed)})
+        finally:
+            conn.close()
+
+    @app.post('/api/mobile/community/trip-ask')
+    def api_mobile_community_trip_ask():
+        payload = request.get_json(silent=True) or request.form or {}
+        question = str(payload.get('question') or '').strip()
+        if len(question) < 2:
+            return jsonify({'ok': False, 'error': '请输入至少 2 个字的求助问题'}), 400
+        conn = connect()
+        try:
+            _ensure_community_tables(conn)
+            prof = conn.execute('SELECT nickname, real_name FROM user_profile WHERE id = 1').fetchone()
+            author = str((prof['nickname'] or prof['real_name']) if prof else '旅途星辰')
+            now_ts = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
+            auto_ans = '同路人解答：建议提前在携程锁定支持免费取消的酒店和早享时段门票，地铁沿线串联行程最省心！'
+            cur = conn.execute(
+                'INSERT INTO community_trip_asks (author, question, answer, created_at) VALUES (?, ?, ?, ?)',
+                (author, question[:200], auto_ans, now_ts),
+            )
+            conn.commit()
+            asks = [dict(r) for r in conn.execute('SELECT * FROM community_trip_asks ORDER BY id DESC LIMIT 10').fetchall()]
+            return jsonify({'ok': True, 'id': cur.lastrowid, 'asks': asks})
+        finally:
+            conn.close()
 
     @app.get('/m/messages')
     def mobile_messages():

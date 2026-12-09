@@ -10,28 +10,50 @@
   </div>
 </section>
 
-<!-- Overlapping White Rounded-Top Feed Sheet (Aligned 1:1 with Loaded APK V8.98.2) -->
+<!-- Overlapping White Rounded-Top Feed Sheet -->
 <div class="m-comm-sheet">
   <div class="m-comm-topbar">
     <div class="m-comm-tabs m-comm-tabs--v5" role="tablist">
-      <a class="m-comm-tab m-comm-tab--city" href="/m/community?city=%E4%B8%8A%E6%B5%B7">{{ selected_city if selected_city != '全部' else '上海' }} ▾</a>
-      <a class="m-comm-tab {% if selected_city == '全部' %}is-active{% endif %}" href="/m/community">
+      <a class="m-comm-tab m-comm-tab--city" href="/m/community?city={{ '全部' if selected_city != '全部' else '上海' }}">{{ selected_city if selected_city != '全部' else '全部' }} ▾</a>
+      <a class="m-comm-tab {% if active_comm_tab == 'plaza' %}is-active{% endif %}" href="/m/community{% if selected_city != '全部' %}?city={{ selected_city|urlencode }}{% endif %}">
         <span>广场</span>
-        {% if selected_city == '全部' %}<i class="m-comm-brush" aria-hidden="true"></i>{% endif %}
+        {% if active_comm_tab == 'plaza' %}<i class="m-comm-brush" aria-hidden="true"></i>{% endif %}
       </a>
-      <a class="m-comm-tab" href="/m/community?city=%E6%9D%AD%E5%B7%9E">找搭子</a>
-      <a class="m-comm-tab {% if selected_city != '全部' %}is-active{% endif %}" href="/m/community?city=%E4%B8%8A%E6%B5%B7">关注</a>
+      <a class="m-comm-tab {% if active_comm_tab == 'buddy' %}is-active{% endif %}" href="/m/community?tab=buddy">
+        <span>找搭子</span>
+        {% if active_comm_tab == 'buddy' %}<i class="m-comm-brush" aria-hidden="true"></i>{% endif %}
+      </a>
+      <a class="m-comm-tab {% if active_comm_tab == 'follow' %}is-active{% endif %}" href="/m/community?tab=follow">
+        <span>关注</span>
+        {% if active_comm_tab == 'follow' %}<i class="m-comm-brush" aria-hidden="true"></i>{% endif %}
+      </a>
     </div>
-    <a href="/m/tickets" class="m-comm-search-ic" aria-label="搜索社区与攻略">
+    <button type="button" id="m-comm-search-toggle" class="m-comm-search-ic" style="border:none;background:transparent;cursor:pointer;" aria-label="搜索社区与攻略">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.9" stroke-linecap="round">
         <circle cx="10.8" cy="10.8" r="6.8"></circle>
         <line x1="16" y1="16" x2="20.2" y2="20.2"></line>
         <path d="M8 9.2a3.2 3.2 0 0 1 3-1.8" stroke-opacity="0.45"></path>
       </svg>
-    </a>
+    </button>
   </div>
 
-  <!-- APK 帮帮 TripAsk Interactive Q&A Banner Card (Multi-Avatar Cluster + '?' Badge on 求助) -->
+  <!-- City Filter Strip -->
+  <div style="display:flex;gap:6px;overflow-x:auto;padding:4px 12px 8px;-webkit-overflow-scrolling:touch;">
+    {% for c in all_cities %}
+    <a href="/m/community?city={{ c|urlencode }}{% if active_comm_tab != 'plaza' %}&tab={{ active_comm_tab }}{% endif %}"
+       style="flex-shrink:0;padding:4px 11px;border-radius:999px;font-size:11.5px;font-weight:600;text-decoration:none;border:1px solid {{ '#0086F6' if selected_city == c else '#E5EAF2' }};background:{{ '#EEF6FF' if selected_city == c else '#FFFFFF' }};color:{{ '#0072E5' if selected_city == c else '#455873' }};">
+      {{ c }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <!-- Collapsible Search Bar -->
+  <form id="m-comm-search-bar" action="/m/community" method="get" class="{% if not search_q %}m-hide{% endif %}" style="display:flex;gap:6px;padding:0 12px 8px;">
+    <input type="text" name="q" value="{{ search_q }}" placeholder="搜索目的地、攻略标题或达人..." style="flex:1;min-width:0;border:1px solid #CBD5E1;border-radius:999px;padding:6px 12px;font-size:12px;outline:none;">
+    <button type="submit" class="m-btn" style="padding:6px 14px;border-radius:999px;font-size:12px;">搜索</button>
+  </form>
+
+  <!-- APK 帮帮 TripAsk Interactive Q&A Banner Card -->
   <div class="m-comm-help-wrap">
     <div class="m-comm-help-card">
       <div class="m-comm-help-left">
@@ -41,17 +63,17 @@
           <img class="m-help-mini m-help-mini--2" src="/assets/community/8adad589b9339cb6d3084d5d.jpg" alt="" width="22" height="22">
           <img class="m-help-mini m-help-mini--3" src="/assets/vacations/e99a77dae62c4499fe332a1a.jpg" alt="" width="18" height="18">
           <img class="m-help-main-ava" src="/assets/community/abd4ed84a2188ae22a43127e.jpg" alt="旅友头像" width="48" height="48">
-          <span class="m-comm-help-tag">东**日</span>
+          <span class="m-comm-help-tag">{{ trip_asks[0].author if trip_asks else '东**日' }}</span>
         </div>
-        <div class="m-comm-help-q">「上海迪士尼」早享卡值不值得买？</div>
+        <div class="m-comm-help-q" id="m-trip-ask-headline">{{ trip_asks[0].question if trip_asks else '「上海迪士尼」早享卡值不值得买？' }}</div>
       </div>
       <div class="m-comm-help-right">
         <div class="m-comm-help-btns">
-          <a href="/m/my" class="m-comm-help-btn m-comm-help-btn--out">我的</a>
-          <a href="/m/ai-planner" class="m-comm-help-btn m-comm-help-btn--fill" style="position:relative;">
+          <button type="button" data-open-overlay="m-trip-ask-overlay" class="m-comm-help-btn m-comm-help-btn--out">我的</button>
+          <button type="button" data-open-overlay="m-trip-ask-overlay" class="m-comm-help-btn m-comm-help-btn--fill" style="position:relative;">
             <span>求助</span>
             <em class="m-help-qbadge" aria-hidden="true">?</em>
-          </a>
+          </button>
         </div>
         <div class="m-comm-help-stats">
           <div><strong>38.7w</strong>人求助</div>
@@ -62,128 +84,138 @@
     </div>
   </div>
 
-  <!-- Authentic First-Person 3-Photo Social Review Cards (100% City-Coherent Photo Triplets) -->
-  {% set avatars = [
-    '/assets/community/abd4ed84a2188ae22a43127e.jpg',
-    '/assets/community/6bf65136b5160eb64872f4f4.jpg',
-    '/assets/community/8adad589b9339cb6d3084d5d.jpg',
-    '/assets/vacations/e99a77dae62c4499fe332a1a.jpg'
-  ] %}
-  {% set authors = ['YoYo_旅拍日记', '阿嘎日', '江畔小橘子', '山野追风客', '城市漫步家', '海岛日记本', '长安寻味记', '鼓浪听涛'] %}
-  {% set post_data = {
-    '北京': (
-      '北京3日精华实测：故宫红墙与环球影城一篇搞定',
-      '在携程买了故宫上午场讲解和环球影城早享票，整体体验都很不错👍 故宫红墙机位超绝，环球哈利波特园区也刷满，建议大家一定穿舒服运动鞋！',
-      ['/assets/community/32366c0db9f16f62ab3339f9.jpg', '/assets/guides/87ed823e04f243a45fc5f60a.jpg', '/assets/hotels/08624dbe1f5648b693bcc002.jpg']
-    ),
-    '上海': (
-      '上海2日深度实测：迪士尼早享卡+外滩夜景太丝滑了',
-      '在携程订了早享卡套票7点半刷身份证入园，直冲疯狂动物城只排15分钟👍 晚上顺路去外滩和东方明珠看江景，路线衔接特别舒服！',
-      ['/assets/vacations/a93890ddd46416f85271621c.jpg', '/assets/guides/cd1373ec159c294d3bcdd35f.jpg', '/assets/guides/6f758da52be4a76a858dd781.jpg']
-    ),
-    '杭州': (
-      '11月西湖梧桐大道与雷峰塔日落，附环湖骑行路线',
-      '下午三点从湖滨坐画舫登三潭印月，回来刚好赶上雷峰塔绝美晚霞，人少风轻特别治愈，强烈建议顺着杨公堤骑一段！',
-      ['/assets/guides/7423a63a4da727a711001f11.jpg', '/assets/vacations/1f11635947ea5cea17224b93.jpg', '/assets/vacations/6338aeeed2cb36c96aca63d8.jpg']
-    ),
-    '成都': (
-      '早起冲大熊猫基地看花花！顺路逛完锦里宽窄巷子',
-      '听劝买了上午场门票加观光车，7点半进园正好赶上花花干饭，胖嘟嘟太可爱了，下午回市区喝盖碗茶吃老火锅超满足！',
-      ['/assets/guides/50790037cf18b767002b75f4.jpg', '/assets/vacations/6338aeeed2cb36c96aca63d8.jpg', '/assets/guides/7423a63a4da727a711001f11.jpg']
-    ),
-    '三亚': (
-      '12月三亚亚龙湾实拍，这片玻璃海直接把心情治愈',
-      '冬天躲进26度的海风里太舒服了，蜈支洲岛门船票提前在携程订好直接扫码登船，浮潜看到好多小丑鱼，强烈推荐！',
-      ['/assets/vacations/128185c3e550ae98bf22ec7e.jpg', '/assets/community/e42b8776d7157cb7b1b08f30.jpg', '/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg']
-    )
-  } %}
-  {% set sh_first = guides|selectattr('city', 'equalto', '上海')|list + guides|rejectattr('city', 'equalto', '上海')|list %}
-  <div class="m-comm-feed">
-    {% for g in sh_first %}
-    {% set pd = post_data.get(g.city) %}
-    {% set p_title = pd[0] if pd else (g.city ~ '实拍体验：' ~ g.tagline) %}
-    {% set p_prose = pd[1] if pd else ('在携程提前订好了' ~ g.city ~ '的门票和酒店，行程很顺心👍 景点打卡出片率超高，分享给准备出发的同路人参考！') %}
-    {% set p_imgs = pd[2] if pd else [g.hero_image, '/assets/guides/cd1373ec159c294d3bcdd35f.jpg', '/assets/guides/7423a63a4da727a711001f11.jpg'] %}
-    <article class="m-comm-post">
-      <div class="m-comm-post__head">
-        <img class="m-comm-post__ava" src="{{ avatars[loop.index0 % 4] }}" alt="{{ authors[loop.index0 % 8] }}">
-        <div style="flex:1;min-width:0;">
-          <div class="m-comm-post__author">{{ authors[loop.index0 % 8] }} <span class="m-comm-post__time">· {{ loop.index }}天前</span></div>
-          {% if not loop.first %}
-          <span class="m-comm-local-pill">
-            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 4L4 11h2.5v8.5h11V11H20L12 4z" fill="#FF8A1D"></path>
-              <rect x="10" y="13.5" width="4" height="6" rx="0.8" fill="#FFF"></rect>
-            </svg>
-            <span>{{ g.city }}当地人分享 ›</span>
-          </span>
-          {% endif %}
+  {% if active_comm_tab == 'buddy' %}
+  <div class="m-comm-feed" style="padding:4px 12px 24px;">
+    {% for b in [
+      {'name': '林小雨', 'city': '上海', 'text': '11月上海出差+周末，想约搭子傍晚一起逛外滩、拼专车去虹桥机场～', 'date': '11月06日-11月08日'},
+      {'name': '陈博', 'city': '北京', 'text': '已买故宫上午场和环球影城早享票，找1-2位爱拍照的搭子AA拼车！', 'date': '11月10日-11月12日'},
+      {'name': '江畔小橘子', 'city': '杭州', 'text': '杨公堤梧桐环湖骑行+西湖游船，节奏轻松随性，欢迎同路人～', 'date': '11月14日-11月15日'}
+    ] %}
+    <article class="m-comm-post" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;">
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <strong style="font-size:13.5px;color:#0F294D;">{{ b.name }}</strong>
+          <span style="font-size:10.5px;padding:1px 7px;border-radius:999px;background:#EEF6FF;color:#0072E5;font-weight:700;">{{ b.city }}搭子</span>
+          <span style="font-size:10.5px;color:#8592A6;">{{ b.date }}</span>
         </div>
-        <button type="button" class="m-comm-follow-btn m-comm-follow-btn--v5" data-guide-card="1" data-guide-json="{{ g.detail_payload }}">关注</button>
+        <div style="font-size:12px;color:#455873;margin-top:5px;line-height:1.5;">{{ b.text }}</div>
+      </div>
+      <button type="button" class="m-btn" style="flex-shrink:0;padding:6px 12px;font-size:12px;" data-buddy-greet="{{ b.name }}">约伴</button>
+    </article>
+    {% endfor %}
+  </div>
+  {% elif not guides %}
+  <div style="margin:12px;padding:28px 16px;background:#FFFFFF;border-radius:12px;text-align:center;border:1px solid #EDF0F5;">
+    <div style="font-size:13px;color:#455873;margin-bottom:10px;">
+      {% if active_comm_tab == 'follow' %}还没有关注的旅拍达人，切回「广场」点关注吧～{% else %}当前筛选条件下暂无攻略笔记{% endif %}
+    </div>
+    <a href="/m/community" class="m-btn" style="display:inline-flex;padding:7px 16px;font-size:12px;">查看全部精选攻略</a>
+  </div>
+  {% else %}
+  <!-- Authentic First-Person 3-Photo Social Review Cards (Fully Clickable L2 + SQLite Like / Comment / Follow) -->
+  <div class="m-comm-feed">
+    {% for g in guides %}
+    <article class="m-comm-post" data-post-slug="{{ g.slug }}">
+      <div class="m-comm-post__head">
+        <a href="/m/community/{{ g.slug }}" style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;text-decoration:none;color:inherit;">
+          <img class="m-comm-post__ava" src="{{ g.post_avatar }}" alt="{{ g.post_author }}">
+          <div style="flex:1;min-width:0;">
+            <div class="m-comm-post__author">{{ g.post_author }} <span class="m-comm-post__time">· {{ g.post_time }}</span></div>
+            <span class="m-comm-local-pill">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 4L4 11h2.5v8.5h11V11H20L12 4z" fill="#FF8A1D"></path>
+                <rect x="10" y="13.5" width="4" height="6" rx="0.8" fill="#FFF"></rect>
+              </svg>
+              <span>{{ g.city }}当地人分享 ›</span>
+            </span>
+          </div>
+        </a>
+        <button type="button"
+                class="m-comm-follow-btn m-comm-follow-btn--v5 {% if g.followed %}is-followed{% endif %}"
+                data-comm-follow="1"
+                data-author="{{ g.post_author }}"
+                style="{% if g.followed %}background:#0086F6;color:#FFFFFF;border-color:#0086F6;{% endif %}">
+          {{ '已关注 ✓' if g.followed else '关注' }}
+        </button>
       </div>
 
-      <button type="button" class="m-comm-post__main" data-guide-card="1" data-guide-json="{{ g.detail_payload }}">
-        <div class="m-comm-post__title">{{ p_title }}</div>
-        <div class="m-comm-post__prose m-clamp-3">{{ p_prose }}</div>
+      <a class="m-comm-post__main" href="/m/community/{{ g.slug }}" style="display:block;text-decoration:none;color:inherit;">
+        <div class="m-comm-post__title">{{ g.post_title }}<span style="white-space:nowrap;font-size:11px;color:#0086F6;font-weight:600;margin-left:4px;">全文 ›</span></div>
+        <div class="m-comm-post__prose m-clamp-3">{{ g.post_prose }}</div>
         <div class="m-comm-photo-grid3">
-          {% for img_url in p_imgs %}
+          {% for img_url in g.post_photos %}
           <img src="{{ img_url }}" alt="{{ g.city }}旅拍实图{{ loop.index }}">
           {% endfor %}
         </div>
-      </button>
+      </a>
 
-      <div class="m-comm-post__foot m-comm-post__foot--v5">
-        <button type="button" class="m-comm-comment-pill" data-guide-card="1" data-guide-json="{{ g.detail_payload }}">
-          <img src="{{ profile.avatar }}" alt="" width="18" height="18" style="border-radius:50%;object-fit:cover;">
-          <span>发表评论</span>
-        </button>
-        <div class="m-comm-post__acts">
-          <span class="m-comm-act-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="m-comm-post__foot m-comm-post__foot--v5" style="gap:8px;">
+        <form class="m-comm-inline-comment-form" data-comm-inline-form="{{ g.slug }}" style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;background:#F5F7FA;border-radius:999px;padding:4px 8px 4px 6px;border:1px solid #E5EAF2;">
+          <img src="{{ profile.avatar }}" alt="" width="18" height="18" style="border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <input type="text" name="content" placeholder="发表评论..." style="border:none;background:transparent;outline:none;font-size:11.5px;flex:1;min-width:0;color:#0F294D;">
+          <button type="submit" style="border:none;background:#0086F6;color:#FFFFFF;border-radius:999px;padding:2px 9px;font-size:10.5px;font-weight:700;cursor:pointer;flex-shrink:0;">发送</button>
+        </form>
+        <div class="m-comm-post__acts" style="flex-shrink:0;">
+          <button type="button"
+                  class="m-comm-act-item {% if g.liked %}is-liked{% endif %}"
+                  data-comm-like="{{ g.slug }}"
+                  style="border:none;background:transparent;cursor:pointer;padding:4px 5px;color:{{ '#FF4D4F' if g.liked else '#1F2937' }};font-weight:{{ '700' if g.liked else '500' }};">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="{{ '#FF4D4F' if g.liked else 'none' }}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M14 9V5.5a2.5 2.5 0 0 0-2.5-2.5L7.5 11v9.5h10.2a2 2 0 0 0 2-1.7l1.2-7.5A2 2 0 0 0 18.9 9H14z"></path>
               <rect x="3" y="10.5" width="4.5" height="10" rx="1.2"></rect>
             </svg>
-            <span>{{ 38 + loop.index0 * 24 }}</span>
-          </span>
-          <span class="m-comm-act-item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <span data-like-count="{{ g.slug }}">{{ g.likes_count }}</span>
+          </button>
+          <a class="m-comm-act-item" href="/m/community/{{ g.slug }}#comments" style="text-decoration:none;color:#1F2937;padding:4px 5px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.5 11.5a8.3 8.3 0 0 1-12.1 7.4L3.5 20.3l1.4-4.5a8.3 8.3 0 1 1 15.6-4.3z"></path>
               <line x1="8.5" y1="10.5" x2="15.5" y2="10.5"></line>
               <line x1="8.5" y1="13.8" x2="13" y2="13.8"></line>
             </svg>
-            <span>{{ 53 + loop.index0 * 11 }}</span>
-          </span>
+            <span data-comment-count="{{ g.slug }}">{{ g.comment_count }}</span>
+          </a>
         </div>
       </div>
     </article>
     {% endfor %}
   </div>
+  {% endif %}
 </div>
 
-<!-- APK Glowing Cyan-to-Blue Floating '+' Compose Button -->
-<a href="/m/ai-planner" class="m-comm-fab m-comm-fab--v4" aria-label="发布游记或AI规划">
+<!-- Floating '+' Compose Button -->
+<button type="button" data-open-overlay="m-trip-ask-overlay" class="m-comm-fab m-comm-fab--v4" style="border:none;cursor:pointer;" aria-label="发布求助或游记">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round">
     <line x1="12" y1="5" x2="12" y2="19"></line>
     <line x1="5" y1="12" x2="19" y2="12"></line>
     <circle cx="12" cy="12" r="1" fill="#FFFFFF" stroke="none"></circle>
   </svg>
-</a>
+</button>
 {% endblock %}
 
 {% block overlays %}
-<!-- Guide Detail Bottom Sheet -->
-<div class="m-overlay" id="m-guide-overlay" role="dialog" aria-modal="true" aria-labelledby="m-guide-sheet-title">
+<!-- TripAsk Interactive Overlay -->
+<div class="m-overlay" id="m-trip-ask-overlay" role="dialog" aria-modal="true" aria-labelledby="m-trip-ask-title">
   <div class="m-sheet">
     <div class="m-sheet__head">
-      <span class="m-sheet__title" id="m-guide-sheet-title">目的地攻略</span>
+      <span class="m-sheet__title" id="m-trip-ask-title">帮帮 TripAsk · 同路人问答</span>
       <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
       </button>
     </div>
-    <div class="m-sheet__body" id="m-guide-sheet-body"></div>
-    <div class="m-sheet__foot">
-      <a id="m-guide-go-hotel" href="/m/hotels" class="m-btn m-btn--ghost" style="flex:1;">查同城酒店</a>
-      <a id="m-guide-go-ticket" href="/m/tickets" class="m-btn" style="flex:1;">订景点门票</a>
+    <div class="m-sheet__body">
+      <form id="m-trip-ask-form" style="display:flex;gap:6px;margin-bottom:12px;">
+        <input type="text" id="m-trip-ask-input" placeholder="输入你的旅行求助问题（如：虹桥到外滩怎么走？）" style="flex:1;min-width:0;border:1px solid #CBD5E1;border-radius:8px;padding:8px 10px;font-size:12.5px;outline:none;">
+        <button type="submit" class="m-btn" style="padding:8px 14px;font-size:12px;flex-shrink:0;">发布求助</button>
+      </form>
+      <div id="m-trip-ask-list" style="display:flex;flex-direction:column;gap:8px;">
+        {% for a in trip_asks %}
+        <div style="padding:9px 10px;background:#F6F8FB;border-radius:9px;border:1px solid #E5EAF2;">
+          <div style="font-size:12.5px;font-weight:700;color:#0F294D;">{{ a.question }}</div>
+          <div style="font-size:11.5px;color:#455873;margin-top:4px;line-height:1.5;">{{ a.answer }}</div>
+          <div style="font-size:10px;color:#8592A6;margin-top:4px;">{{ a.author }} · {{ a.created_at }}</div>
+        </div>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </div>

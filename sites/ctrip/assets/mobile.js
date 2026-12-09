@@ -944,46 +944,251 @@
     }
   }
 
-  // 10. Community Guide Detail Bottom Sheet
+  // 10. Community Feed & L2 Detail Page: SQLite Like, Comment, Follow, Gallery & TripAsk
   function initCommunityPage() {
-    qsa('[data-guide-card]').forEach(function (card) {
-      card.addEventListener('click', function () {
-        var raw = card.getAttribute('data-guide-json');
-        if (!raw) return;
-        var g = null;
-        try { g = JSON.parse(raw); } catch (e) { return; }
-        var titleEl = qs('#m-guide-sheet-title');
-        var bodyEl = qs('#m-guide-sheet-body');
-        var hotelLink = qs('#m-guide-go-hotel');
-        var ticketLink = qs('#m-guide-go-ticket');
-        if (titleEl) titleEl.textContent = g.city + '旅行攻略 · ' + g.score + '分';
-        if (hotelLink) hotelLink.setAttribute('href', '/m/hotels?city=' + encodeURIComponent(g.city));
-        if (ticketLink) ticketLink.setAttribute('href', '/m/tickets?city=' + encodeURIComponent(g.city));
-        if (bodyEl) {
-          var hlHtml = (g.highlights || []).map(function (h) {
-            return '<span class="m-tag">' + escapeHtml(h) + '</span>';
-          }).join('');
-          var foodHtml = (g.foods || []).map(function (f) {
-            return '<span class="m-tag m-tag--warm">' + escapeHtml(f) + '</span>';
-          }).join('');
-          var itinHtml = (g.itinerary || []).map(function (d) {
-            return '<div style="padding:8px;background:#F6F8FB;border-radius:8px;margin-bottom:6px;">' +
-              '<div style="font-size:12px;font-weight:700;color:#0F294D;">' + escapeHtml(d.day + ' · ' + d.title) + '</div>' +
-              '<div style="font-size:11px;color:#455873;margin-top:3px;">' + escapeHtml(d.morning || d.summary || '') + '</div>' +
-              '</div>';
-          }).join('');
-          bodyEl.innerHTML =
-            '<img src="' + escapeHtml(g.hero_image) + '" alt="' + escapeHtml(g.city) + '" style="width:100%;height:140px;object-fit:cover;border-radius:10px;margin-bottom:10px;">' +
-            '<div style="font-size:13px;font-weight:700;color:#0F294D;">' + escapeHtml(g.tagline) + '</div>' +
-            '<p style="font-size:12px;color:#455873;margin:6px 0 10px;">' + escapeHtml(g.summary) + '</p>' +
-            '<div style="font-size:11px;color:#8592A6;margin-bottom:8px;">最佳季节：' + escapeHtml(g.best_season) + ' · 建议 ' + escapeHtml(g.suggested_days) + ' · 预算 ' + escapeHtml(g.avg_budget) + '</div>' +
-            '<div style="font-size:12px;font-weight:700;margin:8px 0 5px;">必体验亮点</div><div class="m-tag-row" style="margin-bottom:8px;">' + hlHtml + '</div>' +
-            '<div style="font-size:12px;font-weight:700;margin:8px 0 5px;">地道美食</div><div class="m-tag-row" style="margin-bottom:10px;">' + foodHtml + '</div>' +
-            '<div style="font-size:12px;font-weight:700;margin:8px 0 5px;">推荐路线</div>' + itinHtml;
-        }
-        openOverlay('m-guide-overlay');
+    var searchToggle = qs('#m-comm-search-toggle');
+    var searchBar = qs('#m-comm-search-bar');
+    if (searchToggle && searchBar) {
+      searchToggle.addEventListener('click', function () {
+        searchBar.classList.toggle('m-hide');
+        var inp = qs('input', searchBar);
+        if (inp && !searchBar.classList.contains('m-hide')) inp.focus();
+      });
+    }
+
+    qsa('[data-buddy-greet]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var name = btn.getAttribute('data-buddy-greet') || '搭子';
+        btn.textContent = '已打招呼 ✓';
+        btn.disabled = true;
+        showToast('已向 ' + name + ' 发送约伴招呼');
       });
     });
+
+    // Gallery thumbnail switcher on /m/community/<slug>
+    var detailHero = qs('#m-comm-detail-hero');
+    var thumbs = qsa('[data-comm-gallery-thumb]');
+    if (detailHero && thumbs.length) {
+      thumbs.forEach(function (tb) {
+        tb.addEventListener('click', function () {
+          var src = tb.getAttribute('data-comm-gallery-thumb');
+          if (src) detailHero.src = src;
+          thumbs.forEach(function (x) {
+            x.style.borderColor = x === tb ? '#0086F6' : 'transparent';
+          });
+        });
+      });
+    }
+
+    // Real SQLite Like Toggle (Feed & Detail)
+    qsa('[data-comm-like]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var slug = btn.getAttribute('data-comm-like');
+        if (!slug) return;
+        btn.disabled = true;
+        fetch('/api/mobile/community/' + encodeURIComponent(slug) + '/like', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({})
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            btn.disabled = false;
+            if (!data || !data.ok) {
+              showToast((data && data.error) || '点赞失败');
+              return;
+            }
+            var liked = !!data.liked;
+            qsa('[data-comm-like="' + slug + '"]').forEach(function (b) {
+              b.classList.toggle('is-liked', liked);
+              b.style.color = liked ? '#FF4D4F' : (b.classList.contains('m-comm-act-item') ? '#1F2937' : '#0F294D');
+              if (!b.classList.contains('m-comm-act-item')) {
+                b.style.borderColor = liked ? '#FF4D4F' : '#CBD5E1';
+                b.style.background = liked ? '#FFF1F2' : '#FFFFFF';
+              }
+              var svg = qs('svg', b);
+              if (svg) svg.setAttribute('fill', liked ? '#FF4D4F' : 'none');
+            });
+            qsa('[data-like-count="' + slug + '"]').forEach(function (el) {
+              el.textContent = String(data.likes_count);
+            });
+            qsa('[data-like-label="' + slug + '"]').forEach(function (el) {
+              el.textContent = liked ? '已点赞' : '点赞';
+            });
+            showToast(liked ? '已点赞该攻略 👍' : '已取消点赞');
+          })
+          .catch(function () {
+            btn.disabled = false;
+            showToast('网络开小差了，请稍后重试');
+          });
+      });
+    });
+
+    // Real SQLite Follow Author Toggle (Feed & Detail)
+    qsa('[data-comm-follow="1"]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var author = btn.getAttribute('data-author') || '';
+        if (!author) return;
+        btn.disabled = true;
+        fetch('/api/mobile/community/follow', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ author: author })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            btn.disabled = false;
+            if (!data || !data.ok) return;
+            var flw = !!data.followed;
+            qsa('[data-comm-follow="1"]').forEach(function (b) {
+              if (b.getAttribute('data-author') !== author) return;
+              b.classList.toggle('is-followed', flw);
+              b.textContent = flw ? '已关注 ✓' : '关注';
+              b.style.background = flw ? '#0086F6' : '';
+              b.style.color = flw ? '#FFFFFF' : '';
+              b.style.borderColor = flw ? '#0086F6' : '';
+            });
+            showToast(flw ? ('已关注 ' + author) : ('已取消关注 ' + author));
+          })
+          .catch(function () {
+            btn.disabled = false;
+          });
+      });
+    });
+
+    // Inline Quick Comment Form on Feed Cards
+    qsa('[data-comm-inline-form]').forEach(function (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var slug = form.getAttribute('data-comm-inline-form');
+        var inp = qs('input[name="content"]', form);
+        var txt = inp ? inp.value.trim() : '';
+        if (!slug || !txt) {
+          showToast('请输入评论内容');
+          return;
+        }
+        fetch('/api/mobile/community/' + encodeURIComponent(slug) + '/comment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ content: txt })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) {
+              showToast((data && data.error) || '发表评论失败');
+              return;
+            }
+            if (inp) inp.value = '';
+            qsa('[data-comment-count="' + slug + '"]').forEach(function (el) {
+              el.textContent = String(data.comment_count);
+            });
+            showToast('评论已发表并保存 ✓');
+          })
+          .catch(function () {
+            showToast('网络开小差了，请稍后重试');
+          });
+      });
+    });
+
+    // Full Comment Form on /m/community/<slug> Detail Page
+    var detailForm = qs('#m-comm-detail-comment-form');
+    if (detailForm) {
+      detailForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var slug = detailForm.getAttribute('data-slug');
+        var inp = qs('#m-comm-detail-input');
+        var txt = inp ? inp.value.trim() : '';
+        if (!slug || !txt) {
+          showToast('请输入评论内容');
+          return;
+        }
+        fetch('/api/mobile/community/' + encodeURIComponent(slug) + '/comment', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ content: txt })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok || !data.comment) {
+              showToast((data && data.error) || '发表评论失败');
+              return;
+            }
+            if (inp) inp.value = '';
+            var empty = qs('#m-comm-empty-msg');
+            if (empty) empty.remove();
+            var list = qs('#m-comm-comments-list');
+            if (list) {
+              var c = data.comment;
+              var item = document.createElement('div');
+              item.style.cssText = 'padding:9px 10px;background:#F0F7FF;border-radius:9px;border:1px solid #BFDBFE;';
+              item.innerHTML =
+                '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px;">' +
+                  '<div style="display:flex;align-items:center;gap:6px;">' +
+                    '<img src="' + escapeHtml(c.avatar) + '" alt="' + escapeHtml(c.author) + '" style="width:20px;height:20px;border-radius:50%;object-fit:cover;">' +
+                    '<strong style="font-size:12px;color:#0F294D;">' + escapeHtml(c.author) + '</strong>' +
+                  '</div>' +
+                  '<span style="font-size:10.5px;color:#94A3B8;">' + escapeHtml(c.created_at) + '</span>' +
+                '</div>' +
+                '<div style="font-size:12.5px;color:#334155;line-height:1.55;">' + escapeHtml(c.content) + '</div>';
+              list.insertBefore(item, list.firstChild);
+            }
+            qsa('[data-comment-count="' + slug + '"]').forEach(function (el) {
+              el.textContent = String(data.comment_count);
+            });
+            showToast('评论已发表并保存 ✓');
+          })
+          .catch(function () {
+            showToast('网络开小差了，请稍后重试');
+          });
+      });
+    }
+
+    // TripAsk Overlay Submit Form
+    var askForm = qs('#m-trip-ask-form');
+    if (askForm) {
+      askForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var inp = qs('#m-trip-ask-input');
+        var q = inp ? inp.value.trim() : '';
+        if (q.length < 2) {
+          showToast('请输入至少 2 个字的求助问题');
+          return;
+        }
+        fetch('/api/mobile/community/trip-ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ question: q })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || !data.ok) {
+              showToast((data && data.error) || '发布失败');
+              return;
+            }
+            if (inp) inp.value = '';
+            var head = qs('#m-trip-ask-headline');
+            if (head) head.textContent = q;
+            var list = qs('#m-trip-ask-list');
+            if (list && data.asks && data.asks.length) {
+              list.innerHTML = data.asks.map(function (a) {
+                return '<div style="padding:9px 10px;background:#F6F8FB;border-radius:9px;border:1px solid #E5EAF2;">' +
+                  '<div style="font-size:12.5px;font-weight:700;color:#0F294D;">' + escapeHtml(a.question) + '</div>' +
+                  '<div style="font-size:11.5px;color:#455873;margin-top:4px;line-height:1.5;">' + escapeHtml(a.answer) + '</div>' +
+                  '<div style="font-size:10px;color:#8592A6;margin-top:4px;">' + escapeHtml(a.author + ' · ' + a.created_at) + '</div>' +
+                '</div>';
+              }).join('');
+            }
+            showToast('求助已发布到同路人社区 ✓');
+          })
+          .catch(function () {
+            showToast('网络开小差了，请稍后重试');
+          });
+      });
+    }
   }
 
   function escapeHtml(str) {
