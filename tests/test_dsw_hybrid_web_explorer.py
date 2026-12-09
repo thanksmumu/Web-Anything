@@ -111,7 +111,35 @@ def test_fold_repeating_cards_and_sandbox_bold_risk_gates() -> None:
     assert classify_web_risk_control({"tag": "a", "label": "购物车"}) is None
     assert classify_web_risk_control({"tag": "a", "label": "我的订单"}) is None
     assert classify_web_risk_control({"tag": "button", "label": "Confirm Payment"}) == "payment"
+    assert classify_web_risk_control({"tag": "button", "label": "+ 充值 ¥500"}) == "payment"
     assert classify_web_risk_control({"tag": "button", "label": "修改密码"}) == "account_security"
+    # Long FAQ doc links & read-only filter resets must NOT be false-flagged as risk mutations
+    assert classify_web_risk_control({"tag": "a", "label": "提交订单时输入姓名需注意哪些问题？", "href": "/help/question/2"}) is None
+    assert classify_web_risk_control({"tag": "button", "label": "清空全部筛选"}) is None
+
+    # Cross-page chrome deduplication & content-first probing priority
+    probe_snap = {
+        "url": "https://example.com/hotels",
+        "viewport": {"width": 1440, "height": 1000},
+        "actions": [
+            {"selector": "[data-id=1]", "tag": "button", "label": "折叠或展开左侧导航栏", "rect": {"x": 16, "y": 24, "width": 36, "height": 36}},
+            {"selector": "[data-id=2]", "tag": "button", "label": "酒店 按回车键打开菜单", "rect": {"x": 20, "y": 140, "width": 120, "height": 40}},
+            {"selector": "[data-id=3]", "tag": "button", "label": "房型筛选", "rect": {"x": 420, "y": 260, "width": 100, "height": 36}},
+            {"selector": "[data-id=4]", "tag": "button", "label": "+ 充值 ¥500", "rect": {"x": 600, "y": 260, "width": 120, "height": 36}},
+        ],
+    }
+    first_page = select_in_page_probe_candidates(probe_snap, max_probes=3, seen_chrome_labels=set())
+    # Content button comes first, top-up risk control is excluded, chrome controls come last
+    assert [c["label"] for c in first_page] == ["房型筛选", "折叠或展开左侧导航栏", "酒店 按回车键打开菜单"]
+    assert first_page[0]["is_chrome"] is False
+    assert first_page[1]["is_chrome"] is True
+    # Subsequent pages skip already-probed global chrome controls
+    next_page = select_in_page_probe_candidates(
+        probe_snap,
+        max_probes=3,
+        seen_chrome_labels={"折叠或展开左侧导航栏", "酒店 按回车键打开菜单"},
+    )
+    assert [c["label"] for c in next_page] == ["房型筛选"]
 
 
 def test_offline_export_to_dsw_app_graph_v2_and_coverage_audit(tmp_path: Path) -> None:
@@ -404,10 +432,23 @@ def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) 
             f'<a href="/guides/{101 + i}" style="display:block;height:36px">攻略条目 {i + 1}</a>'
             for i in range(5)
         )
+        slug_cards = "".join(
+            f'<a href="/guides/city/{city}" style="display:block;height:36px">{city} 城市攻略</a>'
+            for city in ("beijing", "shanghai", "chengdu", "hangzhou", "xian", "xiamen")
+        )
         return render_template_string(
             f"""<!doctype html><html><head><title>攻略广场</title></head><body>
             <header style="height:60px"><a href="/">首页</a></header>
-            <main style="margin-top:160px">{cards}</main></body></html>"""
+            <main style="margin-top:160px">{cards}{slug_cards}</main></body></html>"""
+        )
+
+    @app.get("/guides/city/<slug>")
+    def guide_city(slug: str):
+        return render_template_string(
+            f"""<!doctype html><html><head><title>{slug} 城市指南</title></head><body>
+            <header style="height:60px"><a href="/">首页</a></header>
+            <main style="margin-top:160px"><h1>{slug} 必玩景点</h1><button type="button">收藏城市</button></main>
+            </body></html>"""
         )
 
     @app.get("/guides/<int:gid>")
@@ -480,6 +521,26 @@ def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) 
             encoding="utf-8",
         )
         ev_dir = tmp_path / "evidence"
+        # First run intentionally hits a small budget cap (max_pages=2) so we also verify
+        # seamless --resume draining of checkpoint.json["pending_frontier"]!
+        cfg_partial = WebPrescanConfig(
+            site_id="prelogin_demo",
+            display_name="PreLogin Demo",
+            seed_url=base_url,
+            evidence_dir=ev_dir,
+            storage_state_path=storage_path,
+            max_pages=2,
+            max_depth=3,
+            max_family_deep=2,
+            converge=True,
+            probe_in_page=True,
+            max_in_page_probes_per_page=4,
+        )
+        partial = WebGraphExplorer(cfg_partial).scan()
+        assert partial["convergence"]["stop_reason"] == "budget_cap_hit"
+        assert partial["coverage"]["is_exploration_complete"] is False
+        assert partial["convergence"]["remaining_frontier_count"] >= 1
+
         cfg = WebPrescanConfig(
             site_id="prelogin_demo",
             display_name="PreLogin Demo",
@@ -489,11 +550,13 @@ def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) 
             max_pages=30,
             max_depth=3,
             max_family_deep=2,
+            resume=True,
             converge=True,
             probe_in_page=True,
             max_in_page_probes_per_page=4,
         )
         summary = WebGraphExplorer(cfg).scan()
+        assert summary["pages_scanned_this_run"] >= 4
         cov = summary["coverage"]
         conv = summary["convergence"]
 
@@ -511,9 +574,12 @@ def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) 
         assert "/vip" in captured_routes
         assert "/events" in captured_routes
         assert any(r.startswith("/guides/") for r in captured_routes)
-        # 4. Sibling folding capped /guides/{id} to 2 instances out of 5
+        # 4. Sibling folding capped /guides/{id} to 2 out of 5 AND dynamically folded /guides/city/{slug} to 2 out of 6
         ckpt = json.loads((ev_dir / "web_graph" / "checkpoint.json").read_text(encoding="utf-8"))
         assert ckpt["family_counts"].get("/guides/{id}", 0) == 2
+        assert "/guides/city" in conv["folded_slug_prefixes"]
+        captured_city_slugs = [r for r in captured_routes if r.startswith("/guides/city/")]
+        assert len(captured_city_slugs) == 2
         # 5. sandbox_bold NEVER clicked 退出登录 (session remained intact!)
         assert state["logout_clicked"] is False
 

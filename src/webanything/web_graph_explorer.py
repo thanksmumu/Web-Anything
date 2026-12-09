@@ -52,8 +52,9 @@ _RISK_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "payment",
         re.compile(
-            r"(立即支付|确认支付|去付款|提交订单|确认下单|立即开通并支付|确认充值|立即购买并支付"
-            r"|pay\s*now|confirm\s*payment|place\s*order|complete\s*purchase|submit\s*order)",
+            r"(立即支付|确认支付|去付款|提交订单|确认下单|立即开通并支付|确认充值|立即充值|立即购买并支付"
+            r"|(?:\+\s*)?充值(?:\s*[¥￥$]\s*\d+)?|pay\s*now|confirm\s*payment|place\s*order"
+            r"|complete\s*purchase|submit\s*order|top\s*up|recharge)",
             re.IGNORECASE,
         ),
     ),
@@ -82,6 +83,12 @@ _RISK_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
 )
+
+_FAQ_OR_DOC_TEXT_RE = re.compile(
+    r"([？?]|如何|怎么|注意|哪些问题|常见问题|说明|规则|指南|教程|帮助|faq|how\s+to)",
+    re.IGNORECASE,
+)
+_FILTER_RESET_RE = re.compile(r"(筛选|过滤|条件|filter|criteria)", re.IGNORECASE)
 
 # Safe entry/browsing labels that must NEVER be false-flagged under `sandbox_bold`
 _SAFE_ENTRY_ALLOW_RE = re.compile(
@@ -293,18 +300,32 @@ def classify_web_risk_control(action: dict[str, Any], *, safety_mode: str = "san
     href = str(action.get("href") or "").strip()
     tag = str(action.get("tag") or "").lower()
     role = str(action.get("role") or "").lower()
+    input_type = str(action.get("type") or "").lower()
+    if tag in ("textarea", "select") or (tag == "input" and input_type not in ("submit", "button")):
+        return None
     combined = f"{text} {href}".strip()
     if not combined:
         return None
 
+    is_doc_or_faq_link = (
+        tag == "a"
+        and bool(href)
+        and not href.startswith(_SKIP_LINK_SCHEMES)
+        and (len(text) > 16 or bool(_FAQ_OR_DOC_TEXT_RE.search(text)))
+    )
+
     for category, pattern in _RISK_RULES:
-        if pattern.search(text):
-            return category
         if category in ("payment", "logout_or_delete") and href and re.search(
             r"/(?:logout|signout|pay/confirm|checkout/confirm|account/delete)(?:$|[/?#])",
             href,
             re.IGNORECASE,
         ):
+            return category
+        if is_doc_or_faq_link:
+            continue
+        if pattern.search(text):
+            if category == "logout_or_delete" and _FILTER_RESET_RE.search(text):
+                continue
             return category
 
     if safety_mode == "strict":
@@ -370,6 +391,57 @@ def compute_dom_structure_hash(snapshot: dict[str, Any], *, seed_url: str) -> st
     }
     raw = json.dumps(sig_payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
+
+
+def _slug_parent_prefix(local_route: str) -> tuple[str, int]:
+    """Return ``(parent_prefix, segment_count)`` for path-level slug-family detection.
+
+    Example: ``/flights/airports/hgh`` -> ``('/flights/airports', 3)``.
+    Returns ``('', 0)`` for root or 1-segment paths.
+    """
+    path_only = str(local_route or "/").split("?", 1)[0].strip("/")
+    segs = [s for s in path_only.split("/") if s]
+    if len(segs) < 2:
+        return "", len(segs)
+    return "/" + "/".join(segs[:-1]), len(segs)
+
+
+def compute_prefix_layout_signature(snapshot: dict[str, Any], *, parent_prefix: str) -> str:
+    """Compute a route-slug-independent structural layout signature for dynamic slug folding."""
+    viewport = snapshot.get("viewport") or {}
+    vw = int(viewport.get("width") or 1440)
+    vh = int(viewport.get("height") or 1000)
+    region_counts: dict[str, int] = {"top_bar": 0, "content": 0, "bottom_tab": 0, "fab": 0}
+    tag_buckets: dict[str, int] = {}
+    editable_count = 0
+    for act in snapshot.get("actions") or []:
+        if not isinstance(act, dict):
+            continue
+        reg = _infer_web_region(act.get("bbox") or act.get("rect"), viewport_w=vw, viewport_h=vh)
+        region_counts[reg] = region_counts.get(reg, 0) + 1
+        tag = str(act.get("tag") or act.get("role") or "node").lower()
+        tag_buckets[tag] = tag_buckets.get(tag, 0) + 1
+        if tag in ("input", "textarea", "select") or act.get("role") in ("textbox", "searchbox", "combobox"):
+            editable_count += 1
+
+    def _bucket(n: int) -> str:
+        if n <= 0:
+            return "0"
+        if n <= 3:
+            return "1-3"
+        if n <= 10:
+            return "4-10"
+        if n <= 30:
+            return "11-30"
+        return "31+"
+
+    sig_payload = {
+        "parent_prefix": parent_prefix,
+        "regions": {k: _bucket(v) for k, v in sorted(region_counts.items())},
+        "tags": {k: _bucket(v) for k, v in sorted(tag_buckets.items())[:8]},
+        "editable_bucket": _bucket(editable_count),
+    }
+    return hashlib.sha256(json.dumps(sig_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:12]
 
 
 def fold_repeating_cards(
@@ -671,13 +743,15 @@ def select_in_page_probe_candidates(
     *,
     max_probes: int = 4,
     max_per_cluster: int = 2,
+    seen_chrome_labels: set[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Select safe, non-link interactive controls for L1 -> L2 in-page state probing.
 
-    Filters out controls with normal HTTP hrefs (already covered by URL BFS) and any
+    Filters out controls with normal HTTP hrefs (already covered by URL BFS), any
     `sandbox_bold` risk-gated controls (protecting logged-in sessions from logout and
-    preventing irreversible upstream mutations). Clusters repeating sibling controls by
-    structural skeleton so at most `max_per_cluster` representatives are clicked.
+    preventing irreversible upstream mutations), and global chrome controls that were
+    already probed on an earlier page (`seen_chrome_labels`). Content-area controls are
+    always prioritized ahead of global chrome menus.
     """
     if max_probes <= 0:
         return []
@@ -734,25 +808,42 @@ def select_in_page_probe_candidates(
         if not clickable:
             continue
 
-        bbox = act.get("bbox") or act.get("rect")
+        bbox = act.get("bbox") or act.get("rect") or {}
         region = _infer_web_region(bbox, viewport_w=vw, viewport_h=vh)
-        w_bucket = int(float((bbox or {}).get("width") or 0) // 48)
-        h_bucket = int(float((bbox or {}).get("height") or 0) // 24)
-        cluster_key = f"{region}|{tag}|{role}|{w_bucket}x{h_bucket}"
+        bx = float(bbox.get("x") or 0.0)
+        bw = float(bbox.get("width") or 0.0)
+        is_chrome = (
+            region in ("top_bar", "bottom_tab")
+            or (vw > 0 and bx < vw * 0.16 and bw < vw * 0.22)
+            or any(k in label for k in ("导航栏", "打开菜单", "回到顶部", "返回顶部", "无障碍", "联系客服", "活动横幅"))
+        )
+
+        norm_lbl = label.lower()[:40]
+        if is_chrome and seen_chrome_labels is not None and norm_lbl in seen_chrome_labels:
+            continue
+
+        w_bucket = int(float(bbox.get("width") or 0) // 48)
+        h_bucket = int(float(bbox.get("height") or 0) // 24)
+        cluster_key = f"{region}|{int(is_chrome)}|{tag}|{role}|{w_bucket}x{h_bucket}"
         if cluster_counts.get(cluster_key, 0) >= max_per_cluster:
             continue
 
-        norm_lbl = label.lower()[:40]
         if norm_lbl in seen_labels:
             continue
 
-        # Priority: 0 = tabs/filters, 1 = L1->L2 detail/card/modal triggers, 2 = other safe controls
-        if role == "tab" or any(k in label for k in ("全部", "筛选", "排序", "广场", "关注", "推荐", "详情", "房型", "套票", "更多")):
-            prio = 0
-        elif any(k in label for k in ("查看", "预订", "选座", "展开", "全文", "攻略", "求助", "评论", "约伴")):
-            prio = 1
-        else:
+        # Priority: 0 = content tabs/filters/L1->L2 detail triggers, 1 = other content controls, 2 = unseen global chrome
+        if is_chrome:
             prio = 2
+        elif role == "tab" or any(
+            k in label
+            for k in (
+                "全部", "筛选", "排序", "广场", "关注", "推荐", "详情", "房型", "套票", "更多",
+                "查看", "预订", "选座", "展开", "全文", "攻略", "求助", "评论", "约伴", "找搭子",
+            )
+        ):
+            prio = 0
+        else:
+            prio = 1
 
         cluster_counts[cluster_key] = cluster_counts.get(cluster_key, 0) + 1
         seen_selectors.add(selector)
@@ -768,6 +859,7 @@ def select_in_page_probe_candidates(
                     "role": role,
                     "region": region,
                     "cluster_key": cluster_key,
+                    "is_chrome": is_chrome,
                 },
             )
         )
@@ -1248,6 +1340,7 @@ class WebGraphExplorer:
         landed_url: str,
         route_id: str,
         max_probes: int,
+        seen_chrome_labels: set[str] | None = None,
     ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         """Safely click top representative non-link controls (tabs, filters, JS cards/modals)
         to uncover L1 -> L2 in-page states and JS-routed URLs without triggering risk controls.
@@ -1255,11 +1348,15 @@ class WebGraphExplorer:
         if max_probes <= 0:
             return [], []
         try:
-            live_snap = worker.snapshot(session_id, max_actions=160)
+            live_snap = worker.snapshot(session_id, max_actions=260)
         except Exception:
             return [], []
 
-        candidates = select_in_page_probe_candidates(live_snap, max_probes=max_probes)
+        candidates = select_in_page_probe_candidates(
+            live_snap,
+            max_probes=max_probes,
+            seen_chrome_labels=seen_chrome_labels,
+        )
         if not candidates:
             return [], []
 
@@ -1285,7 +1382,7 @@ class WebGraphExplorer:
             if not need_re_snapshot:
                 return cand["selector"]
             try:
-                refreshed = worker.snapshot(session_id, max_actions=160)
+                refreshed = worker.snapshot(session_id, max_actions=260)
             except Exception:
                 return None
             need_re_snapshot = False
@@ -1300,6 +1397,8 @@ class WebGraphExplorer:
             return None
 
         for idx, cand in enumerate(candidates):
+            if cand.get("is_chrome") and seen_chrome_labels is not None:
+                seen_chrome_labels.add(cand["label"].strip().lower()[:40])
             selector = _resolve_selector(cand)
             if not selector:
                 continue
@@ -1322,7 +1421,11 @@ class WebGraphExplorer:
             opened_new_tab = bool(state.get("opened_new_tab"))
 
             try:
-                after_snap = worker.snapshot(session_id, max_actions=160)
+                after_snap = worker.snapshot(
+                    session_id,
+                    max_actions=320,
+                    include_offscreen=bool(cand.get("is_chrome")),
+                )
             except Exception:
                 after_snap = {"url": after_url, "actions": [], "body_text": ""}
 
@@ -1470,6 +1573,15 @@ class WebGraphExplorer:
             if u not in queued_urls:
                 queue.append((1, 1, u, "home", "auth_resume"))
                 queued_urls.add(u)
+        if self.cfg.resume and not recapture_urls:
+            for item in ckpt.get("pending_frontier") or []:
+                if isinstance(item, (list, tuple)) and len(item) >= 3:
+                    p_val, d_val, u_val = int(item[0]), int(item[1]), str(item[2])
+                    pr_val = str(item[3]) if len(item) > 3 and item[3] is not None else None
+                    lbl_val = str(item[4]) if len(item) > 4 else "resume_frontier"
+                    if u_val and u_val not in visited_urls and u_val not in queued_urls:
+                        queue.append((p_val, d_val, u_val, pr_val, lbl_val))
+                        queued_urls.add(u_val)
 
         storage_path = self.cfg.storage_state_path
         if storage_path is None or not storage_path.is_file():
@@ -1488,10 +1600,13 @@ class WebGraphExplorer:
         session_id: str | None = None
         do_in_page = bool(self.cfg.probe_in_page or self.cfg.converge)
         zero_gain_streak = 0
-        js_discovered_routes_total = 0
+        js_discovered_routes_total = int(ckpt.get("js_discovered_routes_total") or 0) if self.cfg.resume else 0
         stop_reason = ""
+        probed_chrome_labels: set[str] = set(ckpt.get("probed_chrome_labels") or []) if self.cfg.resume else set()
         failed_family_counts: dict[str, int] = {}
         path_query_counts: dict[str, int] = {}
+        folded_slug_prefixes: set[str] = set(ckpt.get("folded_slug_prefixes") or [])
+        prefix_layout_counts: dict[tuple[str, str], int] = {}
         for fam_k, fam_cnt in family_counts.items():
             if "?" in fam_k:
                 base_p = fam_k.split("?", 1)[0]
@@ -1510,6 +1625,9 @@ class WebGraphExplorer:
                 base_p = fam.split("?", 1)[0]
                 if path_query_counts.get(base_p, 0) >= max_query_variants_per_path:
                     return True
+            parent_pref, _seg_cnt = _slug_parent_prefix(fam)
+            if parent_pref and parent_pref in folded_slug_prefixes:
+                return True
             return False
 
         try:
@@ -1542,7 +1660,7 @@ class WebGraphExplorer:
                     cap = worker.capture(
                         session_id,
                         route_id=route_id,
-                        max_actions=160,
+                        max_actions=400 if depth <= 1 else 260,
                         max_assets=80,
                         scroll_lazy=(depth <= 1),
                     )
@@ -1605,16 +1723,39 @@ class WebGraphExplorer:
                 is_new_dom_hash = (not auth_wall) and (dom_hash not in seen_dom_hashes)
                 if not auth_wall:
                     seen_dom_hashes.add(dom_hash)
+                    # Dynamic DOM-guided slug-prefix folding:
+                    # When sibling slug paths under the same parent prefix share an identical
+                    # DOM layout signature (e.g. /flights/airports/pek & /flights/airports/sha,
+                    # /guides/community/beijing & /guides/community/shanghai), fold the prefix
+                    # automatically so human-readable slug collections converge without regex hacks.
+                    parent_pref, seg_cnt = _slug_parent_prefix(landed_local)
+                    if parent_pref and depth >= 1 and "?" not in landed_local:
+                        layout_sig = compute_prefix_layout_signature(snap, parent_prefix=parent_pref)
+                        pkey = (parent_pref, layout_sig)
+                        prefix_layout_counts[pkey] = prefix_layout_counts.get(pkey, 0) + 1
+                        fold_threshold = (
+                            self.cfg.max_family_deep
+                            if seg_cnt >= 3
+                            else max(4, self.cfg.max_family_deep * 2)
+                        )
+                        if prefix_layout_counts[pkey] >= fold_threshold:
+                            folded_slug_prefixes.add(parent_pref)
 
                 in_page_states: list[dict[str, Any]] = []
                 in_page_links: list[dict[str, Any]] = []
                 if do_in_page and not auth_wall and self.cfg.max_in_page_probes_per_page > 0:
+                    page_probe_budget = (
+                        max(self.cfg.max_in_page_probes_per_page, 6)
+                        if depth == 0
+                        else self.cfg.max_in_page_probes_per_page
+                    )
                     in_page_states, in_page_links = self._probe_in_page_interactions(
                         worker,
                         session_id,
                         landed_url=landed_url,
                         route_id=route_id,
-                        max_probes=self.cfg.max_in_page_probes_per_page,
+                        max_probes=page_probe_budget,
+                        seen_chrome_labels=probed_chrome_labels,
                     )
                 if in_page_states:
                     snap["in_page_states"] = in_page_states
@@ -1682,7 +1823,17 @@ class WebGraphExplorer:
                 else:
                     zero_gain_streak += 1
 
-                # Persist live checkpoint after every page
+                # Persist live checkpoint after every page (including uncapped pending frontier for seamless --resume)
+                live_pending: list[list[Any]] = []
+                seen_pend: set[str] = set()
+                for qp, qd, qu, qpr, qlbl in queue:
+                    if qu in visited_urls or qu in seen_pend:
+                        continue
+                    qfam = normalize_route_family(canonical_local_route(qu, seed_url=self.cfg.seed_url))
+                    if _is_family_capped(qfam, depth_val=qd, url_val=qu):
+                        continue
+                    seen_pend.add(qu)
+                    live_pending.append([qp, qd, qu, qpr, qlbl])
                 _atomic_write_json(
                     self.checkpoint_path,
                     {
@@ -1692,6 +1843,10 @@ class WebGraphExplorer:
                         "updated_at_epoch": time.time(),
                         "visited_urls": sorted(visited_urls),
                         "family_counts": family_counts,
+                        "folded_slug_prefixes": sorted(folded_slug_prefixes),
+                        "probed_chrome_labels": sorted(probed_chrome_labels),
+                        "js_discovered_routes_total": js_discovered_routes_total,
+                        "pending_frontier": live_pending,
                         "seen_dom_hashes": sorted(seen_dom_hashes),
                         "auth_gated_urls": sorted(set(auth_gated_now)),
                         "captured_records": captured_records,
@@ -1738,6 +1893,7 @@ class WebGraphExplorer:
             "stop_reason": stop_reason,
             "remaining_frontier_count": len(remaining_frontier),
             "remaining_frontier_sample": remaining_frontier[:12],
+            "folded_slug_prefixes": sorted(folded_slug_prefixes),
             "js_discovered_routes_total": js_discovered_routes_total,
             "converge_mode": bool(self.cfg.converge),
             "in_page_probing_enabled": do_in_page,
