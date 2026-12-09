@@ -131,6 +131,135 @@
   </div>
 </section>
 
+{% elif mode == 'favorites' %}
+<section class="m-sec">
+  <div class="m-sec-title"><h2>我的收藏（{{ favorites|length }}）</h2></div>
+  {% for fav in favorites %}
+  <div class="m-card" style="padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;">
+    <img src="{{ fav.image }}" alt="{{ fav.title }}" style="width:68px;height:68px;border-radius:8px;object-fit:cover;">
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:14px;font-weight:800;color:#0F294D;">{{ fav.title }}</div>
+      <div style="font-size:11.5px;color:#66758C;margin-top:3px;">{{ fav.city }} · {{ fav.score }}分 · ¥{{ fav.price }}起</div>
+    </div>
+    <a href="/m/hotels" class="m-btn m-btn--sm">查看</a>
+  </div>
+  {% else %}
+  <div class="m-card" style="padding:20px;text-align:center;color:#66758C;">暂无收藏项目</div>
+  {% endfor %}
+</section>
+
+{% elif mode == 'history' %}
+<section class="m-sec">
+  <div class="m-sec-title"><h2>最近浏览历史</h2></div>
+  {% for h in recent_hotels %}
+  <a href="/m/hotels/{{ h.id }}" class="m-card" style="padding:12px;margin-bottom:8px;display:flex;gap:10px;align-items:center;">
+    <img src="{{ h.image }}" alt="{{ h.name }}" style="width:64px;height:64px;border-radius:8px;object-fit:cover;">
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:13.5px;font-weight:800;color:#0F294D;">{{ h.name }}</div>
+      <div style="font-size:11.5px;color:#66758C;margin-top:3px;">{{ h.city }} · {{ h.score }}分</div>
+    </div>
+    <strong style="color:#FF5A1F;">¥{{ h.min_price }}起</strong>
+  </a>
+  {% endfor %}
+</section>
+
+{% elif mode == 'points' %}
+<section class="m-sec">
+  <div class="m-card" style="padding:16px;background:linear-gradient(135deg,#B88128 0%,#E3B65B 100%);color:#FFF;">
+    <div style="font-size:12px;opacity:0.9;">携程积多分 · 黄金贵宾积分明细</div>
+    <div style="font-size:28px;font-weight:800;margin:6px 0;">{{ "{:,}".format(sync.points) }} 积分</div>
+    <div style="font-size:12px;">下单可直接抵扣现金 ¥{{ sync.points // 100 }}</div>
+  </div>
+  <div class="m-card" style="padding:12px;margin-top:10px;">
+    <div style="font-size:13px;font-weight:700;color:#0F294D;margin-bottom:8px;">近期积分变动</div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EEF2F6;font-size:12.5px;"><span>每日签到奖励</span><strong style="color:#0086F6;">+20 积分</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #EEF2F6;font-size:12.5px;"><span>上海外滩酒店离店返积分</span><strong style="color:#0086F6;">+580 积分</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:12.5px;"><span>高铁出票 1.5倍积分加速</span><strong style="color:#0086F6;">+180 积分</strong></div>
+  </div>
+</section>
+
+{% elif mode == 'coupons' %}
+<section class="m-sec">
+  <div class="m-sec-title"><h2>我的优惠券（{{ sync.coupons_count }} 张可用）</h2></div>
+  <div class="m-card" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+    <div><div style="font-size:15px;font-weight:800;color:#FF5A1F;">¥30 酒店满减券</div><div style="font-size:11.5px;color:#66758C;">满 ¥300 可用 · 国内精选酒店通用</div></div>
+    <button type="button" class="m-btn m-btn--sm" data-m-claim-coupon="¥30 酒店满减券">领取</button>
+  </div>
+  <div class="m-card" style="padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+    <div><div style="font-size:15px;font-weight:800;color:#0086F6;">¥25 机票立减券</div><div style="font-size:11.5px;color:#66758C;">国内直飞经济舱/公务舱适用</div></div>
+    <button type="button" class="m-btn m-btn--sm" data-m-claim-coupon="¥25 机票立减券">领取</button>
+  </div>
+</section>
+
+{% elif mode == 'passengers' %}
+<section class="m-sec">
+  <div class="m-sec-title"><h2>常用出行人（{{ passengers|length }}）</h2></div>
+  {% for p in passengers %}
+  <div class="m-card" style="padding:12px;margin-bottom:8px;">
+    <div style="font-size:14px;font-weight:800;color:#0F294D;">{{ p.name }} <span class="m-tag" style="margin-left:6px;">{{ p.doc_type or '身份证' }}</span></div>
+    <div style="font-size:12px;color:#66758C;margin-top:4px;">证件号：{{ p.document }} · 手机：{{ p.phone }}</div>
+  </div>
+  {% endfor %}
+</section>
+
+{% elif mode == 'vouchers' %}
+<section class="m-sec">
+  <div class="m-card" style="padding:14px;">
+    <div style="font-size:15px;font-weight:800;color:#0F294D;margin-bottom:6px;">电子发票与报销凭证</div>
+    <div style="font-size:12px;color:#455873;margin-bottom:10px;">支持酒店增值税电子普通发票、火车票电子客票及机票航空运输电子客票行程单开具。</div>
+    <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #EEF2F6;font-size:12.5px;"><span>默认发票抬头：个人 / 企业差旅报销</span><span class="m-tag m-tag--mint">已设置</span></div>
+    <a href="/m/trips" class="m-btn" style="display:block;text-align:center;margin-top:10px;">按订单开具报销凭证</a>
+  </div>
+</section>
+
+{% elif mode == 'gift-cards' %}
+<section class="m-sec">
+  <div class="m-card" style="padding:16px;background:linear-gradient(135deg,#0068E8 0%,#28A8FF 100%);color:#FFF;">
+    <div style="font-size:12px;opacity:0.9;">携程礼品卡 · 任我行 / 任我游</div>
+    <div style="font-size:24px;font-weight:800;margin:6px 0;">可用余额 ¥{{ '%.2f'|format(profile.wallet_balance | default(260)) }}</div>
+    <div style="font-size:12px;">支持酒店、机票、度假、门票与高铁抵扣</div>
+  </div>
+</section>
+
+{% elif mode == 'checklist' %}
+<section class="m-sec">
+  <div class="m-sec-title"><h2>出行检查清单</h2></div>
+  <div class="m-card" style="padding:12px;">
+    {% for item in ['身份证 / 护照及电子登机牌', '手机充电器与便携充电宝', '预订酒店确认单与入住凭证', '常用药品与个人洗漱用品'] %}
+    <label style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #EEF2F6;font-size:13px;color:#0F294D;">
+      <input type="checkbox" checked> <span>{{ item }}</span>
+    </label>
+    {% endfor %}
+  </div>
+</section>
+
+{% elif mode == 'cart' %}
+<section class="m-sec">
+  <div class="m-sec-title"><h2>旅行购物车</h2></div>
+  <div class="m-card" style="padding:14px;">
+    <div style="font-size:13.5px;font-weight:800;color:#0F294D;">上海外滩精选江景酒店 · 豪华大床房</div>
+    <div style="font-size:12px;color:#66758C;margin:4px 0 10px;">含双早 · 免费取消 · 待结算</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="font-size:16px;color:#FF5A1F;">¥898</strong>
+      <a href="/m/hotels" class="m-btn m-btn--sm">去预订结算</a>
+    </div>
+  </div>
+</section>
+
+{% elif mode in ('settings', 'profile', 'elder-card') %}
+<section class="m-sec">
+  <div class="m-card" style="padding:14px;">
+    <div style="font-size:15px;font-weight:800;color:#0F294D;margin-bottom:6px;">{{ page_heading }}</div>
+    {% if mode == 'elder-card' %}
+    <div style="font-size:12.5px;color:#455873;line-height:1.6;">绑定长辈携程账号，共享高星酒店礼遇、大字版购票关怀与专属客服通道。</div>
+    {% elif mode == 'profile' %}
+    <div style="font-size:12.5px;color:#455873;line-height:1.7;">昵称：{{ profile.nickname or '尊敬的会员' }} · 等级：{{ profile.member_level or '黄金贵宾' }}<br>积分：{{ sync.points }} · 收藏：{{ sync.favorites_count }}</div>
+    {% else %}
+    <div style="font-size:12.5px;color:#455873;line-height:1.7;">账号安全：已绑定手机号 138****8026<br>消息推送：订单变动与值机提醒已开启<br>深色/字体模式：跟随系统</div>
+    {% endif %}
+  </div>
+</section>
+
 {% else %}
 <section class="m-sec">
   <div class="m-card" style="padding:14px;">

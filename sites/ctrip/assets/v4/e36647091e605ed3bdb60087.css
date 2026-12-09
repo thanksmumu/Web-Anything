@@ -1,0 +1,212 @@
+.c_layer_pop {
+    background-color: #FFF;
+    border-radius: 5px;
+    box-shadow: 0px 1px 10px #888;
+    overflow: hidden;
+}
+
+.c_layer_hd { position: relative; }
+
+.c_layer_close {
+    background: url() left -149px no-repeat;
+    height: 16px;
+    line-height: 500px;
+    overflow: hidden;
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    width: 16px;
+}
+
+.c_layer_close:hover { background-position: -18px -149px; }
+
+.c_pop_txt_s {
+    color: #999;
+    font-size: 12px;
+    margin: -10px 0 20px 50px;
+}
+
+.c_pop_con { padding: 22px 40px 0 30px; }
+
+.c_pop_txt {
+    color: #333;
+    font-size: 16px;
+    height: auto !important;
+    height: 24px;
+    line-height: 24px;
+    margin: 10px 0 20px 0;
+    min-height: 24px;
+    padding-left: 50px;
+    position: relative;
+}
+
+.c_pop_txt .c_icon {
+    left: 0;
+    margin-top: -20px;
+    position: absolute;
+    top: 50%;
+}
+
+.c_icon {
+    background: url() left top no-repeat;
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: middle;
+}
+
+.c_icon40_warn {
+    height: 40px;
+    width: 40px;
+}
+
+.c_icon40_error {
+    background-position: left -64px;
+    height: 40px;
+    width: 40px;
+}
+
+.c_pop_btnarea1 { padding: 0 0 30px 80px; }
+
+.c_pop_btnarea1 .c_alink { padding-left: 40px; }
+
+.c_pop_btnarea1 .c_btn {
+    font-size: 12px;
+    height: 28px;
+    line-height: 28px;
+    padding: 0 10px;
+}
+
+.c_pop_btnarea1 .c_alink { font-size: 12px; }
+
+.c_btn {
+    background-color: #F57403;
+    color: #FFF;
+    display: inline-block;
+    font-size: 14px;
+    height: 40px;
+    line-height: 40px;
+    padding: 0 34px;
+}
+
+.c_btn:hover {
+    background-color: #FF6000;
+    text-decoration: none;
+}
+
+.c_alink {
+    color: #099FDE;
+    padding-left: 5px;
+}
+
+.c_alink:hover {
+    color: #0066CC;
+    text-decoration: none;
+}
+
+.c_maincon_wrap { padding-bottom: 235px; }
+
+.c_maincon {
+    -moz-box-shadow: 0px 50px 100px rgba(61, 61, 61, 0.1);
+    -webkit-box-shadow: 0px 50px 100px rgba(61, 61, 61, 0.1);
+    background-color: #FFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 6px;
+    box-shadow: 0px 50px 100px rgba(61, 61, 61, 0.1);
+    color: #333;
+    font-family: "Microsoft YaHei";
+    margin: 0 auto;
+    position: relative;
+    width: 980px;
+    z-index: 2;
+}
+
+.c_feedback_area {
+    color: #FFF;
+    height: auto !important;
+    height: 324px;
+    min-height: 324px;
+    padding: 140px 0 0 360px;
+}
+
+.c_btn04, .c_btn05 {
+    background-color: rgba(102, 102, 102, 0.1);
+    border: 1px solid #FFF;
+    color: #FFF;
+    display: inline-block;
+    font-size: 16px;
+    height: 43px;
+    line-height: 43px;
+    text-align: center;
+    width: 154px;
+}
+
+.c_btn04:hover, .c_btn05:hover {
+    background-color: rgba(51, 51, 51, 0.1);
+    text-decoration: none;
+}
+
+.c_feedback_area01 {
+    background: url() center top no-repeat;
+    height: auto !important;
+    height: 364px;
+    min-height: 364px;
+    padding-top: 100px;
+}
+
+.c_feedback_area02 {
+    background: url() center top no-repeat;
+    padding-left: 400px;
+}
+
+.c_feedback_area01 .c_btn04:hover { background: rgba(89, 168, 214, 1); }
+
+.c_feedback_area02 .c_btn04 { border-color: #aaa }
+
+.c_feedback_area02 .c_btn04:hover { background: rgba(35, 30, 102, 1); }
+
+.c_feedback_area03 { background: url() center top no-repeat; }
+
+.c_feedback_area03 .c_btn04:hover { background: rgba(107, 195, 208, 1); }
+
+.c_feedback_area04 .c_btn04:hover, .c_feedback_area04 .c_btn05:hover { background: rgba(45, 181, 136, 1); }
+
+.c_feedback_txt {
+    font-size: 30px;
+    font-weight: normal;
+}
+
+.c_feedback_btn {
+    font-size: 0;
+    line-height: 0;
+    padding-top: 30px;
+}
+
+.c_feedback_btn a { margin-right: 20px; }
+
+.w_smpop_n1 {
+    padding: 40px 35px 0 125px;
+    position: relative;
+    _zoom: 1;
+}
+
+.w_smpop_deimg1 {
+    background: url() left top no-repeat;
+    height: 52px;
+    left: 35px;
+    position: absolute;
+    top: 40px;
+    width: 67px;
+}
+
+.w_smpop_n1 .w_smpop_con1 {
+    color: #999;
+    font-size: 12px;
+}
+
+.w_smpop_n1 .w_smpop_con1 h4 {
+    color: #333;
+    font-size: 16px;
+    padding-bottom: 10px;
+}
+
+.w_smpop_n1 .c_pop_btnarea1 { padding: 26px 0 30px 0px; }

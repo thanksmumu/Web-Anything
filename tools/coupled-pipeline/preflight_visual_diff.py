@@ -370,9 +370,9 @@ def _discover_source_captures(evidence_dir: Path) -> list[dict[str, Any]]:
     # Pattern 1: authorized-browser-export/routes/<stem>.json + <stem>.source-visible.png
     for json_path in sorted(evidence_dir.rglob("*.json")):
         name = json_path.name
-        if name.endswith((".assets.json", ".xhr.json", ".xhr-summary.json", ".svgs.json")):
+        if name.endswith((".assets.json", ".xhr.json", ".xhr-summary.json", ".svgs.json", ".styles.json", ".in-page.json")):
             continue
-        if "questions" in json_path.parts:
+        if "questions" in json_path.parts or "web_graph" in json_path.parts:
             continue
         stem = json_path.stem
         png_candidates = [
@@ -716,9 +716,20 @@ def compare_full_page_screenshots(
                 break
             sb = src_rgb.crop((0, y, sw, y2))
             cb = cand_rgb.crop((0, y, sw, y2))
-            sb_g = sb.convert("L").resize((240, max(40, int(240 * (y2 - y) / max(1, sw)))), Image.Resampling.LANCZOS)
-            cb_g = cb.convert("L").resize(sb_g.size, Image.Resampling.LANCZOS)
-            ssim = round(_patch_ssim_gray(sb_g, cb_g), 4)
+            # Windowed grid patch SSIM (avoids global covariance collapse on uniform white footers)
+            bh = max(48, int(240 * (y2 - y) / max(1, sw)))
+            sb_g = sb.convert("L").resize((240, bh), Image.Resampling.LANCZOS)
+            cb_g = cb.convert("L").resize((240, bh), Image.Resampling.LANCZOS)
+            cols = 6
+            rows = max(2, min(6, bh // 32))
+            cw_p = max(1, 240 // cols)
+            ch_p = max(1, bh // rows)
+            patch_scores: list[float] = []
+            for r_i in range(rows):
+                for c_i in range(cols):
+                    box = (c_i * cw_p, r_i * ch_p, min(240, (c_i + 1) * cw_p), min(bh, (r_i + 1) * ch_p))
+                    patch_scores.append(_patch_ssim_gray(sb_g.crop(box), cb_g.crop(box)))
+            ssim = round(sum(patch_scores) / max(1, len(patch_scores)), 4)
             diff_im = ImageChops.difference(sb, cb)
             mean_diff = sum(ImageStat.Stat(diff_im).mean) / (3.0 * 255.0)
             px_sim = round(max(0.0, 1.0 - mean_diff), 4)
@@ -726,6 +737,7 @@ def compare_full_page_screenshots(
                 {
                     "band": idx,
                     "y_range": [y, y2],
+                    "height": y2 - y,
                     "ssim": ssim,
                     "pixel_similarity": px_sim,
                 }
@@ -735,9 +747,11 @@ def compare_full_page_screenshots(
 
         if not bands:
             return {"bands_compared": 0, "height_ratio": height_ratio}
-        mean_ssim = round(sum(b["ssim"] for b in bands) / len(bands), 4)
-        below = bands[1:]
-        below_mean = round(sum(b["ssim"] for b in below) / len(below), 4) if below else mean_ssim
+        total_w = sum(b["height"] for b in bands)
+        mean_ssim = round(sum(b["ssim"] * b["height"] for b in bands) / max(1, total_w), 4)
+        below = [b for b in bands[1:] if b["height"] >= 200] or bands[1:]
+        below_w = sum(b["height"] for b in below)
+        below_mean = round(sum(b["ssim"] * b["height"] for b in below) / max(1, below_w), 4) if below else mean_ssim
         worst = min(bands, key=lambda b: b["ssim"])
         return {
             "source_full_size": [sw, sh],

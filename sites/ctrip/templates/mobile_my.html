@@ -33,7 +33,7 @@
       </svg>
       <span>客服</span>
     </a>
-    <a href="/my/profile" class="m-my-top-btn">
+    <a href="/m/settings" class="m-my-top-btn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="3"></circle>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
@@ -48,7 +48,7 @@
     <div style="flex:1;min-width:0;">
       <div style="display:flex;align-items:center;gap:8px;">
         <span style="font-size:17px;font-weight:800;color:#1F2937;">尊敬的会员</span>
-        <a href="/my/profile" class="m-my-home-chip">主页 ›</a>
+        <a href="/m/profile" class="m-my-home-chip">主页 ›</a>
       </div>
       <div style="font-size:11px;color:#6B7280;margin-top:3px;">粉丝 0 &nbsp; 关注 0 &nbsp; 获赞 0 &nbsp; 赞过 0</div>
     </div>
@@ -144,20 +144,20 @@
 <section class="m-sec" style="margin-top:-6px;">
   <div class="m-card" style="padding:12px 6px;">
     <div class="m-stat-grid" style="margin-top:0;padding-top:0;border-top:0;">
-      <a href="/my/favorites">
+      <a href="/m/favorites">
         <div class="m-stat-num">{{ sync.favorites_count }}</div>
         <div class="m-stat-lbl">收藏</div>
       </a>
-      <a href="/m/hotels">
+      <a href="/m/history">
         <div class="m-stat-num">7</div>
         <div class="m-stat-lbl">浏览历史</div>
       </a>
-      <a href="/m/my" style="position:relative;">
+      <a href="/m/points" style="position:relative;">
         <span class="m-pts-worth-tag">价值¥{{ sync.points // 100 }}</span>
         <div class="m-stat-num" id="m-my-points">{{ "{:,}".format(sync.points) }}</div>
         <div class="m-stat-lbl">积分</div>
       </a>
-      <a href="/m/hotels">
+      <a href="/m/coupons">
         <div class="m-stat-num">{{ sync.coupons_count }}</div>
         <div class="m-stat-lbl">优惠券</div>
       </a>
@@ -225,7 +225,7 @@
 <!-- 5-Column Quick Tools Bar (True Ribboned Gift Box & Clipboard Checklist) -->
 <section class="m-sec">
   <div class="m-card m-my-order-bar">
-    <a class="m-my-order-item" href="/my/passengers">
+    <a class="m-my-order-item" href="/m/passengers">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="2.3"></rect>
         <circle cx="8.8" cy="10.8" r="2"></circle>
@@ -235,7 +235,7 @@
       </svg>
       <span>常用信息</span>
     </a>
-    <a class="m-my-order-item" href="/m/trips">
+    <a class="m-my-order-item" href="/m/vouchers">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M5.5 3.5h13v17l-2.6-1.8-2.6 1.8-2.6-1.8-2.6 1.8-2.6-1.8v-15.2z"></path>
         <path d="M9.5 8l2.5 2.8 2.5-2.8"></path>
@@ -244,7 +244,7 @@
       </svg>
       <span>报销凭证</span>
     </a>
-    <a class="m-my-order-item" href="/m/wallet">
+    <a class="m-my-order-item" href="/m/gift-cards">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3.5" y="9" width="17" height="3.6" rx="1"></rect>
         <path d="M5 12.6v6.6a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-6.6"></path>
@@ -254,7 +254,7 @@
       </svg>
       <span>礼品卡</span>
     </a>
-    <a class="m-my-order-item" href="/m/ai-planner">
+    <a class="m-my-order-item" href="/m/checklist">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="5" y="4.5" width="14" height="16" rx="2.2"></rect>
         <path d="M9 4.5V3.8A1.3 1.3 0 0 1 10.3 2.5h3.4A1.3 1.3 0 0 1 15 3.8v.7"></path>
@@ -265,7 +265,7 @@
       </svg>
       <span>出行清单</span>
     </a>
-    <a class="m-my-order-item" href="/m/trips">
+    <a class="m-my-order-item" href="/m/cart">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="9.2" cy="19.5" r="1.4"></circle>
         <circle cx="17.2" cy="19.5" r="1.4"></circle>
@@ -319,7 +319,7 @@
       <strong>旅行足迹</strong>
       <span>用脚步丈量世界</span>
     </a>
-    <a href="/m/my" class="m-my-pastel m-my-pastel--lav">
+    <a href="/m/elder-card" class="m-my-pastel m-my-pastel--lav">
       <img class="m-my-pastel__art" src="/assets/guides/408657dd1ba5c556218094e0.png" alt="" aria-hidden="true">
       <strong>老友亲情卡</strong>
       <span>帮长辈解锁福利</span>

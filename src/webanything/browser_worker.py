@@ -647,7 +647,19 @@ class BrowserWorker:
             len(session.cached_assets) >= MAX_CACHED_ASSETS_PER_SESSION
             or session.cached_asset_bytes >= MAX_CACHED_ASSET_TOTAL_BYTES
         ):
-            is_asset = False
+            # Evict oldest cached entries (preferring non-stylesheets) so long multi-page crawls
+            # never starve later routes of their live Chromium CSS/font/image responses.
+            while session.cached_assets and (
+                len(session.cached_assets) >= int(MAX_CACHED_ASSETS_PER_SESSION * 0.85)
+                or session.cached_asset_bytes >= int(MAX_CACHED_ASSET_TOTAL_BYTES * 0.85)
+            ):
+                evict_key = next(
+                    (k for k, v in session.cached_assets.items() if str(v.get("content_type") or "") != "text/css"),
+                    next(iter(session.cached_assets)),
+                )
+                evicted = session.cached_assets.pop(evict_key, None)
+                if evicted:
+                    session.cached_asset_bytes = max(0, session.cached_asset_bytes - len(evicted.get("bytes") or b""))
         if is_json_xhr and len(session.cached_xhr) >= MAX_CACHED_XHR_PER_SESSION:
             is_json_xhr = False
         if not is_asset and not is_json_xhr:
@@ -1750,6 +1762,16 @@ class BrowserWorker:
                 if record is not None:
                     assets.append(record)
         assets.sort(key=lambda item: item["url"])
+        # Flush persisted non-stylesheet blobs from session RAM so subsequent routes in a multi-page
+        # crawl always capture 100% of their live Chromium CSS, font, and image payloads.
+        for k in [
+            ck
+            for ck, cv in list(session.cached_assets.items())
+            if str(cv.get("content_type") or "") != "text/css"
+        ]:
+            removed = session.cached_assets.pop(k, None)
+            if removed:
+                session.cached_asset_bytes = max(0, session.cached_asset_bytes - len(removed.get("bytes") or b""))
         asset_cache_hits = sum(1 for item in assets if item.get("capture_source") == "browser_cache")
         asset_fallback_fetches = sum(1 for item in assets if item.get("capture_source") == "http_fallback")
         asset_dedup_hits = sum(1 for item in assets if item.get("deduplicated"))

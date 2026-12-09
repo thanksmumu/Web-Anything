@@ -1119,17 +1119,20 @@ def _probe_fake_panels_and_semantics(
 
                 if not path_changed and not modal_text and not added_text:
                     # Dead/no-op control (handled by engine_closure / dead_cta or self-link)
+                    # Skip active sidebar/nav link when already on the matching destination page itself.
                     if item.get("href") and item["href"].split("#")[0] == route:
-                        semantic_mismatches.append(
-                            {
-                                "route": route,
-                                "bucket": b_id,
-                                "label": re.sub(r"\s+", " ", item["raw_text"])[:32],
-                                "after_path": after_path,
-                                "reason": "self_loop_no_subpage",
-                                "observed": f"Self-looped onto {after_path} with zero subpage or panel change",
-                            }
-                        )
+                        already_on_dest = bool(bucket_dest_map[b_id].search(f"{route} {title} {headings}"))
+                        if not already_on_dest:
+                            semantic_mismatches.append(
+                                {
+                                    "route": route,
+                                    "bucket": b_id,
+                                    "label": re.sub(r"\s+", " ", item["raw_text"])[:32],
+                                    "after_path": after_path,
+                                    "reason": "self_loop_no_subpage",
+                                    "observed": f"Self-looped onto {after_path} with zero subpage or panel change",
+                                }
+                            )
                     continue
 
                 auth_hay = f"{after_path} {title} {modal_heading}"

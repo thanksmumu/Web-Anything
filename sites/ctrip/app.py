@@ -212,6 +212,8 @@ from corporate import install as install_corporate
 install_corporate(app, connect)
 from mobile import install as install_mobile
 install_mobile(app, connect)
+from v4_pages import install as install_v4_pages
+install_v4_pages(app, connect)
 
 if __name__ == '__main__':
     app.run(host='127.0.0.1', port=5000, debug=False)

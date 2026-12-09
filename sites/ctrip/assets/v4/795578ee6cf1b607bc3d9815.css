@@ -1,0 +1,15 @@
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.no_data {
+    color: #999;
+    height: 350px;
+    width: 100%;
+}
+
+.loading {
+    height: 350px;
+}

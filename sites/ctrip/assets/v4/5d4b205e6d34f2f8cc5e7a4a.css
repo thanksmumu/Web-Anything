@@ -1,0 +1,152 @@
+.loading-animate {
+    background: url() 50% 50% no-repeat;
+    display: inline-block;
+    height: 100px;
+    margin-top: 50px;
+    vertical-align: middle;
+    width: 100px;
+}
+
+
+.loading-wrapper {
+    background-color: #fff;
+    height: 200px;
+    text-align: center;
+    width: 100%;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 1 }
+}
+
+@-webkit-keyframes fadeIn {
+    0% { opacity: 0 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 1 }
+}
+
+@-moz-keyframes fadeIn {
+    0% { opacity: 0 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 1 }
+}
+
+@-ms-keyframes fadeIn {
+    0% { opacity: 0 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 1 }
+}
+
+@-o-keyframes fadeIn {
+    0% { opacity: 0 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 1 }
+}
+
+@keyframes fadeOut {
+    0% { opacity: 1 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 0 }
+}
+
+@-webkit-keyframes fadeOut {
+    0% { opacity: 1 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 0 }
+}
+
+@-moz-keyframes fadeOut {
+    0% { opacity: 1 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 0 }
+}
+
+@-ms-keyframes fadeOut {
+    0% { opacity: 1 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 0 }
+}
+
+@-o-keyframes fadeOut {
+    0% { opacity: 1 }
+
+    50% { opacity: 0 }
+
+    100% { opacity: 0 }
+}
+
+.anim_fadeIn {
+    -moz-animation-delay: 0s;
+    -moz-animation-duration: .3s;
+    -moz-animation-iteration-count: 1;
+    -moz-animation-name: fadeIn;
+    -moz-animation-timing-function: ease-in-out;
+    -ms-animation-delay: 0s;
+    -ms-animation-duration: .3s;
+    -ms-animation-iteration-count: 1;
+    -ms-animation-name: fadeIn;
+    -ms-animation-timing-function: ease-in-out;
+    -o-animation-delay: 0s;
+    -o-animation-duration: .3s;
+    -o-animation-iteration-count: 1;
+    -o-animation-name: fadeIn;
+    -o-animation-timing-function: ease-in-out;
+    -webkit-animation-delay: 0s;
+    -webkit-animation-duration: .3s;
+    -webkit-animation-iteration-count: 1;
+    -webkit-animation-name: fadeIn;
+    -webkit-animation-timing-function: ease-in-out;
+    animation-delay: 0s;
+    animation-duration: .3s;
+    animation-iteration-count: 1;
+    animation-name: fadeIn;
+    animation-timing-function: ease-in-out
+}
+
+.anim_fadeOut {
+    -moz-animation-delay: 0s;
+    -moz-animation-duration: .3s;
+    -moz-animation-iteration-count: 1;
+    -moz-animation-name: fadeOut;
+    -moz-animation-timing-function: ease-in-out;
+    -ms-animation-delay: 0s;
+    -ms-animation-duration: .3s;
+    -ms-animation-iteration-count: 1;
+    -ms-animation-name: fadeOut;
+    -ms-animation-timing-function: ease-in-out;
+    -o-animation-delay: 0s;
+    -o-animation-duration: .3s;
+    -o-animation-iteration-count: 1;
+    -o-animation-name: fadeOut;
+    -o-animation-timing-function: ease-in-out;
+    -webkit-animation-delay: 0s;
+    -webkit-animation-duration: .3s;
+    -webkit-animation-iteration-count: 1;
+    -webkit-animation-name: fadeOut;
+    -webkit-animation-timing-function: ease-in-out;
+    animation-delay: 0s;
+    animation-duration: .3s;
+    animation-iteration-count: 1;
+    animation-name: fadeOut;
+    animation-timing-function: ease-in-out
+}

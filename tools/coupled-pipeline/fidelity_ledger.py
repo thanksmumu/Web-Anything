@@ -284,7 +284,7 @@ def build_fidelity_ledger(
             registered_rules=static_registered,
             route_map=route_map,
         )
-        local_exists = (local_route in static_registered) or (resolution != "unmapped")
+        local_exists = bool(static_registered) and (local_route in static_registered)
         if local_exists:
             matched_local_routes.add(local_route)
 

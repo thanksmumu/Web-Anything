@@ -1,0 +1,284 @@
+{
+  "schema_version": 1,
+  "site_id": "ctrip",
+  "routes": {
+    "/": "/",
+    "/ct": "/corporate",
+    "/favorite/myfav": "/my/favorites",
+    "/flights/actualtime/search": "/flights/actualtime/search",
+    "/help": "/help",
+    "/home/address/addresslist": "/my/address",
+    "/home/invoice/invoicelist": "/my/invoice",
+    "/home/passenger/passengerlist": "/my/passengers",
+    "/hotels/jiudian": "/hotels/jiudian",
+    "/kefu/index": "/customer-service",
+    "/lat/html/login": "/signin",
+    "/lipin": "/gifts",
+    "/lipin/lipinonline/static/intentional": "/gifts/enterprise",
+    "/messagelist/message/message/messagelist": "/my/messages",
+    "/my/favorite/myfav": "/my/favorites",
+    "/my/home/address/addressList": "/my/address",
+    "/my/home/address/addresslist": "/my/address",
+    "/my/home/invoice/invoiceList": "/my/invoice",
+    "/my/home/invoice/invoicelist": "/my/invoice",
+    "/my/home/passenger/passengerList": "/my/passengers",
+    "/my/home/passenger/passengerlist": "/my/passengers",
+    "/my/myinfo/home": "/my/home",
+    "/my/myorder/all": "/orders",
+    "/myinfo/coupon": "/my/coupons",
+    "/myinfo/home": "/my/home",
+    "/myinfo/invoice": "/my/invoice",
+    "/myinfo/passenger": "/my/passengers",
+    "/myinfo/wallet": "/my/wallet",
+    "/myorder/all": "/orders",
+    "/passport/user/member/fastOrder": "/passport/fast-order",
+    "/passport/user/member/fastorder": "/passport/fast-order",
+    "/secure/webwallet/cash/index": "/my/wallet/cash",
+    "/secure/webwallet/index": "/my/wallet",
+    "/secure/webwallet/safety/index": "/my/wallet/safety",
+    "/sinfo/myinfo/accountcenter/minemileage": "/my/points",
+    "/sinfo/myinfo/accountcenter/userinfoupdate": "/my/profile",
+    "/smarket/promocode/index.html": "/my/coupons",
+    "/vacations/grouptravel": "/vacations/grouptravel",
+    "/vacations/travel/detail/p1029203760": "/vacations/travel/detail/p1029203760",
+    "/vacations/travel/detail/p3566821": "/vacations/travel/detail/p3566821",
+    "/vacations/travel/detail/p48966333": "/vacations/travel/detail/p48966333",
+    "/you/asks": "/you/asks",
+    "/you/dianping": "/you/dianping",
+    "/you/members": "/you/members",
+    "/you/travels": "/you/travels",
+    "/zc": "/gifts",
+    "ct": "/corporate",
+    "flights_actualtime_search": "/flights/actualtime/search",
+    "help": "/help",
+    "home": "/",
+    "hotels_jiudian_2": "/hotels/jiudian",
+    "kefu_index": "/customer-service",
+    "lipin": "/gifts",
+    "lipin_lipinonline_static_intentional": "/gifts/enterprise",
+    "messagelist_message_message_messagelist": "/my/messages",
+    "my_favorite_myfav": "/my/favorites",
+    "my_home_address_addresslist": "/my/address",
+    "my_home_invoice_invoicelist": "/my/invoice",
+    "my_home_passenger_passengerlist": "/my/passengers",
+    "my_myinfo_home": "/my/home",
+    "my_myorder_all": "/orders",
+    "passport_user_member_fastorder": "/passport/fast-order",
+    "secure_webwallet_cash_index": "/my/wallet/cash",
+    "secure_webwallet_index": "/my/wallet",
+    "secure_webwallet_safety_index": "/my/wallet/safety",
+    "sinfo_myinfo_accountcenter_minemileage": "/my/points",
+    "sinfo_myinfo_accountcenter_userinfoupdate": "/my/profile",
+    "smarket_promocode_index_html": "/my/coupons",
+    "vacations_grouptravel_2": "/vacations/grouptravel",
+    "vacations_travel_detail_p1029203760": "/vacations/travel/detail/p1029203760",
+    "vacations_travel_detail_p3566821": "/vacations/travel/detail/p3566821",
+    "vacations_travel_detail_p48966333": "/vacations/travel/detail/p48966333",
+    "you_asks_2": "/you/asks",
+    "you_dianping": "/you/dianping",
+    "you_members_2": "/you/members",
+    "you_travels_2": "/you/travels"
+  },
+  "compiled_v4_pages": {
+    "/corporate": {
+      "local_route": "/corporate",
+      "source_route": "/ct",
+      "source_url": "https://ct.ctrip.com/",
+      "template": "v4/corporate.html",
+      "title": "携程商旅_差旅管理_TMC商旅平台",
+      "bytes": 312298
+    },
+    "/flights/actualtime/search": {
+      "local_route": "/flights/actualtime/search",
+      "source_route": "/flights/actualtime/search",
+      "source_url": "https://flights.ctrip.com/actualtime/search",
+      "template": "v4/flights_actualtime_search.html",
+      "title": "",
+      "bytes": 127079
+    },
+    "/hotels/jiudian": {
+      "local_route": "/hotels/jiudian",
+      "source_route": "/hotels/jiudian",
+      "source_url": "https://hotels.ctrip.com/jiudian/",
+      "template": "v4/hotels_jiudian.html",
+      "title": "携程国内城市酒店宾馆推荐",
+      "bytes": 172390
+    },
+    "/gifts": {
+      "local_route": "/gifts",
+      "source_route": "/lipin",
+      "source_url": "https://lipin.ctrip.com/",
+      "template": "v4/gifts.html",
+      "title": "携程礼品卡,商务馈赠,员工福利,活动奖品,节日送礼",
+      "bytes": 163457
+    },
+    "/gifts/enterprise": {
+      "local_route": "/gifts/enterprise",
+      "source_route": "/lipin/lipinonline/static/intentional",
+      "source_url": "https://lipin.ctrip.com/lipinonline/static/intentional",
+      "template": "v4/gifts_enterprise.html",
+      "title": "携程礼品卡—企业采购",
+      "bytes": 195471
+    },
+    "/my/messages": {
+      "local_route": "/my/messages",
+      "source_route": "/messagelist/message/message/messagelist",
+      "source_url": "https://messagelist.ctrip.com/message/message/messagelist",
+      "template": "v4/my_messages.html",
+      "title": "消息提醒-携程旅行网",
+      "bytes": 91936
+    },
+    "/my/favorites": {
+      "local_route": "/my/favorites",
+      "source_route": "/my/favorite/myfav",
+      "source_url": "https://my.ctrip.com/favorite/myfav",
+      "template": "v4/my_favorites.html",
+      "title": "收藏夹-携程旅行网",
+      "bytes": 91010
+    },
+    "/my/address": {
+      "local_route": "/my/address",
+      "source_route": "/my/home/address/addressList",
+      "source_url": "https://my.ctrip.com/home/address/addressList",
+      "template": "v4/my_address.html",
+      "title": "我的携程-携程旅行网",
+      "bytes": 87870
+    },
+    "/my/invoice": {
+      "local_route": "/my/invoice",
+      "source_route": "/my/home/invoice/invoiceList",
+      "source_url": "https://my.ctrip.com/home/invoice/invoiceList",
+      "template": "v4/my_invoice.html",
+      "title": "我的携程-携程旅行网",
+      "bytes": 87483
+    },
+    "/my/passengers": {
+      "local_route": "/my/passengers",
+      "source_route": "/my/home/passenger/passengerList",
+      "source_url": "https://my.ctrip.com/home/passenger/passengerList",
+      "template": "v4/my_passengers.html",
+      "title": "我的携程-携程旅行网",
+      "bytes": 89389
+    },
+    "/my/home": {
+      "local_route": "/my/home",
+      "source_route": "/my/myinfo/home",
+      "source_url": "https://my.ctrip.com/myinfo/home",
+      "template": "v4/my_home.html",
+      "title": "我的携程-携程旅行网",
+      "bytes": 89590
+    },
+    "/passport/fast-order": {
+      "local_route": "/passport/fast-order",
+      "source_route": "/passport/user/member/fastOrder",
+      "source_url": "https://passport.ctrip.com/user/member/fastOrder",
+      "template": "v4/passport_fast-order.html",
+      "title": "",
+      "bytes": 425776
+    },
+    "/my/wallet/cash": {
+      "local_route": "/my/wallet/cash",
+      "source_route": "/secure/webwallet/cash/index",
+      "source_url": "https://secure.ctrip.com/webwallet/cash/index",
+      "template": "v4/my_wallet_cash.html",
+      "title": "返现账户-携程旅行网",
+      "bytes": 87627
+    },
+    "/my/wallet": {
+      "local_route": "/my/wallet",
+      "source_route": "/secure/webwallet/index",
+      "source_url": "https://secure.ctrip.com/webwallet/index",
+      "template": "v4/my_wallet.html",
+      "title": "我的钱包-携程旅行网",
+      "bytes": 86044
+    },
+    "/my/wallet/safety": {
+      "local_route": "/my/wallet/safety",
+      "source_route": "/secure/webwallet/safety/index",
+      "source_url": "https://secure.ctrip.com/webwallet/safety/index",
+      "template": "v4/my_wallet_safety.html",
+      "title": "安全中心-携程旅行网",
+      "bytes": 88444
+    },
+    "/my/points": {
+      "local_route": "/my/points",
+      "source_route": "/sinfo/myinfo/accountcenter/minemileage",
+      "source_url": "https://sinfo.ctrip.com/myinfo/accountcenter/minemileage",
+      "template": "v4/my_points.html",
+      "title": "我的积分-携程旅行网",
+      "bytes": 103839
+    },
+    "/my/profile": {
+      "local_route": "/my/profile",
+      "source_route": "/sinfo/myinfo/accountcenter/userinfoupdate",
+      "source_url": "https://sinfo.ctrip.com/myinfo/accountcenter/userinfoupdate",
+      "template": "v4/my_profile.html",
+      "title": "我的信息-携程旅行网",
+      "bytes": 105860
+    },
+    "/my/coupons": {
+      "local_route": "/my/coupons",
+      "source_route": "/smarket/promocode/index.html",
+      "source_url": "https://smarket.ctrip.com/promocode/index.html",
+      "template": "v4/my_coupons.html",
+      "title": "优惠券-携程旅行网",
+      "bytes": 95234
+    },
+    "/vacations/grouptravel": {
+      "local_route": "/vacations/grouptravel",
+      "source_route": "/vacations/grouptravel",
+      "source_url": "https://vacations.ctrip.com/grouptravel/",
+      "template": "v4/vacations_grouptravel.html",
+      "title": "团队游线路推荐_跟团游价格_旅游团报价 – 【携程团队游】",
+      "bytes": 228510
+    },
+    "/vacations/travel/detail/p1029203760": {
+      "local_route": "/vacations/travel/detail/p1029203760",
+      "source_route": "/vacations/travel/detail/p1029203760",
+      "source_url": "https://vacations.ctrip.com/travel/detail/p1029203760?city=2&ctm_ref=vactang_scene_40000019",
+      "template": "v4/vacations_travel_detail_p1029203760.html",
+      "title": "黄山风景区3日2晚私家团·『高山赏雾凇』黄山精华全景游 | 玩法任选丨自选酒店丨专属用车丨土著司机·耐心负责",
+      "bytes": 100074
+    },
+    "/vacations/travel/detail/p3566821": {
+      "local_route": "/vacations/travel/detail/p3566821",
+      "source_route": "/vacations/travel/detail/p3566821",
+      "source_url": "https://vacations.ctrip.com/travel/detail/p3566821?city=2&ctm_ref=vactang_scene_40000019",
+      "template": "v4/vacations_travel_detail_p3566821.html",
+      "title": "浙江普陀山风景区2日1晚跟团游·『热卖款』宿海边客栈丨纯玩无购物丨探西天奇石+拜普济古刹+沐法雨梵音+仰南海金身像",
+      "bytes": 99409
+    },
+    "/vacations/travel/detail/p48966333": {
+      "local_route": "/vacations/travel/detail/p48966333",
+      "source_route": "/vacations/travel/detail/p48966333",
+      "source_url": "https://vacations.ctrip.com/travel/detail/p48966333?city=489&ctm_ref=vactang_scene_40000019",
+      "template": "v4/vacations_travel_detail_p48966333.html",
+      "title": "江西望仙谷+景德镇+婺源篁岭景区3日2晚拼小团·『春节早鸟价 9人纯玩小团』沉浸式游玩望仙谷夜景&千年瓷都景德镇&晒秋人家篁岭",
+      "bytes": 99681
+    },
+    "/you/asks": {
+      "local_route": "/you/asks",
+      "source_route": "/you/asks",
+      "source_url": "https://you.ctrip.com/asks",
+      "template": "v4/you_asks.html",
+      "title": "旅游知识问答【携程攻略】",
+      "bytes": 139607
+    },
+    "/you/members": {
+      "local_route": "/you/members",
+      "source_route": "/you/members",
+      "source_url": "https://you.ctrip.com/members/",
+      "template": "v4/you_members.html",
+      "title": "",
+      "bytes": 99244
+    },
+    "/you/travels": {
+      "local_route": "/you/travels",
+      "source_route": "/you/travels",
+      "source_url": "https://you.ctrip.com/travels/",
+      "template": "v4/you_travels.html",
+      "title": "中国旅游游记,中国游记攻略,中国精品/热门/最新游记推荐【携程攻略】",
+      "bytes": 191491
+    }
+  }
+}

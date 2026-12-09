@@ -2174,6 +2174,60 @@ def install(app, connect):
             sync=snap,
         )
 
+    @app.get('/m/favorites')
+    @app.get('/m/history')
+    @app.get('/m/points')
+    @app.get('/m/coupons')
+    @app.get('/m/passengers')
+    @app.get('/m/vouchers')
+    @app.get('/m/gift-cards')
+    @app.get('/m/checklist')
+    @app.get('/m/cart')
+    @app.get('/m/settings')
+    @app.get('/m/profile')
+    @app.get('/m/elder-card')
+    def mobile_my_subpage():
+        sub_kind = request.path.removeprefix('/m/').strip('/')
+        meta_map = {
+            'favorites': ('我的收藏', '我的收藏 - 携程旅行'),
+            'history': ('浏览历史', '浏览历史 - 携程旅行'),
+            'points': ('我的积分', '我的积分 - 携程旅行'),
+            'coupons': ('优惠券', '优惠券 - 携程旅行'),
+            'passengers': ('常用信息', '常用出行人与地址 - 携程旅行'),
+            'vouchers': ('报销凭证', '电子发票与报销凭证 - 携程旅行'),
+            'gift-cards': ('携程礼品卡', '礼品卡 · 任我行 - 携程旅行'),
+            'checklist': ('出行清单', '出行检查清单 - 携程旅行'),
+            'cart': ('购物车', '旅行购物车 - 携程旅行'),
+            'settings': ('设置', '系统设置 - 携程旅行'),
+            'profile': ('个人主页', '我的个人主页 - 携程旅行'),
+            'elder-card': ('老友亲情卡', '老友亲情卡 - 携程旅行'),
+        }
+        heading, title = meta_map[sub_kind]
+        conn = connect()
+        try:
+            snap = _get_sync_snapshot(conn)
+            prof_row = conn.execute('SELECT * FROM user_profile WHERE id = 1').fetchone()
+            profile = dict(prof_row) if prof_row else {'wallet_balance': 260, 'nickname': '尊敬的会员', 'member_level': '黄金贵宾'}
+            favs = [dict(r) for r in conn.execute('SELECT * FROM favorites ORDER BY id DESC LIMIT 12').fetchall()]
+            pax = _load_passengers(conn)
+            hotels = [dict(r) for r in conn.execute('SELECT id, name, city, score, price AS min_price, image FROM hotels LIMIT 6').fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            'mobile_subpage.html',
+            mode=sub_kind,
+            page_title=title,
+            page_heading=heading,
+            back_href='/m/my',
+            active_tab='my',
+            unread_count=snap['unread_count'],
+            sync=snap,
+            profile=profile,
+            favorites=favs,
+            passengers=pax,
+            recent_hotels=hotels,
+        )
+
     # ------------------------------------------------------------------
     # 10. 双端联动同屏工作台 (/dual)
     # ------------------------------------------------------------------
