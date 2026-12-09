@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "source_url": "https://www.ctrip.com/",
+  "records": [
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-level-open-b2.json",
+      "source_sha256": "c0c0ce04f6eb05aaf925d222dd6c55bf7f5e761a9702c18740e0709b9c4506fb",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Exact source public level labels, SVG path data, dropdown underline/arrow, ordered multi-selection, query and result-filter classes. Fixture inventory remains frozen, not copied from private state."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-level-four-b2.json",
+      "source_sha256": "563bbc2ad17480fa70e207fc48e643941148397d6ed852a07bf41c2dabafbf05",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Exact source public level labels, SVG path data, dropdown underline/arrow, ordered multi-selection, query and result-filter classes. Fixture inventory remains frozen, not copied from private state."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-level-four-five-b2.json",
+      "source_sha256": "17e63b70315c0ba8b628c3e077bb66ce8919af9b7cb1ab842b0c0b7b4c92a823",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Exact source public level labels, SVG path data, dropdown underline/arrow, ordered multi-selection, query and result-filter classes. Fixture inventory remains frozen, not copied from private state."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-level-reverse-order-b2.json",
+      "source_sha256": "fd209cbc29e95fc22c5fd2eb26b47cebec8e01debff93d94dcb1f6d0806f4773",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Exact source public level labels, SVG path data, dropdown underline/arrow, ordered multi-selection, query and result-filter classes. Fixture inventory remains frozen, not copied from private state."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-level-results-b2.json",
+      "source_sha256": "8ab55588116e574298fb6f46e77d2a0b46fa5cc78f025b08414c63c44d3e11aa",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Exact source public level labels, SVG path data, dropdown underline/arrow, ordered multi-selection, query and result-filter classes. Fixture inventory remains frozen, not copied from private state."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-level-result-five-b2.json",
+      "source_sha256": "928cb7f719b9dc79038e77a6cf416893b53a799b37c3c52ddec64fc1f9d841ed",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Exact source public level labels, SVG path data, dropdown underline/arrow, ordered multi-selection, query and result-filter classes. Fixture inventory remains frozen, not copied from private state."
+    }
+  ],
+  "reused_official_css": "assets/hotels/9ab2cd3133bf714ae834ddc1.css",
+  "new_external_runtime_dependencies": 0,
+  "unresolved_resources": []
+}

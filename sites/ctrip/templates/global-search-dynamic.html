@@ -1,0 +1,29 @@
+<div class="cui_search_list" id="_allSearchResult" style="display:none">
+  {% if matched_history %}
+  <div class="search_list_history" id="_search_history_upper" style="display:block;">
+    <a keyword="{{ matched_history.keyword }}" dis="{{ matched_history.district }}" href="{{ matched_history.href }}">
+      <span class="first_item"><i class="ico_history"></i><strong>{{ matched_history.keyword }}</strong>,<span>{{ matched_history.district }}</span></span>
+    </a>
+  </div>
+  {% endif %}
+  {% for item in primary_links %}
+  <a word="{{ item.word }}" district="{{ item.district }}" type="{{ item.type }}" href="{{ item.href }}">
+    <i class="{{ item.icon }}"></i><strong>{{ item.title }}</strong><span>  {{ item.subtitle }}</span>
+  </a>
+  {% endfor %}
+  {% for hotel in matched_hotels %}
+  <a class="search_list_hotel" style="position: relative;display: block;text-decoration: none;height: auto;padding: 6px 10px 6px 34px;color: #333;cursor: pointer;" title="{{ hotel.name }} , {{ hotel.city }}-{{ hotel.district }}" word="{{ hotel.name }}" type="hotel" district="{{ hotel.city }}-{{ hotel.district }}" href="/hotels/{{ hotel.id }}">
+    <i class="ico_hotel"></i>
+    <p style="margin: 0;width: 225px;overflow: hidden;text-overflow: ellipsis;white-space: nowrap;">
+      <span style="color:#0086F6">{{ hotel.name }}</span><span style="color: #999999"> {{ hotel.city }}-{{ hotel.district }}</span>
+    </p>
+    <span class="search_hotel_price">¥{{ hotel.price }}起</span>
+  </a>
+  {% endfor %}
+  {% for item in secondary_links %}
+  <a word="{{ item.word }}" district="{{ item.district }}" type="{{ item.type }}" href="{{ item.href }}">
+    <i class="{{ item.icon }}"></i><strong>{{ item.title }}</strong><span>  {{ item.subtitle }}</span>
+  </a>
+  {% endfor %}
+  <a class="search_close" href="#close">×</a>
+</div>

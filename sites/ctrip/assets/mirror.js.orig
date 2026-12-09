@@ -1,0 +1,895 @@
+'use strict';
+window.addEventListener('error', event => console.error(event.message));
+window.addEventListener('unhandledrejection', event => console.error(String(event.reason)));
+window.addEventListener('keydown', event => {
+  if (event.altKey && event.key === 'ArrowLeft') { event.preventDefault(); history.back(); }
+  if (event.altKey && event.key === 'ArrowRight') { event.preventDefault(); history.forward(); }
+});
+const query = new URLSearchParams(location.search);
+const all = (selector, root = document) => [...root.querySelectorAll(selector)];
+const one = (selector, root = document) => root.querySelector(selector);
+const cities = ['上海','北京','杭州','南京','广州','天津','武汉','西安','郑州','成都','深圳','苏州','济南','无锡','常州','合肥','大连','长春','贵阳','重庆','青岛','长沙','厦门','昆明','三亚','福州'];
+
+function dialog(title, message) {
+  let panel = one('#mirror-dialog');
+  if (!panel) {
+    panel = document.createElement('dialog');
+    panel.id = 'mirror-dialog';
+    panel.className = 'mirror-dialog';
+    panel.innerHTML = '<h2></h2><p></p><button type="button">关闭</button>';
+    panel.querySelector('button').addEventListener('click', () => panel.close());
+    document.body.append(panel);
+  }
+  panel.querySelector('h2').textContent = title;
+  panel.querySelector('p').textContent = message;
+  panel.showModal();
+}
+
+function action(element, id, handler) {
+  if (!element) return;
+  element.id = id;
+  if (!['A','BUTTON','INPUT','SELECT'].includes(element.tagName) || (element.tagName === 'A' && !element.hasAttribute('href'))) {
+    element.setAttribute('role', 'button');
+    element.tabIndex = 0;
+    element.addEventListener('keydown', event => {
+      if (event.target === element && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        element.click();
+      }
+    });
+  }
+  element.addEventListener('click', handler);
+}
+
+function installAccountOrderMenu(button) {
+  const wrapper = button.parentElement;
+  let menu = null;
+  let opened = false;
+  const display = visible => {
+    opened = visible;
+    button.setAttribute('aria-expanded', String(visible));
+    if (menu) menu.style.display = visible ? '' : 'none';
+    const arrow = one('.tl_icon_dropdown_lExig', wrapper);
+    if (arrow) {
+      arrow.classList.toggle('pc_home-dropup', visible);
+      arrow.classList.toggle('pc_home-dropdown', !visible);
+    }
+  };
+  button.setAttribute('aria-controls', 'account-order-menu');
+  button.setAttribute('aria-expanded', 'false');
+  wrapper.addEventListener('mouseenter', () => display(true));
+  wrapper.addEventListener('mouseleave', () => {
+    if (!wrapper.contains(document.activeElement)) display(false);
+  });
+  button.addEventListener('click', () => display(true));
+  button.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      display(true);
+      if (menu) one('a', menu).focus();
+    }
+  });
+  wrapper.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      display(false);
+      button.focus();
+    }
+  });
+  wrapper.addEventListener('focusout', event => {
+    if (!wrapper.contains(event.relatedTarget)) display(false);
+  });
+  document.addEventListener('click', event => {
+    if (!wrapper.contains(event.target)) display(false);
+  });
+  fetch('/api/account/order-menu').then(response => {
+    if (!response.ok) throw new Error('Order menu could not load');
+    return response.text();
+  }).then(markup => {
+    wrapper.insertAdjacentHTML('beforeend', markup);
+    menu = one('#account-order-menu', wrapper);
+    display(opened);
+  });
+}
+
+function installCustomerServiceMenu(button) {
+  button.id = 'header-customer-service';
+  button.setAttribute('aria-controls', 'customer-service-menu');
+  button.setAttribute('aria-expanded', 'false');
+  const wrapper = button.parentElement;
+  let menu;
+  let opened = false;
+  const display = visible => {
+    opened = visible;
+    button.setAttribute('aria-expanded', String(visible));
+    if (menu) menu.hidden = !visible;
+  };
+  button.addEventListener('click', () => display(true));
+  wrapper.addEventListener('mouseenter', () => display(true));
+  wrapper.addEventListener('mouseleave', () => {
+    if (!wrapper.contains(document.activeElement)) display(false);
+  });
+  button.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      display(true);
+      menu?.querySelector('a')?.focus();
+    }
+  });
+  wrapper.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { display(false); button.focus(); }
+  });
+  wrapper.addEventListener('focusout', event => {
+    if (!wrapper.contains(event.relatedTarget)) display(false);
+  });
+  document.addEventListener('click', event => {
+    if (!wrapper.contains(event.target)) display(false);
+  });
+  fetch('/api/customer-service/menu').then(response => {
+    if (!response.ok) throw new Error('Customer service menu could not load');
+    return response.text();
+  }).then(markup => {
+    wrapper.insertAdjacentHTML('beforeend', markup);
+    menu = wrapper.querySelector('#customer-service-menu');
+    display(opened);
+  });
+}
+
+function installNavigation() {
+  all('button[aria-label*="打开菜单"]').forEach(button => {
+    const label = button.textContent.trim().replace(/NEW/g, '').trim();
+    const wrap = button.parentElement;
+    const menu = one('[class*="lsn_son_nav_wrap"]', wrap);
+    if (label === '火车票' || label === '机票') {
+      button.id = label === '火车票' ? 'nav-trains' : 'nav-flights';
+      const active = (document.body.dataset.capture === 'train-home' && label === '火车票') || (['workflow','flight-home'].includes(document.body.dataset.capture) && location.pathname.startsWith('/flights') && label === '机票');
+      if (document.body.dataset.capture === 'workflow' && location.pathname.startsWith('/flights')) wrap.classList.toggle('lsn_first_nav_active_v6VGn', label === '机票');
+      if (menu) menu.style.display = active ? 'block' : 'none';
+      button.setAttribute('aria-expanded', String(active));
+      button.addEventListener('click', () => {
+        if (!menu) return;
+        const expanded = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(expanded));
+        menu.style.display = expanded ? 'block' : 'none';
+        menu.classList.toggle('mirror-open', expanded);
+      });
+    } else if (label === 'AI行程助手') {
+      button.id = 'nav-ai-planner';
+      button.addEventListener('click', () => { location.href = '/ai-planner'; });
+    } else if (label === '门票·活动') {
+      button.id = 'nav-attractions';
+      button.addEventListener('click', () => { location.href = '/attractions'; });
+    } else if (label === '用车') {
+      button.id = 'nav-cars';
+      button.addEventListener('click', () => { location.href = '/cars/rental'; });
+    } else if (label === '汽车·船票') {
+      button.id = 'nav-transport';
+      button.addEventListener('click', () => { location.href = '/buses'; });
+    } else if (label === '旅游') {
+      button.id = 'nav-vacations';
+      button.addEventListener('click', () => { location.href = '/vacations'; });
+    } else if (label === '携程金融') {
+      button.id = 'nav-finance';
+      button.addEventListener('click', () => { location.href = '/finance'; });
+    } else if (label === '礼品卡') {
+      button.id = 'nav-gifts';
+      button.addEventListener('click', () => {
+        if (!menu) return;
+        const expanded = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(expanded));
+        menu.style.display = expanded ? 'block' : 'none';
+        menu.classList.toggle('mirror-open', expanded);
+      });
+    } else if (label === '酒店') {
+      button.id = 'nav-hotels';
+      button.addEventListener('click', () => {
+        if (!menu || !menu.children.length) return;
+        const expanded = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(expanded));
+        menu.style.display = expanded ? 'block' : 'none';
+        menu.classList.toggle('mirror-open', expanded);
+      });
+    } else {
+      button.addEventListener('click', () => {
+        if (menu && menu.children.length) {
+          menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+          menu.classList.toggle('mirror-open', menu.style.display === 'block');
+        } else dialog(label, '此栏目属于本次火车票与机票训练任务之外的携程服务，未宣称重建。');
+      });
+    }
+  });
+  all('a').forEach(link => {
+    const title = link.textContent.trim();
+    const carRoutes = {'国内租车': ['/cars/rental', 'nav-car-rental'], '接送机站': ['/cars/transfers', 'nav-car-transfers'], '按天包车': ['/cars/charter', 'nav-car-charter']};
+    if (carRoutes[title]) {
+      [link.href, link.id] = carRoutes[title];
+      link.removeAttribute('target');
+      delete link.dataset.outOfScope;
+    }
+    if (title === '汽车票' || title === '船票') {
+      link.href = title === '汽车票' ? '/buses' : '/ferries';
+      link.id = title === '汽车票' ? 'nav-buses' : 'nav-ferries';
+      delete link.dataset.outOfScope;
+    }
+    if (title === '旅游首页') {
+      link.href = '/vacations';
+      link.id = 'nav-vacation-home';
+      delete link.dataset.outOfScope;
+    }
+    if (title === '国内火车票') link.id = 'nav-domestic-trains';
+    if (title === '礼品卡首页') { link.href = '/gifts'; link.id = 'nav-gift-home'; }
+    if (title === '国内/国际/中国港澳台') link.id = 'nav-domestic-flights';
+    if (title === '携程旅行网') link.id = 'brand-home';
+    if (link.dataset.outOfScope && !link.closest('#flight-search .oneway')) link.addEventListener('click', () => dialog(title || '服务说明', '此官方栏目不在本次本地运输票务训练任务内；不会跳转到外部站点。'));
+    if (['航班动态','值机选座','报销凭证','机场攻略','定制包机','特价机票','国际/中国港澳台'].includes(title)) {
+      link.removeAttribute('href');
+      link.tabIndex = 0;
+      link.addEventListener('click', () => dialog(title, '该附属服务未在本次可安全观察的搜索与模拟订票范围内，不会连接真实账户或外部站点。'));
+    }
+    if (title === '退票改签') link.href = '/orders';
+  });
+  all('#topLayer button').forEach(button => {
+    const label = (button.getAttribute('aria-label') || button.textContent).trim();
+    if (label === '登录' || label === '注册') {
+      button.id = label === '登录' ? 'header-signin' : 'header-register';
+      button.addEventListener('click', () => location.assign('/signin'));
+    } else if (label === '我的订单') {
+      button.id = 'header-orders';
+      if (document.body.dataset.capture === 'workflow') button.addEventListener('click', () => location.assign('/orders'));
+      else installAccountOrderMenu(button);
+    } else if (label.includes('客服')) installCustomerServiceMenu(button);
+    else if (label.includes('无障碍') || label === '关怀版') button.addEventListener('click', () => {
+      document.body.classList.toggle('mirror-large');
+      dialog('辅助阅读', '所有本地订票控件均可使用 Tab 和 Enter。橙色轮廓表示当前键盘焦点。');
+    });
+    else button.addEventListener('click', () => dialog('携程 App', '本地模拟不打开外部应用；可以在网页内完成虚构订票与退票。'));
+  });
+  const globalSearch = one('#allSearchKeyword') || one('#_allSearchKeyword');
+  const searchButton = one('#search_button_global');
+  if (globalSearch && searchButton) {
+    searchButton.href = '/guides/shanghai';
+    let searchVersion = 0;
+    const hideSuggestions = () => { searchVersion++; const popup = one('#_allSearchResult'); if (popup) popup.style.display = 'none'; };
+    const rememberSearch = () => fetch('/api/global-search/history', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({keyword: '上海'})});
+    const showSuggestions = async () => {
+      hideSuggestions();
+      const version = ++searchVersion;
+      const keyword = globalSearch.value.trim();
+      if (keyword && !['上海', 'NO_MATCH_987654321'].includes(keyword)) return;
+      const response = await fetch('/api/global-search/suggestions?keyword=' + encodeURIComponent(keyword));
+      const content = await response.text();
+      if (version !== searchVersion || !content) return;
+      one('#_allSearchResult')?.remove();
+      globalSearch.insertAdjacentHTML('beforebegin', content);
+      const popup = one('#_allSearchResult');
+      popup.style.display = 'block';
+      all('[type="district"], #_search_history_upper a, .history_link[keyword="上海"]', popup).forEach(link => {
+        link.href = '/guides/shanghai';
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.addEventListener('click', () => {
+          globalSearch.value = '上海';
+          rememberSearch();
+          hideSuggestions();
+        });
+      });
+      all('.history_link:not([keyword])', popup).forEach(link => {
+        link.id = 'global-search-clear-history';
+        link.setAttribute('role', 'button');
+        link.tabIndex = 0;
+        const clear = async () => {
+          await fetch('/api/global-search/history', {method: 'DELETE'});
+          hideSuggestions();
+        };
+        link.addEventListener('click', clear);
+        link.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); clear(); } });
+      });
+      all('[type="hotellist"]', popup).forEach(link => { link.href = '/hotels'; });
+      all('[data-global-search-no-match]', popup).forEach(link => {
+        link.addEventListener('mouseenter', () => link.classList.add('hover'));
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          hideSuggestions();
+        });
+      });
+      one('.search_close', popup)?.addEventListener('click', hideSuggestions);
+    };
+    const search = async event => {
+      if (event) event.preventDefault();
+      if (globalSearch.value.trim() === '上海') { await rememberSearch(); location.assign('/guides/shanghai'); }
+      else if (globalSearch.value.includes('机票')) location.assign('/flights');
+      else if (globalSearch.value.includes('火车')) location.assign('/trains');
+    };
+    searchButton.addEventListener('click', search);
+    globalSearch.addEventListener('input', showSuggestions);
+    globalSearch.addEventListener('focus', showSuggestions);
+    globalSearch.addEventListener('keydown', event => {
+      if (event.key === 'Enter') search(event);
+      if (event.key === 'Escape') hideSuggestions();
+    });
+    globalSearch.closest('form')?.addEventListener('submit', search);
+    document.addEventListener('click', event => { if (!globalSearch.parentElement.contains(event.target)) hideSuggestions(); });
+  }
+}
+
+function cityField(input) {
+  input.setAttribute('list', 'cities');
+  input.addEventListener('focus', () => {
+    one('.mirror-city-list')?.remove();
+    const list = document.createElement('div');
+    list.className = 'mirror-city-list';
+    list.setAttribute('aria-label', '热门城市');
+    cities.slice(0, 12).forEach(city => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = city;
+      button.addEventListener('click', () => { input.value = city; list.remove(); input.focus(); one('.mirror-city-list')?.remove(); });
+      list.append(button);
+    });
+    input.parentElement.append(list);
+    input.addEventListener('keydown', event => { if (event.key === 'Escape' || event.key === 'Tab') list.remove(); }, {once: true});
+    input.addEventListener('blur', () => setTimeout(() => list.remove(), 180), {once: true});
+  });
+}
+
+function trainSearch() {
+  const origin = one('#label-departStation');
+  const destination = one('#label-arriveStation');
+  const date = one('#label-departDate');
+  if (!origin || !destination || !date) return;
+  const resultsPage = document.body.dataset.capture === 'train-results';
+  origin.value = query.get('origin') || '';
+  destination.value = query.get('destination') || '';
+  origin.name = 'origin';
+  destination.name = 'destination';
+  origin.required = destination.required = true;
+  cityField(origin);
+  cityField(destination);
+  date.type = 'date';
+  date.classList.add('mirror-date');
+  date.classList.remove('assist-ib-dom');
+  date.min = '2026-11-04';
+  date.value = query.get('date') || (resultsPage ? '2026-11-05' : '2026-11-04');
+  date.name = 'date';
+  const returning = one('#label-returnDate');
+  returning.type = 'date';
+  returning.classList.add('mirror-date');
+  returning.classList.remove('assist-ib-dom');
+  returning.value = query.get('return_date') || '2026-11-06';
+  returning.min = date.min;
+  let trip = query.get('trip') || 'oneway';
+  const extra = document.createElement('div');
+  extra.className = 'mirror-extra';
+  extra.innerHTML = '<label>乘客类型 <select id="train-passenger-type"><option value="adult">成人</option><option value="child">儿童</option></select></label><span id="train-search-error" class="mirror-search-error" role="alert"></span>';
+  const searchBox = one('.index-search') || one('.train-search') || date.closest('.search-box-width-class') || date.parentElement.parentElement;
+  if (resultsPage) extra.classList.add('mirror-result-extra');
+  searchBox.append(extra);
+  const passengerType = one('#train-passenger-type');
+  passengerType.value = query.get('passenger_type') || 'adult';
+  function mode(value) {
+    trip = value;
+    returning.parentElement.style.display = value === 'round' ? 'block' : 'none';
+    all('.train-search-hd button').forEach(button => button.setAttribute('aria-pressed', String((button.textContent.trim() === '往返' && value === 'round') || (button.textContent.trim() === '单程' && value === 'oneway') || (button.textContent.trim() === '中转' && value === 'transfer'))));
+    const add = one('.add-fan');
+    if (add) add.style.display = value === 'round' ? 'none' : '';
+  }
+  all('.train-search-hd button').forEach(button => {
+    const label = button.textContent.trim();
+    if (['单程','往返','中转'].includes(label)) {
+      const value = label === '单程' ? 'oneway' : label === '往返' ? 'round' : 'transfer';
+      action(button, 'train-trip-' + value, () => mode(value));
+    }
+  });
+  action(one('.add-fan'), 'train-add-return', () => mode('round'));
+  action(one('.cancel-return-btn'), 'train-cancel-return', () => mode('oneway'));
+  action(one('.icon-chage'), 'train-swap', () => { const previous = origin.value; origin.value = destination.value; destination.value = previous; });
+  action(one('.order-link'), 'train-orders', () => location.assign('/orders'));
+  const button = all('button').find(element => element.textContent.trim() === '搜索');
+  const error = one('#train-search-error');
+  function submit(event) {
+    event?.preventDefault();
+    if (!origin.value || !destination.value) { error.textContent = '请输入出发城市和到达城市'; (!origin.value ? origin : destination).focus(); return; }
+    if (origin.value === destination.value) { error.textContent = '出发城市和到达城市不能相同'; destination.focus(); return; }
+    if (![...cities,'空城','无结果','错误','故障'].includes(origin.value) || ![...cities,'空城','无结果','错误','故障'].includes(destination.value)) { error.textContent = '请输入有效城市'; return; }
+    if (!date.value || date.value < date.min || (trip === 'round' && returning.value < date.value)) { error.textContent = '请选择有效出发 / 返回日期，不能早于今天'; date.focus(); return; }
+    const parameters = new URLSearchParams({origin:origin.value,destination:destination.value,date:date.value,trip,passenger_type:passengerType.value});
+    if (trip === 'round') parameters.set('return_date', returning.value);
+    if (one('#train-fast')?.getAttribute('aria-checked') === 'true') parameters.set('fast', 'true');
+    history.replaceState(null,'',location.pathname+'?'+parameters);
+    button.textContent = '查询中…';
+    button.setAttribute('aria-busy','true');
+    setTimeout(() => location.assign('/trains/results?' + parameters), 250);
+  }
+  action(button, 'train-submit', submit);
+  all('form.from,form.to').forEach(form => form.addEventListener('submit', submit));
+  [origin,destination,date,returning].forEach(input => input.addEventListener('keydown', event => { if (event.key === 'Enter') submit(event); }));
+  const fast = all('label,span,div,strong').find(element => element.textContent.trim() === '只搜高铁动车' && element.children.length === 0);
+  action(fast?.parentElement, 'train-fast', event => {
+    const target = event.currentTarget;
+    const checked = target.getAttribute('aria-checked') !== 'true';
+    target.setAttribute('aria-checked', String(checked));
+    target.classList.toggle('mirror-filter-active', checked);
+  });
+  if (fast?.parentElement) { fast.parentElement.setAttribute('role','checkbox'); fast.parentElement.setAttribute('aria-checked',query.get('fast') === 'true' ? 'true' : 'false'); }
+  mode(trip);
+  all('.index-show-city li').forEach(element => action(element, 'popular-' + element.textContent.trim(), () => {
+    origin.value = element.textContent.trim();
+    all('.index-show-city li').forEach(city => city.classList.toggle('cur', city === element));
+    all('.hotline-list a').forEach(link => {
+      link.textContent = link.textContent.replace(/^.+到/, origin.value + '到');
+      const parameters = new URLSearchParams(link.search);
+      parameters.set('origin', origin.value);
+      link.href = '/trains/results?' + parameters;
+    });
+  }));
+}
+
+async function trainResults() {
+  if (document.body.dataset.capture !== 'train-results') return;
+  const fixtures = await fetch('/api/services/trains').then(response => response.json());
+  const rows = all('.list-item[id^="trainlistitem"]');
+  const parent = rows[0].parentElement;
+  all('.list-open', parent).forEach(panel => panel.hidden = true);
+  all('.transfer-box .btn-login').forEach((button,index) => action(button,'transfer-authorization-' + index,()=>location.assign('/signin')));
+  const state = new URLSearchParams(location.search);
+  rows.forEach((row, index) => {
+    const item = fixtures[index];
+    if (!item) { row.remove(); return; }
+    row.dataset.service = item.service;
+    row.dataset.price = item.price;
+    row.dataset.time = item.departure;
+    row.dataset.duration = item.duration;
+    row.dataset.available = String(item.available);
+    row.dataset.arrival = item.arrival;
+    row.dataset.originStation = item.origin_station;
+    row.dataset.destinationStation = item.destination_station;
+    one('.from .station', row).textContent = query.get('origin') === '上海' ? item.origin_station : query.get('origin');
+    one('.to .station', row).textContent = query.get('destination') === '北京' ? item.destination_station : query.get('destination');
+    one('.login-desc', row).textContent = item.available ? '¥' + item.price + ' 起' : '售罄';
+    const button = one('.btn-login', row);
+    button.textContent = item.available ? '选择' : '售罄';
+    button.id = 'choose-' + item.service;
+    button.disabled = !item.available;
+    if (item.available) button.addEventListener('click', () => {
+      const parameters = new URLSearchParams(location.search);
+      parameters.set('kind','trains');
+      parameters.set('o',query.get('origin'));
+      parameters.set('d',query.get('destination'));
+      parameters.set('service',item.service);
+      location.assign('/select?' + parameters);
+    });
+  });
+  const empty = document.createElement('p');
+  empty.className = 'mirror-empty';
+  empty.id = 'train-empty-filter';
+  empty.textContent = '暂无符合筛选条件的车次';
+  parent.insertBefore(empty, rows[0]);
+  function apply(push = true) {
+    const type = state.get('type') || '';
+    const start = Number(state.get('period') || -1);
+    const available = state.get('available') === 'true';
+    const arriving = Number(state.get('arrival_period') || -1);
+    let count = 0;
+    rows.forEach(row => {
+      const hour = Number(row.dataset.time.split(':')[0]);
+      const arrivalHour = Number(row.dataset.arrival.split(':')[0]);
+      const selectedSeat = state.get('seat_filter') || '';
+      const highspeed = /^[GCD]/.test(row.dataset.service);
+      row.hidden = (available && row.dataset.available !== 'true') || (type && !type.includes(row.dataset.service[0])) || (state.get('fast') === 'true' && !highspeed) || (start >= 0 && (hour < start || hour >= start + 6)) || (arriving >= 0 && (arrivalHour < arriving || arrivalHour >= arriving + 6)) || (state.get('origin_station') && state.get('origin_station') !== row.dataset.originStation) || (state.get('destination_station') && state.get('destination_station') !== row.dataset.destinationStation) || (selectedSeat && (highspeed ? !['二等座','一等座','商务座','无座'].includes(selectedSeat) : ['二等座','一等座','商务座','优选一等座'].includes(selectedSeat)));
+      if (!row.hidden) count++;
+    });
+    const key = state.get('sort') || 'time';
+    rows.sort((left, right) => key === 'time' ? left.dataset.time.localeCompare(right.dataset.time) : Number(left.dataset[key]) - Number(right.dataset[key])).forEach(row => parent.insertBefore(row, empty));
+    empty.hidden = count > 0;
+    if (push) history.pushState(null,'','?' + state);
+  }
+  all('.sort-left li').forEach((element,index) => action(element,'train-sort-' + ['time','duration','price'][index], () => { state.set('sort',['time','duration','price'][index]); all('.sort-left li').forEach(item => item.classList.toggle('cur',item===element)); apply(); }));
+  all('.filter-list .select-type li').forEach((element,index) => {
+    const label = (one('strong', element)?.textContent || element.textContent).trim();
+    let key = '';
+    let value = '';
+    if (label === '仅显示有票车次') { key = 'available'; value = 'true'; }
+    else if (label === '高铁(G/C)') { key = 'type'; value = 'GC'; }
+    else if (label === '动车(D)') { key = 'type'; value = 'D'; }
+    else if (label === '普通(Z/T/K)') { key = 'type'; value = 'ZTK'; }
+    else if (label === '其他(L/Y)') { key = 'type'; value = 'LY'; }
+    if (!key) {
+      const section = element.closest('.screen-right-bd');
+      const heading = one('h4', section)?.textContent.trim();
+      if (heading === '坐席') { key = 'seat_filter'; value = label; }
+      if (heading === '出发车站') { key = 'origin_station'; value = label; }
+      if (heading === '到达车站') { key = 'destination_station'; value = label; }
+    }
+    if (!key) return;
+    action(element,'train-filter-' + (key === 'available' ? 'available' : value), () => {
+      if (key === 'type') {
+        const values = (state.get(key) || '').split(',').filter(Boolean);
+        const next = values.includes(value) ? values.filter(item=>item!==value) : [...values,value];
+        if(next.length) state.set(key,next.join(',')); else state.delete(key);
+      } else if (state.get(key) === value) state.delete(key); else state.set(key,value);
+      element.setAttribute('aria-checked', String(state.get(key) === value));
+      element.classList.toggle('mirror-filter-active', state.get(key) === value);
+      apply();
+    });
+    element.setAttribute('role','checkbox');
+    element.setAttribute('aria-checked',String(state.get(key)===value));
+  });
+  const periods = all('.filter-list li').filter(element => /00:00|06:00|12:00|18:00/.test(element.textContent) && !one('li',element));
+  periods.slice(0,8).forEach((element,index) => action(element, 'train-period-' + index, () => {
+    const key = index < 4 ? 'period' : 'arrival_period';
+    const value = String((index%4)*6);
+    if(state.get(key) === value) state.delete(key); else state.set(key,value);
+    element.classList.toggle('mirror-filter-active',state.get(key) === value);
+    apply();
+  }));
+  all('.screen-right .reset').forEach((element,index) => action(element,'train-filter-reset-' + index, () => {
+    ['available','type','period','arrival_period','origin_station','destination_station','seat_filter','fast'].forEach(key => state.delete(key));
+    all('.mirror-filter-active').forEach(item=>item.classList.remove('mirror-filter-active'));
+    all('[aria-checked=true]', one('.screen-right')).forEach(item=>item.setAttribute('aria-checked','false'));
+    apply();
+  }));
+  const expand = all('.screen-right *').find(element => element.textContent.trim() === '展开' && element.children.length <= 1);
+  if (expand) {
+    one('.filter-list').classList.add('mirror-filter-collapsed');
+  }
+  action(expand, 'train-filter-expand', () => {
+    const opened = expand.getAttribute('aria-expanded') !== 'true';
+    expand.setAttribute('aria-expanded',String(opened));
+    expand.textContent = opened ? '收起' : '展开';
+    one('.filter-list').classList.toggle('mirror-filter-collapsed',!opened);
+    one('.filter-list').classList.toggle('mirror-filter-expanded',opened);
+    all('.filter-list .screen-right-bd').slice(3).forEach(element => element.style.display = opened ? 'block' : 'none');
+  });
+  const dateItems = all('.date-list li');
+  const firstDate = Date.parse('2026-11-04T00:00:00Z');
+  const dayMilliseconds = 86400000;
+  let dateOffset = 0;
+  const previousDates = one('.list-date-select .forward');
+  const nextDates = one('.list-date-select .next');
+  function renderDateStrip() {
+    dateItems.forEach((element,index) => {
+      const date = new Date(firstDate + (dateOffset + index) * dayMilliseconds);
+      const value = date.toISOString().slice(0,10);
+      element.dataset.date = value;
+      one('.date',element).textContent = value.slice(5);
+      one('.week',element).textContent = dateOffset + index === 0 ? '今天' : dateOffset + index === 1 ? '明天' : '周' + '日一二三四五六'[date.getUTCDay()];
+      element.classList.toggle('cur',value === (state.get('date') || '2026-11-05'));
+      const link = one('a',element);
+      if (link) {
+        const parameters = new URLSearchParams(state);
+        parameters.set('date',value);
+        link.href = '?' + parameters;
+        link.setAttribute('aria-label',value + '出发');
+      }
+    });
+    previousDates.classList.toggle('disabled',dateOffset === 0);
+    previousDates.setAttribute('aria-disabled',String(dateOffset === 0));
+    previousDates.tabIndex = dateOffset === 0 ? -1 : 0;
+  }
+  dateItems.forEach((element,index) => action(element,'train-day-' + index, event => {
+    event.preventDefault();
+    state.set('date',element.dataset.date);
+    location.assign('?' + state);
+  }));
+  action(previousDates,'train-date-previous',() => { dateOffset = Math.max(0,dateOffset - dateItems.length); renderDateStrip(); });
+  action(nextDates,'train-date-next',() => { dateOffset += dateItems.length; renderDateStrip(); });
+  renderDateStrip();
+  const summary = all('span').find(element=>element.textContent.trim().startsWith('单程 2026-11-05'));
+  if(summary) summary.textContent = (query.get('trip') === 'round' ? '往返 ' : query.get('trip') === 'transfer' ? '中转 ' : '单程 ') + query.get('date') + ' (共53车次)';
+  window.addEventListener('popstate', () => { [...state.keys()].forEach(key=>state.delete(key)); new URLSearchParams(location.search).forEach((value,key)=>state.set(key,value)); apply(false); });
+  apply(false);
+}
+
+function flightControls() {
+  const form = one('#flight-search');
+  if (form && document.body.dataset.capture !== 'flight-home') {
+    all('input[name=trip]',form).forEach(input=>input.checked=input.value===(query.get('trip')||'oneway'));
+    all('input[name],select[name]',form).forEach(input=>{ if(query.has(input.name)&&input.type!=='radio') input.value=query.get(input.name); });
+    const returning = one('.return-field');
+    const mode = () => { returning.hidden = one('input[name=trip]:checked',form).value !== 'round'; one('#flight-return').required = !returning.hidden; };
+    all('input[name=trip]',form).forEach(input=>input.addEventListener('change',mode));
+    mode();
+    cityField(one('#flight-origin')); cityField(one('#flight-destination'));
+    form.addEventListener('submit',event=>{
+      const origin=one('#flight-origin').value; const destination=one('#flight-destination').value;
+      const date=one('#flight-date').value; const returning=one('#flight-return').value;
+      if(origin===destination || ![...cities,'空城','故障','错误','无结果'].includes(origin) || ![...cities,'空城','故障','错误','无结果'].includes(destination) || (!one('.return-field').hidden&&returning<date)) {
+        event.preventDefault(); one('#search-validation').textContent='请输入不同且有效的城市，返回日期不能早于出发日期';
+      } else { one('#flight-submit').textContent='查询中…'; form.setAttribute('aria-busy','true'); }
+    });
+  }
+  if (!one('#flight-items')) return;
+  const state = new URLSearchParams(location.search);
+  const available=one('#flight-available'); const carrier=one('#flight-carrier');
+  function apply(push=true) {
+    available.checked=state.get('available')==='true';carrier.value=state.get('carrier')||'';
+    const rows=all('.flight-result');
+    rows.forEach(row=>row.hidden=(available.checked&&row.dataset.available!=='true')||(carrier.value&&row.dataset.carrier!==carrier.value));
+    rows.sort((left,right)=>state.get('sort')==='price'?Number(left.dataset.price)-Number(right.dataset.price):left.dataset.time.localeCompare(right.dataset.time)).forEach(row=>one('#flight-items').append(row));
+    one('#flight-empty').hidden=rows.some(row=>!row.hidden);
+    if(push)history.pushState(null,'','?'+state);
+  }
+  available.addEventListener('change',()=>{state.set('available',String(available.checked));apply();});
+  carrier.addEventListener('change',()=>{state.set('carrier',carrier.value);apply();});
+  one('#flight-sort-price').addEventListener('click',()=>{state.set('sort','price');apply();});
+  one('#flight-sort-time').addEventListener('click',()=>{state.set('sort','time');apply();});
+  one('#flight-filter-reset').addEventListener('click',()=>{['available','carrier','sort'].forEach(key=>state.delete(key));apply();});
+  window.addEventListener('popstate',()=>{[...state.keys()].forEach(key=>state.delete(key));new URLSearchParams(location.search).forEach((value,key)=>state.set(key,value));apply(false);});
+  apply(false);
+}
+
+function capturedFlightSearch() {
+  if (document.body.dataset.capture !== 'flight-home') return;
+  const form = one('#flight-search');
+  form.noValidate = true;
+  const origin = one('#flight-origin');
+  const destination = one('#flight-destination');
+  const departure = one('#flight-date');
+  const returning = one('#flight-return');
+  const error = one('#search-validation');
+  let trip = query.get('trip') || 'round';
+  let passengerType = query.get('passenger_type') || 'adult';
+  let cabinType = query.get('cabin') || 'all';
+  origin.value = query.get('origin') || '';
+  destination.value = query.get('destination') || '';
+  departure.value = query.get('date') || '2026-11-07';
+  returning.value = query.get('return_date') || '2026-11-09';
+  const modes = all('.form-select-radio-group > li',form);
+  function mode(value) {
+    trip = value;
+    modes.forEach((element,index)=>{
+      element.classList.toggle('active',(index===0&&value==='oneway')||(index===1&&value==='round'));
+      element.setAttribute('aria-checked',String(element.classList.contains('active')));
+    });
+    one('#owADatewrap',form).style.display = value === 'round' ? '' : 'none';
+    one('.hide-without-ainimate',form).style.display = value === 'round' ? 'none' : 'block';
+    returning.required = value === 'round';
+  }
+  modes.forEach((element,index)=>{
+    action(element,'flight-trip-'+['oneway','round','multi'][index],()=>{
+      if(index===2) { dialog('多程(含缺口程)','多程票务不在本次单程与往返训练任务范围内。'); return; }
+      mode(index===0?'oneway':'round');
+    });
+    element.setAttribute('role','radio');
+  });
+  mode(trip);
+  action(one('.oneway a',form),'flight-add-return',()=>mode('round'));
+  action(one('.switch-btn',form),'flight-swap',()=>{const value=origin.value;origin.value=destination.value;destination.value=value;});
+  [origin,destination].forEach(input=>{
+    const picker = one('.city-picker-selector',input.closest('.cflt-poi'));
+    input.addEventListener('focus',()=>{all('.city-picker-selector',form).forEach(item=>item.classList.add('hide'));picker.classList.remove('hide');});
+    input.addEventListener('keydown',event=>{if(event.key==='Escape'||event.key==='Tab')picker.classList.add('hide');});
+    all('.cities li',picker).forEach((city,index)=>action(city,input.id+'-city-'+index,()=>{input.value=city.getAttribute('title')||city.textContent.trim();picker.classList.add('hide');}));
+    all('.city-picker-tabs li',picker).forEach((tab,index)=>action(tab,input.id+'-cities-tab-'+index,()=>{
+      all('.city-picker-tabs li',picker).forEach(item=>item.classList.toggle('active',item===tab));
+      all('.cities li',picker).forEach(city=>city.hidden=index!==0&&!tab.textContent.includes((city.getAttribute('data-u_remark')||'').split('[')[1]?.[0]));
+    }));
+  });
+  document.addEventListener('click',event=>{if(!event.target.closest('.cflt-poi'))all('.city-picker-selector',form).forEach(picker=>picker.classList.add('hide'));});
+  const passengers = all('.domestic-item',form);
+  function renderPassenger() {
+    passengers.forEach((element,index)=>{
+      const checked=index===0&&passengerType==='child';
+      element.classList.toggle('active',checked);
+      element.setAttribute('aria-checked',String(checked));
+    });
+  }
+  passengers.forEach((element,index)=>{
+    action(element,index===0?'flight-passenger-child':'flight-passenger-infant',()=>{
+      if(index===1) { dialog('带婴儿','婴儿票与成人陪同政策不在本次成人/儿童训练数据范围内。');return; }
+      passengerType=passengerType==='child'?'adult':'child';renderPassenger();
+    });
+    element.setAttribute('role','checkbox');
+  });
+  renderPassenger();
+  const cabin = one('.class-grade-select',form);
+  action(one('.flt-subclass .form-select-v3',form),'flight-cabin-menu',()=>{cabin.style.display=cabin.style.display==='none'?'block':'none';});
+  all('li',cabin).forEach((element,index)=>action(element,'flight-cabin-'+index,()=>{
+    cabinType=['all','economy','business'][index];
+    one('.flt-subclass .form-select-v3 span',form).textContent=element.textContent.replace(/[^\u4e00-\u9fff/]/g,'');
+    all('li',cabin).forEach(item=>item.classList.toggle('active',item===element));cabin.style.display='none';
+  }));
+  if(cabinType!=='all') one('#flight-cabin-'+(cabinType==='business'?2:1)).click();
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!origin.value||!destination.value) {error.textContent='请输入出发城市和到达城市';return;}
+    if(origin.value===destination.value) {error.textContent='出发城市和到达城市不能相同';return;}
+    if(![...cities,'空城','故障','错误','无结果'].includes(origin.value)||![...cities,'空城','故障','错误','无结果'].includes(destination.value)) {error.textContent='请输入有效城市';return;}
+    if(!departure.value||departure.value<'2026-11-04'||(trip==='round'&&(!returning.value||returning.value<departure.value))) {error.textContent='请选择有效日期，返回日期不能早于出发日期';return;}
+    const parameters=new URLSearchParams({origin:origin.value,destination:destination.value,date:departure.value,trip,passenger_type:passengerType,cabin:cabinType});
+    if(trip==='round')parameters.set('return_date',returning.value);
+    history.replaceState(null,'','/flights?'+parameters);
+    one('#flight-submit').textContent='查询中…';form.setAttribute('aria-busy','true');
+    setTimeout(()=>location.assign('/flights/results?'+parameters),250);
+  });
+  const tabs=one('.search-box-tabs > .nav-tabs');
+  const services=one('#flight-services-content').content.firstElementChild.cloneNode(true);
+  services.hidden=true;
+  one('.search-box-tabs').append(services);
+  all('a',services).forEach((link,index)=>action(link,'flight-service-'+index,()=>dialog(link.textContent.trim(),'此附属服务不在运输票务训练任务范围内，不连接真实账户或外部站点。')));
+  action(tabs.lastElementChild,'flight-tab-services',()=>{
+    one('.tab-content',one('.search-box-tabs')).hidden=true;services.hidden=false;
+    all(':scope > li',tabs).forEach(item=>item.classList.toggle('active',item===tabs.lastElementChild));
+  });
+  action(one('.tab-flight-search',tabs),'flight-tab-search',()=>{
+    one('.tab-content',one('.search-box-tabs')).hidden=false;services.hidden=true;
+    all(':scope > li',tabs).forEach(item=>item.classList.toggle('active',item===tabs.firstElementChild));
+  });
+  all('.low-price-exp input,.low-price-map input').forEach(input=>cityField(input));
+}
+
+function authorizationBoundary() {
+  if (document.body.dataset.capture !== 'train-auth-boundary') return;
+  const boundary = () => {
+    const badge = one('.sim-label');
+    badge.textContent = 'WebAnything 本地环境 · authorization_required';
+    badge.setAttribute('role', 'status');
+  };
+  all('form').forEach(form => form.addEventListener('submit', event => { event.preventDefault(); boundary(); }));
+  all('input:not([type=button]):not([type=checkbox]):not([type=hidden])').forEach(input => input.readOnly = true);
+  all('input[type=button]').forEach((input,index) => {
+    input.id = 'authorization-submit-' + index;
+    input.addEventListener('click', boundary);
+  });
+  all('a[data-testid=commonEntry]').forEach(link => {
+    link.removeAttribute('href');
+    link.tabIndex = 0;
+    link.addEventListener('click', boundary);
+    link.addEventListener('keydown', event => { if (event.key === 'Enter') boundary(); });
+  });
+  const home = all('a').find(link => link.textContent.trim() === '首页');
+  if (home) { home.href = '/'; home.id = 'authorization-home'; }
+}
+
+function homepageRecommendations() {
+  if (document.body.dataset.capture !== 'home') return;
+  const recommendations = one('.pas_hotel-container_D5uyO');
+  if (recommendations) {
+    const list = one('.pas_hotel_8EyaF', recommendations);
+    let offset = 0;
+    const items = all('li', list);
+    const move = direction => {
+      const visibleCount = Math.max(1, Math.round(recommendations.clientWidth / items[0].getBoundingClientRect().width));
+      offset = Math.max(0, Math.min(items.length - visibleCount, offset + direction));
+      const spacing = items[1].offsetLeft - items[0].offsetLeft;
+      list.style.transform = 'translateX(-' + offset * spacing + 'px)';
+      const previous = one('[class*="pas_left_"]', recommendations);
+      const next = one('[class*="pas_right_"]', recommendations);
+      previous.classList.toggle('pas_hidden_EArZH', offset === 0);
+      next.classList.toggle('pas_hidden_EArZH', offset === items.length - visibleCount);
+      previous.setAttribute('aria-disabled', String(offset === 0));
+      next.setAttribute('aria-disabled', String(offset === items.length - visibleCount));
+    };
+    action(one('[class*="pas_left_"]', recommendations), 'home-hotels-previous', () => move(-1));
+    action(one('[class*="pas_right_"]', recommendations), 'home-hotels-next', () => move(1));
+    all('a', recommendations).forEach((link, index) => {
+      action(link, 'home-hotel-' + index, event => {
+        event.preventDefault();
+        const match = (link.dataset.sourceHref || '').match(/\/hotels\/(6245432|15330994)\.html/);
+        if (match) location.assign('/hotels/' + match[1]);
+        else dialog(one('h3', link).textContent.trim(), link.getAttribute('aria-label'));
+      });
+    });
+  }
+  const promotions = one('#marketAdvert');
+  const promotionSlides = all('.adsdk-slide', promotions);
+  const promotionBullets = all('.adsdk-pagination-bullet', promotions);
+  promotionBullets.forEach((bullet, index) => action(bullet, 'home-promotion-slide-' + index, () => {
+    promotionSlides.forEach((slide, position) => {
+      slide.hidden = position !== index;
+      slide.classList.toggle('adsdk-slide-active', position === index);
+    });
+    promotionBullets.forEach((item, position) => item.classList.toggle('adsdk-pagination-bullet-active', position === index));
+  }));
+  promotionSlides.forEach((slide, index) => action(slide, 'home-promotion-' + index, () => dialog('携程酒店活动', '酒店活动展示。酒店预订不属于本次交通票务流程。')));
+  const player = one('#marketPlayer');
+  const slides = all('.adsdk-slide', player);
+  const bullets = all('.adsdk-pagination-bullet', player);
+  bullets.forEach((bullet, index) => action(bullet, 'home-guide-slide-' + index, () => {
+    slides.forEach((slide, position) => {
+      slide.hidden = position !== index;
+      slide.classList.toggle('adsdk-slide-active', position === index);
+    });
+    bullets.forEach((item, position) => item.classList.toggle('adsdk-pagination-bullet-active', position === index));
+  }));
+  slides.forEach((slide, index) => {
+    action(slide, 'home-guide-' + index, () => dialog(one('[class*="mp_pcShopAd_title_"]', slide).textContent, '酒店攻略展示。酒店预订不属于本次交通票务流程。'));
+    all('.shop-product-item-click', slide).forEach((item, position) => action(item, 'home-guide-hotel-' + index + '-' + position, event => {
+      event.stopPropagation();
+      dialog(one('[class*="mp_pcShopAd_shops_item-title_"]', item).textContent, item.textContent.trim());
+    }));
+  });
+}
+
+function guideResponsiveNavigation() {
+  if (!['home', 'shanghai-guide', 'vacation-home', 'gift-home'].includes(document.body.dataset.capture)) return;
+  const compactViewport = matchMedia('(max-width: 1280px)');
+  const update = () => {
+    const compact = compactViewport.matches;
+    const classes = [
+      ['.lsn_small_left_nav_container_KMgI-', 'lsn_mini_left_nav_container_TASuN'],
+      ['.lsn_top_button_wrap_t3-TA', 'lsn_icon_center_uNT-6'],
+      ['button.lsn_top_nav_qdgwe', 'lsn_top_nav_show_none_content_pfZ8n'],
+      ['.lsn_son_nav_wrap_TJFu2.lsn_son_show_9gw-I', 'lsn_son_hidden_vhA4D'],
+    ];
+    classes.forEach(([selector, className]) => all(selector).forEach(element => element.classList.toggle(className, compact)));
+    const container = one('#hp_container');
+    if (!container) return;
+    container.classList.toggle('left_is_mini', compact);
+    if (compact) container.style.paddingLeft = '76px';
+    else container.style.removeProperty('padding-left');
+  };
+  compactViewport.addEventListener('change', update);
+  update();
+}
+
+guideResponsiveNavigation();
+const datalist=document.createElement('datalist');datalist.id='cities';cities.forEach(city=>{const option=document.createElement('option');option.value=city;datalist.append(option);});document.body.append(datalist);
+installNavigation();
+homepageRecommendations();
+trainSearch();
+trainResults();
+flightControls();
+capturedFlightSearch();
+authorizationBoundary();
+
+let auditTimer;
+function queueRuntimeAudit() {
+  clearTimeout(auditTimer);
+  auditTimer = setTimeout(() => {
+    const visible = element => !!(element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden' && !element.closest('[hidden]'));
+    const rows = all('.list-item[id^="trainlistitem"],.flight-result').filter(visible).map(element=>({service:element.dataset.service,price:Number(element.dataset.price),time:element.dataset.time}));
+    const fields = all('input,select').filter(visible).map(element=>({id:element.id,name:element.name,type:element.type,value:element.type==='password'?'':element.value,valid:element.checkValidity(),checked:element.checked}));
+    const payload = {route:location.pathname+location.search,width:innerWidth,height:innerHeight,scroll_width:document.documentElement.scrollWidth,overflow:document.documentElement.scrollWidth>innerWidth,broken_images:all('img').filter(element=>visible(element)&&element.complete&&element.naturalWidth===0).length,rows,fields,active_id:document.activeElement?.id,focus_outline:getComputedStyle(document.activeElement).outlineStyle,disclosure_count:all('.sim-label').length};
+    payload.broken_image_sources = all('img').filter(element=>visible(element)&&element.complete&&element.naturalWidth===0).map(element=>({src:element.currentSrc || element.src,html:element.outerHTML,rect:element.getBoundingClientRect().toJSON()}));
+    const searchPopup = one('#_allSearchResult');
+    if (searchPopup && visible(searchPopup)) {
+      const hotelSuggestion = one('[data-global-search-no-match=hotel]', searchPopup);
+      const hotelRect = hotelSuggestion?.getBoundingClientRect();
+      const paintStack = hotelRect ? document.elementsFromPoint(hotelRect.left + 12, hotelRect.top + hotelRect.height / 2).slice(0, 8).map(element => {
+        const style = getComputedStyle(element);
+        return {tag: element.tagName, id: element.id, class: element.className, background: style.backgroundColor, backgroundImage: style.backgroundImage, color: style.color, position: style.position, zIndex: style.zIndex, rect: element.getBoundingClientRect().toJSON()};
+      }) : [];
+      payload.global_search_popup = {rect: searchPopup.getBoundingClientRect().toJSON(), text: searchPopup.innerText, history_rows: all('#_search_history_upper a, .history_link[keyword]', searchPopup).length, suggestions: all('[data-global-search-no-match]', searchPopup).map(element => ({family: element.dataset.globalSearchNoMatch, class: element.className, background: getComputedStyle(element).backgroundColor, backgroundImage: getComputedStyle(element).backgroundImage, color: getComputedStyle(element).color})), hotel_row_rect: hotelRect?.toJSON(), hotel_row_paint_stack: paintStack};
+    }
+    if (document.body.dataset.capture === 'shanghai-guide') {
+      payload.guide_navigation = {};
+      Object.entries({sidebar: '.lsn_small_left_nav_container_KMgI-', content: '#hp_container'}).forEach(([name, selector]) => {
+        const element = one(selector);
+        const bounds = element.getBoundingClientRect();
+        payload.guide_navigation[name] = {class: element.className, rect: {x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height}, padding_left: getComputedStyle(element).paddingLeft};
+      });
+    }
+    if ((document.body.dataset.capture || '').startsWith('gift-')) {
+      payload.gift_geometry = {};
+      ['.main-header', '#group-list', '.giftcard-productInfo', '#constants', '#customAddArea', '#goBooking', '#messageBox'].forEach(selector => {
+        const element = one(selector);
+        if (element) payload.gift_geometry[selector] = element.getBoundingClientRect().toJSON();
+      });
+      payload.gift_total = one('#totalAmount')?.textContent;
+    }
+    if (['service-home', 'help-home', 'help-search', 'help-guide'].includes(document.body.dataset.capture)) {
+      payload.support_geometry = {};
+      ['#m_keyword', '.m_search .submit', '.search_count', '.col_main', '.m_nav', '.error_message'].forEach(selector => {
+        const element = one(selector);
+        if (element) payload.support_geometry[selector] = element.getBoundingClientRect().toJSON();
+      });
+      payload.support_selected_tab = one('#userUlTab .current')?.id;
+      payload.support_expanded_categories = all('#main_nav section > a[aria-expanded="true"]').map(element => element.textContent.trim());
+      payload.support_unimplemented_links = all('a[aria-disabled="true"]').filter(visible).length;
+    }
+    if (document.body.dataset.capture === 'finance-home') {
+      payload.finance_geometry = {};
+      ['.swiper-container', '.swiper-slide-active', '.swiper-pagination', '.personal-finance', '.personal-finance-tab-active', '.personal-finance-tab-line', '.personal-finance-slide-active'].forEach(selector => {
+        const element = one(selector);
+        if (element) payload.finance_geometry[selector] = element.getBoundingClientRect().toJSON();
+      });
+      payload.finance_slide = one('.swiper-slide-active')?.dataset.swiperSlideIndex;
+      payload.finance_tab = one('.personal-finance-tab-active')?.textContent;
+      payload.finance_panel = one('.personal-finance-slide-active')?.textContent;
+    }
+    fetch('/api/runtime-audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  },180);
+}
+['click','change','input','focusin','popstate','pageshow'].forEach(event=>window.addEventListener(event,queueRuntimeAudit));
+setTimeout(queueRuntimeAudit,450);

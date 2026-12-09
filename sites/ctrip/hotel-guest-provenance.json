@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "source_url": "https://www.ctrip.com/",
+  "records": [
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-guests-child-b3.json",
+      "source_sha256": "97cd3e6f01f957531acf32e5aeba2fd5f18e7edf3dc19e01a854e3ab1554b661",
+      "local_path": "templates/hotel-guest-ages.html",
+      "local_sha256": "1deb07c933bc9c81798337714d1cd7ecc1fab7fa5a383fe7c903cb83c300eb6b",
+      "selection": "Exact public child-age DOM subtree; data-worker instrumentation removed; no new media."
+    }
+  ],
+  "reused_official_css": "assets/hotels/9ab2cd3133bf714ae834ddc1.css",
+  "official_svg_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-guests-open-b3.json",
+  "unresolved_resources": []
+}

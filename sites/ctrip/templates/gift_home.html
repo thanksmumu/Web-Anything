@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>携程礼品卡 - 商务馈赠、员工福利、节日送礼、心意电子卡</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/gift-extra.css">
+</head>
+<body class="ct-gift-body" data-capture="gift-home">
+  <header class="gf-header">
+    <div class="gf-header-inner">
+      <div class="gf-brand">
+        <a href="/" class="gf-logo" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <nav class="gf-nav" aria-label="主导航">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights">机票</a>
+          <a href="/trains">火车票</a>
+          <a href="/vacations">旅游度假</a>
+          <a href="/gifts" id="nav-gift-home" class="active">礼品卡</a>
+        </nav>
+      </div>
+      <div class="gf-header-right">
+        <a href="/my/home">我的携程</a>
+        <a href="/orders">我的订单</a>
+        <a href="/my/messages">通知{% if unread_count %}<span class="gf-unread-dot">{{ unread_count }}</span>{% endif %}</a>
+        <a href="/customer-service">客服 95010</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="gf-hero">
+    <div class="gf-wrap gf-hero-grid">
+      <div>
+        <h1>携程礼品卡 · 把美好旅程送给重要的人</h1>
+        <p class="gf-hero-sub">覆盖酒店、机票、旅游度假、火车票、邮轮及门票玩乐全品类消费抵扣。支持电子卡秒发券密、实体鎏金礼盒顺丰直达、心意祝福定制与企业福利批量采购。</p>
+        <div class="gf-hero-pills">
+          <span class="gf-hero-pill">任我行全品类通用</span>
+          <span class="gf-hero-pill">100-1000元自定义面额</span>
+          <span class="gf-hero-pill">支持正规增值税发票</span>
+          <span class="gf-hero-pill">3年超长有效期</span>
+        </div>
+        <a href="/gifts/virtual/471" class="gf-hero-cta">立即选购热销电子卡 &rsaquo;</a>
+      </div>
+      <div class="gf-hero-visual">
+        <img src="/assets/gifts/43a163b5d4628820968d2160.jpg" alt="携程礼品卡热销卡面展示">
+      </div>
+    </div>
+  </section>
+
+  <main class="gf-wrap">
+    <div class="gf-notice" role="region" aria-label="礼品卡快讯">
+      <div>
+        <span class="gf-notice-badge">携程礼品卡快讯</span>
+        <span>热销电子任我行卡下单即发券密；双季福袋买5000立赠120元旅行金；企业采购专线 95010 转 7 转 1。</span>
+      </div>
+      <a href="/orders?type=gift">查看我的礼品卡订单 &rsaquo;</a>
+    </div>
+
+    <!-- Category Tabs -->
+    <section class="gf-tabs-bar" aria-label="礼品卡分类">
+      <div class="gf-tabs" role="tablist" id="gift-category-tabs">
+        {% for tab in category_tabs %}
+        <a href="/gifts{% if tab.value %}?category={{ tab.value | urlencode }}{% endif %}"
+           role="tab"
+           aria-selected="{{ 'true' if active_category == tab.value else 'false' }}"
+           data-gift-cat="{{ tab.value }}"
+           class="gf-tab {% if active_category == tab.value %}active{% endif %}">{{ tab.label }}</a>
+        {% endfor %}
+      </div>
+      <span class="gf-tab-count">热销榜 · 共 <strong id="gf-visible-count">{{ cards|length }}</strong> 款礼品卡</span>
+    </section>
+
+    <!-- Main Gift Card Grid -->
+    <section class="gf-grid" id="gift-card-grid" aria-label="礼品卡列表">
+      {% for card in cards %}
+      <article class="gf-card" data-card-id="{{ card.id }}" data-card-category="{{ card.category }}">
+        <a href="/gifts/virtual/{{ card.id }}"
+           class="gf-card-img-wrap"
+           {% if card.id == '471' %}id="gift-electronic-card-0"{% endif %}>
+          <img src="{{ card.thumb_image }}" alt="{{ card.title }}" loading="eager">
+          <span class="gf-card-rank">TOP {{ '%02d'|format(card.sales_rank) }}</span>
+          <span class="gf-card-type-pill">{{ card.scope }} · {{ card.card_type }}</span>
+        </a>
+        <div class="gf-card-body">
+          <div>
+            <h3 class="gf-card-title">
+              <a href="/gifts/virtual/{{ card.id }}" style="color:inherit;">{{ card.title }}</a>
+            </h3>
+            <p class="gf-card-sub">{{ card.subtitle }}</p>
+            {% if card.bonus_text %}
+            <span class="gf-card-bonus">{{ card.bonus_text }}</span>
+            {% endif %}
+          </div>
+          <div class="gf-card-foot">
+            <span class="gf-card-price">¥{{ card.default_amount }}<small>起</small></span>
+            <a href="/gifts/virtual/{{ card.id }}" class="gf-buy-link">立即选购</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+
+    <!-- Fudai Highlight Block -->
+    <section class="gf-section-box" id="fudai-section">
+      <div class="gf-section-head">
+        <h2>礼品卡福袋 · 储值赠礼金</h2>
+        <a href="/gifts?category={{ '福袋卡' | urlencode }}">查看全部福袋 &rsaquo;</a>
+      </div>
+      <div class="gf-fudai-grid">
+        {% for fc in fudai_cards %}
+        <a href="/gifts/virtual/{{ fc.id }}" class="gf-fudai-card">
+          <div>
+            <div style="font-size:17px;font-weight:700;color:#0f294d;margin-bottom:4px;">{{ fc.title }}</div>
+            <div style="font-size:13px;color:#5c6b7e;">{{ fc.subtitle }}</div>
+          </div>
+          <span style="flex-shrink:0;padding:8px 16px;background:#ff5a00;color:#fff;border-radius:8px;font-weight:700;font-size:13px;">立即抢购</span>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Enterprise Solutions Block -->
+    <section class="gf-section-box" id="enterprise-section">
+      <div class="gf-section-head">
+        <h2>携程企业福利 · 采购解决方案</h2>
+        <a href="/gifts/virtual/8801">前往企业专享卡采购 &rsaquo;</a>
+      </div>
+      <div class="gf-ent-grid">
+        <div class="gf-ent-tile">
+          <h3>全场景员工福利</h3>
+          <p>覆盖节日福利、司龄激励与商旅补贴，支持企业定制专属卡面及祝福函。</p>
+        </div>
+        <div class="gf-ent-tile">
+          <h3>合规财税发票</h3>
+          <p>支持对公银行转账与在线支付，快速开具正规增值税电子普通/专用发票。</p>
+        </div>
+        <div class="gf-ent-tile">
+          <h3>专属大客户服务</h3>
+          <p>一对一企业采购顾问全程跟进（热线：95010 转 7 转 1，09:00-18:00）。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Collapsible non-obstructing enterprise inquiry dock -->
+  <div class="gf-float-dock" id="gf-float-dock">
+    <div class="gf-float-popover" id="gf-float-popover" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#0f294d;font-size:14px;">企业采购顾问</strong>
+        <button type="button" id="gf-float-close" style="border:0;background:none;color:#66758c;cursor:pointer;font-size:15px;" aria-label="收起浮窗">&times;</button>
+      </div>
+      <p style="margin:0 0 8px;">根据企业福利与商务礼赠需求，提供专属定制方案与开票服务。</p>
+      <div style="font-weight:700;color:#0070e0;margin-bottom:10px;">采购热线：95010 转 7 转 1</div>
+      <a href="/gifts/virtual/8801" style="display:block;text-align:center;padding:7px 12px;background:#0086f6;color:#fff;border-radius:6px;font-weight:600;">查看企业专享卡</a>
+    </div>
+    <button type="button" class="gf-float-btn" id="gf-float-toggle" aria-expanded="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
+      <span>企业采购 / 客服</span>
+    </button>
+  </div>
+
+  <footer class="gf-footer">
+    Copyright &copy; 1999-2026, ctrip.com. All rights reserved. | 上海携程国际旅行社有限公司（单用途预付卡备案号：310000CCH0021）| 客服热线：95010
+  </footer>
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/gifts.js"></script>
+</body>
+</html>

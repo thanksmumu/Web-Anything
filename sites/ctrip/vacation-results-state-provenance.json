@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "source_captures": [
+    "vacation-results-error-b3",
+    "vacation-results-loading-b3"
+  ],
+  "records": [
+    {
+      "bytes": 125247,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/vacation-results-error-b3/53b5ace038ec5f554ce04b46.css",
+      "sha256": "317681727a0761ff6a62165994f45cf1a11417fa06d827ab11b3fc3a0b1a4275",
+      "url": "https://ak-s-cw.tripcdn.com/modules/vacation/tour-list-pc/css/online/searchresult2019-9533b5f520.css",
+      "local_path": "assets/vacations/53b5ace038ec5f554ce04b46.css"
+    },
+    {
+      "bytes": 4055,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/vacation-results-error-b3/c4a4a3dc7f367659e114a708.css",
+      "sha256": "9d9ba6622871295eb8e7079d2c70fa41648e6395532de2a74d8aca8c4d87d6da",
+      "url": "https://ak-s-cw.tripcdn.com/modules/vacation/tour-list-pc/css/online/searchresult2019_skeleton-35cb707c99.css",
+      "local_path": "assets/vacations/c4a4a3dc7f367659e114a708.css"
+    },
+    {
+      "bytes": 130622,
+      "contentType": "image/gif",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/vacation-results-error-b3/60668ebe4d2a39669c04baf7.gif",
+      "sha256": "1b79e422a885ed20690e023f377a46224ccae7b404f01e34d7b844500727fac6",
+      "url": "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/yoyo02.gif",
+      "local_path": "assets/vacations/60668ebe4d2a39669c04baf7.gif"
+    }
+  ],
+  "url_mapping": {
+    "https://ak-s-cw.tripcdn.com/modules/vacation/tour-list-pc/css/online/searchresult2019-9533b5f520.css": "/assets/vacations/53b5ace038ec5f554ce04b46.css",
+    "https://ak-s-cw.tripcdn.com/modules/vacation/tour-list-pc/css/online/searchresult2019_skeleton-35cb707c99.css": "/assets/vacations/c4a4a3dc7f367659e114a708.css",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/yoyo02.gif": "/assets/vacations/60668ebe4d2a39669c04baf7.gif"
+  },
+  "unresolved_resources": [
+    "https://pic.c-ctrip.com/VacationOnlinePic/tourpic/group_travel/detail/jin_icon.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/tourpic/group_travel/detail/yin_icon.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/index_side02.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/ad_fewer.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/ad_unfold.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/black_unfold.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/collect_icon.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/cur.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/down_blue.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/gold_small.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/no_cur.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/play_icon.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/san_bai.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/top.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/up_blue.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/list2019_icon/xin.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/onlinelisticon.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/store_logo.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/youxue01.png",
+    "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/zhuanji_icon.png",
+    "https://pic.c-ctrip.com/common/un_vacation_page.png",
+    "https://pic.c-ctrip.com/ctripOnPad/un_key20131012.png",
+    "https://pic.c-ctrip.com/index/ico_search_box_2.png",
+    "https://pic.c-ctrip.com/pic/VacationOnlinePic/tourpic/group_travel/common/information_orange.png",
+    "https://pic.c-ctrip.com/pic/VacationOnlinePic/tourpic/group_travel/common/information_red.png",
+    "https://pic.c-ctrip.com/pic/VacationOnlinePic/tourpic/group_travel/store/store_gold.png",
+    "https://pic.c-ctrip.com/pic/VacationOnlinePic/tourpic/group_travel/store/store_selfsale.png?v=20200921",
+    "https://pic.c-ctrip.com/vacation_v1/bg_search01.png",
+    "https://pic.c-ctrip.com/vacation_v2/icon_lcbz.png",
+    "https://pic.c-ctrip.com/vacation_v2/naya.png",
+    "https://pic.c-ctrip.com/vacation_v2/searchresult/baotuan.png",
+    "https://pic.c-ctrip.com/vacation_v2/searchresult/png24/pic_supplier.png",
+    "https://pic.c-ctrip.com/vacation_v2/theme.png",
+    "https://pic.c-ctrip.com/vacation_v2/un_function.png",
+    "https://webresource.c-ctrip.com/NFES/nfes-iconfont/project-group_list_pc-0.3.0/group_list_pc.ttf",
+    "https://webresource.c-ctrip.com/NFES/nfes-iconfont/project-group_list_pc-0.3.0/group_list_pc.woff2"
+  ],
+  "grounding": "Exact anonymous source error and partially loaded results templates. The loading fixture remains a stable loading boundary because source data requests are blocked; no invented completion control or successful transition is added. Working populated results are preserved at the existing route.",
+  "known_fidelity_failure": "group_list_pc font requested successfully in browser logs but absent from worker capture bundle; not substituted.",
+  "reused_url_mapping": {
+    "https://pages.c-ctrip.com/nfes/assist.png": "/assets/hotels/0942b0dcb2d6fb7647006dd9.png",
+    "https://static.tripcdn.com/packages/gcc/online-globalsearch/*/allsearchbar.css": "/assets/hotels/9a390e46764f89c2fe1d346e.css",
+    "https://webresource.c-ctrip.com/ares2/nfes/pc-home/1.0.65/default/image/logo.png": "/assets/hotels/8e2712826cfdee9cd83a859e.png",
+    "https://webresource.c-ctrip.com/ares2/nfes/pc-home/1.2.14/default/image/ins_new.png": "/assets/official/5243a3103b4cf086390da368.png",
+    "https://ak-s-cw.tripcdn.com/modules/vacation/tour-list-pc/css/online/searchresult2019-9533b5f520.css": "/assets/vacations/53b5ace038ec5f554ce04b46.css",
+    "https://ak-s-cw.tripcdn.com/modules/vacation/tour-list-pc/css/online/searchresult2019_skeleton-35cb707c99.css": "/assets/vacations/c4a4a3dc7f367659e114a708.css"
+  },
+  "excluded_asset_rule": "Tracking pixels and analytics endpoints are not selected site assets. Their URL parameters and payloads are not packaged."
+}

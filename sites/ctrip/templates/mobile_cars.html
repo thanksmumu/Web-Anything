@@ -1,0 +1,573 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+{% if tab == 'transfer' %}
+<!-- APK V8.98.2 Seamless Full-Bleed Sky-Blue Coastal Transfer Hero KV -->
+<section class="m-car-hero m-car-hero--kv-transfer">
+  <img class="m-car-hero__kv-bg" src="/assets/mobile-cars/car_transfer_sky_kv.jpg" alt="携程接送机专车">
+  <div class="m-car-hero__bar" style="position:relative;z-index:2;">
+    <a href="/m" class="m-car-hero__circle m-back-btn" aria-label="返回首页">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <a href="/m/messages" class="m-car-hero__circle" aria-label="消息通知" style="position:relative;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="6" cy="12" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="18" cy="12" r="1.4" fill="currentColor"></circle></svg>
+      {% if unread_count > 0 %}<span class="m-tabbar__badge" style="top:-3px;right:-3px;">{{ unread_count }}</span>{% endif %}
+    </a>
+  </div>
+</section>
+{% else %}
+<!-- APK V8.98.2 Seamless Full-Bleed Winter Snow Self-Drive SUV Hero KV -->
+<section class="m-car-hero m-car-hero--kv-festive m-car-hero--kv-snow">
+  <img class="m-car-hero__kv-bg" src="/assets/mobile-cars/car_snow_suv_kv.jpg" alt="冰雪自驾 租车6折起">
+  <div class="m-car-hero__bar" style="position:relative;z-index:2;">
+    <a href="/m" class="m-car-hero__circle m-back-btn" aria-label="返回首页">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path><circle cx="15" cy="18" r="0.5" fill="currentColor"></circle><circle cx="15" cy="6" r="0.5" fill="currentColor"></circle></svg>
+    </a>
+    <a href="/m/messages" class="m-car-hero__circle" aria-label="消息通知" style="position:relative;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="6" cy="12" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle><circle cx="18" cy="12" r="1.4" fill="currentColor"></circle><circle cx="12" cy="12" r="0.5" fill="currentColor"></circle></svg>
+      {% if unread_count > 0 %}<span class="m-tabbar__badge" style="top:-3px;right:-3px;">{{ unread_count }}</span>{% endif %}
+    </a>
+  </div>
+  <div class="m-car-snow-overlay">
+    <span class="m-car-snow-kicker">携程租车</span>
+    <div class="m-car-snow-title">冰雪自驾</div>
+    <div class="m-car-snow-sub">租车<em>6折</em>起</div>
+  </div>
+</section>
+{% endif %}
+
+{% if error_msg %}
+<div class="m-alert" role="alert">{{ error_msg }}</div>
+{% endif %}
+
+<!-- Overlapping Curved-Tab PlantHome Search Card -->
+<section class="m-car-plant-wrap">
+  <div class="m-car-plant-card">
+    {% if tab == 'transfer' %}
+    <!-- Transfer-Family 4 Tabs (Exact APK V8.98.2) -->
+    <div class="m-car-plant-tabs m-car-plant-tabs--4" role="tablist">
+      <a class="m-car-plant-tab" href="/m/cars?tab=charter">包车游</a>
+      <a class="m-car-plant-tab is-active" href="/m/cars?tab=transfer">接送机</a>
+      <a class="m-car-plant-tab" href="/m/cars?tab=transfer&searched=1">接送火车</a>
+      <a class="m-car-plant-tab" href="/m/cars?tab=transfer&searched=1">预约打车</a>
+    </div>
+    {% elif tab == 'charter' %}
+    <div class="m-car-plant-tabs m-car-plant-tabs--4" role="tablist">
+      <a class="m-car-plant-tab is-active" href="/m/cars?tab=charter">包车游</a>
+      <a class="m-car-plant-tab" href="/m/cars?tab=transfer">接送机</a>
+      <a class="m-car-plant-tab" href="/m/cars?tab=rental">国内租车</a>
+      <a class="m-car-plant-tab" href="/m/cars?tab=overseas">国际租车</a>
+    </div>
+    {% else %}
+    <!-- Domestic/Overseas Rental 3 Tabs (Exact APK V8.98.2) -->
+    <div class="m-car-plant-tabs m-car-plant-tabs--3" role="tablist">
+      <a class="m-car-plant-tab {% if tab == 'rental' %}is-active{% endif %}" href="/m/cars?tab=rental">国内租车</a>
+      <a class="m-car-plant-tab {% if tab == 'overseas' %}is-active{% endif %}" href="/m/cars?tab=overseas">
+        <span>国际租车</span>
+        <small>/中国港澳台</small>
+      </a>
+      <a class="m-car-plant-tab" href="/m/cars?tab=transfer">接送机</a>
+    </div>
+    {% endif %}
+
+    {% if tab in ('rental', 'overseas') %}
+    <div class="m-car-plant-body">
+      <div class="m-car-plant-row m-car-plant-row--top">
+        <span class="m-car-plant-lbl">取还车地点</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:#455873;font-weight:600;">同地还车</span>
+          <label class="m-ios-switch">
+            <input type="checkbox" id="m-car-same-switch" checked>
+            <span class="m-ios-switch__slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="m-car-plant-loc m-car-plant-loc--v4">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 15l1.6-5.2A2.2 2.2 0 0 1 7.7 8.2h8.6a2.2 2.2 0 0 1 2.1 1.6L20 15v3.2h-2.2v-1.4H6.2v1.4H4V15z"></path>
+          <circle cx="7.8" cy="14" r="1.1" fill="#111827" stroke="none"></circle>
+          <circle cx="16.2" cy="14" r="1.1" fill="#111827" stroke="none"></circle>
+          <line x1="6.8" y1="11.5" x2="17.2" y2="11.5"></line>
+        </svg>
+        <strong>{{ selected_city if selected_city != '全部' else ('三亚' if tab == 'rental' else '东京') }} ▾</strong>
+        <span class="m-car-plant-loc__sub m-ellipsis">{{ '凤凰国际机场T1航站楼 ▾' if tab == 'rental' else '羽田国际机场门店 ▾' }}</span>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0086F6" stroke-width="1.9" aria-hidden="true" style="margin-left:auto;flex-shrink:0;"><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2" fill="#0086F6"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+      </div>
+
+      <div class="m-car-plant-date m-car-plant-date--v4">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4.5" width="18" height="16.5" rx="2.2"></rect>
+          <line x1="8" y1="2.5" x2="8" y2="6"></line>
+          <line x1="16" y1="2.5" x2="16" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+          <circle cx="9" cy="14.8" r="1.1" fill="#111827" stroke="none"></circle>
+          <circle cx="15" cy="14.8" r="1.1" fill="#111827" stroke="none"></circle>
+        </svg>
+        <strong>11月4日 15:00 - 11月{{ 4 + days }}日 15:00</strong>
+        <span class="m-car-plant-days">{{ days }}天</span>
+      </div>
+
+      <div class="m-car-flat-tags">
+        <a href="/m/cars?tab={{ tab }}&searched=1&category=%E6%96%B0%E8%83%BD%E6%BA%90" class="m-chip-flat m-chip-flat--hot">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12.8 2.5c.6 3-1.4 4.8-1.4 4.8s3.6-.8 5.2 2.4c1.3 2.6.5 6.8-2.6 8.8-2.7 1.7-6.8 1-8.5-1.7-1.6-2.5-.6-6.2 1.8-8.2-.2 1.6.5 2.7 1.4 2.8-.6-2.8 1.5-6.6 4.1-8.9z" fill="#FF6A00"></path>
+            <path d="M12.2 11.5c1.5 1.3 2.1 3.3 1.1 4.9-.8 1.3-2.5 1.6-3.6.7-1-.8-1-2.5.1-3.6.2.8.8 1.2 1.3 1.1-.2-1.1.3-2.2 1.1-3.1z" fill="#FFD452"></path>
+          </svg>
+          <span>新能源</span>
+        </a>
+        <a href="/m/cars?tab={{ tab }}&searched=1" class="m-chip-flat">送车上门</a>
+        <a href="/m/cars?tab={{ tab }}&searched=1&category=SUV" class="m-chip-flat">SUV</a>
+        <a href="/m/cars?tab={{ tab }}&searched=1&days={{ days }}" class="m-chip-flat m-chip-flat--shield">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2.5l8 3.2v5.8c0 5-3.4 9.2-8 10.5-4.6-1.3-8-5.5-8-10.5V5.7l8-3.2z" fill="#1677FF"></path>
+            <path d="M8.5 12l2.3 2.3 4.8-4.8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>无忧租</span>
+        </a>
+      </div>
+
+      <a href="/m/cars?tab={{ tab }}&searched=1&city={{ selected_city|urlencode }}&days={{ days }}" class="m-btn m-btn--block" id="m-car-search-cta" style="margin-top:12px;height:44px;border-radius:10px;font-size:15.5px;">查询</a>
+
+      <div class="m-car-trust">
+        <strong style="color:#0086F6;">安心订 放心行</strong>
+        <span>信用免押 · 无车赔付 · 退订无忧</span>
+      </div>
+    </div>
+
+    {% elif tab == 'transfer' %}
+    <form class="m-car-plant-body" method="get" action="/m/cars">
+      <input type="hidden" name="tab" value="transfer">
+      <input type="hidden" name="searched" value="1">
+      <input type="hidden" name="transfer_type" id="m-transfer-type-input" value="{{ transfer_type }}">
+
+      <div class="m-seg m-seg--transfer">
+        <button type="button" class="m-seg__btn {% if transfer_type != 'dropoff' %}is-active{% endif %}" data-transfer-seg="pickup">去机场接您</button>
+        <button type="button" class="m-seg__btn {% if transfer_type == 'dropoff' %}is-active{% endif %}" data-transfer-seg="dropoff">送您去机场</button>
+      </div>
+
+      <div class="m-route-fields m-route-fields--v4">
+        <div class="m-route-field m-route-field--v4">
+          <span class="m-route-dot m-route-dot--blue" aria-hidden="true"></span>
+          <input type="text" name="airport" id="m-transfer-airport" value="{{ airport }}" placeholder="请关联航班行程" aria-label="航班或机场">
+        </div>
+        <div class="m-route-field m-route-field--v4">
+          <span class="m-route-dot m-route-dot--orange" aria-hidden="true"></span>
+          <input type="text" name="dropoff" id="m-transfer-dropoff" value="{{ dropoff }}" placeholder="输入目的地" aria-label="目的地">
+        </div>
+      </div>
+
+      <button type="submit" id="m-transfer-query-btn" class="m-btn m-btn--block" style="height:44px;border-radius:10px;font-size:15.5px;">查询</button>
+
+      <!-- APK-Matched 4-Segment Trust Strip Inside Transfer Card -->
+      <div class="m-transfer-trust-strip" aria-label="服务保障">
+        <span>极速接单</span>
+        <span>免费等待</span>
+        <span>延误必赔</span>
+        <span>一口价</span>
+      </div>
+    </form>
+
+    {% else %}
+    <div class="m-car-plant-body">
+      <div class="m-hscroll">
+        {% for c in cities %}
+        <a class="m-pill {% if c == selected_city %}is-active{% endif %}" href="/m/cars?tab=charter&city={{ c|urlencode }}">{{ c }}</a>
+        {% endfor %}
+      </div>
+      <div class="m-car-trust" style="margin-top:10px;">
+        <strong style="color:#0086F6;">司导专车</strong>
+        <span>一价全含油费过路费 · 0购物纯玩</span>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if tab in ('rental', 'overseas') %}
+  {% if not searched %}
+  <!-- APK Two-Stage Landing Lower Canvas (Aligned 1:1 with Loaded apk_09_cars.png) -->
+  <div class="m-car-compliance">租车预订服务由上海华程西南国际旅行社有限公司提供</div>
+
+  <section class="m-sec" style="margin-top:8px;">
+    <div class="m-car-welfare-head m-car-welfare-head--v5">
+      <span>Hi~ 您有 <strong style="color:#FF6A00;">2项</strong> 专属福利可叠加</span>
+      <a href="/m/cars?tab={{ tab }}&searched=1" class="m-car-claim-pill">一键领取</a>
+    </div>
+    <div class="m-car-coupon-row2">
+      <a href="/m/cars?tab={{ tab }}&searched=1" class="m-car-coupon-v5 m-car-coupon-v5--peach">
+        <div class="m-car-coupon-v5__top">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3.5" fill="#FF4D3F"></rect>
+            <path d="M8 9h8M8 13h5" stroke="#FFE082" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="15" cy="15" r="1.4" fill="#FFE082"></circle>
+          </svg>
+          <strong>租车新客<em style="color:#FF5A1F;font-style:normal;">专享</em></strong>
+        </div>
+        <div class="m-car-coupon-v5__bot">
+          <strong style="color:#FF5A1F;">9.2折</strong>
+          <span>国内租车新客立减券</span>
+        </div>
+      </a>
+      <a href="/m/cars?tab={{ tab }}&searched=1" class="m-car-coupon-v5 m-car-coupon-v5--gold" style="position:relative;overflow:hidden;">
+        <svg class="m-car-coupon-dia-wm" width="46" height="46" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="6,4 18,4 22,10 12,21 2,10" fill="#D4A346" fill-opacity="0.16"></polygon>
+          <polygon points="6,4 18,4 15,10 9,10" fill="#FFFFFF" fill-opacity="0.2"></polygon>
+          <line x1="2" y1="10" x2="22" y2="10" stroke="#D4A346" stroke-opacity="0.22" stroke-width="0.8"></line>
+        </svg>
+        <div class="m-car-coupon-v5__top">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon points="6,4 18,4 22,10 12,21 2,10" fill="#B67B1F"></polygon>
+            <polygon points="6,4 18,4 15,10 9,10" fill="#FBE09B" fill-opacity="0.7"></polygon>
+            <line x1="2" y1="10" x2="22" y2="10" stroke="#FFF3D1" stroke-width="0.9"></line>
+          </svg>
+          <strong style="color:#6B440E;">黄金贵宾</strong>
+        </div>
+        <div class="m-car-coupon-v5__bot">
+          <strong style="color:#8F5B12;">9.6折</strong>
+          <span>等3项权益</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="m-sec" style="margin-top:12px;">
+    <div class="m-car-road-heading">
+      <strong>自驾好去处</strong>
+      <em class="m-car-road-script">Travel</em>
+    </div>
+    <div class="m-car-road-tabs">
+      <a href="/m/cars?tab={{ tab }}&searched=1&city=%E4%B8%89%E4%BA%9A" class="is-active">海南</a>
+      <a href="/m/cars?tab={{ tab }}&searched=1&city=%E6%88%90%E9%83%BD">云南</a>
+      <a href="/m/cars?tab={{ tab }}&searched=1">贵州</a>
+      <a href="/m/cars?tab={{ tab }}&searched=1">福建</a>
+      <a href="/m/cars?tab={{ tab }}&searched=1">新疆</a>
+    </div>
+    <a href="/m/cars?tab={{ tab }}&searched=1&city=%E4%B8%89%E4%BA%9A" class="m-car-road-banner m-car-road-banner--v5-sky">
+      <img src="/assets/vacations/128185c3e550ae98bf22ec7e.jpg" alt="海南环岛自驾">
+      <div class="m-car-road-banner__overlay m-car-road-banner__overlay--sky">
+        <strong>海南</strong>
+        <span>开往天涯海角，纵享椰风海韵 ›</span>
+      </div>
+    </a>
+    <div class="m-car-road-mini-row">
+      <a href="/m/cars?tab={{ tab }}&searched=1&city=%E4%B8%89%E4%BA%9A" class="m-car-road-mini">
+        <strong>三亚东线看海</strong>
+        <span>亚龙湾 · 太阳湾公路</span>
+      </a>
+      <a href="/m/cars?tab={{ tab }}&searched=1&city=%E4%B8%89%E4%BA%9A" class="m-car-road-mini">
+        <strong>万宁冲浪公路</strong>
+        <span>日月湾 · 石梅湾环线</span>
+      </a>
+    </div>
+  </section>
+  {% else %}
+  <!-- Post-Search Split-Pane Studio Vehicle Results -->
+  <section class="m-sec" id="m-car-catalog" style="margin-top:10px;">
+    <div class="m-sec-title" style="margin-top:0;">
+      <h2>可租车型（{{ cars|length }}）</h2>
+      <a class="m-sec-title__more" href="/m/cars?tab={{ tab }}" style="color:#0086F6;">返回首页</a>
+    </div>
+    <div class="m-split">
+      <nav class="m-split__nav" aria-label="车型分类">
+        {% for cat in categories %}
+        <button type="button"
+                class="m-split__nav-btn {% if cat == selected_category %}is-active{% endif %}"
+                data-car-cat-btn="{{ cat }}">
+          {{ cat }}
+        </button>
+        {% endfor %}
+      </nav>
+
+      <div class="m-split__content">
+        {% for car in cars %}
+        <article class="m-car-card" data-car-cat="{{ car.category }}">
+          <div class="m-car-card__top">
+            <div class="m-car-card__img m-car-card__img--studio">
+              <img src="{{ car.image }}" alt="{{ car.name }}">
+              <span class="m-vr-badge">{{ car.badge }}</span>
+            </div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:14px;font-weight:800;color:#0F294D;" class="m-ellipsis">{{ car.name }}</div>
+              <div style="font-size:11px;color:#455873;margin-top:2px;">{{ car.spec }}</div>
+              <div style="font-size:10px;color:#8592A6;margin-top:2px;" class="m-ellipsis">{{ car.city }} · {{ car.pickup }}</div>
+            </div>
+          </div>
+          <div class="m-tag-row" style="margin-top:7px;">
+            <span class="m-vip-save">黄金贵宾价 | 立减¥{{ car.vip_save }}</span>
+            {% for tg in car.tag_list[:2] %}
+            <span class="m-tag m-tag--mint">{{ tg }}</span>
+            {% endfor %}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #F2F5F9;">
+            <div>
+              <span class="m-price-val" style="font-size:16px;"><small style="color:#0086F6;font-weight:700;">日均 </small>¥{{ car.price }}<small>起</small></span>
+              <span class="m-price-orig" style="margin-left:4px;">¥{{ car.orig_price }}</span>
+            </div>
+            <button type="button"
+                    class="m-btn m-btn--sm"
+                    data-book-trigger="1"
+                    data-book-mode="car"
+                    data-book-action="/m/cars/create-order"
+                    data-book-title="{{ car.name }}"
+                    data-book-sub="{{ car.city }} · {{ car.pickup }}"
+                    data-book-price="{{ car.price }}"
+                    data-book-unit="天"
+                    data-book-qty-name="days"
+                    data-book-qty-label="租车天数"
+                    data-book-qty-default="{{ days }}"
+                    data-book-date="2026-11-05"
+                    data-book-fields='{"car_id":"{{ car.id }}","mode":"rental","pickup":"{{ car.pickup }}"}'>
+              立即预订
+            </button>
+          </div>
+        </article>
+        {% endfor %}
+
+        <div id="m-car-empty" class="m-empty {% if cars %}m-hide{% endif %}">
+          <div style="font-size:13px;font-weight:700;color:#0F294D;">该分类暂无车辆</div>
+          <div style="font-size:11px;margin-top:4px;">请点击左侧“全部”查看全部可租车型</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+{% elif tab == 'transfer' %}
+  {% if not searched %}
+  <!-- APK Transfer Landing 4-Card Quick Services Grid (Unified Glossy Circular Vehicle Badges) -->
+  <section class="m-sec" style="margin-top:14px;">
+    <div class="m-transfer-quick-grid">
+      <a href="/m/cars?tab=transfer&searched=1" class="m-transfer-qcard">
+        <span class="m-transfer-qbadge m-transfer-qbadge--blue" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="6" y="4" width="12" height="13.5" rx="4" fill="#FFFFFF"></rect>
+            <rect x="8" y="6.8" width="8" height="4.8" rx="1.5" fill="#1677FF"></rect>
+            <circle cx="9.2" cy="14.5" r="1.2" fill="#1677FF"></circle>
+            <circle cx="14.8" cy="14.5" r="1.2" fill="#1677FF"></circle>
+            <path d="M8.5 18.2l-1.8 2.4M15.5 18.2l1.8 2.4M7.5 19.6h9" stroke="#DCEEFF" stroke-width="1.6" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <span>接送火车</span>
+      </a>
+      <a href="/m/cars?tab=rental" class="m-transfer-qcard">
+        <span class="m-transfer-qbadge m-transfer-qbadge--orange" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4.5 14l1.8-5A2.2 2.2 0 0 1 8.4 7.5h7.2a2.2 2.2 0 0 1 2.1 1.5l1.8 5v4a1.2 1.2 0 0 1-1.2 1.2h-1.1a1.2 1.2 0 0 1-1.2-1.2v-1H8v1a1.2 1.2 0 0 1-1.2 1.2H5.7A1.2 1.2 0 0 1 4.5 18v-4z" fill="#FFFFFF"></path>
+            <path d="M7.8 9.2h8.4l1 2.8H6.8l1-2.8z" fill="#FF9838"></path>
+            <circle cx="8" cy="14.6" r="1.2" fill="#FF8019"></circle>
+            <circle cx="16" cy="14.6" r="1.2" fill="#FF8019"></circle>
+          </svg>
+        </span>
+        <span>租车自驾</span>
+      </a>
+      <a href="/m/cars?tab=transfer&searched=1" class="m-transfer-qcard">
+        <span class="m-transfer-qbadge m-transfer-qbadge--teal" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="9.5" y="4.5" width="5" height="2.4" rx="1" fill="#FFE66D"></rect>
+            <path d="M4.5 14.2l1.8-4.8A2.2 2.2 0 0 1 8.4 8h7.2a2.2 2.2 0 0 1 2.1 1.4l1.8 4.8v3.8a1.2 1.2 0 0 1-1.2 1.2h-1.1a1.2 1.2 0 0 1-1.2-1.2v-1H8v1a1.2 1.2 0 0 1-1.2 1.2H5.7a1.2 1.2 0 0 1-1.2-1.2v-3.8z" fill="#FFFFFF"></path>
+            <path d="M7.8 9.6h8.4l1 2.6H6.8l1-2.6z" fill="#00B894"></path>
+            <circle cx="8" cy="14.8" r="1.2" fill="#00A884"></circle>
+            <circle cx="16" cy="14.8" r="1.2" fill="#00A884"></circle>
+          </svg>
+        </span>
+        <span>立即打车</span>
+      </a>
+      <a href="/m/cars?tab=charter" class="m-transfer-qcard">
+        <span class="m-transfer-qbadge m-transfer-qbadge--indigo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 13.5l1.4-5.2A2.2 2.2 0 0 1 7.5 6.8h9a2.2 2.2 0 0 1 2.1 1.5l1.4 5.2v4.3a1.2 1.2 0 0 1-1.2 1.2h-1a1.2 1.2 0 0 1-1.2-1.2v-1H7.4v1a1.2 1.2 0 0 1-1.2 1.2h-1A1.2 1.2 0 0 1 4 17.8v-4.3z" fill="#FFFFFF"></path>
+            <rect x="6.5" y="8.5" width="4.8" height="3.2" rx="0.8" fill="#5B6CFF"></rect>
+            <rect x="12.7" y="8.5" width="4.8" height="3.2" rx="0.8" fill="#5B6CFF"></rect>
+            <circle cx="7.8" cy="14.6" r="1.1" fill="#5B6CFF"></circle>
+            <circle cx="16.2" cy="14.6" r="1.1" fill="#5B6CFF"></circle>
+          </svg>
+        </span>
+        <span>粤港澳车</span>
+      </a>
+    </div>
+  </section>
+  {% else %}
+  <!-- Post-Search Transfer Fleet Results -->
+  <section class="m-sec" id="m-transfer-list" style="margin-top:10px;">
+    <div class="m-sec-title">
+      <h2>接送机一口价专车（{{ cars|length }}）</h2>
+      <a class="m-sec-title__more" href="/m/cars?tab=transfer" style="color:#0086F6;">重新查询</a>
+    </div>
+    {% for car in cars %}
+    <article class="m-car-card" style="margin-bottom:8px;">
+      <div class="m-car-card__top">
+        <div class="m-car-card__img m-car-card__img--studio" style="width:104px;height:70px;">
+          <img src="{{ car.image }}" alt="{{ car.name }}">
+          <span class="m-vr-badge">{{ car.badge }}</span>
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:800;color:#0F294D;">{{ car.name }}</div>
+          <div style="font-size:11px;color:#455873;margin-top:2px;">{{ car.spec }}</div>
+          <div style="font-size:11px;color:#8592A6;margin-top:2px;">覆盖：{{ car.city }} · {{ car.pickup }}</div>
+        </div>
+      </div>
+      <div class="m-tag-row" style="margin-top:7px;">
+        <span class="m-vip-save">黄金贵宾立减¥{{ car.vip_save }}</span>
+        {% for tg in car.tag_list[:2] %}
+        <span class="m-tag m-tag--mint">{{ tg }}</span>
+        {% endfor %}
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #F2F5F9;">
+        <div>
+          <span class="m-price-val">¥{{ car.price }}<small> 一口价</small></span>
+          <span class="m-price-orig" style="margin-left:4px;">¥{{ car.orig_price }}</span>
+        </div>
+        <button type="button"
+                class="m-btn m-btn--sm"
+                data-book-trigger="1"
+                data-book-mode="car"
+                data-book-action="/m/cars/create-order"
+                data-book-title="{{ car.name }}"
+                data-book-sub="{{ car.pickup }} 专车接送"
+                data-book-price="{{ car.price }}"
+                data-book-unit="趟"
+                data-book-hide-qty="1"
+                data-book-date="2026-11-05"
+                data-book-fields='{"car_id":"{{ car.id }}","mode":"transfer","transfer_type":"{{ transfer_type }}","pickup":"{{ airport or "上海浦东国际机场" }}","dropoff":"{{ dropoff or "外滩/陆家嘴金融区" }}"}'>
+          立即预订
+        </button>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% endif %}
+
+{% else %}
+<section class="m-sec">
+  <div class="m-sec-title">
+    <h2>热门包车司导线路（{{ cars|length }}）</h2>
+    <span class="m-sec-title__more">一价全含 · 行程随心</span>
+  </div>
+  {% for car in cars %}
+  <article class="m-car-card" style="margin-bottom:8px;">
+    <div class="m-car-card__top">
+      <div class="m-car-card__img m-car-card__img--studio" style="width:108px;height:74px;">
+        <img src="{{ car.image }}" alt="{{ car.name }}">
+        <span class="m-vr-badge">{{ car.badge }}</span>
+      </div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:14px;font-weight:800;color:#0F294D;">{{ car.name }}</div>
+        <div style="font-size:11px;color:#455873;margin-top:3px;">{{ car.spec }}</div>
+        <div style="font-size:11px;color:#8592A6;margin-top:2px;">{{ car.pickup }}</div>
+      </div>
+    </div>
+    <div class="m-tag-row" style="margin-top:8px;">
+      <span class="m-vip-save">黄金贵宾立减¥{{ car.vip_save }}</span>
+      {% for tg in car.tag_list %}
+      <span class="m-tag">{{ tg }}</span>
+      {% endfor %}
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid #F2F5F9;">
+      <div>
+        <span class="m-price-val">¥{{ car.price }}<small>/天</small></span>
+        <span class="m-price-orig" style="margin-left:4px;">¥{{ car.orig_price }}</span>
+      </div>
+      <button type="button"
+              class="m-btn m-btn--sm"
+              data-book-trigger="1"
+              data-book-mode="car"
+              data-book-action="/m/cars/create-order"
+              data-book-title="{{ car.name }}"
+              data-book-sub="{{ car.pickup }}"
+              data-book-price="{{ car.price }}"
+              data-book-unit="天"
+              data-book-qty-name="days"
+              data-book-qty-label="包车天数"
+              data-book-date="2026-11-05"
+              data-book-fields='{"car_id":"{{ car.id }}","mode":"charter","pickup":"{{ car.pickup }}"}'>
+        立即预订
+      </button>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block bottom_bar %}
+{% if tab == 'transfer' %}
+<!-- APK V8.98.2 Transfer 2-Tab Bottom Bar (Outlined Duotone Native Style) -->
+<nav class="m-tabbar m-tabbar--2" aria-label="接送机底部导航">
+  <a class="m-tabbar__item is-active" href="/m/cars?tab=transfer">
+    <span class="m-tabbar__icon">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5.5 9.8V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.8L12 3.8 5.5 9.8z" fill="currentColor" fill-opacity="0.16" stroke="none"></path>
+        <path d="M3.5 10.5L12 3.5l8.5 7"></path>
+        <path d="M5.5 9.8V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.8"></path>
+        <path d="M9.6 20.5v-5a2.4 2.4 0 0 1 4.8 0v5"></path>
+      </svg>
+    </span>
+    <span>首页</span>
+  </a>
+  <a class="m-tabbar__item" href="/m/trips?kind=car">
+    <span class="m-tabbar__icon">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4.5" y="3.5" width="15" height="17" rx="2.2"></rect>
+        <line x1="8.2" y1="8.5" x2="15.8" y2="8.5"></line>
+        <line x1="8.2" y1="12.2" x2="15.8" y2="12.2"></line>
+        <line x1="8.2" y1="16" x2="12.5" y2="16"></line>
+      </svg>
+    </span>
+    <span>订单</span>
+  </a>
+</nav>
+{% else %}
+<!-- APK V8.98.2 Rental 4-Tab Bottom Bar (True ¥ Ticket & Open Roadbook) -->
+<nav class="m-tabbar m-tabbar--4" aria-label="用车频道底部导航">
+  <a class="m-tabbar__item is-active" href="/m/cars?tab={{ tab }}">
+    <span class="m-tabbar__icon">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5.5 9.8V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.8L12 3.8 5.5 9.8z" fill="currentColor" fill-opacity="0.16" stroke="none"></path>
+        <path d="M3.5 10.5L12 3.5l8.5 7"></path>
+        <path d="M5.5 9.8V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.8"></path>
+        <path d="M9.6 20.5v-5a2.4 2.4 0 0 1 4.8 0v5"></path>
+      </svg>
+    </span>
+    <span>首页</span>
+  </a>
+  <a class="m-tabbar__item" href="/m/cars?tab=rental&searched=1&city=%E4%B8%89%E4%BA%9A&days=3">
+    <span class="m-tabbar__icon">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5.5" width="18" height="13" rx="2.4"></rect>
+        <path d="M9.5 8.5l2.5 3 2.5-3"></path>
+        <line x1="9.2" y1="12.5" x2="14.8" y2="12.5"></line>
+        <line x1="12" y1="11.5" x2="12" y2="16"></line>
+      </svg>
+    </span>
+    <span>周末闪租</span>
+  </a>
+  <a class="m-tabbar__item" href="/m/community">
+    <span class="m-tabbar__icon">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 5.5c2.5-.8 5.8-.5 9 1.5 3.2-2 6.5-2.3 9-1.5v13c-2.5-.8-5.8-.5-9 1.5-3.2-2-6.5-2.3-9-1.5v-13z"></path>
+        <line x1="12" y1="7" x2="12" y2="20"></line>
+        <line x1="6.2" y1="10" x2="9.4" y2="10.8"></line>
+        <line x1="14.6" y1="10.8" x2="17.8" y2="10"></line>
+      </svg>
+    </span>
+    <span>自驾路书</span>
+  </a>
+  <a class="m-tabbar__item" href="/m/trips?kind=car">
+    <span class="m-tabbar__icon">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4.5" y="3.5" width="15" height="17" rx="2.2"></rect>
+        <line x1="8.2" y1="8.5" x2="15.8" y2="8.5"></line>
+        <line x1="8.2" y1="12.2" x2="15.8" y2="12.2"></line>
+        <line x1="8.2" y1="16" x2="12.5" y2="16"></line>
+      </svg>
+    </span>
+    <span>我的订单</span>
+  </a>
+</nav>
+{% endif %}
+{% endblock %}
+
+{% block overlays %}
+  {% include 'mobile_book_sheet.html' %}
+{% endblock %}

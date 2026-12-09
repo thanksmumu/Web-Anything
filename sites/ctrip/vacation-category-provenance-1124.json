@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_capture": "evidence/browser-worker/authorized-browser-export/routes/vacation-category-observed-source-900-selected_open.json",
+  "source_capture_sha256": "f7d897b033a585444426113ed1e03dc8a6b21a53ca7ba230bcd5530961e9b09a",
+  "category": {
+    "id": "64",
+    "label": "出发地参团",
+    "return_id": "126",
+    "return_label": "全部产品"
+  },
+  "transformation": "Exact captured loading-state children after index_top_wrap; remove worker attributes and localize existing official background image. Initial populated landing template and assets remain unchanged. Selection retains observed loading boundary; no invented results or completion transition.",
+  "loading_template": "templates/vacation-category-loading.html",
+  "official_background": {
+    "observed_url": "https://ak-s-cw.tripcdn.com/modules/vacation/vacationpic/online/tourpic/home/home_ad-con_bg_810_254.jpeg",
+    "retained_official_url": "https://bd-s.tripcdn.cn/modules/vacation/vacationpic/online/tourpic/home/home_ad-con_bg_810_254.jpeg",
+    "local_path": "/assets/vacations/1e20f26d83dad8639fc275bb.jpg",
+    "sha256": "5a4df19261267eceeb3222ffa7c79932aa3e9fe66b7290b8a6f752520d81da24",
+    "mapping_basis": "Identical official resource pathname on observed and retained CDN hosts; current-host byte identity not independently asserted."
+  },
+  "limitations": [
+    "Fresh source recommendation-loading calls are worker-blocked; only public category selection, loading presentation and return are exercised.",
+    "900px source and native document width 1174 remains a strict responsive failure."
+  ]
+}

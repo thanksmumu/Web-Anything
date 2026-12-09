@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "implemented_not_family_verified",
+  "source_route": "https://you.ctrip.com/",
+  "source_capture": "evidence/browser-worker/authorized-browser-export/routes/guide-home-public-1124.json",
+  "source_control": {
+    "selector": ".footerseo a[href='/place/shanghai2.html'][title='上海旅游攻略']",
+    "label": "上海",
+    "href": "/place/shanghai2.html"
+  },
+  "candidate_route": "/guides/community",
+  "candidate_control": {
+    "selector": ".footerseo a[data-source-href='/place/shanghai2.html'][title='上海旅游攻略']",
+    "href": "/guides/shanghai"
+  },
+  "reason": "The frozen public footer anchor lost its href despite its observed destination already being locally implemented.",
+  "geometry_change": false,
+  "evidence_report": "sdk-output-auto-b1-1795626194/guide-footer-replay.json",
+  "limitations": [
+    "Only this public read-only destination link is repaired; guides-family state and responsive closure remain incomplete.",
+    "No booking, account, passenger or transaction actions are included."
+  ]
+}

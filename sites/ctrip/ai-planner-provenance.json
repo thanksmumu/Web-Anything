@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "source_captures": [
+    "ai-planner-entry-b4",
+    "ai-planner-preferences-b4",
+    "ai-planner-dates-b4",
+    "ai-planner-destination-empty-b4",
+    "ai-planner-departure-b4",
+    "ai-planner-validation-observed-b4",
+    "ai-planner-three-days-b4",
+    "ai-planner-calendar-b5",
+    "ai-planner-calendar-confirmed-b5",
+    "ai-planner-calendar-next-b5",
+    "ai-planner-calendar-range-b5",
+    "ai-planner-calendar-start-b5",
+    "ai-planner-flexible-confirmed-b5",
+    "ai-planner-flexible-hundred-days-b5",
+    "ai-planner-flexible-increment-b5",
+    "ai-planner-flexible-large-days-b5",
+    "ai-planner-flexible-limit-b5",
+    "ai-planner-flexible-max-days-b5",
+    "ai-planner-flexible-month-b5",
+    "ai-planner-flexible-over-limit-b5",
+    "ai-planner-flexible-reset-b5",
+    "ai-planner-flexible-ten-days-b5",
+    "ai-planner-flexible-two-months-b5",
+    "ai-planner-flexible-zero-days-b5",
+    "ai-missing-assets-repair-b2-1794245129"
+  ],
+  "records": [
+    {
+      "bytes": 10248,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/4871c793167d042d87dc676f.css",
+      "sha256": "446b1deb622f01cce7a4351926991923abb9fbf718fec493f67a627d4106fe47",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/05757567dcf631e1.css",
+      "local_path": "assets/ai-planner/4871c793167d042d87dc676f.css",
+      "local_sha256": "4cca55afed4c8d7143244b68d0a0654b07937c88fe05ec7da786253b640023fe"
+    },
+    {
+      "bytes": 45644,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/661a3b63abe8cc9bb12c39cd.css",
+      "sha256": "f89f2265b8cc8ff6230c9eeac38c357a5f94f0cb15a6c58dc8096188b9239f8a",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/6576e161e0da90ff.css",
+      "local_path": "assets/ai-planner/661a3b63abe8cc9bb12c39cd.css",
+      "local_sha256": "ebbebedece81702198bead4ce80fbaafc23bcb57e9f08cd66c4372d3979a9e3b"
+    },
+    {
+      "bytes": 65737,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/c86ff867572c2f9e10334de4.css",
+      "sha256": "817b0ed50aac690b01ecf73ea7933a43bed3354fca3cddae2faba07c57e89be2",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/657aec0218ecd0e4.css",
+      "local_path": "assets/ai-planner/c86ff867572c2f9e10334de4.css",
+      "local_sha256": "b003f8171972c342c7d51c1970a6b5aada715f42ca21a9402a26c991e22222a5"
+    },
+    {
+      "bytes": 6243,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/9efd52213d69b3a436e91efc.css",
+      "sha256": "78cd8bcd4ff7ad3df0cfa57929865cdf04fbe394babb5ecb585d138eb0092bdc",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/ae484df52a42cae3.css",
+      "local_path": "assets/ai-planner/9efd52213d69b3a436e91efc.css",
+      "local_sha256": "bfaeddbaa2d095d7687b2cb6025c74fdf7f350fe95a1dfbd63d324de8030109a"
+    },
+    {
+      "bytes": 14635,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/44432fa73adecb2d79e3d22d.css",
+      "sha256": "ae6c890ddc87e2f2cace68f5f099036f3351fbb3a1a603d381be75d8a1e2b02d",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/c6ff5bb5284ac41f.css",
+      "local_path": "assets/ai-planner/44432fa73adecb2d79e3d22d.css",
+      "local_sha256": "b7c178cc69b7f04f8896b264b3819e82a6564a352de66085c0105d6891a648b9"
+    },
+    {
+      "bytes": 490816,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/79e86a534f91069c2a50df21.css",
+      "sha256": "eea601d1951e7f1e9105ae2125d3b2683f8d365638e14e847ec99db29ead313d",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/e9ab2a97695fe7df.css",
+      "local_path": "assets/ai-planner/79e86a534f91069c2a50df21.css",
+      "local_sha256": "b236faaeb38f25d183a30a1ab3106852e2692bbf6a63dfa77617f421d4305189"
+    },
+    {
+      "bytes": 45717,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/8b1234c2a4d715c0b6234926.css",
+      "sha256": "34966a35e7d52e125f3b344173471746e3c3b2be5dac5148b070ad23cc2a2720",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/pages/_app.css",
+      "local_path": "assets/ai-planner/8b1234c2a4d715c0b6234926.css",
+      "local_sha256": "50b276ccc4ff69a59d8c0405911409fd8962477cc4951578b8a2438946b02ef1"
+    },
+    {
+      "bytes": 57556,
+      "contentType": "font/ttf",
+      "kind": "font",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/41f2b661a76c94efd12f57b9.ttf",
+      "sha256": "8754279f74c90ea703b6b57e526d86a619ce85e925c2e19902f249948406f3ab",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/imgs/src/fonts/crn_font_ctrip_super_map2024.ttf",
+      "local_path": "assets/ai-planner/41f2b661a76c94efd12f57b9.ttf",
+      "local_sha256": "8754279f74c90ea703b6b57e526d86a619ce85e925c2e19902f249948406f3ab"
+    },
+    {
+      "bytes": 69960,
+      "contentType": "font/ttf",
+      "kind": "font",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/e7841808b2bbc44823c562ca.ttf",
+      "sha256": "fc183d8b0a1aff55359c4d116f9e966480b397590597c2f552c30e606a581ab3",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/imgs/src/fonts/crn_font_xtaro_route.ttf",
+      "local_path": "assets/ai-planner/e7841808b2bbc44823c562ca.ttf",
+      "local_sha256": "fc183d8b0a1aff55359c4d116f9e966480b397590597c2f552c30e606a581ab3"
+    },
+    {
+      "bytes": 4888,
+      "contentType": "image/webp",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/b141fca51d296808f121540c.webp",
+      "sha256": "7dd21ddd4dc760f61463522aa8d319faceb0f92f01a89bfff0f5264ff97bfa01",
+      "url": "https://pages.c-ctrip.com/travel-map-assets/xtaro/empty_c_no_result_W_1920_1080.png_.webp?_fr=wc",
+      "local_path": "assets/ai-planner/b141fca51d296808f121540c.webp",
+      "local_sha256": "7dd21ddd4dc760f61463522aa8d319faceb0f92f01a89bfff0f5264ff97bfa01"
+    },
+    {
+      "bytes": 4888,
+      "contentType": "image/webp",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-entry-b4/d95b8347f314155c2da48bad.webp",
+      "sha256": "7dd21ddd4dc760f61463522aa8d319faceb0f92f01a89bfff0f5264ff97bfa01",
+      "url": "https://pages.c-ctrip.com/travel-map-assets/xtaro/empty_c_no_result_W_2048_1536.png_.webp?_fr=wc",
+      "local_path": "assets/ai-planner/d95b8347f314155c2da48bad.webp",
+      "local_sha256": "7dd21ddd4dc760f61463522aa8d319faceb0f92f01a89bfff0f5264ff97bfa01"
+    },
+    {
+      "bytes": 3037,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/b7e747d55ccc494be30dd096.png",
+      "sha256": "921fa3c5c9de97220fdb4ff15945cec529043e103603c12ab566185a149e6fb0",
+      "url": "https://pages.ctrip.com/cct-map/xtaro-map/ctrip_planner_logo.png",
+      "local_path": "assets/ai-planner/b7e747d55ccc494be30dd096.png",
+      "local_sha256": "921fa3c5c9de97220fdb4ff15945cec529043e103603c12ab566185a149e6fb0"
+    },
+    {
+      "bytes": 1334,
+      "contentType": "image/webp",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/24744a28d3a5c54ac19d81ce.webp",
+      "sha256": "b9176cdba03f538006ab61767c644e4c1c5328d9290aba039d4f1086993bb306",
+      "url": "https://pages.ctrip.com/cct-map/xtaro-map/startPage_dateBubble_arrow_W_1920_1080.png_.webp?_fr=wc",
+      "local_path": "assets/ai-planner/24744a28d3a5c54ac19d81ce.webp",
+      "local_sha256": "b9176cdba03f538006ab61767c644e4c1c5328d9290aba039d4f1086993bb306"
+    },
+    {
+      "bytes": 90872,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/c13f4395558b4f12a38d5128.png",
+      "sha256": "03d468cf833a6c6030301778ab14bffec60ff9b685dc3ddfd5d8bbcf0e5c4413",
+      "url": "https://pages.ctrip.com/cct-map/xtaro-map/start_page_choose_bg.png",
+      "local_path": "assets/ai-planner/c13f4395558b4f12a38d5128.png",
+      "local_sha256": "03d468cf833a6c6030301778ab14bffec60ff9b685dc3ddfd5d8bbcf0e5c4413"
+    },
+    {
+      "bytes": 52911,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/967eec2766514d056887b516.png",
+      "sha256": "91d42bb38338a446e820cf1d314a99ecea8264734b267b014be4532c3836f92f",
+      "url": "https://pages.ctrip.com/cct-map/xtaro-map/start_page_head_bg.png",
+      "local_path": "assets/ai-planner/967eec2766514d056887b516.png",
+      "local_sha256": "91d42bb38338a446e820cf1d314a99ecea8264734b267b014be4532c3836f92f"
+    },
+    {
+      "bytes": 8311,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/ccd95d5145e1d498f596cfb9.png",
+      "sha256": "c1d997955a5d371fbac1e1a5173cc72b522ef1f8899014c69e47f26a7d2981b7",
+      "url": "https://pages.ctrip.com/cct-map/xtaro-map/start_page_openAI_btn.png",
+      "local_path": "assets/ai-planner/ccd95d5145e1d498f596cfb9.png",
+      "local_sha256": "c1d997955a5d371fbac1e1a5173cc72b522ef1f8899014c69e47f26a7d2981b7"
+    },
+    {
+      "bytes": 18753,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-planner-three-days-b4/2c26196b33c53c0add9ac30d.css",
+      "sha256": "27cad7175db2445f5d3bfd18eacd05970707555c85262e165ca536dc797fe32f",
+      "url": "https://webresource.c-ctrip.com/ares2/basebiz/accountsresource/%5E2.0.0/default/css/maskComponent.css?expires=1d",
+      "local_path": "assets/ai-planner/2c26196b33c53c0add9ac30d.css",
+      "local_sha256": "ba8476abcb965d17f9c2e6f0e3f160a6d3b349b79dd30690f3457db3287ac7a1"
+    },
+    {
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/serverStatic/crn_font_trip_super_map2024.ttf",
+      "method": "GET",
+      "provenance": "Exact @font-face URL in fresh official stylesheet capture; bounded static asset fetch, no account requests.",
+      "status": 200,
+      "final_url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/serverStatic/crn_font_trip_super_map2024.ttf",
+      "content_type": "font/ttf",
+      "path": "evidence/asset-repair-b2-1794245129/crn_font_trip_super_map2024.ttf",
+      "sha256": "bdf1d912c86c14827d3c8dbac34093653c971b6ef1fa5bdcb073d7b1b7e990e3",
+      "bytes": 37100,
+      "local_path": "assets/ai-planner/crn_font_trip_super_map2024.ttf"
+    },
+    {
+      "bytes": 13500,
+      "contentType": "image/webp",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-missing-assets-repair-b2-1794245129/1d0ea5025439075b18c1c338.webp",
+      "sha256": "6d25ac3d7d4f83d8e9902d17e23101f427ba64d01288c75bf1c672c647d59fcf",
+      "url": "https://static.tripcdn.com/modules/fx/xtaro-atom/noResult.72f914e30dfc25d2721708961cd9586f_W_1920_1080.png_.webp?_fr=wc",
+      "local_path": "assets/ai-planner/noResult.72f914e3.webp"
+    }
+  ],
+  "url_mapping": {
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/05757567dcf631e1.css": "/assets/ai-planner/4871c793167d042d87dc676f.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/6576e161e0da90ff.css": "/assets/ai-planner/661a3b63abe8cc9bb12c39cd.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/657aec0218ecd0e4.css": "/assets/ai-planner/c86ff867572c2f9e10334de4.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/ae484df52a42cae3.css": "/assets/ai-planner/9efd52213d69b3a436e91efc.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/c6ff5bb5284ac41f.css": "/assets/ai-planner/44432fa73adecb2d79e3d22d.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/e9ab2a97695fe7df.css": "/assets/ai-planner/79e86a534f91069c2a50df21.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/css/pages/_app.css": "/assets/ai-planner/8b1234c2a4d715c0b6234926.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/imgs/src/fonts/crn_font_ctrip_super_map2024.ttf": "/assets/ai-planner/41f2b661a76c94efd12f57b9.ttf",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/imgs/src/fonts/crn_font_xtaro_route.ttf": "/assets/ai-planner/e7841808b2bbc44823c562ca.ttf",
+    "https://pages.c-ctrip.com/travel-map-assets/xtaro/empty_c_no_result_W_1920_1080.png_.webp?_fr=wc": "/assets/ai-planner/b141fca51d296808f121540c.webp",
+    "https://pages.c-ctrip.com/travel-map-assets/xtaro/empty_c_no_result_W_2048_1536.png_.webp?_fr=wc": "/assets/ai-planner/d95b8347f314155c2da48bad.webp",
+    "https://pages.ctrip.com/cct-map/xtaro-map/ctrip_planner_logo.png": "/assets/ai-planner/b7e747d55ccc494be30dd096.png",
+    "https://pages.ctrip.com/cct-map/xtaro-map/startPage_dateBubble_arrow_W_1920_1080.png_.webp?_fr=wc": "/assets/ai-planner/24744a28d3a5c54ac19d81ce.webp",
+    "https://pages.ctrip.com/cct-map/xtaro-map/start_page_choose_bg.png": "/assets/ai-planner/c13f4395558b4f12a38d5128.png",
+    "https://pages.ctrip.com/cct-map/xtaro-map/start_page_head_bg.png": "/assets/ai-planner/967eec2766514d056887b516.png",
+    "https://pages.ctrip.com/cct-map/xtaro-map/start_page_openAI_btn.png": "/assets/ai-planner/ccd95d5145e1d498f596cfb9.png",
+    "https://webresource.c-ctrip.com/ares2/basebiz/accountsresource/%5E2.0.0/default/css/maskComponent.css?expires=1d": "/assets/ai-planner/2c26196b33c53c0add9ac30d.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/serverStatic/crn_font_trip_super_map2024.ttf": "/assets/ai-planner/crn_font_trip_super_map2024.ttf",
+    "https://static.tripcdn.com/modules/fx/xtaro-atom/noResult.72f914e30dfc25d2721708961cd9586f_W_1920_1080.png_.webp?_fr=wc": "/assets/ai-planner/noResult.72f914e3.webp"
+  },
+  "excluded_asset_rule": "No tracking pixels, analytics or risk fingerprints are selected runtime assets.",
+  "grounding": "Anonymous public planner and exact observed field-validation, empty suggestions, preferences, flexible-day panel, selected three-day state. Manual create and login lead to official sign-in. Map data and search queries were blocked; no generated itinerary is fabricated.",
+  "responsive_geometry": {
+    "source_1920_left_panel_width": 945,
+    "source_900_left_panel_width": 660,
+    "evidence": [
+      "evidence/browser-worker/authorized-browser-export/routes/ai-planner-entry-b4.json",
+      "evidence/browser-worker/authorized-browser-export/routes/ai-planner-responsive-900-b4.json"
+    ],
+    "local_rule": "Use the exact observed 660px left panel at widths up to 900px. Source minimum-width overflow is not hidden or waived; no broader responsive pass is claimed."
+  },
+  "calendar_continuation": {
+    "source_captures": [
+      "ai-planner-calendar-b5",
+      "ai-planner-calendar-confirmed-b5",
+      "ai-planner-calendar-next-b5",
+      "ai-planner-calendar-range-b5",
+      "ai-planner-calendar-start-b5",
+      "ai-planner-flexible-confirmed-b5",
+      "ai-planner-flexible-hundred-days-b5",
+      "ai-planner-flexible-increment-b5",
+      "ai-planner-flexible-large-days-b5",
+      "ai-planner-flexible-limit-b5",
+      "ai-planner-flexible-max-days-b5",
+      "ai-planner-flexible-month-b5",
+      "ai-planner-flexible-over-limit-b5",
+      "ai-planner-flexible-reset-b5",
+      "ai-planner-flexible-ten-days-b5",
+      "ai-planner-flexible-two-months-b5",
+      "ai-planner-flexible-zero-days-b5"
+    ],
+    "implementation": "Existing captured date dialog extended with source-observed calendar/flexible tabs, range selection, next/previous month, confirmation, selected-state reopening, independent month/day selection, day-count input and +/- controls. Month tiles no longer bind as days 8..19. Days accept 1..90; above-limit error retains previous selection.",
+    "hidden_state_cleanup": "Only display:none captured suggestion components were removed from non-empty templates in the prior checkpoint. The visible empty illustration now uses the recovered exact official image.",
+    "replay": "sdk-output-auto-b5-1794190901/ai-calendar-checks.json",
+    "acceptance": "Bounded controls only; resource/responsive/family-wide failures retained."
+  },
+  "historical_unresolved_resources": [
+    "https://static.tripcdn.com/modules/fx/xtaro-atom/noResult.72f914e30dfc25d2721708961cd9586f_W_1920_1080.png_.webp?_fr=wc",
+    "https://static.tripcdn.com/modules/fx/xtaro-atom/noResult.72f914e30dfc25d2721708961cd9586f_W_2048_1536.png_.webp?_fr=wc",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/static/imgs/src/fonts/crn_font_trip_super_map2024.ttf"
+  ],
+  "unresolved_resources": [],
+  "historical_resource_failure": "Source screenshot contains the exact official empty-result illustration, but permitted worker capture omitted bytes. Source CDN navigation was denied (source navigation must remain on the authorized site), not bypassed. Local missing-image checks and visual failure remain mandatory.",
+  "resource_failure": "Exact official noResult illustration recovered in fresh worker capture and used locally. See resource-repair-provenance-b2.json and current resource/visual checks.",
+  "historical_additional_font_failure": "Source logs report HTTP 200 for crn_font_trip_super_map2024.ttf, but all planner capture bundles omitted it. Departure search magnifier is missing locally. No font substitution or glyph stand-in is used; departure visual check fails.",
+  "additional_font_failure": "Resolved using the exact serverStatic crn_font_trip_super_map2024.ttf URL from the official CSS. No substituted icon or font."
+}

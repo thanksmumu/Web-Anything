@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "Anonymous header orders dropdown only; existing synthetic ticketing order pages remain local extensions, not source-observed account pages.",
+  "source_capture": "evidence/browser-worker/authorized-browser-export/routes/account-orders-menu-open-b8.json",
+  "source_capture_sha256": "96667503891c46e102acdf78451468e4bc5c159910252ef67f668ecdab2762cf",
+  "template": "templates/account-order-menu.html",
+  "source_dom_classes_preserved": true,
+  "source_styles": "Existing captured inline topLayer CSS and official pc_home icon font",
+  "links": [
+    {
+      "label": "机票+相关订单",
+      "source_route": "https://my.ctrip.com/myinfo/flight",
+      "local_route": "/signin?order_type=flight",
+      "target": "#account-order-flight"
+    },
+    {
+      "label": "酒店订单",
+      "source_route": "https://my.ctrip.com/myinfo/hotel",
+      "local_route": "/signin?order_type=hotel",
+      "target": "#account-order-hotel"
+    },
+    {
+      "label": "旅游订单",
+      "source_route": "https://my.ctrip.com/myinfo/vacation",
+      "local_route": "/signin?order_type=vacation",
+      "target": "#account-order-vacation"
+    },
+    {
+      "label": "火车票订单",
+      "source_route": "https://my.ctrip.com/myinfo/domestictrain",
+      "local_route": "/signin?order_type=domestictrain",
+      "target": "#account-order-domestictrain"
+    },
+    {
+      "label": "全部订单",
+      "source_route": "https://my.ctrip.com/myinfo/all",
+      "local_route": "/signin?order_type=all",
+      "target": "#account-order-all"
+    },
+    {
+      "label": "手机号查订单",
+      "source_route": "https://passport.ctrip.com/user/member/fastOrder#ctm_ref=ssc_hp_myctrip_phoneorders_a",
+      "local_route": "/signin?order_type=phone",
+      "target": "#account-order-phone"
+    }
+  ],
+  "authorization_boundary": "All six anonymous destination types redirect to passport login; no authentication or account mutation attempted."
+}

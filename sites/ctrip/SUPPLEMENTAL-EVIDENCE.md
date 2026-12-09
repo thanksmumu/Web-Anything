@@ -1,0 +1,4 @@
+
+
+## Imported public ticketing supplement ctrip-ticketing-supplement-1794404240
+User authorized reuse of local ticketing public assets and regression references. Package: workspace/evidence/supplements/ctrip-ticketing-supplement-1794404240/manifest.json. 33 public CDN assets were added to this candidate assets/official and asset-provenance.json; six sanitized replay references are under replay-reference in the package. The references describe tests on a different local candidate, with target_validation_status=not_run; adapt and rerun against the current full-site candidate before claiming any pass. Keep all 13 required product families and extra discovered families. These materials grant no verified coverage or release credit. Original private/session/source authenticated exports and screenshots were not imported. Do not restart the local ticketing task. The remaining vacation 900px overflow still requires its own repair.

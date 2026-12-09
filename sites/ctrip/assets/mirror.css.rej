@@ -1,0 +1,6 @@
+--- sites/www-ctrip-com-sitewide-full/assets/mirror.css
++++ sites/www-ctrip-com-sitewide-full/assets/mirror.css
+@@ -2,2 +2 @@
+-@media (max-width: 1100px){body[data-capture="vacation-home"] #content{max-width:calc(100vw - 86px);overflow-x:auto}}
+-@media (max-width: 1100px){body[data-capture="vacation-home"] #content{width:calc(100vw - 86px)!important;min-width:0!important;overflow-x:auto!important}}
++@media (max-width: 1100px){body[data-capture="vacation-home"] .layout_content,body[data-capture="vacation-home"] .vacation_bd{width:calc(100vw - 96px)!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;overflow-x:auto!important}}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "profile": "task-driven",
+  "source_url": "https://www.ctrip.com/",
+  "entry_route": "/",
+  "clock": "2026-11-04T09:00:00+08:00",
+  "viewport": {
+    "width": 1920,
+    "height": 992
+  },
+  "runtime": {
+    "framework": "Flask",
+    "application": "app:app",
+    "database": "instance.db",
+    "immutable_seed": "seed.db",
+    "reset": "POST /api/reset",
+    "external_requests": false
+  },
+  "workflows": [
+    {
+      "id": "authorization-boundary",
+      "entry": "/",
+      "targets": [
+        "#header-signin",
+        "#authorization-submit-0",
+        "#authorization-home"
+      ],
+      "expected": "Captured public login boundary; authorization_required; no credential submission or invented identity"
+    },
+    {
+      "id": "train-book-refund",
+      "entry": "/",
+      "targets": [
+        "#nav-trains",
+        "#nav-domestic-trains",
+        "#label-departStation",
+        "#label-arriveStation",
+        "#label-departDate",
+        "#train-submit",
+        "#train-sort-price",
+        "#train-filter-available",
+        "#choose-G532",
+        "#seat-0",
+        "#add-passenger",
+        "#passenger-name",
+        "#passenger-document",
+        "#contact-phone",
+        "#passenger-consent",
+        "#review-price",
+        "#confirm-order",
+        "#request-refund",
+        "#refund-consent",
+        "#confirm-refund",
+        "#start-refund",
+        "#complete-refund"
+      ],
+      "expected": "Fictional SIM000003 persisted as 已退款 with ¥533 refund and audit timeline",
+      "grounding": "Public train search/results and blank passenger shell captured. Captured shell DOM/CSS restored locally. New passenger fields, review, order and refund behavior remain fictional local simulations beyond the source fetch restriction."
+    },
+    {
+      "id": "flight-roundtrip",
+      "entry": "/flights",
+      "targets": [
+        "#flight-origin",
+        "#flight-destination",
+        "#flight-date",
+        "#flight-trip-round",
+        "#flight-return",
+        "#flight-cabin-menu",
+        "#flight-cabin-0",
+        "#flight-submit",
+        "#flight-available",
+        "#flight-carrier",
+        "#flight-sort-price",
+        "#choose-MU5101",
+        "#seat-0",
+        "#passenger-name",
+        "#passenger-document",
+        "#contact-phone",
+        "#passenger-consent",
+        "#review-price",
+        "#confirm-order"
+      ],
+      "expected": "Fictional SIM000004 persisted as 待出行 at ¥1360 with return date 2026-11-14",
+      "grounding": "Loaded official flight home and read-only roundtrip search captured in b2. Public flight results remained unloaded; local fares, results and downstream steps are simulations, not observed private Ctrip behavior"
+    },
+    {
+      "id": "order-center",
+      "entry": "/orders",
+      "targets": [
+        "#order-query",
+        "#order-status",
+        "#filter-orders",
+        "#detail-SIM000003",
+        "#back-orders"
+      ],
+      "expected": "Local filtering, persistent detail, eligibility and terminal refund timeline"
+    }
+  ],
+  "ordered_browser_contract": "../../sdk-output-auto-b1-1793850485/task-contract.json",
+  "required_final_state": "instance.db byte-identical to seed.db after double reset",
+  "scope_exclusions": [
+    "Real authentication, private account state and payment",
+    "Observed-fidelity claim for unloaded flight results and unobserved booking",
+    "Hotels, tours, activities, road/sea transport, car hire, finance and other non-task Ctrip services",
+    "Ancillary airline check-in, invoicing, international rail and real customer support",
+    "Multi-city flight itineraries and infant-ticket policy"
+  ],
+  "coverage_claim": "Bounded local transport workflow, not full Ctrip product reconstruction"
+}

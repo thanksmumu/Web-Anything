@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>{{ page_title or '携程旅行' }}</title>
+  <link rel="stylesheet" href="/assets/mobile.css">
+</head>
+<body>
+  <div class="m-shell" data-active-tab="{{ active_tab }}">
+    <main class="m-main">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% block bottom_bar %}
+    <nav class="m-tabbar" aria-label="底部主导航">
+      <a class="m-tabbar__item {% if active_tab == 'home' %}is-active{% endif %}" href="/m" id="m-tab-home">
+        <span class="m-tabbar__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {% if active_tab == 'home' %}
+            <path d="M5.5 9.8V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.8L12 3.8 5.5 9.8z" fill="currentColor" fill-opacity="0.16" stroke="none"></path>
+            {% endif %}
+            <path d="M3.5 10.5L12 3.5l8.5 7"></path>
+            <path d="M5.5 9.8V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V9.8"></path>
+            <path d="M9.6 20.5v-5a2.4 2.4 0 0 1 4.8 0v5"></path>
+          </svg>
+        </span>
+        <span>首页</span>
+      </a>
+      <a class="m-tabbar__item {% if active_tab == 'messages' %}is-active{% endif %}" href="/m/messages" id="m-tab-messages">
+        <span class="m-tabbar__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 11.5a8.3 8.3 0 0 1-12.1 7.4L3.5 20.3l1.4-4.5a8.3 8.3 0 1 1 15.6-4.3z" {% if active_tab == 'messages' %}fill="currentColor" fill-opacity="0.16"{% endif %}></path>
+            <path d="M8.5 10.4h7"></path>
+            <path d="M8.5 13.8h4.5"></path>
+            <circle cx="15.2" cy="13.8" r="0.6" fill="currentColor" stroke="none"></circle>
+          </svg>
+          <span class="m-tabbar__badge {% if unread_count <= 0 or active_tab == 'home' %}m-hide{% endif %}" data-tab-badge="messages">{{ unread_count if unread_count <= 99 else '99+' }}</span>
+        </span>
+        <span>消息</span>
+      </a>
+      <a class="m-tabbar__item {% if active_tab == 'community' %}is-active{% endif %}" href="/m/community" id="m-tab-community">
+        <span class="m-tabbar__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.2" {% if active_tab == 'community' %}fill="currentColor" fill-opacity="0.16"{% endif %}></circle>
+            <ellipse cx="12" cy="12" rx="10.4" ry="3.7" transform="rotate(-24 12 12)"></ellipse>
+            <circle cx="9.6" cy="10.6" r="1" fill="currentColor" stroke="none"></circle>
+            <circle cx="14.4" cy="13.4" r="0.8" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </span>
+        <span>社区</span>
+      </a>
+      <a class="m-tabbar__item {% if active_tab == 'trips' %}is-active{% endif %}" href="/m/trips" id="m-tab-trips">
+        <span class="m-tabbar__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="5" width="16" height="15.5" rx="2.5" {% if active_tab == 'trips' %}fill="currentColor" fill-opacity="0.16"{% endif %}></rect>
+            <path d="M8 3v3.5M16 3v3.5"></path>
+            <path d="M4 9.8h16"></path>
+            <path d="M8.5 13.8h7M8.5 17h4.5"></path>
+          </svg>
+        </span>
+        <span>行程</span>
+      </a>
+      <a class="m-tabbar__item {% if active_tab == 'my' %}is-active{% endif %}" href="/m/my" id="m-tab-my">
+        <span class="m-tabbar__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8.2" r="4" {% if active_tab == 'my' %}fill="currentColor" fill-opacity="0.18"{% endif %}></circle>
+            <path d="M4.5 20c1.2-3.6 4.1-5.3 7.5-5.3s6.3 1.7 7.5 5.3" {% if active_tab == 'my' %}fill="currentColor" fill-opacity="0.14"{% endif %}></path>
+            <path d="M10.4 8.6a1.8 1.8 0 0 0 3.2 0"></path>
+          </svg>
+        </span>
+        <span>我的</span>
+      </a>
+    </nav>
+    {% endblock %}
+
+    {% block overlays %}{% endblock %}
+    <div id="m-toast" class="m-toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="/assets/mobile.js" defer></script>
+</body>
+</html>

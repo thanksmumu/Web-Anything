@@ -1,0 +1,344 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<div id="m-trips-page" class="m-trips-v26" data-created="{{ '1' if created else '0' }}" data-highlight="{{ highlight }}">
+  {% set order_mode = (tab != 'all') or (kind_filter != 'all') or q or status_filter or highlight or created %}
+
+  <!-- APK V8.98.2 Soft Sky-Blue Ambient Trips Header -->
+  <header class="m-trips-sky-hdr">
+    <div class="m-trips-sky-hdr__left">
+      <h1>{{ '我的订单' if order_mode else ('行程' if counts.upcoming > 0 else '暂无行程') }}</h1>
+      {% if counts.upcoming > 0 and not order_mode %}
+      <a href="/m/trips?tab=upcoming" class="m-trips-upcoming-pill">{{ counts.upcoming }}个待出行 ›</a>
+      {% endif %}
+    </div>
+    <div class="m-trips-sky-hdr__right">
+      <a href="/m/ai-planner" class="m-trips-hdr-act">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="8" x2="12" y2="16"></line>
+          <line x1="8" y1="12" x2="16" y2="12"></line>
+          <circle cx="12" cy="12" r="0.6" fill="#111827"></circle>
+        </svg>
+        <span>添加行程</span>
+      </a>
+      <button type="button" class="m-trips-hdr-act" data-open-overlay="m-trip-filter-overlay" id="m-trip-filter-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4.5" y1="7" x2="19.5" y2="7"></line>
+          <line x1="4.5" y1="12" x2="19.5" y2="12"></line>
+          <line x1="4.5" y1="17" x2="19.5" y2="17"></line>
+          <circle cx="19.5" cy="7" r="0.6" fill="#111827"></circle>
+        </svg>
+        <span>更多</span>
+      </button>
+    </div>
+  </header>
+
+  {% if not order_mode %}
+  <!-- APK V8.98.2 AI Map Route-Planning Hub Card (Vector River/Road Map + Official Ctrip POI Icons) -->
+  <section class="m-sec" style="margin-top:4px;">
+    <div class="m-trips-plan-card">
+      <div class="m-trips-plan-card__head">
+        <div class="m-trips-plan-card__title">
+          <strong>线路规划</strong>
+          <span class="m-trips-plan-brush" aria-hidden="true"></span>
+        </div>
+        <a href="/m/trips?tab=upcoming" class="m-trips-plan-card__more">我的线路 ›</a>
+      </div>
+
+      <div class="m-trips-map-canvas m-trips-map-canvas--v4 m-trips-map-canvas--v5">
+        <!-- Subtle Vector Street Grid, River & Dashed Itinerary Arcs Matching Loaded APK -->
+        <svg class="m-trips-map-bgsvg" viewBox="0 0 360 190" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 32 H360 M0 82 H360 M0 132 H360 M54 0 V190 M142 0 V190 M236 0 V190 M312 0 V190" stroke="#E2EEF9" stroke-width="1" fill="none"></path>
+          <path d="M-10 42 C 70 22, 155 68, 245 46 C 295 34, 335 50, 375 38 L375 60 C 330 72, 290 56, 240 68 C 150 90, 65 44, -10 64 Z" fill="#D5ECFF" fill-opacity="0.65"></path>
+          <path d="M12 146 L118 100 L214 130 L348 86" stroke="#FFFFFF" stroke-width="5.5" fill="none" stroke-opacity="0.88" stroke-linecap="round"></path>
+          <path d="M62 8 L108 184 M232 6 L266 184" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-opacity="0.82"></path>
+          <path d="M72 34 Q 130 68 182 96 T 296 86" stroke="#93C5FD" stroke-width="1.6" stroke-dasharray="4 4" fill="none"></path>
+        </svg>
+
+        <span class="m-map-pin m-map-pin--tl">
+          <img class="m-map-pin__png" src="/assets/guides/a39e49d2af17ee1d8a075eec.png" alt="" width="15" height="15">
+          <span>蜈支洲岛</span>
+        </span>
+        <span class="m-map-pin m-map-pin--tr">
+          <img class="m-map-pin__png" src="/assets/guides/a39e49d2af17ee1d8a075eec.png" alt="" width="15" height="15">
+          <span>椰梦长廊</span>
+        </span>
+        <span class="m-map-pin m-map-pin--ml">
+          <img class="m-map-pin__png" src="/assets/official/cb1d941dc8c12052e017bcc9.png" alt="" width="15" height="15">
+          <span>凤凰机场</span>
+        </span>
+        <div class="m-map-pin m-map-pin--center">
+          <img class="m-map-pin__png" src="/assets/guides/a39e49d2af17ee1d8a075eec.png" alt="" width="18" height="18">
+          <div>
+            <strong>亚特兰蒂斯</strong>
+            <small>海岛美景，纵情玩水</small>
+          </div>
+        </div>
+        <span class="m-map-pin m-map-pin--mr">
+          <img class="m-map-pin__png" src="/assets/guides/9cc9ab727845d3461a1d6cf6.png" alt="" width="15" height="15">
+          <span>酒店</span>
+        </span>
+
+        <a href="/m/ai-planner" class="m-trips-start-btn">
+          <strong>开始规划</strong>
+          <span>支持智能推荐线路</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APK Travel Map Strip -->
+  <section class="m-sec" style="margin-top:10px;">
+    <a href="/m/community" class="m-trips-map-strip">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="/assets/official/a9b0978fd9578b89806757a1.png" alt="" width="22" height="22" style="object-fit:contain;">
+        <strong style="font-size:15px;color:#111827;">旅游地图</strong>
+      </div>
+      <span style="font-size:12px;color:#6B7280;">发现你的旅行灵感 ›</span>
+    </a>
+  </section>
+
+  <!-- Clean Full-Bleed 3-Column City Inspiration Cards: 上海 (Zero Cheap Overlay Text, Zero Edge Slicing) -->
+  <section class="m-sec" style="margin-top:10px;">
+    <div class="m-card" style="padding:12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <strong style="font-size:16px;font-weight:900;color:#111827;">上海</strong>
+        <a href="/m/tickets?city=%E4%B8%8A%E6%B5%B7" class="m-trips-guide-pill">攻略 ›</a>
+      </div>
+      <div class="m-trips-inspo-grid3">
+        <a href="/m/tickets/tk_sh_disney" class="m-trips-inspo-card m-trips-inspo-card--grid3">
+          <div class="m-trips-inspo-media m-trips-inspo-media--v8">
+            <img src="/assets/guides/dd368fb7c160d4385c2d38e3.jpg" alt="上海迪士尼攻略合集">
+            <span class="m-trips-inspo-tag">攻略合集</span>
+            <span class="m-trips-play-dot" aria-hidden="true">▶</span>
+            <span class="m-trips-inspo-auth"><img src="/assets/community/abd4ed84a2188ae22a43127e.jpg" alt="" width="14" height="14">贝拉萌</span>
+          </div>
+          <div class="m-trips-inspo-card__t m-clamp-2">上海迪士尼童话城堡全攻略</div>
+        </a>
+        <a href="/m/community?city=%E4%B8%8A%E6%B5%B7" class="m-trips-inspo-card m-trips-inspo-card--grid3">
+          <div class="m-trips-inspo-media m-trips-inspo-media--v8">
+            <img src="/assets/guides/6f758da52be4a76a858dd781.jpg" alt="上海两天一夜必逛地标攻略">
+            <span class="m-trips-inspo-tag">笔记</span>
+            <span class="m-trips-play-dot" aria-hidden="true">▶</span>
+            <span class="m-trips-inspo-auth"><img src="/assets/community/6bf65136b5160eb64872f4f4.jpg" alt="" width="14" height="14">旅游美食分享</span>
+          </div>
+          <div class="m-trips-inspo-card__t m-clamp-2">上海两天一夜必逛地标路线</div>
+        </a>
+        <a href="/m/ai-planner" class="m-trips-inspo-card m-trips-inspo-card--grid3">
+          <div class="m-trips-inspo-media m-trips-inspo-media--v8">
+            <img src="/assets/guides/cd1373ec159c294d3bcdd35f.jpg" alt="上海2日游线路规划">
+            <span class="m-trips-inspo-tag">线路规划</span>
+            <span class="m-trips-inspo-auth">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 7h8a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h9"></path><circle cx="6" cy="7" r="1.5" fill="#FFF"></circle><circle cx="18" cy="19" r="1.5" fill="#FFF"></circle></svg>
+              <span>5个游玩点</span>
+            </span>
+          </div>
+          <div class="m-trips-inspo-card__t m-clamp-2">上海2日游：夜景与童话奇遇</div>
+        </a>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- Synced Live Orders Section (Immediately Visible Above Fold — Syncs Live With Desktop Web!) -->
+  <section class="m-sec" style="margin-top:10px;">
+    <div class="m-card" style="padding:10px 12px 12px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <strong style="font-size:15px;color:#111827;">我的行程订单（{{ counts.all }}）</strong>
+        {% if order_mode %}
+        <a href="/m/trips" style="font-size:12px;color:#0086F6;font-weight:700;">返回行程规划</a>
+        {% else %}
+        <a href="/m/trips?tab=all&kind=all&q=" style="font-size:12px;color:#8592A6;" data-open-overlay="m-trip-filter-overlay">筛选订单 ›</a>
+        {% endif %}
+      </div>
+
+      <!-- 4-Equal Status Tab Bar -->
+      <div class="m-order-tabs" style="margin:0 -12px 10px;border-radius:0;">
+        <a class="m-order-tab {% if tab == 'all' and not status_filter %}is-active{% endif %}" href="/m/trips?tab=all&kind={{ kind_filter }}">全部({{ counts.all }})</a>
+        <a class="m-order-tab {% if tab == 'unpaid' or status_filter == '待支付' %}is-active{% endif %}" href="/m/trips?tab=unpaid&kind={{ kind_filter }}">待付款({{ counts.unpaid }})</a>
+        <a class="m-order-tab {% if tab == 'upcoming' or status_filter == '待出行' %}is-active{% endif %}" href="/m/trips?tab=upcoming&kind={{ kind_filter }}">未出行({{ counts.upcoming }})</a>
+        <a class="m-order-tab {% if tab == 'review' or status_filter == '已完成' %}is-active{% endif %}" href="/m/trips?tab=review&kind={{ kind_filter }}">待点评({{ counts.review }})</a>
+      </div>
+
+      {% if kind_filter != 'all' or q or status_filter %}
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:#EEF6FF;border-radius:8px;font-size:12px;color:#006CE1;margin-bottom:10px;">
+        <span>已筛选：{{ kind_filter if kind_filter != 'all' else '全部品类' }}{% if status_filter %} · {{ status_filter }}{% endif %}{% if q %} · “{{ q }}”{% endif %}</span>
+        <a href="/m/trips" style="font-weight:700;">清除</a>
+      </div>
+      {% endif %}
+
+      {% if orders %}
+        {% for o in orders %}
+        <article class="m-trip-card {% if highlight == o.id %}is-highlight{% endif %}" data-order-id="{{ o.id }}" style="border:1px solid #EEF2F7;box-shadow:none;">
+          <div class="m-trip-card__top">
+            <div class="m-trip-kind">
+              <span>{{ o.kind_label }}</span>
+              <span class="m-trip-src">{{ o.source_label }}</span>
+            </div>
+            <span class="m-status-badge {% if o.status == '待出行' %}m-status-badge--upcoming{% elif o.status == '已完成' %}m-status-badge--done{% elif o.status == '待支付' %}m-status-badge--unpaid{% else %}m-status-badge--cancel{% endif %}">
+              {{ o.status }}
+            </span>
+          </div>
+
+          <div class="m-trip-card__title">{{ o.title }}</div>
+          <div class="m-trip-card__sub">{{ o.subtitle }}</div>
+
+          <div class="m-trip-card__meta">
+            <span>订单号 {{ o.id }}</span>
+            <span>日期 {{ o.travel_date }}</span>
+            <span>出行人 {{ o.passenger }}</span>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;">
+            <span style="font-size:11px;color:#8592A6;">下单时间 {{ o.created_at }}</span>
+            <span class="m-price-val" style="font-size:16px;">¥{{ '%g'|format(o.total) }}</span>
+          </div>
+
+          <div class="m-trip-card__actions">
+            {% if o.can_checkin %}
+              {% if o.checkin %}
+              <button type="button"
+                      class="m-btn m-btn--sm"
+                      data-voucher-btn="1"
+                      data-v-label="{{ o.checkin.label }}"
+                      data-v-id="{{ o.id }}"
+                      data-v-title="{{ o.title }}"
+                      data-v-date="{{ o.travel_date }}"
+                      data-v-seat="{{ o.checkin.seat_no }}"
+                      data-v-gate="{{ o.checkin.gate }}"
+                      data-v-pax="{{ o.passenger }}"
+                      data-v-code="{{ o.checkin.verify_code }}"
+                      data-v-tip="{{ o.checkin.boarding }}">
+                {{ '查看登机牌' if o.kind == 'flight' else '查看电子客票' }} ({{ o.checkin.seat_no }})
+              </button>
+              {% else %}
+              <button type="button" class="m-btn m-btn--sm" data-checkin-btn="{{ o.id }}">
+                {{ '在线值机/选座' if o.kind == 'flight' else '在线选座/电子票' }}
+              </button>
+              {% endif %}
+            {% elif o.can_voucher %}
+            <button type="button"
+                    class="m-btn m-btn--sm"
+                    data-voucher-btn="1"
+                    data-v-label="{{ '入园电子码' if o.kind == 'ticket' else ('入住电子凭证' if o.kind == 'hotel' else '电子出行凭证') }}"
+                    data-v-id="{{ o.id }}"
+                    data-v-title="{{ o.title }}"
+                    data-v-date="{{ o.travel_date }}"
+                    data-v-pax="{{ o.passenger }}"
+                    data-v-code="{{ o.verify_code }}"
+                    data-v-tip="请向商家/景区/服务人员出示此二维码核验使用">
+              {{ '入园码/凭证' if o.kind == 'ticket' else '查看电子凭证' }}
+            </button>
+            {% endif %}
+
+            {% if o.status == '待出行' %}
+            <button type="button"
+                    class="m-btn m-btn--outline m-btn--sm"
+                    data-cancel-trigger="{{ o.id }}"
+                    data-cancel-title="{{ o.title }}">
+              取消/退订
+            </button>
+            {% endif %}
+
+            <a href="/m/orders/{{ o.id }}" class="m-btn m-btn--ghost m-btn--sm">详情</a>
+          </div>
+        </article>
+        {% endfor %}
+      {% else %}
+        <div class="m-empty" style="padding:18px 8px;">
+          <div style="font-size:14px;font-weight:700;color:#0F294D;margin-bottom:4px;">暂无符合条件的行程订单</div>
+          <div style="font-size:12px;margin-bottom:10px;">预订酒店、机票、火车票、门票或用车后将实时同步至此</div>
+          <div style="display:flex;justify-content:center;gap:8px;">
+            <a href="/m/tickets" class="m-btn m-btn--sm">订门票</a>
+            <a href="/m/hotels" class="m-btn m-btn--ghost m-btn--sm">订酒店</a>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block overlays %}
+<!-- Right 75% Slide-out Filter Drawer -->
+<div class="m-overlay m-overlay--drawer" id="m-trip-filter-overlay" role="dialog" aria-modal="true" aria-label="订单高级筛选">
+  <div class="m-drawer">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">筛选订单</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+
+    <form method="get" action="/m/trips" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <input type="hidden" name="status" id="m-tf-status" value="{{ status_filter }}">
+      <input type="hidden" name="kind" id="m-tf-kind" value="{{ kind_filter }}">
+
+      <div class="m-sheet__body">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">关键词搜索</div>
+        <input type="search" name="q" value="{{ q }}" class="m-input" placeholder="订单号/城市/酒店/景点/乘客" style="margin-bottom:14px;">
+
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">订单状态</div>
+        <div class="m-chip-grid-3" style="margin-bottom:16px;">
+          {% for st_val, st_lbl in [('', '全部状态'), ('待出行', '待出行'), ('待支付', '待付款'), ('已完成', '已完成'), ('已取消', '已取消')] %}
+          <button type="button" class="m-chip-box {% if status_filter == st_val %}is-active{% endif %}" data-tf-status="{{ st_val }}">{{ st_lbl }}</button>
+          {% endfor %}
+        </div>
+
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">业务品类</div>
+        <div class="m-chip-grid-3">
+          {% for k_val, k_lbl in kind_options %}
+          <button type="button" class="m-chip-box {% if kind_filter == k_val %}is-active{% endif %}" data-tf-kind="{{ k_val }}">{{ k_lbl }}</button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="m-sheet__foot">
+        <a href="/m/trips" class="m-btn m-btn--ghost" style="flex:1;">重置</a>
+        <button type="submit" class="m-btn" style="flex:2;">确认筛选</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Electronic Voucher / Boarding Pass Modal -->
+<div class="m-overlay" id="m-voucher-overlay" role="dialog" aria-modal="true" aria-label="电子出行凭证">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title" id="m-v-label">电子凭证</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="m-sheet__body" style="text-align:center;">
+      <div style="font-size:15px;font-weight:800;color:#0F294D;" id="m-v-title"></div>
+      <div style="font-size:12px;color:#455873;margin-top:4px;" id="m-v-meta"></div>
+      <div style="margin:14px auto;padding:12px;border-radius:12px;background:#F4F8FF;border:1px dashed #93C5FD;max-width:260px;">
+        <div style="font-size:11px;color:#6B7280;">核验电子码</div>
+        <div style="font-size:20px;font-weight:900;letter-spacing:2px;color:#0086F6;margin-top:4px;" id="m-v-code"></div>
+      </div>
+      <div style="font-size:11px;color:#8592A6;" id="m-v-tip"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel Confirmation Modal -->
+<div class="m-overlay" id="m-cancel-overlay" role="dialog" aria-modal="true" aria-label="确认取消订单">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">确认取消该订单？</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="m-sheet__body">
+      <div style="font-size:13px;color:#455873;" id="m-cancel-msg">取消后将按退改规则原路退回费用，并实时同步至电脑版订单中心。</div>
+    </div>
+    <div class="m-sheet__foot">
+      <button type="button" class="m-btn m-btn--ghost" style="flex:1;" data-close-overlay>再想想</button>
+      <button type="button" class="m-btn" style="flex:1;background:#EF4444;" id="m-cancel-confirm-btn">确认取消</button>
+    </div>
+  </div>
+</div>
+{% endblock %}

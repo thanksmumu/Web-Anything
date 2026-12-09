@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pkg.title }} - 携程旅游</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/vacation-book.css">
+</head>
+<body class="ct-vac-body" data-capture="{{ capture_state }}">
+  <header class="vb-header">
+    <div class="vb-header-inner">
+      <div class="vb-brand">
+        <a href="/" class="vb-logo" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <nav class="vb-nav-links" aria-label="主导航">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights">机票</a>
+          <a href="/trains">火车票</a>
+          <a href="/vacations" class="active">旅游度假</a>
+          <a href="/gifts">礼品卡</a>
+        </nav>
+      </div>
+      <div class="vb-header-right">
+        <a href="/vacations/results?destination={{ pkg.destination | urlencode }}">返回搜索列表</a>
+        <a href="/orders">我的订单</a>
+        <a href="/my/messages">通知{% if unread_count %}<span class="vb-unread-dot">{{ unread_count }}</span>{% endif %}</a>
+        <a href="/customer-service">客服 95010</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="vd-breadcrumb" aria-label="面包屑导航">
+    <a href="/">携程首页</a>
+    <span>&rsaquo;</span>
+    <a href="/vacations">旅游度假</a>
+    <span>&rsaquo;</span>
+    <a href="/vacations/results?destination={{ pkg.destination | urlencode }}">{{ pkg.destination }}旅游</a>
+    <span>&rsaquo;</span>
+    <span>{{ pkg.title }}</span>
+  </nav>
+
+  <main class="vr-wrap">
+    <!-- Hidden structured data for CSP-safe JS hydration -->
+    <div id="vd-state-data" hidden
+         data-pkg-id="{{ pkg.id }}"
+         data-days="{{ pkg.days }}"
+         data-nights="{{ pkg.nights }}"
+         data-base-adult="{{ pkg.adult_price }}"
+         data-base-orig="{{ pkg.original_price }}"
+         data-base-child="{{ pkg.child_price }}"
+         data-selected-date="{{ selected_date }}"
+         data-selected-route="{{ selected_route }}"
+         data-adults="{{ adults }}"
+         data-children="{{ children }}"
+         data-date-prices="{{ pkg.date_prices_json }}"
+         data-routes="{{ pkg.routes_json }}"></div>
+
+    <section class="vd-hero-card">
+      <div class="vd-title-head">
+        <div>
+          <h1 data-testid="test_title">
+            <span>{{ pkg.title }}</span>
+            <span class="vr-diamonds" title="携程{{ pkg.diamond }}钻品质" aria-label="{{ pkg.diamond }}钻">
+              {% for _ in range(pkg.diamond) %}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 22 9 12 22 2 9"/></svg>
+              {% endfor %}
+            </span>
+          </h1>
+          <p class="vd-subtitle" data-testid="test_subname">{{ pkg.subtitle }}</p>
+        </div>
+        <div class="vd-id-meta">
+          <div data-testid="test_one_city">出发地：<strong>{{ pkg.departure }}</strong></div>
+          <div data-testid="test_product_id">产品编号：{{ pkg.id }}</div>
+          <div style="margin-top:4px;">
+            <span class="vr-score-pill">{{ '%.1f'|format(pkg.score) }}分</span>
+            <span style="margin-left:6px;">已售 {{ pkg.sales }} · {{ pkg.review_count }}条点评</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-hero-grid">
+        <!-- Left: Gallery & Highlights -->
+        <div>
+          <div class="vd-main-photo">
+            <img id="vd-main-img" src="{{ pkg.gallery[0] }}" alt="{{ pkg.title }}">
+          </div>
+          <div class="vd-thumbs" role="list" aria-label="产品图集">
+            {% for img in pkg.gallery %}
+            <button type="button" class="vd-thumb {% if loop.first %}active{% endif %}" data-src="{{ img }}" aria-label="查看第{{ loop.index }}张图片">
+              <img src="{{ img }}" alt="{{ pkg.title }} 实景图 {{ loop.index }}">
+            </button>
+            {% endfor %}
+          </div>
+          <div class="vr-card-tags" style="margin-bottom:12px;">
+            <span class="vr-tag vr-tag-warm">{{ pkg.category }}</span>
+            <span class="vr-tag vr-tag-warm">{{ pkg.days }}日{{ pkg.nights }}晚</span>
+            {% for tag in pkg.tags %}
+            <span class="vr-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <div class="vd-highlights-box">
+            <h3>产品亮点与服务保障</h3>
+            <ul>
+              {% for hl in pkg.highlights %}
+              <li>{{ hl }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right: Multi-Date Interactive Price Calendar -->
+        <div class="detail_calendar" data-testid="test_detail_calendar">
+          <div class="vd-price-banner">
+            <div>
+              <div style="font-size:12px;color:#8c4a14;">成人优惠价（<span id="vd-unit-date-label">{{ selected_date }}</span>）</div>
+              <div>
+                <span class="vd-price-big" id="vd-unit-adult-price">¥{{ current_date_info.adult }}</span>
+                <span style="font-size:13px;color:#66758c;">/成人</span>
+                <span style="font-size:12px;color:#8592a6;text-decoration:line-through;margin-left:6px;">¥{{ pkg.original_price }}</span>
+              </div>
+              <div style="font-size:12px;color:#66758c;">儿童价：<strong id="vd-unit-child-price" style="color:#ff5a00;">¥{{ current_date_info.child }}</strong>/人（2-12周岁）</div>
+            </div>
+            <div style="text-align:right;">
+              <span class="vr-save-badge" style="font-size:12px;padding:3px 8px;">一起订打包立减</span>
+              <div style="font-size:12px;color:#068953;margin-top:6px;">余位：<strong id="vd-unit-stock">{{ current_date_info.stock }}</strong> 席</div>
+            </div>
+          </div>
+
+          <div class="vd-cal-box">
+            <div class="vd-cal-months" role="tablist" aria-label="出发月份切换">
+              <button type="button" class="vd-cal-month-btn active" data-month="2026-11" role="tab" aria-selected="true">2026年11月</button>
+              <button type="button" class="vd-cal-month-btn" data-month="2026-12" role="tab" aria-selected="false">2026年12月</button>
+            </div>
+            <div class="vd-cal-weekdays">
+              <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+            </div>
+            {% for month_key, cells in calendar_months %}
+            <div class="vd-cal-grid" data-cal-month="{{ month_key }}" {% if not loop.first %}hidden{% endif %}>
+              {% for cell in cells %}
+                {% if cell.empty %}
+                <div class="vd-cal-cell empty" aria-hidden="true"></div>
+                {% elif cell.available %}
+                <button type="button"
+                        id="dev-103803-date-click-{{ cell.iso }}-{{ pkg.id }}"
+                        class="vd-cal-cell avail {% if cell.iso == selected_date %}selected{% endif %}"
+                        data-date="{{ cell.iso }}"
+                        data-adult="{{ cell.adult }}"
+                        data-child="{{ cell.child }}"
+                        data-stock="{{ cell.stock }}">
+                  <span>{{ cell.day }}</span>
+                  <span class="vd-cal-price">¥{{ cell.adult }}</span>
+                  {% if cell.tag %}<span class="vd-cal-tag">{{ cell.tag }}</span>{% endif %}
+                </button>
+                {% else %}
+                <div class="vd-cal-cell disabled">
+                  <span>{{ cell.day }}</span>
+                  <span style="font-size:10px;">不可订</span>
+                </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#66758c;display:flex;justify-content:space-between;align-items:center;">
+            <span>点击日历任意团期可实时切换出发日期与当日团价</span>
+            <button type="button" data-testid="test_search_btn" id="vd-jump-booking" style="border:0;background:none;color:#0086f6;cursor:pointer;font-size:12px;font-weight:600;">查看下方线路与计价 &darr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Route Plan + Pax Selector + Real-time Price + Next CTA -->
+    <section class="vd-booking-card" id="vd-booking-section" aria-label="选择线路与出游人数">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap;">
+        <h2 style="margin:0;font-size:16px;color:#0f294d;">选择路线方案与出游人数</h2>
+        <span style="font-size:13px;color:#455873;">已选团期：<strong id="vd-date-summary" style="color:#0086f6;">{{ date_range_label }}</strong></span>
+      </div>
+
+      <div class="vd-route-list" role="radiogroup" aria-label="路线方案">
+        {% for rt in pkg.routes %}
+        <button type="button"
+                class="vd-route-option {% if rt.code == selected_route %}active{% endif %}"
+                data-route-code="{{ rt.code }}"
+                data-route-delta="{{ rt.delta }}"
+                data-route-name="{{ rt.name }}"
+                aria-pressed="{{ 'true' if rt.code == selected_route else 'false' }}">
+          <div class="vd-route-head">
+            <span class="vd-route-name">{{ rt.name }}</span>
+            <span class="vd-route-delta">{% if rt.delta > 0 %}+¥{{ rt.delta }}/人{% else %}标准套餐{% endif %}</span>
+          </div>
+          <div class="vd-route-desc">{{ rt.desc }}</div>
+          <div style="font-size:11px;color:#068953;margin-top:4px;">赠礼：{{ rt.gift }}</div>
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="vd-config-bar">
+        <div class="vd-config-controls">
+          <div class="vd-ctrl-group" data-testid="test_TravelChoose_adult">
+            <span class="vd-ctrl-label">成人（12周岁及以上）</span>
+            <div class="vd-stepper">
+              <button type="button" id="vd-adults-minus" class="vd-step-btn" aria-label="减少成人">&minus;</button>
+              <span id="vd-adults-val" class="vd-step-val">{{ adults }}</span>
+              <button type="button" id="vd-adults-plus" class="vd-step-btn" aria-label="增加成人">+</button>
+            </div>
+          </div>
+          <div class="vd-ctrl-group" data-testid="test_TravelChoose_child">
+            <span class="vd-ctrl-label">儿童（2-12周岁不含）</span>
+            <div class="vd-stepper">
+              <button type="button" id="vd-children-minus" class="vd-step-btn" aria-label="减少儿童">&minus;</button>
+              <span id="vd-children-val" class="vd-step-val">{{ children }}</span>
+              <button type="button" id="vd-children-plus" class="vd-step-btn" aria-label="增加儿童">+</button>
+            </div>
+          </div>
+          <div class="vd-ctrl-group">
+            <span class="vd-ctrl-label">建议房间数</span>
+            <div style="height:34px;display:flex;align-items:center;font-weight:700;color:#0f294d;" id="vd-rooms-val">{{ ((adults + 1) // 2) }} 间双人房</div>
+          </div>
+        </div>
+
+        <div class="vd-cta-wrap">
+          <div class="vd-total-box res_price" data-testid="test_orderbox_price_result">
+            <div style="font-size:12px;color:#66758c;">预估总价（含打包补贴）</div>
+            <div class="vd-total-price res_fee" id="vd-total-price">¥{{ initial_total }}</div>
+            <div style="font-size:12px;color:#068953;" id="vd-savings-text">已省 ¥{{ initial_savings }}</div>
+          </div>
+          <a id="vd-next-btn"
+             class="vd-next-btn res_btn"
+             data-test-id="confirm-button"
+             data-testid="test_confirm_btn"
+             href="{{ review_url }}">下一步</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tabbed Itinerary & Included Services -->
+    <section class="vd-section-card" aria-label="行程与包含服务详情">
+      <div class="vd-tabs-bar" role="tablist">
+        <button type="button" class="vd-tab-btn active" data-vd-tab="itinerary" role="tab" aria-selected="true">每日行程安排</button>
+        <button type="button" class="vd-tab-btn" data-vd-tab="services" role="tab" aria-selected="false">套餐包含产品</button>
+        <button type="button" class="vd-tab-btn" data-vd-tab="policy" role="tab" aria-selected="false">费用说明与预订须知</button>
+      </div>
+
+      <div class="vd-tab-panel" data-vd-panel="itinerary">
+        <ol class="vd-itinerary-list">
+          {% for day_text in pkg.included_services.itinerary %}
+          <li class="vd-itinerary-item">{{ day_text }}</li>
+          {% endfor %}
+        </ol>
+      </div>
+
+      <div class="vd-tab-panel" data-vd-panel="services" hidden>
+        <div class="vd-service-grid">
+          <div class="vd-service-box">
+            <h4>交通与接驳</h4>
+            <p id="vd-svc-transport">{{ pkg.included_services.transport }}</p>
+          </div>
+          <div class="vd-service-box">
+            <h4>精选酒店住宿</h4>
+            <p id="vd-svc-hotel">{{ pkg.included_services.hotel }}</p>
+          </div>
+          <div class="vd-service-box">
+            <h4>特色餐饮</h4>
+            <p>{{ pkg.included_services.meals }}</p>
+          </div>
+          <div class="vd-service-box">
+            <h4>导游与管家服务</h4>
+            <p>{{ pkg.included_services.guide }}</p>
+          </div>
+          <div class="vd-service-box" style="grid-column: 1 / -1;">
+            <h4>限时赠送礼遇</h4>
+            <p id="vd-svc-gifts">{{ pkg.included_services.gifts }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="vd-tab-panel" data-vd-panel="policy" hidden>
+        <div style="font-size:13px;color:#344761;line-height:1.85;">
+          <p><strong>1. 费用包含：</strong>行程所列交通接驳、{{ pkg.nights }}晚高品质住宿（含早）、行程所列景区首道大门票、特色正餐及导游/领队服务。</p>
+          <p><strong>2. 费用不含：</strong>单房差（单人入住需补房差）、个人自由消费及可选旅游意外/取消保险（可在下一步核对页自由勾选）。</p>
+          <p><strong>3. 退改政策：</strong>出发前 48 小时以上申请取消可享受免损退订或免费改期；出发前 48 小时内按旅游合同约定扣除已产生机票/酒店实际损失。</p>
+          <p><strong>4. 客服支持：</strong>行前咨询或定制人数需求，欢迎随时拨打携程旅游专线 95010。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Collapsed-by-default non-obstructing QR / Service dock -->
+  <div class="vd-qr-dock" id="vd-qr-dock">
+    <div class="vd-qr-popover" id="vd-qr-popover" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong style="color:#0f294d;">携程旅游顾问</strong>
+        <button type="button" id="vd-qr-close" style="border:0;background:none;color:#66758c;cursor:pointer;font-size:14px;" aria-label="收起浮窗">&times;</button>
+      </div>
+      <img src="/assets/vacations/defac892a5778dedeb99a40d.png" alt="携程度假顾问图标" style="width:68px;height:68px;object-fit:contain;margin:6px auto;display:block;">
+      <p style="margin:6px 0 8px;">专属旅行顾问在线解答<br>行程调整 / 团体定制 / 发票咨询</p>
+      <a href="/customer-service" style="display:inline-block;padding:5px 14px;background:#0086f6;color:#fff;border-radius:6px;font-size:12px;">联系在线客服</a>
+    </div>
+    <button type="button" class="vd-qr-toggle" id="vd-qr-toggle" aria-expanded="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>咨询 / 收起</span>
+    </button>
+  </div>
+
+  <footer class="vb-footer">
+    Copyright &copy; 1999-2026, ctrip.com. All rights reserved. | 携程旅游度假 | 客服热线：95010
+  </footer>
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/vacations.js"></script>
+</body>
+</html>

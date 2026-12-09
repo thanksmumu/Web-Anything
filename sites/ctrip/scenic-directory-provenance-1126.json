@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "status": "implemented_not_verified",
+  "source_routes": [
+    "https://you.ctrip.com/",
+    "https://you.ctrip.com/place/shanghai2.html",
+    "https://you.ctrip.com/sight/shanghai2.html",
+    "https://you.ctrip.com/sight/shanghai2/1412255.html?poiType=3"
+  ],
+  "candidate_routes": [
+    "/guides/community",
+    "/guides/shanghai",
+    "/attractions/shanghai/disneyland"
+  ],
+  "repair": "Move the inherited Oriental Pearl card into the second guide row before inserting Wildlife Park, retaining exactly three cards in the first row. The first row is now Disneyland, Wildlife Park, Yuyuan at 380x372 rather than four flex children compressed to 280px. No CSS overflow or width clamp added.",
+  "evidence": [
+    "sdk-output-auto-b1-1795655833/scenic-public-checks.json",
+    "sdk-output-auto-b1-1795655833/visual-comparisons.json",
+    "evidence/scenic-public-1126/source-shanghai-900.json",
+    "evidence/scenic-public-1126/source-shanghai-1280.json",
+    "evidence/scenic-public-1126/source-shanghai-1920.json"
+  ],
+  "remaining": [
+    "900px category-to-detail replay returns to scrollY659 instead of650; direct guide-entry reproduction returns650. Failure retained, not weakened.",
+    "900px scrollWidth1174 remains an overflow failure.",
+    "Second row fifth attraction differs: source Shanghai Zoo; candidate Haichang Ocean Park. Full-page visual check fails.",
+    "Source scenic-list 动植物园 expansion was observed anonymously but its route, filter confirmation and matching public detail flow are not implemented/replayed locally.",
+    "Source links with new-window behavior do not switch the worker page; source public details were subsequently reached by explicit observed-URL navigation, not certified click-through.",
+    "All thirteen required families and corporate-information remain in scope; no family promoted to verified."
+  ]
+}

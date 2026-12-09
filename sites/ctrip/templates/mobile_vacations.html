@@ -1,0 +1,117 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<header class="m-topbar">
+  <a href="/m" class="m-back-btn" aria-label="返回首页">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+  </a>
+  <div class="m-topbar__title">旅游 · 度假</div>
+  <a href="/m/trips?kind=vacation" class="m-topbar__action">订单</a>
+</header>
+
+{% if error_msg %}
+<div class="m-alert" role="alert">{{ error_msg }}</div>
+{% endif %}
+
+<!-- Search & Destination Bar -->
+<section class="m-sec">
+  <form class="m-search-pill" method="get" action="/m/vacations">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0086F6" stroke-width="2.4" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path>
+    </svg>
+    <input class="m-search-pill__input" type="search" name="q" value="{{ q }}" placeholder="搜索目的地/跟团游/私家团/邮轮">
+    <input type="hidden" name="category" value="{{ selected_category }}">
+    <button type="submit" class="m-search-pill__btn">搜索</button>
+  </form>
+</section>
+
+<!-- Category Tabs -->
+<div class="m-tabs-sticky" style="margin-top:8px;">
+  <div class="m-tab-line">
+    {% for cat in categories %}
+    <a class="m-tab-line__item {% if cat == selected_category %}is-active{% endif %}"
+       href="/m/vacations?category={{ cat|urlencode }}&destination={{ selected_destination|urlencode }}&sort={{ sort_key }}">
+      {{ cat }}
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Destination & Sort Pills -->
+<section class="m-sec">
+  <div class="m-hscroll">
+    {% for d in destinations %}
+    <a class="m-pill {% if d == selected_destination %}is-active{% endif %}"
+       href="/m/vacations?category={{ selected_category|urlencode }}&destination={{ d|urlencode }}&sort={{ sort_key }}">
+      {{ d }}
+    </a>
+    {% endfor %}
+    <a class="m-pill {% if sort_key == 'price_asc' %}is-active{% endif %}"
+       href="/m/vacations?category={{ selected_category|urlencode }}&destination={{ selected_destination|urlencode }}&sort=price_asc">
+      低价优先
+    </a>
+  </div>
+</section>
+
+<!-- Package List -->
+<section class="m-sec">
+  <div class="m-sec-title" style="margin-top:4px;">
+    <h2>精选度假线路（{{ packages|length }}）</h2>
+    <span class="m-sec-title__more">0购物 · 成团保障</span>
+  </div>
+
+  {% if packages %}
+    {% for pkg in packages %}
+    <article class="m-list-card">
+      <div class="m-list-card__thumb" style="width:104px;height:132px;">
+        <img src="{{ pkg.image }}" alt="{{ pkg.title }}">
+        <span class="m-feed-card__badge" style="left:4px;bottom:4px;font-size:9px;">{{ pkg.category }}</span>
+      </div>
+      <div class="m-list-card__body">
+        <div class="m-list-card__title m-clamp-2" style="font-size:14px;">{{ pkg.title }}</div>
+        <div style="font-size:11px;color:#455873;" class="m-ellipsis">{{ pkg.subtitle }}</div>
+        <div class="m-score-row">
+          <span class="m-score-chip">{{ pkg.score }}</span>
+          <span class="m-score-meta">{{ pkg.days }}日{{ pkg.nights }}晚 · {{ pkg.sales }}人出游</span>
+        </div>
+        <div class="m-tag-row">
+          {% for tg in pkg.tags[:3] %}
+          <span class="m-tag m-tag--mint">{{ tg }}</span>
+          {% endfor %}
+        </div>
+        <div class="m-price-foot">
+          <div>
+            <span class="m-price-orig">¥{{ pkg.original_price }}</span>
+            <span class="m-price-val">¥{{ pkg.adult_price }}<small>起/人</small></span>
+          </div>
+          <button type="button"
+                  class="m-btn m-btn--sm"
+                  data-book-trigger="1"
+                  data-book-mode="vacation"
+                  data-book-action="/m/vacations/create-order"
+                  data-book-title="{{ pkg.title }}"
+                  data-book-sub="{{ pkg.departure }}出发 · {{ pkg.days }}日{{ pkg.nights }}晚 · {{ pkg.category }}"
+                  data-book-price="{{ pkg.adult_price }}"
+                  data-book-unit="人"
+                  data-book-qty-name="adults"
+                  data-book-qty-label="成人人数"
+                  data-book-date="2026-11-06"
+                  data-book-fields='{"pkg_id":"{{ pkg.id }}"}'>
+            预订
+          </button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <div class="m-empty">
+      <div style="font-size:14px;font-weight:700;color:#0F294D;margin-bottom:6px;">暂无匹配的度假产品</div>
+      <a href="/m/vacations" class="m-btn m-btn--sm" style="margin-top:8px;">查看全部线路</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
+
+{% block overlays %}
+  {% include 'mobile_book_sheet.html' %}
+{% endblock %}

@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "status": "implemented_not_verified",
+  "scope": "Shanghai destination guide second row card5 POI25506, not scenic-list result5 POI4651499",
+  "source_records": [
+    {
+      "record": "evidence/browser-worker/authorized-browser-export/routes/scenic-list-1126.json.gz",
+      "sha256": "ae50c231df143828ab52e2f135bfd2dceecf9d65ca27848dc7e88cad428fce9a",
+      "source_url": "https://you.ctrip.com/sight/shanghai2.html",
+      "observed_order": [
+        {
+          "title": "上海迪士尼度假区",
+          "href": "https://you.ctrip.com/sight/shanghai2/1412255.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海动物园",
+          "href": "https://you.ctrip.com/sight/shanghai2/25506.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "豫园",
+          "href": "https://you.ctrip.com/sight/shanghai2/740.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海野生动物园",
+          "href": "https://you.ctrip.com/sight/shanghai2/758.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海海昌海洋公园",
+          "href": "https://you.ctrip.com/sight/shanghai2/4651499.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "外滩",
+          "href": "https://you.ctrip.com/sight/shanghai2/736.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "东方明珠",
+          "href": "https://you.ctrip.com/sight/shanghai2/762.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海乐高乐园®度假区",
+          "href": "https://you.ctrip.com/sight/shanghai2/149628236.html?poiType=66&scene=online",
+          "target": null
+        },
+        {
+          "title": "2026上海马拉松",
+          "href": "https://you.ctrip.com/sight/shanghai2/153979195.html?poiType=66&scene=online",
+          "target": null
+        },
+        {
+          "title": "陆家嘴",
+          "href": "https://you.ctrip.com/sight/shanghai2/1815444.html?poiType=3&scene=online",
+          "target": null
+        }
+      ],
+      "interpretation": "unfiltered list order retained after expansion only; filter application not established"
+    },
+    {
+      "record": "evidence/browser-worker/authorized-browser-export/routes/scenic-list-zoological-1126.json.gz",
+      "sha256": "578d61e2d46a6448685f4aa52ab2ded148630bc8cf82f6c773d153a678e8bea4",
+      "source_url": "https://you.ctrip.com/sight/shanghai2.html",
+      "observed_order": [
+        {
+          "title": "上海迪士尼度假区",
+          "href": "https://you.ctrip.com/sight/shanghai2/1412255.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海动物园",
+          "href": "https://you.ctrip.com/sight/shanghai2/25506.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "豫园",
+          "href": "https://you.ctrip.com/sight/shanghai2/740.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海野生动物园",
+          "href": "https://you.ctrip.com/sight/shanghai2/758.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海海昌海洋公园",
+          "href": "https://you.ctrip.com/sight/shanghai2/4651499.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "外滩",
+          "href": "https://you.ctrip.com/sight/shanghai2/736.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "东方明珠",
+          "href": "https://you.ctrip.com/sight/shanghai2/762.html?poiType=3&scene=online",
+          "target": null
+        },
+        {
+          "title": "上海乐高乐园®度假区",
+          "href": "https://you.ctrip.com/sight/shanghai2/149628236.html?poiType=66&scene=online",
+          "target": null
+        },
+        {
+          "title": "2026上海马拉松",
+          "href": "https://you.ctrip.com/sight/shanghai2/153979195.html?poiType=66&scene=online",
+          "target": null
+        },
+        {
+          "title": "陆家嘴",
+          "href": "https://you.ctrip.com/sight/shanghai2/1815444.html?poiType=3&scene=online",
+          "target": null
+        }
+      ],
+      "interpretation": "unfiltered list order retained after expansion only; filter application not established"
+    },
+    {
+      "record": "evidence/browser-worker/authorized-browser-export/routes/scenic-guide-mapping-1126-repair.json.gz",
+      "sha256": "9b73162e7041e2a87c7531b2695b062db8903cb2a90a666c2e0843819f9217ae",
+      "source_url": "https://you.ctrip.com/place/shanghai2.html",
+      "observed_order": [
+        {
+          "title": "上海迪士尼度假区4.7分32.4w条点评充满欢乐童真的梦幻乐园",
+          "href": "https://you.ctrip.com/sight/shanghai2/1412255.html?poiType=3",
+          "target": "_blank"
+        },
+        {
+          "title": "上海野生动物园4.7分13w条点评与世界各地动物亲密接触",
+          "href": "https://you.ctrip.com/sight/shanghai2/758.html?poiType=3",
+          "target": "_blank"
+        },
+        {
+          "title": "豫园4.7分5.7w条点评留存完好的百年古典园林",
+          "href": "https://you.ctrip.com/sight/shanghai2/740.html?poiType=3",
+          "target": "_blank"
+        },
+        {
+          "title": "东方明珠4.7分18w条点评360度欣赏申城的地标",
+          "href": "https://you.ctrip.com/sight/shanghai2/762.html?poiType=3",
+          "target": "_blank"
+        },
+        {
+          "title": "上海动物园4.8分2.8w条点评观珍稀动物度亲子时光",
+          "href": "https://you.ctrip.com/sight/shanghai2/25506.html?poiType=3",
+          "target": "_blank"
+        },
+        {
+          "title": "外滩4.8分15.7w条点评欣赏万国建筑和浦江美景",
+          "href": "https://you.ctrip.com/sight/shanghai2/736.html?poiType=3",
+          "target": "_blank"
+        }
+      ],
+      "interpretation": "guide row order"
+    }
+  ],
+  "baseline_jpegs": [
+    {
+      "path": "evidence/reconstruction-1123/source/entry.jpg",
+      "sha256": "64ca99d920512609547a764d2c8b19f912a8513b8fefdc8531b70d1aa09fcf38"
+    },
+    {
+      "path": "evidence/reconstruction-1123/source/narrow.jpg",
+      "sha256": "818dff019d8123487617d061389d34fc9d455cde07035fbae610e57cd05848bd"
+    },
+    {
+      "path": "evidence/reconstruction-1123/local/entry.jpg",
+      "sha256": "f44965df1f6ed7958e446f6353f2e6b6696e88f84bca1603d7dfc8cc025575f7"
+    },
+    {
+      "path": "evidence/reconstruction-1123/local/narrow.jpg",
+      "sha256": "a0be5089b0ae920e79fc166a932da5b8637cadff265b770d5642d3042844cbe9"
+    }
+  ],
+  "source_image": "https://dimg04.c-ctrip.com/images/1lo2t12000ueiyg9p40DB_C_378_245.jpg",
+  "local_image": "assets/guides/dded0608de5fdf19a8cd7058.jpg",
+  "image_sha256": "d8d5ed3c5f6b76415cac1af380937445020c5a775e7a14aa50e34dcbbe567418",
+  "native_semantics": "Captured destination and mapped scenic anchors target=_blank; imported sanitizer removed target. Restored without rewriting history or adding CSS scroll offsets. Allowed worker lacks per-tab selection/close; native closure is not verified.",
+  "remaining": [
+    "Zoo public detail local implementation is missing; card remains nonactionable and fails interaction closure.",
+    "900px fixed-width overflow remains failed; no clamp/reflow waiver.",
+    "Blocked data, filtering, bookings and original full-site state/control/visual scope remain outstanding.",
+    "All13required families preserved;12implemented0verified;additional corporate-information retained."
+  ]
+}

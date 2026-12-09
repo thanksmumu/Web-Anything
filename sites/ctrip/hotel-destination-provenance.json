@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-destination-open-b3.json",
+      "source_sha256": "2b230ca3c3488d4b4dd120f18c1e3cd3b1248a868d09889e353f5eeb173bb7d4",
+      "local_path": "templates/hotel-destination-cities.html",
+      "local_sha256": "fb8d8881394728b3772ec2be73cfd5a8fb04755e6dee5cb8ea3c0465ed55d659"
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-destination-shanghai-b3.json",
+      "source_sha256": "c0c8a9c223f4fbddce92c164375e555f7470e7a5b65450e543ae4b5178d8d0b6",
+      "local_path": "templates/hotel-destination-shanghai.html",
+      "local_sha256": "be7a5fe034853fd98f9dc2d2a3ad4e63d3aa51ba688b72d09168f6ec06a27f11"
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-destination-empty-confirmed-b3.json",
+      "source_sha256": "f200a77474b209af45901eec8513f47f9050f761084c0a9bd9e7902e470e8725",
+      "local_path": "templates/hotel-destination-empty.html",
+      "local_sha256": "c1c583b8ed0ff8a31d059114853d967bc0d214de9bbc9c3a0d79691f2c580cb9"
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-destination-blank-search-b3.json",
+      "source_sha256": "756fe2a8a4ec5e756e98455ff5242f411ae474644575865229ac5c1f6da37476",
+      "local_path": "templates/hotel-destination-error.html",
+      "local_sha256": "7fc30b66074fac1ff1bfe6bc68225fa418096433114f6738638fa452bb7d50c3"
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-destination-blank-search-b3.json",
+      "source_sha256": "756fe2a8a4ec5e756e98455ff5242f411ae474644575865229ac5c1f6da37476",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa"
+    }
+  ],
+  "reused_official_css": "assets/hotels/9ab2cd3133bf714ae834ddc1.css",
+  "history_fixture": "Three previously observed fictional public search inputs; no private account objects.",
+  "unresolved_resources": []
+}

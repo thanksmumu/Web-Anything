@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "source": "evidence/browser-worker/authorized-browser-export/routes/global-search-shanghai-popup-b3.json",
+  "source_sha256": "86824257925b50ce5fd2b47d846530fa7b736b43b33f0ccaf691601f322c7447",
+  "change": "Pin the hotel suggestion paragraph line-height to the observed 16.5px line box to prevent 4px cumulative popup growth under host font metrics. No fixed-height clipping.",
+  "source_measurements": [
+    {
+      "node_id": "global-search-shanghai-popup-b3_node_0297",
+      "rect": {
+        "height": 33,
+        "width": 225,
+        "x": 713,
+        "y": 236
+      },
+      "line_height": "normal",
+      "font_size": "12px"
+    },
+    {
+      "node_id": "global-search-shanghai-popup-b3_node_0304",
+      "rect": {
+        "height": 17,
+        "width": 225,
+        "x": 713,
+        "y": 291
+      },
+      "line_height": "normal",
+      "font_size": "12px"
+    },
+    {
+      "node_id": "global-search-shanghai-popup-b3_node_0311",
+      "rect": {
+        "height": 33,
+        "width": 225,
+        "x": 713,
+        "y": 330
+      },
+      "line_height": "normal",
+      "font_size": "12px"
+    },
+    {
+      "node_id": "global-search-shanghai-popup-b3_node_0318",
+      "rect": {
+        "height": 17,
+        "width": 225,
+        "x": 713,
+        "y": 385
+      },
+      "line_height": "normal",
+      "font_size": "12px"
+    },
+    {
+      "node_id": "global-search-shanghai-popup-b3_node_0325",
+      "rect": {
+        "height": 33,
+        "width": 225,
+        "x": 713,
+        "y": 423
+      },
+      "line_height": "normal",
+      "font_size": "12px"
+    }
+  ],
+  "css": "assets/mirror.css",
+  "selector": ".cui_search_list .search_list_hotel p",
+  "scope": "Global-search hotel suggestion rows only; no ticketing or hotel route logic changes.",
+  "hover_diagnostic": "Source and candidate both compute rgb(37,119,227); preserve the observed color, do not tune CSS to a raw cross-profile pixel threshold."
+}

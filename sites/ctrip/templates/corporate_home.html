@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ page_title or '携程商旅_差旅管理_TMC商旅平台' }}</title>
+  <meta name="description" content="携程商旅（Trip.Biz）面向企业提供一站式差旅预订、智能差标管控、免垫资公对公月结、全球机酒直采与业财税一体化对账服务。">
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/corporate.css">
+</head>
+<body class="corp-body" data-capture="corporate-home">
+  <!-- 顶部白皮书活动横幅 -->
+  <div class="biz-promo-bar" id="biz-promo-bar">
+    <div class="ct-container biz-promo-inner">
+      <span class="biz-promo-tag">重磅发布</span>
+      <span>《2026中国商旅管理市场白皮书》正式上线：解码 AI 差标引擎与中企出海全球差旅降本路径</span>
+      <a href="#consult-form" class="biz-promo-cta" data-scroll-consult="true">
+        免费领取报告
+        <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      </a>
+      <button type="button" class="biz-promo-close" id="biz-promo-close" aria-label="关闭活动横幅">
+        <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Trip.Biz 独立 B2B 顶部导航栏 -->
+  <header class="biz-header">
+    <div class="ct-container biz-header-inner">
+      <a href="/corporate" class="biz-brand" aria-label="携程商旅 Trip.Biz">
+        <span class="biz-brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"/>
+            <path d="M15 7h6v6"/>
+          </svg>
+        </span>
+        <span class="biz-brand-text">
+          <span class="biz-brand-cn">携程商旅</span>
+          <span class="biz-brand-sep" aria-hidden="true"></span>
+          <span class="biz-brand-en">Trip.Biz</span>
+        </span>
+      </a>
+
+      <nav class="biz-nav" aria-label="企业商旅主导航">
+        <a href="#solutions" class="active">产品与功能</a>
+        <a href="#resources">资源与服务</a>
+        <a href="#encyclopedia">商旅百科</a>
+        <a href="#cases">客户案例</a>
+        <a href="/about">关于我们</a>
+      </nav>
+
+      <div class="biz-header-actions">
+        <a href="/" class="biz-link-muted" id="corp-back-personal">返回携程个人版</a>
+        <a href="/signin" class="biz-btn-outline" id="corp-signin-link">登录</a>
+        <a href="#consult-form" class="biz-btn-primary" id="corp-apply-top" data-scroll-consult="true">立即申请</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 蓝白科技感 Hero 区 + 数据指标与企业客户墙 -->
+    <section class="biz-hero">
+      <div class="ct-container">
+        <div class="biz-hero-grid">
+          <div>
+            <span class="biz-hero-eyebrow">
+              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
+              全域智联 · 企业级 TMC 差旅管理平台
+            </span>
+            <h1>让每一次企业差旅<br>更合规、更省心、更高效</h1>
+            <p class="biz-hero-lead">
+              携程商旅（Trip.Biz）融合全球机酒直采供应链、智能差标审批引擎与公对公月结数电票体系，
+              全面打通 OA 与费控系统，助力成长型及大型跨国企业实现差旅数字化降本增效。
+            </p>
+            <div class="biz-hero-ctas">
+              <a href="#consult-form" class="biz-btn-primary biz-btn-lg" data-scroll-consult="true">免费预约方案演示</a>
+              <a href="/hotels" class="biz-btn-outline biz-btn-lg">体验企业协议酒店</a>
+            </div>
+            <div class="biz-hero-trust-notes">
+              <span>
+                <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#0086f6" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                公对公月结免垫资
+              </span>
+              <span>
+                <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#0086f6" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                对接钉钉 / 飞书 / 企业微信
+              </span>
+              <span>
+                <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#0086f6" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                7×24h 全球多语种应急护航
+              </span>
+            </div>
+          </div>
+
+          <div class="biz-hero-visual">
+            <div class="biz-hero-card">
+              <img class="biz-hero-card-img" src="/assets/finance/6c5495dd16edcb60d82da279.jpg" alt="携程商旅企业差旅管理平台数据与预算分析">
+              <div class="biz-hero-dashboard">
+                <div class="biz-dash-item">
+                  <div class="biz-dash-num">98.6%</div>
+                  <div class="biz-dash-lbl">差标事前合规率</div>
+                </div>
+                <div class="biz-dash-item">
+                  <div class="biz-dash-num">-30%</div>
+                  <div class="biz-dash-lbl">综合差旅降本空间</div>
+                </div>
+                <div class="biz-dash-item">
+                  <div class="biz-dash-num">15秒</div>
+                  <div class="biz-dash-lbl">商旅专线平均响应</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 核心数据指标与企业客户行业信赖条 -->
+        <div class="biz-metrics-band">
+          <div class="biz-metrics-grid">
+            <div class="biz-metric-cell">
+              <div class="biz-metric-val">15,000+</div>
+              <div class="biz-metric-desc">服务大型及行业领军企业</div>
+            </div>
+            <div class="biz-metric-cell">
+              <div class="biz-metric-val">200+</div>
+              <div class="biz-metric-desc">覆盖全球国家与地区资源</div>
+            </div>
+            <div class="biz-metric-cell">
+              <div class="biz-metric-val">30%</div>
+              <div class="biz-metric-desc">综合差旅成本最高降幅</div>
+            </div>
+            <div class="biz-metric-cell">
+              <div class="biz-metric-val">170万+</div>
+              <div class="biz-metric-desc">全球商旅直连协议酒店</div>
+            </div>
+          </div>
+          <div class="biz-clients-row">
+            <span class="biz-clients-label">深受重点行业标杆企业信赖</span>
+            <div class="biz-clients-badges">
+              <span class="biz-client-pill">智能制造与新能源</span>
+              <span class="biz-client-pill">互联网与云计算</span>
+              <span class="biz-client-pill">生物医药与医疗器械</span>
+              <span class="biz-client-pill">金融保险与咨询</span>
+              <span class="biz-client-pill">跨国出海集团</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 项差旅痛点交互选择器 -->
+    <section class="ct-section" id="solutions">
+      <div class="ct-container">
+        <div class="ct-sec-head">
+          <span class="ct-sec-kicker">SOLUTIONS BY SCENARIO</span>
+          <h2>直击企业五大差旅管理核心痛点</h2>
+          <p>点击下方企业常见差旅场景，查看携程商旅对应的数字化管控与降本增效方案</p>
+        </div>
+
+        <div class="pain-shell">
+          <div class="pain-tabs" role="tablist" aria-label="企业差旅痛点选择">
+            {% for item in pain_points %}
+            <button
+              type="button"
+              role="tab"
+              id="pain-tab-{{ item.id }}"
+              class="pain-tab{% if loop.first %} is-active{% endif %}"
+              aria-selected="{{ 'true' if loop.first else 'false' }}"
+              aria-controls="pain-panel-{{ item.id }}"
+              tabindex="{{ '0' if loop.first else '-1' }}"
+              data-pain-tab="{{ item.id }}"
+              data-pain-label="{{ item.tab_label }}"
+            >
+              <span class="pain-tab-top">
+                <span class="pain-tab-title">{{ item.tab_label }}</span>
+                <span class="pain-tab-num">0{{ loop.index }}</span>
+              </span>
+              <span class="pain-tab-sub">{{ item.short_desc }}</span>
+            </button>
+            {% endfor %}
+          </div>
+
+          <div class="pain-stage">
+            {% for item in pain_points %}
+            <div
+              role="tabpanel"
+              id="pain-panel-{{ item.id }}"
+              class="pain-panel"
+              aria-labelledby="pain-tab-{{ item.id }}"
+              data-pain-panel="{{ item.id }}"
+              {% if not loop.first %}hidden{% endif %}
+            >
+              <div class="pain-panel-head">
+                <div>
+                  <span class="pain-badge">{{ item.badge }}</span>
+                  <h3>{{ item.headline }}</h3>
+                  <p class="pain-panel-desc">{{ item.summary }}</p>
+                </div>
+                <img class="pain-thumb" src="{{ item.image }}" alt="{{ item.image_alt }}">
+              </div>
+
+              <div class="pain-kpis">
+                {% for kpi in item.metrics %}
+                <div class="pain-kpi-card">
+                  <div class="pain-kpi-val">{{ kpi.value }}</div>
+                  <div class="pain-kpi-lbl">{{ kpi.label }}</div>
+                </div>
+                {% endfor %}
+              </div>
+
+              <ul class="pain-feature-list">
+                {% for feat in item.features %}
+                <li>
+                  <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+                  <span>{{ feat }}</span>
+                </li>
+                {% endfor %}
+              </ul>
+
+              <div class="pain-actions">
+                {% for act in item.actions %}
+                <a href="{{ act.href }}" class="{{ 'biz-btn-primary' if act.primary else 'biz-btn-outline' }}">{{ act.label }}</a>
+                {% endfor %}
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 全域商旅资源与服务 -->
+    <section class="ct-section ct-section-alt" id="resources">
+      <div class="ct-container">
+        <div class="ct-sec-head">
+          <span class="ct-sec-kicker">GLOBAL INVENTORY &amp; SERVICES</span>
+          <h2>全场景商旅资源与生态直连</h2>
+          <p>覆盖因公出行吃、住、行全链路，直接衔接携程核心供应链能力</p>
+        </div>
+
+        <div class="biz-resource-grid">
+          <a href="/hotels" class="biz-resource-card">
+            <span class="biz-resource-icon" aria-hidden="true">
+              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h2"/><path d="M13 9h2"/><path d="M9 13h2"/><path d="M13 13h2"/><path d="M10 21v-4h4v4"/></svg>
+            </span>
+            <h3>企业协议酒店</h3>
+            <p>覆盖全国及海外 170 万+ 商务与星级酒店，支持协议价托管、免押金入住与统一开具专票。</p>
+            <span class="biz-card-link">前往酒店频道 &rarr;</span>
+          </a>
+
+          <a href="/flights" class="biz-resource-card">
+            <span class="biz-resource-icon" aria-hidden="true">
+              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            </span>
+            <h3>国内与国际商旅机票</h3>
+            <p>直连 600+ 航空公司大客户协议运价，航变主动预警与秒级退改签，全面支持电子行程单。</p>
+            <span class="biz-card-link">查询商旅机票 &rarr;</span>
+          </a>
+
+          <a href="/trains" class="biz-resource-card">
+            <span class="biz-resource-icon" aria-hidden="true">
+              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14"/><path d="M8 21l2-3"/><path d="M16 21l-2-3"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
+            </span>
+            <h3>高铁动车极速直连</h3>
+            <p>按席别差标智能推荐高铁与动车班次，企业月结直付免垫资，全面兼容铁路数电票。</p>
+            <span class="biz-card-link">查询火车票车次 &rarr;</span>
+          </a>
+
+          <a href="/cars/transfers" class="biz-resource-card">
+            <span class="biz-resource-icon" aria-hidden="true">
+              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/><path d="M5 12h14"/></svg>
+            </span>
+            <h3>商务接送机与租车</h3>
+            <p>航班延误免费等待、一口价透明计费，同步覆盖全国及海外商旅自驾与按天包车需求。</p>
+            <span class="biz-card-link">了解商旅用车 &rarr;</span>
+          </a>
+
+          <a href="/ai-planner" class="biz-resource-card">
+            <span class="biz-resource-icon" aria-hidden="true">
+              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z"/></svg>
+            </span>
+            <h3>AI 智能行程编排</h3>
+            <p>自动规划多城拜访交通衔接与酒店落脚点，大幅减少行政助理与商务人士筹备耗时。</p>
+            <span class="biz-card-link">体验 AI 行程助手 &rarr;</span>
+          </a>
+
+          <a href="/finance" class="biz-resource-card">
+            <span class="biz-resource-icon" aria-hidden="true">
+              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>
+            </span>
+            <h3>企业月结授信与金融</h3>
+            <p>提供灵活公对公月结账期、企业虚拟卡及供应链金融支持，优化企业差旅现金流。</p>
+            <span class="biz-card-link">查看携程金融 &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 客户案例 -->
+    <section class="ct-section" id="cases">
+      <div class="ct-container">
+        <div class="ct-sec-head">
+          <span class="ct-sec-kicker">CUSTOMER STORIES</span>
+          <h2>标杆企业降本增效实践</h2>
+          <p>携手各行业领军企业完成差旅数字化与全球化管理升级</p>
+        </div>
+
+        <div class="biz-cases-grid">
+          {% for c in cases %}
+          <article class="biz-case-card">
+            <img class="biz-case-img" src="{{ c.image }}" alt="{{ c.company }}">
+            <div class="biz-case-body">
+              <span class="biz-tag">{{ c.industry }}</span>
+              <h3>{{ c.company }}</h3>
+              <div class="biz-case-scale">{{ c.scale }}</div>
+              <div class="biz-case-highlight">{{ c.highlight }}</div>
+              <p class="biz-case-summary">{{ c.summary }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 商旅百科 -->
+    <section class="ct-section ct-section-alt" id="encyclopedia">
+      <div class="ct-container">
+        <div class="ct-sec-head">
+          <span class="ct-sec-kicker">BUSINESS TRAVEL INSIGHTS</span>
+          <h2>商旅百科与管理洞见</h2>
+          <p>沉淀一线企业差旅治理方法论，助力行政、财务与采购团队快速落地</p>
+        </div>
+
+        <div class="biz-encyc-grid">
+          {% for art in encyclopedia %}
+          <article class="biz-encyc-card">
+            <div class="biz-encyc-meta">
+              <span class="biz-tag">{{ art.category }}</span>
+              <span>{{ art.read_time }}</span>
+            </div>
+            <h3>{{ art.title }}</h3>
+            <p>{{ art.summary }}</p>
+            <button
+              type="button"
+              class="biz-text-btn"
+              data-open-article="true"
+              data-article-title="{{ art.title }}"
+              data-article-meta="{{ art.category }} · {{ art.read_time }}"
+              data-article-source="encyc-body-{{ art.id }}"
+            >
+              阅读全文 &rarr;
+            </button>
+            <div id="encyc-body-{{ art.id }}" hidden>
+              {% for para in art.paragraphs %}
+              <p>{{ para }}</p>
+              {% endfor %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 企业注册 / 免费试用咨询表单 + 近期预约记录 -->
+    <section class="consult-section" id="consult-form">
+      <div class="ct-container">
+        <div class="consult-grid">
+          <div class="consult-intro">
+            <h2>立即申请免费试用<br>获取专属企业差旅降本方案</h2>
+            <p>填写企业基本信息后，携程商旅专属顾问将在 30 分钟内与您联系，免费提供差旅费用诊断与系统演示。</p>
+            <ol class="consult-steps">
+              <li>
+                <span class="consult-step-badge">1</span>
+                <div>
+                  <div class="consult-step-title">在线提交企业咨询需求</div>
+                  <div class="consult-step-desc">30 秒填写企业规模与核心差旅管理诉求</div>
+                </div>
+              </li>
+              <li>
+                <span class="consult-step-badge">2</span>
+                <div>
+                  <div class="consult-step-title">专属顾问一对一需求诊断</div>
+                  <div class="consult-step-desc">结合贵司行业特征与差旅结构测算降本空间</div>
+                </div>
+              </li>
+              <li>
+                <span class="consult-step-badge">3</span>
+                <div>
+                  <div class="consult-step-title">快速开通试用与 OA 对接</div>
+                  <div class="consult-step-desc">支持企业协议价上云、公对公月结及全员免垫资体验</div>
+                </div>
+              </li>
+            </ol>
+            <div class="consult-hotline">
+              企业商旅售前专线：<strong>400-820-6666</strong>（工作日 09:00–19:00） · 24小时商旅应急热线：<strong>95010</strong>
+            </div>
+          </div>
+
+          <div class="consult-card">
+            <h3>预约携程商旅顾问 / 免费试用</h3>
+            <p class="consult-card-sub">提交后即刻生成企业专属预约单号，可在下方“近期预约记录”中随时查阅</p>
+
+            <form id="corporate-inquire-form" method="post" action="/api/corporate/inquire" novalidate>
+              <div class="consult-form-grid">
+                <div class="consult-field consult-field-full">
+                  <label for="consult-company">公司名称<span class="req">*</span></label>
+                  <input id="consult-company" name="company_name" type="text" required placeholder="例如：上海申城智能科技有限公司" maxlength="80">
+                </div>
+
+                <div class="consult-field">
+                  <label for="consult-contact">联系人姓名<span class="req">*</span></label>
+                  <input id="consult-contact" name="contact_name" type="text" required placeholder="请输入您的姓名" maxlength="40">
+                </div>
+
+                <div class="consult-field">
+                  <label for="consult-phone">联系电话<span class="req">*</span></label>
+                  <input id="consult-phone" name="phone" type="tel" required placeholder="请输入11位手机号" maxlength="20">
+                </div>
+
+                <div class="consult-field">
+                  <label for="consult-scale">企业员工规模<span class="req">*</span></label>
+                  <select id="consult-scale" name="scale">
+                    {% for s in scales %}
+                    <option value="{{ s }}"{% if s == '200-500人' %} selected{% endif %}>{{ s }}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+
+                <div class="consult-field">
+                  <label for="consult-pain-point">核心差旅诉求<span class="req">*</span></label>
+                  <select id="consult-pain-point" name="pain_point">
+                    {% for item in pain_points %}
+                    <option value="{{ item.tab_label }}">{{ item.tab_label }}</option>
+                    {% endfor %}
+                    <option value="全流程差旅数字化升级">全流程差旅数字化升级</option>
+                  </select>
+                </div>
+              </div>
+
+              <div
+                id="consult-feedback"
+                class="consult-feedback{% if submitted_ref %} is-success{% endif %}"
+                role="status"
+                aria-live="polite"
+                {% if not submitted_ref %}hidden{% endif %}
+              >{% if submitted_ref %}已提交企业商旅顾问，预约单号 {{ submitted_ref }}{% endif %}</div>
+
+              <div class="consult-submit-row">
+                <span class="consult-privacy">提交即代表同意携程商旅顾问与您联系洽谈合作</span>
+                <button type="submit" id="consult-submit-btn" class="biz-btn-primary biz-btn-lg">立即免费预约演示</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 近期预约记录（刷新持久回显） -->
+        <div class="recent-inquiries-box" id="recent-inquiries-section">
+          <div class="recent-inquiries-head">
+            <h3>近期企业预约记录</h3>
+            <span class="recent-count-pill" id="recent-inquiry-count">共 {{ inquiries|length }} 条预约</span>
+          </div>
+          <div class="recent-inquiry-list" id="recent-inquiry-list">
+            {% for row in inquiries %}
+            <article class="recent-inquiry-item">
+              <div class="recent-inquiry-top">
+                <span class="recent-inquiry-ref">{{ row.ref_no }}</span>
+                <span class="recent-inquiry-time">{{ row.created_at }}</span>
+              </div>
+              <div class="recent-inquiry-company">{{ row.company_name }}</div>
+              <div class="recent-inquiry-meta">
+                <span>联系人：{{ row.contact_name }}（{{ row.masked_phone }}）</span>
+                <span>规模：{{ row.scale }}</span>
+                <span>诉求：{{ row.pain_point }}</span>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 右侧悬浮咨询快捷条 -->
+  <aside class="biz-float-rail" aria-label="快捷咨询入口">
+    <a href="#consult-form" class="biz-float-btn is-primary" data-scroll-consult="true">
+      <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>售前咨询</span>
+    </a>
+    <a href="/customer-service" class="biz-float-btn">
+      <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+      <span>售后咨询</span>
+    </a>
+    <a href="/" class="biz-float-btn">
+      <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>携程个人版</span>
+    </a>
+    <button type="button" class="biz-float-btn" id="biz-back-top" aria-label="回到顶部">
+      <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+      <span>顶部</span>
+    </button>
+  </aside>
+
+  <!-- 企业产品矩阵页脚 -->
+  <footer class="biz-footer">
+    <div class="ct-container">
+      <div class="biz-footer-grid">
+        <div>
+          <h4>携程商旅 Trip.Biz</h4>
+          <p>携程集团旗下领先的一站式企业差旅管理平台，服务全球 15,000+ 企业客户，致力于打造合规、透明、可持续的数字商旅新体验。</p>
+        </div>
+        <div>
+          <h4>企业商旅产品</h4>
+          <ul>
+            <li><a href="/hotels">企业协议酒店</a></li>
+            <li><a href="/flights">全球商旅机票</a></li>
+            <li><a href="/trains">高铁动车差旅</a></li>
+            <li><a href="/cars/transfers">商务接送机站</a></li>
+            <li><a href="/cars/rental">企业自驾租车</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>生态与金融服务</h4>
+          <ul>
+            <li><a href="/finance">携程金融与月结</a></li>
+            <li><a href="/gifts">企业礼品卡采购</a></li>
+            <li><a href="/ai-planner">AI 行程助手</a></li>
+            <li><a href="/vacations">团队与会议度假</a></li>
+            <li><a href="/guides/community">目的地攻略社区</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>帮助与关于携程</h4>
+          <ul>
+            <li><a href="/about">关于携程集团</a></li>
+            <li><a href="/customer-service">企业售后与客服中心</a></li>
+            <li><a href="/help">帮助中心</a></li>
+            <li><a href="/orders">我的订单中心</a></li>
+            <li><a href="/">返回携程个人版首页</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="biz-footer-bottom">
+        <span>Copyright © 1999-2026 ctrip.com 携程商旅 Trip.Biz. All rights reserved.</span>
+        <span>ICP证：沪B2-20050130 | 沪公网备31010502002731号 | 境内热线 95010</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 百科阅读弹窗 -->
+  <dialog class="ct-modal" id="ct-article-modal" aria-labelledby="ct-modal-title">
+    <div class="ct-modal-head">
+      <div>
+        <div class="ct-modal-meta" id="ct-modal-meta"></div>
+        <h3 class="ct-modal-title" id="ct-modal-title"></h3>
+      </div>
+      <button type="button" class="ct-modal-close" data-close-modal="true" aria-label="关闭弹窗">
+        <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="ct-modal-body" id="ct-modal-body"></div>
+    <div class="ct-modal-foot">
+      <a href="#consult-form" class="biz-btn-primary" data-close-modal="true" data-scroll-consult="true">预约顾问定制方案</a>
+      <button type="button" class="biz-btn-outline" data-close-modal="true">关闭</button>
+    </div>
+  </dialog>
+
+  <script src="/assets/corporate.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-card">
+  <div class="ct-card-header">
+    <h1>退订 / 取消订单确认</h1>
+    <span class="ct-kind-tag">{{ order.kind_label }}</span>
+  </div>
+
+  <div class="ct-profile-grid" style="margin-bottom:20px;">
+    <div class="ct-profile-label">订单号</div>
+    <div class="ct-profile-val">{{ order.id }}</div>
+    <div class="ct-profile-label">产品信息</div>
+    <div class="ct-profile-val">{{ order.title }}（{{ order.subtitle }}）</div>
+    <div class="ct-profile-label">订单金额</div>
+    <div class="ct-profile-val">¥{{ '%g'|format(order.total) }}</div>
+    <div class="ct-profile-label">退订手续费</div>
+    <div class="ct-profile-val">{% if fee == 0 %}<span style="color:#156d3c;font-weight:600;">¥0（免费取消政策内）</span>{% else %}¥{{ fee }}{% endif %}</div>
+    <div class="ct-profile-label">预计退款金额</div>
+    <div class="ct-profile-val"><strong id="refund-preview" class="ct-price-amount">¥{{ '%g'|format(refund_amount) }}</strong></div>
+  </div>
+
+  <form method="post" action="/orders/{{ order.id }}/cancel">
+    <label style="display:flex;align-items:center;gap:8px;margin-bottom:16px;cursor:pointer;">
+      <input id="refund-consent" name="confirm" value="yes" type="checkbox" required>
+      <span>我已了解退改规则，确认取消此订单并申请退款</span>
+    </label>
+    <div style="display:flex;gap:12px;">
+      <button id="confirm-refund" type="submit" class="ct-btn ct-btn-orange">确认退订</button>
+      <a id="keep-order" href="/orders/{{ order.id }}" class="ct-btn">暂不取消，保留订单</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

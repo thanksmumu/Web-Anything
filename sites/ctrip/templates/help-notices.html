@@ -1,0 +1,4 @@
+{% extends 'help-notice-shell.html' %}
+{% block help_content %}
+<section class="wrapper clearfix"><address class="crumb"><a href="/help" id="help-notices-home">帮助中心</a>&nbsp;&gt;&nbsp;公告列表</address><div class="question_tabulation"><h3 class="title">公告列表</h3><ul class="question_list">{% for notice in notices %}<li><a href="/notice/{{ notice.id }}" id="help-notice-{{ notice.id }}">{{ notice.title }}</a><span>{{ notice.date[:10] }}</span></li>{% endfor %}</ul><div class="page"><ul class="page_list clearfix"></ul></div></div></section>
+{% endblock %}

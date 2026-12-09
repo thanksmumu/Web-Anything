@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>填写与核对订单 - {{ pkg.title }} - 携程旅游</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/vacation-book.css">
+</head>
+<body class="ct-vac-body" data-capture="vacation-review">
+  <header class="vb-header">
+    <div class="vb-header-inner">
+      <div class="vb-brand">
+        <a href="/vacations" class="vb-logo" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+      </div>
+      <ol class="vrw-steps" data-testid="order_step_top" aria-label="下单步骤">
+        <li class="vrw-step done"><span class="vrw-step-num">1</span><span>选择产品</span></li>
+        <li class="vrw-step-line" aria-hidden="true"></li>
+        <li class="vrw-step active"><span class="vrw-step-num">2</span><span>填写与核对</span></li>
+        <li class="vrw-step-line" aria-hidden="true"></li>
+        <li class="vrw-step"><span class="vrw-step-num">3</span><span>支付</span></li>
+        <li class="vrw-step-line" aria-hidden="true"></li>
+        <li class="vrw-step"><span class="vrw-step-num">4</span><span>完成</span></li>
+      </ol>
+      <div class="vb-header-right">
+        <a href="/orders">我的订单</a>
+        <span>客服热线：95010</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="vrw-back-strip">
+    <a id="vacation-review-back" class="vrw-back-link" href="{{ back_url }}">&lsaquo; 上一页</a>
+  </div>
+
+  <form id="vacation-order-form" method="post" action="/vacations/create-order"
+        data-adult-unit="{{ pricing.adult_unit }}"
+        data-child-unit="{{ pricing.child_unit }}"
+        data-adults="{{ adults }}"
+        data-children="{{ children }}"
+        data-route-delta="{{ route.delta }}"
+        data-bundle-discount="{{ pricing.bundle_discount }}"
+        data-travel-ins-unit="29"
+        data-cancel-ins-unit="45">
+    <input type="hidden" name="pkg_id" value="{{ pkg.id }}">
+    <input type="hidden" name="date" value="{{ start_date }}">
+    <input type="hidden" name="route" value="{{ route.code }}">
+    <input type="hidden" name="adults" value="{{ adults }}">
+    <input type="hidden" name="children" value="{{ children }}">
+    <input type="hidden" id="vrw-promo-code-hidden" name="promo_code" value="">
+
+    <div class="vrw-container">
+      <main>
+        {% if error_msg %}
+        <div class="vrw-alert-error" role="alert">{{ error_msg }}</div>
+        {% endif %}
+        <div id="vrw-client-error" class="vrw-alert-error" role="alert" hidden></div>
+
+        <!-- 1. Product Resource Details Card -->
+        <section class="vrw-card">
+          <div class="vrw-res-banner">
+            <h1 class="vrw-res-title" data-testid="order-detail-title">{{ pkg.title }}</h1>
+            <div class="vrw-info-pills" data-testid="order_detail_info_tags">
+              <span class="vrw-info-pill">{{ route.name }}</span>
+              <span class="vrw-info-pill">{{ pkg.departure }}出发</span>
+              <span class="vrw-info-pill">{{ date_range_label }}</span>
+              <span class="vrw-info-pill">{{ adults }}成人{% if children > 0 %} {{ children }}儿童{% endif %}</span>
+              <span class="vrw-info-pill">房间数：{{ rooms }}间</span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:14px;color:#0f294d;">产品资源明细</strong>
+            <span class="vrw-card-sub">以下为您所选择的全部资源明细，下单前请仔细核实</span>
+          </div>
+          <div class="vrw-res-tabs" role="tablist">
+            <button type="button" class="vrw-res-tab active" data-res-tab="transport" role="tab" aria-selected="true">机票 / 交通</button>
+            <button type="button" class="vrw-res-tab" data-res-tab="hotel" role="tab" aria-selected="false">酒店住宿</button>
+            <button type="button" class="vrw-res-tab" data-res-tab="itinerary" role="tab" aria-selected="false">每日行程</button>
+            <button type="button" class="vrw-res-tab" data-res-tab="gifts" role="tab" aria-selected="false">限时赠送</button>
+          </div>
+          <div class="vrw-res-panel" data-res-panel="transport">
+            <p style="margin:0;"><strong>交通安排：</strong>{{ route.transport or pkg.included_services.transport }}</p>
+            <p style="margin:6px 0 0;color:#5c6b7e;">出发日期：{{ start_date }}，返程日期：{{ end_date }}（共 {{ pkg.days }} 日 {{ pkg.nights }} 晚）。</p>
+          </div>
+          <div class="vrw-res-panel" data-res-panel="hotel" hidden>
+            <p style="margin:0;"><strong>住宿安排：</strong>{{ route.hotel or pkg.included_services.hotel }}</p>
+            <p style="margin:6px 0 0;color:#5c6b7e;">默认安排 {{ rooms }} 间双人标准间/大床房，如需指定房型或加床请在下方备注中说明。</p>
+          </div>
+          <div class="vrw-res-panel" data-res-panel="itinerary" hidden>
+            <ul style="margin:0;padding-left:18px;">
+              {% for day_line in pkg.included_services.itinerary %}
+              <li>{{ day_line }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+          <div class="vrw-res-panel" data-res-panel="gifts" hidden>
+            <p style="margin:0;"><strong>专属赠礼：</strong>{{ route.gift or pkg.included_services.gifts }}</p>
+            <p style="margin:6px 0 0;color:#068953;">免费赠送项目已自动纳入订单资源，无需额外付费。</p>
+          </div>
+        </section>
+
+        <!-- 2. Travelers Info with Frequent Passengers Quick Fill -->
+        <section class="vrw-card">
+          <h2>
+            <span>旅客信息</span>
+            <span class="vrw-card-sub">请确保姓名与证件号码与出游所持有效证件完全一致</span>
+          </h2>
+
+          {% if passengers %}
+          <div class="vrw-quick-pax" aria-label="常用旅客快速选择">
+            <span style="font-size:12px;color:#455873;font-weight:700;">常用旅客快选：</span>
+            {% for p in passengers %}
+            <button type="button"
+                    class="vrw-pax-chip"
+                    data-pax-name="{{ p.name }}"
+                    data-pax-id-type="{{ p.id_type }}"
+                    data-pax-id-number="{{ p.id_number }}"
+                    data-pax-phone="{{ p.phone }}">{{ p.name }}</button>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% for t in traveler_slots %}
+          <div class="vrw-traveler-block" data-traveler-idx="{{ loop.index0 }}">
+            <div class="vrw-traveler-head">
+              <span>旅客 {{ loop.index }}</span>
+              <span class="vrw-type-badge">{{ t.label }}</span>
+            </div>
+            <div class="vrw-field-grid">
+              <div class="vrw-field">
+                <label for="traveler-name-{{ loop.index0 }}">中文姓名 {% if loop.first %}<span class="vrw-req">*</span>{% endif %}</label>
+                <input id="traveler-name-{{ loop.index0 }}" name="traveler_name" type="text" class="vrw-input" {% if loop.first %}required{% endif %} minlength="2" maxlength="30" placeholder="请输入证件姓名" value="{{ t.prefill_name }}">
+              </div>
+              <div class="vrw-field">
+                <label for="traveler-id-type-{{ loop.index0 }}">证件类型</label>
+                <select id="traveler-id-type-{{ loop.index0 }}" name="traveler_id_type" class="vrw-select">
+                  <option value="身份证" {% if t.prefill_id_type == '身份证' %}selected{% endif %}>居民身份证</option>
+                  <option value="护照" {% if t.prefill_id_type == '护照' %}selected{% endif %}>护照</option>
+                  <option value="港澳通行证" {% if t.prefill_id_type == '港澳通行证' %}selected{% endif %}>港澳通行证</option>
+                </select>
+              </div>
+              <div class="vrw-field">
+                <label for="traveler-id-num-{{ loop.index0 }}">证件号码 {% if loop.first %}<span class="vrw-req">*</span>{% endif %}</label>
+                <input id="traveler-id-num-{{ loop.index0 }}" name="traveler_id_number" type="text" class="vrw-input" {% if loop.first %}required{% endif %} maxlength="30" placeholder="请输入有效证件号" value="{{ t.prefill_id_number }}">
+              </div>
+              <div class="vrw-field">
+                <label for="traveler-phone-{{ loop.index0 }}">旅客手机（选填）</label>
+                <input id="traveler-phone-{{ loop.index0 }}" name="traveler_phone" type="tel" class="vrw-input" maxlength="11" placeholder="11位大陆手机号" value="{{ t.prefill_phone }}">
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </section>
+
+        <!-- 3. Contact Info -->
+        <section class="vrw-card">
+          <h2>
+            <span>联系人信息</span>
+            <span class="vrw-card-sub">用于接收出团通知书与行中管家联系</span>
+          </h2>
+          <div class="vrw-field-grid">
+            <div class="vrw-field">
+              <label for="contact-name">联系人姓名 <span class="vrw-req">*</span></label>
+              <input id="contact-name" name="contact_name" type="text" class="vrw-input" required minlength="2" maxlength="30" placeholder="请输入联系人姓名" value="{{ contact_prefill.name }}">
+            </div>
+            <div class="vrw-field">
+              <label for="contact-phone">联系手机 <span class="vrw-req">*</span></label>
+              <div class="vrw-phone-wrap">
+                <span class="vrw-phone-prefix">+86</span>
+                <input id="contact-phone" name="contact_phone" type="tel" class="vrw-input" required pattern="1[0-9]{10}" placeholder="11位中国大陆手机号" value="{{ contact_prefill.phone }}">
+              </div>
+            </div>
+            <div class="vrw-field">
+              <label for="contact-email">电子邮件</label>
+              <input id="contact-email" name="contact_email" type="email" class="vrw-input" placeholder="用于接收电子合同与确认单" value="{{ contact_prefill.email }}">
+            </div>
+            <div class="vrw-field">
+              <label for="contact-wechat">微信号（选填）</label>
+              <input id="contact-wechat" name="contact_wechat" type="text" class="vrw-input" placeholder="便于行中微管家拉群服务">
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Insurance Selection -->
+        <section class="vrw-card">
+          <h2>
+            <span>保险保障</span>
+            <span class="vrw-card-sub">80% 的旅客选择旅行保障，勾选后右侧总价实时联动</span>
+          </h2>
+          <label class="vrw-ins-item checked" id="vrw-ins-travel-card">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <input type="checkbox" id="ins-travel" name="ins_travel" value="1" checked style="margin-top:3px;">
+              <div>
+                <div style="font-weight:700;color:#0f294d;">畅游中国旅行险 标准款（{{ pkg.days }}天）</div>
+                <div style="font-size:12px;color:#5c6b7e;margin-top:3px;">平安保险承保 · 意外保障30万 | 医疗2万 | 航班延误与旅行变更最高1500元</div>
+              </div>
+            </div>
+            <div class="vrw-ins-price">¥29 &times; {{ total_pax }}人</div>
+          </label>
+
+          <label class="vrw-ins-item" id="vrw-ins-cancel-card">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <input type="checkbox" id="ins-cancel" name="ins_cancel" value="1" style="margin-top:3px;">
+              <div>
+                <div style="font-weight:700;color:#0f294d;">无忧行程取消险（安心退保障）</div>
+                <div style="font-size:12px;color:#5c6b7e;margin-top:3px;">出发前因疾病、极端天气或突发原因取消行程，最高赔付90%不可退团费</div>
+              </div>
+            </div>
+            <div class="vrw-ins-price">¥45 &times; {{ total_pax }}人</div>
+          </label>
+        </section>
+
+        <!-- 5. Coupons & Promo Code -->
+        <section class="vrw-card">
+          <h2>
+            <span>优惠券与立减活动</span>
+            <span class="vrw-card-sub">可叠加一起订打包补贴使用</span>
+          </h2>
+          <div class="vrw-coupon-grid">
+            <label class="vrw-coupon-opt active" data-coupon-val="0" data-coupon-min="0">
+              <input type="radio" name="coupon_amount" value="0" checked>
+              <span>不使用额外优惠券</span>
+            </label>
+            <label class="vrw-coupon-opt {% if pricing.base_subtotal < 500 %}disabled{% endif %}" data-coupon-val="60" data-coupon-min="500">
+              <input type="radio" name="coupon_amount" value="60" {% if pricing.base_subtotal < 500 %}disabled{% endif %}>
+              <span>满500减60 · 新客度假立减券</span>
+            </label>
+            <label class="vrw-coupon-opt {% if pricing.base_subtotal < 1500 %}disabled{% endif %}" data-coupon-val="120" data-coupon-min="1500">
+              <input type="radio" name="coupon_amount" value="120" {% if pricing.base_subtotal < 1500 %}disabled{% endif %}>
+              <span>满1500减120 · 黄金贵宾专享券</span>
+            </label>
+            <label class="vrw-coupon-opt {% if pricing.base_subtotal < 3000 %}disabled{% endif %}" data-coupon-val="260" data-coupon-min="3000">
+              <input type="radio" name="coupon_amount" value="260" {% if pricing.base_subtotal < 3000 %}disabled{% endif %}>
+              <span>满3000减260 · 金秋大额满减券</span>
+            </label>
+          </div>
+          <div class="vrw-promo-row">
+            <input id="vrw-promo-input" type="text" class="vrw-input" style="max-width:260px;" placeholder="输入优惠码（如 CTRIP100 / VIP88）">
+            <button type="button" id="vrw-promo-apply" class="vrw-promo-btn">兑换优惠码</button>
+            <span id="vrw-promo-msg" style="font-size:12px;color:#5c6b7e;"></span>
+          </div>
+        </section>
+
+        <!-- 6. Invoice & Remarks -->
+        <section class="vrw-card">
+          <h2>发票与订单备注</h2>
+          <div style="margin-bottom:14px;">
+            <div style="font-size:13px;font-weight:600;color:#455873;margin-bottom:8px;">是否需要开具增值税电子普通发票</div>
+            <div class="vrw-radio-group">
+              <label class="vrw-radio-pill"><input type="radio" name="need_invoice" value="0" checked> 不需要发票</label>
+              <label class="vrw-radio-pill"><input type="radio" name="need_invoice" value="1"> 需要电子发票</label>
+            </div>
+            <div id="vrw-invoice-fields" class="vrw-field-grid" style="margin-top:12px;" hidden>
+              <div class="vrw-field">
+                <label for="invoice-title">发票抬头</label>
+                <input id="invoice-title" name="invoice_title" type="text" class="vrw-input" placeholder="个人姓名或公司全称">
+              </div>
+              <div class="vrw-field">
+                <label for="invoice-tax-no">纳税人识别号（企业必填）</label>
+                <input id="invoice-tax-no" name="invoice_tax_no" type="text" class="vrw-input" placeholder="企业抬头需填写税号">
+              </div>
+            </div>
+          </div>
+          <div class="vrw-field">
+            <label for="order-remark">特殊需求备注（选填）</label>
+            <textarea id="order-remark" name="remark" rows="2" class="vrw-textarea" placeholder="例如：尽量安排大床房、同行人座位相邻、素食/忌口说明等"></textarea>
+          </div>
+        </section>
+
+        <!-- 7. Agreement & Submit Actions -->
+        <section class="vrw-submit-card">
+          <label class="vrw-agree-row">
+            <input type="checkbox" id="vrw-agree-terms" name="agree_terms" value="1" checked style="margin-top:3px;">
+            <span>我已仔细阅读并同意 <strong>《预订须知》</strong>、<strong>《团队旅游合同条款》</strong>、<strong>《高龄人群/孕妇出行声明》</strong> 及 <strong>《个人信息授权声明》</strong>。订单预计在下单后即时确认，出发前可按合同约定灵活退改。</span>
+          </label>
+          <div class="vrw-actions-bar">
+            <button type="submit" id="staging_order_btn" data-testid="staging_order_btn" name="submit_action" value="draft" class="vrw-btn-draft">暂存订单（稍后支付）</button>
+            <div style="display:flex;align-items:center;gap:16px;">
+              <div style="text-align:right;">
+                <div style="font-size:12px;color:#66758c;">应付总价</div>
+                <div style="color:#ff5a00;font-size:24px;font-weight:700;" id="vrw-bar-total">¥{{ pricing.initial_total }}</div>
+              </div>
+              <button type="submit" id="pay_now_btn" data-testid="pay_now_btn" name="submit_action" value="pay" class="vrw-btn-pay">去支付</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Sticky Fee Breakdown -->
+      <aside class="vrw-summary" id="Js_price" aria-label="费用明细">
+        <div class="vrw-card">
+          <h2 style="margin-bottom:10px;">费用明细</h2>
+          <div class="vrw-fee-row">
+            <strong>基本团费</strong>
+            <strong id="vrw-fee-base">¥{{ pricing.base_subtotal }}</strong>
+          </div>
+          <div class="vrw-fee-sub">
+            <span>成人（¥{{ pricing.adult_unit }} &times; {{ adults }}人）</span>
+            <span>¥{{ pricing.adult_subtotal }}</span>
+          </div>
+          {% if children > 0 %}
+          <div class="vrw-fee-sub">
+            <span>儿童（¥{{ pricing.child_unit }} &times; {{ children }}人）</span>
+            <span>¥{{ pricing.child_subtotal }}</span>
+          </div>
+          {% endif %}
+          {% if route.delta > 0 %}
+          <div class="vrw-fee-sub">
+            <span>路线升级（{{ route.code }}线 +¥{{ route.delta }}/人）</span>
+            <span>+¥{{ pricing.route_extra }}</span>
+          </div>
+          {% endif %}
+
+          <div class="vrw-fee-sep"></div>
+          <div class="vrw-fee-row">
+            <strong>保险保障</strong>
+            <strong id="vrw-fee-ins">¥{{ pricing.initial_ins }}</strong>
+          </div>
+          <div class="vrw-fee-sub" id="vrw-fee-ins-detail">
+            <span>畅游中国旅行险（¥29 &times; {{ total_pax }}人）</span>
+            <span>¥{{ 29 * total_pax }}</span>
+          </div>
+
+          <div class="vrw-fee-sep"></div>
+          <div class="vrw-fee-row">
+            <strong>优惠抵扣</strong>
+            <strong id="vrw-fee-discount" style="color:#068953;">-¥{{ pricing.bundle_discount }}</strong>
+          </div>
+          <div class="vrw-fee-sub">
+            <span>一起订打包补贴</span>
+            <span style="color:#068953;">-¥{{ pricing.bundle_discount }}</span>
+          </div>
+          <div class="vrw-fee-sub" id="vrw-fee-coupon-row" hidden>
+            <span id="vrw-fee-coupon-label">优惠券抵扣</span>
+            <span id="vrw-fee-coupon-val" style="color:#068953;">-¥0</span>
+          </div>
+
+          <div class="vrw-fee-sep"></div>
+          <div class="vrw-fee-row">
+            <span>限时赠送</span>
+            <span style="color:#068953;font-weight:600;">免费</span>
+          </div>
+          <div style="font-size:12px;color:#66758c;">{{ route.gift or pkg.included_services.gifts }}</div>
+
+          <div class="vrw-fee-total">
+            <strong>应付总价</strong>
+            <div style="text-align:right;">
+              <div class="vrw-fee-total-num" id="vrw-fee-total">¥{{ pricing.initial_total }}</div>
+              <span class="vr-save-badge" id="vrw-fee-saved">已省 ¥{{ pricing.bundle_discount }}</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </form>
+
+  <footer class="vb-footer">
+    Copyright &copy; 1999-2026, ctrip.com. All rights reserved. | 携程旅游度假 | 客服热线：95010
+  </footer>
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/vacations.js"></script>
+</body>
+</html>

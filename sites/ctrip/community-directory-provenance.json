@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "source_route": "https://you.ctrip.com/",
+  "source_capture": "evidence/browser-worker/authorized-browser-export/routes/guide-home-public-1124.json",
+  "shanghai_directory_repair_20261124": {
+    "status": "implemented_not_verified",
+    "source_route": "https://you.ctrip.com/place/shanghai2.html",
+    "source_title": "2026年上海旅游攻略,11月上海自助游/自驾/出游/自由行/游玩攻略[携程攻略]",
+    "candidate_route": "/guides/shanghai",
+    "source_control": {
+      "label": "上海野生动物园4.7分13w条点评与世界各地动物亲密接触",
+      "href": "https://you.ctrip.com/sight/shanghai2/758.html?poiType=3"
+    },
+    "candidate_control": {
+      "selector": "a[data-local-directory-card=\"shanghai-wildlife\"]",
+      "href": "/attractions/shanghai/wildlife-park"
+    },
+    "evidence": {
+      "source_1920": "evidence/reconstruction-1123/community-journey/source-destination-1920.json",
+      "source_900": "evidence/reconstruction-1123/community-journey/source-shanghai-directory-900-repair.json",
+      "local_1920": "evidence/reconstruction-1123/community-journey/local-shanghai-directory-1920-repair.json",
+      "local_900": "evidence/reconstruction-1123/community-journey/local-shanghai-directory-900-repair.json",
+      "local_click_back_1920": [
+        "evidence/reconstruction-1123/community-journey/local-shanghai-wildlife-click-1920.json",
+        "evidence/reconstruction-1123/community-journey/local-shanghai-wildlife-detail-1920.json",
+        "evidence/reconstruction-1123/community-journey/local-shanghai-wildlife-return-1920.json"
+      ],
+      "local_click_back_900": [
+        "evidence/reconstruction-1123/community-journey/local-shanghai-wildlife-click-900.json",
+        "evidence/reconstruction-1123/community-journey/local-shanghai-wildlife-detail-900.json",
+        "evidence/reconstruction-1123/community-journey/local-shanghai-wildlife-return-900.json"
+      ],
+      "screenshots": [
+        "evidence/browser-worker/ca239b85b2e46698de317336/local-shanghai-directory-1920-repair.png",
+        "evidence/browser-worker/4868fa5145cc909dec8cc471/local-shanghai-directory-900-repair.png"
+      ]
+    },
+    "limitations": [
+      "The preview exposes only source-observed card facts and a read-only return path; no booking or transaction state is invented.",
+      "The guides family remains incomplete and unverified; the retained 900px fixed-width overflow remains explicit."
+    ]
+  },
+  "carousel_repair_1795535276": {
+    "source_route": "https://you.ctrip.com/",
+    "actionable_controls": [".city-exhibition-bottom-arrow.right", ".city-exhibition-bottom-arrow.left"],
+    "observed_states": ["three initial story cards", "two final story cards; right arrow closed", "previous restores initial group"],
+    "source_screenshots": [
+      "evidence/browser-worker/4dbd768c59674e4d2325b80d/community-next-1920.png",
+      "evidence/browser-worker/2b725020f2aa00bc2f8bf5e9/community-next-1280.png",
+      "evidence/browser-worker/f54fe9efeddefc43b8a9a018/community-next-900.png",
+      "evidence/browser-worker/f54fe9efeddefc43b8a9a018/community-previous-900.png"
+    ],
+    "source_dom": "evidence/browser-worker/authorized-browser-export/routes/community-domestic-hover-1124-b1.json.gz",
+    "local_check": "sdk-output-auto-b1-1795535276/community-directory-checks.json",
+    "scope": "Bounded directory carousel and native POI return replay, not full guides-family verification",
+    "limitations": ["900px scrollWidth remains 1174", "No new article or destination target added; incomplete Bali article remains unlinked"]
+  },
+  "directory_replay": {
+    "source_entry": "https://you.ctrip.com/sight/shanghai2/762.html?poiType=3",
+    "source_controls": [
+      {
+        "label": "旅游攻略社区",
+        "href": "https://you.ctrip.com/"
+      },
+      {
+        "label": "上海",
+        "href": "https://you.ctrip.com/place/shanghai2.html"
+      },
+      {
+        "label": "东方明珠",
+        "href": "https://you.ctrip.com/sight/shanghai2/762.html?poiType=3"
+      }
+    ],
+    "local_replay": [
+      "/attractions/shanghai/oriental-pearl",
+      "/guides/community",
+      "/guides/shanghai",
+      "browser-back:/guides/community",
+      "browser-back:/attractions/shanghai/oriental-pearl"
+    ],
+    "viewports": [
+      "1920x992",
+      "900x992"
+    ],
+    "evidence": "evidence/reconstruction-1123/community-journey/record.json",
+    "status": "bounded_route_replay_passed",
+    "coverage_note": "This proves the tested destination/community route only; it does not verify the full guides family."
+  },
+  "asset_supplement": "evidence/browser-worker/authorized-browser-export/routes/community-directory-1124-repair.assets.json",
+  "local_route": "/guides/community",
+  "records": [
+    {
+      "bytes": 15576,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/440dc8859b0111288569fb55.jpg",
+      "sha256": "725de934e68750095defd6ca8d921142d440ba03716ed854409605ba158826de",
+      "url": "https://dimg04.c-ctrip.com/images/0100112000813r8qwB0B1_C_260_195.jpg",
+      "local_path": "assets/community/440dc8859b0111288569fb55.jpg",
+      "local_sha256": "725de934e68750095defd6ca8d921142d440ba03716ed854409605ba158826de"
+    },
+    {
+      "bytes": 23273,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/6455805f8038ae3ca9050077.jpg",
+      "sha256": "3ebff66975f57c61aaaa4651097607408647b1a4848d7f6411a52e4024d73bdc",
+      "url": "https://dimg04.c-ctrip.com/images/01024120008gdaf0e8112_C_260_195.jpg",
+      "local_path": "assets/community/6455805f8038ae3ca9050077.jpg",
+      "local_sha256": "3ebff66975f57c61aaaa4651097607408647b1a4848d7f6411a52e4024d73bdc"
+    },
+    {
+      "bytes": 17843,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/e42b8776d7157cb7b1b08f30.jpg",
+      "sha256": "d58253121fcc879291e2e22e18b72e856acdf77a9a36010fec75bcd634b7f695",
+      "url": "https://dimg04.c-ctrip.com/images/0102c120008gmz1epE5D9_C_260_195.jpg",
+      "local_path": "assets/community/e42b8776d7157cb7b1b08f30.jpg",
+      "local_sha256": "d58253121fcc879291e2e22e18b72e856acdf77a9a36010fec75bcd634b7f695"
+    },
+    {
+      "bytes": 14858,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/071c8c026b6e60c7f691792f.jpg",
+      "sha256": "caa95aff2a8eb21090cf95bd0ecece3530bce68a958ef964dd572fabcade7fd3",
+      "url": "https://dimg04.c-ctrip.com/images/0104h1200080zn05m7E3F_C_260_195.jpg",
+      "local_path": "assets/community/071c8c026b6e60c7f691792f.jpg",
+      "local_sha256": "caa95aff2a8eb21090cf95bd0ecece3530bce68a958ef964dd572fabcade7fd3"
+    },
+    {
+      "bytes": 12579,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/32366c0db9f16f62ab3339f9.jpg",
+      "sha256": "9c873b5a45163f3488acb9cada4b75b4258cdc87a77bf2b0e67d6604d21c9b95",
+      "url": "https://dimg04.c-ctrip.com/images/0104h1200081xpesbDD88_C_260_195.jpg",
+      "local_path": "assets/community/32366c0db9f16f62ab3339f9.jpg",
+      "local_sha256": "9c873b5a45163f3488acb9cada4b75b4258cdc87a77bf2b0e67d6604d21c9b95"
+    },
+    {
+      "bytes": 1196,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/074053aa45500ef0dcca9de0.jpg",
+      "sha256": "92780c24f0788522ddbf1050d6189b1867be78a304a67946b3b6661e81981905",
+      "url": "https://dimg04.c-ctrip.com/images/0Z80r120008apxqht6DDD_C_30_30.jpg",
+      "local_path": "assets/community/074053aa45500ef0dcca9de0.jpg",
+      "local_sha256": "92780c24f0788522ddbf1050d6189b1867be78a304a67946b3b6661e81981905"
+    },
+    {
+      "bytes": 709,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/8adad589b9339cb6d3084d5d.jpg",
+      "sha256": "eaa2994cc6ddb0eef900b6900cf24b9e3d2854224c26c57e197f66cc36d9abb7",
+      "url": "https://dimg04.c-ctrip.com/images/0Z81e120006cybi321B4E_C_30_30.jpg",
+      "local_path": "assets/community/8adad589b9339cb6d3084d5d.jpg",
+      "local_sha256": "eaa2994cc6ddb0eef900b6900cf24b9e3d2854224c26c57e197f66cc36d9abb7"
+    },
+    {
+      "bytes": 1149,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/abd4ed84a2188ae22a43127e.jpg",
+      "sha256": "29009f2228e5e0d17f990ae85cb3623317c423f917ab123d3891521b0a9ee54f",
+      "url": "https://dimg04.c-ctrip.com/images/0Z85u120009d7a407CAD8_C_30_30.jpg",
+      "local_path": "assets/community/abd4ed84a2188ae22a43127e.jpg",
+      "local_sha256": "29009f2228e5e0d17f990ae85cb3623317c423f917ab123d3891521b0a9ee54f"
+    },
+    {
+      "bytes": 3786,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/6bf65136b5160eb64872f4f4.jpg",
+      "sha256": "a709ad9315363010aecf40067eeca3540e55abd9c6c301a4bbc759b91e77b9f5",
+      "url": "https://dimg04.c-ctrip.com/images/Z8080800000033zdgC34E_C_30_30.jpg",
+      "local_path": "assets/community/6bf65136b5160eb64872f4f4.jpg",
+      "local_sha256": "a709ad9315363010aecf40067eeca3540e55abd9c6c301a4bbc759b91e77b9f5"
+    },
+    {
+      "bytes": 740,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/1ab4397b65ccbebc91d33851.jpg",
+      "sha256": "f81d07cd3aa9de9b33ab3f913d3317762052ea44e34178ef759a187b2774d2e8",
+      "url": "https://dimg04.c-ctrip.com/images/fd/headphoto/g3/M00/9D/A0/CggYGlZdjoiATgL5AADB2bqtKwI360_C_30_30.jpg",
+      "local_path": "assets/community/1ab4397b65ccbebc91d33851.jpg",
+      "local_sha256": "f81d07cd3aa9de9b33ab3f913d3317762052ea44e34178ef759a187b2774d2e8"
+    },
+    {
+      "bytes": 10035,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/b5f9547413a4c3d4613dc434.png",
+      "sha256": "297011a92c7fd59fae9cbeeaf084ec04d565a3b88ccc036d7e14ad6d2445fa22",
+      "url": "https://pages.c-ctrip.com/gs_static/common/img/img_footer_crcode.png?t=ab59b0ea881a8cc8caa3711a3ca957ed",
+      "local_path": "assets/guides/b5f9547413a4c3d4613dc434.png",
+      "local_sha256": "297011a92c7fd59fae9cbeeaf084ec04d565a3b88ccc036d7e14ad6d2445fa22"
+    },
+    {
+      "bytes": 7173,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/f6644bded8608e3e98ad00e6.png",
+      "sha256": "4513644a491164b6c05263c60235daa63418852d67d70ed9a889d2ffb7738fd8",
+      "url": "https://pages.c-ctrip.com/you//destination/online_toutiaoyouji_y.png",
+      "local_path": "assets/community/f6644bded8608e3e98ad00e6.png",
+      "local_sha256": "4513644a491164b6c05263c60235daa63418852d67d70ed9a889d2ffb7738fd8"
+    },
+    {
+      "bytes": 7984,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/9a390e46764f89c2fe1d346e.css",
+      "sha256": "a3343babe33f3e7f97bd5c9103941c7165429d0f41027347d938b592dac86b07",
+      "url": "https://static.tripcdn.com/packages/gcc/online-globalsearch/*/allsearchbar.css",
+      "local_path": "assets/hotels/9a390e46764f89c2fe1d346e.css",
+      "local_sha256": "037be555e863a3d191358ed4c86ae7feb0411c435cea80ff83f9b65a612342b8"
+    },
+    {
+      "bytes": 20364,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/63ab47b366999511b263e309.css",
+      "sha256": "bd4f1fd09b4e9d41d19b1dc60e8118350829b2512d77d76492790c3eb37d7e53",
+      "url": "https://webresource.c-ctrip.com/NFES/destinationOnline/1779801963912/_next/static/css/2143d466fffe995f.css",
+      "local_path": "assets/community/63ab47b366999511b263e309.css",
+      "local_sha256": "d9fe7e08cef229387772e305ff668bb3bb9a60cb3d39cbebe3a7a86b4d88d1d7"
+    },
+    {
+      "bytes": 2272,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/e85c1db92861a6b4b962a8c2.css",
+      "sha256": "c45a5971596b416c8548e46eda61085e15e117391ae58aac44bb53f46ede95cf",
+      "url": "https://webresource.c-ctrip.com/NFES/destinationOnline/1779801963912/_next/static/css/pages/_app.css",
+      "local_path": "assets/guides/e85c1db92861a6b4b962a8c2.css",
+      "local_sha256": "a565f21090bba50537904c893545ed09bc8d541404898ef3f89a9f50a35a728d"
+    },
+    {
+      "bytes": 1860,
+      "contentType": "font/woff",
+      "kind": "font",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/7f1a0ead250a284bdaafb50c.woff",
+      "sha256": "964f7de18185b602a1f731339414389d1cfe8ed03faaa3e17b3a82410c9a3145",
+      "url": "https://webresource.c-ctrip.com/NFES/destinationOnline/1779801963912/_next/static/imgs/static/iconfont/destination_online_font.woff",
+      "local_path": "assets/guides/7f1a0ead250a284bdaafb50c.woff",
+      "local_sha256": "964f7de18185b602a1f731339414389d1cfe8ed03faaa3e17b3a82410c9a3145"
+    },
+    {
+      "bytes": 3015,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/55c23aae7aa727976d113788.css",
+      "sha256": "6295548a46cd68ba93cb9064795ba2d04c106afed77d10ed82cc2d12e0fd9c2c",
+      "url": "https://webresource.c-ctrip.com/ResH5SearchOnline/gs_search_v2.css",
+      "local_path": "assets/guides/55c23aae7aa727976d113788.css",
+      "local_sha256": "0c511b2cc13be5c1aa6f939cb9a7de2377d7b8a779bbae11651c6a0ef39f9935"
+    },
+    {
+      "bytes": 2900,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/68f4f66a4d5f817859932d25.css",
+      "sha256": "0b26054a4d1744233dd7bd932aa5a47e7f1cb2324f8f84b15bfdf17cce4a5bf3",
+      "url": "https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/icon/pc_home.css",
+      "local_path": "assets/hotels/68f4f66a4d5f817859932d25.css",
+      "local_sha256": "0de16772ba6c7df041ce4eb2334c0471722ee0ab5ef3ad6af16bc71905c9e28d"
+    },
+    {
+      "bytes": 10706,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/guide-home-public-1124/8e2712826cfdee9cd83a859e.png",
+      "sha256": "7b282ee919dc3992315f477c4356c4caffdd4175b7274ea649953af45a4d6c52",
+      "url": "https://webresource.c-ctrip.com/ares2/nfes/pc-home/1.0.65/default/image/logo.png",
+      "local_path": "assets/hotels/8e2712826cfdee9cd83a859e.png",
+      "local_sha256": "7b282ee919dc3992315f477c4356c4caffdd4175b7274ea649953af45a4d6c52"
+    },
+    {
+      "bytes": 23273,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/6455805f8038ae3ca9050077.jpg",
+      "sha256": "3ebff66975f57c61aaaa4651097607408647b1a4848d7f6411a52e4024d73bdc",
+      "url": "https://dimg04.c-ctrip.com/images/01024120008gdaf0e8112_C_260_195.jpg",
+      "local_path": "assets/community/6455805f8038ae3ca9050077.jpg",
+      "local_sha256": "3ebff66975f57c61aaaa4651097607408647b1a4848d7f6411a52e4024d73bdc"
+    },
+    {
+      "bytes": 17843,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/e42b8776d7157cb7b1b08f30.jpg",
+      "sha256": "d58253121fcc879291e2e22e18b72e856acdf77a9a36010fec75bcd634b7f695",
+      "url": "https://dimg04.c-ctrip.com/images/0102c120008gmz1epE5D9_C_260_195.jpg",
+      "local_path": "assets/community/e42b8776d7157cb7b1b08f30.jpg",
+      "local_sha256": "d58253121fcc879291e2e22e18b72e856acdf77a9a36010fec75bcd634b7f695"
+    },
+    {
+      "bytes": 709,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/8adad589b9339cb6d3084d5d.jpg",
+      "sha256": "eaa2994cc6ddb0eef900b6900cf24b9e3d2854224c26c57e197f66cc36d9abb7",
+      "url": "https://dimg04.c-ctrip.com/images/0Z81e120006cybi321B4E_C_30_30.jpg",
+      "local_path": "assets/community/8adad589b9339cb6d3084d5d.jpg",
+      "local_sha256": "eaa2994cc6ddb0eef900b6900cf24b9e3d2854224c26c57e197f66cc36d9abb7"
+    },
+    {
+      "bytes": 1149,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/abd4ed84a2188ae22a43127e.jpg",
+      "sha256": "29009f2228e5e0d17f990ae85cb3623317c423f917ab123d3891521b0a9ee54f",
+      "url": "https://dimg04.c-ctrip.com/images/0Z85u120009d7a407CAD8_C_30_30.jpg",
+      "local_path": "assets/community/abd4ed84a2188ae22a43127e.jpg",
+      "local_sha256": "29009f2228e5e0d17f990ae85cb3623317c423f917ab123d3891521b0a9ee54f"
+    },
+    {
+      "bytes": 446274,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/63dce311901b47378c7b85a8.jpg",
+      "sha256": "e97303e49f67bf48d26a1fe2ab4fffc34a96777232d2ac09a10bdccfc3c6f53e",
+      "url": "https://dimg04.c-ctrip.com/images/1wx6m12000oykm96w142A.jpg",
+      "local_path": "assets/community/63dce311901b47378c7b85a8.jpg",
+      "local_sha256": "e97303e49f67bf48d26a1fe2ab4fffc34a96777232d2ac09a10bdccfc3c6f53e"
+    },
+    {
+      "bytes": 7173,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/f6644bded8608e3e98ad00e6.png",
+      "sha256": "4513644a491164b6c05263c60235daa63418852d67d70ed9a889d2ffb7738fd8",
+      "url": "https://pages.c-ctrip.com/you//destination/online_toutiaoyouji_y.png",
+      "local_path": "assets/community/f6644bded8608e3e98ad00e6.png",
+      "local_sha256": "4513644a491164b6c05263c60235daa63418852d67d70ed9a889d2ffb7738fd8"
+    },
+    {
+      "bytes": 7984,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/9a390e46764f89c2fe1d346e.css",
+      "sha256": "a3343babe33f3e7f97bd5c9103941c7165429d0f41027347d938b592dac86b07",
+      "url": "https://static.tripcdn.com/packages/gcc/online-globalsearch/*/allsearchbar.css",
+      "local_path": "assets/hotels/9a390e46764f89c2fe1d346e.css",
+      "local_sha256": "037be555e863a3d191358ed4c86ae7feb0411c435cea80ff83f9b65a612342b8"
+    },
+    {
+      "bytes": 20364,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/63ab47b366999511b263e309.css",
+      "sha256": "bd4f1fd09b4e9d41d19b1dc60e8118350829b2512d77d76492790c3eb37d7e53",
+      "url": "https://webresource.c-ctrip.com/NFES/destinationOnline/1779801963912/_next/static/css/2143d466fffe995f.css",
+      "local_path": "assets/community/63ab47b366999511b263e309.css",
+      "local_sha256": "d9fe7e08cef229387772e305ff668bb3bb9a60cb3d39cbebe3a7a86b4d88d1d7"
+    },
+    {
+      "bytes": 2272,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/e85c1db92861a6b4b962a8c2.css",
+      "sha256": "c45a5971596b416c8548e46eda61085e15e117391ae58aac44bb53f46ede95cf",
+      "url": "https://webresource.c-ctrip.com/NFES/destinationOnline/1779801963912/_next/static/css/pages/_app.css",
+      "local_path": "assets/guides/e85c1db92861a6b4b962a8c2.css",
+      "local_sha256": "a565f21090bba50537904c893545ed09bc8d541404898ef3f89a9f50a35a728d"
+    },
+    {
+      "bytes": 3015,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/55c23aae7aa727976d113788.css",
+      "sha256": "6295548a46cd68ba93cb9064795ba2d04c106afed77d10ed82cc2d12e0fd9c2c",
+      "url": "https://webresource.c-ctrip.com/ResH5SearchOnline/gs_search_v2.css",
+      "local_path": "assets/guides/55c23aae7aa727976d113788.css",
+      "local_sha256": "0c511b2cc13be5c1aa6f939cb9a7de2377d7b8a779bbae11651c6a0ef39f9935"
+    },
+    {
+      "bytes": 631627,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/f2ac0cfe958de3871ac3e9dc.css",
+      "sha256": "2e7867feb1492ccd5fa367e6613c32dfc65a171404e4a1b4309b7f37f42dc5bc",
+      "url": "https://webresource.c-ctrip.com/ares2/nfes/antd/4.9.5/default/ctrip-theme/nfes-antd.css",
+      "local_path": "assets/guides/f2ac0cfe958de3871ac3e9dc.css",
+      "local_sha256": "e15df71bf9b9cb4bd0f7114e5d465d18223e0943b020d0b9e6089181a972df56"
+    },
+    {
+      "bytes": 2900,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/68f4f66a4d5f817859932d25.css",
+      "sha256": "0b26054a4d1744233dd7bd932aa5a47e7f1cb2324f8f84b15bfdf17cce4a5bf3",
+      "url": "https://webresource.c-ctrip.com/ares2/nfes/pc-home/*/default/icon/pc_home.css",
+      "local_path": "assets/hotels/68f4f66a4d5f817859932d25.css",
+      "local_sha256": "0de16772ba6c7df041ce4eb2334c0471722ee0ab5ef3ad6af16bc71905c9e28d"
+    },
+    {
+      "bytes": 10706,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/community-directory-1124-repair/8e2712826cfdee9cd83a859e.png",
+      "sha256": "7b282ee919dc3992315f477c4356c4caffdd4175b7274ea649953af45a4d6c52",
+      "url": "https://webresource.c-ctrip.com/ares2/nfes/pc-home/1.0.65/default/image/logo.png",
+      "local_path": "assets/hotels/8e2712826cfdee9cd83a859e.png",
+      "local_sha256": "7b282ee919dc3992315f477c4356c4caffdd4175b7274ea649953af45a4d6c52"
+    }
+  ],
+  "missing_resources": [
+    "https://gs.ctrip.com/html5/you",
+    "https://pages.c-ctrip.com/gs_static/common/img/img_footer_wb.png?t=5dddc604a02593f5970deed261f16b62"
+  ],
+  "limitations": [
+    "Bali card is editorial artwork only; article remains unmapped because most inline artwork is unavailable.",
+    "Unmapped source destinations retain data-source-href, not placeholder href or external navigation.",
+    "Full directory controls and strict responsive fidelity remain unverified."
+  ]
+}

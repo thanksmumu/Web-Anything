@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "status": "implemented",
+  "source_routes": [
+    "https://help.ctrip.com/"
+  ],
+  "candidate_routes": [
+    "/help"
+  ],
+  "actionable_controls": [
+    "#help-guide-find-hotel",
+    "#help-question-home"
+  ],
+  "source_control": ".fast_guidance_list:has(h4:text-is(\"国内酒店\")) a:text-is(\"查找酒店\")",
+  "source_evidence": [
+    "evidence/browser-worker/authorized-browser-export/routes/help-hotel-guidance-900-b4-1794947491.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-hotel-guidance-desktop-b4-1794947491.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-hotel-guidance-return-900-b4-1794947491.json"
+  ],
+  "interaction_checks": [
+    "sdk-output-auto-b4-1794947491/help-guidance-checks.json",
+    "sdk-output-auto-b4-1794947491/help-guidance-replay.json"
+  ],
+  "limitations": [
+    "Restores one disabled public domestic-hotel quick-guidance control at900 and1920. No responsive overflow correction or waiver.",
+    "Source POST getHotQuestions/getDetailContent requests are rejected by the read-only worker. Only the captured selected-topic/empty-question structure is reproduced; no hotel answers, forms or upstream data are invented.",
+    "Required account/service family remains pending;13 required families and additional corporate-information retained. Other quick-guidance controls remain unverified."
+  ],
+  "implementation": "Reuses the already implemented sidebar topic action; preserves captured Help DOM/CSS, source-observed empty question panel, same URL and native breadcrumb return. No layout, images, fixtures, databases or upstream calls changed.",
+  "blocked_requests": [
+    {
+      "method": "POST",
+      "url": "https://help.ctrip.com/getHotQuestions",
+      "reason": "source_non_read_request"
+    },
+    {
+      "method": "POST",
+      "url": "https://help.ctrip.com/getDetailContent",
+      "reason": "source_non_read_request"
+    }
+  ]
+}

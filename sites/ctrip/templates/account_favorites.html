@@ -1,0 +1,41 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-card">
+  <div class="ct-card-header">
+    <h1>我的收藏（{{ favorites|length }}）</h1>
+    <a href="/hotels" class="ct-btn ct-btn-sm">发现更多好酒店</a>
+  </div>
+
+  {% if favorites %}
+  <div class="ct-fav-grid">
+    {% for fav in favorites %}
+    <article class="ct-fav-card" data-fav-id="{{ fav.item_id }}">
+      <img class="ct-fav-thumb" src="{{ fav.image }}" alt="{{ fav.title }}">
+      <div class="ct-fav-body">
+        <div>
+          <h3 class="ct-fav-title"><a href="{{ fav.url }}" style="color:#0f294d;">{{ fav.title }}</a></h3>
+          <div class="ct-fav-meta">{{ fav.city }} · 评分 {{ fav.score }}分 · 收藏于 {{ fav.created_at }}</div>
+        </div>
+        <div class="ct-fav-foot">
+          <strong class="ct-price-amount" style="font-size:18px;">¥{{ fav.price }}<small style="font-size:12px;font-weight:400;">起</small></strong>
+          <div style="display:flex;gap:6px;">
+            <a href="{{ fav.url }}" class="ct-btn ct-btn-primary ct-btn-sm">查看详情</a>
+            <form method="post" action="/api/favorites/toggle" style="margin:0;">
+              <input type="hidden" name="item_type" value="{{ fav.item_type }}">
+              <input type="hidden" name="item_id" value="{{ fav.item_id }}">
+              <button type="submit" class="ct-btn ct-btn-sm">取消收藏</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+    <div style="text-align:center;padding:42px 20px;color:#718096;">
+      <p style="margin:0 0 12px;">您还没有收藏任何酒店或旅行产品</p>
+      <a href="/hotels" class="ct-btn ct-btn-primary ct-btn-sm">去逛逛精选酒店</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

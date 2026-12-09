@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="zh-CN" style="font-size: 384px; width: auto; margin: auto;">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>携程金融-分期借款助力旅行</title>
+  <meta name="description" content="携程金融为个人与酒旅产业链提供安全、便捷的综合金融科技服务">
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="preload" as="font" href="/assets/finance/74d9285a3680adbe0b83bb50.ttf">
+  <link rel="preload" as="font" href="/assets/finance/27cb72641726f3a18e13abbb.ttf">
+  <style type="text/css">
+    @font-face { font-family: 'CtripNumber_bold'; src: url(/assets/finance/74d9285a3680adbe0b83bb50.ttf); }
+    @font-face { font-family: 'CtripNumber_bold_beta4'; src: url(/assets/finance/74d9285a3680adbe0b83bb50.ttf); }
+    @font-face { font-family: 'CtripNumber_regular'; src: url(/assets/finance/27cb72641726f3a18e13abbb.ttf); }
+  </style>
+  <link rel="stylesheet" href="/assets/finance/ed271fc5f67dc010e59d160b.css">
+  <link rel="stylesheet" href="/assets/finance/ade266dbd44cdb9f5a15f2c0.css">
+  <link rel="stylesheet" href="/assets/finance/fb0aa3faaddd5454f6e13afb.css">
+  <link rel="stylesheet" href="/assets/finance/0ca17f81fea1f5cd8c2f728d.css">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    .PC {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip !important;
+    }
+    /* Finance Top Navigation Bar (strict px units to stay immune to root rem scaling) */
+    .fin-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      z-index: 1000;
+      background: rgba(9, 24, 52, 0.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .fin-topbar.is-scrolled {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom-color: #e3ebf5;
+      box-shadow: 0 4px 18px rgba(15, 41, 77, 0.08);
+    }
+    .fin-topbar-inner {
+      max-width: 1200px;
+      width: 100%;
+      height: 64px;
+      margin: 0 auto;
+      padding: 0 24px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .fin-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .fin-brand-icon {
+      width: 30px !important;
+      height: 30px !important;
+      border-radius: 8px;
+      background: #fff;
+      padding: 2px;
+      box-sizing: border-box;
+      object-fit: contain;
+    }
+    .fin-brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.02em;
+    }
+    .fin-topbar.is-scrolled .fin-brand-name {
+      color: #0f294d;
+    }
+    .fin-nav-anchors,
+    .fin-nav-site {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .fin-nav-anchors a,
+    .fin-nav-site a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 6px 2px;
+      transition: color 0.15s ease;
+    }
+    .fin-nav-anchors a:hover,
+    .fin-nav-site a:hover {
+      color: #6cc2ff;
+    }
+    .fin-topbar.is-scrolled .fin-nav-anchors a,
+    .fin-topbar.is-scrolled .fin-nav-site a {
+      color: #253954;
+    }
+    .fin-topbar.is-scrolled .fin-nav-anchors a:hover,
+    .fin-topbar.is-scrolled .fin-nav-site a:hover {
+      color: #006bff;
+    }
+    .fin-home-pill {
+      display: inline-flex !important;
+      align-items: center;
+      padding: 6px 14px !important;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #fff !important;
+      font-weight: 600 !important;
+    }
+    .fin-home-pill:hover {
+      background: #0076ff !important;
+      border-color: #0076ff !important;
+      color: #fff !important;
+    }
+    .fin-topbar.is-scrolled .fin-home-pill {
+      background: #edf5ff;
+      border-color: #c5dfff;
+      color: #0066d6 !important;
+    }
+    .fin-topbar.is-scrolled .fin-home-pill:hover {
+      background: #006bff !important;
+      border-color: #006bff !important;
+      color: #fff !important;
+    }
+
+    /* Responsive layout guards: guarantee 0 horizontal overflow at 1440x1000 and 1280x800 */
+    .PC .swiper-container {
+      width: 100% !important;
+      max-width: 100% !important;
+      height: clamp(540px, 84vh, 780px) !important;
+    }
+    .PC .swiper-container .swiper-slide-wrap {
+      padding-top: clamp(130px, 16vw, 210px) !important;
+      padding-left: clamp(48px, 10vw, 220px) !important;
+    }
+    .PC .swiper-container .swiper-slide-first-wrap {
+      padding-left: 0 !important;
+    }
+    .PC .swiper-container .swiper-slide-content {
+      width: min(1160px, calc(100% - 48px)) !important;
+      max-width: 100%;
+    }
+    .PC .swiper-container .swiper-slide-title {
+      max-width: 100%;
+    }
+    .PC .page-container-pc,
+    .PC .industrial-finance .page-container-pc,
+    .PC .social-responsibility-pc .page-container-pc {
+      width: min(1200px, calc(100% - 48px)) !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
+    }
+    .PC .personal-finance-line {
+      width: 100% !important;
+    }
+    .PC .personal-finance-slide {
+      box-sizing: border-box;
+      padding: 0 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .PC .personal-finance-slide-left {
+      margin-top: 24px !important;
+      margin-right: 0 !important;
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .PC .personal-finance-slide-left-subTitle {
+      font-size: 46px !important;
+      line-height: 1.2;
+    }
+    .PC .personal-finance-slide-left-desc {
+      width: auto !important;
+      max-width: 540px;
+    }
+    .PC .personal-finance-slide-right {
+      width: min(440px, 40%) !important;
+      height: auto !important;
+      margin-top: 0 !important;
+      flex-shrink: 0;
+    }
+    .PC .personal-finance-slide-right img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .fin-detail-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 28px;
+      padding: 0 26px;
+      height: 44px;
+      border-radius: 999px;
+      border: 0;
+      background: linear-gradient(135deg, #197aff, #335cff);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(26, 122, 255, 0.24);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .fin-detail-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(26, 122, 255, 0.34);
+    }
+    .PC .industrial-finance-main,
+    .PC .overseas-finance-main,
+    .PC .social-responsibility-pc-main {
+      margin: 44px 0 0 !important;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .PC .industrial-finance-item,
+    .PC .overseas-finance-item,
+    .PC .social-responsibility-pc-itemWrap {
+      width: auto !important;
+      flex: 1 1 0;
+      min-width: 0;
+      margin-right: 0 !important;
+    }
+    .PC .industrial-finance-item-tips,
+    .PC .industrial-finance-item:last-child .industrial-finance-item-tips {
+      padding-left: 0 !important;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .PC .industrial-finance-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 107, 255, 0.16);
+      border-color: #96cbff;
+    }
+    .fin-card-hint {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      z-index: 4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 107, 255, 0.1);
+      color: #0066d6;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .PC .overseas-finance-item {
+      position: relative;
+      background-position: center;
+      box-shadow: 0 10px 26px rgba(15, 41, 77, 0.12);
+    }
+    .PC .overseas-finance-item:hover {
+      transform: translateY(-4px);
+    }
+    .fin-overseas-pill {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 41, 77, 0.78);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .fin-micro-badge {
+      position: absolute;
+      right: 28px;
+      bottom: 24px;
+      z-index: 4;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #197aff, #335cff);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(25, 122, 255, 0.3);
+    }
+    .PC .security-produce1,
+    .PC .security-produce2,
+    .PC .partners-img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+    .PC .security-produce1 img,
+    .PC .security-produce2 img,
+    .PC .partners-img img {
+      height: auto !important;
+      object-fit: contain;
+    }
+    .PC .about-us-desc {
+      width: auto !important;
+      max-width: 1000px;
+    }
+    .PC .about-us-year-line {
+      width: 100% !important;
+    }
+    .PC .about-us-year-item {
+      margin-left: 0 !important;
+    }
+    .PC .about-us-year-wrap {
+      justify-content: space-around;
+      width: 100%;
+    }
+    .PC .about-us-month-wrap {
+      overflow-x: auto;
+      padding-bottom: 10px;
+    }
+    .PC .bottom-product-wrap {
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .fin-footer-links {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+    .fin-footer-links a {
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+    }
+    .fin-footer-links a:hover {
+      color: #6cc2ff;
+      text-decoration: underline;
+    }
+
+    /* Product Detail Modal (strict px units) */
+    .fin-modal {
+      width: min(580px, calc(100vw - 32px));
+      border: 1px solid #dce7f5;
+      border-radius: 16px;
+      padding: 0;
+      font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #1e2d40;
+      box-shadow: 0 24px 64px rgba(10, 28, 56, 0.32);
+      text-align: left;
+      overflow: hidden;
+    }
+    .fin-modal::backdrop {
+      background: rgba(9, 24, 52, 0.6);
+      backdrop-filter: blur(2px);
+    }
+    .fin-modal-head {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #0d2a54 0%, #0066d6 100%);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .fin-modal-cat {
+      font-size: 12px;
+      color: #a9d6ff;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .fin-modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .fin-modal-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .fin-modal-close {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .fin-modal-body {
+      padding: 20px 24px;
+      background: #fff;
+    }
+    .fin-specs {
+      border: 1px solid #e4eef9;
+      border-radius: 10px;
+      background: #f7faff;
+      padding: 4px 16px;
+      margin-bottom: 16px;
+    }
+    .fin-spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid #e6effa;
+      font-size: 13px;
+    }
+    .fin-spec-row:last-child {
+      border-bottom: 0;
+    }
+    .fin-spec-row span {
+      color: #61738a;
+      flex-shrink: 0;
+    }
+    .fin-spec-row strong {
+      color: #0f294d;
+      text-align: right;
+    }
+    .fin-modal-summary {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #364a63;
+    }
+    .fin-modal-note {
+      margin: 0;
+      font-size: 12px;
+      color: #7d8ca1;
+    }
+    .fin-modal-foot {
+      padding: 14px 24px;
+      background: #f8fbff;
+      border-top: 1px solid #e6effa;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .fin-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: #006bff;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+    }
+    .fin-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: #fff;
+      color: #253954;
+      border: 1px solid #cbd8e8;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    @media (max-width: 1120px) {
+      .fin-nav-anchors {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body class="pc ctrip h5" data-capture="finance-home">
+  <!-- 携程金融顶部导航栏（直连携程主站与常用账户入口） -->
+  <header class="fin-topbar" id="finance-top-nav">
+    <div class="fin-topbar-inner">
+      <a href="/finance" class="fin-brand" aria-label="携程金融首页">
+        <img class="fin-brand-icon" src="/assets/car-boundaries/14e0b4b02113093a6402aff5.png" alt="携程金融">
+        <span class="fin-brand-name">携程金融</span>
+      </a>
+      <nav class="fin-nav-anchors" aria-label="携程金融板块导航">
+        <a href="#personal-finance-pc">个人金融</a>
+        <a href="#micro-finance-pc">小微金融</a>
+        <a href="#industrial-finance-pc">产业金融</a>
+        <a href="#overseas-finance-pc">海外金融</a>
+        <a href="#security-pc">安全风控</a>
+      </nav>
+      <nav class="fin-nav-site" aria-label="携程主站快捷入口">
+        <a href="/" class="fin-home-pill" id="finance-back-home">返回携程首页</a>
+        <a href="/my/home#wallet" id="finance-nav-wallet">我的钱包</a>
+        <a href="/orders" id="finance-nav-orders">我的订单</a>
+        <a href="/gifts" id="finance-nav-gifts">礼品卡</a>
+        <a href="/customer-service" id="finance-nav-cs">客服中心</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="__next">
+    <div class="PC">
+      <div id="hp_header"></div>
+      <div id="hp_container">
+        <div id="hp_top_layer"></div>
+        <div class="cfui-sticky-box">
+          <div style="position:absolute;top:0;left:0;right:0;z-index:999" class="sticky"></div>
+          <div data-preventover="preventOverScroll" class="cfui-protoscroller cfui-protoscroller-vertical" style="flex:1">
+            <div class="container">
+              <div>
+                <!-- 首页轮播区 -->
+                <div class="swiper">
+                  <div class="swiper-container swiper-container-initialized swiper-container-horizontal">
+                    <div class="swiper-wrapper" style="transform: translate3d(-5760px, 0px, 0px); transition-duration: 0ms;">
+                      <div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active" data-swiper-slide-index="2" style="width: 1440px;">
+                        <img src="/assets/finance/6c5495dd16edcb60d82da279.jpg" alt="个性化融资方案">
+                        <div class="swiper-slide-wrap "><div class="swiper-slide-content"><div class="swiper-slide-title">个性化融资方案</div></div></div>
+                      </div>
+                      <div class="swiper-slide swiper-slide-duplicate-next" data-swiper-slide-index="0" style="width: 1440px;">
+                        <img src="/assets/finance/3ac4576663db8cb759cb1514.jpg" alt="携程金融">
+                        <div class="swiper-slide-wrap swiper-slide-first-wrap">
+                          <div class="swiper-slide-content">
+                            <div class="swiper-slide-title">携程金融</div>
+                            <div id="first-text" class="swiper-slide-desc" style="display: block;">
+                              <p>携程集团旗下金融科技服务平台</p>
+                              <p>依托数字科技能力，深耕旅游金融领域</p>
+                            </div>
+                            <div id="second-text" class="swiper-slide-desc swiper-slide-hidden" style="display: none;">
+                              <p>为用户提供安全、稳定、高效、便捷的综合金融服务</p>
+                              <p>致力于让更多人享受美好的金融科技生活</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="swiper-slide swiper-slide-prev" data-swiper-slide-index="1" style="width: 1440px;">
+                        <img src="/assets/finance/92087090c6b1f424a1ce37ed.jpg" alt="资金周转 安全便捷">
+                        <div class="swiper-slide-wrap "><div class="swiper-slide-content"><div class="swiper-slide-title">资金周转 安全便捷</div></div></div>
+                      </div>
+                      <div class="swiper-slide swiper-slide-active" data-swiper-slide-index="2" style="width: 1440px;">
+                        <img src="/assets/finance/6c5495dd16edcb60d82da279.jpg" alt="个性化融资方案">
+                        <div class="swiper-slide-wrap "><div class="swiper-slide-content"><div class="swiper-slide-title">个性化融资方案</div></div></div>
+                      </div>
+                      <div class="swiper-slide swiper-slide-duplicate swiper-slide-next" data-swiper-slide-index="0" style="width: 1440px;">
+                        <img src="/assets/finance/3ac4576663db8cb759cb1514.jpg" alt="携程金融">
+                        <div class="swiper-slide-wrap swiper-slide-first-wrap">
+                          <div class="swiper-slide-content">
+                            <div class="swiper-slide-title">携程金融</div>
+                            <div id="first-text-dup" class="swiper-slide-desc" style="display: block;">
+                              <p>携程集团旗下金融科技服务平台</p>
+                              <p>依托数字科技能力，深耕旅游金融领域</p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="swiper-pagination swiper-pagination-clickable swiper-pagination-bullets">
+                      <span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="切换至第1页轮播"></span>
+                      <span class="swiper-pagination-bullet" tabindex="0" role="button" aria-label="切换至第2页轮播"></span>
+                      <span class="swiper-pagination-bullet swiper-pagination-bullet-active" tabindex="0" role="button" aria-label="切换至第3页轮播"></span>
+                    </div>
+                    <div class="swiper-button-next" tabindex="0" role="button" aria-label="下一张轮播">
+                      <span class="cfui-ico qunar-right-icon"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M197.4 134.3L94.3 237.4c-1.75 1.75-4 2.6-6.3 2.6s-4.55-.85-6.3-2.6c-3.5-3.5-3.5-9.15 0-12.6l96.75-96.8L81.7 31.25c-3.5-3.5-3.5-9.15 0-12.6s9.15-3.5 12.6 0l103.1 103.1c3.45 3.45 3.45 9.05 0 12.55z"></path></svg></span>
+                    </div>
+                    <div class="swiper-button-prev" tabindex="0" role="button" aria-label="上一张轮播">
+                      <span class="cfui-ico qunar-left-icon"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M174.3 224.75c3.5 3.5 3.5 9.15 0 12.6-1.75 1.75-4 2.6-6.3 2.6s-4.55-.85-6.3-2.6L58.6 134.3c-3.5-3.5-3.5-9.15 0-12.6L161.7 18.6c3.5-3.5 9.15-3.5 12.6 0 3.5 3.5 3.5 9.15 0 12.6L77.55 128l96.75 96.75z"></path></svg></span>
+                    </div>
+                    <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+                  </div>
+                </div>
+
+                <!-- 个人金融 -->
+                <div class="personal-finance" id="personal-finance-pc">
+                  <div class="page-container-pc">
+                    <div class="personal-finance-title">个人金融</div>
+                    <div class="personal-finance-enTitle">PERSONAL FINANCE</div>
+                    <div class="personal-finance-container">
+                      <div class="personal-finance-tab">
+                        <div class="personal-finance-tab-item">
+                          <span class="nav personal-finance-tab-active" role="button" tabindex="0">信用贷</span>
+                          <div class="personal-finance-tab-line"></div>
+                        </div>
+                        <div class="personal-finance-tab-item">
+                          <span class="nav" role="button" tabindex="0">拿去花|信用购</span>
+                        </div>
+                        <div class="personal-finance-tab-item">
+                          <span class="nav" role="button" tabindex="0">联名卡</span>
+                        </div>
+                      </div>
+                      <div class="personal-finance-line"></div>
+                      <div class="personal-finance-main">
+                        <div class="personal-finance-slide personal-finance-slide-active">
+                          <div class="personal-finance-slide-left">
+                            <div class="personal-finance-slide-left-subTitle">资金周转</div>
+                            <div class="personal-finance-slide-left-subTitle">安全便捷有保障</div>
+                            <div class="personal-finance-slide-left-desc">携程金融联合各大金融机构推出的一款信贷服务产品，为有融资需求的用户提供安全便捷的信贷服务</div>
+                            <div class="personal-finance-slide-left-icon personal-finance-slide-left-icon-lang">
+                              <div class="icon-item"><img src="/assets/finance/48f80793d57b4b54cb2bc59c.png" alt=""><span>最高20万元额度</span></div>
+                              <div class="icon-item"><img src="/assets/finance/38a469f7235080787b387459.png" alt=""><span>在线申请</span></div>
+                              <div class="icon-item"><img src="/assets/finance/b1d690446169a28770a035e8.png" alt=""><span>灵活借还</span></div>
+                            </div>
+                            <button type="button" class="fin-detail-cta" data-finance-product="credit-loan" id="finance-detail-credit-loan">查看信用贷产品详情</button>
+                          </div>
+                          <div class="personal-finance-slide-right">
+                            <img class="img" src="/assets/finance/1b057b3819d86dbcfc99387b.png" alt="信用贷产品展示">
+                          </div>
+                        </div>
+
+                        <div class="personal-finance-slide">
+                          <div class="personal-finance-slide-left">
+                            <div class="personal-finance-slide-left-subTitle">先消费 后还款</div>
+                            <div class="personal-finance-slide-left-subTitle">让旅行更美好</div>
+                            <div class="personal-finance-slide-left-desc">携程金融联合各大金融机构推出的一项面对个人的信用消费服务，可用于订火车票、订机票、订酒店、订门票、订度假玩乐等多场景消费</div>
+                            <div class="personal-finance-slide-left-icon personal-finance-slide-left-icon-lang">
+                              <div class="icon-item"><img src="/assets/finance/1e41a5bc6a37c8a762ffefc5.png" alt=""><span>灵活分期</span></div>
+                              <div class="icon-item"><img src="/assets/finance/b5448a321ee8d853b584f061.png" alt=""><span>便捷消费</span></div>
+                              <div class="icon-item"><img src="/assets/finance/07532d0fd5d1f0e4a3215967.png" alt=""><span>旅行场景丰富</span></div>
+                            </div>
+                            <button type="button" class="fin-detail-cta" data-finance-product="naquhua" id="finance-detail-naquhua">查看拿去花产品详情</button>
+                          </div>
+                          <div class="personal-finance-slide-right">
+                            <img class="img" src="/assets/finance/d40649ccc8a1e009554e0644.png" alt="拿去花产品展示">
+                          </div>
+                        </div>
+
+                        <div class="personal-finance-slide">
+                          <div class="personal-finance-slide-left">
+                            <div class="personal-finance-slide-left-subTitle">场景丰富</div>
+                            <div class="personal-finance-slide-left-subTitle">惠享品质生活</div>
+                            <div class="personal-finance-slide-left-desc">整合多维平台资源，搭建旅行消费场景与银行之间的发卡桥梁，实现资源共享、合作互赢</div>
+                            <div class="personal-finance-slide-left-icon">
+                              <div class="icon-item"><img src="/assets/finance/54e342179342b8f0ea37bb90.png" alt=""><span>支持多元消费场景</span></div>
+                              <div class="icon-item"><img src="/assets/finance/01816a0d95b1430a132d857e.png" alt=""><span>旅行权益丰富</span></div>
+                              <div class="icon-item"><img src="/assets/finance/93a71ff885d44f0a763de464.png" alt=""><span>消费体验升级</span></div>
+                            </div>
+                            <button type="button" class="fin-detail-cta" data-finance-product="cobrand-card" id="finance-detail-cobrand-card">查看联名卡权益说明</button>
+                          </div>
+                          <div class="personal-finance-slide-right">
+                            <img class="img" src="/assets/finance/e91bb55f6538c0d83ef9e0ec.png" alt="联名卡产品展示">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 小微金融 -->
+                <div class="micro-finance" id="micro-finance-pc">
+                  <div class="page-container-pc">
+                    <div class="pc-module-title">小微金融</div>
+                    <div class="micro-finance-enTitle">MICRO FINANCE</div>
+                    <div class="micro-finance-main">
+                      <div class="micro-finance-item" data-finance-product="micro-loan" id="finance-card-micro">
+                        <div class="micro-finance-item-img">
+                          <img src="/assets/finance/35eff73b318fe23f869f95cd.png" alt="小微金融生意人贷">
+                        </div>
+                        <span class="fin-micro-badge">查看「生意人贷」详情</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 产业金融 -->
+                <div class="industrial-finance" id="industrial-finance-pc">
+                  <div class="page-container-pc">
+                    <div class="pc-module-title">产业金融</div>
+                    <div class="industrial-finance-enTitle">INDUSTRIAL FINANCE</div>
+                    <div class="industrial-finance-main">
+                      <div class="industrial-finance-item" data-hover-image="/assets/finance/70fdcb046a0bafbf99b8b027.png" data-finance-product="yiqizhuang" id="finance-card-yiqizhuang">
+                        <div class="industrial-finance-item-title">驿启装</div>
+                        <div class="industrial-finance-item-bar"></div>
+                        <div class="industrial-finance-item-tips">
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>聚焦融资需求</span></div>
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>深度赋能酒店</span></div>
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>服务实体经济</span></div>
+                        </div>
+                        <div class="industrial-finance-item-icon"><img src="/assets/finance/29310cfcd0f67829f4837027.png" alt=""></div>
+                        <span class="fin-card-hint">查看详情</span>
+                      </div>
+
+                      <div class="industrial-finance-item" data-hover-image="/assets/finance/4737dfa735cc975b39fdcea9.png" data-finance-product="hotel-ops" id="finance-card-hotel-ops">
+                        <div class="industrial-finance-item-title">酒店经营贷</div>
+                        <div class="industrial-finance-item-bar"></div>
+                        <div class="industrial-finance-item-tips">
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>申请流程便捷</span></div>
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>用心服务陪伴</span></div>
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>助力酒店运营</span></div>
+                        </div>
+                        <div class="industrial-finance-item-icon"><img src="/assets/finance/82f981e1e7e5065845756dc2.png" alt=""></div>
+                        <span class="fin-card-hint">查看详情</span>
+                      </div>
+
+                      <div class="industrial-finance-item" data-hover-image="/assets/finance/ffdcbc0e2f5efc2547b83c98.png" data-finance-product="chengxinlian" id="finance-card-chengxinlian">
+                        <div class="industrial-finance-item-title">程信链</div>
+                        <div class="industrial-finance-item-bar"></div>
+                        <div class="industrial-finance-item-tips">
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>线上操作</span></div>
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>灵活借还</span></div>
+                          <div class="industrial-finance-item-tip"><span class="cfui-ico"><svg viewBox="0 0 256 256" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M222 98q4.75 14.5 4.75 30 0 20-7.75 38.5-7.5 17.5-21.25 31.25T166.5 219q-18.5 7.75-38.5 7.75T89.5 219q-17.5-7.5-31.25-21.25T37 166.5Q29.25 148 29.25 128T37 89.5Q44.5 72 58.25 58.25T89.5 37q18.5-7.75 38.5-7.75T166.5 37q10.5 4.5 19.75 11.5l5.75-5.75Q178.5 32.5 162.25 27T128 21.25Q82.75 22.5 52.625 52.625T21.25 128q1.25 45.25 31.375 75.375T128 234.75q45.25-1.25 75.375-31.375T234.75 128q-.25-19.25-6.5-36.25M77.5 114.5q-1.25-1.25-2.875-1.25t-2.75 1.25q-1.125 1.25-1.125 2.875t1 2.875l42.75 42.5q1.25 1.25 2.875 1.25t2.875-1.25l113.5-113.5Q235 48 235 46.375t-1.25-2.75q-1.25-1.125-2.875-1.125t-2.875 1L117.25 154.25"></path></svg></span><span>安全便捷</span></div>
+                        </div>
+                        <div class="industrial-finance-item-icon"><img src="/assets/finance/31a805f5240d5ab0d0db45f2.png" alt=""></div>
+                        <span class="fin-card-hint">查看详情</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 海外金融 -->
+                <div class="overseas-finance" id="overseas-finance-pc">
+                  <div class="page-container-pc">
+                    <div class="pc-module-title">海外金融</div>
+                    <div class="overseas-finance-enTitle">OVERSEAS FINANCE</div>
+                    <div class="overseas-finance-main">
+                      <div class="overseas-finance-item" style="background-image:url(/assets/finance/4d0450f972c8b2fc00919e59.png)" data-hover-image="/assets/finance/cda39b740f71c89a2cc9c018.png" data-init-image="/assets/finance/4d0450f972c8b2fc00919e59.png" data-finance-product="overseas-card" id="finance-card-overseas-1">
+                        <span class="fin-overseas-pill">TripLink 国际发卡与收单 · 查看详情</span>
+                      </div>
+                      <div class="overseas-finance-item" style="background-image:url(/assets/finance/a5628b9e225640f97904b5ad.png)" data-hover-image="/assets/finance/a66eb6f6cae8d19dc7aa22cf.png" data-init-image="/assets/finance/a5628b9e225640f97904b5ad.png" data-finance-product="overseas-fx" id="finance-card-overseas-2">
+                        <span class="fin-overseas-pill">跨境多币种资金结算 · 查看详情</span>
+                      </div>
+                      <div class="overseas-finance-item" style="background-image:url(/assets/finance/0b3af4b83e48806054716c91.png)" data-hover-image="/assets/finance/20b9d283db3dd9b24876f0a8.png" data-init-image="/assets/finance/0b3af4b83e48806054716c91.png" data-finance-product="overseas-ins" id="finance-card-overseas-3">
+                        <span class="fin-overseas-pill">全球旅行保险科技 · 查看详情</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 企业社会责任 -->
+                <div class="social-responsibility-pc" id="social-responsibility-pc">
+                  <div class="page-container-pc">
+                    <div class="pc-module-title">企业社会责任</div>
+                    <div class="social-responsibility-pc-enTitle">RESPONSIBILITY</div>
+                    <div class="social-responsibility-pc-main">
+                      <div class="social-responsibility-pc-itemWrap">
+                        <div class="social-responsibility-pc-item">
+                          <div class="social-responsibility-pc-item-img" style="background-image:url(/assets/finance/8449ac1e4d2b90bc28d42a3f.png)"></div>
+                          <div class="social-responsibility-pc-item-wrap">
+                            <div class="social-responsibility-pc-item-title">低碳环保</div>
+                            <div class="social-responsibility-pc-item-subTitle">践行节能减排、环境保护理念</div>
+                            <div class="social-responsibility-pc-item-desc">业务中使用电子合同替代纸质合同，累计签订超7000万份；TripLink发行的海洋实体信用卡70%由海洋回收塑料制成，每张卡可回收利用一个塑料瓶。</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="social-responsibility-pc-itemWrap">
+                        <div class="social-responsibility-pc-item">
+                          <div class="social-responsibility-pc-item-img" style="background-image:url(/assets/finance/f5c9ef4aad939115ddb55ebe.png)"></div>
+                          <div class="social-responsibility-pc-item-wrap">
+                            <div class="social-responsibility-pc-item-title">绿色金融</div>
+                            <div class="social-responsibility-pc-item-subTitle">探索绿色金融发展新模式</div>
+                            <div class="social-responsibility-pc-item-desc">创新绿色信贷产品，面向旅游行业相关企业，推出程信链、驿启装等专项信贷产品。</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="social-responsibility-pc-itemWrap">
+                        <div class="social-responsibility-pc-item">
+                          <div class="social-responsibility-pc-item-img" style="background-image:url(/assets/finance/a2800c5d934729b319aeb690.png)"></div>
+                          <div class="social-responsibility-pc-item-wrap">
+                            <div class="social-responsibility-pc-item-title">社会公益</div>
+                            <div class="social-responsibility-pc-item-subTitle">笃行社会责任 贡献企业力量</div>
+                            <div class="social-responsibility-pc-item-desc">通过“携手向富”助农计划，帮销国家扶贫目录中的农产品；开展“携手反诈”宣传活动，提高金融消费者反诈意识。</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 安全与风控 -->
+                <div class="security" id="security-pc">
+                  <div class="page-container-pc">
+                    <div class="pc-module-title">安全与风控</div>
+                    <div class="security-enTitle">SECURITY</div>
+                    <div class="security-desc">
+                      <div>携程金融风控安全体系拥有完全自主研发的实时风控决策引擎，</div>
+                      <div>为客户的账户安全和完美体验保驾护航。</div>
+                    </div>
+                    <div class="security-produce1"><img src="/assets/finance/fad636dcbb9467bb220b0d9e.png" alt="实时风控体系架构"></div>
+                    <div class="security-produce2"><img src="/assets/finance/0d06c77de2213e678ea45d9f.png" alt="数据与账户安全认证"></div>
+                  </div>
+                </div>
+
+                <!-- 关于我们（可切换年份历程） -->
+                <div class="about-us" id="about-us-pc">
+                  <div class="page-container-pc">
+                    <div class="pc-module-title">关于我们</div>
+                    <div class="about-us-enTitle">ABOUT US</div>
+                    <div class="about-us-desc">携程金融是携程集团旗下金融科技服务平台。凭借自身OTA场景平台核心优势和技术实力，携程金融深耕旅游金融领域，为产业链上下游企业提供金融科技服务，帮助企业降本增效，携手各方合作伙伴推动产业数字化升级。依托人工智能、大数据、云计算等科技能力，携程金融联合各大金融机构为用户提供个人金融、小微金融、产业金融、海外金融等服务，致力于让更多人享受美好的金融科技生活。</div>
+                    <div class="about-us-year">
+                      <div class="cfui-sticky-box">
+                        <div class="cfui-protoscroller cfui-protoscroller-horizontal">
+                          <div class="container">
+                            <div class="about-us-year-line"></div>
+                            <div class="about-us-year-wrap">
+                              <div class="about-us-year-item about-us-year-active" role="button" tabindex="0"><span class="about-us-year-text about-us-year-2017">2017</span><div class="about-us-year-circle about-us-year-2017"></div></div>
+                              <div class="about-us-year-item" role="button" tabindex="0"><span class="about-us-year-text about-us-year-2018">2018</span><div class="about-us-year-circle about-us-year-2018"></div></div>
+                              <div class="about-us-year-item" role="button" tabindex="0"><span class="about-us-year-text about-us-year-2019">2019</span><div class="about-us-year-circle about-us-year-2019"></div></div>
+                              <div class="about-us-year-item" role="button" tabindex="0"><span class="about-us-year-text about-us-year-2020">2020</span><div class="about-us-year-circle about-us-year-2020"></div></div>
+                              <div class="about-us-year-item" role="button" tabindex="0"><span class="about-us-year-text about-us-year-2021">2021</span><div class="about-us-year-circle about-us-year-2021"></div></div>
+                              <div class="about-us-year-item" role="button" tabindex="0"><span class="about-us-year-text about-us-year-2022">2022</span><div class="about-us-year-circle about-us-year-2022"></div></div>
+                              <div class="about-us-year-item" role="button" tabindex="0"><span class="about-us-year-text about-us-year-2023">2023</span><div class="about-us-year-circle about-us-year-2023"></div></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="about-us-month">
+                      <div class="cfui-sticky-box">
+                        <div class="cfui-protoscroller cfui-protoscroller-horizontal">
+                          <div class="container">
+                            <div class="about-us-month-wrap">
+                              <div class="about-us-month-2017 about-us-month-item"><div class="about-us-month-item-month">9月</div><div class="about-us-month-item-introduce">携程集团整合资源成立“携程金融”</div><div class="about-us-month-item-year">2017</div></div>
+                              <div class="about-us-month-2018 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">6月</div><div class="about-us-month-item-introduce">拿去花资产支持专项计划获得深交所通过储价发行30亿</div><div class="about-us-month-item-year">2018</div></div>
+                              <div class="about-us-month-2018 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">7月</div><div class="about-us-month-item-introduce">携程金融APP上线</div><div class="about-us-month-item-year">2018</div></div>
+                              <div class="about-us-month-2018 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">7月</div><div class="about-us-month-item-introduce">首款产业金融产品“驿启装”上线</div><div class="about-us-month-item-year">2018</div></div>
+                              <div class="about-us-month-2019 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">8月</div><div class="about-us-month-item-introduce">面向集团旅行供应商推出供应链融资产品“程信链”</div><div class="about-us-month-item-year">2019</div></div>
+                              <div class="about-us-month-2019 about-us-month-item about-us-month-itemLang about-us-month-active"><div class="about-us-month-item-month">9月</div><div class="about-us-month-item-introduce">获发万事达亚太区Principal Member发卡资质，成功发出第一张卡</div><div class="about-us-month-item-year">2019</div></div>
+                              <div class="about-us-month-2020 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">2月</div><div class="about-us-month-item-introduce">为抗疫救援人员、疫情受灾民众提供延期还款及息费减免等服务</div><div class="about-us-month-item-year">2020</div></div>
+                              <div class="about-us-month-2020 about-us-month-item about-us-month-itemLang about-us-month-active"><div class="about-us-month-item-month">11月</div><div class="about-us-month-item-introduce">消费金融客群关联图谱投产，信用贷流量智能分发系统“花客”上线</div><div class="about-us-month-item-year">2020</div></div>
+                              <div class="about-us-month-2021 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">5月</div><div class="about-us-month-item-introduce">全新信贷科技核心系统DMS上线</div><div class="about-us-month-item-year">2021</div></div>
+                              <div class="about-us-month-2021 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">8月</div><div class="about-us-month-item-introduce">推出全新携程官方支付产品“程支付”</div><div class="about-us-month-item-year">2021</div></div>
+                              <div class="about-us-month-2021 about-us-month-item about-us-month-itemLang about-us-month-active"><div class="about-us-month-item-month">11月</div><div class="about-us-month-item-introduce">获得由新加坡金融管理局授予的大型支付机构牌照，获发Visa亚太区Principal Member发卡资质</div><div class="about-us-month-item-year">2021</div></div>
+                              <div class="about-us-month-2022 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">11月</div><div class="about-us-month-item-introduce">消费分期产品与旅游场景免息生态建立</div><div class="about-us-month-item-year">2022</div></div>
+                              <div class="about-us-month-2022 about-us-month-item about-us-month-itemLang about-us-month-active"><div class="about-us-month-item-month">12月</div><div class="about-us-month-item-introduce">完成美国、德国、法国、西班牙、意大利、英文综合站等13个站点20个客源国的保险产品上线</div><div class="about-us-month-item-year">2022</div></div>
+                              <div class="about-us-month-2023 about-us-month-item about-us-month-itemLang about-us-month-active"><div class="about-us-month-item-month">3月</div><div class="about-us-month-item-introduce">获发银联国际亚太区的Principal Member发卡资质</div><div class="about-us-month-item-year">2023</div></div>
+                              <div class="about-us-month-2023 about-us-month-item about-us-month-active"><div class="about-us-month-item-month">3月</div><div class="about-us-month-item-introduce">为小微企业主量身定制的“生意人贷”产品上线</div><div class="about-us-month-item-year">2023</div></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="about-us-month-maskLeft"></div>
+                      <div class="about-us-month-maskRight"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 合作伙伴 -->
+                <div class="partners" id="partners-pc">
+                  <div class="page-container-pc">
+                    <div class="pc-module-title">合作伙伴</div>
+                    <div class="partners-enTitle">PARTNERS</div>
+                    <div class="partners-img"><img src="/assets/finance/dae1a2326a5a84314e7039ff.png" alt="合作银行与金融机构"></div>
+                  </div>
+                </div>
+
+                <!-- 页脚 -->
+                <div class="bottom-product" id="bottom-product-pc">
+                  <div class="page-container-pc">
+                    <div class="bottom-product-wrap">
+                      <div class="bottom-product-left">
+                        <div class="bottom-product-logo"><img src="/assets/finance/b1ad07587bad99cc17769975.png" alt="携程金融"></div>
+                        <div class="bottom-product-products"></div>
+                        <div class="bottom-product-common">商务合作：finbd@trip.com</div>
+                        <div class="bottom-product-common">客服热线：400-828-8776</div>
+                        <div class="bottom-product-common">联系地址：中国上海市长宁区金钟路968号</div>
+                        <div class="fin-footer-links">
+                          <a href="/">携程首页</a>
+                          <a href="/my/home#wallet">我的钱包</a>
+                          <a href="/orders">我的订单</a>
+                          <a href="/gifts">携程礼品卡</a>
+                          <a href="/corporate">企业商旅</a>
+                          <a href="/customer-service">客服中心</a>
+                          <a href="/about">关于携程</a>
+                        </div>
+                      </div>
+                      <div class="bottom-product-right">
+                        <div class="bottom-product-weixin">
+                          <img src="/assets/finance/a6a21b2607006c9858346861.png" alt="携程金融公众号二维码">
+                          <div class="bottom-product-qrcode-text">携程金融公众号</div>
+                        </div>
+                        <div class="bottom-product-app">
+                          <img src="/assets/finance/afa3d2cc5c69510384a4ef40.png" alt="携程金融APP下载二维码">
+                          <div class="bottom-product-qrcode-text">注册并下载携程金融APP</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bottom-product-record">Copyright © 1999-2026 ctrip.com. All rights reserved. | ICP证：沪B2-20050130 沪公网备31010502002731号</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="hp_footer"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 金融产品详情说明弹窗 -->
+  <dialog class="fin-modal" id="finance-product-modal" aria-labelledby="fin-modal-title">
+    <div class="fin-modal-head">
+      <div>
+        <div class="fin-modal-cat" id="fin-modal-cat">携程金融产品</div>
+        <h3 class="fin-modal-title" id="fin-modal-title"></h3>
+        <p class="fin-modal-sub" id="fin-modal-sub"></p>
+      </div>
+      <button type="button" class="fin-modal-close" data-fin-modal-close="true" aria-label="关闭产品说明弹窗">&times;</button>
+    </div>
+    <div class="fin-modal-body">
+      <div class="fin-specs" id="fin-modal-specs"></div>
+      <p class="fin-modal-summary" id="fin-modal-summary"></p>
+      <p class="fin-modal-note">温馨提示：信贷及金融服务由携程金融合作持牌金融机构提供，请结合自身财务状况理性借贷与消费。</p>
+    </div>
+    <div class="fin-modal-foot">
+      <a href="/my/home#wallet" class="fin-btn-primary" id="fin-modal-primary">前往我的钱包</a>
+      <button type="button" class="fin-btn-secondary" data-fin-modal-close="true">关闭</button>
+    </div>
+  </dialog>
+
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/finance.js"></script>
+</body>
+</html>

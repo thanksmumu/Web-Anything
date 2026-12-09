@@ -1,0 +1,19 @@
+# Ctrip site-wide Full reconstruction
+
+Continue from the imported transport-ticketing candidate. Do not rebuild working
+ticketing routes. Inventory and reconstruct the bounded, discoverable Ctrip desktop
+web product across every required family in the run-root requirements.md and
+coverage-manifest.json.
+
+For each family, capture and implement representative source-grounded route,
+control, and state templates through the deepest safe review boundary. Persist
+source evidence and update both copies of coverage-manifest.json after each family.
+Do not call a landing page or generic placeholder complete coverage.
+
+Use the authorized logged-in local Chrome only for presentation evidence and
+query-type requests. Never persist secrets or private account content. Never submit
+final payment, order creation, cancellation, refund, message, or profile mutations.
+
+Completion requires every required family verified, cross-family browser replay,
+visual comparison against source evidence, frozen candidate hash, independent
+Verifier pass on that unchanged candidate, and release-gate pass.

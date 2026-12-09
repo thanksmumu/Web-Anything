@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "source_captures": ["help-new-user-900-b2-1794939753", "help-new-user-desktop-settled-b2-1794939753", "help-new-user-arrow-900-b2-1794939753", "help-tutorial-train-900-b2-1794939753", "help-tutorial-train-desktop-b2-1794939753"],
+  "shell_base": "templates/capture-help-home.html",
+  "shell_reuse": "Existing localized head, global header, SEO and footer retained; source-observed New User header/content inserted without changing existing Help landing markup.",
+  "records": [
+    {
+      "url": "https://pic.c-ctrip.com/helpcenter/newstar.png",
+      "local_path": "assets/support/8851a71ac7ad201c9f062b8c.png",
+      "sha256": "7df774a75f7adf3668385484704fbf2375aad38a9163434c86e560747c14eb0a",
+      "bytes": 1859,
+      "kind": "image"
+    },
+    {
+      "url": "https://pic.ctrip.com/helpcenter/flash_pic.png?130424.png",
+      "local_path": "assets/support/1f40a72596ed0aaab3ce0218.png",
+      "sha256": "e6752f77c98aab40b206d4fe726aff6b5d3e3ed04d6a8088728bc9e72931dd03",
+      "bytes": 23840,
+      "kind": "image"
+    }
+  ],
+  "boundary": "The observed source tutorial page has empty lecture navigation/content after POST data requests are rejected by the source worker. Reproduce that structural boundary only. Overview links retain the source-observed lecture IDs; train lecture17 is the captured representative. No media was played, fetched or persisted.",
+  "excluded_resources": ["analytics", "upstream scripts", "video", "audio", "streams", "media manifests"]
+}

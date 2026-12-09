@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ airport.name }}（{{ airport.code }}）机场攻略 - 携程机票</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/official/68f4f66a4d5f817859932d25.css">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <style>
+    html, body { margin: 0; padding: 0; background: #f4f7fb; max-width: 100%; overflow-x: hidden; font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; color: #1f2e42; }
+    .ag-header { background: #ffffff; border-bottom: 1px solid #e3ebf5; box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04); }
+    .ag-header-inner { max-width: 1180px; height: 68px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; box-sizing: border-box; }
+    .ag-header-left { display: flex; align-items: center; gap: 22px; min-width: 0; }
+    .ag-header-logo img { height: 28px; width: auto; display: block; }
+    .ag-header-nav { display: flex; align-items: center; gap: 16px; }
+    .ag-header-nav a { font-size: 14px; color: #2b3c52; text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .ag-header-nav a:hover, .ag-header-nav a.active { color: #0086f6; }
+    .ag-wrap { max-width: 1180px; margin: 20px auto 44px; padding: 0 20px; box-sizing: border-box; }
+    .ag-fb-crumb { font-size: 13px; color: #5b6f87; margin-bottom: 14px; }
+    .ag-fb-crumb a { color: #0086f6; text-decoration: none; }
+    .ag-fb-crumb a:hover { text-decoration: underline; }
+    .ag-fb-hero {
+      background: linear-gradient(120deg, #0d5bd9 0%, #0086f6 60%, #24a4ff 100%);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .ag-fb-code {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 3px 12px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-right: 8px;
+    }
+    .ag-fb-hero h1 { margin: 10px 0 6px; font-size: 26px; font-weight: 700; color: #ffffff; }
+    .ag-fb-hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.92); }
+    .ag-fb-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ag-fb-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .ag-fb-btn.primary { background: #ff7d00; color: #ffffff; }
+    .ag-fb-btn.light { background: #ffffff; color: #0066cc; }
+    .ag-fb-btn.outline { background: rgba(255,255,255,0.14); color: #ffffff; border: 1px solid rgba(255,255,255,0.5); }
+    .ag-fb-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      align-items: start;
+    }
+    .ag-fb-card {
+      background: #ffffff;
+      border: 1px solid #dfe8f3;
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .ag-fb-card h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      color: #0f294d;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #edf2f8;
+    }
+    .ag-fb-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ag-fb-info-item {
+      background: #f6faff;
+      border: 1px solid #e1eefc;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .ag-fb-info-item span { display: block; font-size: 12px; color: #697b91; margin-bottom: 4px; }
+    .ag-fb-info-item strong { font-size: 14px; color: #0f294d; }
+    .ag-fb-transit-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ag-fb-transit-box {
+      background: #fbfdff;
+      border: 1px solid #e3edf8;
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .ag-fb-transit-box h3 { margin: 0 0 6px; font-size: 14px; color: #0066cc; }
+    .ag-fb-transit-box p { margin: 0; font-size: 13px; color: #46586e; line-height: 1.6; }
+    .ag-fb-search-box label { display: block; font-size: 12px; color: #5b6f87; margin-bottom: 4px; }
+    .ag-fb-search-box input[type="text"] {
+      width: 100%;
+      box-sizing: border-box;
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid #ccd9ea;
+      border-radius: 6px;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    .ag-fb-search-box .btn_search {
+      width: 100%;
+      height: 38px;
+      background: linear-gradient(90deg, #ff9500 0%, #ff6a00 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ag-fb-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ag-fb-pills a {
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: #f4f8ff;
+      border: 1px solid #dbe8f8;
+      font-size: 12px;
+      color: #1f3c64;
+      text-decoration: none;
+    }
+    .ag-fb-pills a:hover { background: #0086f6; color: #ffffff; border-color: #0086f6; }
+    .ag-footer { text-align: center; padding: 24px 16px 36px; font-size: 12px; color: #7e90a6; border-top: 1px solid #e5edf6; background: #ffffff; }
+    .ag-footer a { color: #5b7088; text-decoration: none; margin: 0 8px; }
+    .ag-footer a:hover { color: #0086f6; }
+    @media (max-width: 960px) {
+      .ag-fb-grid, .ag-fb-info-grid, .ag-fb-transit-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-capture="airport-guide-fallback" data-active-nav="flights">
+  <header class="ag-header" id="topLayer">
+    <div class="ag-header-inner">
+      <div class="ag-header-left">
+        <a class="ag-header-logo" href="/" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <nav class="ag-header-nav" aria-label="主站导航">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights" class="active">机票</a>
+          <a href="/flights/airports" class="active">机场攻略</a>
+          <a href="/trains">火车票</a>
+          <a href="/vacations">旅游</a>
+          <a href="/guides/community">攻略</a>
+        </nav>
+      </div>
+      <ul id="hp_nfes_accountbar" class="tl_nfes_home_header_account_oS-UF" style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:14px;">
+        <li class="tl_home_header_item_JJ5DU tl_first_item_d1lsj"><a href="/signin" style="color:#0f294d;text-decoration:none;background:#f2f8fe;border-radius:16px;padding:6px 14px;font-size:13px;">登录 / 注册</a></li>
+        <li class="tl_home_header_item_JJ5DU"><div class="tl_pc_home_header_order_gcMhX"><button type="button" class="tl_order_title_kSApX">我的订单</button></div></li>
+        <li class="tl_home_header_item_JJ5DU"><div title="携程客服" class="tl_header_icon_wrapper_GsnJ-"><button type="button" aria-label="携程客服">联系客服</button></div></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="ag-wrap" id="airport-fallback-page">
+    <div class="ag-fb-crumb">
+      <a href="/">携程首页</a> &gt;
+      <a href="/flights">机票预订</a> &gt;
+      <a href="/flights/airports">全国及国际机场攻略</a> &gt;
+      <span>{{ airport.name }}（{{ airport.code }}）</span>
+    </div>
+
+    <section class="ag-fb-hero">
+      <div>
+        <div>
+          <span class="ag-fb-code">IATA: {{ airport.code }}</span>
+          <span class="ag-fb-code">{{ airport.region }}</span>
+        </div>
+        <h1>{{ airport.name }}</h1>
+        <p>所在城市：{{ airport.city }}　|　航站楼：{{ airport.terminals }}</p>
+      </div>
+      <div class="ag-fb-hero-actions">
+        <a class="ag-fb-btn primary" href="{{ airport.flights_to_url }}">查询飞往{{ airport.city }}机票</a>
+        <a class="ag-fb-btn light" href="{{ airport.hotels_url }}">预订{{ airport.city }}酒店</a>
+        <a class="ag-fb-btn outline" href="/flights/airports">返回全部机场攻略</a>
+      </div>
+    </section>
+
+    <div class="ag-fb-grid">
+      <div>
+        <section class="ag-fb-card">
+          <h2>机场概况与乘机须知</h2>
+          <div class="ag-fb-info-grid">
+            <div class="ag-fb-info-item"><span>国际航空运输协会三字码</span><strong>{{ airport.code }}</strong></div>
+            <div class="ag-fb-info-item"><span>所属城市 / 地区</span><strong>{{ airport.city }}（{{ airport.region }}）</strong></div>
+            <div class="ag-fb-info-item"><span>航站楼配置</span><strong>{{ airport.terminals }}</strong></div>
+            <div class="ag-fb-info-item"><span>问询与客服电话</span><strong>{{ airport.phone }}</strong></div>
+          </div>
+          <p style="margin:14px 0 0;font-size:14px;color:#394c63;line-height:1.75;">
+            {{ airport.checkin_tip }} 登机前请确认携带购票时使用的有效身份证件原件，并留意航站楼显示屏上的登机口变更信息。
+          </p>
+        </section>
+
+        <section class="ag-fb-card">
+          <h2>机场地面交通与换乘指南</h2>
+          <p style="margin:0 0 14px;font-size:14px;color:#394c63;line-height:1.7;">{{ airport.transit_summary }}</p>
+          <div class="ag-fb-transit-list">
+            <div class="ag-fb-transit-box">
+              <h3>轨道交通 / 机场快线</h3>
+              <p>航站楼地面交通中心设有轨道交通或城际铁路接驳指引，避开地面晚高峰拥堵，经济准点。</p>
+            </div>
+            <div class="ag-fb-transit-box">
+              <h3>机场大巴专线</h3>
+              <p>多条空港专线往返{{ airport.city }}主城区商圈与火车站，随航班动态发车，行李存放便利。</p>
+            </div>
+            <div class="ag-fb-transit-box">
+              <h3>出租车与携程接送机</h3>
+              <p>支持一口价预约专车接机，航班延误免费等待，直达酒店大堂。<a href="/cars/transfers" style="color:#0086f6;text-decoration:none;display:inline-block;margin-top:4px;">预约接送机 &raquo;</a></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="ag-fb-card">
+          <h2>实用出行快捷入口</h2>
+          <div class="ag-fb-pills">
+            <a href="{{ airport.flights_to_url }}">查飞往{{ airport.city }}特价机票</a>
+            <a href="{{ airport.flights_from_url }}">查从{{ airport.city }}出发机票</a>
+            <a href="{{ airport.hotels_url }}">{{ airport.city }}机场周边酒店</a>
+            <a href="/cars/transfers">预约机场接送专车</a>
+            <a href="/help/search?key=%E6%9C%BA%E7%A5%A8">机票退改与值机帮助</a>
+            <a href="/flights/airports">返回全国及全球机场集合页</a>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <div class="ag-fb-card ag-fb-search-box">
+          <h2>机票快速查询</h2>
+          <div id="oneway">
+            <label for="oneWayDCity">出发城市</label>
+            <input id="oneWayDCity" type="text" value="{{ airport.default_origin }}" placeholder="出发城市">
+            <label for="oneWayACity">到达城市</label>
+            <input id="oneWayACity" type="text" value="{{ airport.city }}" placeholder="到达城市">
+            <label for="ag-fb-date">出发日期</label>
+            <input id="ag-fb-date" type="text" class="input_date" value="2026-11-04" placeholder="YYYY-MM-DD">
+            <input id="btn_research" class="btn_search" type="button" value="搜索" data-airport-city="{{ airport.city }}">
+          </div>
+        </div>
+
+        <div class="ag-fb-card">
+          <h2>国内热门机场</h2>
+          <div class="ag-fb-pills">
+            {% for item in airport.popular_airports %}
+            <a href="/flights/airports/{{ item.code }}">{{ item.city }}·{{ item.code|upper }}</a>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="ag-fb-card">
+          <h2>国际及港澳台热门机场</h2>
+          <div class="ag-fb-pills">
+            {% for item in airport.intl_airports %}
+            <a href="/flights/airports/{{ item.code }}">{{ item.city }}·{{ item.code|upper }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="ag-footer">
+    <div>
+      <a href="/">携程首页</a>
+      <a href="/flights">机票预订</a>
+      <a href="/flights/airports">机场攻略</a>
+      <a href="/customer-service">客服中心</a>
+      <a href="/help">帮助中心</a>
+    </div>
+    <p style="margin:8px 0 0;">携程7×24小时服务热线：95010 / 400-830-6666　Copyright &copy; 1999-2026 ctrip.com</p>
+  </footer>
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/airport-guides.js"></script>
+</body>
+</html>

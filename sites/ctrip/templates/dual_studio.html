@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>携程双端联动同屏工作台 - Web + Mobile</title>
+  <link rel="stylesheet" href="/assets/dual.css">
+</head>
+<body>
+  <div class="dual-app">
+    <header class="dual-bar">
+      <div class="dual-brand">
+        <span class="dual-brand__mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="4" width="13" height="15" rx="2"></rect>
+            <rect x="16" y="7" width="6" height="12" rx="1.5"></rect>
+          </svg>
+        </span>
+        <div>
+          <div class="dual-brand__title">携程双端同屏工作台</div>
+          <div class="dual-brand__sub">Desktop Web + Mobile App 实时共享后端状态</div>
+        </div>
+      </div>
+
+      <div class="dual-telemetry" id="dual-telemetry" aria-live="polite">
+        <span class="dual-live-dot" aria-hidden="true"></span>
+        <span class="dual-stat">订单<strong id="dual-stat-orders">{{ sync.orders_count }}</strong></span>
+        <span class="dual-stat">待出行<strong id="dual-stat-upcoming">{{ sync.upcoming_count }}</strong></span>
+        <span class="dual-stat dual-stat--warn">未读<strong id="dual-stat-unread">{{ sync.unread_count }}</strong></span>
+        <span class="dual-stat dual-stat--gold">积分<strong id="dual-stat-points">{{ sync.points }}</strong></span>
+        <span class="dual-stat">收藏<strong id="dual-stat-favs">{{ sync.favorites_count }}</strong></span>
+      </div>
+
+      <div class="dual-actions">
+        <button type="button" class="dual-btn dual-btn--primary" id="dual-sync-refresh">同步刷新双端</button>
+        <button type="button" class="dual-btn dual-btn--danger" id="dual-reset-btn">一键重置</button>
+      </div>
+    </header>
+
+    <div class="dual-banner">
+      <div class="dual-banner__tip">
+        <span class="dual-banner__tag">联动场景</span>
+        <span id="dual-tip-text">左右双端共享同一份后端订单、消息、收藏、旅客与积分状态，任意一端操作后对侧实时同步。</span>
+      </div>
+      <div class="dual-demo-row">
+        <button type="button" class="dual-btn" id="dual-demo-1">1. Web订酒店 / App看行程</button>
+        <button type="button" class="dual-btn" id="dual-demo-2">2. App订迪士尼 / Web查订单</button>
+        <button type="button" class="dual-btn" id="dual-demo-3">3. App签到读消息 / Web顶栏同步</button>
+      </div>
+    </div>
+
+    <main class="dual-stage">
+      <!-- Left: Desktop Web Full Viewport -->
+      <section class="dual-desktop" aria-label="携程桌面端">
+        <div class="dual-chrome">
+          <div class="dual-dots" aria-hidden="true">
+            <span class="dual-dot dual-dot--r"></span>
+            <span class="dual-dot dual-dot--y"></span>
+            <span class="dual-dot dual-dot--g"></span>
+          </div>
+          <div class="dual-url" id="dual-desktop-url">桌面端 Web · /</div>
+          <div class="dual-quick-links">
+            <button type="button" class="dual-qbtn" data-nav-desktop="/">首页</button>
+            <button type="button" class="dual-qbtn" data-nav-desktop="/hotels/results?destination=%E4%B8%8A%E6%B5%B7">酒店</button>
+            <button type="button" class="dual-qbtn" data-nav-desktop="/orders">订单</button>
+            <button type="button" class="dual-qbtn" data-nav-desktop="/my/messages">消息</button>
+            <button type="button" class="dual-qbtn" data-nav-desktop="/my/favorites">收藏</button>
+          </div>
+        </div>
+        <div class="dual-desktop-viewport" id="dual-desktop-viewport">
+          <iframe id="dual-desktop-frame" class="dual-iframe dual-iframe--desktop" src="/" title="携程桌面版"></iframe>
+        </div>
+      </section>
+
+      <!-- Right: iPhone 390x844 Physical Chassis -->
+      <section class="dual-phone-col" aria-label="携程移动端">
+        <div class="dual-phone-toolbar">
+          <span id="dual-mobile-url">App · /m</span>
+          <div class="dual-quick-links">
+            <button type="button" class="dual-qbtn" data-nav-mobile="/m">首页</button>
+            <button type="button" class="dual-qbtn" data-nav-mobile="/m/tickets">门票</button>
+            <button type="button" class="dual-qbtn" data-nav-mobile="/m/cars?tab=transfer">用车</button>
+            <button type="button" class="dual-qbtn" data-nav-mobile="/m/trips">行程</button>
+            <button type="button" class="dual-qbtn" data-nav-mobile="/m/messages">消息</button>
+          </div>
+        </div>
+
+        <div class="dual-phone-bezel">
+          <div class="dual-phone-screen">
+            <div class="dual-phone-notch" aria-hidden="true">
+              <span>10:30</span>
+              <span class="dual-island"></span>
+              <span>5G</span>
+            </div>
+            <iframe id="dual-mobile-frame" class="dual-iframe" src="/m" title="携程移动版"></iframe>
+            <div class="dual-phone-homebar" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="dual-toast" id="dual-toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="/assets/dual.js" defer></script>
+</body>
+</html>

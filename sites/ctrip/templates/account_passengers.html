@@ -1,0 +1,92 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-card">
+  <div class="ct-card-header">
+    <h1>常用旅客信息</h1>
+    <button type="button" id="passenger-add-toggle" class="ct-btn ct-btn-primary ct-btn-sm">+ 新增常用旅客</button>
+  </div>
+
+  {% if notice_msg %}<div class="ct-alert-success" style="margin-bottom:14px;">{{ notice_msg }}</div>{% endif %}
+  {% if error_msg %}<div class="ct-alert-error" style="margin-bottom:14px;">{{ error_msg }}</div>{% endif %}
+
+  <form id="passenger-add-form" method="post" action="/my/passengers" style="background:#f8fafd;border:1px solid #e2eaf4;border-radius:8px;padding:16px;margin-bottom:18px;" {% if not error_msg %}hidden{% endif %}>
+    <h3 style="margin:0 0 12px;font-size:15px;color:#0f294d;">添加常用旅客</h3>
+    <div class="ct-grid-2" style="margin-bottom:12px;">
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5c6b7e;">姓名 *
+        <input type="text" name="name" id="new-passenger-name" class="ct-input" required placeholder="请填写与证件一致的姓名">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5c6b7e;">证件类型
+        <select name="id_type" class="ct-select">
+          <option value="身份证">身份证</option>
+          <option value="护照">护照</option>
+          <option value="港澳居民来往内地通行证">港澳居民来往内地通行证</option>
+        </select>
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5c6b7e;">证件号码 *
+        <input type="text" name="id_number" id="new-passenger-id" class="ct-input" required placeholder="18位身份证号或有效证件号">
+      </label>
+      <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5c6b7e;">手机号码 *
+        <input type="tel" name="phone" id="new-passenger-phone" class="ct-input" required pattern="1[0-9]{10}" placeholder="11位中国大陆手机号">
+      </label>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" name="is_default" value="1"> 设为默认常用旅客
+      </label>
+      <div style="display:flex;gap:8px;">
+        <button type="submit" id="new-passenger-submit" class="ct-btn ct-btn-primary">保存旅客</button>
+        <button type="button" id="passenger-add-cancel" class="ct-btn">取消</button>
+      </div>
+    </div>
+  </form>
+
+  {% if passengers %}
+  <table class="ct-table">
+    <thead>
+      <tr>
+        <th>姓名</th>
+        <th>证件类型</th>
+        <th>证件号码</th>
+        <th>手机号</th>
+        <th style="width:150px;">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in passengers %}
+      <tr>
+        <td><strong>{{ p.name }}</strong>{% if p.is_default %} <span class="ct-kind-tag">默认</span>{% endif %}</td>
+        <td>{{ p.id_type }}</td>
+        <td>{{ p.masked_id }}</td>
+        <td>{{ p.masked_phone }}</td>
+        <td>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="ct-btn ct-btn-sm passenger-edit-btn" data-pid="{{ p.id }}">编辑</button>
+            <form method="post" action="/my/passengers/{{ p.id }}/delete" style="margin:0;">
+              <button type="submit" class="ct-btn ct-btn-danger ct-btn-sm">删除</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      <tr id="passenger-edit-row-{{ p.id }}" hidden>
+        <td colspan="5" style="background:#f8fafd;">
+          <form method="post" action="/my/passengers/{{ p.id }}/edit" class="ct-filter-row">
+            <input type="text" name="name" class="ct-input" value="{{ p.name }}" required style="width:120px;">
+            <select name="id_type" class="ct-select">
+              <option value="身份证" {% if p.id_type == '身份证' %}selected{% endif %}>身份证</option>
+              <option value="护照" {% if p.id_type == '护照' %}selected{% endif %}>护照</option>
+            </select>
+            <input type="text" name="id_number" class="ct-input" value="{{ p.id_number }}" required style="width:200px;">
+            <input type="tel" name="phone" class="ct-input" value="{{ p.phone }}" required pattern="1[0-9]{10}" style="width:140px;">
+            <label style="font-size:12px;"><input type="checkbox" name="is_default" value="1" {% if p.is_default %}checked{% endif %}> 默认</label>
+            <button type="submit" class="ct-btn ct-btn-primary ct-btn-sm">保存</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p style="text-align:center;padding:30px 0;color:#718096;">暂无常用旅客，点击右上角添加后可在预订机票、火车票和酒店时一键填入。</p>
+  {% endif %}
+</section>
+{% endblock %}

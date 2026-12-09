@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-keyword-panel-settled-b1.json",
+  "source_visible": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-keyword-panel-settled-b1.source-visible.png",
+  "local_path": "templates/hotel-keyword-loading.html",
+  "coverage": "Officially observed asynchronous keyword associative loading placeholder for the optional hotel keyword field.",
+  "limitations": ["The source response remained asynchronous during capture; no invented keyword inventory is presented locally.", "Destination-specific result filtering and complete hotel keyword workflow remain incomplete."]
+}

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title or '我的携程-携程旅行网' }}</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/official/68f4f66a4d5f817859932d25.css">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/account.css">
+</head>
+<body class="ct-account-body" data-capture="account-center" data-active-section="{{ active_section or 'home' }}">
+  <header class="ct-acc-header" id="topLayer">
+    <div class="ct-acc-header-inner">
+      <div class="ct-acc-brand">
+        <a href="/" class="ct-acc-logo" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <a href="/" class="ct-acc-home-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg>
+          <span>携程首页</span>
+        </a>
+      </div>
+      <div class="ct-acc-nav-right">
+        <ul id="hp_nfes_accountbar" class="tl_nfes_home_header_account_oS-UF">
+          {% if session_state.signed_in %}
+          <li class="tl_home_header_item_JJ5DU tl_first_item_d1lsj">
+            <div class="tl_nfes_home_header_login_wrapper_siwkn" data-member-menu-host="true">
+              <button type="button" id="header-member-btn" class="tl_nfes_home_header_login_IUsnp" aria-expanded="false">
+                <img src="{{ session_state.profile.avatar }}" alt="" style="width:24px;height:24px;border-radius:50%;object-fit:cover;">
+                <span class="ct-member-label">{{ session_state.display_name }}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="ct-member-dropdown" id="account-member-menu" style="display:none">
+                <div class="ct-member-dropdown-head">
+                  <img src="{{ session_state.profile.avatar }}" alt="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
+                  <div>
+                    <div class="ct-member-dropdown-name">{{ session_state.profile.nickname }}</div>
+                    <span class="ct-vip-pill">{{ session_state.profile.member_level }}</span>
+                  </div>
+                </div>
+                <a href="/my/profile">查看个人信息</a>
+                <a href="/my/home#points">我的积分 <span class="ct-drop-val">{{ session_state.profile.points }}</span></a>
+                <a href="/my/home#wallet">我的钱包 <span class="ct-drop-val">¥{{ '%.0f'|format(session_state.profile.wallet_balance) }}</span></a>
+                <a href="/my/favorites">我的收藏</a>
+                <a href="/my/passengers">常用信息</a>
+                <a href="/gifts">会员商城</a>
+                <a href="/finance">合作卡</a>
+                <div class="ct-drop-sep"></div>
+                <form method="post" action="/signout" class="ct-signout-form">
+                  <button type="submit" class="ct-signout-btn">退出登录</button>
+                </form>
+              </div>
+            </div>
+          </li>
+          {% else %}
+          <li class="tl_home_header_item_JJ5DU tl_first_item_d1lsj">
+            <a href="/signin" id="header-signin" class="ct-btn ct-btn-primary ct-btn-sm">登录 / 注册</a>
+          </li>
+          {% endif %}
+          <li class="tl_home_header_item_JJ5DU"><div class="tl_space_vertical_line_Ng4Lz"></div></li>
+          <li class="tl_home_header_item_JJ5DU">
+            <div class="tl_pc_home_header_order_gcMhX">
+              <button type="button" class="tl_order_title_kSApX" id="header-orders">我的订单</button>
+              <i aria-hidden="true" class="pc_home-dropdown tl_icon_dropdown_lExig"></i>
+            </div>
+          </li>
+          <li class="tl_home_header_item_JJ5DU"><div class="tl_space_vertical_line_Ng4Lz"></div></li>
+          <li class="tl_home_header_item_JJ5DU">
+            <div title="携程客服" class="tl_header_icon_wrapper_GsnJ-">
+              <button type="button" aria-label="携程客服" id="header-customer-service">联系客服</button>
+            </div>
+          </li>
+          {% if session_state.signed_in %}
+          <li class="tl_home_header_item_JJ5DU"><div class="tl_space_vertical_line_Ng4Lz"></div></li>
+          <li class="tl_home_header_item_JJ5DU">
+            <a href="/my/messages" class="tl_notification_count_wrapper_Aa-WA" id="header-notifications" aria-label="通知">
+              <span class="tl_notification_count_font_SDRwz">通知</span>
+              {% if session_state.unread_count > 0 %}
+              <span class="tl_notification_count_gVIWt">{{ session_state.unread_count }}</span>
+              {% endif %}
+            </a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="ct-acc-shell">
+    <aside class="ct-acc-sidebar" aria-label="账户中心导航">
+      <div class="ct-acc-sidebar-title">我的携程</div>
+      <ul class="ct-acc-menu">
+        <li>
+          <a href="/my/home" class="{% if active_section == 'home' %}active{% endif %}">
+            <span class="ct-acc-menu-left">我的携程首页</span>
+          </a>
+        </li>
+        <li>
+          <a href="/orders" class="{% if active_section == 'orders' %}active{% endif %}">
+            <span class="ct-acc-menu-left">订单</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/messages" class="{% if active_section == 'messages' %}active{% endif %}">
+            <span class="ct-acc-menu-left">我的消息</span>
+            {% if session_state.unread_count > 0 %}
+            <span class="ct-acc-menu-badge">{{ session_state.unread_count }}</span>
+            {% endif %}
+          </a>
+        </li>
+        <li>
+          <a href="/my/home#wallet">
+            <span class="ct-acc-menu-left">钱包</span>
+          </a>
+        </li>
+        <li>
+          <a href="/gifts">
+            <span class="ct-acc-menu-left">礼品卡</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/home#coupons">
+            <span class="ct-acc-menu-left">优惠券</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/home#points">
+            <span class="ct-acc-menu-left">积分</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/favorites" class="{% if active_section == 'favorites' %}active{% endif %}">
+            <span class="ct-acc-menu-left">我的收藏</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/passengers" class="{% if active_section == 'passengers' %}active{% endif %}">
+            <span class="ct-acc-menu-left">常用信息</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/profile" class="{% if active_section == 'profile' %}active{% endif %}">
+            <span class="ct-acc-menu-left">个人中心</span>
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+    <main class="ct-acc-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <footer class="ct-acc-footer">
+    <div class="ct-acc-footer-links">
+      <a href="/">携程首页</a>
+      <a href="/hotels">酒店预订</a>
+      <a href="/flights">机票查询</a>
+      <a href="/trains">火车票</a>
+      <a href="/vacations">旅游度假</a>
+      <a href="/customer-service">客服中心</a>
+      <a href="/help">帮助中心</a>
+      <a href="/about">关于携程</a>
+    </div>
+    <div>Copyright© 1999-2026, ctrip.com. All rights reserved. | ICP证：沪B2-20050130 | 客服热线：95010 / 400-830-6666</div>
+  </footer>
+
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/account.js"></script>
+</body>
+</html>

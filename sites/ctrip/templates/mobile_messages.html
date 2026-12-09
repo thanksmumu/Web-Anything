@@ -1,0 +1,228 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<header class="m-topbar m-topbar--soft" style="justify-content:space-between;padding-top:10px;">
+  <span style="width:62px;"></span>
+  <div style="display:inline-flex;align-items:center;gap:6px;">
+    <div class="m-topbar__title" style="flex:none;" id="m-msg-title-count">
+      {{ '消息(' ~ unread_count ~ ')' if unread_count > 0 else '消息' }}
+    </div>
+    <button type="button" class="m-msg-broom-btn m-msg-broom-btn--bare" id="m-msg-read-all" aria-label="全部标为已读" title="全部标为已读">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="3" x2="12" y2="10"></line>
+        <path d="M6.5 10h11l1.5 9.5H5L6.5 10z"></path>
+        <line x1="7.5" y1="14.2" x2="16.5" y2="14.2"></line>
+        <line x1="10" y1="14.2" x2="9.4" y2="19.5"></line>
+        <line x1="14" y1="14.2" x2="14.6" y2="19.5"></line>
+      </svg>
+    </button>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;font-size:10.5px;color:#0F294D;">
+    <a href="/m/service" style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5"></path>
+        <rect x="2.5" y="12.8" width="3.5" height="5.5" rx="1.7"></rect>
+        <rect x="18" y="12.8" width="3.5" height="5.5" rx="1.7"></rect>
+        <path d="M18.5 18.3c0 1.5-1.4 2.4-3.6 2.6"></path>
+      </svg>
+      <span>客服</span>
+    </a>
+    <a href="/my/profile" style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+      </svg>
+      <span>设置</span>
+    </a>
+  </div>
+</header>
+
+<div class="m-msg-hero">
+  <div class="m-msg-cats">
+    <a class="m-msg-cat {% if selected_cat == 'trip' %}is-active{% endif %}" href="/m/messages?cat={{ 'all' if selected_cat == 'trip' else 'trip' }}">
+      <span class="m-msg-cat__circle m-msg-cat__circle--trip-doc m-msg-cat__circle--gloss">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="6" y="4" width="12" height="16" rx="2.8" fill="#FFFFFF" fill-opacity="0.97"></rect>
+          <rect x="9" y="8.6" width="6" height="1.9" rx="0.95" fill="#1C8CFF"></rect>
+          <rect x="9" y="12.6" width="4.5" height="1.9" rx="0.95" fill="#1C8CFF"></rect>
+          <circle cx="15" cy="13.55" r="0.95" fill="#63B3FF"></circle>
+        </svg>
+        {% if cat_unread.trip > 0 %}
+        <span class="m-tabbar__badge" data-cat-badge="trip" style="top:-2px;right:-4px;">{{ cat_unread.trip }}</span>
+        {% endif %}
+      </span>
+      <span>订单出行</span>
+    </a>
+
+    <a class="m-msg-cat {% if selected_cat == 'social' %}is-active{% endif %}" href="/m/messages?cat={{ 'all' if selected_cat == 'social' else 'social' }}">
+      <span class="m-msg-cat__circle m-msg-cat__circle--social m-msg-cat__circle--gloss">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 4C7.2 4 3.5 7.2 3.5 11.2c0 2 .9 3.8 2.3 5.1L4.6 20l3.7-1.2c1.1.3 2.4.5 3.7.5 4.8 0 8.5-3.2 8.5-7.3S16.8 4 12 4z" fill="#FFFFFF" fill-opacity="0.96"></path>
+          <rect x="8.2" y="9.4" width="7.6" height="1.7" rx="0.85" fill="#FF9838"></rect>
+          <rect x="8.2" y="12.6" width="4.8" height="1.7" rx="0.85" fill="#FF9838"></rect>
+          <circle cx="15" cy="13.45" r="0.85" fill="#FF9838"></circle>
+        </svg>
+        {% if cat_unread.social > 0 %}
+        <span class="m-tabbar__badge" data-cat-badge="social" style="top:-2px;right:-4px;">{{ cat_unread.social }}</span>
+        {% endif %}
+      </span>
+      <span>互动消息</span>
+    </a>
+
+    <a class="m-msg-cat {% if selected_cat == 'account' %}is-active{% endif %}" href="/m/messages?cat={{ 'all' if selected_cat == 'account' else 'account' }}">
+      <span class="m-msg-cat__circle m-msg-cat__circle--account-orange m-msg-cat__circle--gloss">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3.8a5.8 5.8 0 0 0-5.8 5.8v3.9L4.4 16v1.4h15.2V16l-1.8-2.5V9.6A5.8 5.8 0 0 0 12 3.8z" fill="#FFFFFF" fill-opacity="0.96"></path>
+          <path d="M9.6 18.6a2.5 2.5 0 0 0 4.8 0h-4.8z" fill="#FFE0BD"></path>
+          <path d="M9.8 8.2a2.6 2.6 0 0 1 2.2-1.6" stroke="#FF8218" stroke-width="1.4" stroke-linecap="round"></path>
+          <circle cx="12" cy="3.2" r="1.1" fill="#FFF3DF"></circle>
+        </svg>
+        {% if cat_unread.account > 0 %}
+        <span class="m-tabbar__badge" data-cat-badge="account" style="top:-2px;right:-4px;">{{ cat_unread.account }}</span>
+        {% endif %}
+      </span>
+      <span>账户通知</span>
+    </a>
+
+    <a class="m-msg-cat {% if selected_cat == 'vip' %}is-active{% endif %}" href="/m/messages?cat={{ 'all' if selected_cat == 'vip' else 'vip' }}">
+      <span class="m-msg-cat__circle m-msg-cat__circle--gold-dia">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <polygon points="6.2,5.5 17.8,5.5 21.5,10.5 12,20.2 2.5,10.5" fill="#FFFFFF" fill-opacity="0.96"></polygon>
+          <polygon points="6.2,5.5 17.8,5.5 15,10.5 9,10.5" fill="#F2D18A" fill-opacity="0.65"></polygon>
+          <polygon points="9,10.5 15,10.5 12,20.2" fill="#E3B65B" fill-opacity="0.32"></polygon>
+          <line x1="2.5" y1="10.5" x2="21.5" y2="10.5" stroke="#B68029" stroke-width="0.9" stroke-opacity="0.55"></line>
+        </svg>
+        {% if cat_unread.vip > 0 %}
+        <span class="m-tabbar__badge" data-cat-badge="vip" style="top:-2px;right:-4px;">{{ cat_unread.vip }}</span>
+        {% endif %}
+      </span>
+      <span>会员服务</span>
+    </a>
+  </div>
+</div>
+
+{% if selected_cat == 'all' %}
+<!-- APK V8.98.2 Flat Compact 2-Row IM Conversation List -->
+<section class="m-im-list" aria-label="消息会话列表">
+  <button type="button" class="m-im-row" data-open-overlay="m-msg-drawer-overlay">
+    <span class="m-im-avatar m-im-avatar--img" aria-hidden="true">
+      <img src="/assets/finance/b5448a321ee8d853b584f061.png" alt="" width="44" height="44" style="object-fit:cover;">
+    </span>
+    <div class="m-im-body">
+      <div class="m-im-top">
+        <span class="m-im-name">消息号动态</span>
+        <span class="m-im-mini-avatars" aria-hidden="true">
+          <img src="/assets/official/8a77ddfc35f926f454e0d0c0.png" alt="" width="15" height="15">
+          <img src="/assets/official/070a97282242cf836256a19e.png" alt="" width="15" height="15">
+        </span>
+        <span class="m-im-pill m-im-pill--mint">发现新优惠</span>
+        <span class="m-im-time">10:17</span>
+      </div>
+      <div class="m-im-bot">
+        <span class="m-im-preview m-ellipsis">[88条]分期旅行：请您于4号23:59分前领取优惠&gt;&gt;</span>
+        {% if unread_count > 0 %}<span class="m-im-dot" aria-label="有未读"></span>{% endif %}
+      </div>
+    </div>
+  </button>
+
+  <button type="button" class="m-im-row" data-open-overlay="m-msg-drawer-overlay">
+    <span class="m-im-avatar m-im-avatar--purple-train" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="6" y="4" width="12" height="13.5" rx="4" fill="#FFFFFF"></rect>
+        <rect x="8.2" y="6.8" width="7.6" height="4.8" rx="1.4" fill="#7C6BFF"></rect>
+        <circle cx="9.4" cy="14.5" r="1.2" fill="#7C6BFF"></circle>
+        <circle cx="14.6" cy="14.5" r="1.2" fill="#7C6BFF"></circle>
+        <path d="M8.5 18.2l-1.8 2.4M15.5 18.2l1.8 2.4M7.5 19.6h9" stroke="#E4E0FF" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+    </span>
+    <div class="m-im-body">
+      <div class="m-im-top">
+        <span class="m-im-name">火车票管家-国内</span>
+        <span class="m-im-pill m-im-pill--blue">官方</span>
+        <span class="m-im-time">11-20</span>
+      </div>
+      <div class="m-im-bot">
+        <span class="m-im-preview m-ellipsis">小游：已收到您的催出票请求，正在为您加速处理中，请稍后查看订单状态。</span>
+        {% if unread_count > 0 %}<span class="m-im-badge">{{ 1 if unread_count >= 1 else 0 }}</span>{% endif %}
+      </div>
+    </div>
+  </button>
+</section>
+<div class="m-im-nomore">没有更多了</div>
+
+{% else %}
+<!-- Category Drill-Down View (Stateful Read/Delete over Shared DB) -->
+<section class="m-sec" style="margin-top:6px;">
+  <div class="m-sec-title" style="margin-top:2px;">
+    <h2>分类消息（{{ messages|length }}）</h2>
+    <a class="m-sec-title__more" href="/m/messages" style="color:#0086F6;">返回会话</a>
+  </div>
+
+  {% if messages %}
+    {% for m in messages %}
+    <article class="m-msg-item {% if not m.is_read %}is-unread{% endif %}" data-msg-read="{{ m.id }}">
+      <div class="m-msg-item__head">
+        <div class="m-msg-item__title">
+          {% if not m.is_read %}<span class="m-unread-dot" aria-label="未读"></span>{% endif %}
+          <span>{{ m.title }}</span>
+        </div>
+        <span class="m-tag">{{ m.category }}</span>
+      </div>
+      <div class="m-msg-item__body m-clamp-2" data-msg-body="1">{{ m.content }}</div>
+      <div class="m-msg-item__foot">
+        <span>{{ m.sent_at }}</span>
+        <div style="display:flex;align-items:center;gap:12px;">
+          {% if m.order_id %}
+          <a href="/m/trips?highlight={{ m.order_id }}" style="color:#0086F6;font-weight:700;">查看订单</a>
+          {% endif %}
+          <button type="button" data-msg-delete="{{ m.id }}" style="color:#8592A6;font-size:11px;">删除</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  {% else %}
+    <div class="m-empty">
+      <div style="font-size:14px;font-weight:700;color:#0F294D;margin-bottom:6px;">当前分类暂无消息</div>
+      <a href="/m/messages" class="m-btn m-btn--sm" style="margin-top:8px;">返回消息会话</a>
+    </div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}
+
+{% block overlays %}
+<!-- Interactive Notification Detail Drawer (Preserves Full Stateful Read/Delete on DB) -->
+<div class="m-overlay" id="m-msg-drawer-overlay" role="dialog" aria-modal="true" aria-label="全部消息明细">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">全部通知明细（{{ messages|length }}）</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="m-sheet__body" style="max-height:68vh;overflow-y:auto;">
+      {% for m in messages %}
+      <article class="m-msg-item {% if not m.is_read %}is-unread{% endif %}" data-msg-read="{{ m.id }}" style="margin-bottom:8px;">
+        <div class="m-msg-item__head">
+          <div class="m-msg-item__title">
+            {% if not m.is_read %}<span class="m-unread-dot" aria-label="未读"></span>{% endif %}
+            <span>{{ m.title }}</span>
+          </div>
+          <span class="m-tag">{{ m.category }}</span>
+        </div>
+        <div class="m-msg-item__body m-clamp-2" data-msg-body="1">{{ m.content }}</div>
+        <div class="m-msg-item__foot">
+          <span>{{ m.sent_at }}</span>
+          <div style="display:flex;align-items:center;gap:12px;">
+            {% if m.order_id %}
+            <a href="/m/trips?highlight={{ m.order_id }}" style="color:#0086F6;font-weight:700;">查看订单</a>
+            {% endif %}
+            <button type="button" data-msg-delete="{{ m.id }}" style="color:#8592A6;font-size:11px;">删除</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "status": "implemented",
+  "scope": "One public Help quick-guidance member-registration HELP topic shortcut; no account registration, CSS or responsive overflow workaround.",
+  "source_routes": [
+    "https://help.ctrip.com/"
+  ],
+  "local_routes": [
+    "/help"
+  ],
+  "source_control": ".fast_guidance_list:first-child a:text-is(\"会员注册\")",
+  "local_control": "#help-guide-member-registration",
+  "source_evidence": [
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-member-registration-home900-b8-1794952866.json",
+      "sha256": "8286b5725a186a46a02753e55a491cb5bc4d4b71472e9beb2b602618fca1da4c"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-member-registration-selected900-b8-1794952866.json",
+      "sha256": "c0e438582a46b1c625edae9ebe7cb3fe72f9bc189162ea44ce66b99fa41c6fbb"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-member-registration-home-desktop-b8-1794952866.json",
+      "sha256": "51adbb8159d9f5f9e9d58c496adb80bc3ff13f622b10ff131fb48a79c0b482e6"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-member-registration-selected-desktop-b8-1794952866.json",
+      "sha256": "9d937600c15b7a165b9f7156ee52512772edb3dbdddf632aebe4135147156672"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-member-registration-return900-b8-1794952866.json",
+      "sha256": "619b804100555991a032578bc2ad99b76f0f08950f46891ddbd0721df9c5b1c2"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-member-registration-return-desktop-final-b8-1794952866.json",
+      "sha256": "051aef0a5612def3718ede6d3afad78b818244eeea55d9f9cc099f95a25d2f37"
+    }
+  ],
+  "observed_state": {
+    "url_unchanged": true,
+    "expanded_category": "会员服务",
+    "selected_topic": "会员注册",
+    "question_title": "常见问题",
+    "question_count": 0,
+    "registration_form_present": false,
+    "return_control": ".col_main visible public breadcrumb 帮助中心"
+  },
+  "source_blocked_requests": [
+    {
+      "method": "POST",
+      "url": "https://help.ctrip.com/getHotQuestions",
+      "reason": "source_non_read_request"
+    },
+    {
+      "method": "POST",
+      "url": "https://help.ctrip.com/getDetailContent",
+      "reason": "source_non_read_request"
+    }
+  ],
+  "checks": "sdk-output-auto-b8-1794952866/help-guidance-checks.json",
+  "limitations": [
+    "Source answer-data POSTs remain blocked; no answers, registration form or login state invented.",
+    "Help900 scrollWidth1098 and other known responsive/control/state gaps remain failed; no waiver.",
+    "Only one shortcut restored; required13 families remain12 implemented0 verified and account/service pending."
+  ],
+  "implementation": "Delegate new shortcut to existing #help-topic-member-registration click, preserving observed topic selection and empty public question panel. Reuse original CSS, official assets, sidebar and breadcrumb."
+}

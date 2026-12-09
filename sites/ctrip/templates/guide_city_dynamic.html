@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ guide.city }}旅游攻略_{{ guide.city }}必去景点与行程推荐 - 携程攻略社区</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/official/68f4f66a4d5f817859932d25.css">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/guides-extra.css">
+</head>
+<body class="gd-body" data-capture="guide-city-dynamic" data-active-nav="guides" data-guide-city="{{ guide.city }}">
+  <header class="gd-header" id="topLayer">
+    <div class="gd-header-inner">
+      <div class="gd-header-left">
+        <a class="gd-logo" href="/" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <nav class="gd-top-nav" aria-label="主站导航">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights">机票</a>
+          <a href="/trains">火车票</a>
+          <a href="/vacations">旅游</a>
+          <a href="/guides/community" class="active">攻略社区</a>
+          <a href="/ai-planner">AI行程助手</a>
+        </nav>
+      </div>
+      <ul id="hp_nfes_accountbar" class="tl_nfes_home_header_account_oS-UF" style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:14px;">
+        <li class="tl_home_header_item_JJ5DU tl_first_item_d1lsj"><a href="/signin" style="color:#0f294d;text-decoration:none;background:#f2f8fe;border-radius:16px;padding:6px 14px;font-size:13px;">登录 / 注册</a></li>
+        <li class="tl_home_header_item_JJ5DU"><div class="tl_pc_home_header_order_gcMhX"><button type="button" class="tl_order_title_kSApX">我的订单</button></div></li>
+        <li class="tl_home_header_item_JJ5DU"><div title="携程客服" class="tl_header_icon_wrapper_GsnJ-"><button type="button" aria-label="携程客服">联系客服</button></div></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="gd-page">
+    <div class="gd-subbar">
+      <div class="gd-crumb">
+        <a href="/">携程首页</a> &gt;
+        <a href="/guides/community">旅游攻略社区</a> &gt;
+        <span>{{ guide.city }}旅游攻略</span>
+      </div>
+      <div class="gd-search-wrap">
+        <input id="_gsSearchKeyword" class="gd-search-input" type="search" placeholder="搜索城市/景点/美食（如 北京、三亚、西安、鼓浪屿）" autocomplete="off">
+        <button id="gs_search_btn" type="button" class="gd-search-btn">搜索攻略</button>
+        <div id="_gsSearchResult" class="gd-search-dropdown" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div class="gd-city-pills" aria-label="热门城市攻略切换">
+      <span class="gd-city-pills-label">热门目的地：</span>
+      {% for c in all_cities %}
+      <a href="{{ c.href }}" class="gd-city-pill {% if c.slug == guide.slug %}active{% endif %}">{{ c.city }}</a>
+      {% endfor %}
+    </div>
+
+    <section class="gd-hero">
+      <div class="gd-hero-media">
+        <img src="{{ guide.hero_image }}" alt="{{ guide.city }}风光">
+      </div>
+      <div class="gd-hero-body">
+        <div class="gd-hero-eyebrow">
+          <span class="gd-score-badge">{{ guide.score }} 分 · {{ guide.review_count }} 条旅行点评</span>
+          <span class="gd-region-badge">{{ guide.province }} · {{ guide.en_name }}</span>
+        </div>
+        <h1>{{ guide.city }}旅游攻略</h1>
+        <p class="gd-tagline">{{ guide.tagline }}</p>
+        <p class="gd-summary">{{ guide.summary }}</p>
+
+        <div class="gd-meta-row">
+          <div class="gd-meta-item"><span>最佳旅行季</span><strong>{{ guide.best_season }}</strong></div>
+          <div class="gd-meta-item"><span>建议游玩天数</span><strong>{{ guide.suggested_days }}</strong></div>
+          <div class="gd-meta-item"><span>人均预算参考</span><strong>{{ guide.avg_budget }}</strong></div>
+        </div>
+
+        <div class="gd-cta-row">
+          <a class="gd-btn primary" href="/hotels/results?destination={{ guide.city|urlencode }}">预订{{ guide.city }}酒店</a>
+          <a class="gd-btn orange" href="/vacations/results?destination={{ guide.city|urlencode }}">查看{{ guide.city }}旅游度假</a>
+          <a class="gd-btn outline" href="/flights/results?origin={{ default_origin|urlencode }}&destination={{ guide.city|urlencode }}&date=2026-11-04&trip=oneway">查往返{{ guide.city }}机票</a>
+          <a class="gd-btn outline" href="/ai-planner?destination={{ guide.city|urlencode }}">AI定制{{ guide.city }}行程</a>
+          {% if airport_code %}
+          <a class="gd-btn outline" href="/flights/airports/{{ airport_code }}">{{ guide.city }}机场攻略</a>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="gd-section">
+      <div class="gd-section-head">
+        <h2>{{ guide.city }}必去景点</h2>
+        <div class="gd-highlights">
+          {% for hl in guide.highlights %}
+          <span class="gd-hl-chip">{{ hl }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="gd-sights-grid">
+        {% for sight in guide.sights %}
+        <a class="gd-sight-card" href="{{ sight.url }}">
+          <div class="gd-sight-img-box">
+            <img src="{{ sight.image }}" alt="{{ sight.name }}">
+            <span class="gd-sight-score">{{ sight.score }} 分</span>
+          </div>
+          <div class="gd-sight-body">
+            <h3>{{ sight.name }}</h3>
+            <span class="gd-sight-tag">{{ sight.tag }}</span>
+            <p>{{ sight.desc }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="gd-section">
+      <div class="gd-section-head">
+        <h2>经典推荐行程</h2>
+        <a class="gd-more-link" href="/ai-planner?destination={{ guide.city|urlencode }}">用 AI行程助手 自由调整天数 &raquo;</a>
+      </div>
+      <div class="gd-itinerary-grid">
+        {% for day in guide.itinerary %}
+        <article class="gd-day-card">
+          <div class="gd-day-top">
+            <span class="gd-day-badge">{{ day.day }}</span>
+            <h3>{{ day.title }}</h3>
+          </div>
+          <ul class="gd-day-steps">
+            <li><strong>上午：</strong>{{ day.morning }}</li>
+            <li><strong>下午：</strong>{{ day.afternoon }}</li>
+            <li><strong>晚上：</strong>{{ day.evening }}</li>
+          </ul>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    {% if city_hotels %}
+    <section class="gd-section">
+      <div class="gd-section-head">
+        <h2>{{ guide.city }}人气优选酒店</h2>
+        <a class="gd-more-link" href="/hotels/results?destination={{ guide.city|urlencode }}">查看全部{{ guide.city }}酒店 &raquo;</a>
+      </div>
+      <div class="gd-hotels-grid">
+        {% for h in city_hotels %}
+        <a class="gd-hotel-card" href="/hotels/{{ h.id }}">
+          <img src="{{ h.image }}" alt="{{ h.name }}">
+          <div class="gd-hotel-body">
+            <h3>{{ h.name }}</h3>
+            <div class="gd-hotel-sub">{{ h.district }} · {{ h.score }}分</div>
+            <div class="gd-hotel-price">¥<strong>{{ h.price }}</strong><span>起/晚</span></div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    <section class="gd-two-col">
+      <div class="gd-section">
+        <div class="gd-section-head">
+          <h2>{{ guide.city }}地道美食推荐</h2>
+        </div>
+        <div class="gd-food-list">
+          {% for food in guide.foods %}
+          <span class="gd-food-chip">{{ food }}</span>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="gd-section">
+        <div class="gd-section-head">
+          <h2>实用出行贴士</h2>
+        </div>
+        <ul class="gd-tips-list">
+          {% for tip in guide.tips %}
+          <li>{{ tip }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="gd-footer">
+    <div>
+      <a href="/">携程首页</a>
+      <a href="/guides/community">攻略社区</a>
+      <a href="/hotels">酒店预订</a>
+      <a href="/vacations">旅游度假</a>
+      <a href="/ai-planner">AI行程助手</a>
+      <a href="/customer-service">客服中心</a>
+    </div>
+    <p>携程7×24小时客服热线：95010 / 400-830-6666　Copyright &copy; 1999-2026 ctrip.com</p>
+  </footer>
+
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/guides-extra.js"></script>
+</body>
+</html>

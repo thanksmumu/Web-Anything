@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>您的详细资讯 - {{ hotel.name }} - 携程酒店</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/hotel-book.css">
+</head>
+<body class="ct-book-body" data-capture="hotel-book">
+  <header class="hb-header">
+    <div class="hb-header-inner">
+      <div class="hb-logo-wrap">
+        <a href="/" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <a href="/hotels/{{ hotel.id }}" style="font-size:13px;color:#5c6b7e;">‹ 返回酒店详情</a>
+      </div>
+      <ol class="hb-steps" aria-label="预订步骤">
+        <li class="hb-step done"><span class="hb-step-num">1</span><span>选择房间</span></li>
+        <li class="hb-step-line" aria-hidden="true"></li>
+        <li class="hb-step active"><span class="hb-step-num">2</span><span>填写您的信息</span></li>
+        <li class="hb-step-line" aria-hidden="true"></li>
+        <li class="hb-step"><span class="hb-step-num">3</span><span>完成预订</span></li>
+      </ol>
+      <div style="font-size:13px;color:#5c6b7e;">
+        <a href="/orders" style="margin-right:14px;">我的订单</a>
+        <span>客服热线：95010</span>
+      </div>
+    </div>
+  </header>
+
+  <form id="hotel-booking-form" method="post" action="/hotels/create-order" data-unit-price="{{ pricing.unit_price }}">
+    <input type="hidden" name="hotel_id" value="{{ hotel.id }}">
+    <input type="hidden" name="room_id" value="{{ room.id }}">
+    <input type="hidden" name="room_name" value="{{ room.name }}">
+    <input type="hidden" name="unit_price" value="{{ pricing.unit_price }}">
+    <input type="hidden" name="adults" value="{{ stay.adults }}">
+    <input type="hidden" name="children" value="{{ stay.children }}">
+
+    <div class="hb-container">
+      <main>
+        {% if error_msg %}
+        <div style="background:#fff1f0;border:1px solid #ffccc7;color:#cf1322;padding:12px 16px;border-radius:8px;margin-bottom:16px;" role="alert">{{ error_msg }}</div>
+        {% endif %}
+        <div id="hotel-book-error" style="background:#fff1f0;border:1px solid #ffccc7;color:#cf1322;padding:12px 16px;border-radius:8px;margin-bottom:16px;" role="alert" hidden></div>
+
+        <section class="hb-card">
+          <h2>
+            <span>住客资料</span>
+            <span class="hb-card-sub">住客姓名需与办理入住时所持有效证件一致</span>
+          </h2>
+
+          {% if passengers %}
+          <div class="hb-quick-pax">
+            <span style="font-size:12px;color:#455873;font-weight:600;">常用旅客快速填入：</span>
+            {% for p in passengers %}
+            <button type="button" class="hb-pax-chip" data-name="{{ p.name }}" data-phone="{{ p.phone }}">{{ p.name }}</button>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="hb-field-grid">
+            <div class="hb-field">
+              <label for="hb-guest-name">住客姓名 <span class="hb-req">*</span></label>
+              <input id="hb-guest-name" name="guest_name" type="text" class="hb-input" required minlength="2" maxlength="30" placeholder="每间只需填写1位入住人姓名" value="{{ passengers[0].name if passengers else '' }}">
+            </div>
+            <div class="hb-field">
+              <label for="hb-email">电子邮件</label>
+              <input id="hb-email" name="email" type="email" class="hb-input" placeholder="用于接收预订确认邮件" value="{{ profile.email or '' }}">
+            </div>
+            <div class="hb-field">
+              <label for="hb-phone">电话号码 <span class="hb-req">*</span></label>
+              <div class="hb-phone-wrap">
+                <span class="hb-phone-prefix">+86</span>
+                <input id="hb-phone" name="phone" type="tel" class="hb-input" required pattern="1[0-9]{10}" placeholder="用于接收预订确认短信" value="{{ passengers[0].phone if passengers else (profile.phone or '') }}">
+              </div>
+            </div>
+          </div>
+
+          <div id="hb-extra-guests"></div>
+          <button type="button" id="hb-add-guest" class="hb-add-guest-btn">+ 新增住客</button>
+        </section>
+
+        <section class="hb-card">
+          <h2>
+            <span>到达时间</span>
+            <span class="hb-card-sub">酒店通常 14:00 后办理入住</span>
+          </h2>
+          <div class="hb-field" style="max-width:340px;">
+            <label for="hb-arrival">预计到店时间</label>
+            <select id="hb-arrival" name="arrival_time" class="hb-select">
+              <option value="14:00 - 15:00">14:00 - 15:00</option>
+              <option value="15:00 - 16:00">15:00 - 16:00</option>
+              <option value="16:00 - 18:00" selected>16:00 - 18:00（房间整晚保留）</option>
+              <option value="18:00 - 20:00">18:00 - 20:00</option>
+              <option value="20:00 - 22:00">20:00 - 22:00</option>
+              <option value="22:00 - 24:00">22:00 - 24:00</option>
+              <option value="次日 00:00 后">次日 00:00 后</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="hb-card">
+          <h2>
+            <span>特别要求</span>
+            <span class="hb-card-sub">酒店将视当日房态尽量满足您的需求</span>
+          </h2>
+          <div class="hb-radio-group">
+            <label class="hb-radio-pill"><input type="radio" name="special_request" value="无特殊要求" checked> 无特殊要求</label>
+            <label class="hb-radio-pill"><input type="radio" name="special_request" value="远离电梯"> 远离电梯</label>
+            <label class="hb-radio-pill"><input type="radio" name="special_request" value="靠近电梯"> 靠近电梯</label>
+            <label class="hb-radio-pill"><input type="radio" name="special_request" value="高层安静房"> 高层安静房</label>
+            <label class="hb-radio-pill"><input type="radio" name="special_request" value="无烟楼层"> 无烟楼层</label>
+          </div>
+          <div class="hb-field">
+            <label for="hb-notes">其他备注（选填）</label>
+            <textarea id="hb-notes" name="notes" rows="2" class="hb-textarea" placeholder="如有婴儿床、延迟退房等需求可在此说明"></textarea>
+          </div>
+        </section>
+
+        <section class="hb-card">
+          <h2>发票信息</h2>
+          <p style="margin:0;font-size:13px;color:#5c6b7e;">本订单由酒店提供住宿发票。如需增值税电子普通发票或专用发票，可于离店时向前台索取，或在完成入住后进入「我的订单」申请开具。</p>
+        </section>
+
+        <div class="hb-submit-bar">
+          <div>
+            <div style="font-size:12px;color:#66758c;">在线支付总额（含会员立减优惠）</div>
+            <div class="hb-price-big" id="hb-bar-total">¥{{ pricing.total }}</div>
+          </div>
+          <button type="submit" id="hotel-book-submit" class="hb-cta-btn">最后一步：立即预订</button>
+        </div>
+      </main>
+
+      <aside class="hb-summary">
+        <div class="hb-card">
+          <div class="hb-hotel-mini">
+            <img src="{{ hotel.image }}" alt="{{ hotel.name }}">
+            <div>
+              <h3>{{ hotel.name }}</h3>
+              <div>
+                <span class="hb-score-tag">{{ hotel.score }}分</span>
+                <span style="font-size:12px;color:#5c6b7e;margin-left:4px;">{{ hotel.score_label }} · {{ hotel.review_count }}条点评</span>
+              </div>
+              <div style="font-size:12px;color:#66758c;margin-top:4px;">{{ hotel.address }}</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <div style="font-size:15px;font-weight:600;color:#0f294d;">{{ room.name }}</div>
+            <div style="font-size:12px;color:#5c6b7e;margin-top:4px;">
+              {{ room.bed_type }} · {{ room.area }} · {{ room.window_info }} · {{ room.breakfast }}
+            </div>
+            <div class="hb-free-cancel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span>入住当天18:00前免费取消</span>
+            </div>
+          </div>
+
+          <div class="hb-stay-editor">
+            <div class="hb-stay-row">
+              <label for="hb-checkin">入住日期</label>
+              <input id="hb-checkin" name="checkin" type="date" class="hb-input" style="width:165px;padding:5px 8px;" min="2026-11-04" value="{{ stay.checkin }}">
+            </div>
+            <div class="hb-stay-row">
+              <label for="hb-checkout">退房日期</label>
+              <input id="hb-checkout" name="checkout" type="date" class="hb-input" style="width:165px;padding:5px 8px;" min="2026-11-05" value="{{ stay.checkout }}">
+            </div>
+            <div class="hb-stay-row">
+              <span>间数 / 晚数</span>
+              <div class="hb-stepper">
+                <button type="button" id="hb-rooms-minus" class="hb-step-btn" aria-label="减少间数">−</button>
+                <strong id="hb-rooms-display">{{ stay.rooms }}间</strong>
+                <input type="hidden" id="hb-rooms-val" name="rooms" value="{{ stay.rooms }}">
+                <button type="button" id="hb-rooms-plus" class="hb-step-btn" aria-label="增加间数">+</button>
+                <span style="color:#66758c;">· <strong id="hb-nights-display">{{ stay.nights }}晚</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <h3 style="margin:0 0 8px;font-size:14px;color:#0f294d;">价格详情</h3>
+            <div class="hb-price-row">
+              <span>房费小计（¥{{ pricing.unit_price }}/间/晚）</span>
+              <span id="hb-subtotal-display">¥{{ pricing.subtotal }}</span>
+            </div>
+            <div class="hb-price-row">
+              <span>黄金贵宾立减优惠</span>
+              <span id="hb-coupon-display" style="color:#068953;font-weight:600;">{% if pricing.coupon > 0 %}-¥{{ pricing.coupon }}{% else %}¥0{% endif %}</span>
+            </div>
+            <div class="hb-price-total">
+              <strong>在线支付总额</strong>
+              <span class="hb-price-big" id="hb-total-display">¥{{ pricing.total }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hb-card" style="font-size:12px;color:#5c6b7e;line-height:1.7;">
+          <h3 style="margin:0 0 6px;font-size:14px;color:#0f294d;">取消政策与订房必读</h3>
+          <p style="margin:0 0 6px;">1. {{ room.cancel_policy or '入住当天18:00前可免费取消，逾期未入住将扣除首晚房费。' }}</p>
+          <p style="margin:0;">2. 办理入住需携带所有入住人有效身份证件，如提前到店或延迟退房请联系酒店前台协商。</p>
+        </div>
+      </aside>
+    </div>
+  </form>
+
+  <script src="/assets/hotel-book.js"></script>
+</body>
+</html>

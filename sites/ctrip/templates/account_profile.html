@@ -1,0 +1,63 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-card">
+  <div class="ct-card-header">
+    <h1>个人信息设置</h1>
+    <button type="button" id="profile-edit-toggle" class="ct-btn ct-btn-primary ct-btn-sm">编辑</button>
+  </div>
+
+  {% if notice_msg %}<div class="ct-alert-success" style="margin-bottom:14px;">{{ notice_msg }}</div>{% endif %}
+  {% if error_msg %}<div class="ct-alert-error" style="margin-bottom:14px;">{{ error_msg }}</div>{% endif %}
+
+  <div id="profile-view-panel" class="ct-profile-grid">
+    <div class="ct-profile-label">会员头像</div>
+    <div class="ct-profile-val"><img src="{{ profile.avatar }}" alt="" style="width:52px;height:52px;border-radius:50%;object-fit:cover;border:1px solid #dce5f0;"></div>
+    <div class="ct-profile-label">会员等级</div>
+    <div class="ct-profile-val"><span class="ct-vip-pill">{{ profile.member_level }}</span></div>
+    <div class="ct-profile-label">昵称</div>
+    <div class="ct-profile-val" id="profile-nickname-val">{{ profile.nickname }}</div>
+    <div class="ct-profile-label">姓名</div>
+    <div class="ct-profile-val" id="profile-realname-val">{{ profile.real_name }}</div>
+    <div class="ct-profile-label">性别</div>
+    <div class="ct-profile-val" id="profile-gender-val">{{ profile.gender }}</div>
+    <div class="ct-profile-label">生日</div>
+    <div class="ct-profile-val" id="profile-birthday-val">{{ profile.birthday }}</div>
+    <div class="ct-profile-label">绑定手机</div>
+    <div class="ct-profile-val" id="profile-phone-val">{{ profile.masked_phone }}</div>
+    <div class="ct-profile-label">电子邮箱</div>
+    <div class="ct-profile-val" id="profile-email-val">{{ profile.email }}</div>
+  </div>
+
+  <form id="profile-edit-form" method="post" action="/my/profile" hidden>
+    <div class="ct-profile-grid" style="margin-bottom:18px;">
+      <label class="ct-profile-label" for="input-nickname">昵称 *</label>
+      <div><input id="input-nickname" name="nickname" class="ct-input" style="width:280px;" required value="{{ profile.nickname }}"></div>
+
+      <label class="ct-profile-label" for="input-realname">姓名 *</label>
+      <div><input id="input-realname" name="real_name" class="ct-input" style="width:280px;" required value="{{ profile.real_name }}"></div>
+
+      <label class="ct-profile-label" for="input-gender">性别</label>
+      <div>
+        <select id="input-gender" name="gender" class="ct-select" style="width:140px;">
+          <option value="女" {% if profile.gender == '女' %}selected{% endif %}>女</option>
+          <option value="男" {% if profile.gender == '男' %}selected{% endif %}>男</option>
+          <option value="保密" {% if profile.gender == '保密' %}selected{% endif %}>保密</option>
+        </select>
+      </div>
+
+      <label class="ct-profile-label" for="input-birthday">生日</label>
+      <div><input id="input-birthday" name="birthday" type="date" class="ct-input" style="width:200px;" value="{{ profile.birthday }}"></div>
+
+      <label class="ct-profile-label" for="input-phone">绑定手机</label>
+      <div><input id="input-phone" name="phone" type="tel" pattern="1[0-9]{10}" class="ct-input" style="width:280px;" value="{{ profile.phone }}"></div>
+
+      <label class="ct-profile-label" for="input-email">电子邮箱</label>
+      <div><input id="input-email" name="email" type="email" class="ct-input" style="width:280px;" value="{{ profile.email }}"></div>
+    </div>
+    <div style="display:flex;gap:10px;padding-left:136px;">
+      <button type="submit" id="profile-save-btn" class="ct-btn ct-btn-primary">保存修改</button>
+      <button type="button" id="profile-edit-cancel" class="ct-btn">取消</button>
+    </div>
+  </form>
+</section>
+{% endblock %}

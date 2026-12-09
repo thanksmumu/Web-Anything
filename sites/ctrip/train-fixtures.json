@@ -1,0 +1,532 @@
+[
+  {
+    "service": "G532",
+    "departure": "06:31",
+    "arrival": "12:18",
+    "duration": 347,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G548",
+    "departure": "06:32",
+    "arrival": "12:39",
+    "duration": 367,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G2",
+    "departure": "06:43",
+    "arrival": "11:32",
+    "duration": 289,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G4",
+    "departure": "07:00",
+    "arrival": "11:37",
+    "duration": 277,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G550",
+    "departure": "07:22",
+    "arrival": "13:21",
+    "duration": 359,
+    "price": 701,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G566",
+    "departure": "07:27",
+    "arrival": "13:36",
+    "duration": 369,
+    "price": 738,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G598",
+    "departure": "07:38",
+    "arrival": "13:32",
+    "duration": 354,
+    "price": 775,
+    "available": false,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G8",
+    "departure": "08:00",
+    "arrival": "12:26",
+    "duration": 266,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G600",
+    "departure": "08:05",
+    "arrival": "14:04",
+    "duration": 359,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G634",
+    "departure": "08:15",
+    "arrival": "14:13",
+    "duration": 358,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G10",
+    "departure": "09:00",
+    "arrival": "13:26",
+    "duration": 266,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G668",
+    "departure": "09:26",
+    "arrival": "15:21",
+    "duration": 355,
+    "price": 701,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G670",
+    "departure": "09:43",
+    "arrival": "15:51",
+    "duration": 368,
+    "price": 738,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G12",
+    "departure": "10:00",
+    "arrival": "14:24",
+    "duration": 264,
+    "price": 775,
+    "available": false,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G694",
+    "departure": "10:43",
+    "arrival": "16:42",
+    "duration": 359,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G14",
+    "departure": "11:00",
+    "arrival": "15:31",
+    "duration": 271,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G736",
+    "departure": "11:05",
+    "arrival": "18:07",
+    "duration": 422,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G734",
+    "departure": "11:15",
+    "arrival": "17:20",
+    "duration": 365,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G16",
+    "departure": "11:53",
+    "arrival": "16:34",
+    "duration": 281,
+    "price": 701,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "1462",
+    "departure": "12:15",
+    "arrival": "10:00 +1",
+    "duration": 1305,
+    "price": 738,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京丰台"
+  },
+  {
+    "service": "1462",
+    "departure": "12:15",
+    "arrival": "10:46 +1",
+    "duration": 1351,
+    "price": 775,
+    "available": false,
+    "origin_station": "上海",
+    "destination_station": "北京"
+  },
+  {
+    "service": "G738",
+    "departure": "12:20",
+    "arrival": "18:47",
+    "duration": 387,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G742",
+    "departure": "12:32",
+    "arrival": "18:32",
+    "duration": 360,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G18",
+    "departure": "12:55",
+    "arrival": "17:37",
+    "duration": 282,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G748",
+    "departure": "13:26",
+    "arrival": "18:59",
+    "duration": 333,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G750",
+    "departure": "13:33",
+    "arrival": "19:50",
+    "duration": 377,
+    "price": 701,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G20",
+    "departure": "14:00",
+    "arrival": "18:36",
+    "duration": 276,
+    "price": 738,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G752",
+    "departure": "14:18",
+    "arrival": "20:13",
+    "duration": 355,
+    "price": 775,
+    "available": false,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G796",
+    "departure": "14:40",
+    "arrival": "20:47",
+    "duration": 367,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G22",
+    "departure": "15:00",
+    "arrival": "19:33",
+    "duration": 273,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G44",
+    "departure": "15:04",
+    "arrival": "19:37",
+    "duration": 273,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G804",
+    "departure": "15:10",
+    "arrival": "20:39",
+    "duration": 329,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G798",
+    "departure": "15:21",
+    "arrival": "21:10",
+    "duration": 349,
+    "price": 701,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G800",
+    "departure": "15:25",
+    "arrival": "21:42",
+    "duration": 377,
+    "price": 738,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G2590",
+    "departure": "15:47",
+    "arrival": "23:11",
+    "duration": 444,
+    "price": 775,
+    "available": false,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G24",
+    "departure": "16:00",
+    "arrival": "20:35",
+    "duration": 275,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G802",
+    "departure": "16:04",
+    "arrival": "22:00",
+    "duration": 356,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "T110",
+    "departure": "16:30",
+    "arrival": "08:33 +1",
+    "duration": 963,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京"
+  },
+  {
+    "service": "G806",
+    "departure": "16:37",
+    "arrival": "22:22",
+    "duration": 345,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G26",
+    "departure": "17:00",
+    "arrival": "21:32",
+    "duration": 272,
+    "price": 701,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G726",
+    "departure": "17:16",
+    "arrival": "23:02",
+    "duration": 346,
+    "price": 738,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G808",
+    "departure": "17:25",
+    "arrival": "23:16",
+    "duration": 351,
+    "price": 775,
+    "available": false,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G810",
+    "departure": "17:46",
+    "arrival": "23:42",
+    "duration": 356,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G28",
+    "departure": "17:55",
+    "arrival": "22:37",
+    "duration": 282,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "G28",
+    "departure": "17:55",
+    "arrival": "23:01",
+    "duration": 306,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京"
+  },
+  {
+    "service": "D18",
+    "departure": "18:42",
+    "arrival": "07:09 +1",
+    "duration": 747,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海松江",
+    "destination_station": "北京"
+  },
+  {
+    "service": "G30",
+    "departure": "18:52",
+    "arrival": "23:21",
+    "duration": 269,
+    "price": 701,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "D8",
+    "departure": "19:08",
+    "arrival": "06:58 +1",
+    "duration": 710,
+    "price": 738,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京丰台"
+  },
+  {
+    "service": "D8",
+    "departure": "19:08",
+    "arrival": "07:17 +1",
+    "duration": 729,
+    "price": 775,
+    "available": false,
+    "origin_station": "上海",
+    "destination_station": "北京"
+  },
+  {
+    "service": "Z282",
+    "departure": "19:17",
+    "arrival": "09:52 +1",
+    "duration": 875,
+    "price": 553,
+    "available": true,
+    "origin_station": "上海松江",
+    "destination_station": "北京丰台"
+  },
+  {
+    "service": "G32",
+    "departure": "19:25",
+    "arrival": "23:49",
+    "duration": 264,
+    "price": 590,
+    "available": true,
+    "origin_station": "上海虹桥",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "D10",
+    "departure": "21:05",
+    "arrival": "09:24 +1",
+    "duration": 739,
+    "price": 627,
+    "available": true,
+    "origin_station": "上海南",
+    "destination_station": "北京南"
+  },
+  {
+    "service": "D6",
+    "departure": "21:15",
+    "arrival": "09:25 +1",
+    "duration": 730,
+    "price": 664,
+    "available": true,
+    "origin_station": "上海",
+    "destination_station": "北京"
+  }
+]

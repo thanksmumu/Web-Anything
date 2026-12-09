@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "source_captures": [
+    "evidence/browser-worker/authorized-browser-export/routes/vacation-font-repair-b2-1794245129.json",
+    "evidence/browser-worker/authorized-browser-export/routes/ai-missing-assets-repair-b2-1794245129.json"
+  ],
+  "records": [
+    {
+      "url": "https://webresource.c-ctrip.com/NFES/nfes-iconfont/project-group_list_pc-0.3.0/group_list_pc.woff2",
+      "method": "GET",
+      "provenance": "Exact @font-face URL in fresh official stylesheet capture; bounded static asset fetch, no account requests.",
+      "status": 200,
+      "final_url": "https://webresource.c-ctrip.com/NFES/nfes-iconfont/project-group_list_pc-0.3.0/group_list_pc.woff2",
+      "content_type": "font/woff2",
+      "path": "evidence/asset-repair-b2-1794245129/group_list_pc.woff2",
+      "sha256": "fa60c47df24c9af83d37b8770ecbda8cedaac9f4b16275717d690f51375637dc",
+      "bytes": 1856,
+      "local_path": "assets/vacations/group_list_pc.woff2"
+    },
+    {
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/serverStatic/crn_font_trip_super_map2024.ttf",
+      "method": "GET",
+      "provenance": "Exact @font-face URL in fresh official stylesheet capture; bounded static asset fetch, no account requests.",
+      "status": 200,
+      "final_url": "https://ak-s-cw.tripcdn.com/ares/NFES/100058684/1793943739114/_next/serverStatic/crn_font_trip_super_map2024.ttf",
+      "content_type": "font/ttf",
+      "path": "evidence/asset-repair-b2-1794245129/crn_font_trip_super_map2024.ttf",
+      "sha256": "bdf1d912c86c14827d3c8dbac34093653c971b6ef1fa5bdcb073d7b1b7e990e3",
+      "bytes": 37100,
+      "local_path": "assets/ai-planner/crn_font_trip_super_map2024.ttf"
+    },
+    {
+      "bytes": 13500,
+      "contentType": "image/webp",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/ai-missing-assets-repair-b2-1794245129/1d0ea5025439075b18c1c338.webp",
+      "sha256": "6d25ac3d7d4f83d8e9902d17e23101f427ba64d01288c75bf1c672c647d59fcf",
+      "url": "https://static.tripcdn.com/modules/fx/xtaro-atom/noResult.72f914e30dfc25d2721708961cd9586f_W_1920_1080.png_.webp?_fr=wc",
+      "local_path": "assets/ai-planner/noResult.72f914e3.webp"
+    }
+  ],
+  "scope": "Exact official missing-resource repair only; no source imagery or icon substitutes. Prior failed-resource reports remain immutable historical evidence."
+}

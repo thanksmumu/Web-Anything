@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "implemented_not_verified",
+  "scope": "anonymous homepage hotel date strip",
+  "source_route": "https://www.ctrip.com/",
+  "candidate_route": "/",
+  "source_observation": {
+    "viewport": [1920, 992],
+    "destination_value": "上海",
+    "checkin": "11月26日(今天)",
+    "checkout": "11月27日(明天)",
+    "evidence": "evidence/browser-worker/979d1fe71538c5c2e1d2cb79/hotel-beijing-after.png",
+    "evidence_sha256": "8d0974eff9e6011978ac8005108bad16ce70c311f4f4347fbce9e734146b0127"
+  },
+  "repair": "The shared hotel date controller now uses the current source-observed anonymous homepage fixture (2026-11-26) only for capture=home; hotel result/detail routes retain their existing deterministic 2026-11-05 fixture.",
+  "candidate_control": "#hotel-checkin",
+  "expected_state": "11月26日(今天) and 11月27日(明天)",
+  "limitations": [
+    "Source destination autocomplete was not persisted because the live anonymous worker did not expose a settled suggestion after typing 上海.",
+    "No booking, guest, order, account, or upstream mutation was performed."
+  ]
+}

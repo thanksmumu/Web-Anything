@@ -1,0 +1,89 @@
+{% extends 'help-notice-shell.html' %}
+{% block help_content %}
+<section class="wrapper clearfix">
+  <address class="crumb">
+    <a href="/help" id="help-detail-home">帮助中心</a>
+    &nbsp;&gt;&nbsp;
+    <a href="/help?menuId={{ faq.menu_id }}">{{ faq.category }}</a>
+    &nbsp;&gt;&nbsp;
+    <a href="/help/search?category={{ faq.category|urlencode }}">{{ faq.sub_topic }}</a>
+    &nbsp;&gt;&nbsp;
+    <span>问题详情</span>
+  </address>
+
+  <div class="help-detail-wrap">
+    <article class="help-detail-card">
+      <div class="help-detail-header">
+        <h1>{{ faq.title }}</h1>
+        <div class="help-detail-meta">
+          <span class="help-search-badge">{{ faq.category }}</span>
+          <span>主题：{{ faq.sub_topic }}</span>
+          <span>更新日期：{{ faq.updated_at }}</span>
+        </div>
+      </div>
+
+      <div class="help-detail-body">
+        <p style="font-weight: 600; color: #0f294d; background: #f5f9ff; padding: 12px 14px; border-radius: 6px; border-left: 3px solid #0086f6;">
+          核心要点：{{ faq.summary }}
+        </p>
+        {% for para in paragraphs %}
+        <p>{{ para }}</p>
+        {% endfor %}
+      </div>
+
+      {% if quick_actions %}
+      <div class="help-detail-actions">
+        {% for act in quick_actions %}
+        <a class="cs-quick-btn {% if not loop.first %}secondary{% endif %}" href="{{ act.href }}">{{ act.label }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="help-feedback-bar">
+        <span>以上内容是否对您有帮助？</span>
+        <button type="button" class="help-fb-btn {% if voted == 'yes' %}is-voted{% endif %}" id="help-fb-yes" data-faq-id="{{ faq.id }}" data-helpful="true">
+          有帮助 (<span id="help-fb-yes-count">{{ faq.helpful_yes }}</span>)
+        </button>
+        <button type="button" class="help-fb-btn {% if voted == 'no' %}is-voted{% endif %}" id="help-fb-no" data-faq-id="{{ faq.id }}" data-helpful="false">
+          无帮助 (<span id="help-fb-no-count">{{ faq.helpful_no }}</span>)
+        </button>
+        <span class="help-fb-status" id="help-fb-status">
+          {% if voted == 'yes' %}感谢您的肯定！很高兴为您解决了问题。{% elif voted == 'no' %}感谢反馈！如需协助请联系客服中心或致电 95010。{% endif %}
+        </span>
+      </div>
+
+      <div class="help-hotline-box">
+        <div>
+          仍有疑问？携程7×24小时客服热线：<strong>95010 / 400-830-6666</strong>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <a class="cs-quick-btn secondary" href="/help">返回帮助中心</a>
+          <a class="cs-quick-btn" href="/customer-service">前往客服中心</a>
+        </div>
+      </div>
+    </article>
+
+    <aside class="help-detail-side">
+      <div class="help-side-box">
+        <h3>相关推荐问题</h3>
+        <ul class="help-related-list">
+          {% for rel in related_faqs %}
+          <li><a href="/help/question/{{ rel.id }}">{{ rel.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="help-side-box">
+        <h3>常用自助通道</h3>
+        <ul class="help-related-list">
+          <li><a href="/orders">查询与管理我的订单</a></li>
+          <li><a href="/help/tutorial?leId=7">新手上路：预订与退改指南</a></li>
+          <li><a href="/help/search?key=%E9%80%80%E7%A5%A8">热门搜索：退票与退款</a></li>
+          <li><a href="/help/search?key=%E5%8F%91%E7%A5%A8">热门搜索：发票与报销凭证</a></li>
+          <li><a href="/customer-service">13大业务在线客服入口</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

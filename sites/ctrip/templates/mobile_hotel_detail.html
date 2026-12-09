@@ -1,0 +1,207 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<header class="m-topbar">
+  <a href="/m/hotels?city={{ hotel.city|urlencode }}" class="m-back-btn" aria-label="返回酒店列表">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+  </a>
+  <div class="m-topbar__title m-ellipsis">{{ hotel.name }}</div>
+  <button type="button"
+          class="m-topbar__action {% if is_favorited %}is-fav{% endif %}"
+          id="m-hotel-fav-btn"
+          data-fav-toggle="1"
+          data-item-type="hotel"
+          data-item-id="{{ hotel.id }}"
+          data-item-title="{{ hotel.name }}"
+          data-item-city="{{ hotel.city }}"
+          data-item-price="{{ hotel.price }}"
+          data-item-score="{{ hotel.score }}"
+          data-item-image="{{ hotel.image }}"
+          data-item-url="/hotels/{{ hotel.id }}"
+          style="display:inline-flex;align-items:center;gap:3px;">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if is_favorited %}#FF4D1A{% else %}none{% endif %}" stroke="{% if is_favorited %}#FF4D1A{% else %}#0086F6{% endif %}" stroke-width="2" aria-hidden="true">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.3l7.8-7.8 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path>
+    </svg>
+    <span data-fav-label="1">{{ '已收藏' if is_favorited else '收藏' }}</span>
+  </button>
+</header>
+
+{% if error_msg %}
+<div class="m-alert" role="alert">{{ error_msg }}</div>
+{% endif %}
+
+<!-- Hotel Gallery Strip -->
+<div style="position:relative;height:196px;background:#0F294D;overflow:hidden;">
+  <img src="{{ hotel.image }}" alt="{{ hotel.name }}" style="width:100%;height:100%;object-fit:cover;">
+  {% if hotel.badge %}
+  <span style="position:absolute;left:12px;bottom:14px;padding:3px 9px;border-radius:99px;background:rgba(15,41,77,0.75);color:#FFFFFF;font-size:11px;font-weight:700;">{{ hotel.badge }}</span>
+  {% endif %}
+</div>
+
+<section class="m-sec" style="margin-top:-10px;position:relative;z-index:5;">
+  <div class="m-card" style="padding:12px;">
+    <h1 style="margin:0;font-size:17px;font-weight:800;color:#0F294D;">{{ hotel.name }}</h1>
+    <div class="m-score-row" style="margin-top:6px;">
+      <span class="m-score-chip">{{ hotel.score }}</span>
+      <span class="m-score-label">{{ hotel.score_label }}</span>
+      <span class="m-score-meta">{{ hotel.review_count }}条住客点评 · {{ hotel.star }}钻</span>
+    </div>
+    <div style="font-size:12px;color:#455873;margin-top:6px;">{{ hotel.address }}</div>
+    <p style="font-size:12px;color:#66758C;margin:6px 0 8px;">{{ hotel.description }}</p>
+    <div class="m-tag-row">
+      {% for f in hotel.facility_list[:5] %}
+      <span class="m-tag">{{ f }}</span>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Stay Date Card -->
+<section class="m-sec">
+  <form class="m-card" method="get" action="/m/hotels/{{ hotel.id }}" style="padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+    <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
+      <input type="date" name="checkin" value="{{ checkin }}" min="2026-11-04" aria-label="入住日期" style="border:1px solid #E2E8F0;border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;width:116px;">
+      <span style="font-size:11px;color:#8592A6;">至</span>
+      <input type="date" name="checkout" value="{{ checkout }}" min="2026-11-05" aria-label="离店日期" style="border:1px solid #E2E8F0;border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;width:116px;">
+    </div>
+    <button type="submit" class="m-btn m-btn--ghost m-btn--sm">{{ nights }}晚</button>
+  </form>
+</section>
+
+<!-- Available Rooms + Live Room Filter Engine -->
+<section class="m-sec">
+  <div class="m-sec-title">
+    <h2>可订房型（<span id="m-room-vis-cnt">{{ rooms|length }}</span>/{{ rooms|length }}）</h2>
+    <span class="m-sec-title__more">满¥300立减¥30</span>
+  </div>
+
+  <div class="m-hscroll" style="gap:6px;margin-bottom:10px;">
+    <button type="button" class="m-chip-flat m-chip-flat--compact is-active" data-m-room-filter="all">全部房型</button>
+    <button type="button" class="m-chip-flat m-chip-flat--compact" data-m-room-filter="breakfast">含早餐</button>
+    <button type="button" class="m-chip-flat m-chip-flat--compact" data-m-room-filter="free_cancel">免费取消</button>
+    <button type="button" class="m-chip-flat m-chip-flat--compact" data-m-room-filter="king">大床房</button>
+    <button type="button" class="m-chip-flat m-chip-flat--compact" data-m-room-filter="twin">双床房</button>
+  </div>
+
+  <div id="m-room-empty" class="m-card m-hide" style="padding:18px 12px;text-align:center;margin-bottom:10px;">
+    <div style="font-size:13px;font-weight:700;color:#455873;margin-bottom:8px;">当前条件下暂无匹配房型</div>
+    <button type="button" class="m-btn m-btn--sm" id="m-room-filter-reset">查看全部房型</button>
+  </div>
+
+  {% for room in rooms %}
+  <article class="m-list-card"
+           style="align-items:center;"
+           data-m-room-card="1"
+           data-has-breakfast="{{ '1' if room.has_breakfast else '0' }}"
+           data-free-cancel="{{ '1' if room.free_cancel else '0' }}"
+           data-bed-text="{{ room.name }} {{ room.bed_type }}">
+    <div class="m-list-card__thumb"
+         style="width:86px;height:94px;cursor:pointer;"
+         data-m-room-detail="1"
+         data-room-name="{{ room.name }}"
+         data-room-bed="{{ room.bed_type }}"
+         data-room-area="{{ room.area }}"
+         data-room-window="{{ room.window_info }}"
+         data-room-breakfast="{{ room.breakfast }}"
+         data-room-cancel="{{ room.cancel_policy or ('入住当天18:00前免费取消' if room.free_cancel else '预订确认后不可取消') }}"
+         data-room-price="{{ room.price }}"
+         data-room-orig="{{ room.original_price }}"
+         data-room-img="{{ room.image or hotel.image }}"
+         data-room-id="{{ room.id }}">
+      <img src="{{ room.image or hotel.image }}" alt="{{ room.name }}">
+    </div>
+    <div class="m-list-card__body">
+      <div class="m-list-card__title"
+           style="font-size:14px;cursor:pointer;"
+           data-m-room-detail="1"
+           data-room-name="{{ room.name }}"
+           data-room-bed="{{ room.bed_type }}"
+           data-room-area="{{ room.area }}"
+           data-room-window="{{ room.window_info }}"
+           data-room-breakfast="{{ room.breakfast }}"
+           data-room-cancel="{{ room.cancel_policy or ('入住当天18:00前免费取消' if room.free_cancel else '预订确认后不可取消') }}"
+           data-room-price="{{ room.price }}"
+           data-room-orig="{{ room.original_price }}"
+           data-room-img="{{ room.image or hotel.image }}"
+           data-room-id="{{ room.id }}">
+        {{ room.name }} <span style="font-size:11px;color:#0086F6;font-weight:600;">详情 ›</span>
+      </div>
+      <div style="font-size:11px;color:#455873;">{{ room.bed_type }} · {{ room.area }} · {{ room.window_info }}</div>
+      <div class="m-tag-row">
+        <span class="m-tag {% if room.has_breakfast %}m-tag--mint{% endif %}">{{ room.breakfast }}</span>
+        {% if room.free_cancel %}<span class="m-tag m-tag--mint">免费取消</span>{% endif %}
+        {% if room.promo_tag %}<span class="m-tag m-tag--warm">{{ room.promo_tag }}</span>{% endif %}
+      </div>
+      <div class="m-price-foot">
+        <div>
+          <span class="m-price-orig">¥{{ room.original_price }}</span>
+          <span class="m-price-val">¥{{ room.price }}<small>/晚</small></span>
+        </div>
+        <button type="button"
+                class="m-btn m-btn--sm"
+                id="m-room-book-{{ room.id }}"
+                data-book-trigger="1"
+                data-book-mode="hotel"
+                data-book-action="/m/hotels/create-order"
+                data-book-title="{{ hotel.name }}"
+                data-book-sub="{{ room.name }} · {{ checkin }} 至 {{ checkout }}（{{ nights }}晚）"
+                data-book-price="{{ room.price }}"
+                data-book-nights="{{ nights }}"
+                data-book-unit="间"
+                data-book-qty-name="rooms"
+                data-book-qty-label="预订间数"
+                data-book-date="{{ checkin }}"
+                data-book-fields='{"hotel_id":"{{ hotel.id }}","room_id":"{{ room.id }}","checkin":"{{ checkin }}","checkout":"{{ checkout }}"}'>
+          预订
+        </button>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+
+  <!-- Guest Reviews & Policies -->
+  <div class="m-card" style="padding:12px;margin-top:10px;">
+    <div style="font-size:13.5px;font-weight:800;color:#0F294D;margin-bottom:6px;">住客点评与酒店政策</div>
+    <div style="font-size:12px;color:#455873;line-height:1.6;">
+      <div>• 综合评分 <strong>{{ hotel.score }}</strong>（{{ hotel.score_label }}），共 {{ hotel.review_count }} 条真实住客点评。</div>
+      <div>• 入离政策：14:00 后办理入住，12:00 前退房；{{ '支持免费取消，安心预订。' if hotel.free_cancel else '退改规则详见具体房型说明。' }}</div>
+      <div>• 配套设施：{{ hotel.facility_list[:6] | join(' · ') }}</div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block overlays %}
+  <!-- Room Detail Bottom Sheet -->
+  <div class="m-overlay" id="m-room-detail-overlay" role="dialog" aria-modal="true" aria-label="房型详情">
+    <div class="m-sheet">
+      <div class="m-sheet__head">
+        <span class="m-sheet__title m-ellipsis" id="m-rd-title">房型详情</span>
+        <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div class="m-sheet__body">
+        <img id="m-rd-img" src="{{ hotel.image }}" alt="" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F6F8FB;border-radius:10px;padding:10px;font-size:12px;margin-bottom:10px;">
+          <div><span style="color:#8592A6;">床型：</span><strong id="m-rd-bed"></strong></div>
+          <div><span style="color:#8592A6;">面积：</span><strong id="m-rd-area"></strong></div>
+          <div><span style="color:#8592A6;">窗户：</span><strong id="m-rd-window"></strong></div>
+          <div><span style="color:#8592A6;">早餐：</span><strong id="m-rd-breakfast"></strong></div>
+        </div>
+        <div style="font-size:12px;color:#455873;line-height:1.6;">
+          <div><strong>取消政策：</strong><span id="m-rd-cancel"></span></div>
+          <div><strong>入住时段：</strong>{{ checkin }} 至 {{ checkout }}（{{ nights }}晚）</div>
+        </div>
+      </div>
+      <div class="m-sheet__foot">
+        <div>
+          <span class="m-price-orig" id="m-rd-orig"></span>
+          <span class="m-price-val" id="m-rd-price" style="font-size:19px;"></span>
+        </div>
+        <button type="button" class="m-btn m-btn--orange" id="m-rd-book-btn" style="min-width:136px;">立即预订</button>
+      </div>
+    </div>
+  </div>
+  {% include 'mobile_book_sheet.html' %}
+{% endblock %}

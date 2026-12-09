@@ -1,0 +1,332 @@
+@charset "GBK";
+.cui_hd, .cui_nav {
+  width: 1180px; }
+
+.strategy_main {
+  float: left;
+  display: inline;
+  width: 720px; }
+
+.strategy_side {
+  float: right;
+  display: inline;
+  width: 220px; }
+
+.tab_box .tab_box_hd {
+  *position: relative;
+  *zoom: 1;
+  overflow: hidden; }
+  .tab_box .tab_box_hd li {
+    border-radius: 2px 2px 0 0;
+    float: left;
+    margin-right: 3px;
+    display: inline;
+    width: 135px;
+    border: 1px solid #d1d1d1;
+    border-bottom: none;
+    font: 18px/34px "microsoft yahei";
+    height: 36px; }
+  .tab_box .tab_box_hd a {
+    padding-top: 2px;
+    color: #666;
+    display: block;
+    height: 34px;
+    text-align: center;
+    text-decoration: none;
+    background: white; }
+    .tab_box .tab_box_hd a:hover {
+      text-decoration: none;
+      background: #ecf7ff; }
+  .tab_box .tab_box_hd .selected {
+    border-color: #74a2de;
+    border-top-width: 3px;
+    height: 34px;
+    border-bottom: 1px solid white; }
+    .tab_box .tab_box_hd .selected a {
+      padding-top: 0;
+      border-color: #74a2de;
+      color: #06c; }
+      .tab_box .tab_box_hd .selected a:hover {
+        color: #06c;
+        background: white; }
+.tab_box .tab_box_bd {
+  border-top: 1px solid #74a2de;
+  margin-top: -1px; }
+  .tab_box .tab_box_bd .mod {
+    *zoom: 1; }
+    .tab_box .tab_box_bd .mod:after {
+      content: "";
+      display: block;
+      height: 0;
+      overflow: hidden;
+      clear: both; }
+
+.hot_airport .hot_airp_hd {
+  height: 38px;
+  padding: 0 20px;
+  font: 18px/38px "microsoft yahei";
+  background: #f2f2f2; }
+.hot_airport .hot_airp_bd {
+  padding: 20px 0 20px 20px; }
+  .hot_airport .hot_airp_bd .hd {
+    padding-left: 10px;
+    height: 14px;
+    font: bold 14px/1em SimSun;
+    border-left: 4px solid #68b8f3;
+    color: #68b8f3;
+    background: none;
+    margin-bottom: 10px;
+    *padding-top: 1px; }
+
+.airport_list {
+  *zoom: 1;
+  *position: relative;
+  overflow: hidden; }
+  .airport_list .row {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    border-top: 1px dotted #d1d1d1;
+    margin-top: -1px;
+    *zoom: 1;
+    overflow: hidden; }
+  .airport_list li {
+    float: left;
+    display: inline;
+    padding: 2px 0 2px 55px;
+    width: 118px;
+    line-height: 20px;
+    position: relative;
+    _height: 22px;
+    _overflow: hidden; }
+    .airport_list li b {
+      position: absolute;
+      left: 0;
+      width: 55px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: bold;
+      color: #333; }
+    .airport_list li a {
+      display: block;
+      padding: 0 6px;
+      color: #666;
+      width: 88px;
+      height: 20px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      overflow: hidden; }
+      .airport_list li a:hover {
+        text-decoration: none;
+        background: #39f;
+        color: white; }
+
+.d_airport_box {
+  padding: 10px; }
+  .d_airport_box .airport_list .letter {
+    position: absolute;
+    left: 0;
+    top: 12px;
+    color: #999;
+    font: bold 14px/20px Tahoma;
+    text-transform: uppercase; }
+  .d_airport_box .airport_list li {
+    padding-left: 65px;
+    width: 102px; }
+    .d_airport_box .airport_list li b {
+      padding-left: 10px; }
+
+.i_hot {
+  margin-top: 40px; }
+
+.procedures {
+  display: block;
+  position: relative;
+  height: 39px;
+  margin-bottom: 10px;
+  padding: 15px 0 14px 65px;
+  border: 1px solid #cdcdcd;
+  border-top: 4px solid #0078e7;
+  color: #999;
+  font-family: Tahoma;
+  background: #f1f1f1 url("/assets/airport-guides/12e48a7a3c0f0f2616b777f7.png") no-repeat 180px 15px; }
+  .procedures b {
+    position: absolute;
+    left: 13px;
+    top: 15px;
+    width: 39px;
+    height: 39px;
+    background: url("/assets/airport-guides/12e48a7a3c0f0f2616b777f7.png") -48px top; }
+  .procedures strong {
+    font: normal 24px/1em "microsoft yahei";
+    color: #0078e7; }
+  .procedures:hover {
+    color: #b6c1cf;
+    text-decoration: none;
+    border-color: #0078e7;
+    background-color: #0078e7;
+    background-position: 180px -43px; }
+    .procedures:hover b {
+      background-position: -48px -59px; }
+    .procedures:hover strong {
+      color: white;
+      text-shadow: 1px 1px 0 #123bd5; }
+
+.weather_box {
+  background: #edf7ff;
+  padding: 10px; }
+  .weather_box .weather_hd {
+    height: 20px;
+    line-height: 20px;
+    overflow: hidden; }
+    .weather_box .weather_hd .t {
+      float: left;
+      font-weight: bold;
+      font-size: 14px; }
+    .weather_box .weather_hd .more {
+      color: #06c;
+      float: right;
+      font-family: SimSun; }
+  .weather_box .weather_bd {
+    line-height: 2em;
+    text-align: center;
+    padding: 10px 0; }
+    .weather_box .weather_bd .week {
+      margin-left: 15px; }
+    .weather_box .weather_bd .city, .weather_box .weather_bd .temperature {
+      color: #333333;
+      font: 24px/1.5em "microsoft yahei"; }
+  .weather_box .today_signal .signal_img {
+    padding: 5px 0; }
+    .weather_box .today_signal .signal_img img {
+      margin: 0 5px;
+      vertical-align: middle; }
+  .weather_box .today_signal .signal_txt {
+    font-size: 1.2em; }
+    .weather_box .today_signal .signal_txt span {
+      display: block; }
+  .weather_box .future_signal {
+    line-height: 2em;
+    *zoom: 1;
+    overflow: hidden; }
+    .weather_box .future_signal .item {
+      float: left;
+      display: inline;
+      width: 100px;
+      margin-left: -1px;
+      border-top: 1px solid #d0e2f4;
+      border-left: 1px solid #d0e2f4;
+      text-align: center; }
+    .weather_box .future_signal .hd {
+      margin-top: 10px;
+      height: 20px;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 20px;
+      background: none; }
+    .weather_box .future_signal .bd {
+      padding: 0;
+      font-family: SimSun; }
+      .weather_box .future_signal .bd .temperature {
+        font-family: Arial; }
+    .weather_box .future_signal .signal_img {
+      padding: 3px 0 4px; }
+      .weather_box .future_signal .signal_img img {
+        vertical-align: middle; }
+      .weather_box .future_signal .signal_img .to {
+        margin: 0 5px; }
+
+.all_airport {
+  margin-top: 20px; }
+  .all_airport .i_airport_box {
+    padding: 20px 0 20px 20px; }
+
+.takeoff_land {
+  background: #f2f2f2;
+  margin: 10px 0; }
+  .takeoff_land .hd {
+    font-weight: bold;
+    height: 30px;
+    line-height: 30px;
+    padding: 10px 14px 0;
+    background: none; }
+  .takeoff_land .bd {
+    padding: 14px 14px 0; }
+    .takeoff_land .bd .row {
+      margin: 6px 0 10px; }
+    .takeoff_land .bd .input_txt {
+      width: 172px;
+      padding: 0 8px;
+      height: 20px;
+      line-height: 20px;
+      border: 1px solid #bababa;
+      color: #999; }
+    .takeoff_land .bd .tool {
+      padding: 20px 0;
+      text-align: center; }
+    .takeoff_land .bd .btn {
+      height: 23px;
+      padding: 0 15px;
+      *overflow: visible;
+      line-height: normal;
+      _padding-top: 2px;
+      border: 1px solid #b1c5e0;
+      background: #e0edfe;
+      color: #3966c8;
+      box-shadow: 0 1px 0 0 #c0cfdd;
+      border-radius: 3px;
+      cursor: pointer; }
+
+.w_box {
+  width: 950px;
+  overflow: hidden; }
+
+/* crumbs */
+.crumbs {
+  margin: 10px 0;
+  font: 1em/22px SimSun;
+  color: #999; }
+  .crumbs a {
+    color: #999; }
+  .crumbs h1 {
+    display: inline;
+    font-size: 1em;
+    font-weight: normal;
+    color: #666; }
+
+/* 乘机流程 */
+.strategy_title {
+  height: 38px;
+  line-height: 38px;
+  padding: 0 20px;
+  color: #666;
+  background: #F2F2F2; }
+  .strategy_title .t {
+    display: inline;
+    margin-right: 10px;
+    color: #333;
+    font: 18px/38px "microsoft yahei"; }
+
+.process_box .process_hd {
+  height: 30px;
+  font: 16px/30px "microsoft yahei";
+  color: #666;
+  padding-left: 42px;
+  margin-top: 30px;
+  background: url("/assets/airport-guides/12e48a7a3c0f0f2616b777f7.png") no-repeat -58px -118px;
+  overflow: hidden; }
+  .process_box .process_hd .t {
+    float: left;
+    margin-right: 8px;
+    font: 26px/30px "microsoft yahei";
+    color: #2577e3; }
+  .process_box .process_hd .note {
+    display: inline-block;
+    padding-top: 7px;
+    *padding-top: 5px; }
+.process_box .process_bd {
+  padding-bottom: 30px; }
+  .process_box .process_bd img {
+    vertical-align: middle; }
+.process_box .row {
+  margin-top: 25px; }

@@ -1,0 +1,783 @@
+{
+  "schema_version": 1,
+  "source_captures": [
+    "finance-entry-b3-1794255287",
+    "finance-slide1-b3-1794255287",
+    "finance-credit-b3-1794255287",
+    "finance-card-b3-1794255287"
+  ],
+  "records": [
+    {
+      "bytes": 46496,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/0ca17f81fea1f5cd8c2f728d.css",
+      "sha256": "f45c6b7aa71dd166f83b92e7ce62899be526e5c7d9ddb6d710095a6e147f5fa3",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/21503c2344b98781.css",
+      "local_path": "assets/finance/0ca17f81fea1f5cd8c2f728d.css"
+    },
+    {
+      "bytes": 19700,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/ade266dbd44cdb9f5a15f2c0.css",
+      "sha256": "86057e3e8a05777b5a1605b5aea04b16f9bf7f2615fcad7d58629a69b697385a",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/96db3fd1652abb0b.css",
+      "local_path": "assets/finance/ade266dbd44cdb9f5a15f2c0.css"
+    },
+    {
+      "bytes": 32707,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/ed271fc5f67dc010e59d160b.css",
+      "sha256": "a1d3857a65259163f6aa2f92e4812b42d058b8041f675d62f12248c6fccbf1b2",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/a872651c67f6e45f.css",
+      "local_path": "assets/finance/ed271fc5f67dc010e59d160b.css"
+    },
+    {
+      "bytes": 1176,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/fb0aa3faaddd5454f6e13afb.css",
+      "sha256": "058526dea86e8c8f8ba221b805e085e1620770a27ef8ba50b339b358bff7d3e6",
+      "url": "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/pages/_app.css",
+      "local_path": "assets/finance/fb0aa3faaddd5454f6e13afb.css"
+    },
+    {
+      "bytes": 7940,
+      "contentType": "font/ttf",
+      "kind": "font",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/74d9285a3680adbe0b83bb50.ttf",
+      "sha256": "9784f279521a10c59a147a11266c30490b3c90e8c05ed168f9bcbd7a8ff14740",
+      "url": "https://ak-s-cw.tripcdn.com/modules/consumerFinance/finance_lib/CtripNumber_bold1@1.0.0.3f675b24a976c896585eb3d9d5039ac8.ttf",
+      "local_path": "assets/finance/74d9285a3680adbe0b83bb50.ttf"
+    },
+    {
+      "bytes": 7876,
+      "contentType": "font/ttf",
+      "kind": "font",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/27cb72641726f3a18e13abbb.ttf",
+      "sha256": "da1e373d600566eee4134742348614f49d52aa76af1d18ade51cf5c7117cd162",
+      "url": "https://ak-s-cw.tripcdn.com/modules/consumerFinance/finance_lib/CtripNumber_regular@1.0.0.e2d74c1bedb765a451ed07d517642c66.ttf",
+      "local_path": "assets/finance/27cb72641726f3a18e13abbb.ttf"
+    },
+    {
+      "bytes": 164,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/0737064a992497f8fc74b586.png",
+      "sha256": "a32eabd88ebac949e1001b678a444c16632773799811bf1c7947bb9c0bbe664a",
+      "url": "https://images3.c-ctrip.com/risk/logo/a.png",
+      "local_path": "assets/finance/0737064a992497f8fc74b586.png"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/308e6265972ca8fece765005.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/batchTrace.do",
+      "local_path": "assets/finance/308e6265972ca8fece765005.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/7931a49a46b4731441f5d104.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616549%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Afalse%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22init_config%22%2C%22action-type%22%3A%22use_init_data%22%7D",
+      "local_path": "assets/finance/7931a49a46b4731441f5d104.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/678c7f68b202ab5a1e503f91.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22tarApp%22%3A%22finance%22%2C%22autoAwakeApp%22%3Afalse%2C%22tarLink%22%3A%22home%22%2C%22awakeTipTime%22%3A-1%2C%22awakeStore%22%3Afalse%2C%22autoAwakeStore%22%3Afalse%2C%22downloadType%22%3A%22apk%22%2C%22downloadTipTime%22%3A3%2C%22downloadBackupUrl%22%3A%22%22%2C%22adrDownloadLink%22%3A%22%22%2C%22iosDownloadLink%22%3A%22%22%2C%22tarMiniApp%22%3A%22wechat_miniprogram%22%2C%22autoAwakeMiniApp%22%3Afalse%2C%22tarMiniAppLink%22%3A%22%22%2C%22awakeCode%22%3A%22%22%2C%22busiCode%22%3A%22%22%2C%22adSrc%22%3A%22%22%2C%22restoreNo%22%3A%222undefined1794259615347%22%2C%22sourceChannel%22%3A%22%22%2C%22adRec%22%3A%22%22%2C%22namespace%22%3A%22%22%2C%22shuntCode%22%3A%22%22%2C%22eventNo%22%3A%22%22%2C%22pver%22%3A%22%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22awake_app%22%2C%22action-type%22%3A%22init_fetch_ad_src_config_no_ad%22%7D",
+      "local_path": "assets/finance/678c7f68b202ab5a1e503f91.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/8b5cb30c19d106653879d161.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22tarApp%22%3A%22finance%22%2C%22autoAwakeApp%22%3Afalse%2C%22tarLink%22%3A%22home%22%2C%22awakeTipTime%22%3A-1%2C%22awakeStore%22%3Afalse%2C%22autoAwakeStore%22%3Afalse%2C%22downloadType%22%3A%22apk%22%2C%22downloadTipTime%22%3A3%2C%22downloadBackupUrl%22%3A%22%22%2C%22adrDownloadLink%22%3A%22%22%2C%22iosDownloadLink%22%3A%22%22%2C%22tarMiniApp%22%3A%22wechat_miniprogram%22%2C%22autoAwakeMiniApp%22%3Afalse%2C%22tarMiniAppLink%22%3A%22%22%2C%22awakeCode%22%3A%22%22%2C%22busiCode%22%3A%22%22%2C%22adSrc%22%3A%22%22%2C%22restoreNo%22%3A%222undefined1794259615347%22%2C%22sourceChannel%22%3A%22%22%2C%22adRec%22%3A%22%22%2C%22namespace%22%3A%22%22%2C%22shuntCode%22%3A%22%22%2C%22eventNo%22%3A%22%22%2C%22pver%22%3A%22%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22awake_app%22%2C%22action-type%22%3A%22init_fetch_ad_src_config_start%22%7D",
+      "local_path": "assets/finance/8b5cb30c19d106653879d161.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/166e0a3ad205b65c362977a8.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordFinUserAction.do%22%2C%22pageVersion%22%3A%22recordFinUserAction%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordFinUserAction_start%22%7D",
+      "local_path": "assets/finance/166e0a3ad205b65c362977a8.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/6e2b1ab9b125c15afd3e1961.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordUserAction.do%22%2C%22pageVersion%22%3A%22recordUserAction%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordUserAction_start%22%7D",
+      "local_path": "assets/finance/6e2b1ab9b125c15afd3e1961.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/5edbd66eee7ba76437704ce6.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615468&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22res%22%3A%7B%22isTrusted%22%3Atrue%7D%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22init_config%22%2C%22action-type%22%3A%22record_mart_user_action%22%7D",
+      "local_path": "assets/finance/5edbd66eee7ba76437704ce6.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/d4445ada02aba1986bcab531.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615468&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordUserAction.do%22%2C%22pageVersion%22%3A%22recordUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordUserAction_fail%22%7D",
+      "local_path": "assets/finance/d4445ada02aba1986bcab531.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/200354a33bfe467bfc31f3aa.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615468&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordUserAction.do%22%2C%22pageVersion%22%3A%22recordUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_status_not200%22%7D",
+      "local_path": "assets/finance/200354a33bfe467bfc31f3aa.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/8b25a3786d06da134ab9fa70.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615469&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22res%22%3A%7B%22isTrusted%22%3Atrue%7D%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22init_config%22%2C%22action-type%22%3A%22record_fin_user_action%22%7D",
+      "local_path": "assets/finance/8b25a3786d06da134ab9fa70.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/b86dda1d47f19afc0a125eee.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615469&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordFinUserAction.do%22%2C%22pageVersion%22%3A%22recordFinUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordFinUserAction_fail%22%7D",
+      "local_path": "assets/finance/b86dda1d47f19afc0a125eee.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/4bcfb8ca59e17939c5fdc6c9.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615469&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordFinUserAction.do%22%2C%22pageVersion%22%3A%22recordFinUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_status_not200%22%7D",
+      "local_path": "assets/finance/4bcfb8ca59e17939c5fdc6c9.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/086131618e0ad32fdcac0e64.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615847&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22info%22%3A%5B%7B%22timestamp%22%3A1794259615346%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22cfAwakeSuccess%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615347%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22initAwakeApp%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615348%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22screenshotAlert%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5Bnull%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615348%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22screenshot%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615350%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportFirst%22%3Atrue%2C%22supportH5%22%3Atrue%2C%22supportSPA%22%3Atrue%2C%22alwaysCheck%22%3Atrue%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%2C%7B%22timestamp%22%3A1794259615350%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22success%22%2C%22res%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615351%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onReceiveData%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportSPA%22%3Atrue%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615351%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22event.removeEventListener%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22name%22%3A%22hysdk-reveive-data%22%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615352%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportFirst%22%3Afalse%2C%22supportSPA%22%3Atrue%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%2C%7B%22timestamp%22%3A1794259615352%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22initCalendarNotice%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615360%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportSPA%22%3Atrue%2C%22supportH5%22%3Atrue%2C%22duration%22%3A3000%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%2C%7B%22timestamp%22%3A1794259615360%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22success%22%2C%22res%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615360%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onHide%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615438%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22event.addEventListener%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22name%22%3A%22hysdk-reveive-data%22%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615660%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportSPA%22%3Atrue%2C%22supportH5%22%3Atrue%2C%22supportFirst%22%3Afalse%2C%22duration%22%3A3000%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%5D%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz_batchlog%22%2C%22action-type%22%3A%22api_interceptor%22%7D",
+      "local_path": "assets/finance/086131618e0ad32fdcac0e64.css"
+    },
+    {
+      "bytes": 1779908,
+      "contentType": "font/ttf",
+      "kind": "font",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/4a8ca857583172658fde8b22.ttf",
+      "sha256": "67cf12f331d52be32a644374b11f10ceec30dc8e221e6c0c5e770a5825d9ff68",
+      "url": "https://pages.ctrip.com/CtripFinance/website/CtripType-Medium.ttf",
+      "local_path": "assets/finance/4a8ca857583172658fde8b22.ttf"
+    },
+    {
+      "bytes": 25220,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/ecca2a863ab0d5edad3e9e81.png",
+      "sha256": "4a723bd12e39f023a113c731c0b93616ae615ad3f88aa0d6dbd2188485773e88",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/about_bg_v2.png",
+      "local_path": "assets/finance/ecca2a863ab0d5edad3e9e81.png"
+    },
+    {
+      "bytes": 62771,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/9f1c6bf6e856368ee1d5d5e1.png",
+      "sha256": "1671d512ee9e5c0acfe7b6e4dc5858a7813cb5b203753e160f4eaea84ead41d1",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/bottom_bg.png",
+      "local_path": "assets/finance/9f1c6bf6e856368ee1d5d5e1.png"
+    },
+    {
+      "bytes": 17238,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/afa3d2cc5c69510384a4ef40.png",
+      "sha256": "56e77fd7000f7277705b4f77e684822bd2b1d5822793cd02b4a12d3881da6d21",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/bottom_download2.png",
+      "local_path": "assets/finance/afa3d2cc5c69510384a4ef40.png"
+    },
+    {
+      "bytes": 2714,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/b1ad07587bad99cc17769975.png",
+      "sha256": "f1a863c810780aa54a325fc378ef7ecf0a7af2b16839675009b0f3d41ae36f25",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/bottom_logo.png",
+      "local_path": "assets/finance/b1ad07587bad99cc17769975.png"
+    },
+    {
+      "bytes": 150128,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/72dadc6dfe003c8e768bbeff.png",
+      "sha256": "a5399f0461f9afb6b2adb85e6b89ea665626408a46bd701ffc94cd482d76ffe3",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/download_v251020.png",
+      "local_path": "assets/finance/72dadc6dfe003c8e768bbeff.png"
+    },
+    {
+      "bytes": 81134,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/6c5495dd16edcb60d82da279.jpg",
+      "sha256": "4b2024f6cf672ef0e0c4ffe65ba1af1610ad4994c14fb99d4cfad3567cc40d27",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/home_slide3.jpg",
+      "local_path": "assets/finance/6c5495dd16edcb60d82da279.jpg"
+    },
+    {
+      "bytes": 125576,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/92087090c6b1f424a1ce37ed.jpg",
+      "sha256": "878402cfded830ceba496e42ec393ed61b54d2efc6be666f264f08eba476a8e7",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/home_slide_2_v4.jpg",
+      "local_path": "assets/finance/92087090c6b1f424a1ce37ed.jpg"
+    },
+    {
+      "bytes": 83744,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/e927d9f6da80cc7b57788e04.png",
+      "sha256": "40a82c4b4808ae46c95b618fffaee390bbc1ac7c14afacc535fb4958bb7a66d0",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/industrial_bg_v2.png",
+      "local_path": "assets/finance/e927d9f6da80cc7b57788e04.png"
+    },
+    {
+      "bytes": 333810,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/ffdcbc0e2f5efc2547b83c98.png",
+      "sha256": "c906bdc8e29f84aa1e1dc6db0e2845c548980e33162289da226434013ed890ef",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/industrial_desc1_v3.png",
+      "local_path": "assets/finance/ffdcbc0e2f5efc2547b83c98.png"
+    },
+    {
+      "bytes": 352679,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/70fdcb046a0bafbf99b8b027.png",
+      "sha256": "ab26fe30a91dcf2a9e5d933ba29b143b84b97248c74e74961cc2b3c4f87e3d57",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/industrial_desc2_v4.png",
+      "local_path": "assets/finance/70fdcb046a0bafbf99b8b027.png"
+    },
+    {
+      "bytes": 329685,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/4737dfa735cc975b39fdcea9.png",
+      "sha256": "74d3a5fb03d47d147bb6f00c4a9b1fd39e3c75155be3ca21ced52a7036ba8bbd",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/industrial_desc3_v3.png",
+      "local_path": "assets/finance/4737dfa735cc975b39fdcea9.png"
+    },
+    {
+      "bytes": 9513,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/29310cfcd0f67829f4837027.png",
+      "sha256": "a140c2d274ba561817eff8c594e54556566ec10e5b9b31c03a93f4d0843fbba3",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/industrial_icon1.png",
+      "local_path": "assets/finance/29310cfcd0f67829f4837027.png"
+    },
+    {
+      "bytes": 9003,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/82f981e1e7e5065845756dc2.png",
+      "sha256": "97cdf43337a7817d20632a80eeb9797b313e8c9afffed679ad94dd0633f2f256",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/industrial_icon2.png",
+      "local_path": "assets/finance/82f981e1e7e5065845756dc2.png"
+    },
+    {
+      "bytes": 10200,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/31a805f5240d5ab0d0db45f2.png",
+      "sha256": "ab3356d8d6aead37b875ded50d9d8fb36f4b5d4ebee743211813d6075e391b87",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/industrial_icon3.png",
+      "local_path": "assets/finance/31a805f5240d5ab0d0db45f2.png"
+    },
+    {
+      "bytes": 116046,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/8f16c390434052f2d28d7731.png",
+      "sha256": "ea32b36d8a793462d358a033777103f907117d4c70ec65197a22f108612a5507",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/micro_bg_v2.png",
+      "local_path": "assets/finance/8f16c390434052f2d28d7731.png"
+    },
+    {
+      "bytes": 507126,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/35eff73b318fe23f869f95cd.png",
+      "sha256": "323b4209ccd6bd3f7bf942beef18aef1b57d32fdde9fceabd6689de3dc3b87c8",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/micro_desc1_v2.png",
+      "local_path": "assets/finance/35eff73b318fe23f869f95cd.png"
+    },
+    {
+      "bytes": 88309,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/1953fa6614af62e3f6c77528.png",
+      "sha256": "c16b7fdebb8af938e4c3683987804d2101c789107238b007b2b94c3e7cc9d9e0",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/overseas_bg_v2.png",
+      "local_path": "assets/finance/1953fa6614af62e3f6c77528.png"
+    },
+    {
+      "bytes": 465788,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/cda39b740f71c89a2cc9c018.png",
+      "sha256": "6f855f9ffd45578a73ef86b970f9d7225aeb3c4f9de92569615afffd35ec3fa3",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/overseas_big1_v2.png",
+      "local_path": "assets/finance/cda39b740f71c89a2cc9c018.png"
+    },
+    {
+      "bytes": 314205,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/a66eb6f6cae8d19dc7aa22cf.png",
+      "sha256": "d4fec1025d596760644c54278ef5e825a9ba2e759fb215058f9dee3747360fd3",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/overseas_big2_v2.png",
+      "local_path": "assets/finance/a66eb6f6cae8d19dc7aa22cf.png"
+    },
+    {
+      "bytes": 334792,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/20b9d283db3dd9b24876f0a8.png",
+      "sha256": "9a419c699f32ff2094955cd49600b25bd032b2c268e8bb0769d5880e5ecd0e1b",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/overseas_big3_v2.png",
+      "local_path": "assets/finance/20b9d283db3dd9b24876f0a8.png"
+    },
+    {
+      "bytes": 268890,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/4d0450f972c8b2fc00919e59.png",
+      "sha256": "d54786f5e730a4653dd9f7a1f4a4000ae605a8bbba9505b1a98261e838cbf4e1",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/overseas_normal1_v2.png",
+      "local_path": "assets/finance/4d0450f972c8b2fc00919e59.png"
+    },
+    {
+      "bytes": 166093,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/a5628b9e225640f97904b5ad.png",
+      "sha256": "b9d2c125bfec982a1ad802777c9dea4683eeb8554b70edd2e1e7c15c82b6f7e3",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/overseas_normal2_v2.png",
+      "local_path": "assets/finance/a5628b9e225640f97904b5ad.png"
+    },
+    {
+      "bytes": 188447,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/0b3af4b83e48806054716c91.png",
+      "sha256": "c79106e08a20b34bb3c2b65863cd80d297f82c0d4e4733e50565ba85d5de3894",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/overseas_normal3_v2.png",
+      "local_path": "assets/finance/0b3af4b83e48806054716c91.png"
+    },
+    {
+      "bytes": 68108,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/06ad0decf49f2b3ca43d3773.png",
+      "sha256": "8d91d40c392f20154577cd4dc9b35c412d26c066a48b6dc46a73ca5516184cd9",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/partners_bg_v2.png",
+      "local_path": "assets/finance/06ad0decf49f2b3ca43d3773.png"
+    },
+    {
+      "bytes": 66236,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/dae1a2326a5a84314e7039ff.png",
+      "sha256": "1066fc63750333e7061439fcd8d49cafd2063bf9c06023035669c6db6bb4e515",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/partners_desc_v3.png",
+      "local_path": "assets/finance/dae1a2326a5a84314e7039ff.png"
+    },
+    {
+      "bytes": 3992,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/212c71f703828eaada5dd29c.png",
+      "sha256": "46630be9c4c49451dd33f0a016ece10fa173bd4773462c27975119b8a03179e2",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/pc_top_logo_v2.png",
+      "local_path": "assets/finance/212c71f703828eaada5dd29c.png"
+    },
+    {
+      "bytes": 78712,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/b1943d44e393646609529e37.png",
+      "sha256": "4d18a490bbf3764f64ec72fcccc013b56c335d8408228b5b327981f6cc291387",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_bg_v2.png",
+      "local_path": "assets/finance/b1943d44e393646609529e37.png"
+    },
+    {
+      "bytes": 1501,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/54e342179342b8f0ea37bb90.png",
+      "sha256": "059b74959821bb46aeb0798fcbb4d3cb8f993d74a36294b2b4e332d9406f2f2a",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_card_icon1.png",
+      "local_path": "assets/finance/54e342179342b8f0ea37bb90.png"
+    },
+    {
+      "bytes": 988,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/01816a0d95b1430a132d857e.png",
+      "sha256": "64210bde25553d18ce9d50431f19a70202651987215d45174a0dd3f118cc7e05",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_card_icon2.png",
+      "local_path": "assets/finance/01816a0d95b1430a132d857e.png"
+    },
+    {
+      "bytes": 1123,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/93a71ff885d44f0a763de464.png",
+      "sha256": "3a4a45bd5f26aabf9b73da42b8ac2eb25acb4e083a6673e1e05c43b959f533e9",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_card_icon3.png",
+      "local_path": "assets/finance/93a71ff885d44f0a763de464.png"
+    },
+    {
+      "bytes": 1052,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/48f80793d57b4b54cb2bc59c.png",
+      "sha256": "cfebcf9c9f6282b25648419c5e2acacd6b263016968ddc02fa44c38cd9546bae",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_cash_icon1.png",
+      "local_path": "assets/finance/48f80793d57b4b54cb2bc59c.png"
+    },
+    {
+      "bytes": 972,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/38a469f7235080787b387459.png",
+      "sha256": "a13704794c1b24880ec4d0f4133545874f0095d1927fc98125bb79d0a2f996b0",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_cash_icon2.png",
+      "local_path": "assets/finance/38a469f7235080787b387459.png"
+    },
+    {
+      "bytes": 940,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/b1d690446169a28770a035e8.png",
+      "sha256": "f050eac8d8def1ebebd67d11e1d7a34ef8234c7558eaef524e0fe239d57f9b2a",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_cash_icon3.png",
+      "local_path": "assets/finance/b1d690446169a28770a035e8.png"
+    },
+    {
+      "bytes": 57040,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/1b057b3819d86dbcfc99387b.png",
+      "sha256": "2150e733de5047e9ad33b7249300a0ef92db3b2c864cf7b31e39623c34441dfd",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_desc1_v3.png",
+      "local_path": "assets/finance/1b057b3819d86dbcfc99387b.png"
+    },
+    {
+      "bytes": 44101,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/d40649ccc8a1e009554e0644.png",
+      "sha256": "8eddb1f833b552ca52acbfd4de2190f2be2a3249690e93a392ddda79a6dbcbf3",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_desc2.png",
+      "local_path": "assets/finance/d40649ccc8a1e009554e0644.png"
+    },
+    {
+      "bytes": 39002,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/e91bb55f6538c0d83ef9e0ec.png",
+      "sha256": "cf1d5db0cf0248eed600a3cb5395924819e450bacaa606aac30a365528148fa4",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_desc3.png",
+      "local_path": "assets/finance/e91bb55f6538c0d83ef9e0ec.png"
+    },
+    {
+      "bytes": 1142,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/1e41a5bc6a37c8a762ffefc5.png",
+      "sha256": "dc14777edb1d32a6324f86e9950e362e0a96adb7a27c5d911e94ef62777f6277",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_nano_icon1.png",
+      "local_path": "assets/finance/1e41a5bc6a37c8a762ffefc5.png"
+    },
+    {
+      "bytes": 1409,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/b5448a321ee8d853b584f061.png",
+      "sha256": "6d7f31ce37ab82ff1d3e5200fd4e374c274a81eda4e7b036442e67a6ce03258b",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_nano_icon2_v2.png",
+      "local_path": "assets/finance/b5448a321ee8d853b584f061.png"
+    },
+    {
+      "bytes": 1610,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/07532d0fd5d1f0e4a3215967.png",
+      "sha256": "076eb9185ddc14013d46c77c73a98b8ca482a6b2fe712acd1030109af69db3a9",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/personal_nano_icon3.png",
+      "local_path": "assets/finance/07532d0fd5d1f0e4a3215967.png"
+    },
+    {
+      "bytes": 87295,
+      "contentType": "image/jpeg",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/3ac4576663db8cb759cb1514.jpg",
+      "sha256": "23b31e9c7adf847d319dac001e671d049fd931a8c39b6496b3662cdd3d9f6afa",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/posterLink_v5.jpg",
+      "local_path": "assets/finance/3ac4576663db8cb759cb1514.jpg"
+    },
+    {
+      "bytes": 57235,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/283f3a6f1f640a1e70bc39a5.png",
+      "sha256": "41dbf70236b96ebd29d5b7e298fcfd395a1651e7e0d1518d62e8532f061d2983",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/safe_bg_v2.png",
+      "local_path": "assets/finance/283f3a6f1f640a1e70bc39a5.png"
+    },
+    {
+      "bytes": 17159,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/fad636dcbb9467bb220b0d9e.png",
+      "sha256": "db6bd85dbd3918ce59ec02d6ee7e9a2b2b0487a23e4ac714802a59eb37a54892",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/safe_desc1_v4.png",
+      "local_path": "assets/finance/fad636dcbb9467bb220b0d9e.png"
+    },
+    {
+      "bytes": 129648,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/0d06c77de2213e678ea45d9f.png",
+      "sha256": "795ee1bf2cf207823b25b526544606008184ad4bcecce2c8a01af4602f9fa3f9",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/safe_desc2.png",
+      "local_path": "assets/finance/0d06c77de2213e678ea45d9f.png"
+    },
+    {
+      "bytes": 35603,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/defc974b8c25214c75f15dc1.png",
+      "sha256": "9c8c36db7dc71a048a94f896d13df9c7fda6406d12538d470aeda2963416b183",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/social_bg_v2.png",
+      "local_path": "assets/finance/defc974b8c25214c75f15dc1.png"
+    },
+    {
+      "bytes": 68468,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/8449ac1e4d2b90bc28d42a3f.png",
+      "sha256": "1b292d6ca896a86a312bb23ebcf55a6614752785f337349102a0a275a076d97d",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/social_desc1.png",
+      "local_path": "assets/finance/8449ac1e4d2b90bc28d42a3f.png"
+    },
+    {
+      "bytes": 56890,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/f5c9ef4aad939115ddb55ebe.png",
+      "sha256": "b0df9d2a035319b06037b2c4e92c30ab736af265a73e83c982e94262d1396220",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/social_desc2.png",
+      "local_path": "assets/finance/f5c9ef4aad939115ddb55ebe.png"
+    },
+    {
+      "bytes": 80989,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/a2800c5d934729b319aeb690.png",
+      "sha256": "93ca7771c164f372a46861ec583894ce96f294460dcbf74c15d4b15319da90d1",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/social_desc3.png",
+      "local_path": "assets/finance/a2800c5d934729b319aeb690.png"
+    },
+    {
+      "bytes": 19528,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/a6a21b2607006c9858346861.png",
+      "sha256": "14ab63debbc9d98acdf97003132ea3978bf3599e0b5dc6231a34d4eb7d9e8a2a",
+      "url": "https://pages.ctrip.com/CtripFinance/website/pc/weixin_gzh.png",
+      "local_path": "assets/finance/a6a21b2607006c9858346861.png"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/1dbed5da707b581da8378fc4.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://pagetrace.ctrip.com/pt/pageTrace.do?_t=1794259615433&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22action-type%22%3A%22static_error%22%2C%22page%22%3A%22catch_error%22%2C%22pver%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22errorInfo%22%3A%7B%22type%22%3A%22static_error%22%2C%22resource%22%3A%22VIDEO%3Ahttps%3A%2F%2Fpages.ctrip.com%2FCtripFinance%2Fwebsite%2Fpc%2Fhome_slide1.mp4%22%7D%7D",
+      "local_path": "assets/finance/1dbed5da707b581da8378fc4.css"
+    },
+    {
+      "bytes": 4,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/330edff262de60df0f019cd0.css",
+      "sha256": "425305e25df9df108e011164f7ca97522276cf1bc67b8aec3a7139cd60fb9a81",
+      "url": "https://pagetrace.ctrip.com/pt/pageTrace.do?_t=1794259624960&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22action-type%22%3A%22unhandledrejection%22%2C%22page%22%3A%22catch_error%22%2C%22pver%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22errorInfo%22%3A%7B%22type%22%3A%22unhandledrejection%22%2C%22message%22%3A%22The%20element%20has%20no%20supported%20sources.%22%7D%7D",
+      "local_path": "assets/finance/330edff262de60df0f019cd0.css"
+    },
+    {
+      "bytes": 43,
+      "contentType": "image/gif",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/d94922f59e434f91c4cb7b9a.gif",
+      "sha256": "cf4724b2f736ed1a0ae6bc28f1ead963d9cd2c1fd87b6ef32e7799fc1c5c8bda",
+      "url": "https://s.c-ctrip.com/bee/collect",
+      "local_path": "assets/finance/d94922f59e434f91c4cb7b9a.gif"
+    },
+    {
+      "bytes": 43,
+      "contentType": "image/gif",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/c6d9803f7dd52dc7192399f2.gif",
+      "sha256": "cf4724b2f736ed1a0ae6bc28f1ead963d9cd2c1fd87b6ef32e7799fc1c5c8bda",
+      "url": "https://s.c-ctrip.com/bee/collect?metaSender=1.3.89&contextTs=1794259616018&vid=1794255352789.2504xSELG2ru&sid=2&pvId=4&appId=100060016",
+      "local_path": "assets/finance/c6d9803f7dd52dc7192399f2.gif"
+    },
+    {
+      "bytes": 43,
+      "contentType": "image/gif",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/finance-entry-b3-1794255287/d4f4715b13ce802f8c49d460.gif",
+      "sha256": "cf4724b2f736ed1a0ae6bc28f1ead963d9cd2c1fd87b6ef32e7799fc1c5c8bda",
+      "url": "https://s.c-ctrip.com/bee/collect?metaSender=1.3.89&contextTs=1794259616018&vid=1794255352789.2504xSELG2ru&sid=2&pvId=4&appId=100060016&retry=1",
+      "local_path": "assets/finance/d4f4715b13ce802f8c49d460.gif"
+    }
+  ],
+  "url_mapping": {
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/21503c2344b98781.css": "/assets/finance/0ca17f81fea1f5cd8c2f728d.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/96db3fd1652abb0b.css": "/assets/finance/ade266dbd44cdb9f5a15f2c0.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/a872651c67f6e45f.css": "/assets/finance/ed271fc5f67dc010e59d160b.css",
+    "https://ak-s-cw.tripcdn.com/ares/NFES/100060016/1792068760447/_next/static/css/pages/_app.css": "/assets/finance/fb0aa3faaddd5454f6e13afb.css",
+    "https://ak-s-cw.tripcdn.com/modules/consumerFinance/finance_lib/CtripNumber_bold1@1.0.0.3f675b24a976c896585eb3d9d5039ac8.ttf": "/assets/finance/74d9285a3680adbe0b83bb50.ttf",
+    "https://ak-s-cw.tripcdn.com/modules/consumerFinance/finance_lib/CtripNumber_regular@1.0.0.e2d74c1bedb765a451ed07d517642c66.ttf": "/assets/finance/27cb72641726f3a18e13abbb.ttf",
+    "https://images3.c-ctrip.com/risk/logo/a.png": "/assets/finance/0737064a992497f8fc74b586.png",
+    "https://jr.ctrip.com/pt/batchTrace.do": "/assets/finance/308e6265972ca8fece765005.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616549%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Afalse%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22init_config%22%2C%22action-type%22%3A%22use_init_data%22%7D": "/assets/finance/7931a49a46b4731441f5d104.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22tarApp%22%3A%22finance%22%2C%22autoAwakeApp%22%3Afalse%2C%22tarLink%22%3A%22home%22%2C%22awakeTipTime%22%3A-1%2C%22awakeStore%22%3Afalse%2C%22autoAwakeStore%22%3Afalse%2C%22downloadType%22%3A%22apk%22%2C%22downloadTipTime%22%3A3%2C%22downloadBackupUrl%22%3A%22%22%2C%22adrDownloadLink%22%3A%22%22%2C%22iosDownloadLink%22%3A%22%22%2C%22tarMiniApp%22%3A%22wechat_miniprogram%22%2C%22autoAwakeMiniApp%22%3Afalse%2C%22tarMiniAppLink%22%3A%22%22%2C%22awakeCode%22%3A%22%22%2C%22busiCode%22%3A%22%22%2C%22adSrc%22%3A%22%22%2C%22restoreNo%22%3A%222undefined1794259615347%22%2C%22sourceChannel%22%3A%22%22%2C%22adRec%22%3A%22%22%2C%22namespace%22%3A%22%22%2C%22shuntCode%22%3A%22%22%2C%22eventNo%22%3A%22%22%2C%22pver%22%3A%22%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22awake_app%22%2C%22action-type%22%3A%22init_fetch_ad_src_config_no_ad%22%7D": "/assets/finance/678c7f68b202ab5a1e503f91.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22tarApp%22%3A%22finance%22%2C%22autoAwakeApp%22%3Afalse%2C%22tarLink%22%3A%22home%22%2C%22awakeTipTime%22%3A-1%2C%22awakeStore%22%3Afalse%2C%22autoAwakeStore%22%3Afalse%2C%22downloadType%22%3A%22apk%22%2C%22downloadTipTime%22%3A3%2C%22downloadBackupUrl%22%3A%22%22%2C%22adrDownloadLink%22%3A%22%22%2C%22iosDownloadLink%22%3A%22%22%2C%22tarMiniApp%22%3A%22wechat_miniprogram%22%2C%22autoAwakeMiniApp%22%3Afalse%2C%22tarMiniAppLink%22%3A%22%22%2C%22awakeCode%22%3A%22%22%2C%22busiCode%22%3A%22%22%2C%22adSrc%22%3A%22%22%2C%22restoreNo%22%3A%222undefined1794259615347%22%2C%22sourceChannel%22%3A%22%22%2C%22adRec%22%3A%22%22%2C%22namespace%22%3A%22%22%2C%22shuntCode%22%3A%22%22%2C%22eventNo%22%3A%22%22%2C%22pver%22%3A%22%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22awake_app%22%2C%22action-type%22%3A%22init_fetch_ad_src_config_start%22%7D": "/assets/finance/8b5cb30c19d106653879d161.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordFinUserAction.do%22%2C%22pageVersion%22%3A%22recordFinUserAction%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordFinUserAction_start%22%7D": "/assets/finance/166e0a3ad205b65c362977a8.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615419&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordUserAction.do%22%2C%22pageVersion%22%3A%22recordUserAction%22%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordUserAction_start%22%7D": "/assets/finance/6e2b1ab9b125c15afd3e1961.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615468&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22res%22%3A%7B%22isTrusted%22%3Atrue%7D%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22init_config%22%2C%22action-type%22%3A%22record_mart_user_action%22%7D": "/assets/finance/5edbd66eee7ba76437704ce6.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615468&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordUserAction.do%22%2C%22pageVersion%22%3A%22recordUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordUserAction_fail%22%7D": "/assets/finance/d4445ada02aba1986bcab531.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615468&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordUserAction.do%22%2C%22pageVersion%22%3A%22recordUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_status_not200%22%7D": "/assets/finance/200354a33bfe467bfc31f3aa.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615469&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22res%22%3A%7B%22isTrusted%22%3Atrue%7D%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22init_config%22%2C%22action-type%22%3A%22record_fin_user_action%22%7D": "/assets/finance/8b25a3786d06da134ab9fa70.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615469&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordFinUserAction.do%22%2C%22pageVersion%22%3A%22recordFinUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_recordFinUserAction_fail%22%7D": "/assets/finance/b86dda1d47f19afc0a125eee.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615469&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22url%22%3A%22https%3A%2F%2Fjr.ctrip.com%2Frestapi%2Ffinance%2Fplat%2Fcfsdk%2FrecordFinUserAction.do%22%2C%22pageVersion%22%3A%22recordFinUserAction%22%2C%22error%22%3A%22%7B%5C%22isTrusted%5C%22%3Atrue%7D%22%2C%22isError%22%3Atrue%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz%22%2C%22action-type%22%3A%22api_status_not200%22%7D": "/assets/finance/4bcfb8ca59e17939c5fdc6c9.css",
+    "https://jr.ctrip.com/pt/pageTrace.do?_t=1794259615847&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22ts%22%3A1794259616550%2C%22pvid%22%3A%227UmZgiRmKgHAocRdtw32%22%2C%22env%22%3A%22h5%22%2C%22isReady%22%3Atrue%2C%22di%22%3A%7B%22osVersion%22%3A%22%22%2C%22os%22%3A%22%22%2C%22client%22%3A%22finance%22%2C%22reqChannel%22%3A%22BROWSER%22%7D%2C%22bproduct%22%3A%22ft_website%22%2C%22bpage%22%3A%22index%22%2C%22from%22%3A%22ft_website%22%2C%22uid%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22vdid%22%3A%22KheiAmzoolTg2slcsi7Y%22%2C%22info%22%3A%5B%7B%22timestamp%22%3A1794259615346%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22cfAwakeSuccess%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615347%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22initAwakeApp%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615348%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22screenshotAlert%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5Bnull%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615348%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22screenshot%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615350%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportFirst%22%3Atrue%2C%22supportH5%22%3Atrue%2C%22supportSPA%22%3Atrue%2C%22alwaysCheck%22%3Atrue%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%2C%7B%22timestamp%22%3A1794259615350%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22success%22%2C%22res%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615351%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onReceiveData%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportSPA%22%3Atrue%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615351%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22event.removeEventListener%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22name%22%3A%22hysdk-reveive-data%22%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615352%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportFirst%22%3Afalse%2C%22supportSPA%22%3Atrue%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%2C%7B%22timestamp%22%3A1794259615352%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22initCalendarNotice%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615360%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportSPA%22%3Atrue%2C%22supportH5%22%3Atrue%2C%22duration%22%3A3000%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%2C%7B%22timestamp%22%3A1794259615360%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22success%22%2C%22res%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615360%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onHide%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615438%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22event.addEventListener%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22name%22%3A%22hysdk-reveive-data%22%7D%5D%2C%22apiConfig%22%3A%7B%7D%7D%2C%7B%22timestamp%22%3A1794259615660%2C%22realProduct%22%3A%22ft_website%22%2C%22realPageName%22%3A%22index%22%2C%22key%22%3A%22onShow%22%2C%22sdkSource%22%3A%22%22%2C%22step%22%3A%22start%22%2C%22args%22%3A%5B%7B%22supportSPA%22%3Atrue%2C%22supportH5%22%3Atrue%2C%22supportFirst%22%3Afalse%2C%22duration%22%3A3000%7D%5D%2C%22apiConfig%22%3A%7B%22params%22%3A%7B%22duration%22%3A5000%7D%7D%7D%5D%2C%22sdkProduct%22%3A%22ft_website%22%2C%22sdkPageName%22%3A%22index%22%2C%22page%22%3A%22cfbiz_batchlog%22%2C%22action-type%22%3A%22api_interceptor%22%7D": "/assets/finance/086131618e0ad32fdcac0e64.css",
+    "https://pages.ctrip.com/CtripFinance/website/CtripType-Medium.ttf": "/assets/finance/4a8ca857583172658fde8b22.ttf",
+    "https://pages.ctrip.com/CtripFinance/website/pc/about_bg_v2.png": "/assets/finance/ecca2a863ab0d5edad3e9e81.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/bottom_bg.png": "/assets/finance/9f1c6bf6e856368ee1d5d5e1.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/bottom_download2.png": "/assets/finance/afa3d2cc5c69510384a4ef40.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/bottom_logo.png": "/assets/finance/b1ad07587bad99cc17769975.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/download_v251020.png": "/assets/finance/72dadc6dfe003c8e768bbeff.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/home_slide3.jpg": "/assets/finance/6c5495dd16edcb60d82da279.jpg",
+    "https://pages.ctrip.com/CtripFinance/website/pc/home_slide_2_v4.jpg": "/assets/finance/92087090c6b1f424a1ce37ed.jpg",
+    "https://pages.ctrip.com/CtripFinance/website/pc/industrial_bg_v2.png": "/assets/finance/e927d9f6da80cc7b57788e04.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/industrial_desc1_v3.png": "/assets/finance/ffdcbc0e2f5efc2547b83c98.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/industrial_desc2_v4.png": "/assets/finance/70fdcb046a0bafbf99b8b027.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/industrial_desc3_v3.png": "/assets/finance/4737dfa735cc975b39fdcea9.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/industrial_icon1.png": "/assets/finance/29310cfcd0f67829f4837027.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/industrial_icon2.png": "/assets/finance/82f981e1e7e5065845756dc2.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/industrial_icon3.png": "/assets/finance/31a805f5240d5ab0d0db45f2.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/micro_bg_v2.png": "/assets/finance/8f16c390434052f2d28d7731.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/micro_desc1_v2.png": "/assets/finance/35eff73b318fe23f869f95cd.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/overseas_bg_v2.png": "/assets/finance/1953fa6614af62e3f6c77528.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/overseas_big1_v2.png": "/assets/finance/cda39b740f71c89a2cc9c018.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/overseas_big2_v2.png": "/assets/finance/a66eb6f6cae8d19dc7aa22cf.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/overseas_big3_v2.png": "/assets/finance/20b9d283db3dd9b24876f0a8.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/overseas_normal1_v2.png": "/assets/finance/4d0450f972c8b2fc00919e59.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/overseas_normal2_v2.png": "/assets/finance/a5628b9e225640f97904b5ad.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/overseas_normal3_v2.png": "/assets/finance/0b3af4b83e48806054716c91.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/partners_bg_v2.png": "/assets/finance/06ad0decf49f2b3ca43d3773.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/partners_desc_v3.png": "/assets/finance/dae1a2326a5a84314e7039ff.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/pc_top_logo_v2.png": "/assets/finance/212c71f703828eaada5dd29c.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_bg_v2.png": "/assets/finance/b1943d44e393646609529e37.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_card_icon1.png": "/assets/finance/54e342179342b8f0ea37bb90.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_card_icon2.png": "/assets/finance/01816a0d95b1430a132d857e.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_card_icon3.png": "/assets/finance/93a71ff885d44f0a763de464.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_cash_icon1.png": "/assets/finance/48f80793d57b4b54cb2bc59c.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_cash_icon2.png": "/assets/finance/38a469f7235080787b387459.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_cash_icon3.png": "/assets/finance/b1d690446169a28770a035e8.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_desc1_v3.png": "/assets/finance/1b057b3819d86dbcfc99387b.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_desc2.png": "/assets/finance/d40649ccc8a1e009554e0644.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_desc3.png": "/assets/finance/e91bb55f6538c0d83ef9e0ec.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_nano_icon1.png": "/assets/finance/1e41a5bc6a37c8a762ffefc5.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_nano_icon2_v2.png": "/assets/finance/b5448a321ee8d853b584f061.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/personal_nano_icon3.png": "/assets/finance/07532d0fd5d1f0e4a3215967.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/posterLink_v5.jpg": "/assets/finance/3ac4576663db8cb759cb1514.jpg",
+    "https://pages.ctrip.com/CtripFinance/website/pc/safe_bg_v2.png": "/assets/finance/283f3a6f1f640a1e70bc39a5.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/safe_desc1_v4.png": "/assets/finance/fad636dcbb9467bb220b0d9e.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/safe_desc2.png": "/assets/finance/0d06c77de2213e678ea45d9f.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/social_bg_v2.png": "/assets/finance/defc974b8c25214c75f15dc1.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/social_desc1.png": "/assets/finance/8449ac1e4d2b90bc28d42a3f.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/social_desc2.png": "/assets/finance/f5c9ef4aad939115ddb55ebe.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/social_desc3.png": "/assets/finance/a2800c5d934729b319aeb690.png",
+    "https://pages.ctrip.com/CtripFinance/website/pc/weixin_gzh.png": "/assets/finance/a6a21b2607006c9858346861.png",
+    "https://pagetrace.ctrip.com/pt/pageTrace.do?_t=1794259615433&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22action-type%22%3A%22static_error%22%2C%22page%22%3A%22catch_error%22%2C%22pver%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22errorInfo%22%3A%7B%22type%22%3A%22static_error%22%2C%22resource%22%3A%22VIDEO%3Ahttps%3A%2F%2Fpages.ctrip.com%2FCtripFinance%2Fwebsite%2Fpc%2Fhome_slide1.mp4%22%7D%7D": "/assets/finance/1dbed5da707b581da8378fc4.css",
+    "https://pagetrace.ctrip.com/pt/pageTrace.do?_t=1794259624960&aid=11&an=cfbiz_finance&ctx=%7B%22curl%22%3A%22https%3A%2F%2Fjr.ctrip.com%2F%3FclientSource%3DCTRIP%26version%3D2.0%22%2C%22action-type%22%3A%22unhandledrejection%22%2C%22page%22%3A%22catch_error%22%2C%22pver%22%3A%22%22%2C%22cs%22%3A%22finance%22%2C%22errorInfo%22%3A%7B%22type%22%3A%22unhandledrejection%22%2C%22message%22%3A%22The%20element%20has%20no%20supported%20sources.%22%7D%7D": "/assets/finance/330edff262de60df0f019cd0.css",
+    "https://s.c-ctrip.com/bee/collect": "/assets/finance/d94922f59e434f91c4cb7b9a.gif",
+    "https://s.c-ctrip.com/bee/collect?metaSender=1.3.89&contextTs=1794259616018&vid=1794255352789.2504xSELG2ru&sid=2&pvId=4&appId=100060016": "/assets/finance/c6d9803f7dd52dc7192399f2.gif",
+    "https://s.c-ctrip.com/bee/collect?metaSender=1.3.89&contextTs=1794259616018&vid=1794255352789.2504xSELG2ru&sid=2&pvId=4&appId=100060016&retry=1": "/assets/finance/d4f4715b13ce802f8c49d460.gif"
+  },
+  "unresolved_resources": [
+    "https://pages.c-ctrip.com/CtripFinance/cfui/cfui_loading_loop1.png",
+    "https://pages.c-ctrip.com/CtripFinance/cfui/cfui_loading_success.png",
+    "https://pages.c-ctrip.com/CtripFinance/cfui/dialog-bg0.png",
+    "https://pages.c-ctrip.com/CtripFinance/cfui/dialog-bigbg0.png",
+    "https://pages.c-ctrip.com/CtripFinance/finance_website/financeweb_wealth_qrcode.png",
+    "https://pages.c-ctrip.com/CtripFinance/plat-components/210812-download-bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/bottom_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/logo_blue_v2.png",
+    "https://pages.ctrip.com/CtripFinance/website/logo_white_v2.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/about_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/background_responsibility.jpg",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/industrial_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/micro_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/overseas_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/partners_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/product_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/risk_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/mobile/social_bg.png",
+    "https://pages.ctrip.com/CtripFinance/website/nav_bg.png",
+    "https://s.qunarzz.com/finance/adno/finday/font/20th_bold.ttf",
+    "https://s.qunarzz.com/finance/adno/finday/font/20th_regular.ttf",
+    "https://s.qunarzz.com/finance/cfui/loading-inside.png",
+    "https://s.qunarzz.com/finance/cfui/loading-loop.png",
+    "https://s.qunarzz.com/finance/cfui/loading-success.png",
+    "https://s.qunarzz.com/finance/finance_cano/fonts/CtripNumber_bold1.ttf",
+    "https://s.qunarzz.com/finance/finance_cash_loan_rn/fonts/20th-regular-Mac.ttf",
+    "https://s.qunarzz.com/finance/finance_primary_home_rn/fonts@0.0.6/i_finance_primary_home_rn_din.ttf"
+  ],
+  "media_policy": "Video elements removed; only source-observed official posters/images retained. No video or audio downloaded."
+}

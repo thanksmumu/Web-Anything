@@ -1,0 +1,4 @@
+{% extends 'help-notice-shell.html' %}
+{% block help_content %}
+<section class="wrapper clearfix"><address class="crumb"><a href="/help" id="help-notices-home">帮助中心</a>&nbsp;&gt;&nbsp;<a href="/notice" id="help-notices-list">公告列表</a>&nbsp;&gt;&nbsp;<span>{{ notice.title }}</span></address><div class="question_tabulation"><h3 class="title">{{ notice.title }}</h3><p class="date">{{ notice.date }}</p><div class="question_content">{{ notice.content|safe }}</div></div></section>
+{% endblock %}

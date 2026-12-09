@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "status": "implemented",
+  "scope": "One public customer-service hotel FAQ link, not responsive reflow or booking.",
+  "source_routes": [
+    "https://kefu.ctrip.com/index",
+    "https://help.ctrip.com/?menuId=4",
+    "https://help.ctrip.com/"
+  ],
+  "local_routes": [
+    "/customer-service",
+    "/help?menuId=4",
+    "/help"
+  ],
+  "source_control": ".question_type .type-list a:text-is(\"酒店相关\")",
+  "local_controls": [
+    "#service-faq-hotel",
+    "#help-question-home"
+  ],
+  "source_evidence": [
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-hotel-entry900-b10-1794954450.json",
+      "sha256": "2893ff2b18fe2e52556ff4b7f32f6aad6e70fb45b8769130ba7f32f74b649edf"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-hotel-entry-desktop-b10-1794954450.json",
+      "sha256": "bd0c74d4cf7da0bafe8f7b5844ceaf2a5dac685cf8cd754486db6eaa09f86ddf"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-hotel-destination900-b10-1794954450.json",
+      "sha256": "fce9adc9b66385e0ed0ace03218be8fb3f46a3314e1c6c075c7377e8a199bb4a"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-hotel-destination-desktop-b10-1794954450.json",
+      "sha256": "c25b11140e7d22b98b909f64b3fb9fca221d875fae172ea45f99c1e1215ed804"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-hotel-return900-b10-1794954450.json",
+      "sha256": "c5005c1cbd2e71fbbfe94591f4a363f015db00ffac49ec046c56be1109ffc3ed"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-hotel-return-desktop-b10-1794954450.json",
+      "sha256": "3b58b1eec0a7942f47bcfa862e13ef25c17b0c34ec8e5b79989eb1e3391cfba6"
+    }
+  ],
+  "observed_state": {
+    "category": "国内酒店",
+    "selected_topic": "闪住",
+    "question_count": 0,
+    "entry_target": "_blank",
+    "viewports": [
+      [
+        900,
+        992
+      ],
+      [
+        1920,
+        992
+      ]
+    ],
+    "entry_scroll_y": 600
+  },
+  "implementation": "Localize exact menuId4 href and initialize observed first domestic-hotel help topic using existing sidebar handler. No source forms/answers invented, no CSS/assets/seed changes.",
+  "source_blocked_requests": [
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getDetailContent"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getDetailContent"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getDetailContent"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getDetailContent"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    }
+  ],
+  "source_popup_boundary": "Click opens popup while worker remains on parent. Public destination captured by exact observed href; not claimed as uninterrupted cross-tab source replay.",
+  "checks": [
+    "sdk-output-auto-b10-1794954450/service-hotel-checks.json",
+    "sdk-output-auto-b10-1794954450/service-hotel-replay.json"
+  ],
+  "limitations": [
+    "Customer-service900 and Help900 overflow remain unresolved and never waived.",
+    "Source question-data POST restrictions remain paused.",
+    "No required family is promoted to verified."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "implemented_not_verified",
+  "scope": "public Shanghai Zoo destination-guide card and read-only detail route",
+  "source_route": "https://you.ctrip.com/sight/shanghai2/25506.html?poiType=3",
+  "source_entry_route": "https://you.ctrip.com/place/shanghai2.html",
+  "source_evidence": [
+    "evidence/browser-worker/authorized-browser-export/routes/scenic-zoo-detail-public-b1-1795663475.json",
+    "evidence/browser-worker/authorized-browser-export/routes/scenic-zoo-detail-public-b1-1795663475.source-visible.png",
+    "evidence/browser-worker/authorized-browser-export/routes/scenic-zoo-detail-1126-repair.json.gz",
+    "evidence/browser-worker/authorized-browser-export/routes/scenic-zoo-detail-1126-repair.source-visible.webp",
+    "evidence/browser-worker/authorized-browser-export/routes/scenic-guide-mapping-1126-repair.json.gz"
+  ],
+  "observed_public_content": {
+    "title": "上海动物园",
+    "grade": "4A",
+    "score": "7.3",
+    "review_score": "4.8/5",
+    "review_count": "2.8万条点评",
+    "address": "上海市长宁区虹桥路2381号",
+    "hours": "开园中；08:00-16:30开放",
+    "phone": "票务咨询：021-62109210；021-62687775",
+    "hero_source_url": "https://dimg04.c-ctrip.com/images/1lo2t12000ueiyg9p40DB_C_378_245.jpg",
+    "local_hero_asset": "/assets/guides/zoo/cf50ead561f416975e94321a.jpg",
+    "gallery_assets": [
+      {"path": "/assets/guides/zoo/cf50ead561f416975e94321a.jpg", "sha256": "7b0981e0176a033a58b24b395a9c5f35720a8757cc671882e1a0d7a99ff8d63c"},
+      {"path": "/assets/guides/zoo/3a98211e8afad8ef30c5f017.jpg", "sha256": "954bd0ecfb4e748fa80c1e1c0a7c9e5dcb5c2928f7e6614840b9cbd878c55267"},
+      {"path": "/assets/guides/zoo/187e585d1a8477ed7faf6bd4.jpg", "sha256": "c6fac6d7064ddbf30767b1845081c4cccb20a52ff2e6512505455a13d3d059df"},
+      {"path": "/assets/guides/zoo/9ddfee9f6d166ddfb461680d.jpg", "sha256": "5cd84ebc61dd760c825b412598e31fd13bebfa2ebcf8dadc269553b5ddec000c"}
+    ]
+  },
+  "candidate_routes": [
+    "/guides/shanghai",
+    "/attractions/shanghai/zoo",
+    "/guides/shanghai/zoo"
+  ],
+  "candidate_control": "a[data-local-directory-card=\"shanghai-zoo\"]",
+  "native_semantics": "Mapped source card remains an anchor with target=_blank; local route is read-only and contains no booking, review submission, payment, account, or mutation controls.",
+  "limitations": [
+    "The source worker does not expose child-tab selection or close, so native child-tab closure is not certified by this run.",
+    "The four gallery files are retained public image assets from the source-detail capture; review, booking, and transaction paths are excluded.",
+    "Whole-site and independent verifier gates remain outstanding."
+  ]
+}

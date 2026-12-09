@@ -1,0 +1,118 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<header class="m-topbar">
+  <a href="/m/tickets" class="m-back-btn" aria-label="返回门票列表">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+  </a>
+  <div class="m-topbar__title m-ellipsis">{{ ticket.name }}</div>
+  <a href="/m/trips?kind=ticket" class="m-topbar__action">订单</a>
+</header>
+
+{% if error_msg %}
+<div class="m-alert" role="alert">{{ error_msg }}</div>
+{% endif %}
+
+<!-- Photo Header -->
+<div style="position:relative;height:186px;background:#0F294D;overflow:hidden;">
+  <img src="{{ ticket.image }}" alt="{{ ticket.name }}" style="width:100%;height:100%;object-fit:cover;">
+  <span style="position:absolute;left:12px;bottom:14px;padding:3px 9px;border-radius:99px;background:rgba(15,41,77,0.72);color:#FFFFFF;font-size:11px;font-weight:700;">
+    {{ ticket.rank_badge }}
+  </span>
+</div>
+
+<!-- Info Card -->
+<section class="m-sec" style="margin-top:-10px;position:relative;z-index:5;">
+  <div class="m-card" style="padding:12px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+      <div style="min-width:0;">
+        <h1 style="margin:0;font-size:17px;font-weight:800;color:#0F294D;">{{ ticket.name }}</h1>
+        <div class="m-score-row" style="margin-top:6px;">
+          <span class="m-score-chip">{{ ticket.score }}/5</span>
+          <span class="m-score-label">热度 {{ ticket.heat }}</span>
+          <span class="m-tag m-tag--warm">{{ ticket.level }}</span>
+        </div>
+      </div>
+      <div style="text-align:right;flex-shrink:0;">
+        <div class="m-price-val">¥{{ ticket.price }}<small>起</small></div>
+        <div style="font-size:10px;color:#8592A6;">{{ ticket.review_count }}条评价</div>
+      </div>
+    </div>
+
+    <p style="margin:8px 0;font-size:12px;color:#455873;">{{ ticket.summary }}</p>
+    <div style="font-size:11px;color:#8592A6;display:flex;flex-direction:column;gap:3px;padding-top:8px;border-top:1px solid #F1F4F8;">
+      <div>开放时间：{{ ticket.open_hours }}</div>
+      <div>景区地址：{{ ticket.address }}</div>
+    </div>
+  </div>
+</section>
+
+<!-- Quick Date Pills -->
+<section class="m-sec">
+  <div class="m-card" style="padding:10px 12px;">
+    <div style="font-size:12px;font-weight:700;color:#0F294D;margin-bottom:8px;">选择入园日期</div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+      {% for qd in quick_dates %}
+      <button type="button"
+              class="m-chip-box {% if loop.first %}is-active{% endif %}"
+              data-quick-date="{{ qd.iso }}">
+        <div style="font-size:12px;font-weight:700;">{{ qd.label }}</div>
+        <div style="font-size:11px;opacity:0.85;">{{ qd.short }}</div>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Left Narrow Category Nav + Right SKU Cards -->
+<section class="m-sec">
+  <div class="m-split">
+    <nav class="m-split__nav" aria-label="票种分类">
+      <button type="button" class="m-split__nav-btn is-active" data-sku-group-btn="ALL">全部票种</button>
+      {% for grp in sku_groups %}
+      <button type="button" class="m-split__nav-btn" data-sku-group-btn="{{ grp }}">{{ grp }}</button>
+      {% endfor %}
+    </nav>
+
+    <div class="m-split__content">
+      {% for sku in skus %}
+      <article class="m-sku-card" data-sku-group="{{ sku.group }}">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+          <span class="m-tag">{{ sku.group }}</span>
+          {% if sku.note %}
+          <span class="m-tag m-tag--warm">{{ sku.note }}</span>
+          {% endif %}
+        </div>
+        <div class="m-sku-card__name">{{ sku.name }}</div>
+        <div class="m-sku-card__policy">{{ sku.policy }}</div>
+        <div class="m-sku-card__foot">
+          <div>
+            <span class="m-price-orig">¥{{ sku.orig }}</span>
+            <span class="m-price-val">¥{{ sku.price }}</span>
+          </div>
+          <button type="button"
+                  class="m-btn m-btn--sm"
+                  data-book-trigger="1"
+                  data-book-mode="ticket"
+                  data-book-action="/m/tickets/create-order"
+                  data-book-title="{{ ticket.name }}"
+                  data-book-sub="{{ sku.name }}"
+                  data-book-price="{{ sku.price }}"
+                  data-book-unit="张"
+                  data-book-qty-name="qty"
+                  data-book-qty-label="购买张数"
+                  data-book-date="2026-11-04"
+                  data-book-fields='{"ticket_id":"{{ ticket.id }}","sku_id":"{{ sku.sku_id }}"}'>
+            预订
+          </button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block overlays %}
+  {% include 'mobile_book_sheet.html' %}
+{% endblock %}

@@ -1,0 +1,7 @@
+[data-capture^="hotel-"] [role="button"], [data-capture^="hotel-"] button {cursor:pointer}
+[data-capture^="hotel-"] [aria-selected="true"] {outline-color:#0086f6}
+#hotel-calendar {z-index:1000}
+#hotel-room-dialog[hidden] {display:none!important}
+#hotel-info-drawer {outline:none}
+#hotel-back-top[hidden] {display:none!important}
+[data-capture^="hotel-"] [class*="src_mainContent__"] {overflow-x:clip}

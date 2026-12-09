@@ -1,0 +1,55 @@
+'use strict';
+if (document.body.dataset.capture?.startsWith('airport-guide')) {
+  const applyViewport = () => {
+    const mini = window.innerWidth <= 1280;
+    const sidebar = document.querySelector('.lsn_small_left_nav_container_KMgI-');
+    sidebar?.classList.toggle('lsn_mini_left_nav_container_TASuN', mini);
+    const container = document.querySelector('#hp_container');
+    if (container) {
+      container.classList.toggle('left_is_mini', mini);
+      container.style.paddingLeft = mini ? '76px' : '';
+    }
+  };
+  applyViewport();
+  window.addEventListener('resize', applyViewport);
+  const panels = [...document.querySelectorAll('.all_airport .tab_box_bd > div')];
+  const tabs = [...document.querySelectorAll('.all_airport .tab_box_hd li')];
+  tabs.forEach((tab, index) => {
+    const control = tab.querySelector('a');
+    if (!control) return;
+    control.setAttribute('role', 'tab');
+    control.tabIndex = 0;
+    const select = () => {
+      tabs.forEach((item, selected) => {
+        item.classList.toggle('selected', selected === index);
+        item.querySelector('a')?.setAttribute('aria-selected', String(selected === index));
+      });
+      panels.forEach((panel, selected) => { panel.style.display = selected === index ? 'block' : 'none'; });
+    };
+    control.addEventListener('click', select);
+    control.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(); }
+    });
+  });
+  window.addEventListener('load', () => {
+    const rect = selector => {
+      const element = document.querySelector(selector);
+      if (!element) return null;
+      const bounds = element.getBoundingClientRect();
+      return {x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height};
+    };
+    const report = {
+      route: location.pathname,
+      width: innerWidth,
+      height: innerHeight,
+      scroll_width: document.documentElement.scrollWidth,
+      scroll_y: scrollY,
+      heading: document.querySelector('h1')?.textContent.trim(),
+      container: rect('#hp_container'),
+      content: rect('#content'),
+      heading_rect: rect('h1'),
+      broken_images: [...document.images].filter(image => !image.complete || image.naturalWidth === 0).map(image => image.getAttribute('src'))
+    };
+    fetch('/api/runtime-audit', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(report)});
+  });
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ itinerary.title }} - 携程AI行程助手</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/ai-planner-extra.css">
+</head>
+<body style="margin:0;background:#f4f7fb;">
+  <div id="hp_top_layer" class="ai-top-nav-host">
+    <div class="ai-topbar-inner">
+      <div class="ai-topbar-left">
+        <a class="ai-topbar-logo" href="/" title="返回携程首页">
+          <img src="/assets/hotels/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+          <span class="ai-topbar-badge">AI行程助手</span>
+        </a>
+        <nav class="ai-topbar-links" aria-label="携程主站导航">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights">机票</a>
+          <a href="/trains">火车票</a>
+          <a href="/vacations">旅游</a>
+          <a href="/guides/community">攻略</a>
+          <a href="/orders">我的订单</a>
+        </nav>
+      </div>
+      <div class="ai-topbar-right">
+        <a class="ai-topbar-home-btn" href="/ai-planner?itinerary_id={{ itinerary.id }}">返回AI规划台</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="ai-standalone-page">
+    <div class="ai-plan-card">
+      <div class="ai-plan-header">
+        <div>
+          <h2>{{ itinerary.title }}</h2>
+          <div class="ai-plan-tags">
+            <span class="ai-plan-tag">出发地：{{ itinerary.origin }}</span>
+            <span class="ai-plan-tag">目的地：{{ itinerary.destination }}</span>
+            <span class="ai-plan-tag">行程：{{ itinerary.date_label }}</span>
+            {% for tag in itinerary.plan.tags %}
+            <span class="ai-plan-tag">{{ tag }}</span>
+            {% endfor %}
+          </div>
+          <p class="ai-plan-summary">{{ itinerary.plan.summary }}</p>
+          {% if itinerary.preferences %}
+          <p class="ai-plan-summary" style="margin-top:6px;color:#006ff6;">已应用旅行偏好：{{ itinerary.preferences }}</p>
+          {% endif %}
+        </div>
+        <a class="ai-saved-btn" href="/ai-planner">重新规划新行程</a>
+      </div>
+
+      <div class="ai-booking-bar">
+        <a class="ai-book-cta" href="{{ itinerary.links.hotels_url }}">预订{{ itinerary.destination }}酒店</a>
+        <a class="ai-book-cta orange" href="{{ itinerary.links.flights_url }}">查询往返{{ itinerary.destination }}机票</a>
+        <a class="ai-book-cta outline" href="{{ itinerary.links.trains_url }}">查高铁火车票</a>
+        <a class="ai-book-cta outline" href="{{ itinerary.links.vacations_url }}">看当地跟团/自由行</a>
+        <a class="ai-book-cta outline" href="{{ itinerary.links.guide_url }}">查看城市攻略</a>
+      </div>
+
+      <div class="ai-budget-grid">
+        <div class="ai-budget-box"><span>大交通预估</span><strong>¥{{ itinerary.plan.budget.transport }}</strong></div>
+        <div class="ai-budget-box"><span>住宿预估</span><strong>¥{{ itinerary.plan.budget.hotel }}</strong></div>
+        <div class="ai-budget-box"><span>餐饮与门票</span><strong>¥{{ itinerary.plan.budget.dining_tickets }}</strong></div>
+        <div class="ai-budget-box total"><span>人均预算合计</span><strong>¥{{ itinerary.plan.budget.total }}</strong></div>
+      </div>
+
+      <div class="ai-days-list">
+        {% for day in itinerary.plan.days %}
+        <section class="ai-day-item">
+          <div class="ai-day-head">
+            <h3><span class="ai-day-badge">Day {{ day.day }}</span>{{ day.theme }}</h3>
+            <span class="ai-day-cost">预估 ¥{{ day.est_cost }}/人</span>
+          </div>
+          <div class="ai-slot-list">
+            <div><span class="ai-slot-label">上午</span>{{ day.morning }}</div>
+            <div><span class="ai-slot-label">中午</span>{{ day.noon }}</div>
+            <div><span class="ai-slot-label">下午</span>{{ day.afternoon }}</div>
+            <div><span class="ai-slot-label">晚上</span>{{ day.evening }}</div>
+          </div>
+          <div class="ai-day-transit">交通建议：{{ day.transit }}</div>
+        </section>
+        {% endfor %}
+      </div>
+    </div>
+  </main>
+</body>
+</html>

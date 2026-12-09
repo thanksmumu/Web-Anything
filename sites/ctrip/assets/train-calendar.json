@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "today": "2026-11-04",
+  "latest": "2027-01-02",
+  "direct_booking_until": "2026-11-18",
+  "labels": {
+    "2026-11-01": "万圣节",
+    "2026-11-26": "感恩节",
+    "2026-12-24": "平安夜",
+    "2026-12-25": "圣诞节",
+    "2027-01-01": "元旦",
+    "2027-01-02": "休",
+    "2027-01-03": "休",
+    "2027-01-31": "班",
+    "2027-02-05": "除夕",
+    "2027-02-06": "春节",
+    "2027-02-07": "休",
+    "2027-02-08": "休",
+    "2027-02-09": "休",
+    "2027-02-10": "休",
+    "2027-02-11": "休",
+    "2027-02-12": "休",
+    "2027-02-13": "休",
+    "2027-02-14": "班/情人节",
+    "2027-02-20": "元宵"
+  },
+  "source_route": "https://trains.ctrip.com/",
+  "source_evidence": [
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/train-calendar-open-b10-20261116.json",
+      "sha256": "c0499bdb407046536cc772b469bf36a94f43d90215a042bd07a2f36ff48464dd"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/train-calendar-next-b10-20261116.json",
+      "sha256": "5dab65a7fa38c73acf966b09a44b2386aaae29a2e4ce71477af55b8529811dc5"
+    }
+  ],
+  "scope": "Frozen public calendar labels and booking window observed November 16, 2026. No live availability requests.",
+  "default_return_offset_days": 2,
+  "return_offset_source_evidence": [
+    "evidence/browser-worker/authorized-browser-export/routes/train-calendar-investigation-b10-20261116.json",
+    "evidence/browser-worker/authorized-browser-export/routes/train-calendar-selected-b10-20261116.json"
+  ]
+}

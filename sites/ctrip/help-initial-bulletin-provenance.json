@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "status": "implemented",
+  "scope": "Correct the public Help initial bulletin label and notice destination at900/1920; no CSS, responsive reflow, or overflow masking.",
+  "source_routes": [
+    "https://help.ctrip.com/?menuId=1",
+    "https://help.ctrip.com/notice/1"
+  ],
+  "local_routes": [
+    "/help?menuId=1",
+    "/help/notices/1"
+  ],
+  "source_evidence": [
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-member-destination900-b6-1794949745.json",
+      "sha256": "fcd29ae4e4b810d6202e20f799fbc67a57c4ef41b7264fe16cf2d9467d67f08c"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/service-member-destination-desktop-b6-1794949745.json",
+      "sha256": "0ebc995dddb34f9eede922e35468cd243e70f32d7e741a02bb9b4979c8b6fab3"
+    }
+  ],
+  "observed_control": {
+    "selector": ".bulletin > a:not(.more)",
+    "label": "携程帮助中心全新改版上线啦~",
+    "href": "/notice/1",
+    "target": "_blank",
+    "bounds_900": {
+      "x": 74,
+      "y": 202,
+      "width": 163,
+      "height": 14
+    },
+    "bounds_1920": {
+      "x": 543,
+      "y": 202,
+      "width": 163,
+      "height": 14
+    }
+  },
+  "implementation": "Reuse existing source-captured notice1 article. Previously pinned notice8 remains available from the notice list. Pin source-observed initial bulletin state deterministically; rotation timing is not verified.",
+  "limitations": [
+    "Help900 overflow and clipped controls remain failed, not waived.",
+    "Full-site/control/state coverage and independent verification remain incomplete."
+  ],
+  "checks": "sdk-output-auto-b7-1794951897/help-bulletin-checks.json"
+}

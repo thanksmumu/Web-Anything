@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "status": "implemented",
+  "scope": "Help public bulletin latest/more links and four notice articles; not a responsive-overflow repair.",
+  "source_routes": [
+    "https://help.ctrip.com/",
+    "https://help.ctrip.com/notice",
+    "https://help.ctrip.com/notice/1",
+    "https://help.ctrip.com/notice/4",
+    "https://help.ctrip.com/notice/8",
+    "https://help.ctrip.com/notice/6"
+  ],
+  "local_routes": [
+    "/help",
+    "/help/notices",
+    "/help/notices/1",
+    "/help/notices/4",
+    "/help/notices/8",
+    "/help/notices/6"
+  ],
+  "source_evidence": [
+    "evidence/browser-worker/authorized-browser-export/routes/help-notices-900-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-notices-desktop-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-notice-1-900-settled-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-notice-1-desktop-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-notice-4-900-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-notice-6-900-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-notice-8-900-settled-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-notice-8-desktop-b3-1794944755.json",
+    "evidence/browser-worker/authorized-browser-export/routes/help-bulletin-desktop-b3-1794944755.json"
+  ],
+  "checks": "sdk-output-auto-b3-1794944755/help-notice-checks.json",
+  "limitations": [
+    "Fixed-width900px overflow is not corrected or waived.",
+    "Notice8 has a source-observed empty article body; no invented QR code or article data.",
+    "Article6 has six identical Weibo anchors, retained as source third-party links; these are excluded from official Ctrip/local workflow coverage and are not followed. No off-site resources are loaded.",
+    "Account/private/mutation steps remain paused. Required family statuses are unchanged."
+  ],
+  "implementation": "Source public article content, dates and list order are extracted from captured DOM. Existing official Help CSS, global shell, footer, official image assets and beginner routes are reused unchanged. No new images, remote scripts, API proxies or media.",
+  "captures": [
+    "help-notices-900-b3-1794944755",
+    "help-notices-desktop-b3-1794944755",
+    "help-notice-1-900-settled-b3-1794944755",
+    "help-notice-1-desktop-b3-1794944755",
+    "help-notice-4-900-b3-1794944755",
+    "help-notice-6-900-b3-1794944755",
+    "help-notice-8-900-settled-b3-1794944755",
+    "help-notice-8-desktop-b3-1794944755",
+    "help-bulletin-desktop-b3-1794944755"
+  ]
+}

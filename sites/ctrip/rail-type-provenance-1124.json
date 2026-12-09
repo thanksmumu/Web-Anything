@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "status": "implemented_not_verified",
+  "source_route": "https://trains.ctrip.com/trainbooking/shanghai-beijing",
+  "control": ".select-type li:has-text(\"高铁(G/C)\")",
+  "source_context": "fresh_anonymous_context",
+  "comparison": "evidence/reconstruction-1124-rail-type/comparison.json",
+  "sqlite_seed": "rail-seed.db",
+  "seed_sha256": "a04af448e16b9a889b19032ee5e8a97ba4f9c2e9ea6b64c46380606a9855d32f",
+  "seed_input": "train-fixtures.json",
+  "seed_builder": "tools/seed_rail_catalog.py",
+  "preservation": "All existing 53 fixture rows, including repeated train numbers at different destination stations, retained without schedule or price changes.",
+  "repair": "Use captured ifont-checked icon and synchronize ARIA, train membership and visible result count. GC now applies without changing URL or adding browser history; other filters retain their existing history behavior.",
+  "history_difference": "GC history repaired from fresh anonymous matched canonical-route observations at 900, 1280 and 1920: one Back returns to rail-home when that is the same-tab predecessor, or about:blank for fresh direct entry. The native in-site source link opens target=_blank: at900 Back remains on its filtered child with no preceding child page; source1280 worker remained on parent so that popup branch is inconclusive. The local link now preserves the canonical source path and native blank target; local child Back leaves GC selected at all three widths.",
+  "history_repair_report": "sdk-output-auto-b1-1795560965/build-result.json",
+  "limitations": ["900px overflow and collapsed-shell discrepancy remain", "Anonymous source login/price boundary differs from inherited local rows", "Current live date differs from deterministic frozen date", "All prior site-wide verification and release gates remain outstanding"]
+}

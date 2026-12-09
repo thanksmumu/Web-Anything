@@ -1,0 +1,172 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-card">
+  <div class="ct-card-header">
+    <div>
+      <span class="ct-kind-tag" style="margin-right:8px;">{{ order.kind_label }}</span>
+      <h1 style="display:inline;">订单详情</h1>
+    </div>
+    <span id="order-current-status" class="ct-status-badge {% if order.status == '待出行' %}ct-status-upcoming{% elif order.status == '已完成' %}ct-status-done{% elif order.status in ('退款中','已退款') %}ct-status-refund{% else %}ct-status-cancel{% endif %}">{{ order.status }}</span>
+  </div>
+
+  {% if error_banner %}
+  <div class="ct-alert-error" style="margin-bottom:14px;">{{ error_banner }}</div>
+  {% endif %}
+
+  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:14px 16px;background:#f7faff;border:1px solid #d9ebff;border-radius:8px;margin-bottom:18px;">
+    <div>
+      <div style="font-size:13px;color:#66758c;margin-bottom:4px;">订单号：<strong id="order-id" style="color:#0f294d;">{{ order.id }}</strong> · 下单时间：{{ order.created_at }}</div>
+      <h2 style="margin:0 0 6px;font-size:20px;color:#0f294d;">{{ order.title }}</h2>
+      <div style="font-size:13px;color:#4a5a70;">{{ order.subtitle }}</div>
+    </div>
+    <div style="text-align:right;">
+      <div style="font-size:12px;color:#66758c;">订单总额</div>
+      <div class="ct-price-amount">¥{{ '%g'|format(order.total) }}</div>
+    </div>
+  </div>
+
+  <div class="ct-profile-grid" style="margin-bottom:20px;">
+    {% if order.kind == 'hotel' %}
+      <div class="ct-profile-label">入住酒店</div>
+      <div class="ct-profile-val">
+        {{ order.destination }}
+        {% if order.meta.hotel_id %}<a href="/hotels/{{ order.meta.hotel_id }}" style="margin-left:10px;font-size:12px;">查看酒店详情 ›</a>{% endif %}
+      </div>
+      <div class="ct-profile-label">预订房型</div>
+      <div class="ct-profile-val">{{ order.meta.room_name or '标准房型' }} · {{ order.meta.breakfast or '不含早' }}</div>
+      <div class="ct-profile-label">入离日期</div>
+      <div class="ct-profile-val">{{ order.meta.checkin or order.travel_date }} 至 {{ order.meta.checkout or '' }}（共 {{ order.meta.rooms or 1 }} 间 {{ order.meta.nights or 1 }} 晚）</div>
+      <div class="ct-profile-label">入住人</div>
+      <div class="ct-profile-val">{{ order.passenger }}（共 {{ order.meta.guests or 1 }} 位住客）</div>
+      <div class="ct-profile-label">联系电话</div>
+      <div class="ct-profile-val">{{ order.meta.phone or '-' }}{% if order.meta.email %} · {{ order.meta.email }}{% endif %}</div>
+      <div class="ct-profile-label">预计到店</div>
+      <div class="ct-profile-val">{{ order.meta.arrival_time or '14:00 - 18:00' }}</div>
+      {% if order.meta.special_request or order.meta.notes %}
+      <div class="ct-profile-label">特别要求</div>
+      <div class="ct-profile-val">{{ order.meta.special_request or '' }}{% if order.meta.notes %} {{ order.meta.notes }}{% endif %}</div>
+      {% endif %}
+    {% elif order.kind == 'vacation' %}
+      <div class="ct-profile-label">度假线路</div>
+      <div class="ct-profile-val">
+        {{ order.title or order.destination }}
+        {% if order.meta.pkg_id %}<a href="/vacations/detail/{{ order.meta.pkg_id }}" style="margin-left:10px;font-size:12px;">查看线路详情 ›</a>{% endif %}
+      </div>
+      <div class="ct-profile-label">出发 / 目的地</div>
+      <div class="ct-profile-val">{{ order.origin }} → {{ order.destination }}（{{ order.meta.route or '标准线路' }}）</div>
+      <div class="ct-profile-label">出发日期</div>
+      <div class="ct-profile-val">{{ order.travel_date }}（{{ order.meta.adults or 2 }} 成人{% if order.meta.children %} {{ order.meta.children }} 儿童{% endif %}）</div>
+      <div class="ct-profile-label">出行人</div>
+      <div class="ct-profile-val">{{ order.passenger }}</div>
+      <div class="ct-profile-label">联系手机</div>
+      <div class="ct-profile-val">{{ order.meta.phone or '-' }}{% if order.meta.contact_email %} · {{ order.meta.contact_email }}{% endif %}</div>
+    {% elif order.kind == 'ticket' %}
+      <div class="ct-profile-label">景点名称</div>
+      <div class="ct-profile-val">
+        {{ order.title or order.destination }}
+        {% if order.meta.ticket_id %}<a href="/m/tickets/{{ order.meta.ticket_id }}" style="margin-left:10px;font-size:12px;">查看门票详情 ›</a>{% endif %}
+      </div>
+      <div class="ct-profile-label">所选票种</div>
+      <div class="ct-profile-val">{{ order.meta.sku_name or order.meta.service or '标准票' }} · {{ order.meta.qty or 1 }} 张{% if order.meta.policy %}（{{ order.meta.policy }}）{% endif %}</div>
+      <div class="ct-profile-label">入园日期</div>
+      <div class="ct-profile-val">{{ order.travel_date }}{% if order.meta.open_hours %} · 开放时间 {{ order.meta.open_hours }}{% endif %}</div>
+      {% if order.meta.address %}
+      <div class="ct-profile-label">景区地址</div>
+      <div class="ct-profile-val">{{ order.meta.address }}</div>
+      {% endif %}
+      <div class="ct-profile-label">出行人</div>
+      <div class="ct-profile-val">{{ order.passenger }}</div>
+      <div class="ct-profile-label">联系手机</div>
+      <div class="ct-profile-val">{{ order.meta.phone or '-' }}</div>
+      {% if order.meta.verify_code %}
+      <div class="ct-profile-label">入园核销码</div>
+      <div class="ct-profile-val"><strong style="letter-spacing:1px;color:#0086f6;">{{ order.meta.verify_code }}</strong></div>
+      {% endif %}
+    {% elif order.kind == 'car' %}
+      <div class="ct-profile-label">车型与服务</div>
+      <div class="ct-profile-val">{{ order.title }}{% if order.meta.spec %}（{{ order.meta.spec }}）{% endif %}</div>
+      <div class="ct-profile-label">取车 / 上车地点</div>
+      <div class="ct-profile-val">{{ order.meta.pickup or order.origin }}{% if order.meta.dropoff %} → {{ order.meta.dropoff }}{% endif %}</div>
+      <div class="ct-profile-label">用车日期</div>
+      <div class="ct-profile-val">{{ order.travel_date }}{% if order.meta.days %}（共 {{ order.meta.days }} 天）{% endif %}</div>
+      <div class="ct-profile-label">用车人</div>
+      <div class="ct-profile-val">{{ order.passenger }}</div>
+      <div class="ct-profile-label">联系手机</div>
+      <div class="ct-profile-val">{{ order.meta.phone or '-' }}</div>
+      {% if order.meta.verify_code %}
+      <div class="ct-profile-label">用车凭证码</div>
+      <div class="ct-profile-val"><strong style="letter-spacing:1px;color:#0086f6;">{{ order.meta.verify_code }}</strong></div>
+      {% endif %}
+    {% elif order.kind in ('bus', 'ferry') %}
+      <div class="ct-profile-label">行程区间</div>
+      <div class="ct-profile-val">{{ order.origin }} → {{ order.destination }}</div>
+      <div class="ct-profile-label">发班 / 开船时间</div>
+      <div class="ct-profile-val">{{ order.travel_date }} {{ order.meta.depart_time or '' }}{% if order.meta.duration %}（约 {{ order.meta.duration }}）{% endif %}</div>
+      <div class="ct-profile-label">出发 / 到达站</div>
+      <div class="ct-profile-val">{{ order.meta.station or order.origin }} → {{ order.meta.arrive_station or order.destination }}</div>
+      <div class="ct-profile-label">班次 / 船型</div>
+      <div class="ct-profile-val">{{ order.meta.vehicle or order.meta.service or '-' }} · {{ order.meta.qty or 1 }} 张</div>
+      <div class="ct-profile-label">乘车 / 乘船人</div>
+      <div class="ct-profile-val">{{ order.passenger }}</div>
+      <div class="ct-profile-label">联系手机</div>
+      <div class="ct-profile-val">{{ order.meta.phone or '-' }}</div>
+      {% if order.meta.verify_code %}
+      <div class="ct-profile-label">检票电子码</div>
+      <div class="ct-profile-val"><strong style="letter-spacing:1px;color:#0086f6;">{{ order.meta.verify_code }}</strong></div>
+      {% endif %}
+    {% elif order.kind == 'gift' %}
+      <div class="ct-profile-label">礼品卡类型</div>
+      <div class="ct-profile-val">{{ order.title or '携程礼品卡' }}</div>
+      <div class="ct-profile-label">面额与数量</div>
+      <div class="ct-profile-val">{{ order.subtitle or ('¥' ~ ('%g'|format(order.total))) }}</div>
+      <div class="ct-profile-label">收件人</div>
+      <div class="ct-profile-val">{{ order.passenger }}</div>
+      <div class="ct-profile-label">联系手机</div>
+      <div class="ct-profile-val">{{ order.meta.phone or '-' }}</div>
+      {% if order.meta.greeting %}
+      <div class="ct-profile-label">祝福寄语</div>
+      <div class="ct-profile-val">{{ order.meta.greeting }}</div>
+      {% endif %}
+    {% else %}
+      <div class="ct-profile-label">行程区间</div>
+      <div class="ct-profile-val">{{ order.origin }} → {{ order.destination }}</div>
+      <div class="ct-profile-label">出发日期</div>
+      <div class="ct-profile-val">{{ order.travel_date }}{% if order.meta.trip == 'round' and order.meta.return_date %}（往返 · 返回日期 {{ order.meta.return_date }}）{% endif %}</div>
+      <div class="ct-profile-label">车次 / 航班</div>
+      <div class="ct-profile-val">{{ order.meta.service or '-' }} · {{ order.meta.seat or '-' }}</div>
+      <div class="ct-profile-label">乘车/乘机人</div>
+      <div class="ct-profile-val">{{ order.passenger }}</div>
+      <div class="ct-profile-label">联系手机</div>
+      <div class="ct-profile-val">{{ order.meta.phone or '-' }}</div>
+    {% endif %}
+  </div>
+
+  <div style="margin-bottom:20px;">
+    <h3 style="margin:0 0 12px;font-size:15px;color:#0f294d;">订单动态</h3>
+    <ol id="order-timeline" class="ct-timeline">
+      {% for ev in order.timeline_list %}
+      <li>{{ ev }}</li>
+      {% endfor %}
+    </ol>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid #edf1f7;">
+    {% if order.status == '待出行' %}
+      <a class="ct-btn ct-btn-orange" id="request-refund" href="/orders/{{ order.id }}/refund">申请退票 / 取消订单</a>
+    {% elif order.status == '已取消' %}
+      <form method="post" action="/orders/{{ order.id }}/refund-start" style="margin:0;">
+        <button id="start-refund" class="ct-btn ct-btn-primary" type="submit">提交退款处理</button>
+      </form>
+    {% elif order.status == '退款中' %}
+      <form method="post" action="/orders/{{ order.id }}/refund-complete" style="margin:0;">
+        <button id="complete-refund" class="ct-btn ct-btn-primary" type="submit">确认退款到账</button>
+      </form>
+    {% else %}
+      <span id="refund-ineligible" style="color:#66758c;font-size:13px;">
+        {% if order.status == '已退款' %}退款已全部原路退回，不可重复申请。{% else %}该行程已完成，如有疑问请联系携程客服 95010。{% endif %}
+      </span>
+    {% endif %}
+    <a id="back-orders" href="/orders" class="ct-btn">返回订单列表</a>
+  </div>
+</section>
+{% endblock %}

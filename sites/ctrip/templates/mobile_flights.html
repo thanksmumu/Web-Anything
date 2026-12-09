@@ -1,0 +1,331 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<!-- V8.98.2 Clean White Top Header -->
+<header class="m-topbar m-topbar--flight-v2" style="padding-top:8px;">
+  <a href="/m" class="m-back-btn" aria-label="返回首页">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 18l-6-6 6-6"></path>
+      <circle cx="15" cy="18" r="0.6" fill="currentColor"></circle>
+      <circle cx="15" cy="6" r="0.6" fill="currentColor"></circle>
+    </svg>
+  </a>
+  <div class="m-topbar__title" style="display:flex;align-items:center;justify-content:center;gap:6px;">
+    <button type="button" data-open-overlay="m-flight-route-overlay" style="color:#0F294D;font-size:16px;font-weight:800;display:inline-flex;align-items:center;gap:5px;">
+      <span>{{ origin }}</span>
+      <span style="color:#8592A6;font-size:13px;" aria-hidden="true">→</span>
+      <span>{{ destination }}</span>
+      <span style="color:#8592A6;font-size:11px;" aria-hidden="true">▾</span>
+    </button>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <a href="/m/flights?origin={{ destination|urlencode }}&destination={{ origin|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}" class="m-hotel-top-icon" aria-label="低价提醒与返程切换">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7l5 5 4-3 7 7"></path>
+        <path d="M15 16h5v-5"></path>
+        <circle cx="4" cy="7" r="1.4" fill="#1F2937" stroke="none"></circle>
+        <circle cx="13" cy="9" r="1.3" fill="#0086F6" stroke="none"></circle>
+      </svg>
+      <span>低价提醒</span>
+    </a>
+    <a href="/m/messages" class="m-hotel-top-icon" style="position:relative;" aria-label="更多">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="#1F2937" aria-hidden="true">
+        <circle cx="6" cy="12" r="1.7"></circle>
+        <circle cx="12" cy="12" r="1.7"></circle>
+        <circle cx="18" cy="12" r="1.7"></circle>
+        <circle cx="12" cy="12" r="0.6" fill="#1F2937"></circle>
+      </svg>
+      <span>更多</span>
+      {% if unread_count > 0 %}<span class="m-hotel-more-badge">{{ unread_count }}</span>{% endif %}
+    </a>
+  </div>
+</header>
+
+<!-- APK Pale-Yellow Fuel Surcharge Notice Strip (Consistent With 11-05 Tomorrow Pill) -->
+<div class="m-fl-notice-wrap">
+  <a href="/m/messages" class="m-fl-notice-bar">
+    <span class="m-fl-notice-ic">i</span>
+    <span class="m-ellipsis">重要通知：国内燃油费附加费11月5日起上调</span>
+    <span style="color:#B45309;">›</span>
+  </a>
+</div>
+
+<!-- V8.98.2 White Calendar Strip (Active MM-DD, Compact DD on Others) -->
+<div class="m-cal-strip-v2" role="tablist" aria-label="低价日历">
+  <div class="m-cal-strip-v2__scroll m-cal-strip-v2__grid5">
+    {% for day in cal_days[:5] %}
+    <a class="m-cal-day-v2 {% if day.active %}is-active{% endif %}"
+       href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ day.iso }}&cabin={{ cabin }}&direct={{ '1' if direct_only else '0' }}&sort={{ sort_key }}">
+      <span class="m-cal-day-v2__wd">{{ day.wd }}</span>
+      <span class="m-cal-day-v2__md">{{ day.md if day.active else day.md.split('-')[-1] }}</span>
+      <span class="m-cal-day-v2__p">¥{{ day.low_price }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <button type="button" class="m-cal-strip-v2__more" data-open-overlay="m-flight-route-overlay" aria-label="更多日期">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F294D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="4.5" width="18" height="16" rx="2.2"></rect>
+      <line x1="8" y1="2.5" x2="8" y2="6"></line>
+      <line x1="16" y1="2.5" x2="16" y2="6"></line>
+      <line x1="3" y1="9.8" x2="21" y2="9.8"></line>
+      <circle cx="8.5" cy="14.2" r="1" fill="#0F294D" stroke="none"></circle>
+      <circle cx="12" cy="14.2" r="1" fill="#0F294D" stroke="none"></circle>
+      <circle cx="15.5" cy="14.2" r="1" fill="#0F294D" stroke="none"></circle>
+    </svg>
+  </button>
+</div>
+
+<!-- APK Mint Student Welfare Promo Strip (With Branded Green Bag Icon) -->
+<a href="/m/my" class="m-fl-student-bar">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;">
+    <rect x="4" y="8" width="16" height="13" rx="3" fill="#00B578"></rect>
+    <path d="M8.5 8V6.2a3.5 3.5 0 0 1 7 0V8" stroke="#008F5F" stroke-width="2" stroke-linecap="round"></path>
+    <path d="M9 13.5l2 2 4-4" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  <span class="m-fl-student-badge">学生福利</span>
+  <span class="m-fl-student-sub m-ellipsis"><b>惠</b> 完成学生认证 享最高20%优惠</span>
+  <span style="color:#059669;margin-left:auto;">›</span>
+</a>
+
+{% if error_msg %}
+<div class="m-alert" role="alert">{{ error_msg }}</div>
+{% endif %}
+
+<!-- APK-Matched Filter Chips (With Funnel Glyph on 筛选) -->
+<div class="m-native-chip-bar" style="position:sticky;top:46px;z-index:24;">
+  <div class="m-fl-filter-row">
+    <button type="button" class="m-chip-flat" data-open-overlay="m-flight-route-overlay" style="display:inline-flex;align-items:center;gap:3px;">
+      <span>筛选</span>
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="3,5 21,5 14,13 14,19 10,21 10,13"></polygon>
+        <line x1="6" y1="8.5" x2="18" y2="8.5"></line>
+        <circle cx="12" cy="17" r="0.6" fill="currentColor"></circle>
+      </svg>
+    </button>
+    <a class="m-chip-flat {% if morning_only %}is-active{% endif %}"
+       href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}&morning={{ '0' if morning_only else '1' }}&sort={{ sort_key }}">上午出发</a>
+    <a class="m-chip-flat {% if carrier == '中国国航' %}is-active{% endif %}"
+       href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}&carrier={{ '' if carrier == '中国国航' else '中国国航'|urlencode }}">中国国航</a>
+    <a class="m-chip-flat {% if widebody_only %}is-active{% endif %}"
+       href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}&widebody={{ '0' if widebody_only else '1' }}">大机型</a>
+    <a class="m-chip-flat m-chip-flat--outline"
+       href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ 'business' if cabin == 'economy' else 'economy' }}">{{ '公务舱 ▾' if cabin == 'business' else '单成人价格 ▾' }}</a>
+  </div>
+</div>
+
+<!-- Native Flush White Hairline-Separated Flight List (Dense 4+ Cards + Official Airline PNGs) -->
+{% set airline_logos = {
+  'HO': '/assets/official/8111fcd764874f9a869235fb.png',
+  'MU': '/assets/official/433df44ea0a71d2fa82347c1.png',
+  'CZ': '/assets/official/57deb1510cc2b4df2669d13f.png',
+  'CA': '/assets/official/16ecf894a0c759f801570bb4.png',
+  'HU': '/assets/official/02978ee9dc7ac983e6b3a3dd.png',
+  'KN': '/assets/official/7916e6a5f4c0ccd88da4b82d.png',
+  'FM': '/assets/official/433df44ea0a71d2fa82347c1.png',
+  'ZH': '/assets/official/3756b7e93dd068affe6dd0b8.png'
+} %}
+{% set benefit_pairs = [
+  ('优享环球权益卡', '含共享', '经济舱1.6折'),
+  ('宠物进客舱', '含共享', '首乘特惠'),
+  ('绿色飞行奖里程', '含共享', '经济舱1.9折'),
+  ('精品快线 · 宠物友好', '极速出票', '经济舱1.7折'),
+  ('商务快线 · 随心退', '含餐食', '经济舱2.1折')
+] %}
+<section class="m-flush-list m-flush-list--fl-v4">
+  {% for f in flights[:4] %}
+  {% set code = f.service[:2] %}
+  {% set bp = benefit_pairs[loop.index0 % 5] %}
+  <button type="button"
+          class="m-flush-flight m-flush-flight--dense-v4"
+          data-book-trigger="1"
+          data-book-mode="flight"
+          data-book-action="/m/flights/create-order"
+          data-book-title="{{ origin }} - {{ destination }} {{ f.service }}"
+          data-book-sub="{{ f.carrier }} · {{ f.departure }} {{ f.origin_airport }} - {{ f.arrival }} {{ f.destination_airport }}"
+          data-book-price="{{ f.display_price }}"
+          data-eco-price="{{ f.price }}"
+          data-biz-price="{{ f.business_price }}"
+          data-book-unit="张"
+          data-book-hide-qty="1"
+          data-book-need-doc="1"
+          data-book-date="{{ travel_date }}"
+          data-book-fields='{"origin":"{{ origin }}","destination":"{{ destination }}","service":"{{ f.service }}","cabin":"{{ cabin }}"}'>
+    <span class="m-flush-ribbon">{{ '直飞低价' if loop.first else ('精选到达机场' if loop.index == 2 else ('近期热卖' if loop.index == 3 else f.discount_tag)) }}</span>
+    <div class="m-flush-flight__main">
+      <!-- Official Full-Color Airline Logo PNG -->
+      <span class="m-airline-emblem-sm" aria-hidden="true">
+        <img src="{{ airline_logos.get(code, '/assets/official/cb1d941dc8c12052e017bcc9.png') }}" alt="{{ f.carrier }}" width="22" height="22" style="object-fit:contain;">
+      </span>
+
+      <div class="m-flush-flight__times">
+        <div class="m-flush-flight__row">
+          <div style="min-width:54px;">
+            <div class="m-flush-time">{{ f.departure }}</div>
+            <div class="m-flush-port m-ellipsis">{{ f.origin_airport }}</div>
+          </div>
+          <div class="m-flush-mid m-flush-mid--taper">
+            <span class="m-flush-taper-bar"></span>
+          </div>
+          <div style="min-width:54px;">
+            <div class="m-flush-time">{{ f.arrival }}</div>
+            <div class="m-flush-port m-ellipsis">{{ f.destination_airport }}</div>
+          </div>
+        </div>
+        <div class="m-flush-sub">
+          <span>{{ f.carrier }} {{ f.service }} | {{ f.aircraft }}</span>
+          <img src="/assets/official/8a6eabf35547f430fc967e80.png" alt="含餐食" width="12" height="12" style="object-fit:contain;vertical-align:-2px;margin-left:3px;opacity:0.78;">
+        </div>
+        <div class="m-flush-tags">
+          <span class="m-flush-tag m-flush-tag--mint">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;">
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="#10B981"></rect>
+              <path d="M13 7.5v2.8h3.4l-.8 5.2H9.5v-5.2L12 6.5c.6 0 1 .4 1 1z" fill="#FFFFFF"></path>
+              <rect x="6.5" y="10.3" width="2.2" height="5.2" rx="0.6" fill="#D1FAE5"></rect>
+            </svg>
+            <span>{{ bp[0] }}</span>
+          </span>
+          <span class="m-flush-tag">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="flex-shrink:0;">
+              <rect x="2" y="2" width="20" height="20" rx="5" fill="#5B8FF9"></rect>
+              <path d="M17.5 7.5l-3.6 3.5 1 4.2-1.4.8-1.9-3.2-2.6 1.4-.3 1.6-1 .4-.4-2-1.8-.9.6-1 1.7.3 2.4-1.8-3-1.6.9-1.1 4.2 1.1 3.4-3.2c.6-.6 1.7-.3 1.8.5z" fill="#FFFFFF"></path>
+            </svg>
+            <span>{{ bp[1] }}</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="m-flush-price">
+        <div class="m-fl-price-top">
+          {% if loop.index == 4 %}<span class="m-fl-low-seat">少量</span>{% endif %}
+          <span class="m-price-val" style="font-size:18px;">¥{{ f.display_price }}</span>
+          <span class="m-fl-star" aria-hidden="true">☆</span>
+        </div>
+        <div style="font-size:10px;color:#8592A6;margin-top:1px;">{{ '公务舱特惠' if cabin == 'business' else bp[2] }}</div>
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top:2px;margin-left:auto;display:block;">
+          <polyline points="6 9 12 15 18 9"></polyline>
+          <circle cx="6" cy="9" r="0.5" fill="#9CA3AF"></circle>
+          <circle cx="18" cy="9" r="0.5" fill="#9CA3AF"></circle>
+        </svg>
+      </div>
+    </div>
+    {% if code == 'CZ' %}
+    <div class="m-fl-upgrade-bar">
+      <span>明珠经济舱：座椅更宽敞 · 座位更靠前</span>
+      <span style="color:#0086F6;font-weight:700;">+¥150升级 ›</span>
+    </div>
+    {% elif loop.index == 3 and code == 'CA' %}
+    <div class="m-fl-upgrade-bar">
+      <span>国航悦享经济舱：前排宽敞座椅 · 优先登机</span>
+      <span style="color:#0086F6;font-weight:700;">+¥150升级 ›</span>
+    </div>
+    {% endif %}
+  </button>
+  {% endfor %}
+
+  <!-- APK-Matched Subtle Bottom Multi-Modal Combo Strip (飞机+ / 空铁) -->
+  <div class="m-fl-combo-strip">
+    <a href="/m/flights?origin={{ destination|urlencode }}&destination={{ origin|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}" class="m-fl-combo-card">
+      <span class="m-fl-combo-tag m-fl-combo-tag--warm">飞机+</span>
+      <span class="m-fl-combo-time">{{ flights[0].departure if flights else '20:45' }} → {{ flights[0].arrival if flights else '22:55' }}</span>
+      <span class="m-fl-combo-price">¥{{ flights[0].display_price if flights else 588 }}</span>
+    </a>
+    <a href="/m/trains?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}" class="m-fl-combo-card m-fl-combo-card--rail">
+      <span class="m-fl-combo-tag m-fl-combo-tag--mint">空铁</span>
+      <span class="m-fl-combo-time">飞机+高铁</span>
+    </a>
+  </div>
+</section>
+{% endblock %}
+
+{% block bottom_bar %}
+<!-- V8.98.2 Flight Channel Dedicated 4-Tab Sort Bar (Native Rich Icons) -->
+<nav class="m-tabbar m-tabbar--4" aria-label="机票排序底部栏">
+  <a class="m-tabbar__item {% if sort_key not in ('price','time') and not direct_only %}is-active{% endif %}"
+     href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}&direct=0&sort=pop">
+    <span class="m-tabbar__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 9V5.5a2.5 2.5 0 0 0-2.5-2.5L7.5 11v9.5h10.2a2 2 0 0 0 2-1.7l1.2-7.5A2 2 0 0 0 18.9 9H14z" {% if sort_key not in ('price','time') and not direct_only %}fill="currentColor" fill-opacity="0.18"{% endif %}></path>
+        <rect x="3" y="10.5" width="4.5" height="10" rx="1.2" {% if sort_key not in ('price','time') and not direct_only %}fill="currentColor" fill-opacity="0.18"{% endif %}></rect>
+        <circle cx="5.2" cy="18" r="0.8" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </span>
+    <span>推荐排序</span>
+  </a>
+  <a class="m-tabbar__item {% if direct_only %}is-active{% endif %}"
+     href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}&direct={{ '0' if direct_only else '1' }}&sort={{ sort_key }}">
+    <span class="m-tabbar__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" {% if direct_only %}fill="currentColor" fill-opacity="0.18"{% endif %}></circle>
+        <path d="M16.8 8.2l-3.6 3.5 1.1 4.4-1.4.8-2-3.4-2.8 1.5-.3 1.7-1.1.4-.4-2.1-1.9-1 .6-1.1 1.8.3 2.5-1.9-3.1-1.7.9-1.2 4.3 1.2 3.5-3.4c.7-.6 1.8-.3 1.9.6.1.4-.1.9-.4 1.2z" fill="currentColor" stroke="none"></path>
+        <circle cx="12" cy="12" r="0.5" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </span>
+    <span>直飞优先</span>
+  </a>
+  <a class="m-tabbar__item {% if sort_key == 'time' %}is-active{% endif %}"
+     href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}&direct={{ '1' if direct_only else '0' }}&sort=time">
+    <span class="m-tabbar__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" {% if sort_key == 'time' %}fill="currentColor" fill-opacity="0.18"{% endif %}></circle>
+        <line x1="12" y1="7" x2="12" y2="12"></line>
+        <line x1="12" y1="12" x2="15.5" y2="14"></line>
+        <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"></circle>
+      </svg>
+    </span>
+    <span>时间排序</span>
+  </a>
+  <a class="m-tabbar__item {% if sort_key == 'price' %}is-active{% endif %}"
+     href="/m/flights?origin={{ origin|urlencode }}&destination={{ destination|urlencode }}&date={{ travel_date }}&cabin={{ cabin }}&direct={{ '1' if direct_only else '0' }}&sort=price">
+    <span class="m-tabbar__icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" {% if sort_key == 'price' %}fill="currentColor" fill-opacity="0.18"{% endif %}></circle>
+        <path d="M9 8l3 3.8L15 8"></path>
+        <line x1="8.8" y1="12.8" x2="15.2" y2="12.8"></line>
+        <line x1="8.8" y1="15.6" x2="15.2" y2="15.6"></line>
+        <line x1="12" y1="11.8" x2="12" y2="17.8"></line>
+      </svg>
+    </span>
+    <span>价格排序</span>
+  </a>
+</nav>
+{% endblock %}
+
+{% block overlays %}
+  {% include 'mobile_book_sheet.html' %}
+
+  <!-- Route Picker Sheet -->
+  <div class="m-overlay" id="m-flight-route-overlay" role="dialog" aria-modal="true" aria-label="修改机票航线">
+    <div class="m-sheet">
+      <div class="m-sheet__head">
+        <span class="m-sheet__title">选择出发与到达城市</span>
+        <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <form method="get" action="/m/flights">
+        <div class="m-sheet__body">
+          <div class="m-swap-row" style="border-bottom:0;">
+            <input class="m-input" id="m-fl-origin" name="origin" value="{{ origin }}" placeholder="出发城市" aria-label="出发城市">
+            <button type="button" class="m-swap-btn" data-swap-pair="m-fl-origin,m-fl-dest" aria-label="互换城市">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M7 10h14l-4-4M17 14H3l4 4"></path></svg>
+            </button>
+            <input class="m-input" id="m-fl-dest" name="destination" value="{{ destination }}" placeholder="到达城市" aria-label="到达城市">
+          </div>
+          <div class="m-field" style="margin-top:10px;">
+            <label class="m-field__label" for="m-fl-date">出发日期</label>
+            <input class="m-input" type="date" id="m-fl-date" name="date" min="2026-11-04" value="{{ travel_date }}">
+          </div>
+          <div style="font-size:12px;font-weight:700;margin:10px 0 6px;">热门直飞航线</div>
+          <div class="m-hscroll">
+            {% for o, d in [('上海','北京'),('上海','三亚'),('上海','成都'),('上海','广州'),('北京','上海'),('北京','三亚')] %}
+            <a class="m-pill" href="/m/flights?origin={{ o|urlencode }}&destination={{ d|urlencode }}&date={{ travel_date }}">{{ o }} - {{ d }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="m-sheet__foot">
+          <button type="submit" class="m-btn m-btn--block">查询航班</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

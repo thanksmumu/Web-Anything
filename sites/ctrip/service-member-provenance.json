@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "status": "implemented",
+  "source_routes": [
+    "https://kefu.ctrip.com/index",
+    "https://help.ctrip.com/?menuId=1",
+    "https://help.ctrip.com/"
+  ],
+  "candidate_routes": [
+    "/customer-service",
+    "/help?menuId=1",
+    "/help"
+  ],
+  "actionable_controls": [
+    "#service-faq-member",
+    "#help-question-home"
+  ],
+  "source_control": ".question_type .type-list a:text-is(\"会员服务\")",
+  "source_evidence": [
+    "evidence/browser-worker/authorized-browser-export/routes/customer-service-responsive900-b6-1794949745.json",
+    "evidence/browser-worker/authorized-browser-export/routes/customer-service-desktop-b6-1794949745.json",
+    "evidence/browser-worker/authorized-browser-export/routes/service-member-entry900-b6-1794949745.json",
+    "evidence/browser-worker/authorized-browser-export/routes/service-member-entry-desktop-b6-1794949745.json",
+    "evidence/browser-worker/authorized-browser-export/routes/service-member-destination900-b6-1794949745.json",
+    "evidence/browser-worker/authorized-browser-export/routes/service-member-destination-desktop-b6-1794949745.json"
+  ],
+  "interaction_checks": [
+    "sdk-output-auto-b6-1794949745/service-member-checks.json",
+    "sdk-output-auto-b6-1794949745/service-member-replay.json"
+  ],
+  "implementation": "Restores only the disabled public FAQ member-service link, preserving source new-tab target and Help menuId=1. Reuses the existing sidebar topic action to select source-observed first member-service topic (会员注册) and empty question panel. No registration/login form or question answers invented. No CSS/assets/fixtures/database changes.",
+  "limitations": [
+    "Source customer-service900 is also fixed-width and clipped. This is a public control repair, not a responsive-layout pass or waiver; customer-service, Help, vacation, account menu and attractions responsive failures remain.",
+    "Public Help getHotQuestions/getDetailContent POSTs are blocked by worker. Only observed empty answer-data structure is reproduced.",
+    "Source member-service click opened a popup while worker session remained on parent; public destination was inspected using its exact observed href. No popup content or successful cross-tab replay is inferred from the click alone.",
+    "All13 required families and extra corporate-information retained,12 implemented0 verified, account/service pending."
+  ],
+  "blocked_requests": [
+    {
+      "method": "POST",
+      "url": "https://help.ctrip.com/getHotQuestions",
+      "reason": "source_non_read_request"
+    },
+    {
+      "method": "POST",
+      "url": "https://help.ctrip.com/getDetailContent",
+      "reason": "source_non_read_request"
+    }
+  ]
+}

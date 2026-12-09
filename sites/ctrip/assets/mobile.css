@@ -1,0 +1,7127 @@
+/* Ctrip Mobile App (m.ctrip.com) Design System & Layout */
+:root {
+  --m-bg: #F4F6F9;
+  --m-desk-bg: #E8EEF5;
+  --m-card: #FFFFFF;
+  --m-blue: #0086F6;
+  --m-blue-dark: #006CE1;
+  --m-blue-grad: linear-gradient(90deg, #199BFF 0%, #0076F6 100%);
+  --m-orange: #FF7D00;
+  --m-orange-grad: linear-gradient(90deg, #FF9900 0%, #FF6B00 100%);
+  --m-mint-bg: #E8F8F2;
+  --m-mint: #00A870;
+  --m-gold-bg: #EFE2C8;
+  --m-gold: #C49B57;
+  --m-gold-dark: #7B561B;
+  --m-red: #FF4D1A;
+  --m-ink: #0F294D;
+  --m-sub: #455873;
+  --m-muted: #8592A6;
+  --m-line: #EAECEF;
+  --m-radius: 12px;
+  --m-tabbar-h: 56px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--m-ink);
+  background: var(--m-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Shell: 390px centered mobile frame on desktop, 100% fluid on <=480px */
+.m-shell {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  background: var(--m-bg);
+  position: relative;
+  padding-bottom: calc(var(--m-tabbar-h) + 18px);
+  overflow-x: clip;
+}
+
+@media (min-width: 481px) {
+  body {
+    background: var(--m-desk-bg);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+  }
+  .m-shell {
+    width: 390px;
+    max-width: 390px;
+    box-shadow: 0 12px 44px rgba(15, 41, 77, 0.14), 0 0 0 1px rgba(15, 41, 77, 0.06);
+  }
+}
+
+.m-main {
+  width: 100%;
+  min-width: 0;
+}
+
+.m-sec {
+  padding: 0 12px;
+  margin-top: 10px;
+}
+
+.m-card {
+  background: var(--m-card);
+  border-radius: var(--m-radius);
+  box-shadow: 0 2px 10px rgba(15, 41, 77, 0.04);
+}
+
+.m-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.m-hide {
+  display: none !important;
+}
+
+/* Sticky Channel Top Bars */
+.m-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.m-topbar--blue {
+  background: var(--m-blue-grad);
+  color: #FFFFFF;
+  border-bottom: 0;
+}
+
+.m-topbar--soft {
+  background: linear-gradient(180deg, #DCEEFF 0%, #EEF6FF 100%);
+  border-bottom: 0;
+}
+
+.m-back-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-topbar--blue .m-back-btn {
+  color: #FFFFFF;
+}
+
+.m-topbar__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.m-topbar__action {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--m-blue);
+  white-space: nowrap;
+  padding: 4px 6px;
+}
+
+.m-topbar--blue .m-topbar__action {
+  color: #FFFFFF;
+}
+
+/* Bottom 5-Tab Navigation Bar */
+.m-tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--m-tabbar-h);
+  background: #FFFFFF;
+  border-top: 1px solid var(--m-line);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  z-index: 60;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (min-width: 481px) {
+  .m-tabbar {
+    width: 390px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+
+.m-tabbar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #5C6B80;
+  font-size: 11px;
+  font-weight: 500;
+  position: relative;
+}
+
+.m-tabbar__item.is-active {
+  color: var(--m-blue);
+  font-weight: 700;
+}
+
+.m-tabbar__icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-tabbar__badge {
+  position: absolute;
+  top: -4px;
+  right: -10px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: var(--m-red);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border: 1.5px solid #FFFFFF;
+}
+
+/* Home Top Search Header */
+.m-home-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: #FFFFFF;
+  padding: 10px 12px 10px;
+}
+
+.m-search-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 6px 0 12px;
+  border: 1.5px solid var(--m-blue);
+  border-radius: 999px;
+  background: #FFFFFF;
+}
+
+.m-search-pill__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+  color: var(--m-ink);
+}
+
+.m-search-pill__input::placeholder {
+  color: var(--m-muted);
+}
+
+.m-search-pill__btn {
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--m-blue-grad);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Home 5x3 King Kong Grid Carousel */
+.m-kk-wrap {
+  background: #FFFFFF;
+  padding: 2px 12px 10px;
+}
+
+.m-kk-viewport {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.m-kk-track {
+  display: flex;
+  width: 200%;
+  transition: transform 260ms cubic-bezier(0.22, 0.8, 0.36, 1);
+}
+
+.m-kk-track.is-page-2 {
+  transform: translateX(-50%);
+}
+
+.m-kk-page {
+  width: 50%;
+  flex-shrink: 0;
+}
+
+.m-kk-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.m-kk-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.m-kk-col--coral {
+  background: linear-gradient(180deg, #FA5956 0%, #FB7352 55%, #FB8650 100%);
+}
+
+.m-kk-col--sky {
+  background: linear-gradient(180deg, #3C83FA 0%, #469BFA 55%, #50B2FA 100%);
+}
+
+.m-kk-col--indigo {
+  background: linear-gradient(180deg, #5E82FC 0%, #6293FD 55%, #66A4FF 100%);
+}
+
+.m-kk-col--teal {
+  background: linear-gradient(180deg, #2EC3B6 0%, #3DCDAE 55%, #4CD6A9 100%);
+}
+
+.m-kk-col--amber {
+  background: linear-gradient(180deg, #FF8B3A 0%, #FFA040 55%, #FFB647 100%);
+}
+
+.m-kk-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 4px 2px;
+  transition: opacity 140ms ease;
+}
+
+.m-kk-cell:active {
+  opacity: 0.86;
+}
+
+.m-kk-cell--main {
+  height: 62px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.m-kk-cell--sub {
+  height: 44px;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.m-kk-cell--sub2 {
+  height: 44px;
+  background: rgba(255, 255, 255, 0.26);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* King Kong Page 2 Shortcut Grid */
+.m-kk-more {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 6px;
+  padding: 12px 6px;
+  background: #F7FAFF;
+  border: 1px solid #E5EFFC;
+  border-radius: 14px;
+  height: 154px;
+  align-content: center;
+}
+
+.m-kk-more__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--m-ink);
+}
+
+.m-kk-more__ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+
+.m-kk-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.m-kk-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 99px;
+  background: #D0DAE8;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.m-kk-dot.is-active {
+  width: 18px;
+  background: var(--m-blue);
+}
+
+.m-kk-switch-btn {
+  font-size: 11px;
+  color: var(--m-muted);
+  padding: 1px 6px;
+}
+
+/* Home Dual Promo Cards */
+.m-promo-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-promo-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 2px 10px rgba(15, 41, 77, 0.04);
+  min-width: 0;
+}
+
+.m-promo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.m-promo-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--m-ink);
+}
+
+.m-promo-title--gold {
+  color: var(--m-gold-dark);
+}
+
+.m-promo-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.m-promo-tag--live {
+  background: linear-gradient(90deg, #FF5B4A 0%, #FF823A 100%);
+  color: #FFFFFF;
+}
+
+.m-promo-tag--gold {
+  background: var(--m-gold-bg);
+  color: var(--m-gold-dark);
+}
+
+.m-live-box {
+  display: block;
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 108px;
+}
+
+.m-live-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-live-box__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 41, 77, 0.05) 35%, rgba(15, 41, 77, 0.78) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px;
+  color: #FFFFFF;
+}
+
+.m-live-box__name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.m-live-box__price {
+  font-size: 13px;
+  font-weight: 800;
+  color: #FFD166;
+  margin-top: 2px;
+}
+
+.m-rank-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.m-rank-mini {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  height: 108px;
+  display: block;
+}
+
+.m-rank-mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-rank-mini__cap {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 16px 5px 5px;
+  background: linear-gradient(180deg, transparent 0%, rgba(15, 41, 77, 0.85) 100%);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Home 2-Col Waterfall Feed */
+.m-sec-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 12px 2px 8px;
+}
+
+.m-sec-title h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--m-ink);
+}
+
+.m-sec-title__more {
+  font-size: 12px;
+  color: var(--m-muted);
+}
+
+.m-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-feed-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.m-feed-card__img {
+  position: relative;
+  width: 100%;
+  height: 112px;
+  background: #E8EEF5;
+}
+
+.m-feed-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-feed-card__badge {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  background: rgba(15, 41, 77, 0.72);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  max-width: calc(100% - 12px);
+}
+
+.m-feed-card__body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.m-feed-card__title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--m-ink);
+  line-height: 1.3;
+  min-height: 34px;
+}
+
+.m-feed-card__meta {
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+.m-feed-card__price {
+  margin-top: auto;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--m-blue);
+}
+
+.m-feed-card__price small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--m-muted);
+  margin-left: 2px;
+}
+
+/* Floating Daily Sign-In FAB */
+.m-signin-fab {
+  position: fixed;
+  bottom: 70px;
+  right: 12px;
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--m-orange-grad);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(255, 118, 0, 0.36);
+}
+
+.m-signin-fab.is-done {
+  background: linear-gradient(90deg, #1BB985 0%, #00A870 100%);
+  box-shadow: 0 6px 18px rgba(0, 168, 112, 0.28);
+}
+
+@media (min-width: 481px) {
+  .m-signin-fab {
+    right: calc(50% - 195px + 12px);
+  }
+}
+
+/* Horizontal Scrollable Pills & Tabs */
+.m-hscroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 0;
+}
+
+.m-hscroll::-webkit-scrollbar {
+  display: none;
+}
+
+.m-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid #E3E8F0;
+  color: var(--m-sub);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-pill.is-active {
+  background: #E8F4FF;
+  border-color: var(--m-blue);
+  color: var(--m-blue);
+}
+
+.m-pill--mint {
+  background: var(--m-mint-bg);
+  border-color: transparent;
+  color: var(--m-mint);
+}
+
+.m-tabs-sticky {
+  position: sticky;
+  top: 48px;
+  z-index: 25;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--m-line);
+  padding: 0 12px;
+}
+
+.m-tab-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m-tab-line::-webkit-scrollbar {
+  display: none;
+}
+
+.m-tab-line__item {
+  position: relative;
+  padding: 11px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--m-sub);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-tab-line__item.is-active {
+  color: var(--m-blue);
+  font-weight: 800;
+}
+
+.m-tab-line__item.is-active::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--m-blue);
+}
+
+/* Primary Buttons */
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--m-blue-grad);
+}
+
+.m-btn--orange {
+  background: var(--m-orange-grad);
+}
+
+.m-btn--ghost {
+  background: #F0F5FB;
+  color: var(--m-blue);
+}
+
+.m-btn--outline {
+  background: #FFFFFF;
+  color: var(--m-sub);
+  border: 1px solid #D5DEE9;
+}
+
+.m-btn--danger {
+  background: #FFF1EE;
+  color: var(--m-red);
+  border: 1px solid #FFD2C7;
+}
+
+.m-btn--sm {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+.m-btn--block {
+  width: 100%;
+}
+
+/* Tickets Channel */
+.m-hero-banner {
+  position: relative;
+  width: 100%;
+  height: 154px;
+  overflow: hidden;
+  background: #0F294D;
+}
+
+.m-hero-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+}
+
+.m-hero-banner__mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 41, 77, 0.35) 0%, rgba(15, 41, 77, 0.72) 100%);
+  padding: 12px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #FFFFFF;
+}
+
+.m-hero-float-search {
+  margin: -22px 12px 0;
+  position: relative;
+  z-index: 10;
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 5px 6px 5px 12px;
+  box-shadow: 0 6px 18px rgba(15, 41, 77, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-podium-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.05);
+  display: flex;
+  flex-direction: column;
+}
+
+.m-podium-card__img {
+  position: relative;
+  height: 78px;
+}
+
+.m-podium-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-podium-rank {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 0 0 8px 0;
+  font-size: 10px;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.m-podium-rank--1 { background: linear-gradient(90deg, #F5A623 0%, #E67E00 100%); }
+.m-podium-rank--2 { background: linear-gradient(90deg, #7C8FA6 0%, #566981 100%); }
+.m-podium-rank--3 { background: linear-gradient(90deg, #CC8456 0%, #A8643B 100%); }
+
+.m-podium-card__body {
+  padding: 6px;
+}
+
+.m-podium-card__name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--m-ink);
+}
+
+.m-podium-card__price {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--m-blue);
+  margin-top: 2px;
+}
+
+/* Ticket / Hotel High-Density Horizontal Card */
+.m-list-card {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+  margin-bottom: 8px;
+}
+
+.m-list-card__thumb {
+  width: 102px;
+  height: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  background: #E8EEF5;
+}
+
+.m-list-card__thumb--hotel {
+  width: 106px;
+  height: 150px;
+}
+
+.m-list-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-list-card__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.m-list-card__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--m-ink);
+  line-height: 1.3;
+}
+
+.m-score-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.m-score-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--m-blue);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.m-score-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--m-blue);
+}
+
+.m-score-meta {
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+.m-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.m-tag {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #F0F6FF;
+  color: var(--m-blue);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-tag--mint {
+  background: var(--m-mint-bg);
+  color: var(--m-mint);
+}
+
+.m-tag--warm {
+  background: #FFF3E5;
+  color: #D96500;
+}
+
+.m-price-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.m-price-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--m-blue);
+  line-height: 1.1;
+}
+
+.m-price-val small {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--m-muted);
+}
+
+.m-price-orig {
+  font-size: 11px;
+  color: var(--m-muted);
+  text-decoration: line-through;
+  margin-right: 4px;
+}
+
+/* Split View (Ticket SKU / Car Categories) */
+.m-split {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.m-split__nav {
+  width: 82px;
+  flex-shrink: 0;
+  background: #EEF3F9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.m-split__nav-btn {
+  width: 100%;
+  padding: 12px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-sub);
+  text-align: center;
+  border-left: 3px solid transparent;
+  display: block;
+}
+
+.m-split__nav-btn.is-active {
+  background: #FFFFFF;
+  color: var(--m-blue);
+  font-weight: 800;
+  border-left-color: var(--m-blue);
+}
+
+.m-split__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Ticket Detail SKU Card */
+.m-sku-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m-sku-card__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--m-ink);
+  line-height: 1.35;
+}
+
+.m-sku-card__policy {
+  font-size: 11px;
+  color: var(--m-mint);
+}
+
+.m-sku-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* Cars Page Specific */
+.m-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+
+.m-ios-switch {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 24px;
+}
+
+.m-ios-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.m-ios-switch__slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background: #CBD5E1;
+  transition: background 180ms ease;
+  cursor: pointer;
+}
+
+.m-ios-switch__slider::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 180ms ease;
+}
+
+.m-ios-switch input:checked + .m-ios-switch__slider {
+  background: var(--m-blue);
+}
+
+.m-ios-switch input:checked + .m-ios-switch__slider::before {
+  transform: translateX(18px);
+}
+
+.m-car-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+}
+
+.m-car-card__top {
+  display: flex;
+  gap: 10px;
+}
+
+.m-car-card__img {
+  width: 96px;
+  height: 68px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  background: #EEF3F9;
+}
+
+.m-car-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-vr-badge {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(15, 41, 77, 0.78);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.m-vip-save {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #FFF3E5;
+  color: #D96500;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Transfer Form Card */
+.m-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #EAF1FA;
+  border-radius: 10px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.m-seg__btn {
+  height: 34px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--m-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-seg__btn.is-active {
+  background: #FFFFFF;
+  color: var(--m-blue);
+  box-shadow: 0 2px 6px rgba(15, 41, 77, 0.08);
+}
+
+.m-route-fields {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.m-route-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F6F8FB;
+}
+
+.m-route-field input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.m-route-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #FFFFFF;
+}
+
+.m-route-dot--blue { background: var(--m-blue); }
+.m-route-dot--orange { background: var(--m-orange); }
+
+/* Bus & Ferry Header */
+.m-bf-hero {
+  background: linear-gradient(135deg, #1182F6 0%, #24A4FF 60%, #4AC0FF 100%);
+  color: #FFFFFF;
+  padding: 12px 14px 36px;
+  position: relative;
+  overflow: hidden;
+}
+
+.m-bf-card {
+  margin: -26px 12px 0;
+  position: relative;
+  z-index: 10;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 6px 20px rgba(15, 41, 77, 0.08);
+}
+
+.m-swap-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.m-swap-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--m-ink);
+  background: transparent;
+}
+
+.m-swap-input--right {
+  text-align: right;
+}
+
+.m-swap-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #EEF6FF;
+  color: var(--m-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Hotels Filter Bar */
+.m-filter-bar {
+  position: sticky;
+  top: 48px;
+  z-index: 25;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--m-line);
+  height: 40px;
+}
+
+.m-filter-bar__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-sub);
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.m-filter-bar__btn.is-active {
+  color: var(--m-blue);
+  font-weight: 700;
+}
+
+/* Flights Low-Price Calendar Strip & 3-Col Flight Card */
+.m-cal-strip {
+  background: var(--m-blue-grad);
+  padding: 4px 10px 10px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m-cal-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.m-cal-day {
+  min-width: 56px;
+  padding: 6px 4px;
+  border-radius: 8px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+.m-cal-day.is-active {
+  background: #FFFFFF;
+  color: var(--m-blue);
+  box-shadow: 0 3px 10px rgba(0, 62, 140, 0.22);
+}
+
+.m-cal-day__wd { font-size: 10px; font-weight: 600; }
+.m-cal-day__md { font-size: 11px; font-weight: 700; }
+.m-cal-day__p { font-size: 11px; font-weight: 800; }
+
+.m-flight-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+}
+
+.m-flight-card__mint {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--m-mint-bg);
+  color: var(--m-mint);
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.m-flight-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.8fr) minmax(0, 1.35fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-flight-time {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--m-ink);
+  line-height: 1.15;
+}
+
+.m-flight-port {
+  font-size: 11px;
+  color: var(--m-muted);
+  margin-top: 2px;
+}
+
+.m-flight-mid {
+  text-align: center;
+  font-size: 10px;
+  color: var(--m-muted);
+}
+
+.m-flight-line {
+  height: 1px;
+  background: #CBD5E1;
+  margin: 4px 2px;
+  position: relative;
+}
+
+.m-flight-price-col {
+  text-align: right;
+  min-width: 74px;
+}
+
+.m-discount-pill {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 5px;
+  border: 1px solid #8AD8BA;
+  border-radius: 4px;
+  color: var(--m-mint);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.m-flight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #EAECEF;
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+/* Messages Center */
+.m-msg-hero {
+  background: linear-gradient(180deg, #D9ECFF 0%, #EEF6FF 65%, #F4F6F9 100%);
+  padding: 12px 12px 16px;
+}
+
+.m-msg-cats {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 14px 8px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  box-shadow: 0 4px 16px rgba(15, 41, 77, 0.06);
+}
+
+.m-msg-cat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--m-ink);
+  position: relative;
+}
+
+.m-msg-cat.is-active {
+  color: var(--m-blue);
+  font-weight: 800;
+}
+
+.m-msg-cat__circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  position: relative;
+}
+
+.m-msg-cat__circle--trip { background: linear-gradient(135deg, #279DFF 0%, #0070F3 100%); }
+.m-msg-cat__circle--social { background: linear-gradient(135deg, #FF9933 0%, #FF6B00 100%); }
+.m-msg-cat__circle--account { background: linear-gradient(135deg, #32C5B4 0%, #00A870 100%); }
+.m-msg-cat__circle--vip { background: linear-gradient(135deg, #DFB974 0%, #B78538 100%); }
+
+.m-msg-item {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+}
+
+.m-msg-item.is-unread {
+  border-left: 3px solid var(--m-blue);
+}
+
+.m-msg-item__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-msg-item__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--m-ink);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--m-red);
+  flex-shrink: 0;
+}
+
+.m-msg-item__body {
+  font-size: 12px;
+  color: var(--m-sub);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.m-msg-item__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+/* Trips & Orders */
+.m-order-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.m-order-tab {
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--m-sub);
+  position: relative;
+}
+
+.m-order-tab.is-active {
+  color: var(--m-blue);
+  font-weight: 800;
+}
+
+.m-order-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--m-blue);
+}
+
+.m-trip-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px rgba(15, 41, 77, 0.05);
+  border: 1px solid transparent;
+}
+
+.m-trip-card.is-highlight {
+  border-color: var(--m-blue);
+  box-shadow: 0 4px 16px rgba(0, 134, 246, 0.16);
+}
+
+.m-trip-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #F1F4F8;
+}
+
+.m-trip-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--m-ink);
+}
+
+.m-trip-src {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #EEF5FF;
+  color: var(--m-blue);
+}
+
+.m-status-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.m-status-badge--upcoming { background: #E8F4FF; color: var(--m-blue); }
+.m-status-badge--done { background: var(--m-mint-bg); color: var(--m-mint); }
+.m-status-badge--unpaid { background: #FFF3E5; color: var(--m-orange); }
+.m-status-badge--cancel { background: #F1F4F8; color: var(--m-muted); }
+
+.m-trip-card__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--m-ink);
+  margin: 8px 0 3px;
+}
+
+.m-trip-card__sub {
+  font-size: 12px;
+  color: var(--m-sub);
+}
+
+.m-trip-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+.m-trip-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F4F8;
+  flex-wrap: wrap;
+}
+
+/* My Profile Page */
+.m-my-hero {
+  background: linear-gradient(160deg, #CFE7FF 0%, #E7F3FF 45%, #F4F6F9 100%);
+  padding: 16px 12px 12px;
+}
+
+.m-vip-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(15, 41, 77, 0.08);
+}
+
+.m-vip-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.m-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 4px 10px rgba(15, 41, 77, 0.14);
+  flex-shrink: 0;
+}
+
+.m-vip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #EFE2C8 0%, #E4CE9F 100%);
+  color: var(--m-gold-dark);
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+
+.m-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #EDF2F8;
+  text-align: center;
+}
+
+.m-stat-num {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--m-ink);
+}
+
+.m-stat-lbl {
+  font-size: 11px;
+  color: var(--m-muted);
+  margin-top: 2px;
+}
+
+.m-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px 6px;
+  padding: 14px 8px;
+}
+
+.m-tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--m-sub);
+  text-align: center;
+}
+
+.m-tool-item__ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #F0F6FF;
+  color: var(--m-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlays: Bottom Sheet, Right 75% Slide-out Drawer, QR Modal, Toast */
+.m-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(15, 41, 77, 0.56);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.m-overlay.is-open {
+  display: flex;
+}
+
+@media (min-width: 481px) {
+  .m-overlay {
+    width: 390px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+}
+
+.m-sheet {
+  position: relative;
+  z-index: 201;
+  width: 100%;
+  max-height: 86vh;
+  background: #FFFFFF;
+  border-radius: 18px 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: mSlideUp 220ms ease-out;
+}
+
+@keyframes mSlideUp {
+  from { transform: translateY(36px); opacity: 0.7; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.m-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--m-line);
+}
+
+.m-sheet__title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--m-ink);
+}
+
+.m-sheet__close {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #F2F5F9;
+  color: var(--m-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-sheet__body {
+  padding: 14px 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.m-sheet__foot {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--m-line);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Right 75% Slide-out Filter Drawer */
+.m-overlay--drawer {
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.m-drawer {
+  width: 78%;
+  max-width: 310px;
+  height: 100%;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  animation: mSlideLeft 220ms ease-out;
+}
+
+@keyframes mSlideLeft {
+  from { transform: translateX(48px); opacity: 0.7; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.m-chip-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-chip-box {
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: #F4F6F9;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-sub);
+  text-align: center;
+}
+
+.m-chip-box.is-active {
+  background: #E8F4FF;
+  border-color: var(--m-blue);
+  color: var(--m-blue);
+  font-weight: 700;
+}
+
+/* Form Elements inside Sheets */
+.m-field {
+  margin-bottom: 12px;
+}
+
+.m-field__label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--m-sub);
+  margin-bottom: 5px;
+}
+
+.m-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #D5DEE9;
+  border-radius: 8px;
+  background: #FFFFFF;
+  font-size: 14px;
+  outline: 0;
+}
+
+select.m-input {
+  height: 38px;
+  min-height: 38px;
+  max-height: 40px;
+  line-height: 1.4;
+  padding: 6px 10px;
+}
+
+.m-input:focus {
+  border-color: var(--m-blue);
+  box-shadow: 0 0 0 2px rgba(0, 134, 246, 0.14);
+}
+
+.m-pax-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.m-pax-chip {
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #EEF6FF;
+  border: 1px solid #C5E0FF;
+  color: var(--m-blue);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.m-pax-chip.is-active {
+  background: var(--m-blue);
+  border-color: var(--m-blue);
+  color: #FFFFFF;
+}
+
+.m-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #D5DEE9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.m-stepper button {
+  width: 32px;
+  height: 32px;
+  background: #F4F6F9;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--m-ink);
+}
+
+.m-stepper span {
+  min-width: 34px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+/* QR / Boarding Pass Modal */
+.m-overlay--center {
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.m-qr-modal {
+  width: 100%;
+  max-width: 336px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(15, 41, 77, 0.28);
+}
+
+.m-qr-modal__head {
+  background: var(--m-blue-grad);
+  color: #FFFFFF;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m-qr-modal__body {
+  padding: 16px;
+  text-align: center;
+}
+
+.m-qr-frame {
+  width: 176px;
+  height: 176px;
+  margin: 10px auto;
+  padding: 10px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-bp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: #F4F8FD;
+  border-radius: 10px;
+  padding: 10px 6px;
+  margin: 10px 0;
+}
+
+.m-bp-cell__k {
+  font-size: 10px;
+  color: var(--m-muted);
+}
+
+.m-bp-cell__v {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--m-ink);
+  margin-top: 2px;
+}
+
+/* Toast */
+.m-toast {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-10px);
+  z-index: 120;
+  max-width: 330px;
+  padding: 9px 16px;
+  border-radius: 99px;
+  background: rgba(15, 41, 77, 0.92);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  text-align: center;
+}
+
+.m-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Alert Banner */
+.m-alert {
+  margin: 8px 12px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: #FFF2EF;
+  border: 1px solid #FFD0C5;
+  color: #C93513;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.m-empty {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--m-muted);
+}
+
+.is-fav {
+  color: #FF4D1A !important;
+}
+
+.is-fav svg {
+  fill: #FF4D1A !important;
+  stroke: #FF4D1A !important;
+}
+
+
+/* ==========================================================================
+   V8.98.2 Native APK Fidelity Upgrade Styles
+   ========================================================================== */
+
+.m-tabbar--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Home V2 Solid Ctrip Blue Brand Bar */
+.m-v2-brandbar {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: linear-gradient(180deg, #1677FF 0%, #1F83FF 100%);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 18px;
+  gap: 8px;
+}
+
+.m-v2-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #FFFFFF;
+}
+
+.m-v2-logo__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-v2-logo__text {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.m-v2-brandbar__right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-v2-hdr-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  padding: 4px 8px 4px 5px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.m-v2-hdr-pill--pts {
+  cursor: pointer;
+}
+
+.m-v2-hdr-ic {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-v2-hdr-ic--vip {
+  background: linear-gradient(135deg, #FDE7B4 0%, #E7B85B 100%);
+  color: #7A4F0E;
+}
+
+.m-v2-hdr-ic--coin {
+  background: linear-gradient(135deg, #FFE07D 0%, #FFAE2B 100%);
+  color: #8A4B00;
+}
+
+.m-v2-signin-tag {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: #FF7D00;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.m-v2-hdr-pill--pts.is-done .m-v2-signin-tag {
+  background: #14B881;
+}
+
+/* Home V2 White Rounded Floating Sheet */
+.m-v2-sheet {
+  position: relative;
+  z-index: 5;
+  margin-top: -12px;
+  background: #F4F6F9;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+}
+
+/* 5x2 Separated Rounded King Kong Grid */
+.m-v2-kk {
+  background: #FFFFFF;
+  padding: 12px 10px 10px;
+}
+
+.m-v2-kk-row1 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.m-v2-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 68px;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  box-shadow: 0 4px 10px rgba(15, 41, 77, 0.08);
+}
+
+.m-v2-tile--coral { background: linear-gradient(180deg, #FA5B56 0%, #FF7C62 100%); }
+.m-v2-tile--orange { background: linear-gradient(180deg, #FFA72A 0%, #FF7D24 100%); }
+.m-v2-tile--blue { background: linear-gradient(180deg, #32A7FF 0%, #0C79F8 100%); }
+.m-v2-tile--purple { background: linear-gradient(180deg, #988BFF 0%, #6A63F6 100%); }
+.m-v2-tile--teal { background: linear-gradient(180deg, #27CCA1 0%, #0AB28A 100%); }
+
+.m-v2-kk-row2 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.m-v2-subtile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1F2D3D;
+  white-space: nowrap;
+}
+
+.m-v2-subtile__ic {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-v2-c--coral { color: #FA5E57; }
+.m-v2-c--orange { color: #FF8C24; }
+.m-v2-c--blue { color: #1989FA; }
+.m-v2-c--purple { color: #7B6EF6; }
+.m-v2-c--teal { color: #15BA92; }
+
+.m-v2-more-pill {
+  width: 100%;
+  margin-top: 8px;
+  height: 30px;
+  border-radius: 999px;
+  background: #F4F6FA;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #36475C;
+}
+
+.m-v2-more-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m-v2-more-drawer {
+  margin-top: 8px;
+  padding: 10px 6px 4px;
+  border-top: 1px solid #EEF2F7;
+}
+
+.m-v2-more-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.m-v2-more-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: #F6F8FC;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2D3E54;
+}
+
+/* Search Box BELOW King Kong Grid */
+.m-v2-search-box {
+  margin: 8px 10px 0;
+  padding: 8px 10px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #EBF4FF 0%, #F4F9FF 100%);
+  border: 1px solid #DCEBFF;
+}
+
+.m-v2-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-v2-search-pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 4px 0 8px;
+  background: #FFFFFF;
+  border: 1.6px solid #1677FF;
+  border-radius: 999px;
+}
+
+.m-v2-ai-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-v2-search-pill__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 12px;
+  color: #0F294D;
+}
+
+.m-v2-search-pill__input::placeholder {
+  color: #6B7C93;
+}
+
+.m-v2-search-pill__btn {
+  width: 34px;
+  height: 28px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2799FF 0%, #1677FF 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-v2-map-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #2D3E54;
+  flex-shrink: 0;
+}
+
+.m-v2-hot-cities {
+  margin-top: 7px;
+  gap: 6px;
+}
+
+.m-v2-city-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #2D3E54;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(15, 41, 77, 0.05);
+}
+
+/* 5-Column Feature Strip */
+.m-v2-feat-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px 10px 4px;
+}
+
+.m-v2-feat-card {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 8px 2px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+}
+
+.m-v2-feat-card__t {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1F2D3D;
+  white-space: nowrap;
+}
+
+.m-v2-feat-card__ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Feed Category Tabs */
+.m-v2-feed-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m-v2-feed-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.m-v2-feed-tab {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  color: #455873;
+  padding: 4px 0 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-v2-feed-tab.is-active {
+  color: #0F294D;
+  font-weight: 800;
+}
+
+.m-v2-feed-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #1677FF 0%, #37C6FF 100%);
+}
+
+/* Floating Glowing AI Assistant Pill */
+.m-v2-ai-fab {
+  position: fixed;
+  bottom: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #F5FBFF 0%, #EEF4FF 55%, #F6F0FF 100%);
+  border: 1.5px solid #96D0FF;
+  color: #0F4EC6;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 6px 20px rgba(22, 119, 255, 0.24), 0 0 14px rgba(84, 198, 255, 0.35);
+}
+
+.m-v2-ai-fab__ic {
+  display: inline-flex;
+  align-items: center;
+}
+
+.m-v2-ai-prompt {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #F4F7FB;
+  color: #0F294D;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* V8.98.2 Cars PlantHome Hero & Curved Tab Card */
+.m-car-hero {
+  background: linear-gradient(135deg, #B6E94B 0%, #56C656 48%, #2196F3 100%);
+  padding: 12px 12px 44px;
+  color: #FFFFFF;
+}
+
+.m-car-hero--transfer {
+  background: linear-gradient(135deg, #87CEFF 0%, #389BFF 55%, #1677FF 100%);
+}
+
+.m-car-hero--charter {
+  background: linear-gradient(135deg, #2DC6A5 0%, #0E9F8B 55%, #0076B6 100%);
+}
+
+.m-car-hero__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m-car-hero__circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(15, 41, 77, 0.32);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-car-hero__title {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.m-car-hero__kicker {
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 6px rgba(15, 41, 77, 0.2);
+}
+
+.m-car-hero__title strong {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: rgba(15, 41, 77, 0.22);
+}
+
+.m-car-plant-wrap {
+  padding: 0 12px;
+  margin-top: -30px;
+  position: relative;
+  z-index: 6;
+}
+
+.m-car-plant-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(15, 41, 77, 0.08);
+}
+
+.m-car-plant-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  background: #EEF4FA;
+}
+
+.m-car-plant-tab {
+  position: relative;
+  text-align: center;
+  padding: 11px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #455873;
+}
+
+.m-car-plant-tab.is-active {
+  background: #FFFFFF;
+  color: #0086F6;
+  font-weight: 800;
+  border-radius: 12px 12px 0 0;
+}
+
+.m-car-plant-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  bottom: 3px;
+  height: 3px;
+  border-radius: 3px;
+  background: #0086F6;
+}
+
+.m-car-plant-body {
+  padding: 12px;
+}
+
+.m-car-plant-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.m-car-plant-lbl {
+  font-size: 12px;
+  color: #8592A6;
+}
+
+.m-car-plant-loc {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid #F0F3F7;
+  font-size: 15px;
+  color: #0F294D;
+}
+
+.m-car-plant-loc__sub {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2D3E54;
+}
+
+.m-car-plant-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 6px;
+  font-size: 13px;
+  color: #0F294D;
+}
+
+.m-car-plant-days {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0086F6;
+}
+
+.m-car-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 9px;
+  font-size: 11px;
+  color: #6B7C93;
+}
+
+.m-car-card__img--studio {
+  background: #F6F8FB;
+  border: 1px solid #EDF1F6;
+}
+
+.m-car-card__img--studio img {
+  object-fit: cover;
+}
+
+/* V8.98.2 Hotel Points Deduction Bar & Diamonds */
+.m-hotel-top-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: #0F294D;
+  flex-shrink: 0;
+}
+
+.m-pts-deduct-bar {
+  background: linear-gradient(90deg, #FFF7EA 0%, #FFFDF8 100%);
+  border: 1px solid #F4E1C0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m-pts-coin-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFD366 0%, #F29B11 100%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-diamond-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.m-diamond-dot {
+  width: 6px;
+  height: 6px;
+  background: #F5A623;
+  transform: rotate(45deg);
+  display: inline-block;
+  border-radius: 1px;
+}
+
+.m-tag--gold {
+  background: #FFF6E5;
+  color: #A16207;
+  border: 1px solid #F3D9A4;
+}
+
+.m-hotel-vip-pill {
+  font-size: 10px;
+  font-weight: 700;
+  color: #D96500;
+  background: #FFF4E6;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-top: 2px;
+  display: inline-block;
+}
+
+/* V8.98.2 Flight White Header, White Calendar Strip & Airline Emblems */
+.m-topbar--flight-v2 {
+  background: #FFFFFF;
+  border-bottom: 0;
+}
+
+.m-cal-strip-v2 {
+  background: #FFFFFF;
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #ECEFF4;
+  padding: 4px 0 8px;
+}
+
+.m-cal-strip-v2__scroll {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.m-cal-strip-v2__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.m-cal-day-v2 {
+  min-width: 56px;
+  padding: 5px 4px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  color: #1F2D3D;
+  flex-shrink: 0;
+}
+
+.m-cal-day-v2.is-active {
+  background: #1677FF;
+  color: #FFFFFF;
+}
+
+.m-cal-day-v2__wd {
+  font-size: 10px;
+  opacity: 0.78;
+}
+
+.m-cal-day-v2__md {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.m-cal-day-v2__p {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.m-cal-strip-v2__more {
+  width: 44px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid #ECEFF4;
+  background: #FFFFFF;
+}
+
+.m-flight-row--v2 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-airline-emblem {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #E8F4FF;
+  color: #0076F6;
+}
+
+.m-airline-emblem--ho { background: #FFF0EB; color: #C2410C; }
+.m-airline-emblem--hu { background: #FEECEC; color: #DC2626; }
+.m-airline-emblem--mu { background: #EBF4FF; color: #1D4ED8; }
+.m-airline-emblem--ca { background: #FDECEC; color: #B91C1C; }
+.m-airline-emblem--cz { background: #E8F6FF; color: #0284C7; }
+.m-airline-emblem--kn { background: #FCECF4; color: #BE185D; }
+
+/* V8.98.2 Champagne Gold My Profile */
+.m-my-hero--gold {
+  background: linear-gradient(170deg, #F6E9D2 0%, #FAF4E8 48%, #F4F6F9 100%);
+  padding: 10px 12px 18px;
+}
+
+.m-my-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.m-my-top-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.m-my-top-btn.is-done {
+  color: #00A870;
+}
+
+.m-my-home-chip {
+  font-size: 11px;
+  font-weight: 700;
+  color: #455873;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.m-gold-vip-card {
+  background: linear-gradient(135deg, #FFF7DF 0%, #F9E8BC 100%);
+  border: 1px solid #F0D99E;
+  border-radius: 14px;
+  padding: 11px 12px;
+  box-shadow: 0 4px 14px rgba(154, 112, 52, 0.12);
+}
+
+.m-gold-vip-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.m-gold-vip-card__promo {
+  font-size: 10px;
+  font-weight: 800;
+  color: #C2410C;
+  background: rgba(255, 232, 224, 0.85);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.m-gold-priv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.m-gold-priv-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-gold-priv-ic {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F5B544 0%, #D98E24 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-gold-priv-t {
+  font-size: 12px;
+  font-weight: 800;
+  color: #5C3A0B;
+  line-height: 1.15;
+}
+
+.m-gold-priv-s {
+  font-size: 10px;
+  color: #8E6A35;
+}
+
+.m-pts-worth-tag {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #FFF1E6;
+  color: #D9531E;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.m-my-order-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 12px 4px;
+  gap: 4px;
+}
+
+.m-my-order-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+.m-mini-dot {
+  position: absolute;
+  top: -4px;
+  right: 12px;
+  font-style: normal;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: #FF4D1A;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
+}
+
+.m-msg-broom-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(15, 41, 77, 0.08);
+  color: #0F294D;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ==========================================================================
+   V2.5 Native App Anti-Webism Polish (Filled Duotone, 3:4 Feed, Flush Lists)
+   ========================================================================== */
+
+/* 1. Cleaner Bare Top Header (Zero Clunky Nested Pills) */
+.m-v2-brandbar {
+  padding: 10px 14px 20px;
+}
+
+.m-v2-logo__text {
+  font-style: italic;
+  letter-spacing: 0.6px;
+}
+
+.m-v2-hdr-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.m-v2-signin-dot {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.24);
+  color: #FFF6D6;
+}
+
+.m-v2-hdr-link.is-done .m-v2-signin-dot {
+  background: rgba(20, 184, 129, 0.9);
+  color: #FFFFFF;
+}
+
+/* 2. Illustrated Depth Inside King Kong Row 1 Tiles */
+.m-v2-tile {
+  position: relative;
+  overflow: hidden;
+  height: 70px;
+  gap: 3px;
+  border-radius: 13px;
+  box-shadow: 0 3px 8px rgba(15, 41, 77, 0.08);
+}
+
+.m-v2-tile__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.m-v2-tile__ic,
+.m-v2-tile span {
+  position: relative;
+  z-index: 2;
+}
+
+.m-v2-tile span {
+  font-size: 12px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.m-v2-subtile {
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1F2937;
+}
+
+/* 3. Tall 3:4 Portrait Editorial Waterfall Feed (Native App Proportions) */
+.m-feed-grid--v25 {
+  gap: 8px;
+  align-items: stretch;
+}
+
+.m-poster-card {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 238px;
+  background: #0F294D;
+  display: block;
+  box-shadow: 0 2px 10px rgba(15, 41, 77, 0.08);
+}
+
+.m-poster-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-poster-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 24, 48, 0.18) 0%, rgba(11, 24, 48, 0.15) 40%, rgba(11, 24, 48, 0.88) 100%);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #FFFFFF;
+}
+
+.m-poster-card__brand {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(15, 23, 42, 0.62);
+  color: #FFE4A8;
+  border: 1px solid rgba(255, 228, 168, 0.35);
+}
+
+.m-poster-card__headline {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.28;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.m-poster-card__sub {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.86);
+  margin-top: 3px;
+}
+
+.m-poster-card__cta {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #F5B864 0%, #E7963A 100%);
+  color: #2A1604;
+}
+
+.m-feed-card--tall {
+  border-radius: 12px;
+  box-shadow: 0 1px 6px rgba(15, 41, 77, 0.05);
+}
+
+.m-feed-card__img--tall {
+  height: 168px;
+}
+
+.m-feed-card__body--compact {
+  padding: 7px 8px 9px;
+  gap: 5px;
+}
+
+.m-feed-card__body--compact .m-feed-card__title {
+  min-height: 32px;
+  font-size: 12.5px;
+  color: #111827;
+}
+
+.m-feed-card__footrow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.m-feed-card__price--sm {
+  margin-top: 0;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* 4. Native Flat Borderless Filter Chips (Replaces Bootstrap Outlined Pills) */
+.m-native-chip-bar {
+  background: #FFFFFF;
+  padding: 7px 12px 8px;
+  border-bottom: 1px solid #F1F3F6;
+}
+
+.m-chip-flat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #F4F5F7;
+  border: 0;
+  color: #374151;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-chip-flat.is-active,
+.m-chip-flat--blue {
+  background: #EBF4FF;
+  color: #0076F6;
+  font-weight: 700;
+}
+
+/* 5. Flush Edge-to-Edge Hairline-Separated Native Hotel & Flight Lists */
+.m-pts-wrap-flush {
+  background: #FFFFFF;
+  padding: 8px 12px 6px;
+}
+
+.m-pts-deduct-bar {
+  background: #FAF3E6;
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 12px;
+}
+
+.m-flush-list {
+  background: #FFFFFF;
+}
+
+.m-flush-hotel {
+  display: flex;
+  gap: 11px;
+  padding: 12px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F0F2F5;
+}
+
+.m-flush-hotel__thumb {
+  width: 110px;
+  height: 162px;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  background: #EEF2F7;
+}
+
+.m-flush-hotel__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Flush Native Flight Row with Top-Left Corner Ribbon */
+.m-flush-flight {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  padding: 20px 12px 13px;
+  border-bottom: 1px solid #EFF1F5;
+}
+
+.m-flush-ribbon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 10px;
+  font-weight: 700;
+  color: #008F63;
+  background: #E6F7F1;
+  padding: 2px 8px;
+  border-radius: 0 0 8px 0;
+}
+
+.m-flush-flight__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.m-flush-flight__times {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-flush-flight__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-flush-time {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.1;
+  letter-spacing: -0.3px;
+}
+
+.m-flush-port {
+  font-size: 11px;
+  color: #6B7280;
+  margin-top: 3px;
+}
+
+.m-flush-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 44px;
+}
+
+.m-flush-dur {
+  font-size: 10px;
+  color: #9CA3AF;
+}
+
+.m-flush-arrow {
+  width: 100%;
+  height: 1.5px;
+  background: #D1D5DB;
+  position: relative;
+}
+
+.m-flush-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-top: 1.5px solid #D1D5DB;
+  border-right: 1.5px solid #D1D5DB;
+  transform: rotate(45deg);
+}
+
+.m-flush-sub {
+  font-size: 11px;
+  color: #8592A6;
+  margin-top: 6px;
+}
+
+.m-flush-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.m-flush-tag {
+  font-size: 10px;
+  font-weight: 600;
+  color: #4B5563;
+  background: #F4F6F9;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.m-flush-tag--mint {
+  background: #ECFDF5;
+  color: #059669;
+}
+
+.m-flush-price {
+  text-align: right;
+  flex-shrink: 0;
+  min-width: 66px;
+}
+
+/* 6. Illustrated Car Hero Banner */
+.m-car-hero--illustrated {
+  position: relative;
+  height: 148px;
+  padding: 12px 12px 0;
+  overflow: hidden;
+  background: #389BFF;
+}
+
+.m-car-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+.m-car-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(15, 41, 77, 0.24) 0%, rgba(15, 41, 77, 0.08) 55%, rgba(15, 41, 77, 0.32) 100%);
+}
+
+.m-car-hero--illustrated .m-car-hero__bar {
+  position: relative;
+  z-index: 2;
+}
+
+.m-car-flat-tags {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.m-car-flat-tags .m-chip-flat {
+  padding: 0 4px;
+  font-size: 11px;
+}
+
+/* 7. Sleeker Native Bottom Tab Bar */
+.m-tabbar {
+  height: 54px;
+  border-top: 1px solid #ECEFF3;
+}
+
+.m-tabbar__item {
+  font-size: 10.5px;
+  color: #4B5563;
+}
+
+.m-tabbar__item.is-active {
+  color: #1677FF;
+}
+
+
+/* =====================================================================
+ * Cycle 2 Verifier-Driven APK V8.98.2 Structural & Fidelity Alignment
+ * ===================================================================== */
+
+/* 1. Home: Bright Editorial Poster + Tall UGC Video Note Card */
+.m-feed-grid--v26 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+
+.m-poster-card--bright {
+  position: relative;
+  display: block;
+  height: 292px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #DCEBFF;
+}
+
+.m-poster-card--bright > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-poster-card__top-overlay {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 14px 10px 26px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(114, 152, 206, 0.72) 0%, rgba(114, 152, 206, 0.25) 68%, transparent 100%);
+  color: #FFFFFF;
+}
+
+.m-poster-card__kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #FFFFFF;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+}
+
+.m-poster-card__big {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1.22;
+  margin-top: 6px;
+  color: #FFFFFF;
+  text-shadow: 0 2px 6px rgba(15, 41, 77, 0.45);
+}
+
+.m-poster-card__goldbar {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #FBE2A4 0%, #F4CA74 100%);
+  color: #5B3A09;
+  font-size: 10px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.m-poster-card__bot-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px 10px 10px;
+  text-align: center;
+  background: linear-gradient(0deg, rgba(24, 34, 52, 0.62) 0%, rgba(24, 34, 52, 0.18) 65%, transparent 100%);
+}
+
+.m-poster-card__foot {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.m-poster-dots {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.m-poster-dots span {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.m-poster-dots span.is-on {
+  width: 10px;
+  border-radius: 99px;
+  background: #FFFFFF;
+}
+
+.m-ugc-card {
+  display: flex;
+  flex-direction: column;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.05);
+}
+
+.m-ugc-card__media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: #E8EFF8;
+}
+
+.m-ugc-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-ugc-card__play {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.48);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-ugc-card__body {
+  padding: 8px 9px 10px;
+}
+
+.m-ugc-card__title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.m-ugc-card__author {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: #8592A6;
+}
+
+.m-ugc-card__ava {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.m-ugc-card__ava img {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.m-ugc-card__views {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Hotels: No-Footer Full-Viewport List + APK Header + Dense Tags */
+.m-topbar--hotel-v26 {
+  gap: 6px;
+  padding: 6px 8px;
+  background: #FFFFFF;
+}
+
+.m-hotel-search-pill {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: #F4F5F7;
+  border-radius: 999px;
+  padding: 4px 10px;
+  height: 36px;
+}
+
+.m-hotel-search-pill__city {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #111827;
+  padding-right: 1px;
+}
+
+.m-hotel-search-pill__stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #111827;
+  white-space: nowrap;
+}
+
+.m-hotel-search-pill__div {
+  width: 1px;
+  height: 16px;
+  background: #DCE2EA;
+  flex-shrink: 0;
+}
+
+.m-hotel-search-pill__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 11.5px;
+  color: #111827;
+}
+
+.m-hotel-more-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 99px;
+  background: #FF4D4F;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 14px;
+  text-align: center;
+}
+
+.m-flush-list--nofooter {
+  padding-bottom: 16px;
+}
+
+.m-flush-hotel--dense {
+  padding: 10px 12px;
+}
+
+.m-hotel-otag {
+  font-size: 9.5px;
+  color: #4B5563;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  padding: 1px 4px;
+  border-radius: 3px;
+  line-height: 1.3;
+}
+
+.m-hotel-otag--gold {
+  color: #A16207;
+  border-color: #F3D9A4;
+  background: #FFFBF0;
+  font-weight: 700;
+}
+
+.m-hotel-rank-bar {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  font-size: 10px;
+  font-weight: 700;
+  color: #8A5A19;
+  background: #FDF4E6;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.m-hotel-ai-fab {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-115px);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #BBD8FF;
+  box-shadow: 0 4px 16px rgba(22, 119, 255, 0.22);
+  color: #1677FF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 3. Flights: Yellow Notice + Mint Student Bar + Compact Star Row */
+.m-fl-notice-wrap {
+  background: #FFFFFF;
+  padding: 2px 12px 6px;
+}
+
+.m-fl-notice-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFF9EB;
+  border-radius: 99px;
+  padding: 5px 10px;
+  font-size: 11px;
+  color: #92400E;
+}
+
+.m-fl-notice-ic {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.2px solid #D97706;
+  color: #D97706;
+  font-size: 9px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-fl-student-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #ECFDF5;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  color: #065F46;
+  border-top: 1px solid #D1FAE5;
+}
+
+.m-fl-student-badge {
+  font-weight: 800;
+  color: #059669;
+  flex-shrink: 0;
+}
+
+.m-fl-student-sub b {
+  display: inline-block;
+  font-size: 9.5px;
+  background: #D1FAE5;
+  color: #047857;
+  padding: 0 4px;
+  border-radius: 3px;
+  margin-right: 3px;
+}
+
+.m-chip-flat--outline {
+  background: #FFFFFF;
+  border: 1px solid #93C5FD;
+  color: #1677FF;
+}
+
+.m-flush-flight--compact {
+  padding: 18px 12px 10px;
+}
+
+.m-airline-emblem-sm {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.m-fl-price-top {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+
+.m-fl-star {
+  font-size: 13px;
+  color: #F59E0B;
+  line-height: 1;
+}
+
+.m-fl-low-seat {
+  font-size: 9.5px;
+  color: #EF4444;
+  border: 1px solid #FCA5A5;
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 700;
+}
+
+.m-fl-upgrade-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #F0F6FF;
+  font-size: 10.5px;
+  color: #1E3A8A;
+}
+
+/* 4. Cars & Transfer: Bright Festive Hero + Sky Transfer Hero + Two-Stage Landing */
+.m-car-hero--festive {
+  position: relative;
+  height: 144px;
+  padding: 10px 12px 0;
+  overflow: hidden;
+  background: linear-gradient(125deg, #E8F76B 0%, #B8EB55 46%, #74D8F8 100%);
+}
+
+.m-car-festive-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+  padding: 0 4px;
+}
+
+.m-car-festive-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #1F2937;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+
+.m-car-festive-pill {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: #FFFFFF;
+  color: #15803D;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.m-car-festive-art {
+  width: 146px;
+  height: 76px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(15, 41, 77, 0.14);
+}
+
+.m-car-hero--transfer-sky {
+  position: relative;
+  height: 138px;
+  padding: 10px 12px 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #BBE4FF 0%, #DFF2FF 65%, #F0F8FF 100%);
+}
+
+.m-car-hero__circle--light {
+  background: rgba(255, 255, 255, 0.72);
+  color: #1F2937;
+}
+
+.m-car-transfer-slogan {
+  font-size: 13px;
+  font-weight: 800;
+  color: #0F294D;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+.m-car-sky-scene {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.m-car-sky-scene__car {
+  width: 128px;
+  height: 58px;
+  object-fit: contain;
+  border-radius: 10px;
+  mix-blend-mode: multiply;
+}
+
+.m-car-plant-tabs--3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.m-car-plant-tabs--4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.m-car-plant-tab small {
+  display: block;
+  font-size: 9px;
+  font-weight: 500;
+  color: #6B7280;
+  line-height: 1.1;
+}
+
+.m-car-compliance {
+  text-align: center;
+  font-size: 10.5px;
+  color: #9CA3AF;
+  margin: 12px 12px 4px;
+}
+
+.m-car-welfare-card {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.m-car-welfare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 8px;
+}
+
+.m-car-coupon-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-car-coupon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 6px;
+  border-radius: 8px;
+  background: #FFF7EE;
+  border: 1px solid #FDE7CE;
+}
+
+.m-car-coupon strong {
+  font-size: 16px;
+  font-weight: 900;
+  color: #EA580C;
+}
+
+.m-car-coupon span {
+  font-size: 10px;
+  color: #9A3412;
+  margin-top: 2px;
+}
+
+.m-car-road-tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 4px 8px;
+  font-size: 14px;
+  color: #4B5563;
+}
+
+.m-car-road-tabs a.is-active {
+  font-weight: 800;
+  color: #0086F6;
+  position: relative;
+}
+
+.m-car-road-tabs a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: #0086F6;
+}
+
+.m-car-road-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1677FF 0%, #38BDF8 100%);
+  color: #FFFFFF;
+}
+
+.m-car-road-banner strong {
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.m-car-road-banner span {
+  font-size: 12px;
+  opacity: 0.92;
+}
+
+.m-transfer-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-transfer-qcard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 6px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.m-transfer-qcard__ic {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-transfer-qcard__ic--blue { background: #EBF5FF; color: #1677FF; }
+.m-transfer-qcard__ic--orange { background: #FFF3E5; color: #F97316; }
+.m-transfer-qcard__ic--green { background: #ECFDF5; color: #10B981; }
+.m-transfer-qcard__ic--indigo { background: #EEF2FF; color: #4F46E5; }
+
+.m-tabbar--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 5. Messages: APK Compact Flat IM Conversation Rows */
+.m-msg-cat__circle--account-orange {
+  background: linear-gradient(135deg, #FFA940 0%, #FA8C16 100%);
+  color: #FFFFFF;
+}
+
+.m-msg-cat__circle--vip-gold {
+  background: linear-gradient(135deg, #F6C667 0%, #D99B2E 100%);
+  color: #FFFFFF;
+}
+
+.m-im-list {
+  margin-top: 8px;
+  background: #FFFFFF;
+  border-top: 1px solid #F1F4F8;
+  border-bottom: 1px solid #F1F4F8;
+}
+
+.m-im-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 14px;
+  text-align: left;
+  background: #FFFFFF;
+  border-bottom: 1px solid #F3F5F8;
+}
+
+.m-im-row:last-child {
+  border-bottom: 0;
+}
+
+.m-im-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-im-avatar--promo {
+  background: linear-gradient(135deg, #FF9447 0%, #FF5B36 100%);
+}
+
+.m-im-avatar--butler {
+  background: linear-gradient(135deg, #38BDF8 0%, #1677FF 100%);
+}
+
+.m-im-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-im-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m-im-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-im-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.m-im-pill--peach {
+  background: #FFF1E6;
+  color: #EA580C;
+}
+
+.m-im-pill--blue {
+  background: #E8F3FF;
+  color: #1677FF;
+}
+
+.m-im-time {
+  margin-left: auto;
+  font-size: 11px;
+  color: #9CA3AF;
+  flex-shrink: 0;
+}
+
+.m-im-bot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.m-im-preview {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: #8592A6;
+}
+
+.m-im-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #FF4D4F;
+  flex-shrink: 0;
+}
+
+.m-im-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #FF4D4F;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.m-im-nomore {
+  text-align: center;
+  padding: 18px 0 36px;
+  font-size: 11.5px;
+  color: #9CA3AF;
+}
+
+/* 6. My Profile: APK VIP Promo Box + 3-Line Wallet + Pastel Strip + Creator Section */
+.m-gold-vip-card__promo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.m-gold-vip-card__promo-box strong {
+  font-size: 11px;
+  color: #B45309;
+}
+
+.m-gold-vip-card__promo-box span {
+  font-size: 10px;
+  color: #9A7034;
+}
+
+.m-my-pager-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.m-my-pager-dots span {
+  width: 5px;
+  height: 3px;
+  border-radius: 99px;
+  background: #D1D5DB;
+}
+
+.m-my-pager-dots span.is-on {
+  width: 12px;
+  background: #1677FF;
+}
+
+.m-wallet-mid {
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.m-wallet-sub {
+  font-size: 9.5px;
+  color: #9CA3AF;
+  margin-top: 1px;
+}
+
+.m-wallet-red-tag {
+  position: absolute;
+  top: -8px;
+  right: 2px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: #FF4D4F;
+  color: #FFFFFF;
+  font-size: 8.5px;
+  font-weight: 800;
+}
+
+.m-my-pastel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-my-pastel {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 9px;
+  border-radius: 10px;
+}
+
+.m-my-pastel strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+.m-my-pastel span {
+  font-size: 10px;
+  color: #6B7280;
+}
+
+.m-my-pastel--mint { background: linear-gradient(135deg, #E8FAF3 0%, #F4FCF9 100%); }
+.m-my-pastel--lav { background: linear-gradient(135deg, #EEF1FF 0%, #F7F8FF 100%); }
+.m-my-pastel--sky { background: linear-gradient(135deg, #E8F4FF 0%, #F4FAFF 100%); }
+
+.m-my-pub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.m-my-pub-head strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-my-pub-head a {
+  font-size: 11px;
+  color: #8592A6;
+}
+
+.m-my-creator-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.m-my-creator-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 6px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.m-my-cp-ic {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.m-my-cp-ic--pink { background: linear-gradient(135deg, #FF78A5, #FF4D79); }
+.m-my-cp-ic--gold { background: linear-gradient(135deg, #FFC857, #FF9900); }
+.m-my-cp-ic--blue { background: linear-gradient(135deg, #7C8CFF, #4F46E5); }
+
+.m-my-topic-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border-radius: 12px;
+}
+
+.m-my-topic-card img {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.m-my-topic-btn {
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: #1677FF;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Micro-fixes from Cycle 2 visual diff inspection */
+.m-gold-priv-t {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.m-car-plant-body .m-route-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  border-radius: 50%;
+  background: #1677FF;
+}
+
+.m-car-plant-body .m-route-dot--orange {
+  background: #FF6A00;
+}
+
+.m-car-plant-body .m-route-dot svg {
+  display: none;
+}
+
+
+/* =====================================================================
+ * Cycle 3 Craft & Full-10-Route APK Alignment (Assets + Trips/Comm/Tickets)
+ * ===================================================================== */
+
+/* Home brand dolphin badge + squircle search button */
+.m-v2-logo__mark--img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2px;
+}
+
+.m-v2-search-pill {
+  border-radius: 12px !important;
+}
+
+.m-v2-search-pill__btn {
+  width: 42px !important;
+  height: 30px !important;
+  border-radius: 9px !important;
+}
+
+/* Hotels: stretch portrait thumbnail flush to card bottom (zero white void under photo) */
+.m-flush-hotel {
+  align-items: stretch !important;
+}
+
+.m-flush-hotel__thumb {
+  height: auto !important;
+  min-height: 158px !important;
+  align-self: stretch !important;
+}
+
+/* Flights: uncrowded 5-column calendar + unclipped filter bar + compact timeline arrow */
+.m-cal-strip-v2__grid5 {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  flex: 1;
+  overflow: hidden !important;
+  gap: 2px;
+}
+
+.m-cal-strip-v2__grid5 .m-cal-day-v2 {
+  min-width: 0 !important;
+  padding: 5px 2px !important;
+}
+
+.m-fl-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: space-between;
+}
+
+.m-fl-filter-row .m-chip-flat {
+  padding: 0 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.m-flush-flight--compact .m-flush-mid {
+  max-width: 56px;
+}
+
+/* Messages: official glossy PNG category circles & IM avatars */
+.m-msg-cat__circle--img {
+  background: transparent !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.m-msg-cat__circle--img img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.m-im-avatar--clean {
+  background: #EEF6FF;
+}
+
+.m-im-avatar--img {
+  background: transparent;
+  overflow: hidden;
+}
+
+.m-im-avatar--img img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* My: tighten top hero spacing slightly to match APK */
+.m-my-hero--gold {
+  padding-top: 8px !important;
+  padding-bottom: 10px !important;
+}
+
+/* Cars & Transfer: Seamless Full-Bleed Commercial KV Hero Banners */
+.m-car-hero--kv-festive,
+.m-car-hero--kv-transfer {
+  position: relative;
+  height: 126px;
+  padding: 10px 12px 0;
+  overflow: hidden;
+}
+
+.m-car-hero__kv-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.m-car-festive-overlay {
+  position: relative;
+  z-index: 2;
+  margin-top: 2px;
+  padding-left: 6px;
+}
+
+.m-car-festive-overlay .m-car-festive-title {
+  font-size: 22px;
+  font-weight: 900;
+  color: #1F2937;
+  line-height: 1.15;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.92), 0 0 8px rgba(255, 255, 255, 0.65);
+}
+
+.m-car-festive-overlay .m-car-festive-pill {
+  margin-top: 3px;
+  font-size: 11px;
+  padding: 2px 10px;
+}
+
+/* Trips: APK V8.98.2 Sky-Blue Itinerary & AI Map Hub */
+.m-trips-v26 {
+  min-height: 100%;
+  background: linear-gradient(180deg, #DDF0FF 0%, #EEF6FE 22%, #F4F7FA 48%);
+  padding-bottom: 12px;
+}
+
+.m-trips-sky-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+}
+
+.m-trips-sky-hdr__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.m-trips-sky-hdr__left h1 {
+  font-size: 21px;
+  font-weight: 900;
+  color: #111827;
+  margin: 0;
+}
+
+.m-trips-upcoming-pill {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1677FF;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+
+.m-trips-sky-hdr__right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.m-trips-hdr-act {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-size: 10px;
+  color: #1F2937;
+  background: transparent;
+}
+
+.m-trips-plan-card {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 2px 10px rgba(15, 41, 77, 0.05);
+}
+
+.m-trips-plan-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.m-trips-plan-card__title {
+  position: relative;
+  display: inline-block;
+}
+
+.m-trips-plan-card__title strong {
+  position: relative;
+  z-index: 2;
+  font-size: 16px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.m-trips-plan-brush {
+  position: absolute;
+  left: 0;
+  right: -4px;
+  bottom: 1px;
+  height: 7px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #9AD8FF 0%, #D4F0FF 100%);
+  z-index: 1;
+}
+
+.m-trips-plan-card__more {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+.m-trips-map-canvas {
+  position: relative;
+  height: 156px;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    linear-gradient(125deg, transparent 48%, rgba(255, 255, 255, 0.9) 48.5%, rgba(255, 255, 255, 0.9) 51%, transparent 51.5%),
+    linear-gradient(35deg, transparent 32%, rgba(255, 255, 255, 0.85) 32.5%, rgba(255, 255, 255, 0.85) 34.5%, transparent 35%),
+    radial-gradient(circle at 25% 25%, #EBF6FF 0%, #F5F9FE 60%, #EFF5FC 100%);
+  border: 1px solid #EEF3FA;
+}
+
+.m-map-pin {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(15, 41, 77, 0.08);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.m-map-pin--tl { top: 10px; left: 42px; }
+.m-map-pin--tr { top: 12px; right: 32px; }
+.m-map-pin--ml { top: 64px; left: 12px; }
+.m-map-pin--mr { top: 64px; right: 12px; }
+
+.m-map-pin--center {
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 6px 11px;
+  box-shadow: 0 4px 14px rgba(15, 41, 77, 0.12);
+}
+
+.m-map-pin--center strong {
+  display: block;
+  font-size: 12.5px;
+  color: #111827;
+}
+
+.m-map-pin--center small {
+  display: block;
+  font-size: 9.5px;
+  color: #8592A6;
+  font-weight: 500;
+}
+
+.m-map-pin__ic {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.m-map-pin__ic--teal { background: #14B8A6; }
+.m-map-pin__ic--blue { background: #3B82F6; }
+.m-map-pin__ic--coral { background: #F97316; }
+
+.m-trips-start-btn {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 30px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #1E90FF 0%, #0B6BFF 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(22, 119, 255, 0.34);
+  line-height: 1.2;
+}
+
+.m-trips-start-btn strong { font-size: 13.5px; font-weight: 800; }
+.m-trips-start-btn span { font-size: 9.5px; opacity: 0.9; }
+
+.m-trips-map-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #F2FAFF 0%, #FFFFFF 45%, #FFFFFF 100%);
+  box-shadow: 0 2px 8px rgba(15, 41, 77, 0.04);
+}
+
+.m-trips-inspo-card {
+  width: 132px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.m-trips-inspo-card img {
+  width: 132px;
+  height: 142px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.m-trips-inspo-card__t {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #111827;
+  margin-top: 6px;
+}
+
+.m-trips-inspo-card__s {
+  font-size: 10.5px;
+  color: #8592A6;
+  margin-top: 2px;
+}
+
+/* Community: APK V8.98.2 同路人社区 Hero + Social Feed */
+.m-comm-kv-hero {
+  position: relative;
+  height: 128px;
+  overflow: hidden;
+  background: #2A9DF4;
+}
+
+.m-comm-kv-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-comm-kv-hero__text {
+  position: absolute;
+  right: 16px;
+  top: 24px;
+  text-align: left;
+  color: #FFFFFF;
+  z-index: 2;
+}
+
+.m-comm-kv-hero__kicker {
+  font-size: 13px;
+  font-weight: 800;
+  text-shadow: 0 1px 4px rgba(0, 60, 140, 0.35);
+}
+
+.m-comm-kv-hero__title {
+  font-size: 22px;
+  font-weight: 900;
+  margin-top: 3px;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 8px rgba(0, 50, 120, 0.35);
+}
+
+.m-comm-sheet {
+  position: relative;
+  z-index: 3;
+  margin-top: -14px;
+  border-radius: 16px 16px 0 0;
+  background: #F6F7F9;
+  min-height: 70vh;
+}
+
+.m-comm-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 10px;
+  background: #FFFFFF;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid #F1F3F6;
+}
+
+.m-comm-tabs {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.m-comm-tab {
+  position: relative;
+  font-size: 15px;
+  color: #6B7280;
+  font-weight: 600;
+}
+
+.m-comm-tab.is-active {
+  font-size: 19px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.m-comm-tab span {
+  position: relative;
+  z-index: 2;
+}
+
+.m-comm-brush {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 1px;
+  height: 7px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #67E8F9 0%, #60A5FA 100%);
+  z-index: 1;
+}
+
+.m-comm-feed {
+  padding: 10px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m-comm-post {
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.m-comm-post__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.m-comm-post__ava {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.m-comm-post__author {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-comm-post__meta {
+  font-size: 10.5px;
+  color: #9CA3AF;
+  margin-top: 1px;
+}
+
+.m-comm-follow-btn {
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: #EBF5FF;
+  color: #1677FF;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.m-comm-post__main {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin-top: 9px;
+  background: transparent;
+}
+
+.m-comm-post__title {
+  font-size: 14px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.35;
+}
+
+.m-comm-post__prose {
+  font-size: 12px;
+  color: #4B5563;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+.m-comm-post__photo {
+  margin-top: 8px;
+  height: 158px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.m-comm-post__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-comm-post__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 9px;
+  font-size: 11px;
+  color: #8592A6;
+}
+
+.m-comm-loc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #F4F6F9;
+  color: #374151;
+  padding: 3px 8px;
+  border-radius: 99px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.m-comm-post__acts {
+  display: flex;
+  gap: 12px;
+}
+
+.m-comm-fab {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(126px);
+  z-index: 95;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #22D3EE 0%, #1677FF 100%);
+  box-shadow: 0 6px 16px rgba(22, 119, 255, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tickets: APK V8.98.2 Clean White Destination Hub */
+.m-dest-page {
+  min-height: 100vh;
+  background: #FFFFFF;
+}
+
+.m-dest-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.m-dest-search {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 99px;
+  border: 1.5px solid #1677FF;
+  background: #FFFFFF;
+}
+
+.m-dest-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.m-dest-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+}
+
+.m-dest-city-row {
+  padding: 8px 14px 10px;
+}
+
+.m-dest-city-select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 24px;
+  font-weight: 900;
+  color: #111827;
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2px;
+}
+
+.m-dest-city-caret {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1F2937;
+  color: #FFFFFF;
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-dest-city-region {
+  font-size: 13px;
+  color: #6B7280;
+  margin-left: 4px;
+}
+
+.m-dest-cat-strip {
+  padding: 0 14px 12px;
+  gap: 8px;
+}
+
+.m-dest-cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #F5F6F8;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1F2937;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-dest-cat-chip.is-active {
+  background: #EEF6FF;
+  color: #1677FF;
+}
+
+.m-dest-sec {
+  padding: 6px 14px 10px;
+}
+
+.m-dest-sec__h2 {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #111827;
+  margin: 0 0 10px;
+}
+
+.m-dest-must-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-dest-must-card {
+  position: relative;
+  height: 112px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+}
+
+.m-dest-must-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-dest-must-card__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 6px;
+  border-radius: 0 0 8px 0;
+  background: rgba(15, 23, 42, 0.72);
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.m-dest-must-card__foot {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 16px 6px 6px;
+  background: linear-gradient(0deg, rgba(15, 23, 42, 0.78) 0%, transparent 100%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.m-dest-rank-tag {
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #F6D8AE;
+  color: #5C3A0B;
+  flex-shrink: 0;
+}
+
+.m-dest-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.m-dest-tool-tile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #F6F7F9;
+  font-size: 13px;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+
+/* ==========================================================================
+   V4 Tier-A Craft & Native Fidelity Polish (All 10 Routes)
+   ========================================================================== */
+
+/* Home: Richer top header icons & cleaner squircle search */
+.m-v2-hdr-ic--vip,
+.m-v2-hdr-ic--coin {
+  background: transparent;
+  width: 18px;
+  height: 18px;
+}
+
+.m-v2-search-pill {
+  border-radius: 12px;
+}
+
+.m-v2-search-pill__btn {
+  border-radius: 9px;
+}
+
+.m-poster-card--bright .m-poster-card__top-overlay {
+  background: linear-gradient(180deg, rgba(16, 44, 92, 0.56) 0%, rgba(16, 44, 92, 0.14) 68%, transparent 100%);
+}
+
+.m-poster-card--bright .m-poster-card__bot-overlay {
+  background: linear-gradient(0deg, rgba(12, 24, 46, 0.72) 0%, rgba(12, 24, 46, 0.25) 65%, transparent 100%);
+}
+
+/* My: Soft VIP card elevation, promo coin flex, subtle pastel art watermarks */
+.m-gold-vip-card--v4 {
+  border: 1px solid rgba(212, 169, 92, 0.32);
+  box-shadow: 0 4px 14px rgba(176, 130, 48, 0.12);
+}
+
+.m-gold-vip-card__promo-box--v4 {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 3px 8px 3px 5px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.m-gold-vip-card__promo-box--v4 > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.m-gold-priv-ic--v4 {
+  background: linear-gradient(135deg, #E2AA45 0%, #B8791B 100%);
+  box-shadow: 0 2px 6px rgba(184, 121, 27, 0.24);
+}
+
+.m-my-pastel {
+  position: relative;
+  overflow: hidden;
+}
+
+.m-my-pastel strong,
+.m-my-pastel span {
+  position: relative;
+  z-index: 2;
+}
+
+.m-my-pastel__art {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 44px;
+  height: 36px;
+  object-fit: contain;
+  opacity: 0.42;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Messages: Clean bare broom, metallic gold diamond badge, mint pill & mini merchant badges */
+.m-msg-broom-btn--bare {
+  background: transparent;
+  border: 0;
+  width: 24px;
+  height: 24px;
+  color: #374151;
+}
+
+.m-msg-cat__circle--gloss {
+  position: relative;
+  box-shadow: inset 0 2px 5px rgba(255, 255, 255, 0.4), 0 3px 8px rgba(255, 138, 29, 0.22);
+}
+
+.m-msg-cat__circle--gold-dia {
+  background: linear-gradient(145deg, #E7C374 0%, #C48F31 58%, #A26E19 100%);
+  box-shadow: inset 0 2px 5px rgba(255, 248, 224, 0.45), 0 3px 8px rgba(162, 110, 25, 0.24);
+}
+
+.m-im-mini-avatars {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+}
+
+.m-im-mini-avatars img {
+  border-radius: 50%;
+  border: 1px solid #FFFFFF;
+  margin-left: -3px;
+  background: #FFFFFF;
+}
+
+.m-im-mini-avatars img:first-child {
+  margin-left: 0;
+}
+
+.m-im-pill--mint {
+  background: #E6F9F0;
+  color: #00A870;
+}
+
+/* Hotels: Crisp bold sort bar, compact chips, sky-blue hairline tags, crisp toggle */
+.m-filter-bar--native .m-filter-bar__btn {
+  color: #111827;
+  font-weight: 700;
+  font-size: 13px;
+  gap: 3px;
+}
+
+.m-tri-caret {
+  font-size: 10px;
+  color: #374151;
+  line-height: 1;
+}
+
+.m-chip-flat--compact {
+  padding: 5px 8px;
+  font-size: 11.5px;
+}
+
+.m-ios-switch--crisp .m-ios-switch__slider {
+  background: #9CA3AF;
+}
+
+.m-score-chip--sm {
+  padding: 1px 5px;
+  font-size: 11.5px;
+}
+
+.m-score-meta--dark {
+  color: #4B5563;
+}
+
+.m-hotel-otag--sky {
+  background: #F4F9FF;
+  border: 1px solid #CFE3FF;
+  color: #1A6FD4;
+}
+
+/* Flights: Dense 4+ cards, tapered duration bar, micro-dot tags, bottom RT teaser */
+.m-flush-list--fl-v4 {
+  padding-bottom: 66px;
+}
+
+.m-flush-flight--dense-v4 {
+  padding: 16px 12px 9px;
+}
+
+.m-flush-flight--dense-v4 .m-flush-flight__main {
+  margin-top: 2px;
+}
+
+.m-flush-flight--dense-v4 .m-flush-time {
+  font-size: 18px;
+}
+
+.m-flush-flight--dense-v4 .m-flush-sub {
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.m-flush-flight--dense-v4 .m-flush-sub img {
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.m-flush-flight--dense-v4 .m-flush-tags {
+  margin-top: 4px;
+}
+
+.m-flush-mid--taper {
+  width: 56px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-flush-taper-bar {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, #D1D5DB 0%, #9CA3AF 100%);
+  border-radius: 2px;
+}
+
+.m-flush-taper-bar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid #9CA3AF;
+  border-top: 3px solid transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.m-fl-micro-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: 1px;
+}
+
+.m-fl-micro-dot--green { background: #10B981; }
+.m-fl-micro-dot--blue { background: #3B82F6; }
+
+.m-fl-rt-teaser {
+  padding: 10px 12px 12px;
+  background: #F4F6F9;
+}
+
+.m-fl-rt-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #FFF7ED 0%, #FFFFFF 65%, #EFF6FF 100%);
+  border: 1px solid #FDE6CC;
+}
+
+.m-fl-rt-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #FF7A1A 0%, #FF4D2E 100%);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Cars: Playful festive headline, bolder location/date, photo road banner, transfer hero framing + unified badges */
+.m-car-festive-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.m-car-festive-title--v4 {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 24px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.4px;
+  color: #143601;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.88), 0 4px 10px rgba(255, 138, 0, 0.22);
+}
+
+.m-car-festive-spark {
+  flex-shrink: 0;
+}
+
+.m-car-plant-loc--v4 strong {
+  font-size: 19px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.m-car-plant-loc--v4 .m-car-plant-loc__sub {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.m-car-plant-date--v4 strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-chip-flat--hot,
+.m-chip-flat--shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.m-chip-flat--shield {
+  background: #EDF5FF;
+  color: #1677FF;
+  font-weight: 700;
+}
+
+.m-car-road-banner--photo {
+  position: relative;
+  height: 92px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  display: block;
+}
+
+.m-car-road-banner--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.m-car-road-banner__overlay {
+  position: absolute;
+  inset: 0;
+  padding: 10px 14px;
+  background: linear-gradient(95deg, rgba(16, 122, 232, 0.88) 0%, rgba(28, 148, 248, 0.52) 55%, rgba(28, 148, 248, 0.14) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  color: #FFFFFF;
+}
+
+.m-car-road-tag {
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(255, 168, 0, 0.92);
+  color: #FFFFFF;
+}
+
+.m-car-road-banner__overlay strong {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.m-car-road-banner__overlay span:last-child {
+  font-size: 11.5px;
+  opacity: 0.92;
+}
+
+.m-car-road-subrow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.m-car-road-mini {
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 2px 6px rgba(15, 41, 77, 0.04);
+}
+
+.m-car-road-mini strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-car-road-mini span {
+  font-size: 10.5px;
+  color: #6B7280;
+}
+
+/* Transfer Hero Framing: Reveal Full Coastal Blue Sedan Above White Card */
+.m-car-hero--kv-transfer {
+  height: 162px;
+}
+
+.m-car-hero--kv-transfer .m-car-hero__kv-bg {
+  object-position: center 74%;
+}
+
+.m-route-fields--v4 {
+  gap: 10px;
+}
+
+.m-route-field--v4 {
+  padding: 12px 13px;
+  border-radius: 10px;
+  background: #F6F8FB;
+}
+
+.m-route-field--v4 input {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.m-route-field--v4 input::placeholder {
+  color: #6B7280;
+  font-weight: 600;
+}
+
+.m-route-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.m-route-dot--blue { background: #1677FF; }
+.m-route-dot--orange { background: #FF7A1A; }
+
+.m-transfer-trust-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.m-transfer-trust-strip span {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748B;
+  background: #F4F8FF;
+  padding: 4px 2px;
+  border-radius: 6px;
+}
+
+.m-transfer-qbadge {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(15, 41, 77, 0.12);
+}
+
+.m-transfer-qbadge--blue { background: linear-gradient(145deg, #3FA7FF 0%, #1677FF 100%); }
+.m-transfer-qbadge--orange { background: linear-gradient(145deg, #FFB647 0%, #FF7A1A 100%); }
+.m-transfer-qbadge--teal { background: linear-gradient(145deg, #2AD9AE 0%, #00A884 100%); }
+.m-transfer-qbadge--indigo { background: linear-gradient(145deg, #7C8AFF 0%, #4F5BFF 100%); }
+
+/* Trips: Vector River/Road Map Canvas & Official POI Micro-Icons */
+.m-trips-map-canvas--v4 {
+  background: linear-gradient(180deg, #E8F4FF 0%, #F2F8FF 62%, #EBF6F2 100%);
+  border: 1px solid #DCEBFF;
+}
+
+.m-trips-map-bgsvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.m-trips-map-canvas--v4 .m-map-pin,
+.m-trips-map-canvas--v4 .m-trips-start-btn {
+  z-index: 2;
+}
+
+.m-map-pin__png {
+  border-radius: 4px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Community: Script Accent, Native Engagement Icons & Glowing FAB */
+.m-comm-kv-script {
+  font-style: italic;
+  font-weight: 900;
+  color: #FFE46B;
+  margin-left: 4px;
+  text-shadow: 0 1px 4px rgba(0, 45, 110, 0.35);
+}
+
+.m-comm-act-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #6B7280;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.m-comm-fab--v4 {
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(135deg, #25D2FF 0%, #1677FF 65%, #0052E0 100%);
+  box-shadow: 0 8px 20px rgba(22, 119, 255, 0.42);
+}
+
+/* Tickets: Unified Pastel Circular Tool Grid Icons */
+.m-dest-tool-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.m-dest-tool-ic--blue { background: #E6F2FF; }
+.m-dest-tool-ic--amber { background: #FFF2E5; }
+.m-dest-tool-ic--purple { background: #EFEDFF; }
+.m-dest-tool-ic--teal { background: #E6FBF3; }
+
+
+/* ==========================================================================
+   V5 Tier-A Loaded-APK Precision Alignment (All 10 Routes)
+   ========================================================================== */
+
+/* Home: Upright crisp logo, editorial serif poster & cohesive soft scrim */
+.m-v2-logo__text--v5 {
+  font-style: normal;
+  letter-spacing: 0.8px;
+}
+
+.m-poster-card--v5 .m-poster-card__top-overlay {
+  background: linear-gradient(180deg, rgba(24, 62, 114, 0.34) 0%, rgba(24, 62, 114, 0.06) 65%, transparent 100%);
+}
+
+.m-poster-card__big--serif {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  text-shadow: 0 2px 8px rgba(10, 32, 68, 0.35);
+}
+
+.m-poster-card__bot-overlay--soft {
+  background: linear-gradient(0deg, rgba(16, 40, 74, 0.62) 0%, rgba(16, 40, 74, 0.18) 65%, transparent 100%) !important;
+  padding-top: 22px;
+}
+
+/* My: Zero badge collision on 查额度 & refined wallet numeral weight */
+.m-wallet-grid .m-stat-num {
+  font-weight: 700;
+  font-size: 16.5px;
+}
+
+.m-wallet-red-tag {
+  top: -13px !important;
+  right: 4px !important;
+  font-size: 9px !important;
+  padding: 1px 5px !important;
+}
+
+/* Messages: Signature Violet-Purple Train Steward Avatar */
+.m-im-avatar--purple-train {
+  background: linear-gradient(145deg, #9785FF 0%, #6D5DF6 100%);
+  box-shadow: 0 3px 8px rgba(109, 93, 246, 0.24);
+}
+
+/* Hotels: Full-height stretched hotel thumbs matching APK edge-to-edge card rhythm */
+.m-flush-hotel--dense {
+  align-items: stretch !important;
+}
+
+.m-flush-hotel--dense .m-flush-hotel__thumb {
+  height: auto !important;
+  min-height: 176px !important;
+  align-self: stretch !important;
+}
+
+.m-flush-hotel--dense .m-flush-hotel__thumb img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Flights: Inline micro-icons inside benefit tags */
+.m-flush-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* Cars: Loaded APK 2-card welfare, 自驾好去处 mint brush & bright sky-blue 海南 banner */
+.m-car-welfare-head--v5 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-car-claim-pill {
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #FFB020 0%, #FF7A00 100%);
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.m-car-coupon-row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-car-coupon-v5 {
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m-car-coupon-v5--peach {
+  background: linear-gradient(135deg, #FFF7F2 0%, #FFECE2 100%);
+}
+
+.m-car-coupon-v5--gold {
+  background: linear-gradient(135deg, #FFFBF0 0%, #FAECD0 100%);
+}
+
+.m-car-coupon-v5__top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-car-coupon-v5__bot {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.m-car-coupon-v5__bot strong {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.m-car-coupon-v5__bot span {
+  font-size: 10.5px;
+  color: #78716C;
+}
+
+.m-car-road-heading {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+
+.m-car-road-heading strong {
+  position: relative;
+  z-index: 2;
+  font-size: 18px;
+  font-weight: 900;
+  color: #111827;
+}
+
+.m-car-road-heading strong::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #86EFAC 0%, #67E8F9 100%);
+  z-index: -1;
+}
+
+.m-car-road-script {
+  font-style: italic;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: #10B981;
+  margin-left: -4px;
+  opacity: 0.85;
+}
+
+.m-car-road-banner--v5-sky {
+  position: relative;
+  height: 76px;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+}
+
+.m-car-road-banner--v5-sky img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.m-car-road-banner__overlay--sky {
+  background: linear-gradient(90deg, rgba(22, 134, 240, 0.92) 0%, rgba(45, 165, 250, 0.65) 55%, rgba(72, 184, 255, 0.24) 100%) !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px !important;
+}
+
+/* Transfer: Darker native prompt weight */
+.m-route-field--v4 input::placeholder {
+  color: #1F2937;
+  font-weight: 700;
+}
+
+.m-route-field--v4:nth-child(2) input::placeholder {
+  color: #9CA3AF;
+  font-weight: 600;
+}
+
+/* Trips: Loaded APK 上海 3-Card Visual Feed */
+.m-trips-map-canvas--v5 {
+  background: linear-gradient(180deg, #F0F7FF 0%, #F7FBFF 100%);
+}
+
+.m-trips-guide-pill {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: #F4F6F9;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.m-trips-inspo-card--v5 {
+  width: 124px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.m-trips-inspo-media {
+  position: relative;
+  width: 100%;
+  height: 184px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.m-trips-inspo-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-trips-inspo-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(15, 23, 42, 0.68);
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.m-trips-inspo-auth {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.m-trips-inspo-auth img {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #FFFFFF;
+}
+
+/* Community: Loaded APK 帮帮 TripAsk Card & 3-Photo Row Posts */
+.m-comm-tabs--v5 {
+  gap: 16px;
+}
+
+.m-comm-tab--city {
+  font-size: 14.5px;
+  color: #1F2937;
+  font-weight: 700;
+}
+
+.m-comm-help-wrap {
+  padding: 4px 12px 2px;
+}
+
+.m-comm-help-card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 14px;
+  min-height: 158px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #E8F6FF 0%, #EEF7FF 52%, #E5F4FA 100%);
+}
+
+.m-comm-help-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.m-comm-help-brand {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.m-comm-help-brand strong {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0F294D;
+}
+
+.m-comm-help-brand em {
+  font-size: 11px;
+  font-style: italic;
+  color: #60A5FA;
+}
+
+.m-comm-help-ava-cluster {
+  position: relative;
+  margin-top: 2px;
+}
+
+.m-comm-help-ava-cluster img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 8px rgba(22, 119, 255, 0.16);
+}
+
+.m-comm-help-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #1677FF;
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.m-comm-help-q {
+  margin-top: 4px;
+  font-size: 10.5px;
+  color: #475569;
+  line-height: 1.3;
+}
+
+.m-comm-help-right {
+  width: 142px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.m-comm-help-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.m-comm-help-btn {
+  flex: 1;
+  height: 26px;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.m-comm-help-btn--out {
+  border: 1px solid #38BDF8;
+  color: #0284C7;
+  background: #FFFFFF;
+}
+
+.m-comm-help-btn--fill {
+  background: linear-gradient(90deg, #14B8A6 0%, #1677FF 100%);
+  color: #FFFFFF;
+}
+
+.m-comm-help-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: #334155;
+}
+
+.m-comm-help-stats strong {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #111827;
+  margin-right: 2px;
+}
+
+.m-comm-post__time {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9CA3AF;
+}
+
+.m-comm-follow-btn--v5 {
+  background: #FFFFFF;
+  border: 1px solid #D1D5DB;
+  color: #1F2937;
+  padding: 3px 13px;
+}
+
+.m-comm-photo-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.m-comm-photo-grid3 img {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+}
+
+.m-comm-post__foot--v5 {
+  margin-top: 10px;
+  gap: 10px;
+}
+
+.m-comm-comment-pill {
+  flex: 1;
+  height: 30px;
+  border-radius: 99px;
+  background: #F4F6F9;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 0 6px;
+  font-size: 11.5px;
+  color: #9CA3AF;
+}
+
+/* Tickets: Loaded Shanghai APK 玩转上海 Video Card, Sleek 2x2 Grid & 2-Col Recs */
+.m-dest-cat-strip--v5 {
+  gap: 6px;
+  padding-bottom: 10px;
+}
+
+.m-dest-cat-chip--v5 {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.m-dest-must-grid--v5 .m-dest-must-card {
+  height: 116px;
+}
+
+.m-dest-must-card__foot--wrap {
+  flex-wrap: wrap;
+  line-height: 1.25;
+}
+
+.m-dest-video-hero {
+  position: relative;
+  display: block;
+  height: 224px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.m-dest-video-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m-dest-video-chips {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  gap: 5px;
+  overflow: hidden;
+}
+
+.m-dest-video-chips span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.56);
+  color: #F8FAFC;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.m-dest-video-chips span.is-on {
+  background: rgba(15, 23, 42, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.m-dest-video-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-dest-video-wm {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 2px 12px rgba(15, 23, 42, 0.45);
+  padding-left: 12px;
+}
+
+.m-dest-video-play {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.62);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-dest-tool-grid--v5 {
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.m-dest-tool-tile--v5 {
+  padding: 9px 11px;
+  gap: 7px;
+  border-radius: 9px;
+  font-size: 12.5px;
+}
+
+.m-dest-rec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.m-dest-rec-card {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #F8FAFC;
+  border: 1px solid #EEF2F7;
+}
+
+.m-dest-rec-card img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+}
+
+.m-dest-rec-card__body {
+  padding: 7px 8px;
+}
+
+.m-dest-rec-card__t {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.m-dest-rec-card__p {
+  display: flex;
+  align-items: center;
+  margin-top: 4px;
+}
+
+
+/* V5 Vertical Rhythm Precision Alignment (09_cars, 06_hotels & 07_flights) */
+.m-car-plant-loc--v4 {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.m-car-plant-date--v4 {
+  padding-top: 14px;
+  padding-bottom: 16px;
+}
+
+.m-car-flat-tags {
+  margin-top: 12px;
+  margin-bottom: 8px;
+}
+
+.m-car-welfare-head--v5 {
+  margin-top: 14px;
+  margin-bottom: 10px;
+}
+
+.m-car-coupon-v5 {
+  padding: 16px 12px;
+}
+
+.m-car-road-heading {
+  margin-top: 12px;
+  margin-bottom: 14px;
+}
+
+.m-car-road-tabs {
+  margin-bottom: 14px;
+}
+
+.m-flush-flight--dense-v4 {
+  padding: 13px 12px 8px;
+}
+
+.m-fl-rt-teaser {
+  padding: 8px 12px 10px;
+}
+
+.m-topbar--hotel-v26 {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.m-filter-bar--native {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.m-pts-wrap-flush {
+  padding-top: 4px;
+  padding-bottom: 6px;
+}
+
+
+/* ==========================================================================
+   V6 Tier-A Final Polish (Zero White Hotel Gaps, Vlog Overlays, Winter SUV KV)
+   ========================================================================== */
+
+/* Home: Subtle authentic slant on 携程旅行 & Vlog Cover Title on Right UGC Card */
+.m-v2-logo__text--v6 {
+  font-style: italic;
+  letter-spacing: 0.6px;
+}
+
+.m-ugc-card__media {
+  position: relative;
+}
+
+.m-ugc-cover-cap {
+  position: absolute;
+  top: 12px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.m-ugc-cover-date {
+  font-size: 16px;
+  font-weight: 900;
+  color: #FFFFFF;
+  -webkit-text-stroke: 0.7px #111827;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+.m-ugc-cover-sub {
+  font-size: 17px;
+  font-weight: 900;
+  color: #FFFFFF;
+  -webkit-text-stroke: 0.7px #111827;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Hotels: TRUE Full-Height Stretched Thumbnails (Fixes Flexbox img height:100% bug!) */
+.m-flush-hotel--dense .m-flush-hotel__thumb {
+  position: relative !important;
+  align-self: stretch !important;
+  height: auto !important;
+  min-height: 174px !important;
+  overflow: hidden !important;
+}
+
+.m-flush-hotel--dense .m-flush-hotel__thumb img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+.m-hotel-otag--sky {
+  background: #FFFFFF !important;
+  border: 1px solid #C5DEFF !important;
+  color: #1677FF !important;
+}
+
+.m-hotel-vip-pill {
+  background: #FFF7EB !important;
+  color: #C86400 !important;
+  font-weight: 600 !important;
+}
+
+/* Cars: Winter Snow SUV Campaign Typography & VIP Diamond Watermark */
+.m-car-hero--kv-snow .m-car-hero__kv-bg {
+  object-position: right center;
+}
+
+.m-car-snow-overlay {
+  position: absolute;
+  left: 16px;
+  top: 46px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.m-car-snow-kicker {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: rgba(22, 119, 255, 0.85);
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+
+.m-car-snow-title {
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  color: #FFFFFF;
+  text-shadow: 0 2px 8px rgba(15, 41, 77, 0.65);
+  line-height: 1.1;
+}
+
+.m-car-snow-sub {
+  font-size: 18px;
+  font-weight: 900;
+  font-style: italic;
+  color: #FFFFFF;
+  text-shadow: 0 2px 8px rgba(15, 41, 77, 0.65);
+  line-height: 1.1;
+}
+
+.m-car-snow-sub em {
+  font-style: italic;
+  font-size: 23px;
+  color: #FFE44D;
+  margin: 0 2px;
+}
+
+.m-car-coupon-dia-wm {
+  position: absolute;
+  right: 4px;
+  bottom: 2px;
+  pointer-events: none;
+}
+
+/* Community: Multi-Avatar Cluster, '?' Badge on 求助 & Warm Local-Guide Pill */
+.m-comm-help-ava-cluster--multi {
+  position: relative;
+  width: 96px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(219, 240, 255, 0.4) 70%, transparent 100%);
+}
+
+.m-help-main-ava {
+  position: relative;
+  z-index: 3;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 8px rgba(22, 119, 255, 0.2);
+}
+
+.m-help-mini {
+  position: absolute;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid #FFFFFF;
+  z-index: 2;
+}
+
+.m-help-mini--1 { left: 4px; top: 6px; }
+.m-help-mini--2 { left: 2px; bottom: 4px; }
+.m-help-mini--3 { right: 6px; top: 4px; }
+
+.m-help-qbadge {
+  position: absolute;
+  top: -6px;
+  right: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: #38BDF8;
+  color: #FFFFFF;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(2, 132, 199, 0.35);
+}
+
+.m-comm-local-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #FFF6E6;
+  color: #9A5B13;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Trips: Play Badges, Editorial Cover Captions & Suzhou Second Section */
+.m-trips-play-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.55);
+  color: #FFFFFF;
+  font-size: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m-trips-cover-cap {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #FFE85E;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+  line-height: 1.25;
+}
+
+.m-trips-cover-cap--gold {
+  color: #FFFFFF;
+  font-size: 12.5px;
+}
+
+.m-trips-cover-cap--gold small {
+  font-size: 9.5px;
+  color: #FFE85E;
+}
+
+.m-trips-inspo-media--short {
+  height: 108px;
+}
+
+/* Tickets: SHANGHAI English Subtitle under 上海 Video Watermark */
+.m-dest-video-title-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.05;
+}
+
+.m-dest-video-en {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: 0 1px 6px rgba(15, 23, 42, 0.5);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   V6.1 Precision Alignment Polish (Cars SUV Uncovered, Transfer 42px Snap,
+   Tickets Non-Duplicated Recs, Community Exact Cadence, Flights Combo Strip)
+   ========================================================================== */
+
+/* 09_cars: Reveal Full White SUV + "携程租车 / 冰雪自驾 / 租车6折起" Above Card,
+   While Keeping Lower Welfare & 海南 Banner Locked to Exact APK Vertical Cadence */
+.m-car-hero--kv-snow {
+  height: 136px !important;
+}
+
+.m-car-hero--kv-snow .m-car-hero__kv-bg {
+  object-position: right 62% !important;
+}
+
+.m-car-snow-overlay {
+  left: 48px !important;
+  top: 10px !important;
+  gap: 1px !important;
+}
+
+.m-car-snow-title {
+  font-size: 21px !important;
+}
+
+.m-car-snow-sub {
+  font-size: 19px !important;
+}
+
+.m-car-road-heading {
+  margin-top: 18px !important;
+  margin-bottom: 14px !important;
+}
+
+.m-car-road-tabs {
+  margin-bottom: 16px !important;
+}
+
+/* 10_cars_transfer: Snap Hero From 162px -> 124px to Match Exact APK Vertical Grid */
+.m-car-hero--kv-transfer {
+  height: 124px !important;
+}
+
+.m-car-hero--kv-transfer .m-car-hero__kv-bg {
+  object-position: center 88% !important;
+}
+
+/* 03_community: Keep APK-Exact Hero Height (124px) & Feed Spacing (Card 2 阿嘎日 at Bottom Fold) */
+.m-comm-kv-hero {
+  height: 124px !important;
+}
+
+.m-comm-post {
+  padding: 15px 12px 13px !important;
+}
+
+.m-comm-post__title {
+  margin-bottom: 6px !important;
+}
+
+.m-comm-post__prose {
+  margin-bottom: 10px !important;
+}
+
+/* 06_hotels: Authentic 2.5-Card APK Vertical Cadence */
+.m-flush-hotel--dense {
+  padding: 12px 12px !important;
+}
+
+.m-flush-hotel--dense .m-flush-hotel__thumb {
+  min-height: 184px !important;
+}
+
+/* 07_flights: Subtle APK Bottom Multi-Modal Strip (飞机+ / 空铁) */
+.m-fl-combo-strip {
+  display: flex;
+  gap: 8px;
+  padding: 6px 12px 10px;
+  background: #F4F6FA;
+}
+
+.m-fl-combo-card {
+  flex: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid #EEF2F7;
+  text-decoration: none;
+}
+
+.m-fl-combo-card--rail {
+  flex: 0.9;
+}
+
+.m-fl-combo-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 5px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.m-fl-combo-tag--warm {
+  background: #FFF3E0;
+  color: #EA580C;
+}
+
+.m-fl-combo-tag--mint {
+  background: #E8FAF3;
+  color: #059669;
+}
+
+.m-fl-combo-time {
+  font-size: 12px;
+  font-weight: 800;
+  color: #111827;
+  white-space: nowrap;
+}
+
+/* 10_cars_transfer: Soften 4 Quick-Card Icons to Match Clean APK Palette */
+.m-transfer-qcard {
+  background: #F4F6F9 !important;
+  border-color: #EEF2F7 !important;
+  box-shadow: none !important;
+}
+
+.m-transfer-qbadge {
+  opacity: 0.84 !important;
+  box-shadow: none !important;
+}
+
+.m-fl-combo-price {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 900;
+  color: #FF6A00;
+}
+
+/* ==========================================================================
+   V7 Blind-Judge Final Polish (Addressing Every Single Top Flaw Across 10 Routes)
+   ========================================================================== */
+
+/* 02_messages: Crisp Native APK Blue Document Circle on 订单出行 */
+.m-msg-cat__circle--trip-doc {
+  background: linear-gradient(145deg, #43A7FF 0%, #1677FF 100%) !important;
+  box-shadow: none !important;
+}
+
+.m-msg-cat__circle--gloss {
+  box-shadow: none !important;
+}
+
+/* 05_my: Sleek Medium-Weight Tabular Numerals Matching APK */
+.m-stat-num,
+.m-wallet-val {
+  font-weight: 600 !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+/* 06_hotels: Tighter Card Vertical Padding & No Orphan Diamonds */
+.m-flush-hotel--dense {
+  padding: 9px 12px !important;
+}
+
+.m-hotel-title-v7 {
+  letter-spacing: -0.25px;
+}
+
+.m-hotel-title-v7 .m-diamond-row {
+  white-space: nowrap;
+  margin-left: 3px;
+}
+
+/* 07_flights: Bolder 20.5px Departure/Arrival Numerals & Darker Airport Labels */
+.m-flush-time {
+  font-size: 20.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.4px;
+}
+
+.m-flush-port {
+  color: #374151 !important;
+  font-weight: 500 !important;
+}
+
+/* 08_tickets: Crisp Active Dark Search City & Aligned Inline 榜单 Badges */
+.m-dest-search input::placeholder {
+  color: #111827 !important;
+  font-weight: 700 !important;
+  opacity: 1 !important;
+}
+
+.m-dest-search input {
+  color: #111827 !important;
+  font-weight: 700 !important;
+}
+
+.m-dest-must-card__foot--inline {
+  display: block !important;
+  line-height: 1.35 !important;
+  padding: 18px 7px 6px !important;
+}
+
+.m-dest-must-card__foot--inline .m-dest-rank-tag {
+  display: inline-block;
+  vertical-align: 1px;
+  margin-left: 4px;
+  padding: 1px 4px;
+  font-size: 9px;
+  line-height: 1.25;
+}
+
+/* 09_cars: Equal Bold Airport Text Matching 三亚 & Razor-Sharp Snow Hero Contrast */
+.m-car-plant-loc--v4 .m-car-plant-loc__sub {
+  font-size: 16.5px !important;
+  font-weight: 800 !important;
+  color: #111827 !important;
+}
+
+.m-car-snow-title,
+.m-car-snow-sub {
+  text-shadow: 0 2px 6px rgba(10, 26, 56, 0.88), 0 0 2px rgba(10, 26, 56, 0.75) !important;
+}
+
+/* 10_cars_transfer: Tall Rounded Soft-Gray Shortcut Cards Matching APK 4-Tile Strip */
+.m-transfer-quick-grid {
+  gap: 8px !important;
+}
+
+.m-transfer-qcard {
+  background: #F2F4F7 !important;
+  border: none !important;
+  border-radius: 12px !important;
+  min-height: 82px !important;
+  padding: 12px 6px 10px !important;
+  justify-content: space-between !important;
+  box-shadow: none !important;
+}
+
+.m-transfer-qbadge {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+  opacity: 0.9 !important;
+}
+
+/* 01_home: Slightly Tighter Top King-Kong Grid to Lift Row-2 Cards Into APK Rhythm */
+.m-v2-kgrid {
+  row-gap: 6px !important;
+  padding-bottom: 6px !important;
+}
+
+/* ==========================================================================
+   V8 Human-Aesthetics-First Clean Polish
+   (Official White Ctrip Wordmark, Zero Cheap Overlays, Uncut Heroes, Zero Overlaps)
+   ========================================================================== */
+
+/* 01_home: Official Transparent White Ctrip Dolphin + Calligraphic Wordmark */
+.m-v2-logo__official {
+  height: 22px;
+  width: auto;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.m-poster-card--v5 .m-poster-card__bot-overlay--soft {
+  padding-bottom: 14px;
+}
+
+/* 03_community: Keep FAB Cleanly Clear of Post 2 Title & Harmonious Card Rhythm */
+.m-comm-photo-grid3 img {
+  height: 108px !important;
+}
+
+.m-comm-fab--v4 {
+  bottom: 70px !important;
+  width: 46px !important;
+  height: 46px !important;
+  transform: translateX(134px) !important;
+}
+
+/* 04_trips: Clean 3-Column Full-Bleed Cards (Zero Edge Slicing, Crisp Bottom Scrim) */
+.m-trips-inspo-grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m-trips-inspo-card--grid3 {
+  width: 100% !important;
+  min-width: 0 !important;
+  flex: none !important;
+}
+
+.m-trips-inspo-media--v8 {
+  height: 142px !important;
+}
+
+.m-trips-inspo-media--v8::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.72) 100%);
+  pointer-events: none;
+}
+
+.m-trips-inspo-media--v8 .m-trips-inspo-auth {
+  z-index: 2;
+}
+
+/* 08_tickets: Clean Centered "上 ▶ 海 / SHANGHAI" (Zero Play Overlap) + Uniform Baselines + Bookable Cards */
+.m-dest-must-card__foot--even {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 3px !important;
+  padding: 20px 5px 6px !important;
+  white-space: nowrap !important;
+  font-size: 11px !important;
+}
+
+.m-dest-must-card__foot--even .m-dest-rank-tag {
+  flex-shrink: 0;
+  padding: 1px 3px;
+  font-size: 8.5px;
+}
+
+.m-dest-video-hero {
+  height: 176px !important;
+}
+
+.m-dest-video-center--v8 {
+  flex-direction: column;
+  gap: 4px;
+  background: radial-gradient(circle at center, rgba(15, 23, 42, 0.36) 0%, rgba(15, 23, 42, 0.08) 58%, transparent 100%);
+}
+
+.m-dest-video-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.m-dest-video-char {
+  font-size: 32px;
+  font-weight: 900;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(15, 23, 42, 0.65);
+  line-height: 1;
+}
+
+.m-dest-video-play--v8 {
+  position: static !important;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.68);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.m-ticket-row-v8 {
+  padding: 10px 0 !important;
+}
+
+.m-ticket-row-v8__thumb {
+  width: 96px !important;
+  min-height: 108px !important;
+}
+
+/* 09_cars: Full Uncut White Snow SUV + Designed Left Gradient Scrim + Zero "处Travel" Overlap */
+.m-car-hero--kv-snow {
+  height: 156px !important;
+}
+
+.m-car-hero--kv-snow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(12, 34, 72, 0.56) 0%, rgba(12, 34, 72, 0.24) 48%, transparent 72%);
+  pointer-events: none;
+}
+
+.m-car-hero--kv-snow .m-car-hero__kv-bg {
+  object-position: right 48% !important;
+}
+
+.m-car-snow-overlay {
+  left: 48px !important;
+  top: 14px !important;
+  gap: 2px !important;
+}
+
+.m-car-road-heading {
+  gap: 6px !important;
+  margin-top: 14px !important;
+  margin-bottom: 10px !important;
+}
+
+.m-car-road-script {
+  margin-left: 2px !important;
+}
+
+.m-car-road-tabs {
+  margin-bottom: 10px !important;
+}
+
+.m-car-road-mini-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* 10_cars_transfer: Restore Full Uncut Blue Coastal Car Above White Card */
+.m-car-hero--kv-transfer {
+  height: 158px !important;
+}
+
+.m-car-hero--kv-transfer .m-car-hero__kv-bg {
+  object-position: center 74% !important;
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "15330994",
+    "name": "上海姚季酒店(嘉定新城宝龙广场店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": true
+  },
+  {
+    "id": "131955233",
+    "name": "船长五号青年酒店(上海中山公园江苏路地铁站店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": true
+  },
+  {
+    "id": "1563694",
+    "name": "布丁严选酒店(上海浦东机场店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "2301055",
+    "name": "迈锦酒店(上海虹口复旦大学店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "439892",
+    "name": "上海外滩雅致酒店",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "96662327",
+    "name": "如家商旅酒店(上海松江大学城方舟园店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "5982069",
+    "name": "上海浦东国际机场铂爱国际酒店",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "133905807",
+    "name": "大隐国际青年旅舍(上海田子坊新天地店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "4537223",
+    "name": "如家YUNIK酒店(上海杨浦大学城武东路店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "126754829",
+    "name": "登巴客栈(上海新国际博览中心世纪公园地铁站店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": true
+  },
+  {
+    "id": "54667317",
+    "name": "如家商旅酒店(上海仁济医院南院联航路地铁站店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "128902177",
+    "name": "登巴客栈(上海静安寺武宁路地铁站店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  },
+  {
+    "id": "441585",
+    "name": "上海万信R酒店(陆家嘴金融街区店)",
+    "source_capture": "sitewide-hotel-results",
+    "detail_captured": false
+  }
+]

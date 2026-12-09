@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "repair": "Vacation coupon closed state and official inactive QR icon; no layout reflow or gate waiver.",
+  "source_url": "https://pic.c-ctrip.com/VacationOnlinePic/vacation_v2/searchresult/qr01.png",
+  "source_capture": "evidence/browser-worker/authorized-browser-export/routes/vacation-responsive-900-b2.json",
+  "source_asset_index": "evidence/browser-worker/authorized-browser-export/routes/sitewide-vacation-entry.assets.json",
+  "source_asset": "evidence/browser-worker/authorized-browser-export/assets/sitewide-vacation-entry/defac892a5778dedeb99a40d.png",
+  "archive_sha256": "8ac0dc48dac31c87d377d54ccd8f925d525a0154beca70a4665e8081a92cb2b7",
+  "local_path": "assets/vacations/defac892a5778dedeb99a40d.png",
+  "style_evidence_node": "vacation-responsive-900-b2_node_3705",
+  "observed_closed_state": {
+    "panel_display": "none",
+    "button_color": "rgb(153, 153, 153)",
+    "button_class": "revision_function_btn",
+    "icon_background": "qr01.png"
+  },
+  "validation": "sdk-output-auto-b5-1794268369/vacation-repair-gates.json"
+}

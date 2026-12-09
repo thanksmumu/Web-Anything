@@ -1,0 +1,110 @@
+<div class="m-overlay" id="m-book-overlay" role="dialog" aria-modal="true" aria-labelledby="m-book-sheet-title">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <div style="min-width:0;">
+        <div class="m-sheet__title m-ellipsis" id="m-book-sheet-title">填写预订信息</div>
+        <div style="font-size:11px;color:#8592A6;margin-top:2px;" id="m-book-sheet-sub" class="m-ellipsis"></div>
+      </div>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
+        </svg>
+      </button>
+    </div>
+
+    <form id="m-book-form" method="post" action="/m/tickets/create-order" novalidate style="display:flex;flex-direction:column;min-height:0;flex:1;">
+      <div class="m-sheet__body">
+        <div id="m-book-hidden-fields"></div>
+
+        {% if passengers %}
+        <div class="m-field">
+          <span class="m-field__label">常用旅客快选</span>
+          <div class="m-pax-chips">
+            {% for p in passengers %}
+            <button type="button"
+                    class="m-pax-chip {% if loop.first %}is-active{% endif %}"
+                    data-pax-fill="1"
+                    data-pax-name="{{ p.name }}"
+                    data-pax-phone="{{ p.phone }}"
+                    data-pax-doc="{{ p.id_number }}">
+              {{ p.name }}
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="m-field" id="m-book-date-row">
+          <label class="m-field__label" for="m-book-date">出行/使用日期</label>
+          <input class="m-input" type="date" id="m-book-date" name="travel_date" min="2026-11-04" value="2026-11-04">
+        </div>
+
+        <div class="m-field m-hide" id="m-book-seat-row">
+          <label class="m-field__label" for="m-book-seat-select">选择席别</label>
+          <select class="m-input" id="m-book-seat-select" name="seat">
+            <option value="二等座">二等座（标准价）</option>
+            <option value="一等座">一等座（+¥220）</option>
+            <option value="商务座">商务座（+¥600）</option>
+          </select>
+        </div>
+
+        <div class="m-field m-hide" id="m-book-cabin-row">
+          <label class="m-field__label" for="m-book-cabin-select">选择舱位</label>
+          <select class="m-input" id="m-book-cabin-select" name="cabin">
+            <option value="economy">经济舱</option>
+            <option value="business">公务舱</option>
+          </select>
+        </div>
+
+        <div class="m-field" id="m-book-qty-row" style="display:flex;align-items:center;justify-content:space-between;">
+          <span class="m-field__label" id="m-book-qty-label" style="margin:0;">预订数量</span>
+          <div class="m-stepper">
+            <button type="button" id="m-book-qty-minus" aria-label="减少">-</button>
+            <span id="m-book-qty-val">1</span>
+            <button type="button" id="m-book-qty-plus" aria-label="增加">+</button>
+          </div>
+          <input type="hidden" id="m-book-qty-input" name="qty" value="1">
+        </div>
+
+        <div class="m-field m-hide" id="m-book-diff-row" style="display:flex;align-items:center;justify-content:space-between;background:#F6F8FB;padding:8px 10px;border-radius:8px;">
+          <span style="font-size:12px;font-weight:600;color:#455873;">不同地点还车（+¥60服务费）</span>
+          <label class="m-ios-switch">
+            <input type="checkbox" id="m-book-diff-return">
+            <span class="m-ios-switch__slider"></span>
+          </label>
+        </div>
+
+        <div class="m-field">
+          <label class="m-field__label" for="m-book-passenger">出行人 / 住客姓名</label>
+          <input class="m-input" type="text" id="m-book-passenger" name="passenger"
+                 value="{{ passengers[0].name if passengers else profile.real_name }}"
+                 placeholder="请填写与证件一致的姓名" required>
+        </div>
+
+        <div class="m-field m-hide" id="m-book-doc-row">
+          <label class="m-field__label" for="m-book-doc">身份证号码（18位）</label>
+          <input class="m-input" type="text" id="m-book-doc" name="document"
+                 value="{{ passengers[0].id_number if passengers else '' }}"
+                 placeholder="请输入18位二代身份证号">
+        </div>
+
+        <div class="m-field">
+          <label class="m-field__label" for="m-book-phone">联系手机</label>
+          <input class="m-input" type="tel" id="m-book-phone" name="phone"
+                 value="{{ passengers[0].phone if passengers else profile.phone }}"
+                 placeholder="用于接收确认短信与电子凭证" required>
+        </div>
+
+        <div id="m-book-error" class="m-alert m-hide" role="alert" style="margin:6px 0 0;"></div>
+      </div>
+
+      <div class="m-sheet__foot">
+        <div>
+          <div style="font-size:11px;color:#8592A6;" id="m-book-price-note">实付总额</div>
+          <div class="m-price-val" id="m-book-total" style="font-size:20px;">¥0</div>
+        </div>
+        <button type="submit" class="m-btn m-btn--orange" id="m-book-submit" style="min-width:152px;">立即支付并预订</button>
+      </div>
+    </form>
+  </div>
+</div>

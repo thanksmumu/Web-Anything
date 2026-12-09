@@ -1,0 +1,80 @@
+{% extends 'help-beginner-shell.html' %}
+{% block help_content %}
+<section class="wrapper clearfix">
+  <address class="crumb">
+    <a href="/help">帮助中心</a>
+    &nbsp;&gt;&nbsp;
+    <a href="/help/new-user" id="help-tutorial-overview">新手上路</a>
+    &nbsp;&gt;&nbsp;
+    <span>{{ tutorial.title }}</span>
+  </address>
+
+  <div class="tutorial-layout">
+    <article class="tutorial-main-card">
+      <div class="tutorial-hero">
+        <div>
+          <h1>{{ tutorial.title }}</h1>
+          <p>{{ tutorial.subtitle }}</p>
+        </div>
+        <a class="cs-quick-btn" href="{{ tutorial.cta_url }}">{{ tutorial.cta_label }}</a>
+      </div>
+
+      <div class="tutorial-step-tabs" role="tablist" aria-label="步骤切换">
+        {% for step in tutorial.steps %}
+        <button type="button" class="tutorial-step-tab {% if loop.first %}active{% endif %}" role="tab">
+          {{ step.num }} · {{ step.title[:10] }}
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="tutorial-steps-grid">
+        {% for step in tutorial.steps %}
+        <div class="tutorial-step-card {% if loop.first %}is-highlight{% endif %}" id="tutorial-step-{{ loop.index }}">
+          <img class="tutorial-step-img" src="{{ step.image }}" alt="{{ step.title }}">
+          <div class="tutorial-step-body">
+            <span class="tutorial-step-badge">{{ step.num }}</span>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.desc }}</p>
+            <div class="tutorial-step-tip">贴士：{{ step.tip }}</div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="help-hotline-box">
+        <div>操作过程中遇到问题？可随时拨打7×24小时客服热线：<strong>95010 / 400-830-6666</strong></div>
+        <div style="display:flex;gap:10px;">
+          <a class="cs-quick-btn secondary" href="/help">返回帮助中心</a>
+          <a class="cs-quick-btn" href="/customer-service">在线咨询客服</a>
+        </div>
+      </div>
+    </article>
+
+    <aside class="help-detail-side">
+      <div class="help-side-box">
+        <h3>4大新手上路教程</h3>
+        <ul class="tutorial-nav-list">
+          {% for item in all_tutorials %}
+          <li>
+            <a href="/help/tutorial?leId={{ item.le_id }}" class="{% if item.slug == tutorial.slug %}active{% endif %}">
+              {{ item.category }}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="help-side-box">
+        <h3>快速直达</h3>
+        <ul class="help-related-list">
+          <li><a href="/hotels">国内/海外酒店预订</a></li>
+          <li><a href="/flights">特价机票与航班查询</a></li>
+          <li><a href="/trains">高铁动车火车票预订</a></li>
+          <li><a href="/orders">我的订单与自助退改</a></li>
+          <li><a href="/help/new-user">返回新手上路总览</a></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

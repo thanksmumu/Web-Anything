@@ -1,0 +1,135 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-home-hero">
+  <div class="ct-home-user">
+    <img class="ct-home-avatar" src="{{ (session_state.profile.avatar if session_state.profile else '/assets/hotels/a7c43f81c4478e3125047b19.jpg') }}" alt="">
+    <div>
+      <h1 class="ct-home-name">{{ session_state.profile.nickname if session_state.profile else '尊敬的旅客' }}（{{ session_state.display_name or '未登录' }}）</h1>
+      <span class="ct-vip-pill">{{ session_state.profile.member_level if session_state.profile else '携程会员' }}</span>
+      <a href="/my/profile" style="color:#e6f2ff;font-size:12px;margin-left:10px;text-decoration:underline;">编辑个人信息</a>
+    </div>
+  </div>
+  <div class="ct-home-stats">
+    <a href="#points" class="ct-stat-box">
+      <span class="ct-stat-num">{{ session_state.profile.points if session_state.profile else 0 }}</span>
+      <span class="ct-stat-lbl">可用积分</span>
+    </a>
+    <a href="#coupons" class="ct-stat-box">
+      <span class="ct-stat-num">{{ session_state.profile.coupons_count if session_state.profile else 0 }}</span>
+      <span class="ct-stat-lbl">优惠券</span>
+    </a>
+    <a href="#wallet" class="ct-stat-box">
+      <span class="ct-stat-num">¥{{ '%.2f'|format(session_state.profile.wallet_balance if session_state.profile else 0) }}</span>
+      <span class="ct-stat-lbl">钱包余额</span>
+    </a>
+    <a href="/my/messages" class="ct-stat-box">
+      <span class="ct-stat-num">{{ session_state.unread_count }}</span>
+      <span class="ct-stat-lbl">未读消息</span>
+    </a>
+  </div>
+</section>
+
+<section class="ct-card">
+  <div class="ct-card-header">
+    <h2>近期订单（共 {{ total_orders }} 单，待出行 {{ upcoming_orders }} 单）</h2>
+    <a href="/orders">查看全部订单 ›</a>
+  </div>
+  {% if orders %}
+    {% for o in orders %}
+    <div class="ct-order-card">
+      <div class="ct-order-head">
+        <div class="ct-order-head-left">
+          <span class="ct-kind-tag">{{ o.kind_label }}</span>
+          <span>订单号：<strong>{{ o.id }}</strong></span>
+          <span>预订时间：{{ o.created_at }}</span>
+        </div>
+        <span class="ct-status-badge {% if o.status == '待出行' %}ct-status-upcoming{% elif o.status == '已完成' %}ct-status-done{% elif o.status in ('退款中','已退款') %}ct-status-refund{% else %}ct-status-cancel{% endif %}">{{ o.status }}</span>
+      </div>
+      <div class="ct-order-body">
+        <div class="ct-order-info">
+          <div class="ct-order-title">{{ o.title }}</div>
+          <div class="ct-order-meta">
+            <span>{{ o.subtitle }}</span>
+            <span>出行/入住：{{ o.travel_date }}</span>
+            <span>出行人：{{ o.passenger }}</span>
+          </div>
+        </div>
+        <div class="ct-order-price">
+          <div class="ct-price-amount">¥{{ '%g'|format(o.total) }}</div>
+        </div>
+        <div class="ct-order-actions">
+          <a href="/orders/{{ o.id }}" class="ct-btn ct-btn-primary ct-btn-sm">查看详情</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p style="color:#718096;">暂无近期订单，<a href="/hotels">去预订酒店</a> 或 <a href="/flights">查询机票</a>。</p>
+  {% endif %}
+</section>
+
+<div class="ct-grid-2">
+  <section class="ct-card">
+    <div class="ct-card-header">
+      <h2>我的收藏</h2>
+      <a href="/my/favorites">全部收藏 ›</a>
+    </div>
+    {% if favorites %}
+      {% for fav in favorites %}
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f3f7;">
+        <img src="{{ fav.image }}" alt="{{ fav.title }}" style="width:76px;height:56px;border-radius:6px;object-fit:cover;">
+        <div style="flex:1;min-width:0;">
+          <a href="{{ fav.url }}" style="font-weight:600;color:#0f294d;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ fav.title }}</a>
+          <div style="font-size:12px;color:#66758c;">{{ fav.city }} · {{ fav.score }}分</div>
+        </div>
+        <div style="color:#ff6600;font-weight:700;">¥{{ fav.price }}起</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:#718096;">暂无收藏酒店或线路。</p>
+    {% endif %}
+  </section>
+
+  <section class="ct-card">
+    <div class="ct-card-header">
+      <h2>常用旅客快捷入口</h2>
+      <a href="/my/passengers">管理常用旅客 ›</a>
+    </div>
+    {% if passengers %}
+      {% for p in passengers %}
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f3f7;">
+        <div>
+          <strong>{{ p.name }}</strong>
+          {% if p.is_default %}<span class="ct-kind-tag" style="margin-left:6px;">默认</span>{% endif %}
+          <div style="font-size:12px;color:#66758c;">{{ p.id_type }}：{{ p.masked_id }} · 手机：{{ p.masked_phone }}</div>
+        </div>
+        <a href="/my/passengers" class="ct-btn ct-btn-sm">编辑</a>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:#718096;">暂无常用旅客，<a href="/my/passengers">立即添加</a>。</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="ct-card" id="points">
+  <div class="ct-card-header">
+    <h2>黄金贵宾会员特权与资产</h2>
+    <a href="/gifts">前往会员商城 ›</a>
+  </div>
+  <div class="ct-grid-3">
+    <div class="ct-perk-card" id="wallet">
+      <h3>我的钱包</h3>
+      <p>现金与礼品卡可用余额 <strong>¥{{ '%.2f'|format(session_state.profile.wallet_balance if session_state.profile else 0) }}</strong>，预订酒店/机票可直接抵扣。</p>
+    </div>
+    <div class="ct-perk-card" id="coupons">
+      <h3>我的优惠券（{{ session_state.profile.coupons_count if session_state.profile else 0 }}张）</h3>
+      <p>含酒店满300减30券、机票立减20券、高铁优先出票券，有效期至 2026-12-31。</p>
+    </div>
+    <div class="ct-perk-card">
+      <h3>会员积分（{{ session_state.profile.points if session_state.profile else 0 }}分）</h3>
+      <p>黄金贵宾享1.2倍积分加速、酒店延迟退房至14:00、优先客服通道等专属权益。</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

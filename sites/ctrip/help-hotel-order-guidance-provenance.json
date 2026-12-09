@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "status": "implemented",
+  "scope": "One public domestic-hotel order-filling HELP shortcut, not booking/order creation; no responsive CSS workaround.",
+  "source_routes": [
+    "https://help.ctrip.com/"
+  ],
+  "local_routes": [
+    "/help"
+  ],
+  "source_control": ".fast_guidance_list:has(h4:text-is(\"国内酒店\")) a:text-is(\"订单填写\")",
+  "local_control": "#help-guide-hotel-order",
+  "source_evidence": [
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-order-guidance-home900-b9-1794953711.json",
+      "sha256": "444234c5202a784b9dbae898dd43b9998ac13720a3f30a60502683d0131cff2c"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-order-guidance-home-desktop-b9-1794953711.json",
+      "sha256": "8b5e4c44fc966111ff00bbfcb6fa3cfc693e0b7ea8ddff56c0105ade5743ded4"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-order-guidance-900-b9-1794953711.json",
+      "sha256": "98269f4b4c7695acd1f25ed712b0f31226ffe901f9e1862cea7d94724ebe5698"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-order-guidance-desktop-b9-1794953711.json",
+      "sha256": "41a5355b03baff4e1102a31f96f52ee1b520cf1d00ed9c7c6fbc1ddb3b8ee0f0"
+    },
+    {
+      "path": "evidence/browser-worker/authorized-browser-export/routes/help-order-guidance-return900-b9-1794953711.json",
+      "sha256": "fa8e0b2393a03876f23fb889e4cc76f0604e2d2e13a01e5f9b75799ecfd448b9"
+    }
+  ],
+  "observed_state": {
+    "category": "国内酒店",
+    "selected_topic": "订单填写",
+    "question_count": 0,
+    "url_unchanged": true,
+    "viewports": [
+      [
+        900,
+        992
+      ],
+      [
+        1920,
+        992
+      ]
+    ]
+  },
+  "source_blocked_requests": [
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getDetailContent"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getDetailContent"
+    },
+    {
+      "method": "POST",
+      "reason": "source_non_read_request",
+      "resource_type": "xhr",
+      "url": "https://help.ctrip.com/getHotQuestions"
+    }
+  ],
+  "implementation": "Delegate to existing domestic-hotel sidebar topic handler; preserve captured empty question-data boundary and native home breadcrumb. No forms or answer text invented.",
+  "checks": [
+    "sdk-output-auto-b9-1794953711/help-guidance-checks.json",
+    "sdk-output-auto-b9-1794953711/help-guidance-replay.json"
+  ],
+  "limitations": [
+    "Help900 overflow remains unresolved, not waived.",
+    "Question-data source POST restrictions remain paused.",
+    "No required family is promoted to verified."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "source_url": "https://www.ctrip.com/",
+  "records": [
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-dates.json",
+      "source_sha256": "7a0c27a3af0f9b08c96f44e61d2bd1c08d8fa5b37dd4c54b22250858880b10b8",
+      "local_path": "templates/hotel-calendar.html",
+      "local_sha256": "baa532787849c35dbe0d5aaea02fc7c208768b021a396578eeb8744ac8ef6eb5",
+      "selection": "Preserved frozen official calendar DOM/CSS base; dynamic dates use its observed month/week/day/footer structure."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-dateflow-max31-click-b1.json",
+      "source_sha256": "21fa37996272a936613f4f5d03dd8009ff442f1cb258b3df71ebe9f0ad82f7cc",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Public date controls, range/validation text and month/year interactions; no private data or new media."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-dateflow-next-b1.json",
+      "source_sha256": "32aa31eb67dd4dd96a8af3abe522a61851f2e1a03f51ab0fd4431b1e4a704f4e",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Public date controls, range/validation text and month/year interactions; no private data or new media."
+    },
+    {
+      "source_evidence": "evidence/browser-worker/authorized-browser-export/routes/sitewide-hotel-dateflow-range-cross-year-b1.json",
+      "source_sha256": "0e51bbe164b68a02d0829117d98731cac18d3b8f8f290f86afbba7419140a6df",
+      "local_path": "assets/hotels.js",
+      "local_sha256": "7435aabb46f8e6c626386d40c984e1cdcdc93a8b5381177a80684fb128590dfa",
+      "selection": "Public date controls, range/validation text and month/year interactions; no private data or new media."
+    }
+  ],
+  "reused_official_css": "assets/hotels/9ab2cd3133bf714ae834ddc1.css",
+  "unresolved_resources": []
+}

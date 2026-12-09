@@ -1,0 +1,396 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<!-- V8.98.2 Champagne Gold Ambient Hero for 黄金贵宾 -->
+<section class="m-my-hero m-my-hero--gold">
+  <div class="m-my-top-actions">
+    <a href="/m/trips" class="m-my-top-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 7V5.5A1.5 1.5 0 0 1 5.5 4H7"></path>
+        <path d="M17 4h1.5A1.5 1.5 0 0 1 20 5.5V7"></path>
+        <path d="M4 17v1.5A1.5 1.5 0 0 0 5.5 20H7"></path>
+        <path d="M17 20h1.5a1.5 1.5 0 0 0 1.5-1.5V17"></path>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+      </svg>
+      <span>扫一扫</span>
+    </a>
+    <button type="button" class="m-my-top-btn {% if daily_signed_in %}is-done{% endif %}" id="m-daily-signin-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="4.5" width="17" height="16" rx="2.5"></rect>
+        <line x1="8" y1="2.5" x2="8" y2="6"></line>
+        <line x1="16" y1="2.5" x2="16" y2="6"></line>
+        <line x1="3.5" y1="9.8" x2="20.5" y2="9.8"></line>
+        <path d="M9 14.8l2 2 4.2-4.2"></path>
+      </svg>
+      <span id="m-daily-signin-label">{{ '已签到' if daily_signed_in else '签到' }}</span>
+    </button>
+    <a href="/m/service" class="m-my-top-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5"></path>
+        <rect x="2.5" y="12.8" width="3.6" height="5.6" rx="1.8"></rect>
+        <rect x="17.9" y="12.8" width="3.6" height="5.6" rx="1.8"></rect>
+        <path d="M18.5 18.4c0 1.6-1.5 2.4-3.8 2.6"></path>
+      </svg>
+      <span>客服</span>
+    </a>
+    <a href="/my/profile" class="m-my-top-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"></path>
+      </svg>
+      <span>设置</span>
+    </a>
+  </div>
+
+  <!-- User Header -->
+  <div class="m-vip-head" style="margin-bottom:10px;">
+    <img class="m-avatar" src="{{ profile.avatar }}" alt="尊敬的会员">
+    <div style="flex:1;min-width:0;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="font-size:17px;font-weight:800;color:#1F2937;">尊敬的会员</span>
+        <a href="/my/profile" class="m-my-home-chip">主页 ›</a>
+      </div>
+      <div style="font-size:11px;color:#6B7280;margin-top:3px;">粉丝 0 &nbsp; 关注 0 &nbsp; 获赞 0 &nbsp; 赞过 0</div>
+    </div>
+  </div>
+
+  <!-- V8.98.2 Warm Gold 3-Privilege VIP Card (Soft Sheen, Faceted Diamond & Coin Badge) -->
+  <div class="m-gold-vip-card m-gold-vip-card--v4">
+    <div class="m-gold-vip-card__top">
+      <div style="display:flex;align-items:center;gap:5px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <linearGradient id="myVipDia" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#E4B35B"></stop>
+              <stop offset="55%" stop-color="#A66D1B"></stop>
+              <stop offset="100%" stop-color="#764809"></stop>
+            </linearGradient>
+          </defs>
+          <polygon points="6.5,4 17.5,4 22,9.5 12,21 2,9.5" fill="url(#myVipDia)"></polygon>
+          <polygon points="6.5,4 17.5,4 15.2,9.5 8.8,9.5" fill="#FBE6A9" fill-opacity="0.55"></polygon>
+          <polygon points="8.8,9.5 15.2,9.5 12,21" fill="#F2C86D" fill-opacity="0.32"></polygon>
+          <line x1="2" y1="9.5" x2="22" y2="9.5" stroke="#FFF4D1" stroke-width="0.7" stroke-opacity="0.7"></line>
+        </svg>
+        <strong style="font-size:14px;color:#6B440E;">{{ profile.member_level }}</strong>
+        <span style="font-size:11px;color:#9A7034;">会员中心 ›</span>
+      </div>
+      <div class="m-gold-vip-card__promo-box m-gold-vip-card__promo-box--v4">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0;">
+          <defs>
+            <linearGradient id="jiduofenCoin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF6A6A"></stop>
+              <stop offset="100%" stop-color="#C82848"></stop>
+            </linearGradient>
+          </defs>
+          <circle cx="12" cy="12" r="10.5" fill="url(#jiduofenCoin)"></circle>
+          <circle cx="12" cy="12" r="7.8" fill="none" stroke="#FFD6D6" stroke-width="1" stroke-opacity="0.7"></circle>
+          <path d="M9.5 9.2l2.5 3.1 2.5-3.1M12 12.2v4.6M9.5 13.8h5M9.5 15.6h5" stroke="#FFF" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        </svg>
+        <div>
+          <strong>携程积多分 ›</strong>
+          <span>积分抵¥{{ sync.points // 100 }}</span>
+        </div>
+      </div>
+    </div>
+    <div class="m-gold-priv-grid">
+      <div class="m-gold-priv-item">
+        <span class="m-gold-priv-ic m-gold-priv-ic--v4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3c2.8 2.4 4.2 5.4 4.2 9.4l-4.2 3-4.2-3C7.8 8.4 9.2 5.4 12 3z" fill="#FFFDF5"></path>
+            <circle cx="12" cy="9.5" r="1.7" fill="#C98A2B"></circle>
+            <path d="M7.8 12.2l-2.3 2.5 2.3.8M16.2 12.2l2.3 2.5-2.3.8" stroke="#FFFDF5" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M10.5 17.2l1.5 2.8 1.5-2.8" stroke="#FFE8AE" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="m-gold-priv-t">1.5倍</div>
+          <div class="m-gold-priv-s">积分加速</div>
+        </div>
+      </div>
+      <div class="m-gold-priv-item">
+        <span class="m-gold-priv-ic m-gold-priv-ic--v4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <polygon points="7,5 17,5 21,10 12,20 3,10" fill="#FFFDF5"></polygon>
+            <polygon points="7,5 17,5 14.5,10 9.5,10" fill="#F2C86D" fill-opacity="0.5"></polygon>
+            <line x1="3" y1="10" x2="21" y2="10" stroke="#D19534" stroke-width="1"></line>
+            <path d="M9.5 10L12 20 14.5 10" stroke="#D19534" stroke-width="0.9"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="m-gold-priv-t">YOYO会员系列</div>
+          <div class="m-gold-priv-s">专属兑换</div>
+        </div>
+      </div>
+      <div class="m-gold-priv-item">
+        <span class="m-gold-priv-ic m-gold-priv-ic--v4">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="6" width="12" height="14" rx="1.8" fill="#FFFDF5"></rect>
+            <rect x="6.5" y="9" width="2.4" height="2.4" rx="0.4" fill="#C98A2B"></rect>
+            <rect x="10.8" y="9" width="2.4" height="2.4" rx="0.4" fill="#C98A2B"></rect>
+            <rect x="6.5" y="13.2" width="2.4" height="2.4" rx="0.4" fill="#C98A2B"></rect>
+            <path d="M18.5 16V8.5m0 0l-2 2m2-2l2 2" stroke="#FFFDF5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="m-gold-priv-t">房型升级</div>
+          <div class="m-gold-priv-s">免费升房</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4-Column Assets Card (Exact V8.98.2 with Comma Formatting) -->
+<section class="m-sec" style="margin-top:-6px;">
+  <div class="m-card" style="padding:12px 6px;">
+    <div class="m-stat-grid" style="margin-top:0;padding-top:0;border-top:0;">
+      <a href="/my/favorites">
+        <div class="m-stat-num">{{ sync.favorites_count }}</div>
+        <div class="m-stat-lbl">收藏</div>
+      </a>
+      <a href="/m/hotels">
+        <div class="m-stat-num">7</div>
+        <div class="m-stat-lbl">浏览历史</div>
+      </a>
+      <a href="/m/my" style="position:relative;">
+        <span class="m-pts-worth-tag">价值¥{{ sync.points // 100 }}</span>
+        <div class="m-stat-num" id="m-my-points">{{ "{:,}".format(sync.points) }}</div>
+        <div class="m-stat-lbl">积分</div>
+      </a>
+      <a href="/m/hotels">
+        <div class="m-stat-num">{{ sync.coupons_count }}</div>
+        <div class="m-stat-lbl">优惠券</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- V8.98.2 5-Column Order Status Icon Row (Thin Native Strokes & Rolling Suitcase) -->
+<section class="m-sec">
+  <div class="m-card m-my-order-bar">
+    <a class="m-my-order-item" href="/m/trips?tab=unpaid">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="6" width="18" height="13" rx="2.4"></rect>
+        <path d="M15 11h6v4h-6a2 2 0 0 1 0-4z"></path>
+        <circle cx="16.5" cy="13" r="0.8" fill="#1F2937" stroke="none"></circle>
+        <path d="M6.5 6V4.6A1.1 1.1 0 0 1 7.6 3.5h8.8"></path>
+      </svg>
+      <span>待付款</span>
+      {% if order_counts.unpaid > 0 %}<em class="m-mini-dot">{{ order_counts.unpaid }}</em>{% endif %}
+    </a>
+    <a class="m-my-order-item" href="/m/trips?tab=upcoming">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="7" width="14" height="12.5" rx="2.4"></rect>
+        <path d="M9 7V4.6A1.1 1.1 0 0 1 10.1 3.5h3.8A1.1 1.1 0 0 1 15 4.6V7"></path>
+        <line x1="9.2" y1="10.2" x2="9.2" y2="16.5"></line>
+        <line x1="14.8" y1="10.2" x2="14.8" y2="16.5"></line>
+        <line x1="8" y1="19.5" x2="8" y2="21"></line>
+        <line x1="16" y1="19.5" x2="16" y2="21"></line>
+      </svg>
+      <span>待出行</span>
+      {% if order_counts.upcoming > 0 %}<em class="m-mini-dot">{{ order_counts.upcoming }}</em>{% endif %}
+    </a>
+    <a class="m-my-order-item" href="/m/trips">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.8"></circle>
+        <path d="M9.2 8.2l2.8 3.2 2.8-3.2"></path>
+        <line x1="9" y1="12.5" x2="15" y2="12.5"></line>
+        <line x1="9" y1="15.2" x2="15" y2="15.2"></line>
+        <line x1="12" y1="11.4" x2="12" y2="17.2"></line>
+      </svg>
+      <span>退款/售后</span>
+    </a>
+    <a class="m-my-order-item" href="/m/trips?tab=review">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 11.4a8.2 8.2 0 0 1-12 7.3L3.5 20.2l1.4-4.5a8.2 8.2 0 1 1 15.6-4.3z"></path>
+        <line x1="8.5" y1="10.5" x2="15.5" y2="10.5"></line>
+        <line x1="8.5" y1="13.8" x2="13" y2="13.8"></line>
+        <circle cx="15.4" cy="13.8" r="0.7" fill="#1F2937" stroke="none"></circle>
+      </svg>
+      <span>待点评</span>
+      {% if order_counts.review > 0 %}<em class="m-mini-dot">{{ order_counts.review }}</em>{% endif %}
+    </a>
+    <a class="m-my-order-item" href="/m/trips?tab=all">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4.8" y="3.5" width="14.4" height="17" rx="2.2"></rect>
+        <line x1="8.5" y1="8.2" x2="15.5" y2="8.2"></line>
+        <line x1="8.5" y1="12" x2="15.5" y2="12"></line>
+        <line x1="8.5" y1="15.8" x2="12.5" y2="15.8"></line>
+      </svg>
+      <span>全部订单</span>
+    </a>
+  </div>
+</section>
+
+<!-- 5-Column Quick Tools Bar (True Ribboned Gift Box & Clipboard Checklist) -->
+<section class="m-sec">
+  <div class="m-card m-my-order-bar">
+    <a class="m-my-order-item" href="/my/passengers">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2.3"></rect>
+        <circle cx="8.8" cy="10.8" r="2"></circle>
+        <path d="M5.8 16c.6-1.5 1.7-2.2 3-2.2s2.4.7 3 2.2"></path>
+        <line x1="14" y1="10" x2="18.2" y2="10"></line>
+        <line x1="14" y1="13.8" x2="17.5" y2="13.8"></line>
+      </svg>
+      <span>常用信息</span>
+    </a>
+    <a class="m-my-order-item" href="/m/trips">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5.5 3.5h13v17l-2.6-1.8-2.6 1.8-2.6-1.8-2.6 1.8-2.6-1.8v-15.2z"></path>
+        <path d="M9.5 8l2.5 2.8 2.5-2.8"></path>
+        <line x1="9.3" y1="12" x2="14.7" y2="12"></line>
+        <line x1="12" y1="10.8" x2="12" y2="15.6"></line>
+      </svg>
+      <span>报销凭证</span>
+    </a>
+    <a class="m-my-order-item" href="/m/wallet">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="9" width="17" height="3.6" rx="1"></rect>
+        <path d="M5 12.6v6.6a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-6.6"></path>
+        <line x1="12" y1="9" x2="12" y2="20.7"></line>
+        <path d="M12 9H8.8a2 2 0 1 1 0-4C10.8 5 12 9 12 9z"></path>
+        <path d="M12 9h3.2a2 2 0 1 0 0-4C13.2 5 12 9 12 9z"></path>
+      </svg>
+      <span>礼品卡</span>
+    </a>
+    <a class="m-my-order-item" href="/m/ai-planner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="5" y="4.5" width="14" height="16" rx="2.2"></rect>
+        <path d="M9 4.5V3.8A1.3 1.3 0 0 1 10.3 2.5h3.4A1.3 1.3 0 0 1 15 3.8v.7"></path>
+        <path d="M8.5 10.4l1.2 1.2 2.2-2.2"></path>
+        <line x1="13.5" y1="10.4" x2="16.2" y2="10.4"></line>
+        <path d="M8.5 15.2l1.2 1.2 2.2-2.2"></path>
+        <line x1="13.5" y1="15.2" x2="16.2" y2="15.2"></line>
+      </svg>
+      <span>出行清单</span>
+    </a>
+    <a class="m-my-order-item" href="/m/trips">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F2937" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9.2" cy="19.5" r="1.4"></circle>
+        <circle cx="17.2" cy="19.5" r="1.4"></circle>
+        <path d="M3 4.2h2.6l2.1 10.8h10.8l1.9-7.8H6.4"></path>
+        <line x1="10" y1="10.8" x2="16.2" y2="10.8"></line>
+      </svg>
+      <span>购物车</span>
+    </a>
+  </div>
+  <div class="m-my-pager-dots" aria-hidden="true"><span class="is-on"></span><span></span></div>
+</section>
+
+<!-- My Wallet Card (Exact APK 3-Line 4 Columns) -->
+<section class="m-sec">
+  <div class="m-card" style="padding:11px 12px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <span style="font-size:15px;font-weight:800;color:#0F294D;">我的钱包</span>
+      <a href="/m/wallet" style="font-size:11px;color:#8592A6;">现金 · 返现 · 礼品卡 ›</a>
+    </div>
+    <div class="m-stat-grid m-wallet-grid" style="margin-top:0;padding-top:0;border-top:0;">
+      <a href="/m/wallet">
+        <div class="m-stat-num">100万</div>
+        <div class="m-stat-lbl m-wallet-mid">生意人贷</div>
+        <div class="m-wallet-sub">最高可借</div>
+      </a>
+      <a href="/m/wallet" style="position:relative;">
+        <span class="m-wallet-red-tag">查额度</span>
+        <div class="m-stat-num">10万</div>
+        <div class="m-stat-lbl m-wallet-mid">拿去花</div>
+        <div class="m-wallet-sub">最高额度</div>
+      </a>
+      <a href="/m/wallet">
+        <div class="m-stat-num">20万</div>
+        <div class="m-stat-lbl m-wallet-mid">信用贷</div>
+        <div class="m-wallet-sub">最高可借</div>
+      </a>
+      <a href="/m/wallet">
+        <div class="m-stat-num">10+家</div>
+        <div class="m-stat-lbl m-wallet-mid">银行优惠</div>
+        <div class="m-wallet-sub">持续更新</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- APK 3-Column Pastel Promo Cards with Soft Illustrated Watermarks -->
+<section class="m-sec">
+  <div class="m-my-pastel-grid">
+    <a href="/m/trips" class="m-my-pastel m-my-pastel--mint">
+      <img class="m-my-pastel__art" src="/assets/guides/0506d48aa009e6103fa4da89.png" alt="" aria-hidden="true">
+      <strong>旅行足迹</strong>
+      <span>用脚步丈量世界</span>
+    </a>
+    <a href="/m/my" class="m-my-pastel m-my-pastel--lav">
+      <img class="m-my-pastel__art" src="/assets/guides/408657dd1ba5c556218094e0.png" alt="" aria-hidden="true">
+      <strong>老友亲情卡</strong>
+      <span>帮长辈解锁福利</span>
+    </a>
+    <a href="/m/service?tab=corporate" class="m-my-pastel m-my-pastel--sky">
+      <img class="m-my-pastel__art" src="/assets/official/f0256a8206c0b497059e08c9.png" alt="" aria-hidden="true">
+      <strong>加盟合作</strong>
+      <span>诚邀共创双赢</span>
+    </a>
+  </div>
+</section>
+
+<!-- APK 我的发布 + 3 Distinct Color-Coded 3D Creator Pills + Authentic Harbin Topic Banner -->
+<section class="m-sec" style="margin-bottom:8px;">
+  <div class="m-my-pub-head">
+    <strong>我的发布</strong>
+    <a href="/m/community">携程社区 ›</a>
+  </div>
+  <div class="m-my-creator-row">
+    <a href="/m/community" class="m-my-creator-pill">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="myGiftPk" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FF7AA8"></stop>
+            <stop offset="100%" stop-color="#F43F7A"></stop>
+          </linearGradient>
+        </defs>
+        <rect x="3.5" y="9" width="17" height="4" rx="1.4" fill="#FF92B8"></rect>
+        <rect x="4.8" y="12.6" width="14.4" height="8.4" rx="2" fill="url(#myGiftPk)"></rect>
+        <rect x="10.6" y="9" width="2.8" height="12" fill="#FFE082"></rect>
+        <path d="M12 9H8.8a2.1 2.1 0 1 1 0-4.2C10.7 4.8 12 9 12 9z" fill="#FF5D92"></path>
+        <path d="M12 9h3.2a2.1 2.1 0 1 0 0-4.2C13.3 4.8 12 9 12 9z" fill="#FF5D92"></path>
+      </svg>
+      <span>有奖任务</span>
+    </a>
+    <a href="/m/community" class="m-my-creator-pill">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="myCoinOr" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFD452"></stop>
+            <stop offset="100%" stop-color="#FF8A1D"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="12" cy="12" r="9.5" fill="url(#myCoinOr)"></circle>
+        <circle cx="12" cy="12" r="7.2" fill="none" stroke="#FFF4C8" stroke-width="1" stroke-opacity="0.75"></circle>
+        <path d="M9.2 8.4l2.8 3.2 2.8-3.2M12 11.6v5.2M9.2 13.4h5.6M9.2 15.5h5.6" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+      </svg>
+      <span>新手福利</span>
+    </a>
+    <a href="/m/community" class="m-my-creator-pill">
+      <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="myFoldPu" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#A69BFF"></stop>
+            <stop offset="100%" stop-color="#6B5BFF"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M3.5 7.2A2.2 2.2 0 0 1 5.7 5h4.2l2 2.2h6.4a2.2 2.2 0 0 1 2.2 2.2v8.4a2.2 2.2 0 0 1-2.2 2.2H5.7a2.2 2.2 0 0 1-2.2-2.2V7.2z" fill="url(#myFoldPu)"></path>
+        <rect x="6.2" y="10.2" width="11.6" height="7" rx="1.2" fill="#FFFFFF" fill-opacity="0.22"></rect>
+        <path d="M9.5 14.5l4-4 1.6 1.6-4 4-2 .4.4-2z" fill="#FFFFFF"></path>
+      </svg>
+      <span>创作中心</span>
+    </a>
+  </div>
+  <a href="/m/community" class="m-my-topic-card">
+    <img src="/assets/hotels/0d89409598177354bec0ab44.jpg" alt="冬季反向游">
+    <div style="flex:1;min-width:0;">
+      <div style="font-size:13px;font-weight:800;color:#111827;">#冬季反向游</div>
+      <div style="font-size:11px;color:#8592A6;margin-top:2px;">精选话题，助你上热门</div>
+    </div>
+    <span class="m-my-topic-btn">立即参与</span>
+  </a>
+</section>
+{% endblock %}

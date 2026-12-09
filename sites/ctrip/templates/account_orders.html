@@ -1,0 +1,140 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-card">
+  <div class="ct-card-header">
+    <h1>我的订单</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/hotels" class="ct-btn ct-btn-sm">预订酒店</a>
+      <a href="/flights" class="ct-btn ct-btn-sm">预订机票</a>
+      <a href="/trains" class="ct-btn ct-btn-sm">预订火车票</a>
+    </div>
+  </div>
+
+  <div class="ct-notice-bar" style="margin-bottom:16px;">
+    <span>提示：当前支持查询近一年内全品类旅行订单（机票、酒店、火车票、旅游度假、门票·玩乐、用车·租车、汽车/船票、礼品卡）。</span>
+    <div style="display:flex;gap:12px;">
+      <a href="/orders/export?format=csv" id="download-all-orders-csv">下载历史所有订单 (CSV)</a>
+      <a href="/orders/export?format=json" id="download-all-orders-json">导出 JSON</a>
+    </div>
+  </div>
+
+  <div class="ct-tabs" role="tablist">
+    <a href="/orders{% if filters.type %}?type={{ filters.type }}{% endif %}" class="ct-tab {% if not filters.status and not filters.tab %}active{% endif %}">全部订单 ({{ counts.all }})</a>
+    <a href="/orders?tab=upcoming{% if filters.type %}&amp;type={{ filters.type }}{% endif %}" class="ct-tab {% if filters.status == '待出行' or filters.tab == 'upcoming' %}active{% endif %}">未出行 ({{ counts.upcoming }})</a>
+    <a href="/orders?tab=unpaid{% if filters.type %}&amp;type={{ filters.type }}{% endif %}" class="ct-tab {% if filters.status == '待支付' or filters.tab == 'unpaid' %}active{% endif %}">待支付 ({{ counts.unpaid }})</a>
+    <a href="/orders?tab=review{% if filters.type %}&amp;type={{ filters.type }}{% endif %}" class="ct-tab {% if filters.status == '已完成' or filters.tab == 'review' %}active{% endif %}">待点评 ({{ counts.review }})</a>
+  </div>
+
+  <form class="filters" id="orders-filter" method="get" action="/orders" style="margin-bottom:16px;">
+    <div class="ct-filter-row">
+      <select id="order-type" name="type" class="ct-select" aria-label="订单类型">
+        <option value="" {% if not filters.type %}selected{% endif %}>全部订单类型</option>
+        <option value="flight" {% if filters.type == 'flight' %}selected{% endif %}>机票+相关订单</option>
+        <option value="hotel" {% if filters.type == 'hotel' %}selected{% endif %}>酒店住宿</option>
+        <option value="train" {% if filters.type == 'train' %}selected{% endif %}>火车票</option>
+        <option value="vacation" {% if filters.type == 'vacation' %}selected{% endif %}>旅游度假</option>
+        <option value="ticket" {% if filters.type == 'ticket' %}selected{% endif %}>门票·玩乐</option>
+        <option value="car" {% if filters.type == 'car' %}selected{% endif %}>用车·租车</option>
+        <option value="bus" {% if filters.type == 'bus' %}selected{% endif %}>汽车票</option>
+        <option value="ferry" {% if filters.type == 'ferry' %}selected{% endif %}>船票·游船</option>
+        <option value="gift" {% if filters.type == 'gift' %}selected{% endif %}>礼品卡</option>
+      </select>
+      <input id="order-query" name="q" class="ct-input" style="min-width:220px;flex:1;" value="{{ filters.q }}" placeholder="订单号 / 城市 / 酒店名 / 旅客姓名">
+      <select id="order-status" name="status" class="ct-select" aria-label="订单状态">
+        <option value="" {% if not filters.status %}selected{% endif %}>全部状态</option>
+        <option value="待出行" {% if filters.status == '待出行' %}selected{% endif %}>待出行</option>
+        <option value="待支付" {% if filters.status == '待支付' %}selected{% endif %}>待支付</option>
+        <option value="已完成" {% if filters.status == '已完成' %}selected{% endif %}>已完成</option>
+        <option value="已取消" {% if filters.status == '已取消' %}selected{% endif %}>已取消</option>
+        <option value="退款中" {% if filters.status == '退款中' %}selected{% endif %}>退款中</option>
+        <option value="已退款" {% if filters.status == '已退款' %}selected{% endif %}>已退款</option>
+      </select>
+      <button type="submit" id="filter-orders" class="ct-btn ct-btn-primary">查询</button>
+      <button type="button" id="toggle-more-filters" class="ct-btn" aria-expanded="{{ 'true' if (filters.order_id or filters.passenger or filters.date_from or filters.date_to) else 'false' }}">更多筛选条件</button>
+      <a href="/orders" class="ct-btn">重置</a>
+    </div>
+
+    <div id="more-filters-panel" class="ct-more-filters" {% if not (filters.order_id or filters.passenger or filters.date_from or filters.date_to) %}hidden{% endif %}>
+      <label>订单号
+        <input type="text" name="order_id" class="ct-input" value="{{ filters.order_id }}" placeholder="例如 CT260001">
+      </label>
+      <label>旅客 / 住客姓名
+        <input type="text" name="passenger" class="ct-input" value="{{ filters.passenger }}" placeholder="输入姓名">
+      </label>
+      <label>预订日期起
+        <input type="date" name="date_from" class="ct-input" value="{{ filters.date_from }}">
+      </label>
+      <label>预订日期止
+        <input type="date" name="date_to" class="ct-input" value="{{ filters.date_to }}">
+      </label>
+    </div>
+  </form>
+
+  {% if orders %}
+    {% for o in orders %}
+    <article class="ct-order-card" data-order-id="{{ o.id }}" data-order-kind="{{ o.kind }}">
+      <div class="ct-order-head">
+        <div class="ct-order-head-left">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" class="order-row-check" value="{{ o.id }}">
+            <span class="ct-kind-tag">{{ o.kind_label }}</span>
+          </label>
+          <span>订单号：<strong class="order-id-text">{{ o.id }}</strong></span>
+          <span>预订日期：{{ o.created_at }}</span>
+        </div>
+        <span class="ct-status-badge {% if o.status == '待出行' %}ct-status-upcoming{% elif o.status == '已完成' %}ct-status-done{% elif o.status in ('退款中','已退款') %}ct-status-refund{% else %}ct-status-cancel{% endif %}">{{ o.status }}</span>
+      </div>
+      <div class="ct-order-body">
+        <div class="ct-order-info">
+          <h3 class="ct-order-title"><a href="/orders/{{ o.id }}" style="color:#0f294d;">{{ o.title }}</a></h3>
+          <div class="ct-order-meta">
+            <span>{{ o.subtitle }}</span>
+            <span>日期：{{ o.travel_date }}</span>
+            <span>出行人：{{ o.passenger }}</span>
+          </div>
+        </div>
+        <div class="ct-order-price">
+          <div class="ct-price-amount">¥{{ '%g'|format(o.total) }}</div>
+          <div style="font-size:12px;color:#8592a6;">在线已付</div>
+        </div>
+        <div class="ct-order-actions">
+          <a id="detail-{{ o.id }}" href="/orders/{{ o.id }}" class="ct-btn ct-btn-primary ct-btn-sm">订单详情</a>
+          {% if o.status == '待出行' %}
+          <a href="/orders/{{ o.id }}/refund" class="ct-btn ct-btn-sm">取消 / 退订</a>
+          {% elif o.status in ('已取消', '退款中', '已退款') %}
+          <a href="/orders/{{ o.id }}" class="ct-btn ct-btn-sm">退款进度</a>
+          {% endif %}
+          <form method="post" action="/orders/{{ o.id }}/delete" style="margin:0;">
+            <button type="submit" class="ct-btn ct-btn-danger ct-btn-sm">删除订单</button>
+          </form>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+
+    <div class="ct-batch-bar">
+      <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="orders-select-all">
+        <span>全选当前页订单</span>
+      </label>
+      <button type="button" id="orders-batch-download" class="ct-btn ct-btn-sm">批量下载选中订单</button>
+    </div>
+  {% else %}
+    <div id="orders-empty" style="text-align:center;padding:40px 20px;color:#718096;">
+      <p style="margin:0 0 12px;font-size:15px;">暂无符合条件的订单</p>
+      <a href="/orders" class="ct-btn ct-btn-primary ct-btn-sm">查看全部订单</a>
+    </div>
+  {% endif %}
+</section>
+
+<section class="ct-card" id="phone-lookup">
+  <div class="ct-card-header">
+    <h2>手机号查订单</h2>
+  </div>
+  <form method="get" action="/orders" class="ct-filter-row">
+    <input type="tel" name="phone" class="ct-input" style="width:240px;" value="{{ filters.phone }}" placeholder="请输入下单预留的11位手机号">
+    <button type="submit" class="ct-btn ct-btn-primary">按手机号查询</button>
+    {% if filters.phone %}<a href="/orders" class="ct-btn">清除手机号筛选</a>{% endif %}
+  </form>
+</section>
+{% endblock %}

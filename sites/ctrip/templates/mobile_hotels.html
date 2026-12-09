@@ -1,0 +1,316 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<header class="m-topbar m-topbar--hotel-v26">
+  <a href="/m" class="m-back-btn" aria-label="返回首页">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 18l-6-6 6-6"></path>
+      <circle cx="15" cy="18" r="0.5" fill="currentColor"></circle>
+      <circle cx="15" cy="6" r="0.5" fill="currentColor"></circle>
+    </svg>
+  </a>
+  <form method="get" action="/m/hotels" class="m-hotel-search-pill">
+    <select name="city" aria-label="城市" class="m-hotel-search-pill__city">
+      {% for c in cities %}
+      <option value="{{ c }}" {% if c == selected_city %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <span class="m-hotel-search-pill__stack">
+      <span>{{ checkin_short }}</span>
+      <span>{{ checkout_short }}</span>
+    </span>
+    <span class="m-hotel-search-pill__stack">
+      <span>1间</span>
+      <span>1人</span>
+    </span>
+    <span class="m-hotel-search-pill__div"></span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9CA3AF" stroke-width="2.2" aria-hidden="true" style="flex-shrink:0;">
+      <circle cx="10.8" cy="10.8" r="6.8"></circle>
+      <line x1="16" y1="16" x2="20.2" y2="20.2"></line>
+      <path d="M8.5 9a2.8 2.8 0 0 1 2.4-1.5" stroke-opacity="0.5"></path>
+    </svg>
+    <input type="search" name="q" value="{{ q }}" placeholder="位置/品牌/酒店" class="m-hotel-search-pill__input">
+    <input type="hidden" name="checkin" value="{{ checkin }}">
+    <input type="hidden" name="checkout" value="{{ checkout }}">
+  </form>
+  <a href="/m/community" class="m-hotel-top-icon" aria-label="地图找房">
+    <img src="/assets/official/a9b0978fd9578b89806757a1.png" alt="" width="18" height="18" style="object-fit:contain;">
+    <span>地图</span>
+  </a>
+  <a href="/m/messages" class="m-hotel-top-icon" style="position:relative;" aria-label="更多">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="#1F2937" aria-hidden="true">
+      <circle cx="6" cy="12" r="1.7"></circle>
+      <circle cx="12" cy="12" r="1.7"></circle>
+      <circle cx="18" cy="12" r="1.7"></circle>
+      <circle cx="12" cy="12" r="0.6"></circle>
+    </svg>
+    <span>更多</span>
+    {% if unread_count > 0 %}<span class="m-hotel-more-badge">{{ unread_count }}</span>{% endif %}
+  </a>
+</header>
+
+<!-- 4-Trigger Filter Bar (Crisp Dark Labels + Solid Native Dropdown Triangles) -->
+<div class="m-filter-bar m-filter-bar--native">
+  <button type="button" class="m-filter-bar__btn {% if sort_key != 'pop' %}is-active{% endif %}" data-open-overlay="m-hotel-sort-overlay">
+    <span>{{ '低价优先' if sort_key == 'price_asc' else ('高分优先' if sort_key == 'score' else ('高星优先' if sort_key == 'star' else '欢迎度排序')) }}</span>
+    <span class="m-tri-caret" aria-hidden="true">▾</span>
+  </button>
+  <button type="button" class="m-filter-bar__btn {% if selected_district != '全部' %}is-active{% endif %}" data-open-overlay="m-hotel-loc-overlay">
+    <span>{{ selected_district if selected_district != '全部' else '位置距离' }}</span>
+    <span class="m-tri-caret" aria-hidden="true">▾</span>
+  </button>
+  <button type="button" class="m-filter-bar__btn {% if min_price or max_price or selected_star %}is-active{% endif %}" data-open-overlay="m-hotel-price-overlay" id="m-open-price-star">
+    <span>价格/星级</span>
+    <span class="m-tri-caret" aria-hidden="true">▾</span>
+  </button>
+  <button type="button" class="m-filter-bar__btn {% if breakfast == '1' or free_cancel == '1' %}is-active{% endif %}" data-open-overlay="m-hotel-more-overlay">
+    <span>筛选</span>
+    <span class="m-tri-caret" aria-hidden="true">▾</span>
+  </button>
+</div>
+
+<!-- APK-Matched POI & Attribute Flat Chips (Exact Order: 浦东机场 / 近地铁 / 东方明珠景 / 4.5分以上 / 电竞) -->
+<div class="m-native-chip-bar">
+  <div class="m-hscroll" style="gap:6px;">
+    <a class="m-chip-flat m-chip-flat--compact {% if q == '浦东' %}is-active{% endif %}" href="/m/hotels?city={{ selected_city|urlencode }}&q=%E6%B5%A6%E4%B8%9C&checkin={{ checkin }}&checkout={{ checkout }}">上海浦东国际机场</a>
+    <a class="m-chip-flat m-chip-flat--compact {% if free_cancel == '1' %}is-active{% endif %}" href="/m/hotels?city={{ selected_city|urlencode }}&free_cancel={{ '' if free_cancel == '1' else '1' }}&breakfast={{ breakfast }}">近地铁</a>
+    <a class="m-chip-flat m-chip-flat--compact {% if q == '外滩' %}is-active{% endif %}" href="/m/hotels?city={{ selected_city|urlencode }}&q=%E5%A4%96%E6%BB%A9&checkin={{ checkin }}&checkout={{ checkout }}">东方明珠景</a>
+    <a class="m-chip-flat m-chip-flat--compact {% if sort_key == 'score' %}is-active{% endif %}" href="/m/hotels?city={{ selected_city|urlencode }}&sort=score&checkin={{ checkin }}&checkout={{ checkout }}">4.5分以上</a>
+    <a class="m-chip-flat m-chip-flat--compact {% if breakfast == '1' %}is-active{% endif %}" href="/m/hotels?city={{ selected_city|urlencode }}&breakfast={{ '' if breakfast == '1' else '1' }}&free_cancel={{ free_cancel }}">电竞</a>
+  </div>
+</div>
+
+<!-- V8.98.2 Live Points Deduction Toggle Bar (3D Stacked Gold Coins SVG) -->
+{% set pts_save = (sync.points // 100) if sync and sync.points else 14 %}
+<div class="m-pts-wrap-flush">
+  <div class="m-pts-deduct-bar">
+    <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true" style="flex-shrink:0;">
+        <defs>
+          <linearGradient id="htCoinA" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE47A"></stop><stop offset="100%" stop-color="#F29B11"></stop></linearGradient>
+          <linearGradient id="htCoinB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD044"></stop><stop offset="100%" stop-color="#D97706"></stop></linearGradient>
+        </defs>
+        <ellipse cx="22.5" cy="25.5" rx="9" ry="3.2" fill="#D97706"></ellipse>
+        <ellipse cx="22.5" cy="23.5" rx="9" ry="3.2" fill="url(#htCoinB)"></ellipse>
+        <ellipse cx="22.5" cy="20.2" rx="9" ry="3.2" fill="url(#htCoinA)"></ellipse>
+        <circle cx="14.5" cy="18.5" r="10.2" fill="url(#htCoinA)" stroke="#FFF3BF" stroke-width="1.2"></circle>
+        <circle cx="14.5" cy="18.5" r="7.5" fill="none" stroke="#DF8709" stroke-width="0.9" stroke-opacity="0.55"></circle>
+        <path d="M11.6 15l2.9 3.4 2.9-3.4M14.5 18.4v4.8M11.6 20h5.8M11.6 21.8h5.8" stroke="#9A4E00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        <path d="M27.5 6.5l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1 1-2.2z" fill="#FFB81C"></path>
+      </svg>
+      <div style="min-width:0;">
+        <div style="font-size:13.5px;font-weight:800;color:#111827;">最高使用{{ "{:,}".format(sync.points) }}积分抵 <span style="color:#0086F6;">¥{{ pts_save }}</span></div>
+        <div style="font-size:11px;color:#8E6A35;" id="m-pts-deduct-hint">打开开关看积分抵后价</div>
+      </div>
+    </div>
+    <label class="m-ios-switch m-ios-switch--crisp">
+      <input type="checkbox" id="m-hotel-pts-toggle" data-pts-save="{{ pts_save }}">
+      <span class="m-ios-switch__slider"></span>
+    </label>
+  </div>
+</div>
+
+<!-- Full-Width Flush Native Hotel List (No Global Footer, Dense APK Metadata) -->
+<section class="m-flush-list m-flush-list--nofooter">
+  {% if hotels %}
+    {% for h in hotels %}
+    {% set tag_sets = [
+      ['家庭房', '自助早餐', '套房'],
+      ['管家服务', '免费行李寄存', '拍照出片'],
+      ['近地铁', '免费行李寄存', '洗衣房'],
+      ['机器人送物', '免费停车', '延迟退房']
+    ] %}
+    {% set row_tags = tag_sets[loop.index0 % 4] %}
+    <a class="m-flush-hotel m-flush-hotel--dense" href="/m/hotels/{{ h.id }}?checkin={{ checkin }}&checkout={{ checkout }}">
+      <div class="m-flush-hotel__thumb">
+        <img src="{{ h.image }}" alt="{{ h.name }}">
+      </div>
+      <div class="m-list-card__body" style="gap:3px;">
+        <div class="m-list-card__title m-clamp-2 m-hotel-title-v7" style="font-size:13.8px;color:#111827;line-height:1.3;">
+          <span>{{ h.name }}</span>
+          <span class="m-diamond-row" aria-label="{{ h.star }}钻">
+            {% for _ in range(h.star if h.star <= 5 else 5) %}<span class="m-diamond-dot"></span>{% endfor %}
+          </span>
+        </div>
+        <div class="m-score-row">
+          <span class="m-score-chip m-score-chip--sm">{{ h.score }}</span>
+          <span class="m-score-label">{{ h.score_label }}</span>
+          <span class="m-score-meta m-score-meta--dark">{{ h.review_count }}条点评 · {{ ((h.review_count * 9) / 1000)|round(1) }}万收藏</span>
+        </div>
+        <div style="font-size:11.5px;color:#4B5563;" class="m-ellipsis">近{{ h.district }}地铁站 · {{ h.brand }}</div>
+        <div style="font-size:11px;color:#007AFF;" class="m-ellipsis">{{ h.description[:26] }}</div>
+        <div class="m-tag-row" style="gap:4px;">
+          {% if loop.index0 == 0 %}
+          <span class="m-hotel-otag m-hotel-otag--gold">◆ 积分再抵¥{{ pts_save }}</span>
+          {% endif %}
+          {% for t in row_tags %}
+          <span class="m-hotel-otag m-hotel-otag--sky">{{ t }}</span>
+          {% endfor %}
+        </div>
+        <div class="m-hotel-rank-bar m-ellipsis">{{ h.district }}舒适型酒店热卖 No.{{ loop.index }}</div>
+        <div class="m-price-foot" style="justify-content:flex-end;margin-top:2px;">
+          <div style="text-align:right;">
+            <div>
+              <span class="m-price-orig">¥{{ h.orig_price }}</span>
+              <span class="m-price-val" data-hotel-price="{{ h.price }}">¥{{ h.price }}<small>起</small></span>
+            </div>
+            <div class="m-hotel-vip-pill">黄金贵宾价 | 门店首单 | 优惠{{ (h.orig_price - h.price) if h.orig_price > h.price else 39 }} ›</div>
+          </div>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  {% else %}
+    <div class="m-empty">
+      <div style="font-size:14px;font-weight:700;color:#0F294D;margin-bottom:6px;">暂无符合条件的酒店</div>
+      <div style="font-size:12px;margin-bottom:12px;">建议放宽价格区间或星级筛选后重新查看</div>
+      <a href="/m/hotels?city={{ selected_city|urlencode }}" class="m-btn m-btn--sm">清空筛选</a>
+    </div>
+  {% endif %}
+</section>
+
+<!-- APK-Matched Bottom-Left Floating AI Pill (Expressive Ctrip AI Bot SVG) -->
+<a href="/m/ai-planner" class="m-hotel-ai-fab">
+  <span class="m-v2-ai-fab__ic" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 28 28" fill="none">
+      <defs><linearGradient id="aiBotHt" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#35A7FF"></stop><stop offset="100%" stop-color="#1464F6"></stop></linearGradient></defs>
+      <circle cx="4.8" cy="14" r="2.8" fill="#6EC2FF"></circle>
+      <circle cx="23.2" cy="14" r="2.8" fill="#6EC2FF"></circle>
+      <rect x="4.5" y="5" width="19" height="18" rx="9" fill="url(#aiBotHt)"></rect>
+      <ellipse cx="14" cy="9.2" rx="5.5" ry="2.2" fill="#FFFFFF" fill-opacity="0.28"></ellipse>
+      <rect x="7.4" y="10.2" width="13.2" height="8.4" rx="4.2" fill="#0D3E99"></rect>
+      <circle cx="11.2" cy="14.2" r="1.7" fill="#6DF0FF"></circle>
+      <circle cx="16.8" cy="14.2" r="1.7" fill="#6DF0FF"></circle>
+      <path d="M12.3 16.5c.9.8 2.5.8 3.4 0" stroke="#9EEFFF" stroke-width="1.2" stroke-linecap="round"></path>
+    </svg>
+  </span>
+  <span>问AI或按住说话</span>
+</a>
+{% endblock %}
+
+{% block bottom_bar %}{% endblock %}
+
+{% block overlays %}
+<!-- Price & Star Bottom Sheet -->
+<div class="m-overlay" id="m-hotel-price-overlay" role="dialog" aria-modal="true" aria-label="价格与星级筛选">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">价格 · 星级</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <form method="get" action="/m/hotels">
+      <input type="hidden" name="city" value="{{ selected_city }}">
+      <input type="hidden" name="q" value="{{ q }}">
+      <input type="hidden" name="checkin" value="{{ checkin }}">
+      <input type="hidden" name="checkout" value="{{ checkout }}">
+      <input type="hidden" name="sort" value="{{ sort_key }}">
+      <input type="hidden" name="min_price" id="m-ps-min" value="{{ min_price }}">
+      <input type="hidden" name="max_price" id="m-ps-max" value="{{ max_price }}">
+      <input type="hidden" name="star" id="m-ps-star" value="{{ selected_star }}">
+
+      <div class="m-sheet__body">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">每晚价格</div>
+        <div class="m-chip-grid-3" style="margin-bottom:16px;">
+          <button type="button" class="m-chip-box {% if max_price == '300' %}is-active{% endif %}" data-price-range="1" data-min="" data-max="300">¥300以下</button>
+          <button type="button" class="m-chip-box {% if min_price == '300' and max_price == '600' %}is-active{% endif %}" data-price-range="1" data-min="300" data-max="600">¥300-600</button>
+          <button type="button" class="m-chip-box {% if min_price == '600' and max_price == '1000' %}is-active{% endif %}" data-price-range="1" data-min="600" data-max="1000">¥600-1000</button>
+          <button type="button" class="m-chip-box {% if min_price == '1000' %}is-active{% endif %}" data-price-range="1" data-min="1000" data-max="">¥1000以上</button>
+          <button type="button" class="m-chip-box {% if min_price == '200' and max_price == '450' %}is-active{% endif %}" data-price-range="1" data-min="200" data-max="450">¥200-450</button>
+          <button type="button" class="m-chip-box {% if max_price == '150' %}is-active{% endif %}" data-price-range="1" data-min="" data-max="150">经济特惠</button>
+        </div>
+
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;">星级 / 钻级</div>
+        <div class="m-chip-grid-3">
+          <button type="button" class="m-chip-box {% if '2' in selected_star %}is-active{% endif %}" data-star-val="2">二钻/经济</button>
+          <button type="button" class="m-chip-box {% if '3' in selected_star %}is-active{% endif %}" data-star-val="3">三钻/舒适</button>
+          <button type="button" class="m-chip-box {% if '4' in selected_star %}is-active{% endif %}" data-star-val="4">四钻/高档</button>
+          <button type="button" class="m-chip-box {% if '5' in selected_star %}is-active{% endif %}" data-star-val="5">五钻/豪华</button>
+        </div>
+      </div>
+
+      <div class="m-sheet__foot">
+        <button type="button" id="m-ps-clear" class="m-btn m-btn--outline" style="width:110px;">清空</button>
+        <button type="submit" id="m-ps-apply" class="m-btn" style="flex:1;">完成</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Sort Bottom Sheet -->
+<div class="m-overlay" id="m-hotel-sort-overlay" role="dialog" aria-modal="true" aria-label="排序方式">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">排序方式</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="m-sheet__body" style="display:flex;flex-direction:column;gap:8px;">
+      {% for sk, slbl in [('pop','欢迎度排序'), ('score','好评优先'), ('price_asc','低价优先'), ('price_desc','高价优先'), ('star','高星优先')] %}
+      <a class="m-chip-box {% if sort_key == sk %}is-active{% endif %}" style="text-align:left;padding:11px 14px;"
+         href="/m/hotels?city={{ selected_city|urlencode }}&sort={{ sk }}&star={{ selected_star }}&min_price={{ min_price }}&max_price={{ max_price }}">
+        {{ slbl }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- Location Bottom Sheet -->
+<div class="m-overlay" id="m-hotel-loc-overlay" role="dialog" aria-modal="true" aria-label="商圈位置">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">热门位置 / 商圈</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="m-sheet__body">
+      <div class="m-chip-grid-3">
+        {% for d in districts %}
+        <a class="m-chip-box {% if d == selected_district %}is-active{% endif %}"
+           href="/m/hotels?city={{ selected_city|urlencode }}&district={{ '' if d == '全部' else d|urlencode }}">
+          {{ d }}
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- More Filters Drawer -->
+<div class="m-overlay m-overlay--drawer" id="m-hotel-more-overlay" role="dialog" aria-modal="true" aria-label="更多筛选">
+  <div class="m-drawer">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">更多筛选</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <form method="get" action="/m/hotels" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <input type="hidden" name="city" value="{{ selected_city }}">
+      <input type="hidden" name="checkin" value="{{ checkin }}">
+      <input type="hidden" name="checkout" value="{{ checkout }}">
+      <div class="m-sheet__body">
+        <div class="m-field">
+          <label class="m-field__label">入住权益</label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 0;">
+            <input type="checkbox" name="breakfast" value="1" {% if breakfast == '1' %}checked{% endif %}>
+            <span>含早餐</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;padding:8px 0;">
+            <input type="checkbox" name="free_cancel" value="1" {% if free_cancel == '1' %}checked{% endif %}>
+            <span>可免费取消</span>
+          </label>
+        </div>
+      </div>
+      <div class="m-sheet__foot">
+        <a href="/m/hotels?city={{ selected_city|urlencode }}" class="m-btn m-btn--outline" style="width:92px;">重置</a>
+        <button type="submit" class="m-btn" style="flex:1;">确认筛选</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

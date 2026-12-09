@@ -1,0 +1,394 @@
+{% extends 'mobile_layout.html' %}
+
+{% block content %}
+<!-- V8.98.2 Native Ctrip Blue Brand Header (Clean bare icon+label right side) -->
+<header class="m-v2-brandbar">
+  <a href="/m" class="m-v2-logo" aria-label="携程旅行首页">
+    <img src="/assets/official/f0170916ab4c0b13147dd51a.png" alt="携程旅行" class="m-v2-logo__official">
+  </a>
+  <div class="m-v2-brandbar__right">
+    <a href="/m/my" class="m-v2-hdr-link" aria-label="会员中心">
+      <span class="m-v2-hdr-ic m-v2-hdr-ic--vip" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="hdrVipG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D9EEFF"></stop><stop offset="100%" stop-color="#6CB8FF"></stop></linearGradient></defs>
+          <circle cx="12" cy="12" r="10.5" fill="#FFFFFF" fill-opacity="0.22"></circle>
+          <polygon points="7,6.5 17,6.5 20.5,11 12,19.5 3.5,11" fill="url(#hdrVipG)"></polygon>
+          <polygon points="7,6.5 17,6.5 14.5,11 9.5,11" fill="#FFFFFF" fill-opacity="0.7"></polygon>
+          <line x1="3.5" y1="11" x2="20.5" y2="11" stroke="#2F80ED" stroke-width="0.7" stroke-opacity="0.45"></line>
+        </svg>
+      </span>
+      <span>会员</span>
+    </a>
+    <button type="button" class="m-v2-hdr-link {% if daily_signed_in %}is-done{% endif %}" id="m-daily-signin-btn" aria-label="积分与每日签到" title="当前积分 {{ sync.points }}">
+      <span class="m-v2-hdr-ic m-v2-hdr-ic--coin" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <defs><linearGradient id="hdrCoinG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE173"></stop><stop offset="100%" stop-color="#F59E0B"></stop></linearGradient></defs>
+          <circle cx="12" cy="12" r="10.5" fill="url(#hdrCoinG)"></circle>
+          <circle cx="12" cy="12" r="7.5" fill="none" stroke="#FFF6CC" stroke-width="1" stroke-opacity="0.8"></circle>
+          <path d="M9.4 8.6l2.6 3 2.6-3M12 11.6v4.8M9.3 13.4h5.4M9.3 15.2h5.4" stroke="#9A4E00" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+        </svg>
+      </span>
+      <span id="m-daily-signin-label">{{ '已签' if daily_signed_in else '积分' }}</span>
+    </button>
+  </div>
+</header>
+
+<!-- V8.98.2 White Rounded-Top Floating Sheet -->
+<div class="m-v2-sheet">
+  <!-- 5x2 Native Filled Duotone King Kong Grid -->
+  <section class="m-v2-kk" aria-label="核心出行入口">
+    <div class="m-v2-kk-row1">
+      <!-- 1. 酒店 (Coral Red + subtle skyline + solid filled building) -->
+      <a class="m-v2-tile m-v2-tile--coral" href="/m/hotels" id="m-kk-hotel">
+        <svg class="m-v2-tile__bg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M0 54h18V32h14v22h12V24h18v30h18v26H0z" fill="#000000" fill-opacity="0.08"></path>
+        </svg>
+        <svg class="m-v2-tile__ic" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M7 26V13.5c0-1 .7-1.9 1.7-2.2l12.6-3.8c1.4-.4 2.7.6 2.7 2V26H7z" fill="#FFFFFF" fill-opacity="0.96"></path>
+          <rect x="4" y="18" width="6" height="8" rx="1.5" fill="#FFE0DC"></rect>
+          <rect x="13" y="13" width="2.8" height="3.2" rx="0.8" fill="#FA5B56"></rect>
+          <rect x="17.8" y="11.6" width="2.8" height="3.2" rx="0.8" fill="#FA5B56"></rect>
+          <rect x="13" y="18.2" width="2.8" height="3.2" rx="0.8" fill="#FA5B56"></rect>
+          <rect x="17.8" y="17.2" width="2.8" height="3.2" rx="0.8" fill="#FA5B56"></rect>
+        </svg>
+        <span>酒店</span>
+      </a>
+
+      <!-- 2. 攻略/景点 (Warm Orange + solid filled open guide book) -->
+      <a class="m-v2-tile m-v2-tile--orange" href="/m/community" id="m-kk-guide">
+        <svg class="m-v2-tile__bg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="62" cy="18" r="20" fill="#FFFFFF" fill-opacity="0.14"></circle>
+          <path d="M0 62 Q28 42 54 58 T80 54 V80 H0 Z" fill="#000000" fill-opacity="0.07"></path>
+        </svg>
+        <svg class="m-v2-tile__ic" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M5.5 9.5C5.5 8.1 6.7 7 8.1 7.2c3 .4 5.9 1.6 7.9 3.4 2-1.8 4.9-3 7.9-3.4 1.4-.2 2.6.9 2.6 2.3v13.2c0 1.1-.8 2.1-1.9 2.2-2.9.4-5.9 1.4-7.9 3-.4.3-1 .3-1.4 0-2-1.6-5-2.6-7.9-3-1.1-.1-1.9-1.1-1.9-2.2V9.5z" fill="#FFFFFF" fill-opacity="0.96"></path>
+          <path d="M16 10.6v16.2" stroke="#FF8D24" stroke-width="2" stroke-linecap="round"></path>
+          <rect x="19" y="12.5" width="4.8" height="2" rx="1" fill="#FFD39B"></rect>
+          <rect x="19" y="16.5" width="4.8" height="2" rx="1" fill="#FFD39B"></rect>
+        </svg>
+        <span>攻略/景点</span>
+      </a>
+
+      <!-- 3. 机票 (Ctrip Blue + cloud wave + solid tilted soaring jet) -->
+      <a class="m-v2-tile m-v2-tile--blue" href="/m/flights" id="m-kk-flight">
+        <svg class="m-v2-tile__bg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M0 52 Q24 38 46 50 T80 44 V80 H0 Z" fill="#000000" fill-opacity="0.08"></path>
+        </svg>
+        <svg class="m-v2-tile__ic" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M26.6 10.2c.8 1-.1 2.7-1.9 3.8l-5.6 3.5-2.2 7.2c-.3.8-1.1 1.2-1.9.9l-.6-.2 1.2-6-4.7 2.8-.6 2.9c-.1.5-.6.8-1.1.7l-.8-.2.4-3.7-2.9-2.1c-.4-.3-.5-.9-.2-1.3l.6-.7 3.1.9 4.7-2.8-5.9-2.7.5-.7c.5-.7 1.4-.9 2.1-.6l6.7 2.3 5.5-3.4c1.7-1 3.5-1.1 4.3-.1z" fill="#FFFFFF"></path>
+        </svg>
+        <span>机票</span>
+      </a>
+
+      <!-- 4. 火车票 (Indigo Purple + mountains + solid bullet train) -->
+      <a class="m-v2-tile m-v2-tile--purple" href="/m/trains" id="m-kk-train">
+        <svg class="m-v2-tile__bg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <path d="M0 64 L26 30 L50 56 L66 36 L80 54 V80 H0 Z" fill="#000000" fill-opacity="0.09"></path>
+        </svg>
+        <svg class="m-v2-tile__ic" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="8.5" y="6" width="15" height="17" rx="5.5" fill="#FFFFFF"></rect>
+          <rect x="11" y="9.5" width="10" height="6" rx="2" fill="#7D72F8"></rect>
+          <circle cx="12.5" cy="19" r="1.5" fill="#7D72F8"></circle>
+          <circle cx="19.5" cy="19" r="1.5" fill="#7D72F8"></circle>
+          <path d="M11 23.5l-2.2 3M21 23.5l2.2 3M9.5 25.5h13" stroke="#E0DCFF" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+        <span>火车票</span>
+      </a>
+
+      <!-- 5. 旅游/定制 (Mint Teal + palm island solid icon) -->
+      <a class="m-v2-tile m-v2-tile--teal" href="/m/vacations" id="m-kk-vacation">
+        <svg class="m-v2-tile__bg" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="18" cy="20" r="16" fill="#FFFFFF" fill-opacity="0.14"></circle>
+          <path d="M0 60 Q40 46 80 60 V80 H0 Z" fill="#000000" fill-opacity="0.08"></path>
+        </svg>
+        <svg class="m-v2-tile__ic" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M15.8 14.2c-.3 3.5-1.2 6.8-2.6 9.8h3.4c1.2-3 1.9-6.2 2-9.6l-2.8-.2z" fill="#D5FFF2"></path>
+          <path d="M17.2 13.6c-1.8-3.8-6.4-5.4-10.2-3.4 2.5.4 4.8 1.8 6.4 3.8-2.8-.2-5.4 1.1-6.8 3.4 2.8-.8 5.8-.5 8.4.8 1.5-1.8 2.2-3.2 2.2-4.6z" fill="#FFFFFF"></path>
+          <path d="M17.5 13.4c2.6-3.2 7.2-3.8 10-1.4-2.4-.1-4.8.8-6.5 2.4 2.5.3 4.6 1.8 5.6 4.1-2.6-1.1-5.4-1.2-8-.2-1.1-1.5-1.5-3.2-1.1-4.9z" fill="#FFFFFF"></path>
+          <ellipse cx="16" cy="25" rx="9" ry="2.2" fill="#FFFFFF" fill-opacity="0.9"></ellipse>
+        </svg>
+        <span>旅游/定制</span>
+      </a>
+    </div>
+
+    <!-- Row 2: Solid Filled Colored Native Duotone Icons -->
+    <div class="m-v2-kk-row2">
+      <a class="m-v2-subtile" href="/m/hotels?star=2">
+        <span class="m-v2-subtile__ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M14 4L4.5 12.2c-.7.6-.3 1.8.7 1.8H7v8.5c0 .8.7 1.5 1.5 1.5h11c.8 0 1.5-.7 1.5-1.5V14h1.8c1 0 1.4-1.2.7-1.8L14 4z" fill="#FA5A54"></path>
+            <rect x="11.5" y="15.5" width="5" height="8.5" rx="1.2" fill="#FFFFFF"></rect>
+            <circle cx="14" cy="11.2" r="1.6" fill="#FFD3CE"></circle>
+          </svg>
+        </span>
+        <span>民宿/客栈</span>
+      </a>
+      <a class="m-v2-subtile" href="/m/tickets">
+        <span class="m-v2-subtile__ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M4 9.5A2.5 2.5 0 0 1 6.5 7h15A2.5 2.5 0 0 1 24 9.5v2.2a2.3 2.3 0 0 0 0 4.6v2.2a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 4 18.5v-2.2a2.3 2.3 0 0 0 0-4.6V9.5z" fill="#FF921C"></path>
+            <path d="M11 10.5v7" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="2 2" stroke-linecap="round"></path>
+            <circle cx="17.5" cy="14" r="2.6" fill="#FFE4BD"></circle>
+          </svg>
+        </span>
+        <span>门票/玩乐</span>
+      </a>
+      <a class="m-v2-subtile" href="/m/cars?tab=transfer">
+        <span class="m-v2-subtile__ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M16.5 4.2l5 2.2-1.8 1.4-3.2-.6-2.4 2 1.2 2.4-1.2.8-2-2.2-2.4.9-.5-1.2 2.5-1.4-.6-2.6 1.3-.6 1.5 2.1 2.6-3.2z" fill="#4BA8FF"></path>
+            <path d="M5.5 17.5l1.6-4.2A2.2 2.2 0 0 1 9.2 12h9.6a2.2 2.2 0 0 1 2.1 1.3l1.6 4.2v4a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5V20h-9v1.5A1.5 1.5 0 0 1 8 23H7a1.5 1.5 0 0 1-1.5-1.5v-4z" fill="#1677FF"></path>
+            <circle cx="9.2" cy="16.8" r="1.4" fill="#FFFFFF"></circle>
+            <circle cx="18.8" cy="16.8" r="1.4" fill="#FFFFFF"></circle>
+          </svg>
+        </span>
+        <span>接送机/包车</span>
+      </a>
+      <a class="m-v2-subtile" href="/m/cars?tab=rental">
+        <span class="m-v2-subtile__ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <path d="M5 16.2l2-5.4A2.5 2.5 0 0 1 9.3 9.2h9.4a2.5 2.5 0 0 1 2.3 1.6l2 5.4v4.6a1.7 1.7 0 0 1-1.7 1.7h-1.1a1.7 1.7 0 0 1-1.7-1.7v-1.3H9.5v1.3a1.7 1.7 0 0 1-1.7 1.7H6.7A1.7 1.7 0 0 1 5 20.8v-4.6z" fill="#7D70F8"></path>
+            <path d="M8.8 11.4h10.4l1.2 3.3H7.6l1.2-3.3z" fill="#E6E3FF"></path>
+            <circle cx="9.2" cy="17.2" r="1.4" fill="#FFFFFF"></circle>
+            <circle cx="18.8" cy="17.2" r="1.4" fill="#FFFFFF"></circle>
+          </svg>
+        </span>
+        <span>租车</span>
+      </a>
+      <a class="m-v2-subtile" href="/m/vacations?category=%E8%B7%9F%E5%9B%A2%E6%B8%B8">
+        <span class="m-v2-subtile__ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <circle cx="10.8" cy="10.2" r="3.4" fill="#10B88F"></circle>
+            <circle cx="18.2" cy="11.2" r="2.7" fill="#5CE0BE"></circle>
+            <path d="M4.5 22.5c.8-4 3.4-6.2 6.8-6.2s6 2.2 6.8 6.2H4.5z" fill="#10B88F"></path>
+            <path d="M16.5 16.8c2.8 0 5.4 1.8 6.5 5.7h-4.6c-.4-2.2-1.1-4.1-1.9-5.7z" fill="#5CE0BE"></path>
+          </svg>
+        </span>
+        <span>跟团/拼小团</span>
+      </a>
+    </div>
+
+    <!-- Expandable "+14个更多产品" Pill -->
+    <button type="button" class="m-v2-more-pill" id="m-v2-more-toggle" aria-expanded="false">
+      <span class="m-v2-more-dots" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="13.5" rx="3.5" fill="#7B6EF6"></rect><rect x="6.8" y="6.2" width="10.4" height="5" rx="1.4" fill="#E9E7FF"></rect><circle cx="8.5" cy="14" r="1.2" fill="#FFF"></circle><circle cx="15.5" cy="14" r="1.2" fill="#FFF"></circle><circle cx="8.5" cy="19.2" r="1.5" fill="#5D51D6"></circle><circle cx="15.5" cy="19.2" r="1.5" fill="#5D51D6"></circle></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24"><path d="M3 15.5l2.5 4.2h13l2.5-4.2L12 12 3 15.5z" fill="#12B896"></path><path d="M12 4l6 5-6 2.5V4z" fill="#58DFC0"></path><rect x="9.5" y="15.5" width="5" height="1.5" rx="0.7" fill="#FFF"></rect></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12.5" rx="3.2" fill="#FF7336"></rect><path d="M8.5 8a3.5 3.5 0 0 1 7 0" fill="none" stroke="#FF7336" stroke-width="2.2"></path><path d="M9.5 13h5M12 11.2v4.8" stroke="#FFF" stroke-width="1.6" stroke-linecap="round"></path></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#F8AF24"></circle><circle cx="12" cy="12" r="6.4" fill="none" stroke="#FFF0BE" stroke-width="1"></circle><path d="M9.5 9.2L12 12l2.5-2.8M12 12v4.2M9.8 13.6h4.4" stroke="#FFF" stroke-width="1.5" stroke-linecap="round" fill="none"></path></svg>
+      </span>
+      <span id="m-v2-more-label">+14个更多产品</span>
+    </button>
+
+    <div class="m-v2-more-drawer m-hide" id="m-v2-more-drawer">
+      <div class="m-v2-more-grid">
+        <a class="m-v2-more-cell" href="/m/bus-ferry"><span>汽车票</span></a>
+        <a class="m-v2-more-cell" href="/m/bus-ferry?tab=ferry"><span>船票/游船</span></a>
+        <a class="m-v2-more-cell" href="/m/cars?tab=charter"><span>包车游</span></a>
+        <a class="m-v2-more-cell" href="/m/cars?tab=overseas"><span>国际租车</span></a>
+        <a class="m-v2-more-cell" href="/m/vacations?category=%E4%B8%80%E6%97%A5%E6%B8%B8"><span>一日游</span></a>
+        <a class="m-v2-more-cell" href="/m/vacations?category=%E5%91%A8%E8%BE%B9%E6%B8%B8"><span>周边游</span></a>
+        <a class="m-v2-more-cell" href="/m/bus-ferry?tab=airport_bus"><span>机场跨城</span></a>
+        <a class="m-v2-more-cell" href="/m/trips"><span>航班助手</span></a>
+        <a class="m-v2-more-cell" href="/m/wallet"><span>礼品卡</span></a>
+        <a class="m-v2-more-cell" href="/m/wallet"><span>拿去花/金融</span></a>
+        <a class="m-v2-more-cell" href="/m/ai-planner"><span>AI行程规划</span></a>
+        <a class="m-v2-more-cell" href="/m/service?tab=corporate"><span>企业商旅</span></a>
+        <a class="m-v2-more-cell" href="/m/service"><span>客服中心</span></a>
+        <a class="m-v2-more-cell" href="/" data-desktop-switch="1"><span>切换电脑版</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Card BELOW King Kong Grid (with AI Assistant + Quick City Pills + Travel Map) -->
+  <section class="m-v2-search-box" aria-label="全局搜索与热门目的地">
+    <div class="m-v2-search-row">
+      <form class="m-v2-search-pill" action="/m/search" method="get" role="search">
+        <button type="button" class="m-v2-ai-avatar" data-open-overlay="m-ai-sheet-overlay" aria-label="打开AI行程助手">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <defs><linearGradient id="aiBotH1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#35A7FF"></stop><stop offset="100%" stop-color="#1464F6"></stop></linearGradient></defs>
+            <circle cx="4.8" cy="14" r="2.8" fill="#6EC2FF"></circle>
+            <circle cx="23.2" cy="14" r="2.8" fill="#6EC2FF"></circle>
+            <rect x="4.5" y="5" width="19" height="18" rx="9" fill="url(#aiBotH1)"></rect>
+            <ellipse cx="14" cy="9.2" rx="5.5" ry="2.2" fill="#FFFFFF" fill-opacity="0.28"></ellipse>
+            <rect x="7.4" y="10.2" width="13.2" height="8.4" rx="4.2" fill="#0D3E99"></rect>
+            <circle cx="11.2" cy="14.2" r="1.7" fill="#6DF0FF"></circle>
+            <circle cx="16.8" cy="14.2" r="1.7" fill="#6DF0FF"></circle>
+            <path d="M12.3 16.5c.9.8 2.5.8 3.4 0" stroke="#9EEFFF" stroke-width="1.2" stroke-linecap="round"></path>
+          </svg>
+        </button>
+        <input class="m-v2-search-pill__input" type="search" name="q" placeholder="目的地/酒店/景点/关键字/航班号" aria-label="全局搜索">
+        <button type="submit" class="m-v2-search-pill__btn" aria-label="搜索">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="M19.5 19.5l-3.6-3.6"></path>
+          </svg>
+        </button>
+      </form>
+      <a href="/m/community" class="m-v2-map-btn">
+        <img src="/assets/official/a9b0978fd9578b89806757a1.png" alt="" width="20" height="20" style="object-fit:contain;">
+        <span>旅游地图</span>
+      </a>
+    </div>
+
+    <div class="m-hscroll m-v2-hot-cities">
+      {% for city_q, city_url in [
+        ('杭州', '/m/hotels?city=%E6%9D%AD%E5%B7%9E'),
+        ('上海', '/m/hotels?city=%E4%B8%8A%E6%B5%B7'),
+        ('三亚', '/m/hotels?city=%E4%B8%89%E4%BA%9A'),
+        ('西湖风景名胜区', '/m/tickets?q=%E8%A5%BF%E6%B9%96'),
+        ('千岛湖景区', '/m/tickets?q=%E6%9D%AD%E5%B7%9E'),
+        ('普陀山风景区', '/m/bus-ferry?tab=ferry')
+      ] %}
+      <a class="m-v2-city-chip" href="{{ city_url }}">{{ city_q }}</a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 5-Column Feature Strip with Chunky Filled Duotone Icons -->
+  <section class="m-v2-feat-row" aria-label="特色频道">
+    <a class="m-v2-feat-card" href="/m/hotels?sort=price_asc">
+      <span class="m-v2-feat-card__t">特价/直播</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M20.5 11.4L12.6 3.5a2 2 0 0 0-1.4-.6H5a2 2 0 0 0-2 2v6.2a2 2 0 0 0 .6 1.4l7.9 7.9a2 2 0 0 0 2.8 0l6.2-6.2a2 2 0 0 0 0-2.8z" fill="#FF5636"></path>
+        <circle cx="8" cy="8" r="1.8" fill="#FFFFFF"></circle>
+      </svg>
+    </a>
+    <a class="m-v2-feat-card" href="/m/tickets">
+      <span class="m-v2-feat-card__t">演出/展览</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M15 4v10.2a3.3 3.3 0 1 1-1.8-2.9V6.8l-5.5 1.4v8a3.3 3.3 0 1 1-1.8-2.9V6.8c0-.8.5-1.5 1.3-1.7L13.5 3c1-.3 1.5.2 1.5 1z" fill="#4C63F6"></path>
+        <circle cx="17.5" cy="7.5" r="2.2" fill="#8CC5FF"></circle>
+      </svg>
+    </a>
+    <a class="m-v2-feat-card" href="/m/ai-planner">
+      <span class="m-v2-feat-card__t">行程规划</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <defs><linearGradient id="hmPlanG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#25A4FF"></stop><stop offset="100%" stop-color="#6B5BFF"></stop></linearGradient></defs>
+        <path d="M6.2 7h8.6a3.4 3.4 0 0 1 0 6.8H9.2a3.4 3.4 0 0 0 0 6.8h8.6" stroke="url(#hmPlanG)" stroke-width="2.6" stroke-linecap="round"></path>
+        <circle cx="6.2" cy="7" r="2.2" fill="#25A4FF"></circle>
+        <circle cx="17.8" cy="20.6" r="2.2" fill="#7B6BFF"></circle>
+        <path d="M18 4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="#60A5FA"></path>
+      </svg>
+    </a>
+    <a class="m-v2-feat-card" href="/m/community">
+      <span class="m-v2-feat-card__t">旅行热点</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 16.5L8.5 11l4 3.5L20 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2.5z" fill="#FF9224"></path>
+        <path d="M15 6h5.5v5.5" fill="none" stroke="#FF5E1A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </a>
+    <a class="m-v2-feat-card" href="/m/hotels?city=%E4%B8%8A%E6%B5%B7&star=5">
+      <span class="m-v2-feat-card__t">携程榜单</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5.5 3.5h13a1.5 1.5 0 0 1 1.5 1.5v16l-8-4.2L4 21V5a1.5 1.5 0 0 1 1.5-1.5z" fill="#C4873A"></path>
+        <polygon points="12 7 13.4 9.8 16.5 10.2 14.2 12.4 14.8 15.4 12 13.9 9.2 15.4 9.8 12.4 7.5 10.2 10.6 9.8" fill="#FFF3D4"></polygon>
+      </svg>
+    </a>
+  </section>
+
+  <!-- Native 3:4 Editorial Poster + UGC Note Waterfall Feed (Starts Directly Below Feature Strip) -->
+  <section class="m-sec" style="margin-top:8px;">
+    <div class="m-feed-grid m-feed-grid--v26" id="m-home-feed-grid">
+      <!-- Left Featured Bright Editorial Poster Card (Sunlit Luxury Resort Pool Photo + Crisp ¥ Serif Typography) -->
+      <a class="m-poster-card m-poster-card--bright m-poster-card--v5" href="/m/hotels?city=%E4%B8%8A%E6%B5%B7&star=5">
+        <img src="/assets/mobile-cars/home_resort_pool_kv.jpg" alt="携程榜单 年度上榜酒店">
+        <div class="m-poster-card__top-overlay">
+          <span class="m-poster-card__kicker">携程榜单</span>
+          <div class="m-poster-card__big m-poster-card__big--serif">住上榜酒店<br>领<span style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;font-weight:800;">¥</span>1000旅行金</div>
+          <span class="m-poster-card__goldbar">年度上榜酒店 限时体验中</span>
+        </div>
+        <div class="m-poster-card__bot-overlay m-poster-card__bot-overlay--soft">
+          <div class="m-poster-card__foot">另/享/温/泉/餐/饮 · 1元起抵300</div>
+          <div class="m-poster-dots" aria-hidden="true">
+            <span class="is-on"></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Right Tall Portrait UGC Video Note Card (Clean Real Photography Without Cheap HTML Sticker Text) -->
+      <a class="m-ugc-card" href="/m/community">
+        <div class="m-ugc-card__media">
+          <img src="/assets/community/e42b8776d7157cb7b1b08f30.jpg" alt="12.1 三亚旅游现状">
+          <span class="m-ugc-card__play" aria-hidden="true">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="#FFFFFF"><polygon points="8 5 19 12 8 19"></polygon><circle cx="8" cy="5" r="0.5" fill="#FFF"></circle><circle cx="8" cy="19" r="0.5" fill="#FFF"></circle></svg>
+          </span>
+        </div>
+        <div class="m-ugc-card__body">
+          <div class="m-ugc-card__title m-clamp-2"><span style="color:#EF4444;">📍</span>12.1 三亚旅游现状 看完再决定来不来</div>
+          <div class="m-ugc-card__author">
+            <span class="m-ugc-card__ava">
+              <img src="/assets/community/abd4ed84a2188ae22a43127e.jpg" alt="珊珊爱旅游吖">
+              <span class="m-ellipsis">珊珊爱旅游吖</span>
+            </span>
+            <span class="m-ugc-card__views" style="display:inline-flex;align-items:center;gap:2px;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+              <span>1608</span>
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Compact Second-Row Editorial Cards -->
+      {% for item in feed[2:6] %}
+      <a class="m-feed-card m-feed-card--tall" href="{{ item.url }}" data-feed-kind="{{ item.kind }}">
+        <div class="m-feed-card__img m-feed-card__img--tall">
+          <img src="{{ item.image }}" alt="{{ item.title }}">
+        </div>
+        <div class="m-feed-card__body m-feed-card__body--compact">
+          <div class="m-feed-card__title m-clamp-2">{{ item.title }}</div>
+          <div class="m-feed-card__footrow">
+            <span class="m-feed-card__meta m-ellipsis">{{ item.meta }}</span>
+            <span class="m-feed-card__price m-feed-card__price--sm">¥{{ item.price }}<small>{{ item.unit }}</small></span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<!-- V8.98.2 Floating Glowing AI Pill -->
+<button type="button" class="m-v2-ai-fab" data-open-overlay="m-ai-sheet-overlay" id="m-v2-ai-fab">
+  <span class="m-v2-ai-fab__ic" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+      <defs><linearGradient id="aiBotH2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#35A7FF"></stop><stop offset="100%" stop-color="#1464F6"></stop></linearGradient></defs>
+      <circle cx="4.8" cy="14" r="2.8" fill="#6EC2FF"></circle>
+      <circle cx="23.2" cy="14" r="2.8" fill="#6EC2FF"></circle>
+      <rect x="4.5" y="5" width="19" height="18" rx="9" fill="url(#aiBotH2)"></rect>
+      <ellipse cx="14" cy="9.2" rx="5.5" ry="2.2" fill="#FFFFFF" fill-opacity="0.28"></ellipse>
+      <rect x="7.4" y="10.2" width="13.2" height="8.4" rx="4.2" fill="#0D3E99"></rect>
+      <circle cx="11.2" cy="14.2" r="1.7" fill="#6DF0FF"></circle>
+      <circle cx="16.8" cy="14.2" r="1.7" fill="#6DF0FF"></circle>
+      <path d="M12.3 16.5c.9.8 2.5.8 3.4 0" stroke="#9EEFFF" stroke-width="1.2" stroke-linecap="round"></path>
+    </svg>
+  </span>
+  <span>问AI或按住说话</span>
+</button>
+{% endblock %}
+
+{% block overlays %}
+<div class="m-overlay" id="m-ai-sheet-overlay" role="dialog" aria-modal="true" aria-label="携程问道 AI 行程助手">
+  <div class="m-sheet">
+    <div class="m-sheet__head">
+      <span class="m-sheet__title">携程问道 · AI 旅行助手</span>
+      <button type="button" class="m-sheet__close" data-close-overlay aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+    </div>
+    <div class="m-sheet__body">
+      <div style="background:linear-gradient(135deg,#EDF5FF 0%,#F5F2FF 100%);border-radius:12px;padding:12px;margin-bottom:12px;">
+        <div style="font-size:13px;font-weight:800;color:#0F294D;">你好，{{ profile.member_level }}！想去哪里玩？</div>
+        <div style="font-size:12px;color:#455873;margin-top:4px;">我可以一键规划路线、查低价机酒，或帮你推荐口碑景点与接送机方案。</div>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:#455873;margin-bottom:8px;">猜你想问</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a class="m-v2-ai-prompt" href="/m/hotels?city=%E4%B8%8A%E6%B5%B7&star=5">上海外滩附近高分五钻酒店推荐</a>
+        <a class="m-v2-ai-prompt" href="/m/tickets/tk_sh_disney">上海迪士尼一日游门票怎么买最划算？</a>
+        <a class="m-v2-ai-prompt" href="/m/flights?origin=%E4%B8%8A%E6%B5%B7&destination=%E5%8C%97%E4%BA%AC">查明天上海飞北京最便宜的直飞航班</a>
+        <a class="m-v2-ai-prompt" href="/m/cars?tab=transfer">预订浦东机场接机专车到陆家嘴</a>
+        <a class="m-v2-ai-prompt" href="/m/ai-planner">进入完整 AI 行程规划器生成多日路线</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

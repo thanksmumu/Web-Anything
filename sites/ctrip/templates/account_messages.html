@@ -1,0 +1,84 @@
+{% extends "account_layout.html" %}
+{% block content %}
+<section class="ct-card">
+  <div class="ct-card-header">
+    <h1>消息提醒</h1>
+  </div>
+
+  <form method="get" action="/my/messages" class="ct-filter-row" style="margin-bottom:14px;">
+    <label style="display:inline-flex;align-items:center;gap:6px;">
+      <span>发送时间</span>
+      <select name="range" id="msg-date-range" class="ct-select">
+        <option value="all" {% if filters.range == 'all' %}selected{% endif %}>不限</option>
+        <option value="7d" {% if filters.range == '7d' %}selected{% endif %}>1周内</option>
+        <option value="30d" {% if filters.range == '30d' %}selected{% endif %}>1个月内</option>
+        <option value="90d" {% if filters.range == '90d' %}selected{% endif %}>3个月内</option>
+        <option value="90d_plus" {% if filters.range == '90d_plus' %}selected{% endif %}>3个月以上</option>
+      </select>
+    </label>
+    <label style="display:inline-flex;align-items:center;gap:6px;flex:1;min-width:200px;">
+      <span>主题</span>
+      <input type="text" name="q" id="msg-keyword" class="ct-input" style="flex:1;" value="{{ filters.q }}" placeholder="输入消息主题关键词">
+    </label>
+    <button type="submit" id="msg-search-btn" class="ct-btn ct-btn-primary">查询</button>
+    {% if filters.q or filters.range != 'all' %}
+    <a href="/my/messages" class="ct-btn">重置</a>
+    {% endif %}
+  </form>
+
+  <div class="ct-msg-summary">
+    <div>
+      所有消息 (共 <strong id="msg-total-count">{{ total_count }}</strong> 条，未读消息 <strong id="msg-unread-count" style="color:#f5190a;">{{ unread_count }}</strong> 条，
+      <form method="post" action="/api/messages/read-all" style="display:inline;margin:0;">
+        <button type="submit" id="mark-all-read-btn" style="background:none;border:0;color:#0086f6;cursor:pointer;padding:0;font:inherit;text-decoration:underline;">全部设为已读</button>
+      </form>
+      )
+    </div>
+  </div>
+
+  {% if messages %}
+  <form method="post" action="/api/messages/delete-batch" id="msg-batch-form">
+    <table class="ct-table">
+      <thead>
+        <tr>
+          <th style="width:42px;"><input type="checkbox" id="msg-select-all" aria-label="全选消息"></th>
+          <th>主题</th>
+          <th style="width:150px;">发送时间</th>
+          <th style="width:76px;">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in messages %}
+        <tr data-msg-row="{{ m.id }}">
+          <td><input type="checkbox" class="msg-row-check" name="ids" value="{{ m.id }}"></td>
+          <td>
+            {% if not m.is_read %}<span class="ct-msg-unread-dot" aria-label="未读"></span>{% endif %}
+            <span class="ct-kind-tag" style="margin-right:6px;">{{ m.category }}</span>
+            <button type="button" class="ct-msg-subject-btn {% if not m.is_read %}unread{% endif %}" data-msg-id="{{ m.id }}">{{ m.title }}</button>
+          </td>
+          <td style="color:#66758c;">{{ m.sent_at }}</td>
+          <td>
+            <button type="submit" formaction="/api/messages/{{ m.id }}/delete" formmethod="post" class="ct-btn ct-btn-danger ct-btn-sm">删除</button>
+          </td>
+        </tr>
+        <tr class="ct-msg-detail-row" id="msg-detail-{{ m.id }}" hidden>
+          <td colspan="4">
+            <div>{{ m.content }}</div>
+            {% if m.order_id %}
+            <div style="margin-top:8px;"><a href="/orders/{{ m.order_id }}">查看关联订单 {{ m.order_id }} ›</a></div>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <div class="ct-batch-bar">
+      <span style="font-size:12px;color:#66758c;">点击消息主题可查看完整通知内容并自动标记为已读</span>
+      <button type="submit" id="msg-delete-selected" class="ct-btn ct-btn-danger ct-btn-sm">删除选中消息</button>
+    </div>
+  </form>
+  {% else %}
+    <p style="text-align:center;padding:36px 0;color:#718096;">暂无符合条件的消息通知</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "title": "携程帮助中心全新改版上线啦~",
+    "date": "2018-03-14 13:48:56.06",
+    "content": "  2011年9月新版帮助中心全新改版，正式登场啦~\n<br><br>  新版帮助中心在延续了旧版帮助中心的部分架构基础上，优化新增了很多功能，下面就来简单介绍一下吧！\n<br><br>  1、优化了帮助分类，让大家更容易找到自己所需要的帮助信息。\n<br><br>  2、优化了新手教程，图文显示，让你一目了然。同时辅之以flash教程，学习使用更轻松。\n<br><br>  3、搜索功能更强大，只要输入帮助关键词，所有相关问题全显示，并能按照产品分类进行筛选。还有相关问题能帮您解决更多疑问。\n<br><br>  4、新增帮助内容反馈功能，你可以在浏览帮助信息的同时告诉我们该条信息是否解决了你的问题，若没有解决，你还可以告诉我们原因，我们将根据提交反馈的数量来逐步优化帮助内容，给大家一个简单明了的帮助信息。\n<br><br>  5、新增自助服务，让你更方便的找到自己解决问题的途径，不用麻烦客服，自己就能轻松搞定一切！\n<br><br>  6、网站新增加一项功能或一个产品，你都将在帮助中心首页的 “最新公告”模块第一时间得到相关消息，让你在使用过程中不再丈二和尚摸不着头脑，永远比别人先一步上手！\n<br><br>  除以上内容，还有更多惊喜等待你去慢慢发掘、体验，最后，祝大家能够愉快使用新版帮助中心。",
+    "source_capture": "evidence/browser-worker/authorized-browser-export/routes/help-notice-1-900-settled-b3-1794944755.json"
+  },
+  {
+    "id": "4",
+    "title": "新版注册上线啦~",
+    "date": "2018-03-14 13:26:57.397",
+    "content": "   不知道您有没有注意到，我们新版注册上线啦~\n<br><br>   还没成为携程会员的您，快来试试吧！\n<br><br>   只要使用您常用的手机号码注册并通过验证，今后直接凭此手机号就可以登录携程啦。\n<br><br>   如果您在使用过程中有任何的建议和意见，欢迎反馈。\n<br><br>",
+    "source_capture": "evidence/browser-worker/authorized-browser-export/routes/help-notice-4-900-b3-1794944755.json"
+  },
+  {
+    "id": "8",
+    "title": "绑定携程微信公众号iCtrip，随时随地获取帮助。",
+    "date": "2015-12-24 17:31:12.25",
+    "content": "",
+    "source_capture": "evidence/browser-worker/authorized-browser-export/routes/help-notice-8-900-settled-b3-1794944755.json"
+  },
+  {
+    "id": "6",
+    "title": "携程客服在新浪微博开博了~~",
+    "date": "2012-02-29 14:48:44.097",
+    "content": "新浪微博<a href=\"http://weibo.com/ctripservice?topnav=1&amp;wvr=4\"><u>@携程客服</u></a>，您与携程的另一个沟通桥梁！\n<br><br>爱答疑解惑――如您对携程网站、产品预订、会员服务等有任何疑问，<a href=\"http://weibo.com/ctripservice?topnav=1&amp;wvr=4\"><u>@携程客服</u></a>我们将为您详细解答；\n<br>爱倾听意见建议――如您对携程产品、网站、服务等各方面有何好的意见和建议，<a href=\"http://weibo.com/ctripservice?topnav=1&amp;wvr=4\"><u>@携程客服</u></a>我们将积极予以改进；\n<br>爱提供旅行资讯――旅行知识、预订技巧、健康生活，<a href=\"http://weibo.com/ctripservice?topnav=1&amp;wvr=4\"><u>@携程客服</u></a>我们将向您一一展示；\n<br>爱show携程风采――了解携程员工工作和生活的风采，为您展现非一般的携程，<a href=\"http://weibo.com/ctripservice?topnav=1&amp;wvr=4\"><u>@携程客服</u></a>我们正在向您呈现；\n<br><br>我们能提供的比您想象的更多……\n<br><br>赶紧关注<a href=\"http://weibo.com/ctripservice?topnav=1&amp;wvr=4\"><u>@携程客服</u></a>吧！\n<br><br>",
+    "source_capture": "evidence/browser-worker/authorized-browser-export/routes/help-notice-6-900-b3-1794944755.json"
+  }
+]

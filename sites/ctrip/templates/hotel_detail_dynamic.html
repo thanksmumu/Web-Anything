@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ hotel.name }}预订价格,联系电话位置地址【携程酒店】</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/official/68f4f66a4d5f817859932d25.css">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/hotel-book.css">
+</head>
+<body class="ct-hdetail-body" data-capture="hotel-dynamic" data-hotel-id="{{ hotel.id }}">
+  <header class="hb-header" id="topLayer">
+    <div class="hb-header-inner">
+      <div class="hb-logo-wrap">
+        <a href="/" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <a href="/hotels" style="font-size:14px;color:#333;font-weight:500;">酒店首页</a>
+        <a href="/hotels/results?destination={{ hotel.city|urlencode }}" style="font-size:14px;color:#0086f6;">{{ hotel.city }}酒店列表</a>
+      </div>
+      <ul id="hp_nfes_accountbar" class="tl_nfes_home_header_account_oS-UF" style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:16px;">
+        <li class="tl_home_header_item_JJ5DU tl_first_item_d1lsj"><button type="button" class="tl_nfes_home_header_login_not_frb4a">登录</button></li>
+        <li class="tl_home_header_item_JJ5DU"><div class="tl_pc_home_header_order_gcMhX"><button type="button" class="tl_order_title_kSApX">我的订单</button><i aria-hidden="true" class="pc_home-dropdown tl_icon_dropdown_lExig"></i></div></li>
+        <li class="tl_home_header_item_JJ5DU"><div title="携程客服" class="tl_header_icon_wrapper_GsnJ-"><button type="button" aria-label="携程客服">联系客服</button></div></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="hd-wrap">
+    <nav class="hd-breadcrumb" aria-label="面包屑导航">
+      <a href="/">携程首页</a> <span>›</span>
+      <a href="/hotels">携程酒店</a> <span>›</span>
+      <a href="/hotels/results?destination={{ hotel.city|urlencode }}">{{ hotel.city }}酒店</a> <span>›</span>
+      <span>{{ hotel.name }}</span>
+    </nav>
+
+    <section class="hd-top-card" id="sec-overview">
+      <div class="hd-title-row">
+        <div>
+          <h1>{{ hotel.name }}</h1>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#5c6b7e;">
+            <span class="hb-score-tag">{{ hotel.score }}分 {{ hotel.score_label }}</span>
+            <span>{{ hotel.review_count }}条真实住客点评</span>
+            <span>·</span>
+            <span>{{ hotel.star }}钻/星级</span>
+            <span>·</span>
+            <span>{{ hotel.address }}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            {% for tag in hotel.tag_list %}
+            <span style="background:#f0f7ff;color:#0070e0;padding:2px 9px;border-radius:4px;font-size:12px;">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        <div style="text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+          <div>
+            <span style="font-size:13px;color:#66758c;">低至</span>
+            <span class="hb-price-big">¥{{ hotel.price }}</span>
+            <span style="font-size:13px;color:#66758c;">/晚起</span>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="hotel-favorite-btn" class="hd-fav-btn {% if is_favorited %}favorited{% endif %}"
+              data-action="favorite"
+              aria-pressed="{{ 'true' if is_favorited else 'false' }}"
+              data-hotel-id="{{ hotel.id }}"
+              data-hotel-name="{{ hotel.name }}"
+              data-hotel-city="{{ hotel.city }}"
+              data-hotel-price="{{ hotel.price }}"
+              data-hotel-score="{{ hotel.score }}"
+              data-hotel-image="{{ hotel.image }}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span class="hd-fav-text">{{ '已收藏' if is_favorited else '收藏酒店' }}</span>
+            </button>
+            <a href="#sec-rooms" class="hd-book-link" style="background:#0086f6;padding:7px 18px;">选择房间</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hd-gallery">
+        {% set g0 = hotel.gallery[0] if hotel.gallery|length > 0 else hotel.image %}
+        {% set g1 = hotel.gallery[1] if hotel.gallery|length > 1 else g0 %}
+        {% set g2 = hotel.gallery[2] if hotel.gallery|length > 2 else g1 %}
+        <img src="{{ g0 }}" alt="{{ hotel.name }} 外观">
+        <img src="{{ g1 }}" alt="{{ hotel.name }} 客房">
+        <img src="{{ g2 }}" alt="{{ hotel.name }} 设施">
+      </div>
+
+      <p style="margin:0;color:#455873;font-size:14px;line-height:1.7;">{{ hotel.description }}</p>
+    </section>
+
+    <nav class="hd-tabs-bar" aria-label="酒店信息锚点">
+      <div class="hd-tabs">
+        <a href="#sec-overview" class="active">概览</a>
+        <a href="#sec-rooms">房间（{{ rooms|length }}种）</a>
+        <a href="#sec-reviews">住客点评（{{ hotel.review_count }}）</a>
+        <a href="#sec-facilities">服务及设施</a>
+        <a href="#sec-policy">酒店政策</a>
+      </div>
+      <div style="font-size:13px;color:#5c6b7e;">
+        入住：<strong>{{ stay.checkin }}</strong> 至 <strong>{{ stay.checkout }}</strong>（{{ stay.rooms }}间 {{ stay.nights }}晚）
+      </div>
+    </nav>
+
+    <section class="hb-card" id="sec-rooms">
+      <h2>
+        <span>房型预订</span>
+        <form method="get" action="/hotels/{{ hotel.id }}" style="display:flex;align-items:center;gap:8px;font-weight:400;font-size:13px;">
+          <input type="date" name="checkin" class="hb-input" style="width:142px;padding:5px 8px;" min="2026-11-04" value="{{ stay.checkin }}">
+          <span>至</span>
+          <input type="date" name="checkout" class="hb-input" style="width:142px;padding:5px 8px;" min="2026-11-05" value="{{ stay.checkout }}">
+          <select name="rooms" class="hb-select" style="width:86px;padding:5px 8px;">
+            {% for n in range(1, 6) %}
+            <option value="{{ n }}" {% if stay.rooms == n %}selected{% endif %}>{{ n }}间</option>
+            {% endfor %}
+          </select>
+          <button type="submit" style="background:#0086f6;color:#fff;border:0;padding:6px 14px;border-radius:5px;cursor:pointer;">更新报价</button>
+        </form>
+      </h2>
+
+      <div class="hd-room-filters" role="group" aria-label="房型筛选">
+        <button type="button" class="hd-filter-pill active" data-filter="all">全部房型</button>
+        <button type="button" class="hd-filter-pill" data-filter="breakfast">含早餐</button>
+        <button type="button" class="hd-filter-pill" data-filter="free_cancel">免费取消</button>
+        <button type="button" class="hd-filter-pill" data-filter="king">大床房</button>
+        <button type="button" class="hd-filter-pill" data-filter="twin">双床房</button>
+      </div>
+
+      {% for r in rooms %}
+      <article class="hd-room-card"
+        data-has-breakfast="{{ r.has_breakfast }}"
+        data-free-cancel="{{ r.free_cancel }}"
+        data-bed="{{ r.bed_type }}">
+        <img src="{{ r.image }}" alt="{{ r.name }}">
+        <div>
+          <h3 class="hd-room-name">{{ r.name }}</h3>
+          <div class="hd-room-specs">
+            <span>{{ r.bed_type }}</span>
+            <span>·</span>
+            <span>{{ r.area }}</span>
+            <span>·</span>
+            <span>{{ r.floor }}</span>
+            <span>·</span>
+            <span>{{ r.window_info }}</span>
+            <span>·</span>
+            <span>可住{{ r.max_guests }}人</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span style="background:#eaf8f1;color:#068953;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;">{{ r.breakfast }}</span>
+            <span style="background:#eaf8f1;color:#068953;padding:2px 8px;border-radius:4px;font-size:12px;">免费取消</span>
+            <span style="background:#fff4e6;color:#d46b08;padding:2px 8px;border-radius:4px;font-size:12px;">{{ r.promo_tag }}</span>
+            <span style="font-size:12px;color:#8592a6;">仅剩 {{ r.stock }} 间</span>
+          </div>
+        </div>
+        <div class="hd-room-cta">
+          <div>
+            <span style="text-decoration:line-through;color:#9aa5b1;font-size:13px;margin-right:4px;">¥{{ r.original_price }}</span>
+            <span class="hb-price-big" style="font-size:24px;">¥{{ r.price }}</span>
+            <span style="font-size:12px;color:#66758c;">/晚</span>
+          </div>
+          <a class="hd-book-link" id="book-room-{{ r.id }}"
+            href="/hotels/{{ hotel.id }}/book?room_id={{ r.id }}&amp;checkin={{ stay.checkin }}&amp;checkout={{ stay.checkout }}&amp;rooms={{ stay.rooms }}&amp;adults={{ stay.adults }}&amp;children={{ stay.children }}">
+            {{ '领券订' if '券' in r.promo_tag else '预订' }}
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="hb-card" id="sec-facilities">
+      <h2>服务及设施</h2>
+      <div class="hd-fac-grid">
+        {% for fac in hotel.facility_list %}
+        <div class="hd-fac-item">{{ fac }}</div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="hb-card" id="sec-reviews">
+      <h2>住客真实点评（{{ hotel.score }}分 · {{ hotel.review_count }}条）</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;">
+        <div style="border:1px solid #edf1f7;border-radius:8px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;">
+            <strong>商旅出行住客</strong>
+            <span class="hb-score-tag">5.0分</span>
+          </div>
+          <p style="margin:0;color:#455873;font-size:13px;">地理位置十分优越，{{ hotel.district }}周边餐饮和交通都非常方便，房间干净整洁，前台办理入住效率高，下次来{{ hotel.city }}还会首选这里。</p>
+        </div>
+        <div style="border:1px solid #edf1f7;border-radius:8px;padding:14px;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px;">
+            <strong>家庭度假住客</strong>
+            <span class="hb-score-tag">4.8分</span>
+          </div>
+          <p style="margin:0;color:#455873;font-size:13px;">床品很舒适，隔音效果超出预期，服务人员主动帮忙延迟退房并介绍附近玩法，性价比和整体入住体验都很满意。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hb-card" id="sec-policy">
+      <h2>酒店政策与入住须知</h2>
+      <ul style="margin:0;padding-left:18px;color:#455873;line-height:1.9;font-size:13px;">
+        <li>入离时间：入住时间 14:00 后，退房时间 12:00 前（黄金贵宾可享视房态延迟至 14:00 退房）。</li>
+        <li>取消政策：入住当天 18:00 前可免费取消，逾期未入住或取消将收取首晚房费。</li>
+        <li>证件提示：所有入住人均需出示本人有效身份证件办理实名登记入住。</li>
+        <li>宠物政策：不可携带宠物入住（导盲犬除外）。</li>
+      </ul>
+    </section>
+  </div>
+
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/hotel-book.js"></script>
+</body>
+</html>

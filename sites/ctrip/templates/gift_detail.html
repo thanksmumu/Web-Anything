@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ card.title }} - 携程礼品卡在线购买</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <link rel="stylesheet" href="/assets/gift-extra.css">
+</head>
+<body class="ct-gift-body" data-capture="gift-detail">
+  <header class="gf-header">
+    <div class="gf-header-inner">
+      <div class="gf-brand">
+        <a href="/" class="gf-logo" id="brand-home" title="携程旅行网">
+          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
+        </a>
+        <nav class="gf-nav" aria-label="主导航">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights">机票</a>
+          <a href="/trains">火车票</a>
+          <a href="/vacations">旅游度假</a>
+          <a href="/gifts" id="nav-gift-home" class="active">礼品卡</a>
+        </nav>
+      </div>
+      <div class="gf-header-right">
+        <a href="/gifts">返回礼品卡首页</a>
+        <a href="/orders">我的订单</a>
+        <a href="/my/messages">通知{% if unread_count %}<span class="gf-unread-dot">{{ unread_count }}</span>{% endif %}</a>
+        <a href="/customer-service">客服 95010</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="gfd-breadcrumb" aria-label="面包屑导航">
+    <a href="/">携程首页</a>
+    <span>&rsaquo;</span>
+    <a href="/gifts">礼品卡</a>
+    <span>&rsaquo;</span>
+    <a href="/gifts?category={{ card.category | urlencode }}">{{ card.category }}</a>
+    <span>&rsaquo;</span>
+    <span>{{ card.title }}</span>
+  </nav>
+
+  <main class="gf-wrap">
+    <section class="gfd-main-card">
+      <div class="gfd-grid">
+        <!-- Left: Card Preview & Usage Scope -->
+        <div>
+          <div class="gfd-preview-box">
+            <img src="{{ card.image }}" alt="{{ card.title }}">
+          </div>
+          <div class="gfd-scope-card">
+            <h3>适用范围与购卡说明</h3>
+            <p style="margin:0 0 8px;">{{ card.usage_scope }}</p>
+            <p style="margin:0;color:#5c6b7e;">{{ card.description }}</p>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Purchase Configurator -->
+        <div>
+          <div class="gfd-title-row">
+            <h1 id="gift-card-title">{{ card.title }}</h1>
+            <span class="gfd-badge">{{ card.scope }} {{ card.card_type }}</span>
+            <span class="gfd-badge gfd-badge-orange">{{ card.category }}</span>
+          </div>
+          <p class="gfd-sub">{{ card.subtitle }}</p>
+          {% if card.bonus_text %}
+          <div style="margin-bottom:12px;"><span class="gf-card-bonus">{{ card.bonus_text }}</span></div>
+          {% endif %}
+
+          {% if error_msg %}
+          <div class="gfd-alert-error" role="alert" style="margin:0 0 12px;">{{ error_msg }}</div>
+          {% endif %}
+
+          <form id="gift-order-form" method="post" action="/gifts/create-order"
+                data-card-id="{{ card.id }}"
+                data-card-title="{{ card.title }}"
+                data-card-scope="{{ card.scope }}"
+                data-card-type="{{ card.card_type }}"
+                data-allow-custom="{{ card.allow_custom }}"
+                data-custom-min="{{ card.custom_min }}"
+                data-custom-max="{{ card.custom_max }}"
+                data-default-amount="{{ card.default_amount }}"
+                data-preset-faces="{{ card.denominations_json }}">
+            <input type="hidden" name="card_id" value="{{ card.id }}">
+            <input type="hidden" id="gift-delivery-input" name="delivery_mode" value="{{ card.delivery_mode }}">
+            <input type="hidden" id="gift-items-json" name="items_json" value="[]">
+
+            <div class="gfd-section-label">收货方式</div>
+            <div class="gfd-delivery-opts" id="selectTicketTypeArea">
+              <button type="button"
+                      id="virtual"
+                      class="gfd-delivery-pill {% if '电子' in card.delivery_mode %}current{% endif %}"
+                      data-delivery="电子卡-获取券密">电子卡 - 实时获取券密</button>
+              <button type="button"
+                      id="physical"
+                      class="gfd-delivery-pill {% if '实体' in card.delivery_mode %}current{% endif %}"
+                      data-delivery="实体卡-快递配送">实体卡 - 顺丰礼盒配送</button>
+            </div>
+
+            <div class="gfd-section-label">
+              <span>选择面额及张数</span>
+              <span style="font-size:12px;font-weight:400;color:#66758c;">单张面额支持购买 1–999 张</span>
+            </div>
+
+            {% if card.allow_custom %}
+            <div class="gfd-custom-row" id="customAddArea">
+              <span style="font-weight:700;color:#ff5a00;">¥</span>
+              <input id="gift-custom-amount"
+                     type="text"
+                     inputmode="numeric"
+                     maxlength="4"
+                     class="gfd-custom-input"
+                     placeholder="自定义面额（{{ card.custom_min }}-{{ card.custom_max }}整数）"
+                     aria-label="自定义面额（{{ card.custom_min }}-{{ card.custom_max }}）"
+                     autocomplete="off">
+              <button type="button" id="addCustom" class="gfd-custom-btn btn-disabled" aria-disabled="true">添加面额</button>
+              <div id="customErrorHint" class="gfd-inline-err" role="alert" hidden></div>
+            </div>
+            {% endif %}
+
+            <ul class="gfd-denom-list" id="constants">
+              {% for face in card.denominations %}
+              <li class="gfd-denom-row" data-face-value="{{ face }}">
+                <div class="gfd-money">
+                  <span class="txt-orange">¥{{ face }}</span>
+                </div>
+                <div class="gfd-stepper-wrap">
+                  <div class="gfd-stepper">
+                    <button type="button" class="gfd-step-btn cm-icon-minus" id="gift-minus-{{ face }}" aria-label="{{ face }}元减少一张" aria-disabled="true">&minus;</button>
+                    <input type="text" class="gfd-qty-input" id="gift-quantity-{{ face }}" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="{{ face }}元礼品卡张数" value="{% if face == card.default_amount %}1{% endif %}">
+                    <button type="button" class="gfd-step-btn cm-icon-plus cm-can-plus" id="gift-plus-{{ face }}" aria-label="{{ face }}元增加一张" aria-disabled="false">+</button>
+                  </div>
+                  <span style="font-size:12px;color:#5c6b7e;">张</span>
+                </div>
+              </li>
+              {% endfor %}
+            </ul>
+
+            <!-- Recipient Info & Blessing -->
+            <div class="gfd-recipient-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+                <strong style="font-size:14px;color:#0f294d;">收件人信息与心意祝福</strong>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="gfd-chip-btn" id="gf-fill-self"
+                          data-self-name="{{ profile.real_name or '林小雨' }}"
+                          data-self-phone="{{ profile.phone or '13800138026' }}">填入本人信息</button>
+                  <button type="button" class="gfd-chip-btn" id="gf-clear-recipient">赠送好友（清空重写）</button>
+                </div>
+              </div>
+              <div class="gfd-field-grid">
+                <div class="gfd-field">
+                  <label for="gift-recipient-name">收件人姓名 <span style="color:#f5190a;">*</span></label>
+                  <input id="gift-recipient-name" name="recipient_name" type="text" class="gfd-input" required minlength="2" maxlength="30" placeholder="请输入收卡人姓名" value="{{ profile.real_name or '林小雨' }}">
+                </div>
+                <div class="gfd-field">
+                  <label for="gift-recipient-phone">接收手机号（+86） <span style="color:#f5190a;">*</span></label>
+                  <input id="gift-recipient-phone" name="recipient_phone" type="tel" class="gfd-input" required pattern="1[0-9]{10}" maxlength="11" placeholder="用于接收电子券密或物流通知" value="{{ profile.phone or '13800138026' }}">
+                </div>
+              </div>
+              <div class="gfd-field" id="gift-address-wrap" {% if '实体' not in card.delivery_mode %}hidden{% endif %} style="margin-bottom:10px;">
+                <label for="gift-shipping-address">快递收货地址（实体卡必填）</label>
+                <input id="gift-shipping-address" name="shipping_address" type="text" class="gfd-input" placeholder="省 / 市 / 区 / 街道门牌号">
+              </div>
+              <div class="gfd-field">
+                <label for="gift-blessing">专属祝福语（选填，将随电子贺卡一并发送）</label>
+                <div class="gfd-blessing-chips">
+                  <button type="button" class="gfd-chip-btn gf-bless-chip" data-text="祝旅途愉快，一路顺风！">祝旅途愉快</button>
+                  <button type="button" class="gfd-chip-btn gf-bless-chip" data-text="感谢一路相伴，愿山河远阔，所行皆坦途！">感恩相伴</button>
+                  <button type="button" class="gfd-chip-btn gf-bless-chip" data-text="生日快乐！送你一份奔赴下一场山海的心意！">生日祝福</button>
+                </div>
+                <textarea id="gift-blessing" name="blessing" rows="2" class="gfd-textarea" maxlength="120" placeholder="写下您的心意寄语（最多120字）">祝旅途愉快，一路顺风！</textarea>
+              </div>
+            </div>
+
+            <!-- Live Order Breakdown & Purchase Button -->
+            <div class="gfd-checkout-bar">
+              <ul class="gfd-summary-list" id="amounts">
+                <li class="total" style="display:none;"></li>
+              </ul>
+              <div class="gfd-summary-total">
+                <div>
+                  <div style="font-size:12px;color:#66758c;">实付总额（支持开具增值税电子普票）</div>
+                  <div class="gfd-total-num" id="totalAmount" aria-live="polite">共：¥{{ card.default_amount }}</div>
+                </div>
+                <button type="submit" id="goBooking" class="gfd-buy-btn">立即购买</button>
+              </div>
+              <div id="goBookingHint" class="gfd-alert-error" role="alert" hidden></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- More Popular Gift Cards -->
+    <section class="gf-section-box">
+      <div class="gf-section-head">
+        <h2>热卖推荐</h2>
+        <a href="/gifts">查看全部礼品卡 &rsaquo;</a>
+      </div>
+      <div class="gfd-rec-grid">
+        {% for rec in recommended %}
+        <article class="gf-card">
+          <a href="/gifts/virtual/{{ rec.id }}" class="gf-card-img-wrap">
+            <img src="{{ rec.thumb_image }}" alt="{{ rec.title }}">
+            <span class="gf-card-type-pill">{{ rec.card_type }}</span>
+          </a>
+          <div class="gf-card-body">
+            <h3 class="gf-card-title"><a href="/gifts/virtual/{{ rec.id }}" style="color:inherit;">{{ rec.title }}</a></h3>
+            <div class="gf-card-foot">
+              <span class="gf-card-price">¥{{ rec.default_amount }}<small>起</small></span>
+              <a href="/gifts/virtual/{{ rec.id }}" class="gf-buy-link">去看看</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+
+  <footer class="gf-footer">
+    Copyright &copy; 1999-2026, ctrip.com. All rights reserved. | 携程礼品卡 | 客服热线：95010 转 7 转 1
+  </footer>
+  <script src="/assets/mirror.js"></script>
+  <script src="/assets/gifts.js"></script>
+</body>
+</html>

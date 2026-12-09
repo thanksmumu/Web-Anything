@@ -21,6 +21,8 @@ generated/
 mirror_factory/evidence/**
 !mirror_factory/evidence/.gitkeep
 sites/*/instance/
+sites/*/instance.db
+sites/*/search-instance.db
 sites/*/runtime.db
 sites/*/vendor/
 sites/*/static/external_cache/

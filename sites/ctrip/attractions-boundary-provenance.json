@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "site_id": "www-ctrip-com-sitewide-full",
+  "source_captures": [
+    {
+      "route_id": "b7-attractions-source-boundary",
+      "source_url": "https://huodong.ctrip.com/things-to-do/web-home?newheader=1",
+      "snapshot": "evidence/browser-worker/authorized-browser-export/routes/b7-attractions-source-boundary.json",
+      "snapshot_sha256": "1d6c651fe56ceed71cf3f8f0081d6404ca18ceb282741b1b7014170720a42607",
+      "desktop_screenshot": "evidence/browser-worker/authorized-browser-export/routes/b7-attractions-source-boundary.source-visible.png",
+      "responsive_snapshot": "evidence/browser-worker/authorized-browser-export/routes/b7-attractions-responsive-900.json"
+    }
+  ],
+  "records": [
+    {
+      "bytes": 2815802,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/b7-attractions-source-boundary/816bcf317db2da05800fb845.png",
+      "sha256": "4520cff43c88b8eadefb9e326637c822f6ed4de4ed0cde8a0d186aeb16d14e0c",
+      "url": "https://dimg04.c-ctrip.com/images/0AS4n120009gibprdAE78.png",
+      "local_path": "assets/attractions/816bcf317db2da05800fb845.png",
+      "transformation": "Byte-identical official image; not a screenshot crop."
+    },
+    {
+      "bytes": 26464,
+      "contentType": "text/css",
+      "kind": "stylesheet",
+      "path": "/tmp/webanything-coupled/cn10-ctrip/sitewide-resume/workspace/evidence/browser-worker/authorized-browser-export/assets/b7-attractions-source-boundary/70884e520002242a6d328a25.css",
+      "sha256": "aae1e7e8b395351946832f73d2c23549afa3e45e229e9701318a2a2e306429ee",
+      "url": "https://webresource.c-ctrip.com/ares2/activity/ottd-smart-resource/1.68.80/default/ottd/ctrip/home/web-home/pc/index.css",
+      "local_path": "assets/attractions/70884e520002242a6d328a25.css",
+      "transformation": "Removed unused icon font faces only."
+    },
+    {
+      "bytes": 857929,
+      "contentType": "image/png",
+      "kind": "image",
+      "path": "evidence/browser-worker/authorized-browser-export/assets/b7-attractions-compact-asset/d0c869f640b7a1b58975cbc2.png",
+      "sha256": "48174b3d7eb4b02410366721e45f03bcfa1264d0ca3539550de75423bbde7229",
+      "url": "https://dimg04.c-ctrip.com/images/0AS38120009ggiobx2885.png",
+      "local_path": "assets/attractions/d0c869f640b7a1b58975cbc2.png",
+      "transformation": "Byte-identical official compact image; not a screenshot crop."
+    }
+  ],
+  "url_mapping": {
+    "https://dimg04.c-ctrip.com/images/0AS4n120009gibprdAE78.png": "/assets/attractions/816bcf317db2da05800fb845.png",
+    "https://webresource.c-ctrip.com/ares2/activity/ottd-smart-resource/1.68.80/default/ottd/ctrip/home/web-home/pc/index.css": "/assets/attractions/70884e520002242a6d328a25.css",
+    "https://dimg04.c-ctrip.com/images/0AS38120009ggiobx2885.png": "/assets/attractions/d0c869f640b7a1b58975cbc2.png"
+  },
+  "grounding": "Official desktop entry displays the captured app/mini-program banner. The image is an official fetched PNG, not a screenshot. No desktop ticketing workflow is invented.",
+  "limitations": [
+    "Source POST https://m.ctrip.com/restapi/soa2/21881/json/getHotDestination remains blocked by worker policy as source_non_read_request.",
+    "Official #content min-width:1080px is preserved; strict 900px no-overflow gate remains failed.",
+    "Downstream app workflows are not implemented or verified."
+  ],
+  "responsive_selection": {
+    "max_width_compact": 1440,
+    "observed_compact": [
+      900,
+      1200,
+      1201,
+      1280,
+      1440
+    ],
+    "observed_wide": [
+      1441,
+      1600,
+      1920
+    ],
+    "evidence": [
+      "evidence/browser-worker/authorized-browser-export/routes/b7-attractions-width-1440.json",
+      "evidence/browser-worker/authorized-browser-export/routes/b7-attractions-width-1441.json"
+    ],
+    "implementation": "Native picture media selects the observed official image without external requests."
+  }
+}
