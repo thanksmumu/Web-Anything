@@ -10,15 +10,15 @@
     </div>
   </div>
   <div class="ct-home-stats">
-    <a href="#points" class="ct-stat-box">
+    <a href="/my/points" class="ct-stat-box">
       <span class="ct-stat-num">{{ session_state.profile.points if session_state.profile else 0 }}</span>
       <span class="ct-stat-lbl">可用积分</span>
     </a>
-    <a href="#coupons" class="ct-stat-box">
+    <a href="/my/coupons" class="ct-stat-box">
       <span class="ct-stat-num">{{ session_state.profile.coupons_count if session_state.profile else 0 }}</span>
       <span class="ct-stat-lbl">优惠券</span>
     </a>
-    <a href="#wallet" class="ct-stat-box">
+    <a href="/my/wallet" class="ct-stat-box">
       <span class="ct-stat-num">¥{{ '%.2f'|format(session_state.profile.wallet_balance if session_state.profile else 0) }}</span>
       <span class="ct-stat-lbl">钱包余额</span>
     </a>

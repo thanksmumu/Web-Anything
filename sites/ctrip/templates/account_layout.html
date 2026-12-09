@@ -8,6 +8,10 @@
   <link rel="stylesheet" href="/assets/official/68f4f66a4d5f817859932d25.css">
   <link rel="stylesheet" href="/assets/mirror.css">
   <link rel="stylesheet" href="/assets/account.css">
+  <style>
+    .ct-acc-header-inner, .ct-acc-brand, .ct-acc-nav-right ul { flex-wrap: wrap; gap: 8px; }
+    .ct-acc-home-link, .ct-acc-nav-right a, .ct-acc-nav-right button { white-space: nowrap; }
+  </style>
 </head>
 <body class="ct-account-body" data-capture="account-center" data-active-section="{{ active_section or 'home' }}">
   <header class="ct-acc-header" id="topLayer">
@@ -40,8 +44,9 @@
                   </div>
                 </div>
                 <a href="/my/profile">查看个人信息</a>
-                <a href="/my/home#points">我的积分 <span class="ct-drop-val">{{ session_state.profile.points }}</span></a>
-                <a href="/my/home#wallet">我的钱包 <span class="ct-drop-val">¥{{ '%.0f'|format(session_state.profile.wallet_balance) }}</span></a>
+                <a href="/my/points">我的积分 <span class="ct-drop-val">{{ session_state.profile.points }}</span></a>
+                <a href="/my/wallet">我的钱包 <span class="ct-drop-val">¥{{ '%.0f'|format(session_state.profile.wallet_balance) }}</span></a>
+                <a href="/my/coupons">我的优惠券 <span class="ct-drop-val">{{ session_state.profile.coupons_count }}</span></a>
                 <a href="/my/favorites">我的收藏</a>
                 <a href="/my/passengers">常用信息</a>
                 <a href="/gifts">会员商城</a>
@@ -110,7 +115,7 @@
           </a>
         </li>
         <li>
-          <a href="/my/home#wallet">
+          <a href="/my/wallet" class="{% if active_section in ('wallet', 'wallet_cash', 'wallet_safety') %}active{% endif %}">
             <span class="ct-acc-menu-left">钱包</span>
           </a>
         </li>
@@ -120,12 +125,12 @@
           </a>
         </li>
         <li>
-          <a href="/my/home#coupons">
+          <a href="/my/coupons" class="{% if active_section == 'coupons' %}active{% endif %}">
             <span class="ct-acc-menu-left">优惠券</span>
           </a>
         </li>
         <li>
-          <a href="/my/home#points">
+          <a href="/my/points" class="{% if active_section == 'points' %}active{% endif %}">
             <span class="ct-acc-menu-left">积分</span>
           </a>
         </li>
@@ -137,6 +142,16 @@
         <li>
           <a href="/my/passengers" class="{% if active_section == 'passengers' %}active{% endif %}">
             <span class="ct-acc-menu-left">常用信息</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/address" class="{% if active_section == 'address' %}active{% endif %}">
+            <span class="ct-acc-menu-left">常用地址</span>
+          </a>
+        </li>
+        <li>
+          <a href="/my/invoice" class="{% if active_section == 'invoice' %}active{% endif %}">
+            <span class="ct-acc-menu-left">发票抬头</span>
           </a>
         </li>
         <li>

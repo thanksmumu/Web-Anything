@@ -1,0 +1,212 @@
+{% extends "account_layout.html" %}
+{% block content %}
+{% if flash_msg %}
+<div class="ct-alert ct-alert-success" style="margin-bottom:14px;padding:10px 14px;background:#eef9f0;border:1px solid #b7eb8f;border-radius:6px;color:#237804;font-size:13px;">{{ flash_msg }}</div>
+{% endif %}
+
+{% if active_section == 'coupons' %}
+<section class="ct-card">
+  <div class="ct-card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <h1>我的优惠券（{{ coupons|length }}）</h1>
+    <form method="post" action="/my/coupons/redeem" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <input type="text" name="code" placeholder="输入券码兑换（如 CTRIP50）" style="padding:7px 12px;border:1px solid #d0d7e2;border-radius:4px;font-size:13px;min-width:210px;">
+      <button type="submit" class="ct-btn ct-btn-primary ct-btn-sm">券码兑换</button>
+    </form>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
+    {% for tab_k, tab_lbl in [('unused', '未使用'), ('used', '已使用'), ('expired', '已过期'), ('all', '全部优惠券')] %}
+    <a href="/my/coupons?status={{ tab_k }}&scope={{ scope }}" class="ct-btn ct-btn-sm {% if status == tab_k %}ct-btn-primary{% endif %}">{{ tab_lbl }}</a>
+    {% endfor %}
+    <span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+      {% for sc_k, sc_lbl in [('all', '全部适用范围'), ('酒店', '酒店'), ('机票', '机票'), ('度假', '度假/门票')] %}
+      <a href="/my/coupons?status={{ status }}&scope={{ sc_k }}" class="ct-btn ct-btn-sm {% if scope == sc_k %}ct-btn-primary{% endif %}">{{ sc_lbl }}</a>
+      {% endfor %}
+    </span>
+  </div>
+  {% if coupons %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;">
+    {% for c in coupons %}
+    <article style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;display:flex;background:#fff;">
+      <div style="width:104px;background:{% if c.status == 'unused' %}linear-gradient(135deg,#ff6a00,#ff9533){% else %}#94a3b8{% endif %};color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 8px;flex-shrink:0;">
+        <div style="font-size:24px;font-weight:800;">¥{{ c.amount }}</div>
+        <div style="font-size:11px;opacity:0.92;">满¥{{ c.min_spend }}可用</div>
+      </div>
+      <div style="padding:12px 14px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+        <div>
+          <div style="font-weight:700;color:#0f294d;font-size:14px;">{{ c.title }}</div>
+          <div style="font-size:12px;color:#64748b;margin-top:3px;">适用：{{ c.scope }} · 有效期至 {{ c.expires_at }}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:11px;color:#0086f6;background:#eff6ff;padding:2px 8px;border-radius:99px;">{{ '待使用' if c.status == 'unused' else ('已使用' if c.status == 'used' else '已过期') }}</span>
+          {% if c.status == 'unused' %}
+          <a href="{{ '/hotels' if c.scope == '酒店' else ('/flights' if c.scope == '机票' else '/vacations') }}" class="ct-btn ct-btn-primary ct-btn-sm">去使用</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div style="text-align:center;padding:36px 16px;color:#64748b;">当前筛选条件下暂无优惠券，可输入 <strong>CTRIP50</strong> 立即兑换一张 ¥50 立减券。</div>
+  {% endif %}
+</section>
+
+{% elif active_section == 'points' %}
+<section class="ct-card">
+  <div class="ct-card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <h1>我的积分</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/my/points/export" class="ct-btn ct-btn-sm">下载全部明细 (CSV)</a>
+      <a href="/gifts" class="ct-btn ct-btn-primary ct-btn-sm">去积分/礼品卡商城</a>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;padding:16px;background:linear-gradient(135deg,#fff9eb,#fff2d6);border:1px solid #f5d89a;border-radius:8px;">
+    <div><div style="font-size:12px;color:#8c6216;">当前可用积分</div><div style="font-size:28px;font-weight:800;color:#b86b00;">{{ "{:,}".format(points_total) }}</div></div>
+    <div><div style="font-size:12px;color:#8c6216;">约可抵扣现金</div><div style="font-size:22px;font-weight:700;color:#0f294d;">¥{{ '%.2f'|format(points_total / 100.0) }}</div></div>
+    <div><div style="font-size:12px;color:#8c6216;">会员等级加速</div><div style="font-size:16px;font-weight:700;color:#0f294d;">黄金贵宾 · 1.5倍积分</div></div>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+    <a href="/my/points?kind=all" class="ct-btn ct-btn-sm {% if kind == 'all' %}ct-btn-primary{% endif %}">全部明细</a>
+    <a href="/my/points?kind=earn" class="ct-btn ct-btn-sm {% if kind == 'earn' %}ct-btn-primary{% endif %}">积分获得</a>
+    <a href="/my/points?kind=spend" class="ct-btn ct-btn-sm {% if kind == 'spend' %}ct-btn-primary{% endif %}">积分抵扣</a>
+  </div>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead>
+        <tr style="background:#f8fafc;border-bottom:1px solid #e2e8f0;text-align:left;color:#475569;">
+          <th style="padding:10px;">日期</th>
+          <th style="padding:10px;">关联订单 / 来源</th>
+          <th style="padding:10px;">说明</th>
+          <th style="padding:10px;text-align:right;">积分变动</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in ledger %}
+        <tr style="border-bottom:1px solid #f1f5f9;">
+          <td style="padding:10px;color:#64748b;">{{ row.created_at }}</td>
+          <td style="padding:10px;font-family:monospace;color:#0f294d;">{{ row.order_ref }}</td>
+          <td style="padding:10px;color:#1e293b;">{{ row.summary }}</td>
+          <td style="padding:10px;text-align:right;font-weight:700;color:{% if row.delta >= 0 %}#16a34a{% else %}#ea580c{% endif %};">{{ ('+' ~ row.delta) if row.delta >= 0 else row.delta }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% elif active_section in ('wallet', 'wallet_cash', 'wallet_safety') %}
+<section class="ct-card">
+  <div class="ct-card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <h1>{{ '返现账户' if active_section == 'wallet_cash' else ('钱包安全中心' if active_section == 'wallet_safety' else '我的钱包') }}</h1>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="/my/wallet" class="ct-btn ct-btn-sm {% if active_section == 'wallet' %}ct-btn-primary{% endif %}">钱包总览</a>
+      <a href="/my/wallet/cash" class="ct-btn ct-btn-sm {% if active_section == 'wallet_cash' %}ct-btn-primary{% endif %}">返现账户</a>
+      <a href="/my/wallet/safety" class="ct-btn ct-btn-sm {% if active_section == 'wallet_safety' %}ct-btn-primary{% endif %}">安全中心</a>
+    </div>
+  </div>
+  {% if active_section == 'wallet' %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px;">
+    <div style="padding:18px;border-radius:8px;background:linear-gradient(135deg,#0f294d,#1d4ed8);color:#fff;">
+      <div style="font-size:12px;opacity:0.85;">钱包现金余额</div>
+      <div style="font-size:28px;font-weight:800;margin:6px 0;">¥{{ '%.2f'|format(wallet_balance) }}</div>
+      <form method="post" action="/my/wallet/topup" style="display:flex;gap:8px;margin-top:10px;">
+        <input type="hidden" name="amount" value="500">
+        <button type="submit" class="ct-btn ct-btn-sm" style="background:#ff6b00;color:#fff;border:none;">充值 ¥500</button>
+      </form>
+    </div>
+    <div style="padding:18px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;">
+      <div style="font-size:12px;color:#64748b;">可提现返现</div>
+      <div style="font-size:24px;font-weight:800;color:#0f294d;margin:6px 0;">¥{{ '%.2f'|format(cashback_balance) }}</div>
+      <a href="/my/wallet/cash" class="ct-btn ct-btn-sm">查看返现明细</a>
+    </div>
+    <div style="padding:18px;border-radius:8px;background:#f8fafc;border:1px solid #e2e8f0;">
+      <div style="font-size:12px;color:#64748b;">礼品卡与拿去花</div>
+      <div style="font-size:16px;font-weight:700;color:#0f294d;margin:8px 0;">任我行卡通用 · 拿去花额度 ¥100,000</div>
+      <a href="/gifts" class="ct-btn ct-btn-sm">管理礼品卡</a>
+    </div>
+  </div>
+  {% elif active_section == 'wallet_cash' %}
+  <div style="padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div>
+      <div style="font-size:12px;color:#64748b;">返现账户可用余额</div>
+      <div style="font-size:26px;font-weight:800;color:#0f294d;">¥{{ '%.2f'|format(cashback_balance) }}</div>
+      <div style="font-size:12px;color:#64748b;">预订返现酒店及度假产品离店后自动入账，可一键转入钱包余额。</div>
+    </div>
+    <form method="post" action="/my/wallet/cash/transfer">
+      <button type="submit" class="ct-btn ct-btn-primary ct-btn-sm">转入钱包余额</button>
+    </form>
+  </div>
+  {% else %}
+  <div style="display:grid;gap:12px;">
+    <div style="padding:14px;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+      <div><strong>实名认证</strong><div style="font-size:12px;color:#64748b;">已完成居民身份核验（林小雨）</div></div>
+      <span style="color:#16a34a;font-weight:700;font-size:13px;">已认证</span>
+    </div>
+    <div style="padding:14px;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+      <div><strong>绑定手机校验</strong><div style="font-size:12px;color:#64748b;">当前绑定手机：138****8026</div></div>
+      <span style="color:#16a34a;font-weight:700;font-size:13px;">已开启</span>
+    </div>
+    <div style="padding:14px;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;">
+      <div><strong>小额免密支付保护</strong><div style="font-size:12px;color:#64748b;">单笔 ¥300 以内免输密码，可随时开关</div></div>
+      <form method="post" action="/my/wallet/safety/toggle">
+        <button type="submit" class="ct-btn ct-btn-sm {% if safety_nopwd %}ct-btn-primary{% endif %}">{{ '已开启（点击关闭）' if safety_nopwd else '已关闭（点击开启）' }}</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+</section>
+
+{% elif active_section == 'address' %}
+<section class="ct-card">
+  <div class="ct-card-header"><h1>常用收货地址（{{ addresses|length }}）</h1></div>
+  <form method="post" action="/my/address" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:14px;background:#f8fafc;border-radius:8px;margin-bottom:16px;">
+    <input type="text" name="recipient" required placeholder="收件人姓名" style="padding:8px 10px;border:1px solid #d0d7e2;border-radius:4px;">
+    <input type="text" name="phone" required placeholder="11位手机号" style="padding:8px 10px;border:1px solid #d0d7e2;border-radius:4px;">
+    <input type="text" name="city" required placeholder="省/市/区" style="padding:8px 10px;border:1px solid #d0d7e2;border-radius:4px;">
+    <input type="text" name="detail" required placeholder="详细街道门牌号" style="padding:8px 10px;border:1px solid #d0d7e2;border-radius:4px;">
+    <button type="submit" class="ct-btn ct-btn-primary ct-btn-sm">新增常用地址</button>
+  </form>
+  <div style="display:grid;gap:10px;">
+    {% for a in addresses %}
+    <div style="padding:14px;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <strong style="color:#0f294d;">{{ a.recipient }}</strong> <span style="color:#64748b;margin-left:8px;">{{ a.phone }}</span>
+        <div style="font-size:13px;color:#334155;margin-top:4px;">{{ a.city }} {{ a.detail }}</div>
+      </div>
+      <form method="post" action="/my/address/{{ a.id }}/delete">
+        <button type="submit" class="ct-btn ct-btn-sm">删除</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% elif active_section == 'invoice' %}
+<section class="ct-card">
+  <div class="ct-card-header"><h1>发票抬头与报销凭证（{{ invoices|length }}）</h1></div>
+  <form method="post" action="/my/invoice" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding:14px;background:#f8fafc;border-radius:8px;margin-bottom:16px;">
+    <select name="kind" style="padding:8px 10px;border:1px solid #d0d7e2;border-radius:4px;">
+      <option value="企业">企业抬头</option>
+      <option value="个人">个人抬头</option>
+    </select>
+    <input type="text" name="title" required placeholder="发票抬头名称" style="padding:8px 10px;border:1px solid #d0d7e2;border-radius:4px;">
+    <input type="text" name="tax_no" placeholder="纳税人识别号（企业必填）" style="padding:8px 10px;border:1px solid #d0d7e2;border-radius:4px;">
+    <button type="submit" class="ct-btn ct-btn-primary ct-btn-sm">保存发票抬头</button>
+  </form>
+  <div style="display:grid;gap:10px;">
+    {% for inv in invoices %}
+    <div style="padding:14px;border:1px solid #e2e8f0;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <span style="font-size:11px;background:#eff6ff;color:#0086f6;padding:2px 8px;border-radius:4px;margin-right:6px;">{{ inv.kind }}</span>
+        <strong style="color:#0f294d;">{{ inv.title }}</strong>
+        {% if inv.tax_no %}<div style="font-size:12px;color:#64748b;margin-top:4px;">税号：{{ inv.tax_no }}</div>{% endif %}
+      </div>
+      <form method="post" action="/my/invoice/{{ inv.id }}/delete">
+        <button type="submit" class="ct-btn ct-btn-sm">删除</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1569,6 +1569,11 @@ def run_browser_preflight(
         collapsed_media_routes: list[dict[str, Any]] = []
         dead_link_storms: list[dict[str, Any]] = []
         text_overlap_routes: list[dict[str, Any]] = []
+        capture_error_leaks: list[dict[str, Any]] = []
+        empty_src_img_routes: list[dict[str, Any]] = []
+        hidden_overflow_clips: list[dict[str, Any]] = []
+        broken_internal_links: list[dict[str, Any]] = []
+        all_discovered_links: list[tuple[str, str]] = []
         stale_cache_headers: list[dict[str, Any]] = []
         seen_stale_cache: set[str] = set()
         source_corpus_lower = _load_source_corpus(evidence_dir).lower()
@@ -1790,11 +1795,37 @@ def run_browser_preflight(
                         if (ph) placeholders.push(ph);
                       }
                       const visibleText = document.body ? document.body.innerText.trim() : '';
+                      // Empty-src visible <img> probe
+                      let emptySrcImgs = 0;
+                      for (const im of document.querySelectorAll('img')) {
+                        const rawSrc = (im.getAttribute('src') || '').trim();
+                        if (!rawSrc) {
+                          const st = getComputedStyle(im);
+                          if (st.display !== 'none' && st.visibility !== 'hidden') emptySrcImgs += 1;
+                        }
+                      }
+                      // Hidden-overflow clipping probe: detect overflow-x:hidden masking clipped controls
+                      const rootOvX = getComputedStyle(document.documentElement).overflowX;
+                      const bodyOvX = document.body ? getComputedStyle(document.body).overflowX : '';
+                      let clippedRightPx = 0;
+                      if (rootOvX === 'hidden' || bodyOvX === 'hidden') {
+                        const vwNow = window.innerWidth || 1440;
+                        for (const el of document.querySelectorAll('header, main, nav, form, button, input[type="search"], input[type="text"]')) {
+                          const st = getComputedStyle(el);
+                          if (st.display === 'none' || st.visibility === 'hidden' || st.position === 'fixed') continue;
+                          const r = el.getBoundingClientRect();
+                          if (r.width >= 30 && r.height >= 16 && r.right > vwNow + 24) {
+                            clippedRightPx = Math.max(clippedRightPx, Math.round(r.right - vwNow));
+                          }
+                        }
+                      }
                       return {
                         title: document.title || '',
                         text_len: visibleText.length,
                         scan_text: (visibleText + '\n' + placeholders.join('\n')).slice(0, 80000),
                         broken_imgs: brokenImgs.slice(0, 20),
+                        empty_src_imgs: emptySrcImgs,
+                        clipped_right_px: clippedRightPx,
                         upscaled_imgs: upscaled.slice(0, 10),
                         svg_text_logos: svgTextLogos.slice(0, 5),
                         emoji_controls: [...new Set(emojiCtrls)].slice(0, 15),
@@ -1810,9 +1841,26 @@ def run_browser_preflight(
                       };
                     }"""
                 )
-                leaked_terms = _find_meta_copy_leaks(metrics.get("scan_text", ""), source_corpus_lower)
+                scan_text = metrics.get("scan_text", "")
+                leaked_terms = _find_meta_copy_leaks(scan_text, source_corpus_lower)
                 if leaked_terms:
                     meta_copy_leaks.append({"route": path, "matches": leaked_terms})
+                cap_err_hits = sorted(
+                    set(
+                        re.findall(
+                            r"(?:对不起[，,]?\s*加载超时|加载超时[，,]?\s*请刷新重试|网络错误[！!]?|请求超时[，,]?\s*请重试|加载失败[，,]?\s*请刷新重试)",
+                            scan_text,
+                        )
+                    )
+                )
+                if cap_err_hits:
+                    capture_error_leaks.append({"route": path, "matches": cap_err_hits})
+                if int(metrics.get("empty_src_imgs") or 0) >= 3:
+                    empty_src_img_routes.append({"route": path, "count": int(metrics["empty_src_imgs"])})
+                if int(metrics.get("clipped_right_px") or 0) > 24:
+                    hidden_overflow_clips.append({"route": path, "clipped_right_px": int(metrics["clipped_right_px"])})
+                for lk_u in (metrics.get("internal_links") or [])[:25]:
+                    all_discovered_links.append((path, lk_u))
                 for u_img in metrics.get("upscaled_imgs") or []:
                     entry = {"route": path, **u_img}
                     upscaled_images.append(entry)
@@ -1952,6 +2000,26 @@ def run_browser_preflight(
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
 
+        # In-page internal <a href> HTTP 404/500 link integrity check (read-only GET via Flask test_client)
+        seen_check_hrefs: set[str] = set()
+        tc = app.test_client()
+        for src_r, href_u in all_discovered_links:
+            clean_h = str(href_u or "").split("#", 1)[0].strip()
+            if not clean_h or not clean_h.startswith("/") or clean_h in seen_check_hrefs:
+                continue
+            if clean_h.startswith(("/_reset", "/api/", "/signout", "/logout")) or clean_h.endswith(("/delete", "/cancel", "/export")):
+                continue
+            seen_check_hrefs.add(clean_h)
+            if len(seen_check_hrefs) > 120:
+                break
+            try:
+                with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                    resp_lk = tc.get(clean_h, follow_redirects=True)
+                if resp_lk.status_code >= 400:
+                    broken_internal_links.append({"from_route": src_r, "href": clean_h, "status": resp_lk.status_code})
+            except Exception as exc:
+                broken_internal_links.append({"from_route": src_r, "href": clean_h, "status": 500, "error": str(exc)[:100]})
+
         total_broken_imgs = sum(len(r["broken_imgs"]) for r in route_reports)
         max_overflow_px = max((r["overflow_px"] for r in route_reports), default=0)
         max_responsive_overflow_px = max((r["overflow_px"] for r in responsive_checks), default=0)
@@ -2018,6 +2086,14 @@ def run_browser_preflight(
             failures.append(
                 f"semantic_destination_mismatches: {len(fake_panel_audit['semantic_destination_mismatches'])} semantic mismatch(es)"
             )
+        if capture_error_leaks:
+            failures.append(f"capture_error_leaks: {len(capture_error_leaks)} route(s) with leftover timeout/network-error copy")
+        if empty_src_img_routes:
+            failures.append(f"empty_src_imgs: {len(empty_src_img_routes)} route(s) with >=3 empty-src <img> tags")
+        if hidden_overflow_clips:
+            failures.append(f"hidden_overflow_clips: {len(hidden_overflow_clips)} route(s) masking clipped right-edge elements")
+        if broken_internal_links:
+            failures.append(f"broken_internal_links: {len(broken_internal_links)} internal link(s) returning HTTP >=400")
 
         visual_hygiene = {
             "status": (
@@ -2039,6 +2115,10 @@ def run_browser_preflight(
                     or collapsed_media_routes
                     or dead_link_storms
                     or text_overlap_routes
+                    or capture_error_leaks
+                    or empty_src_img_routes
+                    or hidden_overflow_clips
+                    or broken_internal_links
                     or engine_closure.get("status") == "failed"
                     or fake_panel_audit.get("status") == "failed"
                 )
@@ -2048,6 +2128,10 @@ def run_browser_preflight(
             "dead_ctas": cta_probe.get("dead_ctas") or [],
             "engine_closure": engine_closure,
             "fake_panel_audit": fake_panel_audit,
+            "capture_error_leaks": capture_error_leaks[:10],
+            "empty_src_img_routes": empty_src_img_routes[:10],
+            "hidden_overflow_clips": hidden_overflow_clips[:10],
+            "broken_internal_links": broken_internal_links[:20],
             "collapsed_media": collapsed_media_routes[:10],
             "dead_link_storms": dead_link_storms[:10],
             "text_overlaps": text_overlap_routes[:10],

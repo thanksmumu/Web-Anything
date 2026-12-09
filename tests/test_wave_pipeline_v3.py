@@ -888,5 +888,87 @@ def my_home(): return "ok"
     assert repair_plan["disjoint_check"]["passed"] is True
 
 
+def test_preflight_browser_catches_dead_shell_leaks_and_404_links(tmp_path: Path) -> None:
+    bad_site = tmp_path / "bad_dead_shell"
+    bad_site.mkdir(parents=True)
+    (bad_site / "app.py").write_text(
+        """from flask import Flask, jsonify
+app = Flask(__name__)
+
+@app.get("/")
+def home():
+    return '''<html><head><style>
+      body { margin: 0; overflow-x: hidden; }
+      .wide-clip { width: 1800px; height: 40px; background: #eee; }
+    </style></head><body>
+      <h1>测试静态死壳页</h1>
+      <p>对不起，加载超时，请刷新重试</p>
+      <img src="" style="width:120px;height:80px;display:inline-block" alt="a" />
+      <img src="" style="width:120px;height:80px;display:inline-block" alt="b" />
+      <img src="" style="width:120px;height:80px;display:inline-block" alt="c" />
+      <div class="wide-clip">被 overflow-x: hidden 裁切的宽容器</div>
+      <button type="button" style="position:absolute;left:1520px;top:12px;width:120px;height:36px;">被裁切的提问按钮</button>
+      <a href="/asks/broken-404-slug">进入失效链接</a>
+    </body></html>'''
+
+@app.post("/_reset")
+def reset():
+    return jsonify(ok=True)
+""",
+        encoding="utf-8",
+    )
+
+    bad_report = pb.run_browser_preflight(
+        bad_site,
+        extra_viewports=(),
+        probe_mutations=False,
+        probe_ctas=False,
+    )
+    assert bad_report["status"] == "failed"
+    audit = bad_report["interaction_and_layout_audit"]
+    assert len(audit["capture_error_leaks"]) >= 1
+    assert len(audit["empty_src_img_routes"]) >= 1
+    assert len(audit["hidden_overflow_clips"]) >= 1
+    assert any(b["href"] == "/asks/broken-404-slug" and b["status"] == 404 for b in audit["broken_internal_links"])
+
+    good_site = tmp_path / "good_live_shell"
+    good_site.mkdir(parents=True)
+    (good_site / "app.py").write_text(
+        """from flask import Flask, jsonify
+app = Flask(__name__)
+
+@app.get("/")
+def home():
+    return '''<html><body style="margin:0;padding:16px;font-family:sans-serif">
+      <h1>真实响应式页面</h1>
+      <a href="/asks/valid-slug">进入有效问答</a>
+    </body></html>'''
+
+@app.get("/asks/<slug>")
+def asks_slug(slug: str):
+    return f"<html><body><h1>问答目的地 {slug}</h1></body></html>"
+
+@app.post("/_reset")
+def reset():
+    return jsonify(ok=True)
+""",
+        encoding="utf-8",
+    )
+
+    good_report = pb.run_browser_preflight(
+        good_site,
+        extra_viewports=(),
+        probe_mutations=False,
+        probe_ctas=False,
+    )
+    assert good_report["status"] == "passed", good_report["failures"]
+    ga = good_report["interaction_and_layout_audit"]
+    assert ga["capture_error_leaks"] == []
+    assert ga["empty_src_img_routes"] == []
+    assert ga["hidden_overflow_clips"] == []
+    assert ga["broken_internal_links"] == []
+
+
+
 
 

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中国旅游游记 · 精选攻略【携程攻略】</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <style>
+    :root { --ct-blue: #0086f6; --ct-navy: #0f294d; --ct-bg: #f4f7fb; --ct-border: #e5ebf3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--ct-bg); color: #1e293b; }
+    .hdr { background: #fff; border-bottom: 1px solid var(--ct-border); position: sticky; top: 0; z-index: 50; }
+    .hdr-in { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .hdr img { height: 30px; display: block; }
+    .nav { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: #334155; font-size: 14px; font-weight: 600; }
+    .nav a.is-active, .nav a:hover { background: #eff6ff; color: var(--ct-blue); }
+    .wrap { max-width: 1180px; margin: 20px auto 40px; padding: 0 16px; display: grid; gap: 16px; }
+    .panel { background: #fff; border: 1px solid var(--ct-border); border-radius: 10px; padding: 16px 18px; }
+    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 0; font-size: 13px; }
+    .filter-lbl { font-weight: 700; color: #64748b; min-width: 68px; }
+    .chip { padding: 4px 11px; border-radius: 99px; text-decoration: none; color: #334155; background: #f1f5f9; }
+    .chip.is-active, .chip:hover { background: #e6f4ff; color: var(--ct-blue); font-weight: 700; }
+    .tr-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid #eef2f7; align-items: start; }
+    .tr-card:last-child { border-bottom: none; }
+    @media (max-width: 680px) { .tr-card { grid-template-columns: minmax(0, 1fr); } }
+    .tr-cover { width: 100%; height: 146px; object-fit: cover; border-radius: 8px; display: block; }
+    .tr-title { margin: 0 0 8px; font-size: 17px; font-weight: 800; color: var(--ct-navy); text-decoration: none; display: block; line-height: 1.4; }
+    .tr-title:hover { color: var(--ct-blue); }
+    .tr-meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: #64748b; margin-bottom: 8px; }
+    .tr-excerpt { margin: 0 0 10px; font-size: 13.5px; color: #475569; line-height: 1.65; }
+    .pager { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .pager a { padding: 6px 12px; border: 1px solid #cbd5e1; border-radius: 6px; text-decoration: none; color: #334155; font-size: 13px; background: #fff; }
+    .pager a.is-active { background: var(--ct-blue); color: #fff; border-color: var(--ct-blue); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        <a href="/"><img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网"></a>
+        <nav class="nav">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights">机票</a>
+          <a href="/vacations/grouptravel">旅游</a>
+          <a href="/you/travels" class="is-active">游记攻略</a>
+          <a href="/you/asks">旅游问答</a>
+          <a href="/you/members">社区达人</a>
+        </nav>
+      </div>
+      <div style="display:flex;gap:12px;font-size:13px;">
+        <a href="/my/home" style="color:#0f294d;text-decoration:none;font-weight:700;">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
+        <a href="/orders" style="color:#334155;text-decoration:none;">我的订单</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div>
+        <h1 style="margin:0;font-size:21px;color:#0f294d;">携程游记攻略 · 精选实战行程</h1>
+        <div style="font-size:13px;color:#64748b;margin-top:4px;">共 {{ total_count }} 篇精选游记 · 覆盖国内热门目的地与深度玩法</div>
+      </div>
+      <form method="get" action="/you/travels" style="display:flex;gap:8px;flex:1;max-width:440px;min-width:220px;">
+        <input type="hidden" name="sort" value="{{ sort }}">
+        <input type="search" name="q" value="{{ q }}" placeholder="搜索目的地、游记标题或玩法..." style="flex:1;min-width:0;padding:8px 12px;border:1px solid #cbd5e1;border-radius:6px;font-size:13.5px;">
+        <button type="submit" style="border:none;background:#0086f6;color:#fff;padding:8px 16px;border-radius:6px;font-weight:700;cursor:pointer;white-space:nowrap;">搜索</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="filter-row">
+        <span class="filter-lbl">行程天数</span>
+        {% for val, lbl in [('', '全部'), ('short', '1-3天'), ('mid', '4-7天'), ('long', '8天以上')] %}
+        <a class="chip {% if days == val %}is-active{% endif %}" href="/you/travels?sort={{ sort }}&days={{ val }}&season={{ season }}&who={{ who }}&style={{ style }}&q={{ q|urlencode }}">{{ lbl }}</a>
+        {% endfor %}
+      </div>
+      <div class="filter-row">
+        <span class="filter-lbl">出发时间</span>
+        {% for val, lbl in [('', '全部'), ('春季', '春季'), ('夏季', '夏季'), ('秋季', '秋季'), ('冬季', '冬季')] %}
+        <a class="chip {% if season == val %}is-active{% endif %}" href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ val|urlencode }}&who={{ who|urlencode }}&style={{ style|urlencode }}&q={{ q|urlencode }}">{{ lbl }}</a>
+        {% endfor %}
+      </div>
+      <div class="filter-row">
+        <span class="filter-lbl">和谁出行</span>
+        {% for val, lbl in [('', '全部'), ('朋友', '和朋友'), ('亲子', '带娃亲子'), ('情侣', '情侣夫妻'), ('独自', '一个人')] %}
+        <a class="chip {% if who == val %}is-active{% endif %}" href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season|urlencode }}&who={{ val|urlencode }}&style={{ style|urlencode }}&q={{ q|urlencode }}">{{ lbl }}</a>
+        {% endfor %}
+      </div>
+      <div class="filter-row">
+        <span class="filter-lbl">游记玩法</span>
+        {% for val, lbl in [('', '全部'), ('美食', '美食打卡'), ('自由行', '自由行'), ('人文', '人文历史'), ('摄影', '风光摄影')] %}
+        <a class="chip {% if style == val %}is-active{% endif %}" href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season|urlencode }}&who={{ who|urlencode }}&style={{ val|urlencode }}&q={{ q|urlencode }}">{{ lbl }}</a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div style="display:flex;gap:10px;border-bottom:1px solid #e5ebf3;padding-bottom:12px;margin-bottom:6px;">
+        <a class="chip {% if sort == 'hot' %}is-active{% endif %}" href="/you/travels?sort=hot&days={{ days }}&season={{ season|urlencode }}&who={{ who|urlencode }}&style={{ style|urlencode }}&q={{ q|urlencode }}">热门游记</a>
+        <a class="chip {% if sort == 'latest' %}is-active{% endif %}" href="/you/travels?sort=latest&days={{ days }}&season={{ season|urlencode }}&who={{ who|urlencode }}&style={{ style|urlencode }}&q={{ q|urlencode }}">最新发布</a>
+      </div>
+
+      {% for t in travels %}
+      <article class="tr-card">
+        <a href="/you/travels/{{ t.slug }}"><img class="tr-cover" src="{{ t.cover }}" alt="{{ t.title }}"></a>
+        <div style="min-width:0;">
+          <a class="tr-title" href="/you/travels/{{ t.slug }}">{{ t.title }}</a>
+          <div class="tr-meta">
+            <span>作者：<strong>{{ t.author }}</strong></span>
+            <span>{{ t.city }} · {{ t.days_label }}</span>
+            <span>{{ t.season }} · {{ t.who }}</span>
+            <span>{{ t.travel_date }}</span>
+          </div>
+          <p class="tr-excerpt">{{ t.summary }}</p>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#64748b;">
+            <span style="background:#eff6ff;color:#0077e6;padding:2px 8px;border-radius:4px;font-weight:600;">{{ t.style }}</span>
+            <span>浏览 {{ t.views }}</span>
+            <span>点赞 {{ t.likes }}</span>
+            <span>评论 {{ t.comments_count }}</span>
+            <a href="/you/travels/{{ t.slug }}" style="margin-left:auto;color:#0086f6;text-decoration:none;font-weight:700;">阅读全文 ›</a>
+          </div>
+        </div>
+      </article>
+      {% else %}
+      <div style="text-align:center;padding:36px 12px;color:#64748b;">
+        <p style="margin:0 0 12px;">当前筛选条件下暂无游记</p>
+        <a href="/you/travels" style="color:#0086f6;font-weight:700;">重置筛选查看全部游记</a>
+      </div>
+      {% endfor %}
+
+      {% if total_pages > 1 %}
+      <div class="pager">
+        {% for p in range(1, total_pages + 1) %}
+        <a class="{% if p == page %}is-active{% endif %}" href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season|urlencode }}&who={{ who|urlencode }}&style={{ style|urlencode }}&q={{ q|urlencode }}&page={{ p }}">{{ p }}</a>
+        {% endfor %}
+        <form method="get" action="/you/travels" style="display:inline-flex;align-items:center;gap:6px;margin-left:8px;font-size:13px;">
+          <input type="hidden" name="sort" value="{{ sort }}">
+          <input type="hidden" name="days" value="{{ days }}">
+          <input type="hidden" name="season" value="{{ season }}">
+          <input type="hidden" name="who" value="{{ who }}">
+          <input type="hidden" name="style" value="{{ style }}">
+          <input type="hidden" name="q" value="{{ q }}">
+          <span>到</span>
+          <input type="number" name="page" min="1" max="{{ total_pages }}" value="{{ page }}" style="width:52px;padding:5px 6px;border:1px solid #cbd5e1;border-radius:4px;">
+          <span>页</span>
+          <button type="submit" style="padding:5px 10px;border:1px solid #0086f6;background:#0086f6;color:#fff;border-radius:4px;cursor:pointer;">跳转</button>
+        </form>
+      </div>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>

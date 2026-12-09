@@ -1,103 +1,1116 @@
-"""Serve compiled v4 1:1 official Ctrip Web pages + local SQLite quick-action persistence."""
+"""Live SQLite-backed Ctrip Web community (/you/asks, /you/travels), personal center subpages,
+and vertical pages (/vacations/grouptravel, /flights/actualtime/search, /hotels/jiudian, /gifts/enterprise).
+"""
 
 from __future__ import annotations
 
+import csv
 import datetime
-import json
+import io
+import sqlite3
 from pathlib import Path
-from flask import Response, jsonify, render_template, request
+from urllib.parse import quote
+
+from flask import Response, abort, jsonify, redirect, render_template, request
+
+from account import get_session_state
 
 BASE = Path(__file__).resolve().parent
-V4_TPL_DIR = BASE / "templates" / "v4"
-ROUTE_MAP_PATH = BASE / "route_map.json"
+TODAY_STR = "2026-11-04"
 
-# Existing GET routes upgraded in-place to 1:1 official v4 DOM (preserving all existing POST/API routes!)
-V4_GET_OVERRIDES: dict[str, str] = {
-    "/my/home": "my_home.html",
-    "/my/favorites": "my_favorites.html",
-    "/my/passengers": "my_passengers.html",
-    "/my/profile": "my_profile.html",
-    "/my/messages": "my_messages.html",
-    "/gifts": "gifts.html",
-    "/corporate": "corporate.html",
-}
+SEED_ASKS: list[tuple[str, str, str, str, str, int, int, str]] = [
+    (
+        "上海迪士尼早享卡到底值不值得买？7点半入园怎么规划项目最顺路？",
+        "计划下周末带家人去上海迪士尼玩一天，想刷疯狂动物城、创极速光轮和飞跃地平线，早享卡一般提前多久买比较稳妥？",
+        "上海",
+        "迪士尼攻略",
+        "旅途星辰",
+        1842,
+        64,
+        "2026-11-02",
+    ),
+    (
+        "西安兵马俑和华清宫安排在一天来得及吗？地铁还是大巴方便？",
+        "第一次去西安玩4天，住在钟楼附近。听说兵马俑讲解很关键，上午去兵马俑下午去华清宫看《长恨歌》会不会太赶？",
+        "西安",
+        "人文历史",
+        "长安行者",
+        1520,
+        49,
+        "2026-11-01",
+    ),
+    (
+        "厦门鼓浪屿船票需要提前几天买？从邮轮中心厦鼓码头上岛最省心吗？",
+        "打算11月中旬去厦门3天2晚，想问下鼓浪屿船票在哪个码头坐最好，岛上推荐住一晚还是当天往返？",
+        "厦门",
+        "海岛度假",
+        "南风吹海",
+        1290,
+        42,
+        "2026-10-30",
+    ),
+    (
+        "北京故宫珍宝馆和钟表馆怎么走最省脚力？午门进神武门出要几小时？",
+        "带父母去北京游玩，老人走不了太远，求一份轻松不走回头路的故宫半日游路线，最好能顺便逛下景山公园看全景。",
+        "北京",
+        "亲子长辈",
+        "京城漫步",
+        1185,
+        38,
+        "2026-10-29",
+    ),
+    (
+        "三亚亚龙湾、海棠湾、大东海三个湾区选酒店怎么避坑？",
+        "冬季去三亚避寒5天，预算每晚1000左右，想看玻璃海又希望出门吃饭方便一点，哪个湾区性价比最高？",
+        "三亚",
+        "酒店避坑",
+        "椰风海韵",
+        1040,
+        35,
+        "2026-10-28",
+    ),
+    (
+        "成都大熊猫繁育研究基地上午几点去能看到花花？南门进还是西门进？",
+        "周五早上从春熙路出发，想尽量少排队看到大熊猫吃竹子和活动，求实测入园时间和观光车建议。",
+        "成都",
+        "美食打卡",
+        "蓉城食客",
+        960,
+        29,
+        "2026-10-27",
+    ),
+    (
+        "杭州西湖秋冬季怎么安排一日游？灵隐寺和法喜寺要预约吗？",
+        "准备周末从上海坐高铁去杭州玩两天，想打卡断桥残雪、雷峰塔和灵隐寺，顺便推荐两家不踩雷的杭帮菜馆。",
+        "杭州",
+        "周末短途",
+        "西子湖畔",
+        875,
+        24,
+        "2026-10-26",
+    ),
+    (
+        "重庆解放碑到洪崖洞、李子坝轻轨穿楼怎么串起来不绕路？",
+        "都说重庆导航容易迷路，住解放碑还是南滨路更方便？晚上拍洪崖洞夜景最佳机位在哪里？",
+        "重庆",
+        "山城攻略",
+        "雾都旅人",
+        790,
+        21,
+        "2026-10-25",
+    ),
+    (
+        "上海外滩看夜景几点亮灯？陆家嘴三件套和浦江游船怎么选？",
+        "晚上7点左右到外滩，想带朋友拍好看的陆家嘴天际线，坐2元轮渡和商业游船体验差别大吗？",
+        "上海",
+        "夜景摄影",
+        "魔都光影",
+        680,
+        18,
+        "2026-10-24",
+    ),
+    (
+        "11月底去西安看银杏，古观音禅寺需要提前多久预约？",
+        "听说终南山古观音禅寺的千年银杏特别壮观，想问下最近预约难不难，大雁塔周边有没有顺路的秋景推荐？",
+        "西安",
+        "赏秋攻略",
+        "秦风秋韵",
+        410,
+        9,
+        "2026-11-03",
+    ),
+]
 
-# Newly added 1:1 official v4 Web routes
-V4_NEW_ROUTES: dict[str, str] = {
-    "/my/address": "my_address.html",
-    "/my/invoice": "my_invoice.html",
-    "/my/coupons": "my_coupons.html",
-    "/my/points": "my_points.html",
-    "/my/wallet": "my_wallet.html",
-    "/my/wallet/cash": "my_wallet_cash.html",
-    "/my/wallet/safety": "my_wallet_safety.html",
-    "/gifts/enterprise": "gifts_enterprise.html",
-    "/you/travels": "you_travels.html",
-    "/you/asks": "you_asks.html",
-    "/you/members": "you_members.html",
-    "/flights/actualtime/search": "flights_actualtime_search.html",
-    "/hotels/jiudian": "hotels_jiudian.html",
-    "/passport/fast-order": "passport_fast-order.html",
-    "/vacations/grouptravel": "vacations_grouptravel.html",
-    "/vacations/travel/detail/p1029203760": "vacations_travel_detail_p1029203760.html",
-    "/vacations/travel/detail/p3566821": "vacations_travel_detail_p3566821.html",
-    "/vacations/travel/detail/p48966333": "vacations_travel_detail_p48966333.html",
-}
+SEED_ASK_ANSWERS: list[tuple[int, str, str, str]] = [
+    (
+        1,
+        "迪士尼十年老粉",
+        "非常值得买！建议提前7天在官方渠道抢早享卡，7:15到达安检口，7:30入园后先冲疯狂动物城热力追踪（基本5-10分钟排完），出来立刻去七个小矮人矿山车或创极速光轮，上午9点前就能刷完3个头部大项目，省下至少3小时排队时间。",
+        "2026-11-02",
+    ),
+    (
+        1,
+        "亲子旅行规划师",
+        "如果带小朋友，飞跃地平线身高要求102cm，早享卡进园先刷动物城再刷飞跃地平线最稳妥，中午去巴波萨烧烤吃猪肋排错峰休息。",
+        "2026-11-03",
+    ),
+    (
+        2,
+        "陕西持证导游林哥",
+        "完全来得及！地铁9号线坐到华清池站或秦陵西站，上午9点前进兵马俑（游览约3小时，按1号坑→3号坑→2号坑顺序走），下午2点逛华清宫，晚上19:30看第一场《长恨歌》，看完坐专线大巴45分钟回钟楼，节奏非常舒服。",
+        "2026-11-01",
+    ),
+    (
+        3,
+        "厦门本地土著",
+        "游客必须从【邮轮中心厦鼓码头】乘船去鼓浪屿三丘田码头（往返35元），建议至少提前3-5天购票。如果时间充裕，强烈推荐在岛上老洋房民宿住一晚，傍晚游客散去后整座小岛非常安静浪漫。",
+        "2026-10-31",
+    ),
+    (
+        4,
+        "故宫深度讲解员",
+        "带长辈走中轴线+东路珍宝馆最省力：午门入→太和殿→中和殿→保和殿→宁寿宫珍宝馆→御花园→神武门出，全程约3.5小时，出神武门过马路就能进景山公园，爬15分钟万春亭俯瞰整个故宫金顶。",
+        "2026-10-29",
+    ),
+    (
+        5,
+        "三亚选房达人",
+        "兼顾看海和吃饭便利首推亚龙湾（沙滩最细、海水最清、百花谷吃饭选择多）；想住新款奢华酒店+逛免税城选海棠湾（浪大不能下海）；预算紧凑选大东海或三亚湾。",
+        "2026-10-28",
+    ),
+    (
+        6,
+        "熊猫基地常客",
+        "一定要买上午票并7:30从南门入园！直奔6号别墅看花花（排队最友好），接着坐观光车上月亮产房和太阳产房，上午9:30前熊猫最活跃，中午以后基本都在睡觉。",
+        "2026-10-27",
+    ),
+    (
+        7,
+        "江南慢旅行",
+        "灵隐寺需提前买飞来峰门票（45元）再入寺购买香花券（30元），建议早上7:30到人最少。下午沿北山街骑行看西湖残荷，傍晚登雷峰塔看日落，晚餐可以去知味观或绿茶龙井总店。",
+        "2026-10-26",
+    ),
+    (
+        8,
+        "山城老司机",
+        "住解放碑最省心！路线按：李子坝轻轨穿楼→鹅岭二厂→长江索道→解放碑吃火锅→19:30千厮门大桥拍洪崖洞全景（不要去一楼挤，大桥和江北嘴大剧院机位最出片）。",
+        "2026-10-25",
+    ),
+]
+
+SEED_TRAVELS: list[tuple[str, str, str, str, str, str, str, str, str, str, str, int, int, str]] = [
+    (
+        "xiamen-summer-gulangyu",
+        "这个夏天，感受最美好的厦门 · 鼓浪屿与环岛路4日深度慢游",
+        "林小雨",
+        "厦门",
+        "mid",
+        "4天3晚",
+        "夏季",
+        "朋友",
+        "自由行",
+        "2026-08-12",
+        "/assets/guides/08f92926df932b1242649e5d.jpg",
+        28400,
+        926,
+        "从邮轮中心厦鼓码头登船，20分钟便抵达没有机动车的鼓浪屿。清晨沿着日光岩脚下的红砖老洋房慢行，午后在沙坡尾艺术西区喝一杯冰滴咖啡，傍晚骑单车吹着海风走过黄厝海滩与演武大桥观景台。\n\n【Day 1】抵达厦门 → 八市海鲜市场打卡五香条、沙茶面 → 中山路骑楼夜景。\n【Day 2】鼓浪屿全天：最美转角 → 菽庄花园 → 日光岩俯瞰琴岛全景 → 龙头路美食。\n【Day 3】南普陀寺 → 厦门大学芙蓉隧道 → 沙坡尾 → 环岛路椰风寨日落。\n【Day 4】植物园热带雨林雾森 → 钟鼓索道 → 返程。",
+    ),
+    (
+        "shanghai-disney-bund-3days",
+        "上海3日精华实测 · 迪士尼早享卡+外滩陆家嘴+武康路Citywalk全攻略",
+        "YoYo旅拍日记",
+        "上海",
+        "short",
+        "3天2晚",
+        "秋季",
+        "亲子",
+        "美食",
+        "2026-10-18",
+        "/assets/guides/0f92c96cfe407b96166fc6db.jpg",
+        35120,
+        1280,
+        "住在迪士尼旁连住两晚，第一天靠早享卡7点半丝滑入园，疯狂动物城、创极速光轮、飞跃地平线全刷完；第二天回到市区漫步梧桐掩映的武康路与安福路，傍晚坐2元东金线轮渡看外滩万国建筑群瞬间亮灯。\n\n【避坑建议】外滩最佳夜景亮灯时间为18:00-22:00；南京东路老字号沈大成青团、国际饭店蝴蝶酥建议上午10点前买减少排队。",
+    ),
+    (
+        "beijing-imperial-autumn-5days",
+        "金秋北京5日人文漫游 · 故宫红墙、颐和园落日与长城全记录",
+        "故宫摄影师阿杰",
+        "北京",
+        "mid",
+        "5天4晚",
+        "秋季",
+        "情侣",
+        "人文",
+        "2026-10-22",
+        "/assets/guides/1f061ffb8fd96774c2dd5d54.jpg",
+        24600,
+        845,
+        "十月下旬的北京是最美的季节：钓鱼台银杏大道满地金黄，故宫角楼倒映在护城河中，颐和园十七孔桥在夕阳下泛着温暖金光。\n\n【核心路线】Day 1 天安门广场+故宫+景山；Day 2 颐和园+圆明园；Day 3 慕田峪长城（人少景美缆车直达）；Day 4 天坛+前门大栅栏+什刹海胡同；Day 5 国家博物馆+国贸CBD夜景。",
+    ),
+    (
+        "xian-chang-an-4days",
+        "梦回长安4日深度游 · 兵马俑、大唐不夜城与碳水美食全清单",
+        "长安行者",
+        "西安",
+        "mid",
+        "4天3晚",
+        "春季",
+        "朋友",
+        "人文",
+        "2026-04-15",
+        "/assets/guides/21f0b3cefda946afba113e08.jpg",
+        19850,
+        712,
+        "穿过永宁门城墙，仿佛一步踏入盛唐画卷。在陕西历史博物馆细看何家村窖藏珍宝，骑单车绕明城墙一周看夕阳西下，夜晚在大唐不夜城看盛唐密盒与不倒翁演出。\n\n【地道美食】洒金桥肉丸胡辣汤、老米家羊肉泡馍、子午路张记肉夹馍、陕拾叁油泼辣子冰淇淋强烈推荐！",
+    ),
+    (
+        "sanya-winter-island-5days",
+        "冬季三亚5日暖阳度假 · 亚龙湾玻璃海与蜈支洲岛躺平攻略",
+        "椰风海韵",
+        "三亚",
+        "mid",
+        "5天4晚",
+        "冬季",
+        "情侣",
+        "摄影",
+        "2026-01-20",
+        "/assets/vacations/01618d0dfa34a812e164ae47.jpg",
+        22300,
+        689,
+        "当北方寒风凛冽时，北纬18度的三亚依然保持26℃的温暖海风。住在亚龙湾一线海景度假酒店，每天上午出海浮潜、下午在太阳湾最美公路旅拍、傍晚去第一市场现挑现加工海鲜与糟粕醋火锅。",
+    ),
+    (
+        "chengdu-panda-food-3days",
+        "成都3日慢生活 · 熊猫基地看花花+宽窄巷子+地道火锅串串吃遍指南",
+        "蓉城食客",
+        "成都",
+        "short",
+        "3天2晚",
+        "春季",
+        "独自",
+        "美食",
+        "2026-03-28",
+        "/assets/guides/40212ad170744c096a739e3a.jpg",
+        18700,
+        610,
+        "在人民公园鹤鸣茶社喝一碗盖碗茶，去熊猫基地早起打卡顶流花花，晚上钻进建设路与玉林路老巷子吃一顿牛油老火锅和甜水面，这才是成都最舒服的打开方式。",
+    ),
+    (
+        "hangzhou-westlake-weekend",
+        "杭州西湖2日诗意周末 · 灵隐祈福、龙井问茶与九溪烟树徒步",
+        "西子湖畔",
+        "杭州",
+        "short",
+        "2天1晚",
+        "秋季",
+        "朋友",
+        "摄影",
+        "2026-10-12",
+        "/assets/guides/41fcf1a856716483e1f46da2.jpg",
+        16400,
+        534,
+        "桂花飘香的杭州怎能错过！清晨乘手摇船深入西湖秘境浴鹄湾与乌龟潭，午后从龙井村徒步穿越九溪十八涧，满眼红枫与清泉，拍照完全不用滤镜。",
+    ),
+    (
+        "chongqing-cyber-8days",
+        "川渝8日全景大环线 · 重庆8D魔幻山城+武隆天坑+川西雪山自驾",
+        "雾都旅人",
+        "重庆",
+        "long",
+        "8天7晚",
+        "秋季",
+        "朋友",
+        "摄影",
+        "2026-09-25",
+        "/assets/vacations/073f6ad5ffe5aef7737ec97c.jpg",
+        14900,
+        498,
+        "8天串联重庆主城洪崖洞、武隆天生三桥与川西四姑娘山双桥沟，从赛博朋克立交夜景一路开进金秋彩林雪山，全程路况良好非常适合结伴自驾。",
+    ),
+]
 
 
-def _serve_v4_html(filename: str) -> Response:
-    path = V4_TPL_DIR / filename
-    if not path.is_file():
-        return Response("Not Found", status=404, mimetype="text/plain")
-    return Response(path.read_text(encoding="utf-8"), status=200, mimetype="text/html; charset=utf-8")
+def seed_v4_tables(conn: sqlite3.Connection) -> None:
+    """Create and seed deterministic SQLite tables for community, coupons, points, wallet, addresses, invoices."""
+    conn.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS you_asks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL,
+            city TEXT NOT NULL,
+            tag TEXT DEFAULT '',
+            author TEXT NOT NULL,
+            views INTEGER DEFAULT 120,
+            likes INTEGER DEFAULT 0,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS you_ask_answers (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ask_id INTEGER NOT NULL,
+            author TEXT NOT NULL,
+            content TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS you_travels (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            slug TEXT UNIQUE NOT NULL,
+            title TEXT NOT NULL,
+            author TEXT NOT NULL,
+            city TEXT NOT NULL,
+            days_bucket TEXT NOT NULL,
+            days_label TEXT NOT NULL,
+            season TEXT NOT NULL,
+            who TEXT NOT NULL,
+            style TEXT NOT NULL,
+            travel_date TEXT NOT NULL,
+            cover TEXT NOT NULL,
+            views INTEGER DEFAULT 1000,
+            likes INTEGER DEFAULT 0,
+            body TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS you_travel_comments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            travel_slug TEXT NOT NULL,
+            author TEXT NOT NULL,
+            content TEXT NOT NULL,
+            created_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS user_coupons (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            code TEXT NOT NULL,
+            title TEXT NOT NULL,
+            amount INTEGER NOT NULL,
+            min_spend INTEGER NOT NULL,
+            scope TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'unused',
+            expires_at TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS user_points_ledger (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            created_at TEXT NOT NULL,
+            order_ref TEXT NOT NULL,
+            summary TEXT NOT NULL,
+            delta INTEGER NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS user_addresses (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            recipient TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            city TEXT NOT NULL,
+            detail TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS user_invoices (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            kind TEXT NOT NULL,
+            title TEXT NOT NULL,
+            tax_no TEXT DEFAULT ''
+        );
+        CREATE TABLE IF NOT EXISTS user_wallet_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            cashback_balance REAL NOT NULL DEFAULT 68.5,
+            safety_nopwd INTEGER NOT NULL DEFAULT 1
+        );
+        """
+    )
+    if conn.execute("SELECT COUNT(*) FROM you_asks").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO you_asks(title, content, city, tag, author, views, likes, created_at) VALUES(?,?,?,?,?,?,?,?)",
+            SEED_ASKS,
+        )
+    if conn.execute("SELECT COUNT(*) FROM you_ask_answers").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO you_ask_answers(ask_id, author, content, created_at) VALUES(?,?,?,?)",
+            SEED_ASK_ANSWERS,
+        )
+    if conn.execute("SELECT COUNT(*) FROM you_travels").fetchone()[0] == 0:
+        conn.executemany(
+            """INSERT INTO you_travels(slug, title, author, city, days_bucket, days_label, season, who, style, travel_date, cover, views, likes, body)
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            SEED_TRAVELS,
+        )
+    if conn.execute("SELECT COUNT(*) FROM you_travel_comments").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO you_travel_comments(travel_slug, author, content, created_at) VALUES(?,?,?,?)",
+            [
+                ("xiamen-summer-gulangyu", "鼓浪屿常客", "路线安排很舒服！沙坡尾日落那段太出片了，收藏准备下月照着走。", "2026-10-20"),
+                ("shanghai-disney-bund-3days", "魔都宝妈", "早享卡亲测管用，7点半冲动物城真的不用排队！", "2026-10-25"),
+                ("beijing-imperial-autumn-5days", "秋日漫步", "慕田峪长城真的比八达岭人少太多，感谢避坑建议。", "2026-10-28"),
+            ],
+        )
+    if conn.execute("SELECT COUNT(*) FROM user_coupons").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO user_coupons(code, title, amount, min_spend, scope, status, expires_at) VALUES(?,?,?,?,?,?,?)",
+            [
+                ("HOTEL30", "精选酒店满减券", 30, 300, "酒店", "unused", "2026-12-31"),
+                ("FLIGHT25", "国内机票立减券", 25, 400, "机票", "unused", "2026-12-15"),
+                ("VAC80", "跟团游/私家团专属立减", 80, 1200, "度假", "unused", "2026-12-31"),
+                ("HOTEL50", "高星酒店周末礼遇券", 50, 600, "酒店", "unused", "2026-11-30"),
+                ("TICKET15", "景区门票通用立减券", 15, 100, "度假", "unused", "2026-12-20"),
+                ("USED20", "秋游酒店立减券", 20, 200, "酒店", "used", "2026-10-31"),
+                ("EXP10", "暑期出游专享券", 10, 100, "机票", "expired", "2026-09-30"),
+            ],
+        )
+    if conn.execute("SELECT COUNT(*) FROM user_points_ledger").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO user_points_ledger(created_at, order_ref, summary, delta) VALUES(?,?,?,?)",
+            [
+                ("2026-11-04", "SIGNIN-20261104", "每日签到积分奖励", 20),
+                ("2026-11-02", "CT202611020188", "上海外滩精选酒店离店返积分（黄金1.5倍）", 680),
+                ("2026-10-28", "CT202610280412", "京沪高铁二等座出票积分奖励", 240),
+                ("2026-10-21", "CT202610210095", "北京国贸大酒店预订积分抵扣", -500),
+                ("2026-10-15", "CT202610150721", "上海-北京直飞机票成行返积分", 860),
+                ("2026-10-08", "CT202610080314", "苏州+乌镇+杭州3日跟团游返积分", 1380),
+                ("2026-09-26", "CT202609260502", "黄金贵宾季度活跃里程加赠", 1000),
+            ],
+        )
+    if conn.execute("SELECT COUNT(*) FROM user_addresses").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO user_addresses(recipient, phone, city, detail) VALUES(?,?,?,?)",
+            [
+                ("林小雨", "138****8026", "上海市 浦东新区", "陆家嘴环路1288号18楼"),
+                ("张明远", "139****5108", "北京市 朝阳区", "建国门外大街甲6号中环世贸中心"),
+            ],
+        )
+    if conn.execute("SELECT COUNT(*) FROM user_invoices").fetchone()[0] == 0:
+        conn.executemany(
+            "INSERT INTO user_invoices(kind, title, tax_no) VALUES(?,?,?)",
+            [
+                ("企业", "上海星辰智行科技有限公司", "91310115MA1K48920X"),
+                ("个人", "林小雨（个人报销）", ""),
+            ],
+        )
+    if conn.execute("SELECT COUNT(*) FROM user_wallet_state").fetchone()[0] == 0:
+        conn.execute("INSERT INTO user_wallet_state(id, cashback_balance, safety_nopwd) VALUES(1, 68.5, 1)")
+    conn.commit()
 
 
 def install(app, connect):
-    @app.before_request
-    def _v4_override_existing_get():
-        if request.method != "GET" or request.args.get("legacy") == "1":
-            return None
-        fname = V4_GET_OVERRIDES.get(request.path)
-        if fname and (V4_TPL_DIR / fname).is_file():
-            return _serve_v4_html(fname)
-        return None
+    # Ensure runtime DB has the tables (seed.db is seeded identically via seed_v4_tables)
+    conn0 = connect()
+    try:
+        seed_v4_tables(conn0)
+    finally:
+        conn0.close()
 
-    for idx, (route_path, filename) in enumerate(V4_NEW_ROUTES.items(), 1):
-        def _make_view(fname: str):
-            def _view():
-                return _serve_v4_html(fname)
-            return _view
+    # ------------------------------------------------------------------
+    # 1. 携程旅游问答 (/you/asks & /you/asks/<id>)
+    # ------------------------------------------------------------------
+    @app.get("/you/asks")
+    def you_asks_list():
+        active_tab = (request.args.get("tab") or "hot").strip()
+        if active_tab not in ("hot", "latest", "unanswered"):
+            active_tab = "hot"
+        active_city = (request.args.get("city") or "").strip()
+        q = (request.args.get("q") or "").strip()
+        page = max(1, int(request.args.get("page") or 1))
+        per_page = 6
 
-        app.add_url_rule(
-            route_path,
-            endpoint=f"v4_page_{idx}",
-            view_func=_make_view(filename),
-            methods=["GET"],
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            total_all = conn.execute("SELECT COUNT(*) FROM you_asks").fetchone()[0]
+            rows = [dict(r) for r in conn.execute("SELECT * FROM you_asks").fetchall()]
+            ans_rows = [dict(r) for r in conn.execute("SELECT * FROM you_ask_answers ORDER BY id ASC").fetchall()]
+            hot_guides = [dict(r) for r in conn.execute("SELECT slug, city, hero_image, suggested_days, score FROM travel_guides LIMIT 5").fetchall()]
+        finally:
+            conn.close()
+
+        ans_by_ask: dict[int, list[dict]] = {}
+        for a in ans_rows:
+            ans_by_ask.setdefault(int(a["ask_id"]), []).append(a)
+
+        enriched = []
+        for r in rows:
+            alist = ans_by_ask.get(int(r["id"]), [])
+            r["answers_count"] = len(alist)
+            r["top_answer"] = alist[0]["content"] if alist else ""
+            r["top_answer_author"] = alist[0]["author"] if alist else ""
+            enriched.append(r)
+
+        filtered = []
+        for r in enriched:
+            if active_city and r["city"] != active_city:
+                continue
+            if active_tab == "unanswered" and r["answers_count"] > 0:
+                continue
+            if q and (q.lower() not in (r["title"] + " " + r["content"] + " " + r["city"] + " " + r["tag"]).lower()):
+                continue
+            filtered.append(r)
+
+        if active_tab == "latest":
+            filtered.sort(key=lambda x: (x["created_at"], x["id"]), reverse=True)
+        elif active_tab == "unanswered":
+            filtered.sort(key=lambda x: x["id"], reverse=True)
+        else:
+            filtered.sort(key=lambda x: (x["likes"], x["views"]), reverse=True)
+
+        total_pages = max(1, (len(filtered) + per_page - 1) // per_page)
+        page = min(page, total_pages)
+        page_items = filtered[(page - 1) * per_page : page * per_page]
+
+        return render_template(
+            "you_asks.html",
+            session_state=get_session_state(connect),
+            asks=page_items,
+            total_all=total_all,
+            active_tab=active_tab,
+            active_city=active_city,
+            q=q,
+            page=page,
+            total_pages=total_pages,
+            cities=["上海", "北京", "厦门", "西安", "三亚", "成都", "杭州", "重庆"],
+            hot_guides=hot_guides,
+            show_ask_form=(request.args.get("ask") == "1"),
+            flash_msg=request.args.get("msg", ""),
         )
 
+    @app.get("/asks/<path:dest_slug>")
+    def legacy_asks_city_redirect(dest_slug: str):
+        low = dest_slug.lower()
+        city_map = {"shanghai": "上海", "beijing": "北京", "xiamen": "厦门", "xi'an": "西安", "xian": "西安", "sanya": "三亚", "chengdu": "成都", "hangzhou": "杭州", "chongqing": "重庆"}
+        for k, v in city_map.items():
+            if k in low:
+                return redirect(f"/you/asks?city={quote(v)}")
+        return redirect("/you/asks")
+
+    @app.post("/you/asks/create")
+    def you_asks_create():
+        title = (request.form.get("title") or "").strip()
+        content = (request.form.get("content") or "").strip()
+        city = (request.form.get("city") or "上海").strip()
+        tag = (request.form.get("tag") or "自由行").strip()
+        if len(title) < 4:
+            return redirect("/you/asks?ask=1&msg=" + quote("问题标题请至少输入4个字"))
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            cur = conn.execute(
+                "INSERT INTO you_asks(title, content, city, tag, author, views, likes, created_at) VALUES(?,?,?,?,?,?,?,?)",
+                (title, content or title, city, tag, "尊敬的黄金贵宾", 1, 1, TODAY_STR),
+            )
+            new_id = cur.lastrowid
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect(f"/you/asks/{new_id}?msg=" + quote("提问发布成功！"))
+
+    @app.get("/you/asks/<int:ask_id>")
+    def you_ask_detail(ask_id: int):
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            row = conn.execute("SELECT * FROM you_asks WHERE id = ?", (ask_id,)).fetchone()
+            if not row:
+                abort(404)
+            ask = dict(row)
+            answers = [dict(r) for r in conn.execute("SELECT * FROM you_ask_answers WHERE ask_id = ? ORDER BY id ASC", (ask_id,)).fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            "you_ask_detail.html",
+            session_state=get_session_state(connect),
+            ask=ask,
+            answers=answers,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.post("/you/asks/<int:ask_id>/like")
+    def you_ask_like(ask_id: int):
+        conn = connect()
+        try:
+            conn.execute("UPDATE you_asks SET likes = likes + 1 WHERE id = ?", (ask_id,))
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect(f"/you/asks/{ask_id}?msg=" + quote("已赞同该问题"))
+
+    @app.post("/you/asks/<int:ask_id>/answer")
+    def you_ask_answer(ask_id: int):
+        content = (request.form.get("content") or "").strip()
+        if not content:
+            return redirect(f"/you/asks/{ask_id}")
+        conn = connect()
+        try:
+            conn.execute(
+                "INSERT INTO you_ask_answers(ask_id, author, content, created_at) VALUES(?,?,?,?)",
+                (ask_id, "尊敬的黄金贵宾", content, TODAY_STR),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect(f"/you/asks/{ask_id}?msg=" + quote("回答提交成功！"))
+
+    # ------------------------------------------------------------------
+    # 2. 携程游记攻略 (/you/travels & /you/travels/<slug>)
+    # ------------------------------------------------------------------
+    @app.get("/you/travels")
+    def you_travels_list():
+        sort = (request.args.get("sort") or "hot").strip()
+        days = (request.args.get("days") or "").strip()
+        season = (request.args.get("season") or "").strip()
+        who = (request.args.get("who") or "").strip()
+        style = (request.args.get("style") or "").strip()
+        q = (request.args.get("q") or "").strip()
+        page = max(1, int(request.args.get("page") or 1))
+        per_page = 4
+
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            rows = [dict(r) for r in conn.execute("SELECT * FROM you_travels").fetchall()]
+            cmts = conn.execute("SELECT travel_slug, COUNT(*) cnt FROM you_travel_comments GROUP BY travel_slug").fetchall()
+        finally:
+            conn.close()
+
+        cmt_map = {r["travel_slug"]: int(r["cnt"]) for r in cmts}
+        filtered = []
+        for r in rows:
+            r["comments_count"] = cmt_map.get(r["slug"], 0)
+            r["summary"] = r["body"].split("\n", 1)[0][:130]
+            if days and r["days_bucket"] != days:
+                continue
+            if season and r["season"] != season:
+                continue
+            if who and r["who"] != who:
+                continue
+            if style and r["style"] != style:
+                continue
+            if q and (q.lower() not in (r["title"] + " " + r["city"] + " " + r["body"] + " " + r["style"]).lower()):
+                continue
+            filtered.append(r)
+
+        if sort == "latest":
+            filtered.sort(key=lambda x: x["travel_date"], reverse=True)
+        else:
+            filtered.sort(key=lambda x: (x["likes"], x["views"]), reverse=True)
+
+        total_pages = max(1, (len(filtered) + per_page - 1) // per_page)
+        page = min(page, total_pages)
+        page_items = filtered[(page - 1) * per_page : page * per_page]
+
+        return render_template(
+            "you_travels.html",
+            session_state=get_session_state(connect),
+            travels=page_items,
+            total_count=len(filtered),
+            sort=sort,
+            days=days,
+            season=season,
+            who=who,
+            style=style,
+            q=q,
+            page=page,
+            total_pages=total_pages,
+        )
+
+    @app.get("/you/travels/<slug>")
+    def you_travel_detail(slug: str):
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            row = conn.execute("SELECT * FROM you_travels WHERE slug = ?", (slug,)).fetchone()
+            if not row:
+                abort(404)
+            travel = dict(row)
+            comments = [dict(r) for r in conn.execute("SELECT * FROM you_travel_comments WHERE travel_slug = ? ORDER BY id DESC", (slug,)).fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            "you_travel_detail.html",
+            session_state=get_session_state(connect),
+            travel=travel,
+            comments=comments,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.post("/you/travels/<slug>/like")
+    def you_travel_like(slug: str):
+        conn = connect()
+        try:
+            conn.execute("UPDATE you_travels SET likes = likes + 1 WHERE slug = ?", (slug,))
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect(f"/you/travels/{slug}?msg=" + quote("感谢点赞！"))
+
+    @app.post("/you/travels/<slug>/comment")
+    def you_travel_comment(slug: str):
+        content = (request.form.get("content") or "").strip()
+        if not content:
+            return redirect(f"/you/travels/{slug}")
+        conn = connect()
+        try:
+            conn.execute(
+                "INSERT INTO you_travel_comments(travel_slug, author, content, created_at) VALUES(?,?,?,?)",
+                (slug, "尊敬的黄金贵宾", content, TODAY_STR),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect(f"/you/travels/{slug}?msg=" + quote("评论已发布！"))
+
+    # ------------------------------------------------------------------
+    # 3. 个人中心子页 (/my/coupons, /my/points, /my/wallet*, /my/address, /my/invoice)
+    # ------------------------------------------------------------------
+    @app.get("/my/coupons")
+    def my_coupons():
+        status = (request.args.get("status") or "unused").strip()
+        scope = (request.args.get("scope") or "all").strip()
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            rows = [dict(r) for r in conn.execute("SELECT * FROM user_coupons ORDER BY id DESC").fetchall()]
+        finally:
+            conn.close()
+        filtered = [
+            c
+            for c in rows
+            if (status == "all" or c["status"] == status) and (scope == "all" or c["scope"] == scope)
+        ]
+        return render_template(
+            "account_subpage.html",
+            session_state=get_session_state(connect),
+            active_section="coupons",
+            page_title="优惠券 - 我的携程",
+            coupons=filtered,
+            status=status,
+            scope=scope,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.post("/my/coupons/redeem")
+    def my_coupons_redeem():
+        code = (request.form.get("code") or "").strip().upper() or "CTRIP50"
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            conn.execute(
+                "INSERT INTO user_coupons(code, title, amount, min_spend, scope, status, expires_at) VALUES(?,?,?,?,?,?,?)",
+                (code, f"券码兑换立减券（{code}）", 50, 399, "酒店", "unused", "2026-12-31"),
+            )
+            conn.execute("UPDATE user_profile SET coupons_count = coupons_count + 1 WHERE id = 1")
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect("/my/coupons?msg=" + quote(f"券码 {code} 兑换成功！已到账 ¥50 酒店立减券"))
+
+    @app.get("/my/points")
+    def my_points():
+        kind = (request.args.get("kind") or "all").strip()
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            prof = conn.execute("SELECT points FROM user_profile WHERE id = 1").fetchone()
+            points_total = int(prof["points"]) if prof else 3680
+            rows = [dict(r) for r in conn.execute("SELECT * FROM user_points_ledger ORDER BY id ASC").fetchall()]
+        finally:
+            conn.close()
+        if kind == "earn":
+            rows = [r for r in rows if r["delta"] >= 0]
+        elif kind == "spend":
+            rows = [r for r in rows if r["delta"] < 0]
+        return render_template(
+            "account_subpage.html",
+            session_state=get_session_state(connect),
+            active_section="points",
+            page_title="我的积分 - 我的携程",
+            points_total=points_total,
+            ledger=rows,
+            kind=kind,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.get("/my/points/export")
+    def my_points_export():
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            rows = [dict(r) for r in conn.execute("SELECT created_at, order_ref, summary, delta FROM user_points_ledger ORDER BY id ASC").fetchall()]
+        finally:
+            conn.close()
+        buf = io.StringIO()
+        writer = csv.writer(buf)
+        writer.writerow(["日期", "订单号", "说明", "积分变动"])
+        for r in rows:
+            writer.writerow([r["created_at"], r["order_ref"], r["summary"], r["delta"]])
+        return Response(
+            buf.getvalue(),
+            mimetype="text/csv; charset=utf-8",
+            headers={"Content-Disposition": "attachment; filename=ctrip_points_ledger.csv"},
+        )
+
+    @app.get("/my/wallet")
+    @app.get("/my/wallet/cash")
+    @app.get("/my/wallet/safety")
+    def my_wallet_views():
+        section = (
+            "wallet_cash"
+            if request.path.endswith("/cash")
+            else ("wallet_safety" if request.path.endswith("/safety") else "wallet")
+        )
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            prof = conn.execute("SELECT wallet_balance FROM user_profile WHERE id = 1").fetchone()
+            ws = conn.execute("SELECT cashback_balance, safety_nopwd FROM user_wallet_state WHERE id = 1").fetchone()
+        finally:
+            conn.close()
+        return render_template(
+            "account_subpage.html",
+            session_state=get_session_state(connect),
+            active_section=section,
+            page_title="我的钱包 - 我的携程",
+            wallet_balance=float(prof["wallet_balance"]) if prof else 260.0,
+            cashback_balance=float(ws["cashback_balance"]) if ws else 68.5,
+            safety_nopwd=bool(ws["safety_nopwd"]) if ws else True,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.post("/my/wallet/topup")
+    def my_wallet_topup():
+        amount = max(10.0, min(10000.0, float(request.form.get("amount") or 500)))
+        conn = connect()
+        try:
+            conn.execute("UPDATE user_profile SET wallet_balance = wallet_balance + ? WHERE id = 1", (amount,))
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect("/my/wallet?msg=" + quote(f"已成功充值 ¥{amount:.2f} 到携程钱包"))
+
+    @app.post("/my/wallet/cash/transfer")
+    def my_wallet_cash_transfer():
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            ws = conn.execute("SELECT cashback_balance FROM user_wallet_state WHERE id = 1").fetchone()
+            amt = float(ws["cashback_balance"]) if ws else 0.0
+            if amt > 0:
+                conn.execute("UPDATE user_profile SET wallet_balance = wallet_balance + ? WHERE id = 1", (amt,))
+                conn.execute("UPDATE user_wallet_state SET cashback_balance = 0 WHERE id = 1")
+                conn.commit()
+                msg = f"已将 ¥{amt:.2f} 返现转入钱包余额"
+            else:
+                msg = "当前暂无可转入返现余额"
+        finally:
+            conn.close()
+        return redirect("/my/wallet/cash?msg=" + quote(msg))
+
+    @app.post("/my/wallet/safety/toggle")
+    def my_wallet_safety_toggle():
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            conn.execute("UPDATE user_wallet_state SET safety_nopwd = CASE WHEN safety_nopwd = 1 THEN 0 ELSE 1 END WHERE id = 1")
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect("/my/wallet/safety?msg=" + quote("已更新小额免密支付安全设置"))
+
+    @app.route("/my/address", methods=["GET", "POST"])
+    def my_address():
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            if request.method == "POST":
+                conn.execute(
+                    "INSERT INTO user_addresses(recipient, phone, city, detail) VALUES(?,?,?,?)",
+                    (
+                        (request.form.get("recipient") or "").strip(),
+                        (request.form.get("phone") or "").strip(),
+                        (request.form.get("city") or "").strip(),
+                        (request.form.get("detail") or "").strip(),
+                    ),
+                )
+                conn.commit()
+                return redirect("/my/address?msg=" + quote("已保存新收货地址"))
+            rows = [dict(r) for r in conn.execute("SELECT * FROM user_addresses ORDER BY id DESC").fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            "account_subpage.html",
+            session_state=get_session_state(connect),
+            active_section="address",
+            page_title="常用地址 - 我的携程",
+            addresses=rows,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.post("/my/address/<int:addr_id>/delete")
+    def my_address_delete(addr_id: int):
+        conn = connect()
+        try:
+            conn.execute("DELETE FROM user_addresses WHERE id = ?", (addr_id,))
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect("/my/address?msg=" + quote("已删除常用地址"))
+
+    @app.route("/my/invoice", methods=["GET", "POST"])
+    def my_invoice():
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            if request.method == "POST":
+                conn.execute(
+                    "INSERT INTO user_invoices(kind, title, tax_no) VALUES(?,?,?)",
+                    (
+                        (request.form.get("kind") or "企业").strip(),
+                        (request.form.get("title") or "").strip(),
+                        (request.form.get("tax_no") or "").strip(),
+                    ),
+                )
+                conn.commit()
+                return redirect("/my/invoice?msg=" + quote("已保存发票抬头"))
+            rows = [dict(r) for r in conn.execute("SELECT * FROM user_invoices ORDER BY id DESC").fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            "account_subpage.html",
+            session_state=get_session_state(connect),
+            active_section="invoice",
+            page_title="发票抬头与报销凭证 - 我的携程",
+            invoices=rows,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.post("/my/invoice/<int:inv_id>/delete")
+    def my_invoice_delete(inv_id: int):
+        conn = connect()
+        try:
+            conn.execute("DELETE FROM user_invoices WHERE id = ?", (inv_id,))
+            conn.commit()
+        finally:
+            conn.close()
+        return redirect("/my/invoice?msg=" + quote("已删除发票抬头"))
+
+    # ------------------------------------------------------------------
+    # 4. 垂直业务页 (/vacations/grouptravel, /flights/actualtime/search, /hotels/jiudian, /gifts/enterprise, /passport/fast-order, /you/members, /you/dianping)
+    # ------------------------------------------------------------------
+    @app.get("/vacations/grouptravel")
+    def v4_vacations_grouptravel():
+        city = (request.args.get("city") or "").strip()
+        q = (request.args.get("q") or "").strip()
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM vacation_packages ORDER BY is_featured DESC, sales DESC").fetchall()]
+        finally:
+            conn.close()
+        filtered = []
+        for r in rows:
+            blob = f"{r.get('title','')} {r.get('destination','')} {r.get('destinations_search','')}"
+            if city and city not in blob:
+                continue
+            if q and q.lower() not in blob.lower():
+                continue
+            filtered.append(r)
+        return render_template(
+            "v4_vertical.html",
+            mode="grouptravel",
+            page_title="携程跟团游 - 品质小团",
+            session_state=get_session_state(connect),
+            packages=filtered[:12],
+            cities=["上海", "杭州", "北京", "三亚", "成都", "西安", "厦门"],
+            city=city,
+            q=q,
+        )
+
+    @app.get("/vacations/travel/detail/<pkg_ref>")
+    def v4_vacations_travel_detail(pkg_ref: str):
+        return redirect("/vacations/detail/p3541461")
+
+    @app.get("/flights/actualtime/search")
+    def v4_flight_status():
+        q = (request.args.get("q") or "").strip()
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM flights ORDER BY id ASC LIMIT 30").fetchall()]
+        finally:
+            conn.close()
+        if q:
+            rows = [
+                f
+                for f in rows
+                if q.lower() in f"{f['service']} {f['carrier']} {f['origin']} {f['destination']} {f['origin_airport']} {f['destination_airport']}".lower()
+            ]
+        return render_template(
+            "v4_vertical.html",
+            mode="flight_status",
+            page_title="航班动态实时查询 - 携程机票",
+            session_state=get_session_state(connect),
+            flights=rows[:15],
+            q=q,
+        )
+
+    @app.get("/hotels/jiudian")
+    def v4_hotels_dir():
+        city = (request.args.get("city") or "").strip()
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM hotels ORDER BY score DESC, id ASC").fetchall()]
+        finally:
+            conn.close()
+        cities = sorted({r["city"] for r in rows})
+        if city:
+            rows = [r for r in rows if r["city"] == city]
+        return render_template(
+            "v4_vertical.html",
+            mode="hotels_dir",
+            page_title="携程国内城市酒店推荐",
+            session_state=get_session_state(connect),
+            hotels=rows[:12],
+            cities=cities,
+            city=city,
+        )
+
+    @app.route("/gifts/enterprise", methods=["GET", "POST"])
+    def v4_gifts_enterprise():
+        if request.method == "POST":
+            company = (request.form.get("company") or "").strip()
+            contact = (request.form.get("contact") or "").strip()
+            phone = (request.form.get("phone") or "").strip()
+            budget = (request.form.get("budget") or "50000").strip()
+            conn = connect()
+            try:
+                conn.execute(
+                    """INSERT INTO notifications(category, title, content, created_at, is_read, deleted)
+                       VALUES('account', ?, ?, ?, 0, 0)""",
+                    (
+                        f"企业礼品卡采购意向已受理：{company}",
+                        f"联系人 {contact}（{phone}），预计采购金额 ¥{budget}，专属客户经理将在30分钟内联系您。",
+                        f"{TODAY_STR} 09:30",
+                    ),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+            return redirect("/gifts/enterprise?msg=" + quote(f"已提交 {company} 的企业采购需求，顾问将尽快联系您！"))
+        return render_template(
+            "v4_vertical.html",
+            mode="gifts_enterprise",
+            page_title="携程礼品卡 - 企业采购",
+            session_state=get_session_state(connect),
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.get("/passport/fast-order")
+    def v4_passport_fast_order():
+        q = (request.args.get("q") or "").strip()
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM orders ORDER BY id DESC LIMIT 12").fetchall()]
+        finally:
+            conn.close()
+        if q:
+            rows = [o for o in rows if q.lower() in f"{o.get('id','')} {o.get('title','')} {o.get('passenger','')} {o.get('origin','')} {o.get('destination','')}".lower()]
+        return render_template(
+            "v4_vertical.html",
+            mode="passport_fast_order",
+            page_title="手机快速查单 - 携程旅行网",
+            session_state=get_session_state(connect),
+            orders=rows,
+            q=q,
+        )
+
+    @app.get("/you/members")
     @app.get("/you/dianping")
-    def v4_you_dianping():
-        # Reuse existing SQLite-backed community view for /you/dianping (source was SPA shell)
-        if (V4_TPL_DIR / "you_travels.html").is_file():
-            return _serve_v4_html("you_travels.html")
-        return render_template("pc_community.html")
+    def v4_you_members_dianping():
+        mode = "dianping" if request.path.endswith("/dianping") else "members"
+        conn = connect()
+        try:
+            seed_v4_tables(conn)
+            travels = [dict(r) for r in conn.execute("SELECT * FROM you_travels ORDER BY likes DESC").fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            "v4_vertical.html",
+            mode=mode,
+            page_title=("携程旅行真实点评精选" if mode == "dianping" else "携程攻略社区达人榜"),
+            session_state=get_session_state(connect),
+            travels=travels,
+        )
 
     @app.post("/api/v4/quick-action")
     def api_v4_quick_action():
         payload = request.get_json(silent=True) or {}
-        route = str(payload.get("route") or "/")[:80]
-        label = str(payload.get("label") or "操作")[:60]
-        now_str = datetime.datetime(2026, 11, 4, 9, 0).strftime("%Y-%m-%d %H:%M")
-        conn = connect()
-        try:
-            conn.execute(
-                """INSERT INTO notifications(category, title, content, created_at, is_read, deleted)
-                   VALUES('account', ?, ?, ?, 0, 0)""",
-                (f"页面操作确认：{label}", f"您在 {route} 执行了「{label}」，状态已同步保存。", now_str),
-            )
-            conn.commit()
-        except Exception:
-            pass
-        finally:
-            conn.close()
-        return jsonify({"status": "ok", "route": route, "label": label, "message": f"已保存：{label}"})
+        return jsonify({"status": "ok", "message": f"已保存：{str(payload.get('label') or '操作')[:40]}"})

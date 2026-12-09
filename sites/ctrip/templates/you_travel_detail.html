@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ travel.title }} - 携程游记攻略</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f7fb; color: #1e293b; }
+    .hdr { background: #fff; border-bottom: 1px solid #e5ebf3; padding: 10px 16px; }
+    .hdr-in { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .hdr img { height: 28px; display: block; }
+    .wrap { max-width: 980px; margin: 20px auto 40px; padding: 0 16px; display: grid; gap: 16px; }
+    .card { background: #fff; border: 1px solid #e5ebf3; border-radius: 10px; padding: 22px; }
+    .btn { padding: 8px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #0f294d; }
+    .btn-primary { background: #0086f6; color: #fff; border-color: #0086f6; }
+  </style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="hdr-in">
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a href="/"><img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网"></a>
+        <a href="/you/travels" style="text-decoration:none;color:#0086f6;font-weight:700;font-size:14px;">← 返回携程游记列表</a>
+      </div>
+      <a href="/my/home" style="color:#0f294d;text-decoration:none;font-weight:700;font-size:13px;">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% if flash_msg %}
+    <div style="padding:10px 14px;background:#eef9f0;border:1px solid #b7eb8f;border-radius:8px;color:#237804;font-size:13px;">{{ flash_msg }}</div>
+    {% endif %}
+
+    <article class="card">
+      <img src="{{ travel.cover }}" alt="{{ travel.title }}" style="width:100%;max-height:380px;object-fit:cover;border-radius:8px;margin-bottom:16px;">
+      <h1 style="margin:0 0 10px;font-size:24px;color:#0f294d;line-height:1.35;">{{ travel.title }}</h1>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#64748b;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #eef2f7;">
+        <span>作者：<strong>{{ travel.author }}</strong></span>
+        <span>目的地：{{ travel.city }}</span>
+        <span>{{ travel.days_label }} · {{ travel.season }} · {{ travel.who }}</span>
+        <span>出发：{{ travel.travel_date }}</span>
+        <span>浏览 {{ travel.views }}</span>
+      </div>
+      <div style="font-size:15px;line-height:1.85;color:#334155;white-space:pre-line;">{{ travel.body }}</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:14px;border-top:1px solid #eef2f7;">
+        <form method="post" action="/you/travels/{{ travel.slug }}/like" style="margin:0;">
+          <button type="submit" class="btn btn-primary">点赞这篇游记（{{ travel.likes }}）</button>
+        </form>
+        <a href="/hotels" class="btn" style="text-decoration:none;">预订{{ travel.city }}同款酒店</a>
+      </div>
+    </article>
+
+    <section class="card">
+      <h2 style="margin:0 0 14px;font-size:17px;color:#0f294d;">游记评论（{{ comments|length }}）</h2>
+      {% for c in comments %}
+      <div style="padding:12px 0;border-bottom:1px solid #eef2f7;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+          <strong style="color:#0f294d;">{{ c.author }}</strong>
+          <span style="color:#64748b;">{{ c.created_at }}</span>
+        </div>
+        <p style="margin:0;font-size:14px;color:#334155;line-height:1.6;">{{ c.content }}</p>
+      </div>
+      {% else %}
+      <div style="padding:16px 0;color:#64748b;font-size:14px;">暂无评论，欢迎留下你的旅行感受！</div>
+      {% endfor %}
+
+      <form method="post" action="/you/travels/{{ travel.slug }}/comment" style="margin-top:16px;display:grid;gap:10px;">
+        <textarea name="content" rows="3" required placeholder="写下你的评论或提问..." style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit;"></textarea>
+        <div><button type="submit" class="btn btn-primary">发表评论</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

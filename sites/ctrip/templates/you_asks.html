@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>旅游知识问答【携程攻略】</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <style>
+    :root { --ct-blue: #0086f6; --ct-navy: #0f294d; --ct-bg: #f4f7fb; --ct-border: #e5ebf3; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--ct-bg); color: #1e293b; }
+    .you-hdr { background: #fff; border-bottom: 1px solid var(--ct-border); position: sticky; top: 0; z-index: 50; }
+    .you-hdr-in { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .you-brand { display: flex; align-items: center; gap: 14px; }
+    .you-brand img { height: 30px; width: auto; display: block; }
+    .you-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .you-nav a { padding: 6px 12px; border-radius: 6px; text-decoration: none; color: #334155; font-size: 14px; font-weight: 600; }
+    .you-nav a:hover, .you-nav a.is-active { background: #eff6ff; color: var(--ct-blue); }
+    .you-user { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .you-user a { color: var(--ct-navy); text-decoration: none; font-weight: 600; }
+    .you-hero { background: linear-gradient(135deg, #0077e6 0%, #26a0ff 100%); color: #fff; padding: 26px 16px; }
+    .you-hero-in { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .you-hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .you-hero h1 { margin: 0; font-size: 24px; font-weight: 800; }
+    .you-hero-sub { font-size: 13px; opacity: 0.92; margin-top: 4px; }
+    .you-search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .you-search-form { flex: 1; min-width: 240px; display: flex; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 14px rgba(0, 48, 102, 0.16); }
+    .you-search-form input { flex: 1; min-width: 0; border: none; padding: 11px 14px; font-size: 14px; outline: none; color: #0f294d; }
+    .you-search-form button { border: none; background: #ff7700; color: #fff; padding: 0 20px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .you-ask-cta { border: none; background: #fff; color: var(--ct-blue); padding: 11px 20px; border-radius: 8px; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0, 48, 102, 0.14); }
+    .you-ask-cta:hover { background: #f0f9ff; }
+    .you-wrap { max-width: 1180px; margin: 20px auto 40px; padding: 0 16px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .you-wrap { grid-template-columns: minmax(0, 1fr); } }
+    .you-card { background: #fff; border: 1px solid var(--ct-border); border-radius: 10px; padding: 16px 18px; }
+    .you-cities { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .you-city-pill { padding: 5px 12px; border-radius: 99px; font-size: 13px; text-decoration: none; color: #475569; background: #f1f5f9; border: 1px solid transparent; }
+    .you-city-pill:hover, .you-city-pill.is-active { background: #e6f4ff; color: var(--ct-blue); border-color: #91caff; font-weight: 700; }
+    .you-tabs { display: flex; gap: 8px; border-bottom: 1px solid var(--ct-border); padding-bottom: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .you-tab { padding: 7px 14px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: 600; color: #475569; }
+    .you-tab.is-active { background: var(--ct-blue); color: #fff; }
+    .ask-item { padding: 16px 0; border-bottom: 1px solid #eef2f7; display: flex; flex-direction: column; gap: 8px; }
+    .ask-item:last-child { border-bottom: none; }
+    .ask-title { font-size: 17px; font-weight: 700; color: var(--ct-navy); text-decoration: none; line-height: 1.45; }
+    .ask-title:hover { color: var(--ct-blue); }
+    .ask-snippet { font-size: 13.5px; color: #475569; line-height: 1.6; margin: 0; }
+    .ask-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #64748b; }
+    .ask-tag { background: #eff6ff; color: #0077e6; padding: 2px 9px; border-radius: 4px; text-decoration: none; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .you-pager { display: flex; gap: 8px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+    .you-pager a { padding: 6px 13px; border-radius: 6px; border: 1px solid #cbd5e1; text-decoration: none; color: #334155; font-size: 13px; background: #fff; }
+    .you-pager a.is-active { background: var(--ct-blue); color: #fff; border-color: var(--ct-blue); font-weight: 700; }
+    .you-side-box { background: #fff; border: 1px solid var(--ct-border); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .you-side-box h3 { margin: 0 0 12px; font-size: 15px; color: var(--ct-navy); }
+    .ask-form-panel { display: none; margin-bottom: 16px; background: #fff; border: 2px solid #91caff; border-radius: 10px; padding: 16px 18px; }
+    .ask-form-panel.is-open { display: block; }
+    .you-input, .you-textarea, .you-select { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; font-family: inherit; }
+    .you-btn-primary { border: none; background: var(--ct-blue); color: #fff; padding: 9px 18px; border-radius: 6px; font-size: 14px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="you-hdr">
+    <div class="you-hdr-in">
+      <div class="you-brand">
+        <a href="/" title="携程旅行网"><img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网"></a>
+        <nav class="you-nav" aria-label="携程攻略导航">
+          <a href="/">首页</a>
+          <a href="/hotels">酒店</a>
+          <a href="/flights">机票</a>
+          <a href="/vacations/grouptravel">旅游</a>
+          <a href="/you/travels">游记攻略</a>
+          <a href="/you/asks" class="is-active">旅游问答</a>
+          <a href="/you/members">社区达人</a>
+        </nav>
+      </div>
+      <div class="you-user">
+        <a href="/my/home">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
+        <a href="/orders">我的订单</a>
+        <a href="/customer-service">客服</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="you-hero">
+    <div class="you-hero-in">
+      <div class="you-hero-top">
+        <div>
+          <h1>携程旅游问答 · 真实旅行者互助社区</h1>
+          <div class="you-hero-sub">已收录 {{ total_all }} 条旅行问答 · 覆盖门票交通、酒店避坑、美食路线与自由行攻略</div>
+        </div>
+      </div>
+      <div class="you-search-row">
+        <form class="you-search-form" method="get" action="/you/asks">
+          <input type="hidden" name="tab" value="{{ active_tab }}">
+          {% if active_city %}<input type="hidden" name="city" value="{{ active_city }}">{% endif %}
+          <input type="search" name="q" value="{{ q }}" placeholder="搜索任何旅行相关问题（如：迪士尼、西安兵马俑、厦门鼓浪屿）..." aria-label="搜索任何旅行相关问题">
+          <button type="submit">搜索问答</button>
+        </form>
+        <button type="button" class="you-ask-cta" id="toggle-ask-form-btn">+ 我要提问</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="you-wrap">
+    <div>
+      {% if flash_msg %}
+      <div style="margin-bottom:14px;padding:10px 14px;background:#eef9f0;border:1px solid #b7eb8f;border-radius:8px;color:#237804;font-size:13px;">{{ flash_msg }}</div>
+      {% endif %}
+
+      <section class="ask-form-panel {% if show_ask_form %}is-open{% endif %}" id="ask-form-panel">
+        <h3 style="margin:0 0 12px;color:#0f294d;">发布你的旅行问题</h3>
+        <form method="post" action="/you/asks/create" style="display:grid;gap:10px;">
+          <input class="you-input" type="text" name="title" required placeholder="用一句话描述你的旅行问题（至少6个字）">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">
+            <select class="you-select" name="city">
+              {% for c in cities %}<option value="{{ c }}" {% if c == active_city %}selected{% endif %}>{{ c }}</option>{% endfor %}
+            </select>
+            <input class="you-input" type="text" name="tag" placeholder="话题标签（如：亲子游、酒店推荐）">
+          </div>
+          <textarea class="you-textarea" name="content" rows="3" required placeholder="补充出发时间、预算或行程偏好，方便旅行达人给出精准建议..."></textarea>
+          <div style="display:flex;gap:10px;justify-content:flex-end;">
+            <button type="button" id="cancel-ask-form-btn" style="padding:8px 16px;border:1px solid #cbd5e1;background:#fff;border-radius:6px;cursor:pointer;">取消</button>
+            <button type="submit" class="you-btn-primary">提交问题</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="you-card">
+        <div class="you-cities" aria-label="目的地筛选">
+          <a class="you-city-pill {% if not active_city %}is-active{% endif %}" href="/you/asks?tab={{ active_tab }}{% if q %}&q={{ q|urlencode }}{% endif %}">全部目的地</a>
+          {% for c in cities %}
+          <a class="you-city-pill {% if active_city == c %}is-active{% endif %}" href="/you/asks?tab={{ active_tab }}&city={{ c|urlencode }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ c }}</a>
+          {% endfor %}
+        </div>
+
+        <div class="you-tabs" role="tablist">
+          <a class="you-tab {% if active_tab == 'hot' %}is-active{% endif %}" href="/you/asks?tab=hot{% if active_city %}&city={{ active_city|urlencode }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}">热门问题</a>
+          <a class="you-tab {% if active_tab == 'latest' %}is-active{% endif %}" href="/you/asks?tab=latest{% if active_city %}&city={{ active_city|urlencode }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}">最新问题</a>
+          <a class="you-tab {% if active_tab == 'unanswered' %}is-active{% endif %}" href="/you/asks?tab=unanswered{% if active_city %}&city={{ active_city|urlencode }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}">待回答问题</a>
+        </div>
+
+        {% if asks %}
+          {% for item in asks %}
+          <article class="ask-item">
+            <a class="ask-title" href="/you/asks/{{ item.id }}">{{ item.title }}</a>
+            <p class="ask-snippet">{{ item.content }}</p>
+            {% if item.top_answer %}
+            <div style="background:#f8fafc;border-left:3px solid #0086f6;padding:8px 12px;border-radius:4px;font-size:13px;color:#334155;">
+              <strong style="color:#0f294d;">精选回答（{{ item.top_answer_author }}）：</strong>{{ item.top_answer }}
+            </div>
+            {% endif %}
+            <div class="ask-meta">
+              <a class="ask-tag" href="/you/asks?city={{ item.city|urlencode }}">#{{ item.city }}</a>
+              {% if item.tag %}<span class="ask-tag">#{{ item.tag }}</span>{% endif %}
+              <span>提问者：{{ item.author }}</span>
+              <span>{{ item.answers_count }} 个回答</span>
+              <span>{{ item.views }} 浏览</span>
+              <span>{{ item.likes }} 赞同</span>
+              <span>{{ item.created_at }}</span>
+              <a href="/you/asks/{{ item.id }}" style="margin-left:auto;color:#0086f6;text-decoration:none;font-weight:700;">查看详情 / 写回答 ›</a>
+            </div>
+          </article>
+          {% endfor %}
+
+          {% if total_pages > 1 %}
+          <nav class="you-pager" aria-label="问答分页">
+            {% for p in range(1, total_pages + 1) %}
+            <a class="{% if p == page %}is-active{% endif %}" href="/you/asks?tab={{ active_tab }}{% if active_city %}&city={{ active_city|urlencode }}{% endif %}{% if q %}&q={{ q|urlencode }}{% endif %}&page={{ p }}">{{ p }}</a>
+            {% endfor %}
+          </nav>
+          {% endif %}
+        {% else %}
+          <div style="text-align:center;padding:36px 12px;color:#64748b;">
+            <p style="margin:0 0 12px;">暂未找到匹配的旅行问答</p>
+            <a href="/you/asks" class="you-btn-primary" style="text-decoration:none;">查看全部热门问答</a>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <aside>
+      <div class="you-side-box">
+        <h3>热门攻略目的地</h3>
+        <div style="display:grid;gap:10px;">
+          {% for g in hot_guides %}
+          <a href="/guides/{{ g.slug }}" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:#0f294d;">
+            <img src="{{ g.hero_image }}" alt="{{ g.city }}" style="width:64px;height:46px;border-radius:6px;object-fit:cover;flex-shrink:0;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13.5px;">{{ g.city }}攻略</div>
+              <div style="font-size:12px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ g.suggested_days }} · {{ g.score }}分</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="you-side-box">
+        <h3>快捷出行服务</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+          <a href="/hotels" style="color:#0086f6;text-decoration:none;">精选酒店预订 ›</a>
+          <a href="/flights/actualtime/search" style="color:#0086f6;text-decoration:none;">实时航班动态查询 ›</a>
+          <a href="/vacations/grouptravel" style="color:#0086f6;text-decoration:none;">热门跟团游线路 ›</a>
+          <a href="/you/travels" style="color:#0086f6;text-decoration:none;">精选实战游记 ›</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/assets/v4_enhance.js" defer></script>
+</body>
+</html>
