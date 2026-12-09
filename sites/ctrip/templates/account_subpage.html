@@ -52,41 +52,50 @@
 </section>
 
 {% elif active_section == 'points' %}
-<section class="ct-card">
-  <div class="ct-card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-    <h1>我的积分</h1>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a href="/my/points/export" class="ct-btn ct-btn-sm">下载全部明细 (CSV)</a>
-      <a href="/gifts" class="ct-btn ct-btn-primary ct-btn-sm">去积分/礼品卡商城</a>
+<section class="ct-card" style="padding:20px 24px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2b8be6;padding-bottom:8px;margin-bottom:14px;">
+    <h1 style="margin:0;font-size:15px;font-weight:600;color:#2b8be6;">积分概况</h1>
+    <a href="/help" style="font-size:12px;color:#2b8be6;">积分说明</a>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #e5ebf3;border-top:none;margin-bottom:24px;background:#fff;">
+    <div style="padding:18px 22px;border-right:1px dashed #dde4ee;">
+      <div style="font-size:13px;color:#555;margin-bottom:6px;">当前总积分</div>
+      <div style="font-size:32px;font-weight:600;color:#2ea42a;line-height:1.15;">{{ points_total }}</div>
+      <div style="font-size:12px;color:#8c96a4;margin-top:6px;">约可抵扣 ¥{{ '%.2f'|format(points_total / 100.0) }} · 黄金贵宾 1.5倍加速</div>
+    </div>
+    <div style="padding:18px 22px;display:flex;align-items:center;justify-content:center;">
+      <a href="/gifts" style="display:inline-block;background:linear-gradient(180deg,#ffbd1b 0%,#ffa200 100%);border:1px solid #e69100;color:#fff;font-size:15px;font-weight:600;padding:10px 34px;border-radius:4px;">积分兑换好礼</a>
     </div>
   </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:18px;padding:16px;background:linear-gradient(135deg,#fff9eb,#fff2d6);border:1px solid #f5d89a;border-radius:8px;">
-    <div><div style="font-size:12px;color:#8c6216;">当前可用积分</div><div style="font-size:28px;font-weight:800;color:#b86b00;">{{ "{:,}".format(points_total) }}</div></div>
-    <div><div style="font-size:12px;color:#8c6216;">约可抵扣现金</div><div style="font-size:22px;font-weight:700;color:#0f294d;">¥{{ '%.2f'|format(points_total / 100.0) }}</div></div>
-    <div><div style="font-size:12px;color:#8c6216;">会员等级加速</div><div style="font-size:16px;font-weight:700;color:#0f294d;">黄金贵宾 · 1.5倍积分</div></div>
-  </div>
-  <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
-    <a href="/my/points?kind=all" class="ct-btn ct-btn-sm {% if kind == 'all' %}ct-btn-primary{% endif %}">全部明细</a>
-    <a href="/my/points?kind=earn" class="ct-btn ct-btn-sm {% if kind == 'earn' %}ct-btn-primary{% endif %}">积分获得</a>
-    <a href="/my/points?kind=spend" class="ct-btn ct-btn-sm {% if kind == 'spend' %}ct-btn-primary{% endif %}">积分抵扣</a>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2b8be6;padding-bottom:8px;margin-bottom:12px;flex-wrap:wrap;gap:10px;">
+    <h2 style="margin:0;font-size:15px;font-weight:600;color:#2b8be6;">积分明细</h2>
+    <div style="display:flex;gap:12px;align-items:center;font-size:12px;">
+      <a href="/my/points?kind=all" style="color:{% if kind == 'all' %}#2b8be6;font-weight:600{% else %}#666{% endif %};">全部</a>
+      <a href="/my/points?kind=earn" style="color:{% if kind == 'earn' %}#2b8be6;font-weight:600{% else %}#666{% endif %};">积分获得</a>
+      <a href="/my/points?kind=spend" style="color:{% if kind == 'spend' %}#2b8be6;font-weight:600{% else %}#666{% endif %};">积分抵扣</a>
+      <a href="/my/points/export" style="color:#2b8be6;">⬇ 下载全部</a>
+    </div>
   </div>
   <div style="overflow-x:auto;">
-    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:center;">
       <thead>
-        <tr style="background:#f8fafc;border-bottom:1px solid #e2e8f0;text-align:left;color:#475569;">
-          <th style="padding:10px;">日期</th>
-          <th style="padding:10px;">关联订单 / 来源</th>
-          <th style="padding:10px;">说明</th>
-          <th style="padding:10px;text-align:right;">积分变动</th>
+        <tr style="background:#ebebeb;color:#555;">
+          <th style="padding:10px;font-weight:500;">积分日期</th>
+          <th style="padding:10px;font-weight:500;">来源</th>
+          <th style="padding:10px;font-weight:500;">积分数</th>
+          <th style="padding:10px;font-weight:500;">可兑换积分</th>
+          <th style="padding:10px;font-weight:500;">有效期</th>
         </tr>
       </thead>
       <tbody>
         {% for row in ledger %}
-        <tr style="border-bottom:1px solid #f1f5f9;">
-          <td style="padding:10px;color:#64748b;">{{ row.created_at }}</td>
-          <td style="padding:10px;font-family:monospace;color:#0f294d;">{{ row.order_ref }}</td>
-          <td style="padding:10px;color:#1e293b;">{{ row.summary }}</td>
-          <td style="padding:10px;text-align:right;font-weight:700;color:{% if row.delta >= 0 %}#16a34a{% else %}#ea580c{% endif %};">{{ ('+' ~ row.delta) if row.delta >= 0 else row.delta }}</td>
+        <tr style="border-bottom:1px dashed #e2e7ef;">
+          <td style="padding:12px 10px;color:#555;">{{ row.created_at }}</td>
+          <td style="padding:12px 10px;color:#333;">{{ row.summary }}<div style="font-size:12px;color:#8c96a4;font-family:monospace;">{{ row.order_ref }}</div></td>
+          <td style="padding:12px 10px;font-weight:600;color:{% if row.delta >= 0 %}#2ea42a{% else %}#2b8be6{% endif %};">{{ row.delta }}</td>
+          <td style="padding:12px 10px;color:#555;">{{ row.delta if row.delta >= 0 else '--' }}</td>
+          <td style="padding:12px 10px;color:#666;">{{ '2027-12-31' if row.delta >= 0 else '-' }}</td>
         </tr>
         {% endfor %}
       </tbody>

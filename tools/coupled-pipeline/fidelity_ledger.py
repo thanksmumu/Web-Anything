@@ -192,6 +192,14 @@ def build_fidelity_ledger(
         _add_int_issue(str(fp.get("route") or "/"), f"shared_fake_panel:{fp.get('shared_destination', '')}")
     for sm in fpa.get("semantic_destination_mismatches") or []:
         _add_int_issue(str(sm.get("route") or "/"), f"semantic_mismatch:{sm.get('label', '')[:24]}")
+    for cel in il.get("capture_error_leaks") or []:
+        _add_int_issue(str(cel.get("route") or "/"), f"capture_error_leak:{str(cel.get('match') or '')[:24]}")
+    for es in il.get("empty_src_img_routes") or []:
+        _add_int_issue(str(es.get("route") or "/"), f"empty_src_imgs:{es.get('count', 1)}")
+    for hc in il.get("hidden_overflow_clips") or []:
+        _add_int_issue(str(hc.get("route") or "/"), f"hidden_overflow_clip:{hc.get('clipped_count', 1)}")
+    for bl in il.get("broken_internal_links") or []:
+        _add_int_issue(str(bl.get("source_route") or "/"), f"broken_internal_link:{bl.get('href', '')[:32]}:{bl.get('status', 404)}")
 
     # Index visual diff entries by source_route & local route
     visual_by_source: dict[str, dict[str, Any]] = {}

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title or '携程旅行网' }}</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/official/68f4f66a4d5f817859932d25.css">
+  <link rel="stylesheet" href="/assets/official/9a390e46764f89c2fe1d346e.css">
+  <link rel="stylesheet" href="/assets/mirror.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #333; font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; }
+    a { color: inherit; text-decoration: none; }
+    #leftSideNavLayer { position: fixed; top: 0; left: 0; bottom: 0; width: 164px; z-index: 998; background: #fff; border-right: 1px solid #dadfe6; display: flex; flex-direction: column; overflow-y: auto; }
+    .lsn_top_button_wrap_t3-TA { height: 60px; display: flex; align-items: center; padding-left: 14px; flex-shrink: 0; background: #fff; }
+    .lsn_button_icon_dvatN { cursor: pointer; padding: 12px; color: #5678a8; font-size: 20px; line-height: 1; }
+    .lsn_nav_content_wrap_ci7QT { flex: 1; padding: 4px 12px 20px; }
+    .lsn_left_nav_border_ItHt7 { padding: 8px 0; }
+    .lsn_left_nav_border_ItHt7::after { content: ""; display: block; width: 100%; border-top: 1px solid #eceff5; }
+    .lsn_first_nav_wrap_LZamG { display: flex; flex-direction: column; margin-bottom: 4px; }
+    .lsn_top_nav_qdgwe { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 20px; border: 0; background: transparent; cursor: pointer; color: #333; font-size: 15px; font-weight: 400; line-height: 22px; white-space: nowrap; text-decoration: none; }
+    .lsn_top_nav_qdgwe:hover { background: #f2f8fe; color: #0086f6; }
+    .lsn_top_nav_icon_ijnym { width: 20px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0086f6; flex-shrink: 0; }
+    .lsn_top_nav_font_4h1KU { position: relative; font-size: 14px; color: #333; line-height: 20px; }
+    .lsn_top_nav_font_new_icon_34tEn { background: linear-gradient(90deg, #ff9038 0%, #f54336 100%); border-radius: 8px 8px 8px 2px; padding: 0 5px; height: 14px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 10px; font-weight: 700; position: absolute; right: -28px; top: -11px; }
+    .lsn_first_nav_active_v6VGn > .lsn_top_nav_qdgwe { background: linear-gradient(90deg, #00a7fa 0%, #0076f5 100%); color: #fff; }
+    .lsn_first_nav_active_v6VGn > .lsn_top_nav_qdgwe .lsn_top_nav_icon_ijnym,
+    .lsn_first_nav_active_v6VGn > .lsn_top_nav_qdgwe .lsn_top_nav_font_4h1KU { color: #fff; font-weight: 500; }
+    .lsn_son_nav_wrap_TJFu2 { padding: 4px 0 4px 36px; display: flex; flex-direction: column; gap: 4px; }
+    .lsn_son_nav_LbhRN { font-size: 13px; color: #666; padding: 4px 6px; border-radius: 6px; display: block; line-height: 18px; }
+    .lsn_son_nav_LbhRN:hover, .lsn_son_nav_LbhRN.active { color: #0086f6; font-weight: 500; }
+
+    #hp_container { padding-left: 164px; min-height: 100vh; display: flex; flex-direction: column; }
+    #hp_top_layer { background: #fff; padding: 0 24px; border-bottom: 1px solid #f0f3f7; }
+    .tl_header_nav_container_T0v0W { max-width: 1180px; margin: 0 auto; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .tl_logo_search_layout_jqiD8 { display: flex; align-items: center; gap: 22px; flex: 1; min-width: 0; }
+    .tl_header_nav_small_logo_qV3BH { display: block; width: 176px; height: 30px; flex-shrink: 0; background: url("/assets/official/8e2712826cfdee9cd83a859e.png") no-repeat center / contain; text-indent: -9999px; overflow: hidden; }
+    .tl_search_bar_wrap_-c5cq { display: flex; width: 100%; max-width: 320px; min-width: 180px; }
+    .tl_input_wrap_4wLqk { height: 34px; width: 100%; display: flex; align-items: center; background: #fff; border-radius: 6px; border: 1px solid #9acefb; overflow: hidden; }
+    .tl_input_8N-Vi { flex: 1; min-width: 0; border: none !important; outline: none; padding: 0 12px; font-size: 13px; color: #333; background: transparent; height: 100%; }
+    .tl_search_icon_N-uay { display: inline-flex; justify-content: center; align-items: center; background: #0086f6; height: 100%; width: 52px; border: none; cursor: pointer; color: #fff; flex-shrink: 0; }
+    .tl_search_icon_N-uay:before { font-size: 20px; color: #fff; }
+    .tl_btn_wrap_EyH-F { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .tl_nfes_home_header_account_oS-UF { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 14px; font-size: 13px; color: #333; }
+    .tl_nfes_home_header_account_oS-UF button { border: none; background: transparent; outline: none; color: #333; cursor: pointer; font-size: 13px; padding: 0; white-space: nowrap; }
+    .tl_nfes_home_header_account_oS-UF a { white-space: nowrap; color: #333; }
+    .tl_nfes_home_header_account_oS-UF a:hover, .tl_nfes_home_header_account_oS-UF button:hover { color: #0086f6; }
+    .tl_login_pill { display: inline-flex; align-items: center; gap: 6px; background: #f2f8fe; border-radius: 16px; padding: 5px 12px; color: #0086f6 !important; font-weight: 500; }
+    .tl_login_pill img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+    .tl_space_vertical_line_Ng4Lz { height: 14px; width: 1px; background: #dadfe6; }
+    .tl_icon_btn_Ml4AL { font-size: 18px; color: #5678a8; vertical-align: middle; }
+
+    #ctrip_pc_main { flex: 1; background: {{ main_bg or '#fff' }}; }
+
+    #hp_footer { background: #f8fafd; border-top: 1px solid #eef2f7; margin-top: 36px; }
+    .fl_layout_wrap_g-sIE { max-width: 1180px; margin: 0 auto; padding: 34px 24px 36px; }
+    .fl_footer_link_list_OWItH { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 28px; }
+    .fl_footer_col { border-right: 1px solid #e5ebf3; padding-right: 20px; }
+    .fl_footer_col.no-border { border-right: 0; padding-right: 0; }
+    .fl_footer_col dt { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 12px; }
+    .fl_footer_links_grid { display: grid; grid-template-columns: repeat(2, minmax(84px, 1fr)); gap: 8px 12px; }
+    .fl_footer_links_grid a { font-size: 12px; color: #666; }
+    .fl_footer_links_grid a:hover { color: #0086f6; }
+    .fl_qr_box { text-align: center; }
+    .fl_qr_box img { width: 108px; height: 108px; object-fit: contain; display: block; margin: 0 auto 6px; border: 1px solid #e8eef5; background: #fff; padding: 4px; }
+    .fl_qr_box p { margin: 0; font-size: 12px; color: #555; }
+    .fl_footer_copyright_wrapper_xaEbt { margin-top: 28px; text-align: center; color: #999; font-size: 12px; line-height: 1.9; }
+    .fl_footer_copyright_wrapper_xaEbt a { color: #999; }
+    .fl_footer_copyright_wrapper_xaEbt a:hover { color: #0086f6; }
+
+    @media (max-width: 1024px) {
+      #leftSideNavLayer { display: none; }
+      #hp_container { padding-left: 0; }
+      #hp_top_layer { padding: 0 12px; }
+      .tl_header_nav_container_T0v0W { height: auto; padding: 10px 0; flex-wrap: wrap; gap: 10px; }
+      .tl_logo_search_layout_jqiD8 { gap: 12px; }
+      .tl_header_nav_small_logo_qV3BH { width: 132px; height: 24px; }
+      .tl_search_bar_wrap_-c5cq { min-width: 140px; max-width: 240px; }
+      .tl_btn_wrap_EyH-F { gap: 10px; }
+      .tl_hide_sm { display: none !important; }
+      .fl_footer_link_list_OWItH { grid-template-columns: repeat(2, 1fr); }
+      .fl_footer_col { border-right: 0; padding-right: 0; }
+    }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="ctrip-pc-shell-body" data-active-nav="{{ active_nav or '' }}">
+  <aside id="leftSideNavLayer" role="navigation" aria-label="携程主导航">
+    <div class="lsn_top_button_wrap_t3-TA">
+      <a href="/" class="lsn_button_icon_dvatN" title="携程首页">
+        <span class="pc_home-tabbtnIcon"></span>
+      </a>
+    </div>
+    <div class="lsn_nav_content_wrap_ci7QT">
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'hotels' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/hotels" class="lsn_top_nav_qdgwe"><span class="pc_home-jiudian lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">酒店</span></a>
+        {% if active_nav == 'hotels' %}
+        <div class="lsn_son_nav_wrap_TJFu2">
+          <a href="/hotels" class="lsn_son_nav_LbhRN {% if active_subnav == 'hotels_home' %}active{% endif %}">国内酒店</a>
+          <a href="/hotels/jiudian" class="lsn_son_nav_LbhRN {% if active_subnav == 'jiudian' %}active{% endif %}">酒店导航</a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'flights' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/flights" class="lsn_top_nav_qdgwe"><span class="pc_home-jipiao lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">机票</span></a>
+        {% if active_nav == 'flights' %}
+        <div class="lsn_son_nav_wrap_TJFu2">
+          <a href="/flights" class="lsn_son_nav_LbhRN {% if active_subnav == 'domestic' %}active{% endif %}">国内/国际/中国港澳台</a>
+          <a href="/flights?tab=deals" class="lsn_son_nav_LbhRN">特价机票</a>
+          <a href="/flights/actualtime/search" class="lsn_son_nav_LbhRN {% if active_subnav == 'actualtime' %}active{% endif %}">航班动态</a>
+          <a href="/orders?type=flight" class="lsn_son_nav_LbhRN">值机选座</a>
+          <a href="/orders?type=flight" class="lsn_son_nav_LbhRN">退票改签</a>
+          <a href="/flights/airports" class="lsn_son_nav_LbhRN">机场攻略</a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'trains' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/trains" class="lsn_top_nav_qdgwe"><span class="pc_home-huochepiao lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">火车票</span></a>
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'vacations' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/vacations" class="lsn_top_nav_qdgwe"><span class="pc_home-lvyou lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">旅游</span></a>
+        {% if active_nav == 'vacations' %}
+        <div class="lsn_son_nav_wrap_TJFu2">
+          <a href="/vacations" class="lsn_son_nav_LbhRN">旅游首页</a>
+          <a href="/vacations/grouptravel" class="lsn_son_nav_LbhRN {% if active_subnav == 'grouptravel' %}active{% endif %}">跟团游</a>
+          <a href="/vacations/results?category=private" class="lsn_son_nav_LbhRN">私家团</a>
+          <a href="/vacations/results?category=free" class="lsn_son_nav_LbhRN">自由行</a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'attractions' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/attractions" class="lsn_top_nav_qdgwe"><span class="pc_home-menpiaohuodong lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">门票·活动</span></a>
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'buses' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/buses" class="lsn_top_nav_qdgwe"><span class="pc_home-qichechuanpiao lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">汽车·船票</span></a>
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'cars' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/cars/rental" class="lsn_top_nav_qdgwe"><span class="pc_home-yongche lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">用车</span></a>
+      </div>
+
+      <div class="lsn_left_nav_border_ItHt7"></div>
+
+      <div class="lsn_first_nav_wrap_LZamG">
+        <a href="/ai-planner" class="lsn_top_nav_qdgwe"><span class="pc_home-RoutePlanning lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">AI行程助手<span class="lsn_top_nav_font_new_icon_34tEn">NEW</span></span></a>
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'guides' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/guides/community" class="lsn_top_nav_qdgwe"><span class="pc_home-gongluejingdian lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">攻略·景点</span></a>
+        {% if active_nav == 'guides' %}
+        <div class="lsn_son_nav_wrap_TJFu2">
+          <a href="/you/asks" class="lsn_son_nav_LbhRN {% if active_subnav == 'asks' %}active{% endif %}">旅游问答</a>
+          <a href="/you/travels" class="lsn_son_nav_LbhRN {% if active_subnav == 'travels' %}active{% endif %}">精选游记</a>
+          <a href="/you/members" class="lsn_son_nav_LbhRN {% if active_subnav == 'members' %}active{% endif %}">社区主页</a>
+          <a href="/you/dianping" class="lsn_son_nav_LbhRN {% if active_subnav == 'dianping' %}active{% endif %}">分享点评</a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG">
+        <a href="/guides/community" class="lsn_top_nav_qdgwe"><span class="pc_home-travelmap lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">旅游地图</span></a>
+      </div>
+
+      <div class="lsn_left_nav_border_ItHt7"></div>
+
+      <div class="lsn_first_nav_wrap_LZamG">
+        <a href="/gifts" class="lsn_top_nav_qdgwe"><span class="pc_home-chujing lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">全球购</span></a>
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'gifts' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/gifts" class="lsn_top_nav_qdgwe"><span class="pc_home-lipinka lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">礼品卡</span></a>
+        {% if active_nav == 'gifts' %}
+        <div class="lsn_son_nav_wrap_TJFu2">
+          <a href="/gifts" class="lsn_son_nav_LbhRN {% if active_subnav == 'gifts_home' %}active{% endif %}">礼品卡首页</a>
+          <a href="/gifts/enterprise" class="lsn_son_nav_LbhRN {% if active_subnav == 'enterprise' %}active{% endif %}">企业采购</a>
+        </div>
+        {% endif %}
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'finance' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/finance" class="lsn_top_nav_qdgwe"><span class="pc_home-xiechengjinrong lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">携程金融</span></a>
+      </div>
+
+      <div class="lsn_left_nav_border_ItHt7"></div>
+
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'corporate' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/corporate" class="lsn_top_nav_qdgwe"><span class="pc_home-shanlv lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">企业商旅</span></a>
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG">
+        <a href="/you/members" class="lsn_top_nav_qdgwe"><span class="pc_home-laoyouhui lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">老友会</span></a>
+      </div>
+      <div class="lsn_first_nav_wrap_LZamG">
+        <a href="/about" class="lsn_top_nav_qdgwe"><span class="pc_home-about lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">关于携程</span></a>
+      </div>
+    </div>
+  </aside>
+
+  <div id="hp_container">
+    <header id="hp_top_layer">
+      <div class="tl_header_nav_container_T0v0W">
+        <div class="tl_logo_search_layout_jqiD8">
+          <a href="/" class="tl_header_nav_small_logo_qV3BH" title="携程旅行网">携程旅行网</a>
+          <form class="tl_search_bar_wrap_-c5cq" method="get" action="/hotels/results">
+            <div class="tl_input_wrap_4wLqk">
+              <input type="text" name="keyword" class="tl_input_8N-Vi" placeholder="搜索任何旅游相关" autocomplete="off">
+              <button type="submit" class="pc_home-search tl_search_icon_N-uay" aria-label="搜索"></button>
+            </div>
+          </form>
+        </div>
+        <div class="tl_btn_wrap_EyH-F">
+          <ul class="tl_nfes_home_header_account_oS-UF">
+            <li>
+              <a href="/my/home" class="tl_login_pill">
+                <img src="/assets/hotels/a7c43f81c4478e3125047b19.jpg" alt="">
+                <span>{{ display_name or '尊敬的黄金贵宾' }}</span>
+              </a>
+            </li>
+            <li class="tl_space_vertical_line_Ng4Lz tl_hide_sm"></li>
+            <li><a href="/orders">我的订单 ▾</a></li>
+            <li class="tl_space_vertical_line_Ng4Lz tl_hide_sm"></li>
+            <li><a href="/customer-service">联系客服</a></li>
+            <li class="tl_space_vertical_line_Ng4Lz tl_hide_sm"></li>
+            <li class="tl_hide_sm"><a href="/m" title="携程手机版" aria-label="携程手机版"><i class="pc_home-phone tl_icon_btn_Ml4AL"></i></a></li>
+            <li class="tl_hide_sm"><a href="/help" title="无障碍帮助" aria-label="无障碍帮助"><i class="pc_home-wuzhangai tl_icon_btn_Ml4AL"></i></a></li>
+            <li class="tl_hide_sm"><a href="/help" title="关怀版" aria-label="关怀版"><i class="pc_home-jinglao tl_icon_btn_Ml4AL"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="ctrip_pc_main">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer id="hp_footer">
+      <div class="fl_layout_wrap_g-sIE">
+        <div class="fl_footer_link_list_OWItH">
+          <dl class="fl_footer_col">
+            <dt>旅游资讯</dt>
+            <dd class="fl_footer_links_grid">
+              <a href="/hotels/jiudian">宾馆索引</a>
+              <a href="/you/travels">攻略索引</a>
+              <a href="/flights">机票索引</a>
+              <a href="/help">网站导航</a>
+              <a href="/vacations/grouptravel">旅游索引</a>
+              <a href="/you/asks">旅游问答</a>
+              <a href="/corporate">企业差旅索引</a>
+            </dd>
+          </dl>
+          <dl class="fl_footer_col">
+            <dt>加盟合作</dt>
+            <dd class="fl_footer_links_grid">
+              <a href="/corporate">分销联盟</a>
+              <a href="/about">友情链接</a>
+              <a href="/gifts/enterprise">企业礼品卡采购</a>
+              <a href="/finance">保险代理</a>
+              <a href="/corporate">代理合作</a>
+              <a href="/hotels">酒店加盟</a>
+              <a href="/about">更多加盟合作</a>
+            </dd>
+          </dl>
+          <dl class="fl_footer_col no-border">
+            <dt>关于携程</dt>
+            <dd class="fl_footer_links_grid">
+              <a href="/about">关于携程</a>
+              <a href="/customer-service">联系我们</a>
+              <a href="/help">帮助中心</a>
+              <a href="/you/members">携程内容中心</a>
+              <a href="/my/wallet/safety">安全中心</a>
+              <a href="/passport/fast-order">快捷查单</a>
+            </dd>
+          </dl>
+          <div class="fl_qr_box">
+            <img src="/assets/official/ea4a36b97e3cc0de3d057abb.jpg" alt="携程App二维码">
+            <p>扫码下载携程App</p>
+          </div>
+        </div>
+        <div class="fl_footer_copyright_wrapper_xaEbt">
+          <div>Copyright© 1999-2026, ctrip.com. All rights reserved. | ICP证：沪B2-20050130 | 沪ICP备08023580号-3 | 沪公网备31010502002731号</div>
+          <div>违法和不良信息举报电话 021-22500846 丨 全国旅游投诉热线 12345 丨 携程客服热线 95010</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

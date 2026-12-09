@@ -9,8 +9,16 @@
   <link rel="stylesheet" href="/assets/mirror.css">
   <link rel="stylesheet" href="/assets/account.css">
   <style>
-    .ct-acc-header-inner, .ct-acc-brand, .ct-acc-nav-right ul { flex-wrap: wrap; gap: 8px; }
+    .ct-acc-header-inner, .ct-acc-brand, .ct-acc-nav-right ul { flex-wrap: wrap; gap: 10px; }
     .ct-acc-home-link, .ct-acc-nav-right a, .ct-acc-nav-right button { white-space: nowrap; }
+    .tl_nfes_home_header_account_oS-UF button { border: none !important; background: transparent !important; outline: none; cursor: pointer; font-size: 13px; color: #333; padding: 0; }
+    .tl_nfes_home_header_account_oS-UF .tl_nfes_home_header_login_IUsnp { background: #f2f8fe !important; padding: 4px 10px !important; border-radius: 16px; }
+    @media (max-width: 780px) {
+      .ct-acc-header-inner { height: auto !important; padding: 10px 12px !important; }
+      .tl_space_vertical_line_Ng4Lz { display: none !important; }
+      .ct-acc-shell { flex-direction: column !important; padding: 12px !important; }
+      .ct-acc-sidebar { width: 100% !important; }
+    }
   </style>
 </head>
 <body class="ct-account-body" data-capture="account-center" data-active-section="{{ active_section or 'home' }}">

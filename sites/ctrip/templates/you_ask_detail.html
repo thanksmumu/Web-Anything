@@ -1,77 +1,73 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ ask.title }} - 携程旅游问答</title>
-  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/assets/mirror.css">
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f4f7fb; color: #1e293b; }
-    .hdr { background: #fff; border-bottom: 1px solid #e5ebf3; padding: 10px 16px; }
-    .hdr-in { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .hdr img { height: 28px; display: block; }
-    .wrap { max-width: 1040px; margin: 20px auto 40px; padding: 0 16px; display: grid; gap: 16px; }
-    .card { background: #fff; border: 1px solid #e5ebf3; border-radius: 10px; padding: 20px 22px; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 6px; font-size: 13.5px; font-weight: 700; text-decoration: none; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #0f294d; }
-    .btn-primary { background: #0086f6; color: #fff; border-color: #0086f6; }
-  </style>
-</head>
-<body>
-  <header class="hdr">
-    <div class="hdr-in">
-      <div style="display:flex;align-items:center;gap:14px;">
-        <a href="/"><img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网"></a>
-        <a href="/you/asks" style="text-decoration:none;color:#0086f6;font-weight:700;font-size:14px;">← 返回携程旅游问答</a>
-      </div>
-      <div style="display:flex;gap:12px;font-size:13px;">
-        <a href="/you/travels" style="color:#334155;text-decoration:none;">游记攻略</a>
-        <a href="/my/home" style="color:#0f294d;text-decoration:none;font-weight:700;">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
-      </div>
-    </div>
-  </header>
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'guides' %}
+{% set active_subnav = 'asks' %}
+{% block extra_head %}
+<style>
+  .qad-wrap { max-width: 980px; margin: 0 auto; padding: 20px 24px 36px; }
+  .qad-crumb { font-size: 13px; color: #8c96a4; margin-bottom: 14px; }
+  .qad-crumb a { color: #0086f6; }
+  .qad-card { background: #fff; border: 1px solid #e6ebf2; border-radius: 6px; padding: 22px 24px; margin-bottom: 18px; }
+  .qad-title { margin: 0 0 10px; font-size: 22px; font-weight: 600; color: #222; }
+  .qad-body { margin: 0 0 14px; font-size: 14px; color: #444; line-height: 1.75; }
+  .qad-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; color: #8c96a4; border-top: 1px solid #f0f3f7; padding-top: 12px; }
+  .qad-like-btn { border: 1px solid #2fa8ff; background: #f2f8fe; color: #0086f6; border-radius: 4px; padding: 5px 14px; font-size: 13px; cursor: pointer; }
+  .qad-like-btn:hover { background: #2fa8ff; color: #fff; }
+  .qad-ans-title { font-size: 16px; font-weight: 600; color: #222; margin: 0 0 14px; }
+  .qad-ans-item { padding: 14px 0; border-bottom: 1px solid #f0f3f7; }
+  .qad-ans-item:last-child { border-bottom: none; }
+  .qad-ans-head { display: flex; justify-content: space-between; font-size: 13px; color: #8c96a4; margin-bottom: 6px; }
+  .qad-ans-head strong { color: #222; }
+  .qad-ans-text { margin: 0; font-size: 14px; color: #333; line-height: 1.75; }
+  .qad-form textarea { width: 100%; min-height: 96px; border: 1px solid #d5dce6; border-radius: 4px; padding: 10px 12px; font-size: 14px; font-family: inherit; margin-bottom: 10px; }
+  .qad-sub-btn { background: #ff9900; color: #fff; border: none; border-radius: 4px; padding: 8px 22px; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .qad-flash { background: #edf7ed; border: 1px solid #b7e1ba; color: #1f6e2d; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 13px; }
+</style>
+{% endblock %}
 
-  <main class="wrap">
-    {% if flash_msg %}
-    <div style="padding:10px 14px;background:#eef9f0;border:1px solid #b7eb8f;border-radius:8px;color:#237804;font-size:13px;">{{ flash_msg }}</div>
-    {% endif %}
+{% block content %}
+<div class="qad-wrap">
+  <div class="qad-crumb">
+    <a href="/">携程首页</a> › <a href="/you/asks">旅游问答</a> › <span>{{ ask.city }}</span>
+  </div>
 
-    <article class="card">
-      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-        <a href="/you/asks?city={{ ask.city|urlencode }}" style="background:#eff6ff;color:#0077e6;padding:3px 10px;border-radius:4px;font-size:12px;font-weight:700;text-decoration:none;">#{{ ask.city }}</a>
-        {% if ask.tag %}<span style="background:#f1f5f9;color:#475569;padding:3px 10px;border-radius:4px;font-size:12px;">#{{ ask.tag }}</span>{% endif %}
-      </div>
-      <h1 style="margin:0 0 10px;font-size:22px;color:#0f294d;line-height:1.4;">{{ ask.title }}</h1>
-      <p style="margin:0 0 16px;font-size:15px;line-height:1.75;color:#334155;">{{ ask.content }}</p>
-      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:#64748b;border-top:1px solid #eef2f7;padding-top:12px;">
-        <div>提问者：<strong>{{ ask.author }}</strong> · {{ ask.created_at }} · {{ ask.views }} 次浏览</div>
-        <form method="post" action="/you/asks/{{ ask.id }}/like" style="margin:0;">
-          <button type="submit" class="btn">赞同问题（{{ ask.likes }}）</button>
-        </form>
-      </div>
-    </article>
+  {% if flash_msg %}
+  <div class="qad-flash">{{ flash_msg }}</div>
+  {% endif %}
 
-    <section class="card">
-      <h2 style="margin:0 0 14px;font-size:17px;color:#0f294d;">全部回答（{{ answers|length }}）</h2>
-      {% for ans in answers %}
-      <div style="padding:14px 0;border-bottom:1px solid #eef2f7;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px;">
-          <strong style="color:#0f294d;">{{ ans.author }}</strong>
-          <span style="color:#64748b;">{{ ans.created_at }}</span>
-        </div>
-        <p style="margin:0;font-size:14.5px;line-height:1.7;color:#334155;">{{ ans.content }}</p>
-      </div>
-      {% else %}
-      <div style="padding:20px 0;color:#64748b;font-size:14px;">暂时还没有回答，欢迎成为第一个热心解答的旅行者！</div>
-      {% endfor %}
-
-      <form method="post" action="/you/asks/{{ ask.id }}/answer" style="margin-top:18px;display:grid;gap:10px;">
-        <label for="answer-body" style="font-weight:700;font-size:14px;color:#0f294d;">我来回答这个问题</label>
-        <textarea id="answer-body" name="content" rows="4" required placeholder="分享你的真实游玩经验、交通方案或避坑建议..." style="width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;font-family:inherit;"></textarea>
-        <div><button type="submit" class="btn btn-primary">提交回答</button></div>
+  <section class="qad-card">
+    <h1 class="qad-title">{{ ask.title }}</h1>
+    <p class="qad-body">{{ ask.content }}</p>
+    <div class="qad-meta">
+      <div>提问者：{{ ask.author }} · 目的地：{{ ask.city }} · {{ ask.views }} 浏览 · {{ ask.created_at }}</div>
+      <form method="post" action="/you/asks/{{ ask.id }}/like">
+        <button type="submit" class="qad-like-btn">👍 赞同 ({{ ask.likes }})</button>
       </form>
-    </section>
-  </main>
-</body>
-</html>
+    </div>
+  </section>
+
+  <section class="qad-card">
+    <h2 class="qad-ans-title">全部回答（{{ answers|length }}）</h2>
+    {% if answers %}
+      {% for ans in answers %}
+      <div class="qad-ans-item">
+        <div class="qad-ans-head">
+          <strong>{{ ans.author }}</strong>
+          <span>{{ ans.created_at }} · {{ ans.likes }} 赞</span>
+        </div>
+        <p class="qad-ans-text">{{ ans.content }}</p>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:#8c96a4;font-size:13px;">还没有回答，快来抢沙发分享你的旅行经验吧。</p>
+    {% endif %}
+  </section>
+
+  <section class="qad-card qad-form">
+    <h2 class="qad-ans-title">写回答</h2>
+    <form method="post" action="/you/asks/{{ ask.id }}/answer">
+      <textarea name="content" required placeholder="输入你的真实出行经验、避坑建议或交通攻略..."></textarea>
+      <button type="submit" class="qad-sub-btn">发布回答</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
