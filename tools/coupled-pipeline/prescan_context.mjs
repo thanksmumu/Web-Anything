@@ -89,6 +89,33 @@ export function loadPrescanContext(evidenceRoot) {
         lines.push(`  * [${gate.category}] ${gate.route} -> "${gate.label}" (${gate.element_id})`);
       }
     }
+    const ledgerPath = path.join(evidenceRoot, "fidelity_ledger", "fidelity_ledger.json");
+    const shardsPath = path.join(evidenceRoot, "fidelity_ledger", "affected_shards.json");
+    if (existsSync(ledgerPath)) {
+      try {
+        const ledger = JSON.parse(readFileSync(ledgerPath, "utf8"));
+        const c = ledger.counts || {};
+        lines.push(
+          `- 1:1 Fidelity Ledger (${ledgerPath}): overall=${ledger.overall_1to1_pct ?? 0}% (verified_1to1=${c.verified_1to1 ?? 0}, missing_evidence=${c.missing_evidence ?? 0}, missing_impl=${c.missing_impl ?? 0}, visual_mismatch=${c.visual_mismatch ?? 0}, interaction_broken=${c.interaction_broken ?? 0}). Always keep \`route_map.json\` updated for any renamed local route so visual diff maps 100% of source captures.`,
+        );
+      } catch {
+        // Ignore malformed optional ledger
+      }
+    }
+    if (existsSync(shardsPath)) {
+      try {
+        const ash = JSON.parse(readFileSync(shardsPath, "utf8"));
+        const frozen = Array.isArray(ash.frozen_verified_routes) ? ash.frozen_verified_routes : [];
+        const aff = Array.isArray(ash.affected_shards) ? ash.affected_shards : [];
+        if (aff.length > 0) {
+          lines.push(
+            `- TARGETED SHARD REPAIR SCOPE (${shardsPath}): edit ONLY affected families=[${aff.map((s) => `${s.family}(${(s.routes || []).length})`).slice(0, 10).join(", ")}]. Do NOT regress already verified_1to1 frozen routes (${frozen.length}): ${frozen.slice(0, 12).join(", ")}.`,
+          );
+        }
+      } catch {
+        // Ignore malformed optional affected shards
+      }
+    }
     return lines.join("\n");
   } catch {
     return null;

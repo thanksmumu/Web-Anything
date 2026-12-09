@@ -418,16 +418,21 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
       if [[ -f "$workspace/evidence/web_graph/checkpoint.json" ]]; then
         prescan_resume_args+=(--resume)
       fi
-      log "running opt-in 0-LLM Full-mode breadth pre-scan (web_prescan.py)"
+      log "running 0-LLM Full-mode breadth pre-scan (web_prescan.py --converge --probe-in-page)"
       set +u
+      prescan_converge_args=()
+      if [[ ${WEBANYTHING_PRESCAN_CONVERGE:-1} == 1 ]]; then
+        prescan_converge_args+=(--converge --probe-in-page)
+      fi
       "$prescan_py" "$script_dir/web_prescan.py" scan \
         --site-id "$site_id" \
         --url "$source_url" \
         --evidence-dir "$workspace/evidence" \
         --storage-state "$storage_state" \
-        --max-pages "${WEBANYTHING_PRESCAN_MAX_PAGES:-16}" \
-        --max-depth "${WEBANYTHING_PRESCAN_MAX_DEPTH:-2}" \
+        --max-pages "${WEBANYTHING_PRESCAN_MAX_PAGES:-80}" \
+        --max-depth "${WEBANYTHING_PRESCAN_MAX_DEPTH:-4}" \
         --max-family-deep "${WEBANYTHING_PRESCAN_MAX_FAMILY_DEEP:-2}" \
+        "${prescan_converge_args[@]}" \
         "${prescan_resume_args[@]}" \
         >"$run_root/web-prescan.json" 2>"$run_root/web-prescan.log" || log "warning: web_prescan exited non-zero; continuing with Coupled Builder"
       if [[ -f "$workspace/evidence/web_graph/graph.json" && -f "$script_dir/wave_planner.py" ]]; then
@@ -543,6 +548,53 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
 
   if [[ -f "$verifier_output/repair-package.json" ]]; then
     cp "$verifier_output/repair-package.json" "$workspace/evidence/independent-repair-package-latest.json"
+  fi
+  # Controller Auto-Recapture & 1:1 Fidelity Ledger Gate (Full mode):
+  # Deterministically compute fidelity_ledger.json + web_recapture_requests.json + affected_shards.json,
+  # automatically recapture missing URLs / action_paths BEFORE handing off to the repair Builder.
+  if [[ ! -f "$run_root/task-request.json" && -f "$script_dir/fidelity_ledger.py" ]]; then
+    ledger_py=${WEBANYTHING_PYTHON:-python3}
+    ledger_out="$workspace/evidence/fidelity_ledger"
+    ledger_args=(
+      "$script_dir/fidelity_ledger.py"
+      --candidate "$candidate"
+      --evidence-dir "$workspace/evidence"
+      --out-dir "$ledger_out"
+    )
+    [[ -f "$verifier_output/preflight-browser.json" ]] && ledger_args+=(--browser-report "$verifier_output/preflight-browser.json")
+    [[ -f "$verifier_output/preflight-diff.json" ]] && ledger_args+=(--visual-report "$verifier_output/preflight-diff.json")
+    [[ -f "$verifier_output/repair-package.json" ]] && ledger_args+=(--repair-package "$verifier_output/repair-package.json")
+    "$ledger_py" -B "${ledger_args[@]}" >"$run_root/fidelity-ledger-c${cycle}.json" 2>"$run_root/fidelity-ledger-c${cycle}.log" || true
+
+    if [[ ${WEBANYTHING_AUTO_RECAPTURE:-1} == 1 && $allow_frozen_source_evidence -eq 0 && -f "$ledger_out/web_recapture_requests.json" && -f "$script_dir/web_prescan.py" ]]; then
+      recap_needed=$("$ledger_py" - "$ledger_out/web_recapture_requests.json" <<'PY'
+import json, sys
+try:
+    d = json.loads(open(sys.argv[1], encoding="utf-8").read())
+    print(len(d.get("requests") or []) + len(d.get("action_paths") or []))
+except Exception:
+    print(0)
+PY
+      )
+      if [[ "${recap_needed:-0}" -gt 0 ]]; then
+        log "Auto-Recapture Gate: capturing $recap_needed missing Web URL/action_path target(s) before repair Builder"
+        "$ledger_py" -B "$script_dir/web_prescan.py" recapture \
+          --site-id "$site_id" \
+          --url "$source_url" \
+          --evidence-dir "$workspace/evidence" \
+          --storage-state "$storage_state" \
+          --requests "$ledger_out/web_recapture_requests.json" \
+          >"$run_root/auto-recapture-c${cycle}.json" 2>"$run_root/auto-recapture-c${cycle}.log" || log "warning: auto-recapture exited non-zero; continuing to Builder"
+        "$ledger_py" -B "${ledger_args[@]}" >"$run_root/fidelity-ledger-c${cycle}-post.json" 2>>"$run_root/fidelity-ledger-c${cycle}.log" || true
+      fi
+    fi
+    if [[ -f "$ledger_out/affected_shards.json" && -f "$script_dir/wave_planner.py" ]]; then
+      "$ledger_py" -B "$script_dir/wave_planner.py" plan-repair \
+        --affected-shards "$ledger_out/affected_shards.json" \
+        --site-id "$site_id" \
+        --out "$ledger_out/repair-wave-plan.json" \
+        >"$run_root/repair-wave-plan-c${cycle}.json" 2>&1 || true
+    fi
   fi
   force_builder=1
   builder_result=""

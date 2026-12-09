@@ -588,6 +588,56 @@ def validate_coverage_manifest(manifest: dict[str, Any], *, strict: bool = True)
     }
 
 
+def plan_targeted_repair_waves(
+    affected_shards_data: dict[str, Any],
+    *,
+    site_id: str = "",
+    max_shards: int = 3,
+) -> dict[str, Any]:
+    """Build a disjoint targeted repair plan from `affected_shards.json`, freezing verified 1:1 routes."""
+    frozen = list(affected_shards_data.get("frozen_verified_routes") or [])
+    raw_shards = [
+        s
+        for s in (affected_shards_data.get("affected_shards") or [])
+        if isinstance(s, dict) and s.get("needs_local_repair")
+    ]
+    repair_families: list[dict[str, Any]] = []
+    for sh in raw_shards:
+        fam = _slug(str(sh.get("family") or "family"))
+        routes = [
+            str(r.get("local_route") or r.get("source_route") or "/")
+            for r in (sh.get("routes") or [])
+            if isinstance(r, dict)
+        ]
+        repair_families.append(
+            {
+                "id": fam,
+                "routes": list(dict.fromkeys(routes)),
+                "source_archetype": "interactive_app",
+                "depth_tier": "stateful_closed_loop",
+                "risk_gate_count": 0,
+                "in_page_states_count": len(routes),
+                "defect_count": len(sh.get("routes") or []),
+            }
+        )
+    base_plan = plan_waves_from_families(
+        site_id or "site",
+        repair_families,
+        max_shards=max(1, min(max_shards, max(1, len(repair_families)))),
+    )
+    return {
+        "schema_version": 1,
+        "mode": "targeted_repair",
+        "site_id": site_id or "site",
+        "is_fully_1to1": bool(affected_shards_data.get("is_fully_1to1")),
+        "frozen_verified_routes": frozen,
+        "affected_family_count": len(repair_families),
+        "wave1_base": base_plan["wave1_base"],
+        "wave2_parallel": base_plan["wave2_parallel"],
+        "disjoint_check": base_plan["disjoint_check"],
+    }
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="WebAnything Fork-Join Wave Planner & 3-Tier Coverage Validator")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -603,6 +653,12 @@ def _build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Fail with exit code 3 if coverage_report.json reports exploration is not yet complete",
     )
+
+    p_rep = sub.add_parser("plan-repair", help="Generate targeted disjoint repair wave plan from affected_shards.json")
+    p_rep.add_argument("--affected-shards", type=Path, required=True, help="Path to affected_shards.json")
+    p_rep.add_argument("--site-id", type=str, default="")
+    p_rep.add_argument("--out", type=Path, required=True, help="Output repair-wave-plan.json path")
+    p_rep.add_argument("--max-shards", type=int, default=3)
 
     p_disjoint = sub.add_parser("check-disjoint", help="Verify Wave 2 shards have zero write collisions")
     p_disjoint.add_argument("wave_plan", type=Path)
@@ -657,6 +713,25 @@ def main(argv: list[str] | None = None) -> int:
         if not gate_ok:
             return 3
         return 0
+
+    if args.cmd == "plan-repair":
+        raw = json.loads(args.affected_shards.read_text(encoding="utf-8"))
+        plan = plan_targeted_repair_waves(raw, site_id=args.site_id, max_shards=args.max_shards)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(
+            json.dumps(
+                {
+                    "status": "ok" if plan["disjoint_check"]["passed"] else "collision",
+                    "out": str(args.out),
+                    "affected_families": plan["affected_family_count"],
+                    "frozen_verified_routes": len(plan["frozen_verified_routes"]),
+                    "disjoint": plan["disjoint_check"]["passed"],
+                },
+                ensure_ascii=False,
+            )
+        )
+        return 0 if plan["disjoint_check"]["passed"] else 2
 
     if args.cmd == "check-disjoint":
         plan = json.loads(args.wave_plan.read_text(encoding="utf-8"))

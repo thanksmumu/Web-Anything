@@ -678,4 +678,215 @@ def test_artifact_gap_detector_discovers_missing_l2_and_closes_after_recapture(t
     assert rep_after["summary"]["ungrounded_frontend_subpages_count"] == 0
 
 
+def test_seo_url_filter_and_action_path_recapture_loader(tmp_path: Path):
+    from webanything.web_graph_explorer import is_low_value_seo_url
+
+    assert is_low_value_seo_url("https://www.ctrip.com/pages/public/sitemap/sitemap.htm") is True
+    assert is_low_value_seo_url("https://flights.ctrip.com/booking/hot-city-flights-sitemap.html") is True
+    assert is_low_value_seo_url("https://www.ctrip.com/pages/public/link/ctrip_link.html") is True
+    assert is_low_value_seo_url("https://www.ctrip.com/contents/emailunsubscribeonline/subscribe.aspx") is True
+    assert is_low_value_seo_url("https://www.ctrip.com/anything", "友情链接") is True
+    assert is_low_value_seo_url("https://lipin.ctrip.com/", "携程礼品卡") is False
+    assert is_low_value_seo_url("https://my.ctrip.com/myinfo/home", "我的携程") is False
+
+    wp = _load_mod("web_prescan_v4_test", "tools/coupled-pipeline/web_prescan.py")
+    req_file = tmp_path / "recap.json"
+    req_file.write_text(
+        json.dumps(
+            {
+                "requests": [{"url": "https://my.ctrip.com/myinfo/coupon"}],
+                "action_paths": [
+                    {
+                        "url": "https://www.ctrip.com/hotels",
+                        "state_id": "hotels_price_filter",
+                        "steps": [{"action": "click", "label": "价格星级"}],
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    urls, action_paths = wp._load_recapture_targets(str(req_file), ["https://lipin.ctrip.com/"])
+    assert urls == ["https://lipin.ctrip.com/", "https://my.ctrip.com/myinfo/coupon"]
+    assert len(action_paths) == 1
+    assert action_paths[0]["state_id"] == "hotels_price_filter"
+
+
+def test_audit_web_coverage_suggests_blank_and_frontier_excluding_seo():
+    from webanything.web_graph_explorer import audit_web_coverage
+
+    cov = audit_web_coverage(
+        {"templates": [], "edges": [], "safety_blocked_events": []},
+        {"seed_url": "https://www.ctrip.com/", "nav_route_families": [{"route_family": "/hotels", "url": "https://hotels.ctrip.com/"}]},
+        captured_records=[
+            {
+                "route_id": "blank_page",
+                "source_url": "https://m.ctrip.com/webapp/myctrip",
+                "canonical_local_route": "/m/webapp/myctrip",
+                "route_family": "/m/webapp/myctrip",
+                "is_blank": True,
+                "status": "ok",
+            },
+            {
+                "route_id": "home",
+                "source_url": "https://www.ctrip.com/",
+                "canonical_local_route": "/",
+                "route_family": "/",
+                "is_blank": False,
+                "has_full_screenshot": True,
+                "has_dom_snapshot": True,
+                "status": "ok",
+            },
+        ],
+        convergence_meta={
+            "stop_reason": "budget_cap_hit",
+            "remaining_frontier_count": 2,
+            "remaining_frontier_sample": [
+                "https://www.ctrip.com/pages/public/sitemap/sitemap.htm",
+                "https://flights.ctrip.com/online/channel/domestic",
+            ],
+        },
+    )
+    kinds = {item["kind"]: item["url"] for item in cov["suggested_recapture"]}
+    assert kinds["uncaptured_nav_family"] == "https://hotels.ctrip.com/"
+    assert kinds["blank_or_error_route"] == "https://m.ctrip.com/webapp/myctrip"
+    assert kinds["frontier_high_priority"] == "https://flights.ctrip.com/online/channel/domestic"
+    assert all("sitemap" not in item["url"] for item in cov["suggested_recapture"])
+    assert cov["full_screenshot_coverage_pct"] == 50.0
+    assert cov["dom_snapshot_coverage_pct"] == 50.0
+
+
+def test_visual_diff_route_map_and_full_page_banded_comparison(tmp_path: Path):
+    from PIL import Image, ImageDraw
+
+    pvd = _load_mod("pvd_v4_test", "tools/coupled-pipeline/preflight_visual_diff.py")
+    rm_path = tmp_path / "route_map.json"
+    rm_path.write_text(json.dumps({"routes": {"/custom/src": "/local/custom"}}), encoding="utf-8")
+    rmap = pvd.load_route_map(tmp_path, rm_path)
+
+    reg = {"/", "/gifts", "/my/home", "/local/custom", "/help"}
+    assert pvd.resolve_candidate_route("/custom/src", stem="custom", registered_rules=reg, route_map=rmap) == ("/local/custom", "route_map")
+    assert pvd.resolve_candidate_route("/lipin", stem="lipin", registered_rules=reg, route_map=rmap) == ("/gifts", "semantic_alias")
+    assert pvd.resolve_candidate_route("/myinfo/home", stem="myinfo", registered_rules=reg, route_map=rmap) == ("/my/home", "semantic_alias")
+    assert pvd.resolve_candidate_route("/help.html", stem="help", registered_rules=reg, route_map=rmap) == ("/help", "normalized_alias")
+    assert pvd.resolve_candidate_route("/does-not-exist", stem="x", registered_rules=reg, route_map=rmap) == ("/does-not-exist", "unmapped")
+
+    # Identical top 1000px band, wildly different below-the-fold band (1000..2000)
+    src_full = tmp_path / "src_full.png"
+    cand_full = tmp_path / "cand_full.png"
+    im_s = Image.new("RGB", (600, 2000), (240, 244, 248))
+    im_c = Image.new("RGB", (600, 2000), (240, 244, 248))
+    ds = ImageDraw.Draw(im_s)
+    dc = ImageDraw.Draw(im_c)
+    ds.rectangle([40, 1100, 560, 1900], fill=(20, 40, 80))
+    dc.rectangle([40, 1100, 560, 1900], fill=(255, 255, 255))
+    im_s.save(src_full)
+    im_c.save(cand_full)
+
+    fp = pvd.compare_full_page_screenshots(src_full, cand_full, band_height=1000)
+    assert fp["bands_compared"] == 2
+    assert fp["bands"][0]["ssim"] > 0.99
+    assert fp["below_fold_mean_ssim"] < 0.70
+
+
+def test_fidelity_ledger_and_targeted_repair_wave_planner(tmp_path: Path):
+    from PIL import Image
+
+    fl = _load_mod("fidelity_ledger_test", "tools/coupled-pipeline/fidelity_ledger.py")
+    wp = _load_mod("wave_planner_v4_test", "tools/coupled-pipeline/wave_planner.py")
+
+    cand = tmp_path / "cand"
+    cand.mkdir()
+    (cand / "app.py").write_text(
+        """from flask import Flask
+app = Flask(__name__)
+@app.route("/")
+def home(): return "ok"
+@app.route("/gifts")
+def gifts(): return "ok"
+@app.route("/my/home")
+def my_home(): return "ok"
+""",
+        encoding="utf-8",
+    )
+
+    ev = tmp_path / "evidence"
+    rdir = ev / "authorized-browser-export" / "routes"
+    gdir = ev / "web_graph"
+    rdir.mkdir(parents=True)
+    gdir.mkdir(parents=True)
+
+    # 1. Verified homepage
+    Image.new("RGB", (100, 100), (255, 255, 255)).save(rdir / "home.source-visible.png")
+    (rdir / "home.json").write_text(
+        json.dumps({"source_url": "https://www.ctrip.com/", "canonical_local_route": "/", "visible_text": "携程首页 酒店 机票"}),
+        encoding="utf-8",
+    )
+    # 2. Semantic-aliased /lipin -> /gifts with visual mismatch + uncaptured in-page modal state
+    Image.new("RGB", (100, 100), (255, 255, 255)).save(rdir / "lipin.source-visible.png")
+    (rdir / "lipin.json").write_text(
+        json.dumps(
+            {
+                "source_url": "https://lipin.ctrip.com/",
+                "canonical_local_route": "/lipin",
+                "visible_text": "携程礼品卡",
+                "in_page_states": [{"state_id": "lipin_modal", "trigger_label": "查看卡面", "trigger_selector": ".card-btn"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    # 3. Missing impl route (/myinfo/coupon not in cand)
+    Image.new("RGB", (100, 100), (255, 255, 255)).save(rdir / "coupon.source-visible.png")
+    (rdir / "coupon.json").write_text(
+        json.dumps({"source_url": "https://my.ctrip.com/myinfo/coupon", "canonical_local_route": "/myinfo/coupon", "visible_text": "优惠券列表"}),
+        encoding="utf-8",
+    )
+    # 4. SEO noise route (must be ignored by ledger!)
+    (rdir / "sitemap.json").write_text(
+        json.dumps({"source_url": "https://www.ctrip.com/pages/public/sitemap/sitemap.htm", "canonical_local_route": "/pages/public/sitemap/sitemap.htm", "visible_text": "网站地图"}),
+        encoding="utf-8",
+    )
+
+    (gdir / "coverage_report.json").write_text(
+        json.dumps({"uncaptured_nav_families": [{"label": "攻略", "url": "https://you.ctrip.com/", "canonical_local_route": "/you", "route_family": "/you"}]}),
+        encoding="utf-8",
+    )
+    vis_rep = tmp_path / "preflight-diff.json"
+    vis_rep.write_text(
+        json.dumps(
+            {
+                "routes": [
+                    {"source_route": "/", "route": "/", "http_status": 200, "visual": {"ssim": 0.88}, "text_f1": {"f1": 0.9}},
+                    {"source_route": "/lipin", "route": "/gifts", "http_status": 200, "visual": {"ssim": 0.30}, "text_f1": {"f1": 0.5}},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    br_rep = tmp_path / "preflight-browser.json"
+    br_rep.write_text(json.dumps({"routes": [{"route": "/", "status": 200, "broken_imgs": [], "overflow_px": 0}]}), encoding="utf-8")
+
+    res = fl.build_fidelity_ledger(
+        candidate_root=cand,
+        evidence_dir=ev,
+        browser_report_path=br_rep,
+        visual_report_path=vis_rep,
+    )
+    ledger = res["ledger"]
+    assert ledger["is_fully_1to1"] is False
+    assert ledger["counts"]["verified_1to1"] == 1
+    assert ledger["counts"]["visual_mismatch"] == 1
+    assert ledger["counts"]["missing_impl"] == 1
+    assert ledger["counts"]["missing_evidence"] == 1
+    assert res["recapture_bundle"]["requests"][0]["url"] == "https://you.ctrip.com/"
+    assert len(res["recapture_bundle"]["action_paths"]) == 1
+    assert res["recapture_bundle"]["action_paths"][0]["state_id"] == "lipin_modal"
+
+    repair_plan = wp.plan_targeted_repair_waves(res["affected_shards"], site_id="ctrip")
+    assert repair_plan["frozen_verified_routes"] == ["/"]
+    assert repair_plan["affected_family_count"] == 2
+    assert repair_plan["disjoint_check"]["passed"] is True
+
+
+
 

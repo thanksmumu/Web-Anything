@@ -141,8 +141,11 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _load_recapture_urls(requests_path: str, explicit_urls: list[str]) -> list[str]:
+def _load_recapture_targets(
+    requests_path: str, explicit_urls: list[str]
+) -> tuple[list[str], list[dict[str, object]]]:
     urls: list[str] = [u.strip() for u in explicit_urls if str(u).strip()]
+    action_paths: list[dict[str, object]] = []
     if requests_path:
         data = json.loads(Path(requests_path).read_text(encoding="utf-8"))
         if isinstance(data, list):
@@ -155,16 +158,33 @@ def _load_recapture_urls(requests_path: str, explicit_urls: list[str]) -> list[s
                 or data.get("remaining_frontier_sample")
                 or []
             )
+            for ap in data.get("action_paths") or []:
+                if isinstance(ap, dict) and ap.get("url") and ap.get("steps"):
+                    action_paths.append(ap)
         else:
             items = []
         for item in items:
             if isinstance(item, str) and item.strip():
                 urls.append(item.strip())
             elif isinstance(item, dict):
+                if item.get("steps") and (item.get("url") or item.get("requested_url") or item.get("target_url")):
+                    action_paths.append(
+                        {
+                            "url": str(item.get("url") or item.get("requested_url") or item.get("target_url")).strip(),
+                            "state_id": str(item.get("state_id") or item.get("id") or ""),
+                            "steps": list(item.get("steps") or []),
+                        }
+                    )
+                    continue
                 cand = str(item.get("url") or item.get("requested_url") or item.get("target_url") or "").strip()
                 if cand:
                     urls.append(cand)
-    return list(dict.fromkeys(urls))
+    return list(dict.fromkeys(urls)), action_paths
+
+
+def _load_recapture_urls(requests_path: str, explicit_urls: list[str]) -> list[str]:
+    urls, _ = _load_recapture_targets(requests_path, explicit_urls)
+    return urls
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -173,6 +193,7 @@ def main(argv: list[str] | None = None) -> int:
         converge = bool(args.converge)
         max_pages = args.max_pages if args.max_pages is not None else (120 if converge else 16)
         max_depth = args.max_depth if args.max_depth is not None else (4 if converge else 2)
+        max_probes = max(8, int(args.max_in_page_probes)) if converge and args.max_in_page_probes == 4 else max(0, int(args.max_in_page_probes))
         cfg = WebPrescanConfig(
             site_id=args.site_id,
             display_name=args.name or args.site_id,
@@ -189,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
             dsw_graph_out=Path(args.dsw_graph_out).resolve() if args.dsw_graph_out else None,
             converge=converge,
             probe_in_page=bool(args.probe_in_page or converge),
-            max_in_page_probes_per_page=max(0, int(args.max_in_page_probes)),
+            max_in_page_probes_per_page=max_probes,
             max_zero_gain_streak=max(1, int(args.max_zero_gain)),
         )
         summary = WebGraphExplorer(cfg).scan()
@@ -198,8 +219,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "recapture":
         ev_dir = Path(args.evidence_dir).resolve()
-        target_urls = _load_recapture_urls(args.requests, list(args.target_url or []))
-        if not target_urls:
+        target_urls, action_paths = _load_recapture_targets(args.requests, list(args.target_url or []))
+        if not target_urls and not action_paths:
             print("error: provide --requests <json> or at least one --target-url", file=sys.stderr)
             return 2
         prior_count = 0
@@ -212,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
         converge_recap = bool(getattr(args, "converge", False))
         default_cap = prior_count + len(target_urls) + (48 if converge_recap else 8)
         max_pages = args.max_pages if args.max_pages > 0 else default_cap
+        max_probes = max(8, int(args.max_in_page_probes)) if converge_recap and args.max_in_page_probes == 4 else max(0, int(args.max_in_page_probes))
         cfg = WebPrescanConfig(
             site_id=args.site_id,
             display_name=args.name or args.site_id,
@@ -228,8 +250,9 @@ def main(argv: list[str] | None = None) -> int:
             dsw_graph_out=Path(args.dsw_graph_out).resolve() if args.dsw_graph_out else None,
             converge=converge_recap,
             probe_in_page=True,
-            max_in_page_probes_per_page=max(0, int(args.max_in_page_probes)),
+            max_in_page_probes_per_page=max_probes,
             recapture_urls=tuple(target_urls),
+            recapture_action_paths=tuple(action_paths),
         )
         summary = WebGraphExplorer(cfg).scan()
         print(json.dumps(summary, ensure_ascii=False, indent=2))

@@ -1520,6 +1520,8 @@ def run_browser_preflight(
     height: int = 1000,
     extra_viewports: list[tuple[int, int]] | tuple[tuple[int, int], ...] = ((1280, 800),),
     max_subroutes: int = 5,
+    all_routes: bool = False,
+    target_routes: list[str] | tuple[str, ...] | None = None,
     overflow_tolerance_px: int = 4,
     probe_mutations: bool = True,
     probe_ctas: bool = True,
@@ -1859,16 +1861,27 @@ def run_browser_preflight(
             home = audit_one("/")
             route_reports.append({k: v for k, v in home.items() if k != "internal_links"})
 
-            visited = {"/", "/_reset", "/api/reset", "/reset", "/reset/", "/_health", "/favicon.ico"}
+            visited = {"/", "/_reset", "/api/reset", "/reset", "/reset/", "/_health", "/favicon.ico", "/signout", "/logout"}
             static_flask_gets = [
                 r.rule
                 for r in sorted(app.url_map.iter_rules(), key=lambda x: x.rule)
                 if "GET" in (r.methods or set())
                 and "<" not in r.rule
                 and not r.rule.startswith(("/static/", "/assets/", "/api/", "/_"))
+                and not r.rule.endswith(("/export", "/delete", "/cancel", "/signout", "/logout"))
                 and r.rule not in visited
             ]
-            to_visit = _select_diverse_subroutes(home["internal_links"] + static_flask_gets, visited, max_subroutes)
+            if target_routes:
+                to_visit = [
+                    r if r.startswith("/") else f"/{r}"
+                    for r in dict.fromkeys(str(x).strip() for x in target_routes if str(x).strip())
+                    if r not in visited
+                ]
+            elif all_routes or max_subroutes <= 0:
+                merged_routes = list(dict.fromkeys(static_flask_gets + list(home["internal_links"])))
+                to_visit = [r for r in merged_routes if r not in visited][:120]
+            else:
+                to_visit = _select_diverse_subroutes(home["internal_links"] + static_flask_gets, visited, max_subroutes)
             for sub in to_visit:
                 sub_res = audit_one(sub)
                 route_reports.append({k: v for k, v in sub_res.items() if k != "internal_links"})
@@ -2038,6 +2051,8 @@ def run_browser_preflight(
             "stale_cache_headers": stale_cache_headers[:10],
         }
 
+        registered_static_total = len(static_flask_gets) + 1
+        checked_static = len({r["route"].split("?", 1)[0] for r in route_reports if r["route"].split("?", 1)[0] in set(static_flask_gets) | {"/"}})
         report: dict[str, Any] = {
             "schema_version": 2,
             "status": "failed" if failures else "passed",
@@ -2045,6 +2060,9 @@ def run_browser_preflight(
             "overflow_tolerance_px": overflow_tolerance_px,
             "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
             "routes_checked": len(route_reports),
+            "total_registered_get_routes": registered_static_total,
+            "route_coverage_pct": round(checked_static * 100.0 / max(1, registered_static_total), 1),
+            "all_routes_mode": bool(all_routes or max_subroutes <= 0),
             "routes": route_reports,
             "responsive_checks": responsive_checks,
             "console_errors": console_errors[:30],
@@ -2080,7 +2098,9 @@ def main() -> int:
     parser.add_argument("--height", type=int, default=1000)
     parser.add_argument("--extra-viewports", type=str, default="1280x800")
     parser.add_argument("--no-extra-viewports", action="store_true")
-    parser.add_argument("--max-subroutes", type=int, default=5)
+    parser.add_argument("--max-subroutes", type=int, default=5, help="Max subroutes to check (0 = all registered routes)")
+    parser.add_argument("--all-routes", action="store_true", help="Audit all registered static GET routes + discovered homepage links")
+    parser.add_argument("--routes", type=str, default="", help="Optional comma-separated explicit route list for targeted shard audit")
     parser.add_argument("--no-mutation-probe", action="store_true")
     parser.add_argument("--no-cta-probe", action="store_true")
     parser.add_argument("--evidence-dir", type=Path, default=None)
@@ -2091,6 +2111,7 @@ def main() -> int:
     if out.is_relative_to(root):
         raise ValueError("Preflight browser output must be outside the candidate")
     extra_vps = [] if args.no_extra_viewports else _parse_extra_viewports(args.extra_viewports)
+    explicit_routes = [r.strip() for r in (args.routes or "").split(",") if r.strip()]
     try:
         report = run_browser_preflight(
             root,
@@ -2098,6 +2119,8 @@ def main() -> int:
             height=args.height,
             extra_viewports=extra_vps,
             max_subroutes=args.max_subroutes,
+            all_routes=bool(args.all_routes),
+            target_routes=explicit_routes or None,
             probe_mutations=not args.no_mutation_probe,
             probe_ctas=not args.no_cta_probe,
             evidence_dir=args.evidence_dir.resolve() if args.evidence_dir else None,

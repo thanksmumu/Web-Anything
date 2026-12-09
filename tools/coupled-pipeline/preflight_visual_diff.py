@@ -600,6 +600,207 @@ def _load_flask_app(candidate_root: Path) -> Any:
     return app
 
 
+_COMMON_ROUTE_ALIASES: dict[str, tuple[str, ...]] = {
+    "/lipin": ("/gifts", "/gift-cards", "/gift"),
+    "/zc": ("/gifts", "/gift-cards"),
+    "/ct": ("/corporate", "/corp", "/business"),
+    "/kefu": ("/customer-service", "/service", "/support", "/help"),
+    "/kefu/index": ("/customer-service", "/service", "/support", "/help"),
+    "/myinfo/home": ("/my/home", "/my", "/account"),
+    "/myorder/all": ("/orders", "/my/orders"),
+    "/favorite/myfav": ("/my/favorites", "/favorites"),
+    "/home/passenger/passengerlist": ("/my/passengers", "/passengers"),
+    "/myinfo/passenger": ("/my/passengers", "/passengers"),
+    "/sinfo/myinfo/accountcenter/userinfoupdate": ("/my/profile", "/profile"),
+    "/messagelist/message/message/messagelist": ("/my/messages", "/messages"),
+    "/you/travels": ("/guides/community", "/guides", "/community"),
+    "/you/asks": ("/guides/community", "/community", "/guides"),
+    "/you/members": ("/guides/community", "/community"),
+}
+
+
+def load_route_map(candidate_root: Path, explicit_path: Path | None = None) -> dict[str, str]:
+    """Load explicit source-route -> candidate-local-route mapping (`route_map.json`)."""
+    candidates = [p for p in (explicit_path, candidate_root / "route_map.json") if p is not None and p.is_file()]
+    mapping: dict[str, str] = {}
+    for p in candidates:
+        try:
+            raw = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(raw, dict):
+            entries = raw.get("routes") if isinstance(raw.get("routes"), dict) else raw
+            if isinstance(entries, dict):
+                for k, v in entries.items():
+                    if isinstance(k, str) and isinstance(v, str) and v.startswith("/"):
+                        mapping[k.strip()] = v.strip()
+                    elif isinstance(k, str) and isinstance(v, dict) and isinstance(v.get("local_route"), str):
+                        mapping[k.strip()] = str(v["local_route"]).strip()
+            elif isinstance(raw.get("routes"), list):
+                for item in raw["routes"]:
+                    if isinstance(item, dict) and item.get("source_route") and item.get("local_route"):
+                        mapping[str(item["source_route"]).strip()] = str(item["local_route"]).strip()
+        break
+    return mapping
+
+
+def resolve_candidate_route(
+    source_route: str,
+    *,
+    stem: str,
+    registered_rules: set[str],
+    route_map: dict[str, str],
+) -> tuple[str, str]:
+    """Resolve a source canonical route to the candidate's actual local route.
+
+    Returns ``(resolved_route, resolution_method)`` where method is one of:
+    ``exact``, ``route_map``, ``normalized_alias``, ``semantic_alias``, or ``unmapped``.
+    """
+    src = (source_route or "/").split("?", 1)[0].strip() or "/"
+    if not src.startswith("/"):
+        src = "/" + src
+    src_norm = src.rstrip("/") or "/"
+
+    # 1. Explicit route_map.json (by exact route, normalized route, or stem)
+    for key in (source_route, src, src_norm, stem):
+        if key in route_map:
+            return route_map[key], "route_map"
+
+    # 2. Exact match in Flask url_map
+    if src in registered_rules:
+        return src, "exact"
+    if src_norm in registered_rules:
+        return src_norm, "exact"
+
+    # 3. Strip .html/.htm/.aspx and trailing /index
+    stripped = re.sub(r"\.(?:html?|aspx?)$", "", src_norm, flags=re.IGNORECASE)
+    stripped = re.sub(r"/index$", "", stripped, flags=re.IGNORECASE) or "/"
+    if stripped in registered_rules:
+        return stripped, "normalized_alias"
+
+    # 4. Semantic alias table (only accepts routes actually registered on this candidate)
+    for key in (src_norm.lower(), stripped.lower()):
+        for cand in _COMMON_ROUTE_ALIASES.get(key, ()):
+            if cand in registered_rules:
+                return cand, "semantic_alias"
+
+    return source_route or "/", "unmapped"
+
+
+def compare_full_page_screenshots(
+    source_full_png: Path,
+    candidate_full_png: Path,
+    *,
+    band_height: int = 1000,
+    max_bands: int = 10,
+) -> dict[str, Any]:
+    """Compare full-page screenshots in vertical bands so below-the-fold fidelity is measured."""
+    with Image.open(source_full_png) as s_im, Image.open(candidate_full_png) as c_im:
+        src_rgb = s_im.convert("RGB")
+        cand_rgb = c_im.convert("RGB")
+        sw, sh = src_rgb.size
+        cw, ch = cand_rgb.size
+        if cw != sw:
+            new_ch = max(1, int(round(ch * (sw / max(1, cw)))))
+            cand_rgb = cand_rgb.resize((sw, new_ch), Image.Resampling.LANCZOS)
+            cw, ch = cand_rgb.size
+
+        height_ratio = round(ch / max(1, sh), 4)
+        compare_h = min(sh, ch, band_height * max_bands)
+        bands: list[dict[str, Any]] = []
+        y = 0
+        idx = 0
+        while y < compare_h and idx < max_bands:
+            y2 = min(compare_h, y + band_height)
+            if y2 - y < 80:
+                break
+            sb = src_rgb.crop((0, y, sw, y2))
+            cb = cand_rgb.crop((0, y, sw, y2))
+            sb_g = sb.convert("L").resize((240, max(40, int(240 * (y2 - y) / max(1, sw)))), Image.Resampling.LANCZOS)
+            cb_g = cb.convert("L").resize(sb_g.size, Image.Resampling.LANCZOS)
+            ssim = round(_patch_ssim_gray(sb_g, cb_g), 4)
+            diff_im = ImageChops.difference(sb, cb)
+            mean_diff = sum(ImageStat.Stat(diff_im).mean) / (3.0 * 255.0)
+            px_sim = round(max(0.0, 1.0 - mean_diff), 4)
+            bands.append(
+                {
+                    "band": idx,
+                    "y_range": [y, y2],
+                    "ssim": ssim,
+                    "pixel_similarity": px_sim,
+                }
+            )
+            y = y2
+            idx += 1
+
+        if not bands:
+            return {"bands_compared": 0, "height_ratio": height_ratio}
+        mean_ssim = round(sum(b["ssim"] for b in bands) / len(bands), 4)
+        below = bands[1:]
+        below_mean = round(sum(b["ssim"] for b in below) / len(below), 4) if below else mean_ssim
+        worst = min(bands, key=lambda b: b["ssim"])
+        return {
+            "source_full_size": [sw, sh],
+            "candidate_full_size": [cw, ch],
+            "height_ratio": height_ratio,
+            "bands_compared": len(bands),
+            "mean_band_ssim": mean_ssim,
+            "below_fold_mean_ssim": below_mean,
+            "worst_band": worst,
+            "bands": bands,
+        }
+
+
+def _audit_official_grounding(candidate_root: Path, captures: list[dict[str, Any]]) -> dict[str, Any]:
+    """Check whether the candidate reuses official stylesheets/fonts/assets when source evidence exists."""
+    css_count = 0
+    font_count = 0
+    raster_count = 0
+    for sub in ("static", "assets"):
+        d = candidate_root / sub
+        if not d.is_dir():
+            continue
+        for p in d.rglob("*"):
+            if not p.is_file():
+                continue
+            ext = p.suffix.lower()
+            if ext == ".css":
+                css_count += 1
+            elif ext in {".woff", ".woff2", ".ttf", ".otf", ".eot"}:
+                font_count += 1
+            elif ext in {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif"}:
+                raster_count += 1
+
+    captured_stylesheets = 0
+    captured_fonts = 0
+    for cap in captures:
+        jp = cap.get("json_path")
+        if jp is None:
+            continue
+        sp = jp.with_name(f"{cap['stem']}.styles.json")
+        if sp.is_file():
+            try:
+                sd = json.loads(sp.read_text(encoding="utf-8"))
+                captured_stylesheets += int(sd.get("stylesheet_downloaded_count") or len(sd.get("stylesheet_urls") or []))
+                captured_fonts += int(sd.get("font_downloaded_count") or len(sd.get("font_face_urls") or []))
+            except Exception:
+                pass
+    warnings: list[str] = []
+    if captured_fonts > 0 and font_count == 0:
+        warnings.append(f"0 local webfont files despite {captured_fonts} captured source fonts")
+    if captured_stylesheets >= 4 and css_count <= 1:
+        warnings.append(f"Only {css_count} local CSS file despite {captured_stylesheets} captured source stylesheets")
+    return {
+        "status": "warning" if warnings else "passed",
+        "candidate_css_files": css_count,
+        "candidate_font_files": font_count,
+        "candidate_raster_images": raster_count,
+        "captured_source_stylesheets": captured_stylesheets,
+        "captured_source_fonts": captured_fonts,
+        "warnings": warnings,
+    }
+
+
 def run_visual_diff_preflight(
     candidate_root: Path,
     evidence_dir: Path | None,
@@ -611,6 +812,8 @@ def run_visual_diff_preflight(
     height: int = 1000,
     max_routes: int = 8,
     jit_mode: bool = False,
+    route_map_path: Path | None = None,
+    full_page_diff: bool = True,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 
@@ -636,7 +839,8 @@ def run_visual_diff_preflight(
             }
         )
     elif evidence_dir is not None:
-        captures = _discover_source_captures(evidence_dir)[:max_routes]
+        all_caps = _discover_source_captures(evidence_dir)
+        captures = all_caps if max_routes <= 0 else all_caps[:max_routes]
 
     if not captures:
         return {
@@ -646,10 +850,13 @@ def run_visual_diff_preflight(
             "routes_compared": 0,
             "routes": [],
             "asset_utilization": {"status": "not_applicable", "captured_assets": 0, "reused_assets": 0, "utilization_ratio": None, "unused_sample": []},
+            "official_grounding": {"status": "not_applicable"},
             "repair_candidates": [],
         }
 
     asset_util = _audit_asset_utilization(candidate_root, captures)
+    official_grounding = _audit_official_grounding(candidate_root, captures)
+    explicit_route_map = load_route_map(candidate_root, route_map_path)
     previous = Path.cwd()
     server = None
     server_thread = None
@@ -662,6 +869,11 @@ def run_visual_diff_preflight(
             app = _load_flask_app(candidate_root)
 
         rules = {r.rule: r for r in app.url_map.iter_rules()}
+        registered_static_rules = {
+            r.rule
+            for r in app.url_map.iter_rules()
+            if "GET" in (r.methods or set()) and "<" not in r.rule
+        }
         reset_route = next((p for p in ["/_reset", "/api/reset", "/reset", "/reset/"] if p in rules), None)
         reset_method = "POST" if (reset_route and "POST" in rules[reset_route].methods) else "GET"
 
@@ -740,7 +952,13 @@ def run_visual_diff_preflight(
                 vh = max(320, min(2000, vh))
                 page.set_viewport_size({"width": vw, "height": vh})
 
-                route_path = cap["route"]
+                src_route_path = cap["route"]
+                route_path, route_resolution = resolve_candidate_route(
+                    src_route_path,
+                    stem=cap["stem"],
+                    registered_rules=registered_static_rules,
+                    route_map=explicit_route_map,
+                )
                 resp = page.goto(base_url + route_path, wait_until="domcontentloaded", timeout=15_000)
                 try:
                     page.wait_for_load_state("networkidle", timeout=1_500)
@@ -752,6 +970,18 @@ def run_visual_diff_preflight(
                 slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", cap["stem"])[:40] or f"route_{idx}"
                 cand_png = output_dir / f".tmp-cand-{slug}.png"
                 page.screenshot(path=str(cand_png), full_page=False)
+
+                full_page_vis: dict[str, Any] | None = None
+                src_full_png = src_png.with_name(f"{cap['stem']}.source-full.png")
+                if full_page_diff and status_code == 200 and src_full_png.is_file():
+                    cand_full_png = output_dir / f".tmp-cand-full-{slug}.png"
+                    try:
+                        page.screenshot(path=str(cand_full_png), full_page=True)
+                        full_page_vis = compare_full_page_screenshots(src_full_png, cand_full_png)
+                    except Exception:
+                        full_page_vis = None
+                    finally:
+                        cand_full_png.unlink(missing_ok=True)
 
                 cand_dom = page.evaluate(
                     r"""() => {
@@ -803,10 +1033,13 @@ def run_visual_diff_preflight(
 
                 entry = {
                     "route": route_path,
+                    "source_route": src_route_path,
+                    "route_resolution": route_resolution,
                     "stem": cap["stem"],
                     "http_status": status_code,
                     "viewport": [vw, vh],
                     "visual": vis,
+                    "full_page_visual": full_page_vis,
                     "text_f1": text_metrics,
                     "source_visible_controls": src_controls,
                     "candidate_visible_controls": cand_dom["visible_controls"],
@@ -826,8 +1059,9 @@ def run_visual_diff_preflight(
                             "severity": "critical",
                             "routing_action": "local_repair",
                             "route": route_path,
-                            "expected": f"Source-captured route {route_path} renders HTTP 200 locally",
-                            "observed": f"Candidate returned HTTP {status_code} for captured source route {route_path}",
+                            "source_route": src_route_path,
+                            "expected": f"Source-captured route {src_route_path} renders HTTP 200 locally (or maps via route_map.json)",
+                            "observed": f"Candidate returned HTTP {status_code} for {route_path} (source {src_route_path}, resolution={route_resolution})",
                             "evidence_paths": ["preflight-diff.json"],
                         }
                     )
@@ -845,6 +1079,22 @@ def run_visual_diff_preflight(
                             "evidence_paths": [p for p in ["preflight-diff.json", vis["annotated_diff_png"]] if p],
                         }
                     )
+                if full_page_vis and full_page_vis.get("bands_compared", 0) >= 2:
+                    bf_ssim = float(full_page_vis.get("below_fold_mean_ssim") or 0.0)
+                    h_ratio = float(full_page_vis.get("height_ratio") or 1.0)
+                    if bf_ssim < 0.42 or h_ratio < 0.45:
+                        repair_candidates.append(
+                            {
+                                "id": f"VD-{idx:02d}-below-fold",
+                                "gate": "full_page_visual_fidelity",
+                                "severity": "major",
+                                "routing_action": "local_repair",
+                                "route": route_path,
+                                "expected": f"Below-the-fold sections match source full-page screenshot (below_fold_ssim >= 0.42, height_ratio >= 0.45) on {route_path}",
+                                "observed": f"below_fold_mean_ssim={bf_ssim:.3f}, height_ratio={h_ratio:.2f} across {full_page_vis['bands_compared']} bands",
+                                "evidence_paths": ["preflight-diff.json"],
+                            }
+                        )
                 if text_metrics and text_metrics["source_tokens"] >= 30 and text_metrics["f1"] < 0.30:
                     repair_candidates.append(
                         {
@@ -951,22 +1201,39 @@ def run_visual_diff_preflight(
                 }
             )
 
+        if official_grounding.get("status") == "warning":
+            repair_candidates.append(
+                {
+                    "id": "VD-official-grounding",
+                    "gate": "official_css_font_grounding",
+                    "severity": "major",
+                    "routing_action": "local_repair",
+                    "route": "/",
+                    "expected": "Reuse captured official stylesheets and webfonts from evidence/ instead of hand-writing simplified CSS",
+                    "observed": "; ".join(official_grounding.get("warnings") or []),
+                    "evidence_paths": ["preflight-diff.json"],
+                }
+            )
+
+        ok_diffs = [r for r in route_diffs if r.get("http_status") == 200]
         mean_ssim = round(
-            sum(r["visual"]["ssim"] for r in route_diffs) / max(1, len(route_diffs)), 4
-        )
-        f1_vals = [r["text_f1"]["f1"] for r in route_diffs if r["text_f1"]]
+            sum(r["visual"]["ssim"] for r in ok_diffs) / max(1, len(ok_diffs)), 4
+        ) if ok_diffs else 0.0
+        f1_vals = [r["text_f1"]["f1"] for r in ok_diffs if r["text_f1"]]
         mean_f1 = round(sum(f1_vals) / len(f1_vals), 4) if f1_vals else None
 
         return {
-            "schema_version": 1,
+            "schema_version": 2,
             "status": "warning" if repair_candidates else "passed",
             "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
             "routes_compared": len(route_diffs),
+            "routes_matched_http_200": len(ok_diffs),
             "mean_ssim": mean_ssim,
             "mean_text_f1": mean_f1,
             "routes": route_diffs,
             "subpage_coverage": subpage_coverage,
             "asset_utilization": asset_util,
+            "official_grounding": official_grounding,
             "repair_candidates": repair_candidates,
         }
     finally:
@@ -985,9 +1252,11 @@ def main() -> int:
     parser.add_argument("--evidence-dir", type=Path, default=None)
     parser.add_argument("--source-screenshot", type=Path, default=None)
     parser.add_argument("--route", type=str, default="/")
+    parser.add_argument("--route-map", type=Path, default=None, help="Optional explicit route_map.json path")
     parser.add_argument("--width", type=int, default=1440)
     parser.add_argument("--height", type=int, default=1000)
-    parser.add_argument("--max-routes", type=int, default=8)
+    parser.add_argument("--max-routes", type=int, default=8, help="Max source routes to compare (0 = all)")
+    parser.add_argument("--no-full-page", action="store_true", help="Disable below-the-fold tiled full-page diff")
     parser.add_argument("--jit-mode", action="store_true", help="Skip whole-site nav subpage coverage audit for task-focused JIT runs")
     args = parser.parse_args()
 
@@ -1006,6 +1275,8 @@ def main() -> int:
             height=args.height,
             max_routes=args.max_routes,
             jit_mode=bool(args.jit_mode),
+            route_map_path=args.route_map.resolve() if args.route_map else None,
+            full_page_diff=not args.no_full_page,
         )
     except Exception as exc:
         report = {"schema_version": 1, "status": "error", "error": f"{type(exc).__name__}: {exc}"}

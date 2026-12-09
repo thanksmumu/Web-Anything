@@ -1246,12 +1246,198 @@ class BrowserWorker:
                   }
                 }
               }
+              // Explicitly harvest loaded FontFace URLs and stylesheet <link> tags
+              for (const link of document.querySelectorAll('link[rel~="stylesheet"][href], link[as="font"][href], link[as="style"][href]')) {
+                add(link.getAttribute('href'));
+              }
               return [...values];
             }"""
         )
         urls.extend(snapshot.get("background_assets") or [])
         urls.extend(session.cached_assets.keys())
         return list(dict.fromkeys(str(item) for item in urls if isinstance(item, str)))
+
+    def _capture_full_page_screenshot(
+        self,
+        session: BrowserSession,
+        target_path: Path,
+        *,
+        max_height: int = 12_000,
+    ) -> dict[str, Any]:
+        """Capture a bounded full-page screenshot so below-the-fold sections have 1:1 visual ground truth."""
+        try:
+            dims = session.page.evaluate(
+                "() => ({w: Math.max(document.documentElement.clientWidth || 1440, window.innerWidth || 1440), "
+                "h: Math.max(document.documentElement.scrollHeight || 0, document.body ? document.body.scrollHeight : 0, window.innerHeight || 1000)})"
+            )
+            w = max(320, int(dims.get("w") or 1440))
+            total_h = max(320, int(dims.get("h") or 1000))
+            if total_h <= max_height:
+                session.page.screenshot(path=str(target_path), full_page=True)
+                captured_h = total_h
+                truncated = False
+            else:
+                session.page.screenshot(
+                    path=str(target_path),
+                    full_page=True,
+                    clip={"x": 0, "y": 0, "width": w, "height": max_height},
+                )
+                captured_h = max_height
+                truncated = True
+            return {
+                "path": str(target_path),
+                "width": w,
+                "height": captured_h,
+                "total_scroll_height": total_h,
+                "truncated": truncated,
+                "bytes": target_path.stat().st_size if target_path.exists() else 0,
+            }
+        except Exception as exc:
+            return {"path": "", "error": str(exc)[:200]}
+
+    def _extract_dom_and_style_manifest(
+        self,
+        session: BrowserSession,
+        *,
+        max_html_chars: int = 1_500_000,
+        max_inline_css_chars: int = 400_000,
+    ) -> tuple[str, dict[str, Any]]:
+        """Extract sanitized rendered DOM HTML + stylesheet/webfont/iframe/shadow-DOM inventory for 1:1 reconstruction."""
+        try:
+            payload = session.page.evaluate(
+                r"""({maxHtmlChars, maxInlineCssChars}) => {
+                  const clone = document.documentElement.cloneNode(true);
+                  // Strip scripts, noscripts, and sensitive form values
+                  for (const node of clone.querySelectorAll('script, noscript')) {
+                    node.remove();
+                  }
+                  for (const inp of clone.querySelectorAll('input, textarea')) {
+                    const t = (inp.getAttribute('type') || '').toLowerCase();
+                    if (t === 'password' || t === 'hidden') {
+                      inp.removeAttribute('value');
+                    }
+                  }
+                  let html = '<!doctype html>\n' + (clone.outerHTML || '');
+                  const htmlTruncated = html.length > maxHtmlChars;
+                  if (htmlTruncated) html = html.slice(0, maxHtmlChars);
+
+                  const stylesheetUrls = [];
+                  const inlineStyles = [];
+                  let inlineCssLen = 0;
+                  const fontFamilies = new Set();
+                  const fontFaceUrls = new Set();
+                  const cssUrlRe = /url\(\s*(['"]?)(.*?)\1\s*\)/gi;
+
+                  for (const sheet of document.styleSheets) {
+                    if (sheet.href) {
+                      stylesheetUrls.push(sheet.href);
+                    }
+                    let rules;
+                    try { rules = sheet.cssRules; } catch (_) { continue; }
+                    const base = sheet.href || location.href;
+                    let inlineBuf = '';
+                    for (const rule of rules || []) {
+                      const cssText = rule.cssText || '';
+                      if (rule.type === 5) { // CSSRule.FONT_FACE_RULE
+                        const famMatch = cssText.match(/font-family:\s*([^;]+)/i);
+                        if (famMatch) fontFamilies.add(famMatch[1].trim().replace(/^['"]|['"]$/g, ''));
+                        let m;
+                        while ((m = cssUrlRe.exec(cssText)) !== null) {
+                          if (m[2] && !m[2].startsWith('data:')) {
+                            try { fontFaceUrls.add(new URL(m[2], base).href); } catch (_) {}
+                          }
+                        }
+                      }
+                      if (!sheet.href && inlineCssLen + inlineBuf.length < maxInlineCssChars) {
+                        inlineBuf += cssText + '\n';
+                      }
+                    }
+                    if (!sheet.href && inlineBuf) {
+                      inlineStyles.push(inlineBuf);
+                      inlineCssLen += inlineBuf.length;
+                    }
+                  }
+
+                  // Inspect computed body/root tokens
+                  const bodyStyle = document.body ? getComputedStyle(document.body) : null;
+                  const rootStyle = getComputedStyle(document.documentElement);
+                  const cssVars = {};
+                  let varCount = 0;
+                  for (const sheet of document.styleSheets) {
+                    let rules;
+                    try { rules = sheet.cssRules; } catch (_) { continue; }
+                    for (const rule of rules || []) {
+                      if (rule.selectorText === ':root' && rule.style) {
+                        for (let i = 0; i < rule.style.length && varCount < 120; i++) {
+                          const prop = rule.style[i];
+                          if (prop && prop.startsWith('--')) {
+                            cssVars[prop] = rule.style.getPropertyValue(prop).trim();
+                            varCount++;
+                          }
+                        }
+                      }
+                    }
+                  }
+
+                  // Inventory visible iframes and Shadow DOM hosts
+                  const iframes = [];
+                  for (const fr of document.querySelectorAll('iframe')) {
+                    const r = fr.getBoundingClientRect();
+                    if (r.width < 10 || r.height < 10) continue;
+                    let sameOrigin = false;
+                    try { sameOrigin = Boolean(fr.contentDocument); } catch (_) {}
+                    iframes.push({
+                      src: fr.getAttribute('src') || '',
+                      name: fr.getAttribute('name') || fr.id || '',
+                      same_origin: sameOrigin,
+                      bbox: { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) },
+                    });
+                    if (iframes.length >= 20) break;
+                  }
+
+                  const shadowHosts = [];
+                  const allEls = document.querySelectorAll('*');
+                  for (let i = 0; i < allEls.length && shadowHosts.length < 30; i++) {
+                    const el = allEls[i];
+                    if (el.shadowRoot) {
+                      const r = el.getBoundingClientRect();
+                      shadowHosts.push({
+                        tag: el.tagName.toLowerCase(),
+                        id: el.id || '',
+                        class_hint: String(el.className || '').slice(0, 60),
+                        child_count: el.shadowRoot.childElementCount || 0,
+                        bbox: { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) },
+                      });
+                    }
+                  }
+
+                  return {
+                    html,
+                    html_truncated: htmlTruncated,
+                    manifest: {
+                      stylesheet_urls: [...new Set(stylesheetUrls)],
+                      inline_style_blocks: inlineStyles,
+                      font_families: [...fontFamilies],
+                      font_face_urls: [...fontFaceUrls],
+                      css_variables: cssVars,
+                      body_font_family: bodyStyle ? bodyStyle.fontFamily : '',
+                      body_background: bodyStyle ? bodyStyle.backgroundColor : '',
+                      body_color: bodyStyle ? bodyStyle.color : '',
+                      root_font_size: rootStyle ? rootStyle.fontSize : '',
+                      iframes,
+                      shadow_hosts: shadowHosts,
+                    },
+                  };
+                }""",
+                {"maxHtmlChars": max_html_chars, "maxInlineCssChars": max_inline_css_chars},
+            )
+            html = str((payload or {}).get("html") or "")
+            manifest = dict((payload or {}).get("manifest") or {})
+            manifest["html_chars"] = len(html)
+            manifest["html_truncated"] = bool((payload or {}).get("html_truncated"))
+            return html, manifest
+        except Exception as exc:
+            return "", {"error": str(exc)[:200], "stylesheet_urls": [], "font_face_urls": [], "iframes": [], "shadow_hosts": []}
 
     def _scroll_for_lazy_assets(self, session: BrowserSession, *, max_steps: int = 4) -> None:
         """Perform a bounded scroll sweep to hydrate lazy-loaded images and feeds, then return to top."""
@@ -1532,10 +1718,20 @@ class BrowserWorker:
         )
         screenshot_path = route_dir / f"{route_id}.source-visible.png"
         session.page.screenshot(path=str(screenshot_path), full_page=False)
+        full_screenshot_path = route_dir / f"{route_id}.source-full.png"
+        full_shot_meta = self._capture_full_page_screenshot(session, full_screenshot_path)
+        dom_html, style_manifest = self._extract_dom_and_style_manifest(session)
+        dom_snapshot_path = route_dir / f"{route_id}.dom.html"
+        style_manifest_path = route_dir / f"{route_id}.styles.json"
+        if dom_html:
+            dom_snapshot_path.write_text(dom_html, encoding="utf-8")
         assets: list[dict[str, Any]] = []
         cached_snapshot = dict(session.cached_assets)
         cached_norm = {_normalize_asset_key(k): v for k, v in cached_snapshot.items()}
-        asset_urls = self._asset_urls(session, snapshot)[:max_assets]
+        asset_urls_raw = self._asset_urls(session, snapshot)
+        # Ensure discovered stylesheets and @font-face font URLs are prioritized for 1:1 visual fidelity
+        priority_urls = list(style_manifest.get("stylesheet_urls") or []) + list(style_manifest.get("font_face_urls") or [])
+        asset_urls = list(dict.fromkeys(priority_urls + asset_urls_raw))[:max_assets]
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, max(1, len(asset_urls)))) as pool:
             futures = [
                 pool.submit(
@@ -1557,6 +1753,8 @@ class BrowserWorker:
         asset_cache_hits = sum(1 for item in assets if item.get("capture_source") == "browser_cache")
         asset_fallback_fetches = sum(1 for item in assets if item.get("capture_source") == "http_fallback")
         asset_dedup_hits = sum(1 for item in assets if item.get("deduplicated"))
+        stylesheet_count = sum(1 for item in assets if item.get("kind") == "stylesheet")
+        font_count = sum(1 for item in assets if item.get("kind") == "font")
         snapshot_path = route_dir / f"{route_id}.json"
         bundle_path = route_dir / f"{route_id}.assets.json"
         svg_bundle_path = route_dir / f"{route_id}.svgs.json"
@@ -1565,8 +1763,24 @@ class BrowserWorker:
         xhr_entries = list(session.cached_xhr)
         xhr_summary = _summarize_xhr_entities(xhr_entries)
         inline_svgs = self._extract_inline_svgs(session)
+        snapshot["full_screenshot"] = full_shot_meta
+        snapshot["dom_snapshot_path"] = str(dom_snapshot_path) if dom_html else ""
+        snapshot["style_manifest_path"] = str(style_manifest_path)
+        snapshot["iframe_count"] = len(style_manifest.get("iframes") or [])
+        snapshot["shadow_host_count"] = len(style_manifest.get("shadow_hosts") or [])
         _atomic_json(snapshot_path, snapshot)
         _atomic_json(bundle_path, {"schema_version": 1, "assets": assets})
+        _atomic_json(
+            style_manifest_path,
+            {
+                "schema_version": 1,
+                "source_url": captured_source_url,
+                "canonical_local_route": mapped_local_route,
+                "stylesheet_downloaded_count": stylesheet_count,
+                "font_downloaded_count": font_count,
+                **style_manifest,
+            },
+        )
         _atomic_json(
             svg_bundle_path,
             {
@@ -1587,13 +1801,18 @@ class BrowserWorker:
             session_id=session_id,
             route_id=route_id,
             asset_count=len(assets),
+            stylesheet_count=stylesheet_count,
+            font_count=font_count,
             inline_svg_count=len(inline_svgs),
+            iframe_count=len(style_manifest.get("iframes") or []),
+            shadow_host_count=len(style_manifest.get("shadow_hosts") or []),
             asset_cache_hits=asset_cache_hits,
             asset_fallback_fetches=asset_fallback_fetches,
             xhr_count=len(xhr_entries),
             xhr_entity_collections=xhr_summary["entity_collection_count"],
             action_count=len(snapshot.get("actions") or []),
             screenshot_path=str(screenshot_path),
+            full_screenshot_path=full_shot_meta.get("path", ""),
         )
         return {
             "session_id": session_id,
@@ -1605,12 +1824,19 @@ class BrowserWorker:
             "auth_redirect_detected": auth_redirected,
             "snapshot_path": str(snapshot_path),
             "screenshot_path": str(screenshot_path),
+            "full_screenshot_path": full_shot_meta.get("path", ""),
+            "dom_snapshot_path": str(dom_snapshot_path) if dom_html else "",
+            "style_manifest_path": str(style_manifest_path),
             "asset_bundle_path": str(bundle_path),
             "svg_bundle_path": str(svg_bundle_path),
             "xhr_bundle_path": str(xhr_path),
             "xhr_summary_path": str(xhr_summary_path),
             "asset_count": len(assets),
+            "stylesheet_count": stylesheet_count,
+            "font_count": font_count,
             "inline_svg_count": len(inline_svgs),
+            "iframe_count": len(style_manifest.get("iframes") or []),
+            "shadow_host_count": len(style_manifest.get("shadow_hosts") or []),
             "asset_cache_hits": asset_cache_hits,
             "asset_fallback_fetches": asset_fallback_fetches,
             "asset_dedup_hits": asset_dedup_hits,

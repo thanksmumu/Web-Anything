@@ -439,10 +439,13 @@ async function main() {
       candidateRoot,
       pbPath,
     ];
+    if (!args.taskRequest && process.env.WEBANYTHING_PREFLIGHT_ALL_ROUTES !== "0") {
+      pbArgs.push("--all-routes");
+    }
     if (existsSync(evidenceDir)) pbArgs.push("--evidence-dir", evidenceDir);
     try {
       await promisify(execFile)(preflightPython, pbArgs, {
-        timeout: 60_000, maxBuffer: 2 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+        timeout: args.taskRequest ? 60_000 : 180_000, maxBuffer: 4 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
       });
     } catch {
       // Failure details are written to preflight-browser.json below.
@@ -498,9 +501,13 @@ async function main() {
         candidateRoot,
         path.join(args.output, "preflight-diff.json"),
         "--evidence-dir", evidenceDir];
-      if (args.taskRequest) diffArgs.push("--jit-mode");
+      if (args.taskRequest) {
+        diffArgs.push("--jit-mode");
+      } else {
+        diffArgs.push("--max-routes", process.env.WEBANYTHING_PREFLIGHT_DIFF_MAX_ROUTES || "0");
+      }
       await promisify(execFile)(preflightPython, diffArgs, {
-        timeout: 60_000, maxBuffer: 2 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+        timeout: args.taskRequest ? 60_000 : 180_000, maxBuffer: 4 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
       });
     } catch {
       // Non-fatal diagnostic packet for Verifier.
