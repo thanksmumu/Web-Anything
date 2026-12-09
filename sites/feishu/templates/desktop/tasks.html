@@ -1,0 +1,59 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block content %}
+<section class="task-main" style="padding:18px 24px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <h1 style="margin:0;font-size:18px">桌面端任务看板</h1>
+      <a class="fs-btn sm {% if task_view == 'kanban' %}primary{% endif %}" href="/desktop/tasks?view=kanban">{{ ic.kanban_ico(14) }} 看板</a>
+      <a class="fs-btn sm {% if task_view == 'list' %}primary{% endif %}" href="/desktop/tasks?view=list">{{ ic.list_ico(14) }} 列表</a>
+    </div>
+    <button type="button" class="fs-btn sm primary" data-open-modal="new-task-modal">{{ ic.plus(13) }} 新建任务</button>
+  </div>
+
+  {% if task_view == 'kanban' %}
+  <div class="kanban-grid">
+    {% for col_key, col_label in [('todo','待处理'), ('doing','进行中'), ('done','已完成')] %}
+    <div class="kanban-col">
+      <div style="font-weight:600;margin-bottom:10px">{{ col_label }} ({{ tasks | selectattr('status','equalto',col_key) | list | length }})</div>
+      {% for t in tasks if t.status == col_key %}
+      <div class="kanban-card">
+        <div style="display:flex;gap:6px;margin-bottom:6px"><span class="fs-tag {% if t.priority == 'P0' %}red{% else %}orange{% endif %}">{{ t.priority }}</span><span class="fs-tag">{{ t.list_name }}</span></div>
+        <div style="font-weight:500;margin-bottom:8px">{{ t.title }}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--fs-text-3)">
+          <span>{{ t.assignee_name }} · {{ t.due_date }}</span>
+          {% if col_key != 'done' %}
+          <button type="button" class="fs-btn sm" data-task-id="{{ t.id }}" data-task-status="{{ 'doing' if col_key == 'todo' else 'done' }}" style="height:24px;font-size:11px">{{ '开始' if col_key == 'todo' else '完成' }}</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% for t in tasks %}
+  <div class="task-row {% if t.status == 'done' %}done{% endif %}">
+    <button type="button" class="task-check {% if t.status == 'done' %}done{% endif %}" data-task-id="{{ t.id }}" data-task-status="">{% if t.status == 'done' %}✓{% endif %}</button>
+    <div class="task-title" style="flex:1;font-weight:500">{{ t.title }}</div>
+    <span class="fs-tag">{{ t.priority }}</span>
+    <span style="font-size:12px;color:var(--fs-text-3)">{{ t.assignee_name }} · {{ t.due_date }}</span>
+  </div>
+  {% endfor %}
+  {% endif %}
+</section>
+
+<div class="fs-modal-bg" id="new-task-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>新建任务</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
+    <form id="new-task-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="任务标题..." required>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <select name="priority" class="fs-input"><option value="P0">P0</option><option value="P1" selected>P1</option><option value="P2">P2</option></select>
+        <input type="text" name="due_date" class="fs-input" value="2026-12-12">
+      </div>
+      <div style="display:flex;justify-content:flex-end"><button type="submit" class="fs-btn primary">创建</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

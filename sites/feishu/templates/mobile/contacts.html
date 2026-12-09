@@ -1,0 +1,33 @@
+{% extends "mobile/base.html" %}
+{% import "_icons.html" as ic %}
+{% block page_title %}通讯录{% endblock %}
+{% block content %}
+<section class="fm-card" style="display:flex;align-items:center;justify-content:space-between">
+  <div>
+    <div style="font-weight:600;font-size:14px">星辰研究院 · StarLab</div>
+    <div style="font-size:11.5px;color:#8f959e">共 {{ members | length }} 位成员 · 当前：{{ current_user.name }}</div>
+  </div>
+  <a href="/triple" class="fs-btn sm primary">{{ ic.split_pane(13) }} 三端同屏</a>
+</section>
+
+<section class="fm-list">
+  {% for u in members %}
+  <div class="fm-conv">
+    <span class="fs-avatar" style="width:40px;height:40px;background:{{ u.avatar_bg }};font-size:14px">
+      {{ u.avatar_text }}
+      <span class="fs-avatar-status {{ u.status }}" style="border-color:#fff"></span>
+    </span>
+    <div class="fm-conv-body">
+      <div class="fm-conv-top">
+        <span class="fm-conv-name" style="font-size:14.5px">{{ u.name }}</span>
+        <span class="fs-tag {% if u.status == 'online' %}green{% elif u.status == 'busy' %}red{% else %}purple{% endif %}" style="font-size:10px">{{ u.status_text }}</span>
+      </div>
+      <div class="fm-conv-prev">{{ u.title }} · {{ u.department }}</div>
+    </div>
+    {% if u.uid != current_user.uid %}
+    <button type="button" class="fs-btn sm primary" data-start-dm="{{ u.uid }}">发消息</button>
+    {% endif %}
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

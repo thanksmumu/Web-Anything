@@ -1,0 +1,38 @@
+{% extends "mobile/base.html" %}
+{% block header %}
+<header class="m-topbar" style="border-bottom:1px solid #eceef0">
+  <div style="height:46px;padding:0 14px;display:flex;align-items:center;justify-content:space-between">
+    <strong style="font-size:16px;color:#ff6699">会员购 · 大会员</strong>
+    <span style="font-size:12px;color:#9499a0">B币余额：{{ m_user.b_coins if m_user else 0 }}</span>
+  </div>
+</header>
+{% endblock %}
+{% block content %}
+<section style="padding:12px">
+  <div style="background:linear-gradient(135deg,#ff6699,#ff85ad);color:#fff;border-radius:12px;padding:16px;margin-bottom:12px">
+    <div style="font-size:16px;font-weight:700;margin-bottom:4px">
+      {% if m_user and m_user.is_vip %}{{ m_user.vip_label or '年度大会员' }} 尊享中{% else %}开通大会员 · 畅享 4K 臻彩视听{% endif %}
+    </div>
+    <div style="font-size:12px;opacity:.92">Web 端 / macOS 桌面端 / 手机 App 三端大会员权益与硬币实时互通</div>
+  </div>
+
+  <div style="font-size:14px;font-weight:600;margin:12px 2px 8px">大会员精选推荐</div>
+  <div class="m-feed-grid" style="padding:0">
+    {% for v in featured %}
+    <article class="m-card">
+      <a class="m-thumb" href="/m/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <div class="m-thumb-bar">
+          <span>▶ {{ v.views | fmt_count }}</span>
+          <span class="m-thumb-dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <div class="m-card-body">
+        <a class="m-card-title" href="/m/video/{{ v.bvid }}">{{ v.title }}</a>
+        <div class="m-card-meta"><span class="m-tag-orange">精选</span><span class="m-card-up-name">{{ v.owner_name }}</span></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

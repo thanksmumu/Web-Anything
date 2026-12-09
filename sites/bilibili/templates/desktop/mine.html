@@ -1,0 +1,73 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block top_tabs %}
+<nav class="d-top-tabs">
+  <a class="d-top-tab {% if mine_tab == 'history' %}active{% endif %}" href="/desktop/mine?tab=history">历史记录</a>
+  <a class="d-top-tab {% if mine_tab == 'favorites' %}active{% endif %}" href="/desktop/mine?tab=favorites">我的收藏</a>
+  <a class="d-top-tab {% if mine_tab == 'watch_later' %}active{% endif %}" href="/desktop/mine?tab=watch_later">稍后再看</a>
+  <a class="d-top-tab {% if mine_tab == 'caches' %}active{% endif %}" href="/desktop/mine?tab=caches">离线缓存 ({{ desktop_stats.caches }})</a>
+  <a class="d-top-tab {% if mine_tab == 'following' %}active{% endif %}" href="/desktop/mine?tab=following">我的关注</a>
+</nav>
+{% endblock %}
+{% block content %}
+<main class="d-grid-wrap">
+  {% if not desktop_user %}
+  <div class="d-panel" style="text-align:center">
+    <h2 style="margin-top:0">你还未登录桌面客户端</h2>
+    <p style="color:var(--d-text-3)">登录后可跨 Web、桌面客户端、手机 App 实时同步历史、收藏与离线缓存。</p>
+    <div style="display:flex;justify-content:center;gap:12px;margin-top:16px">
+      {% for au in desktop_alt_users %}
+      <button type="button" class="d-btn-pink" data-switch-account="{{ au.username }}">以 {{ au.uname }} 登录</button>
+      {% endfor %}
+    </div>
+  </div>
+  {% elif mine_tab == 'following' %}
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+    {% for up in following_ups %}
+    <div style="background:var(--d-surface);border:1px solid var(--d-border);border-radius:10px;padding:16px;display:flex;align-items:center;gap:12px">
+      <img src="{{ up.avatar }}" alt="{{ up.uname }}" style="width:48px;height:48px;border-radius:50%;object-fit:cover">
+      <div style="flex:1;min-width:0">
+        <div style="font-weight:600">{{ up.uname }}</div>
+        <div style="font-size:12px;color:var(--d-text-3)">{{ up.follower_count | fmt_count }}粉丝 · {{ up.video_count }}稿件</div>
+      </div>
+      <button type="button" class="d-follow-btn following" data-d-follow="{{ up.uid }}">已关注</button>
+    </div>
+    {% else %}
+    <div class="d-panel">暂无关注的 UP 主。</div>
+    {% endfor %}
+  </div>
+  {% else %}
+  {% if items %}
+  <section class="d-grid">
+    {% for v in items %}
+    <article class="d-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+      <a class="d-thumb" href="/desktop/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <div class="d-thumb-overlay">
+          <span class="d-thumb-stat">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+          <span class="d-thumb-stat">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+          <span class="d-thumb-dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <a class="d-card-title" href="/desktop/video/{{ v.bvid }}">{{ v.title }}</a>
+      <div class="d-card-meta">
+        {% if mine_tab == 'caches' %}
+        <span class="d-cache-pill">{{ v.quality }} · {{ v.size_mb }}MB</span>
+        <button type="button" data-d-cache="{{ v.bvid }}" style="margin-left:auto;border:0;background:transparent;color:var(--d-pink);cursor:pointer;font-size:11px">移除</button>
+        {% elif mine_tab == 'history' %}
+        <span class="d-up-tag">UP</span><span>{{ v.owner_name }}</span><span>· 看到 {{ v.last_sec | fmt_duration }}</span>
+        {% else %}
+        <span class="d-up-tag">UP</span><span>{{ v.owner_name }}</span><span>· {{ v.pubdate | fmt_date }}</span>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  {% else %}
+  <div class="d-panel" style="text-align:center;color:var(--d-text-3)">
+    当前列表暂无内容，去 <a href="/desktop" style="color:var(--d-pink);font-weight:600">首页推荐</a> 逛逛吧～
+  </div>
+  {% endif %}
+  {% endif %}
+</main>
+{% endblock %}

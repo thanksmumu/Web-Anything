@@ -1,0 +1,91 @@
+/* Feishu macOS Desktop Client Surface (/desktop) — Authentic Lark.app Integrated Slate Titlebar + 60px Icon Rail + Split-Screen Doc */
+
+.fd-shell { display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: var(--fs-bg); }
+
+/* Authentic Lark.app Integrated macOS Titlebar (38px, cohesive slate tone) */
+.fd-titlebar {
+  height: 38px; flex-shrink: 0;
+  background: #2e3850; color: #dbe3f2;
+  display: flex; align-items: center; padding: 0 12px 0 14px; gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06); user-select: none;
+}
+html[data-theme="dark"] .fd-titlebar { background: #191d26; border-bottom-color: #2b303d; }
+
+.fd-mac-dots { display: flex; gap: 6px; margin-right: 4px; }
+.fd-mac-dots span { width: 11px; height: 11px; border-radius: 50%; display: block; }
+
+.fd-nav-hist { display: flex; gap: 2px; }
+.fd-nav-hist button {
+  width: 24px; height: 24px; border: 0; border-radius: 5px;
+  background: transparent; color: #aeb9ce; cursor: pointer; font-size: 14px;
+}
+.fd-nav-hist button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+.fd-cmd-search {
+  margin-left: auto; margin-right: auto;
+  height: 26px; width: 320px; max-width: 44vw; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.78); padding: 0 10px; font-size: 12px; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+}
+.fd-cmd-search:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.fd-kbd {
+  margin-left: auto; font-size: 10px; padding: 1px 5px; border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.75);
+}
+
+.fd-tb-btn {
+  width: 26px; height: 26px; border-radius: 6px; border: 0;
+  background: transparent; color: #cfd8ea; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.fd-tb-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+.fd-tb-user {
+  position: relative; border: 0; background: transparent; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center;
+}
+.fd-status-dot {
+  position: absolute; right: -1px; bottom: -1px; width: 8px; height: 8px;
+  border-radius: 50%; border: 1.5px solid #2e3850; background: #34c724;
+}
+.fd-status-dot.busy { background: #f54a45; }
+.fd-status-dot.focus { background: #7a5af8; }
+.fd-status-dot.dnd { background: #8f959e; }
+
+/* Body: Compact 60px Icon Rail + Fluid Desktop Workspace */
+.fd-body { flex: 1; min-height: 0; display: flex; overflow: hidden; }
+
+.fd-rail {
+  width: 60px; flex-shrink: 0; background: #2e3850; color: #c7d1e3;
+  display: flex; flex-direction: column; align-items: center; padding: 10px 0; gap: 5px; user-select: none;
+}
+html[data-theme="dark"] .fd-rail { background: #1e2330; border-right: 1px solid #2b303d; }
+
+.fd-rail-btn {
+  position: relative; width: 46px; height: 44px; border-radius: 9px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 10px; color: #c7d1e3; transition: background 0.12s;
+}
+.fd-rail-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.fd-rail-btn.active { background: rgba(51, 112, 255, 0.9); color: #fff; font-weight: 600; }
+.fd-rail-btn svg { width: 18px; height: 18px; }
+.fd-rail-dot {
+  position: absolute; top: 3px; right: 3px; min-width: 15px; height: 15px; padding: 0 4px;
+  border-radius: 99px; background: #f54a45; color: #fff; font-size: 9.5px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.fd-workspace { flex: 1; min-width: 0; display: flex; overflow: hidden; background: var(--fs-bg); }
+
+/* Desktop Right Split-Screen Live Cloud Doc Drawer */
+.fd-split-doc {
+  width: 400px; flex-shrink: 0; border-left: 1px solid var(--fs-border);
+  background: var(--fs-card-bg); display: flex; flex-direction: column; min-height: 0;
+}
+.fd-split-head {
+  height: 52px; padding: 0 14px; border-bottom: 1px solid var(--fs-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: var(--fs-sub-bg); flex-shrink: 0;
+}
+.fd-split-scroll { flex: 1; overflow-y: auto; padding: 16px; }

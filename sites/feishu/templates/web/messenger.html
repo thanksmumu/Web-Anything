@@ -1,0 +1,298 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}消息 - 飞书{% endblock %}
+{% block content %}
+<!-- Middle Conversation List (310px, calibrated to live feishu.cn step_12) -->
+<section class="im-list-col" aria-label="会话列表">
+  <div class="im-list-head">
+    <h2>消息</h2>
+    <button type="button" class="fs-btn sm" data-open-modal="new-chat-modal">{{ ic.plus(13) }} 群聊</button>
+  </div>
+
+  <!-- Horizontal Quick-Pin Avatar Strip (Signature Feishu Web & Desktop feature!) -->
+  {% if pinned_convs %}
+  <div class="im-quick-pins" aria-label="快捷置顶会话">
+    {% for pc in pinned_convs %}
+    <a class="im-qpin" href="/?chat={{ pc.id }}&filter={{ active_filter }}" title="{{ pc.name }}">
+      {{ ic.avatar(pc.avatar_url, pc.avatar_bg, pc.avatar_text, 34, 12) }}
+      <span class="lbl">{{ pc.name[:4] }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="im-filter-tabs">
+    <a class="im-ftab {% if active_filter == 'all' %}active{% endif %}" href="/?chat={{ active_conv.id if active_conv else 1 }}&filter=all">全部</a>
+    <a class="im-ftab {% if active_filter == 'unread' %}active{% endif %}" href="/?chat={{ active_conv.id if active_conv else 1 }}&filter=unread">未读</a>
+    <a class="im-ftab {% if active_filter == 'pinned' %}active{% endif %}" href="/?chat={{ active_conv.id if active_conv else 1 }}&filter=pinned">置顶</a>
+    <a class="im-ftab {% if active_filter == 'group' %}active{% endif %}" href="/?chat={{ active_conv.id if active_conv else 1 }}&filter=group">群聊</a>
+  </div>
+
+  <div class="im-conv-scroll">
+    {% for c in conversations %}
+    <a class="im-conv-row {% if active_conv and active_conv.id == c.id %}active{% endif %}" href="/?chat={{ c.id }}&filter={{ active_filter }}">
+      <span class="fs-avatar" style="width:40px;height:40px;background:{{ c.avatar_bg }};font-size:14px">
+        {% if c.avatar_url %}<img src="{{ c.avatar_url }}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">{% else %}{{ c.avatar_text }}{% endif %}
+        {% if c.unread_count > 0 %}<span class="im-conv-unread" style="{% if c.is_muted %}background:#8f959e{% endif %}">{{ c.unread_count }}</span>{% endif %}
+      </span>
+      <div class="im-conv-body">
+        <div class="im-conv-top">
+          <span class="im-conv-name">{{ c.name }}</span>
+          {% if c.tag %}<span class="fs-tag {% if c.tag == '机器人' %}orange{% elif c.tag == '外部' %}ext{% endif %}" style="font-size:10px;padding:0 5px">{{ c.tag }}</span>{% endif %}
+          <span class="im-conv-time">{{ c.last_time }}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:4px">
+          <div class="im-conv-prev" style="flex:1">{{ c.last_preview }}</div>
+          {% if c.is_muted %}<span class="im-mute-ico" title="消息免打扰">{{ ic.mute_ico(12) }}</span>{% endif %}
+        </div>
+      </div>
+    </a>
+    {% else %}
+    <div style="padding:36px 16px;text-align:center;color:var(--fs-text-3);font-size:13px">暂无符合筛选条件的会话</div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Right Active Chat Workspace -->
+<section class="im-chat-col" aria-label="聊天窗口">
+  {% if active_conv %}
+  <header class="im-chat-head">
+    {{ ic.avatar(active_conv.avatar_url, active_conv.avatar_bg, active_conv.avatar_text, 36, 13) }}
+    <div class="im-chat-title-wrap">
+      <div class="im-chat-title">
+        <span>{{ active_conv.name }}</span>
+        {% if active_conv.kind == 'group' %}<span style="font-size:12px;color:var(--fs-text-3);font-weight:400">({{ active_conv.member_count }})</span>{% endif %}
+        {% if active_conv.tag %}<span class="fs-tag {% if active_conv.tag == '机器人' %}orange{% elif active_conv.tag == '外部' %}ext{% endif %}">{{ active_conv.tag }}</span>{% endif %}
+      </div>
+      <div class="im-chat-desc">{{ active_conv.description }}</div>
+    </div>
+    <div class="im-chat-actions">
+      <button type="button" class="im-ico-btn" data-open-modal="cmdk-modal" title="搜索聊天记录">{{ ic.search(16) }}</button>
+      <a class="im-ico-btn" href="/meetings" title="发起群视频会议">{{ ic.video_ico(16) }}</a>
+      <a class="im-ico-btn" href="/docs" title="查看群云文档">{{ ic.doc(16) }}</a>
+      <button type="button" class="im-ico-btn" data-toggle-drawer="im-info-drawer" title="群成员与群文件">{{ ic.members(16) }}</button>
+    </div>
+  </header>
+
+  {% if pinned_msgs %}
+  <div class="im-pin-bar">
+    {{ ic.pin(13) }}
+    <strong>群置顶</strong>
+    <span class="pin-txt">{{ pinned_msgs[-1].sender_name }}：{{ pinned_msgs[-1].content }}</span>
+    {% if pinned_msgs[-1].card and pinned_msgs[-1].card.doc_id %}
+    <a class="fs-btn sm" href="/docs/{{ pinned_msgs[-1].card.doc_id }}" style="height:22px;font-size:11px">打开文档</a>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="im-msg-stream" id="im-msg-stream">
+    <div class="im-date-sep">今天 · 12月8日</div>
+    {% for m in messages %}
+    {% if not m.reply_to_id %}
+    <div class="im-msg-row {% if m.sender_uid == current_user.uid %}mine{% endif %}" data-msg-id="{{ m.id }}">
+      {{ ic.avatar(m.avatar_url, m.avatar_bg, m.avatar_text, 36, 12) }}
+      <div class="im-msg-content">
+        <div class="im-msg-meta">
+          <strong>{{ m.sender_name }}</strong>
+          <span>{{ m.created_at | fmt_hm }}</span>
+          {% if m.sender_uid == current_user.uid and m.msg_type != 'recalled' %}
+          <span class="im-read-meta" title="全部成员已读">{{ ic.check_ring(13) }}<span>已读</span></span>
+          {% endif %}
+        </div>
+
+        {% if m.msg_type == 'recalled' %}
+        <div class="im-recalled">{{ m.content }}</div>
+        {% elif m.msg_type == 'doc_card' and m.card %}
+        <div class="im-card">
+          <div class="im-card-head">
+            <span style="display:inline-flex;align-items:center;gap:6px">{{ ic.doc(15) }} {{ m.card.title }}</span>
+            <span style="font-size:11px;opacity:.9">{{ m.card.tag or '云文档' }}</span>
+          </div>
+          <div class="im-card-body">
+            <div>{{ m.card.summary }}</div>
+            <div style="font-size:11.5px;color:var(--fs-text-3);margin-top:6px">所有者：{{ m.card.owner }}</div>
+          </div>
+          <div class="im-card-foot">
+            <a class="fs-btn sm primary" href="/docs/{{ m.card.doc_id }}">打开协作 ›</a>
+          </div>
+        </div>
+        {% elif m.msg_type == 'approval_card' and m.card %}
+        <div class="im-card" data-approval-card="{{ m.card.approval_id }}">
+          <div class="im-card-head approval">
+            <span style="display:inline-flex;align-items:center;gap:6px">{{ ic.approval(15) }} 审批通知 · {{ m.card.code }}</span>
+            <span data-approval-badge style="font-size:11px">{{ '已通过' if m.card.status == 'approved' else ('已驳回' if m.card.status == 'rejected' else '待审批') }}</span>
+          </div>
+          <div class="im-card-body">
+            <div style="font-weight:600;color:var(--fs-text-1);margin-bottom:4px">{{ m.card.title }}</div>
+            <div>申请人：{{ m.card.applicant }} · 金额/规格：<strong>{{ m.card.amount }}</strong></div>
+          </div>
+          <div class="im-card-foot" data-approval-actions>
+            {% if m.card.status == 'pending' %}
+            <button type="button" class="fs-btn sm danger" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="rejected">驳回</button>
+            <button type="button" class="fs-btn sm success" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="approved">同意</button>
+            {% else %}
+            <span class="fs-tag {% if m.card.status == 'approved' %}green{% else %}red{% endif %}">{{ '✓ 已审批通过' if m.card.status == 'approved' else '✕ 已驳回' }}</span>
+            {% endif %}
+          </div>
+        </div>
+        {% elif m.msg_type == 'event_card' and m.card %}
+        <div class="im-card" data-event-card="{{ m.card.event_id }}">
+          <div class="im-card-head" style="background:linear-gradient(135deg,#00a870,#00c49a)">
+            <span style="display:inline-flex;align-items:center;gap:6px">{{ ic.calendar(15) }} 日程邀请</span>
+            <span style="font-size:11px">{{ '已接受' if m.card.rsvp_status == 'accepted' else ('已谢绝' if m.card.rsvp_status == 'declined' else '待定') }}</span>
+          </div>
+          <div class="im-card-body">
+            <div style="font-weight:600;color:var(--fs-text-1);margin-bottom:4px">{{ m.card.title }}</div>
+            <div>{{ m.card.time_str }} · {{ m.card.location }}</div>
+            <div style="font-size:11.5px;color:var(--fs-text-3);margin-top:4px">组织者：{{ m.card.organizer }}</div>
+          </div>
+          <div class="im-card-foot">
+            <button type="button" class="fs-btn sm success" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="accepted">✓ 接受</button>
+            <button type="button" class="fs-btn sm" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="tentative">待定</button>
+            <button type="button" class="fs-btn sm danger" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="declined">谢绝</button>
+          </div>
+        </div>
+        {% else %}
+        <div class="im-bubble">{{ m.content }}</div>
+        {% endif %}
+
+        {% if m.msg_type != 'recalled' %}
+        <div class="im-react-row" data-react-row="{{ m.id }}">
+          {% for emo, cnt in m.reactions.items() %}
+          <button type="button" class="im-react-pill" data-react-msg="{{ m.id }}" data-emoji="{{ emo }}">{{ emo }} {{ cnt }}</button>
+          {% endfor %}
+          <button type="button" class="im-react-pill im-react-add" data-react-msg="{{ m.id }}" data-emoji="👍">+ 👍</button>
+        </div>
+
+        <!-- Feishu Thread Replies Pill (Click to open Right Thread Drawer!) -->
+        <div data-thread-pill-wrap="{{ m.id }}">
+          {% if m.thread_count > 0 %}
+          <button type="button" class="im-thread-pill"
+                  data-open-thread="{{ m.id }}"
+                  data-thread-author="{{ m.sender_name }}"
+                  data-thread-content="{{ m.content }}"
+                  data-thread-time="{{ m.time_str }}"
+                  data-thread-replies='{{ m.thread_replies | tojson }}'>
+            {{ ic.thread_ico(13) }}
+            <span>{{ m.thread_count }} 条话题回复</span>
+            <span style="opacity:.6">›</span>
+          </button>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+
+      {% if m.msg_type != 'recalled' %}
+      <div class="im-hover-bar">
+        <button type="button" class="im-hb-btn" data-react-msg="{{ m.id }}" data-emoji="👍" title="赞">👍</button>
+        <button type="button" class="im-hb-btn" data-react-msg="{{ m.id }}" data-emoji="❤️" title="赞赏">❤️</button>
+        <button type="button" class="im-hb-btn" data-react-msg="{{ m.id }}" data-emoji="🚀" title="起飞">🚀</button>
+        <button type="button" class="im-hb-btn"
+                data-open-thread="{{ m.id }}"
+                data-thread-author="{{ m.sender_name }}"
+                data-thread-content="{{ m.content }}"
+                data-thread-time="{{ m.time_str }}"
+                data-thread-replies='{{ m.thread_replies | tojson }}'
+                title="话题回复">{{ ic.thread_ico(13) }} 话题</button>
+        <button type="button" class="im-hb-btn" data-reply-msg="{{ m.id }}" data-reply-author="{{ m.sender_name }}" data-reply-text="{{ m.content }}" title="引用回复">{{ ic.reply(13) }} 引用</button>
+        <button type="button" class="im-hb-btn" data-pin-msg="{{ m.id }}" title="{{ '取消置顶' if m.is_pinned else '置顶消息' }}">{{ ic.pin(13) }}</button>
+        {% if m.sender_uid == current_user.uid %}
+        <button type="button" class="im-hb-btn" data-recall-msg="{{ m.id }}" title="撤回消息">{{ ic.undo(13) }}</button>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="im-composer-wrap">
+    <div id="im-reply-chip" class="im-reply-chip" style="display:none">
+      <span id="im-reply-text"></span>
+      <button type="button" id="im-reply-clear" style="border:0;background:transparent;color:var(--fs-text-3);cursor:pointer;font-size:14px">×</button>
+    </div>
+    <form class="im-composer" id="im-send-form" data-conv-id="{{ active_conv.id }}">
+      <input type="hidden" name="reply_to_id" id="im-reply-to-id" value="">
+      <textarea name="content" rows="2" placeholder="发送给 {{ active_conv.name }}（Enter 发送，Shift+Enter 换行）"></textarea>
+      <div class="im-composer-bar">
+        <button type="button" class="fs-btn sm" onclick="const t=this.closest('form').querySelector('textarea');t.value+='@陈宇航 ';t.focus();">@提及</button>
+        <div style="position:relative">
+          <button type="button" class="fs-btn sm" id="im-doc-pick-btn">{{ ic.doc(13) }} 发送云文档</button>
+          <div class="im-pop-menu" id="im-doc-pick-menu">
+            <div style="font-size:11px;color:var(--fs-text-3);padding:4px 8px">选择云文档/多维表格发送到当前会话</div>
+            {% for qd in quick_docs %}
+            <button type="button" class="im-pop-item" data-send-doc-card="{{ qd.id }}" data-conv-id="{{ active_conv.id }}">
+              {{ ic.doc_badge(qd.doc_type, 16) }}
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ qd.title }}</span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+        <a class="fs-btn sm" href="/approvals">{{ ic.approval(13) }} 审批</a>
+        <button type="submit" class="fs-btn primary sm" style="margin-left:auto">{{ ic.send_ico(13) }} 发送</button>
+      </div>
+    </form>
+  </div>
+  {% endif %}
+</section>
+
+<!-- Right-Side Feishu Thread Drawer (话题回复抽屉!) -->
+<aside class="im-thread-drawer" id="im-thread-drawer" aria-label="话题回复">
+  <div style="height:56px;padding:0 16px;border-bottom:1px solid var(--fs-border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+    <strong style="display:inline-flex;align-items:center;gap:6px">{{ ic.thread_ico(15) }} 话题回复</strong>
+    <button type="button" id="im-thread-close" style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+  </div>
+  <div id="im-thread-parent" style="padding:14px 16px;border-bottom:1px solid var(--fs-border);background:var(--fs-sub-bg);font-size:13px"></div>
+  <div id="im-thread-list" style="flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px"></div>
+  <form id="im-thread-form" data-conv-id="{{ active_conv.id if active_conv else 1 }}" style="padding:10px 12px;border-top:1px solid var(--fs-border);display:flex;gap:6px">
+    <input type="hidden" id="im-thread-parent-id" value="">
+    <input type="text" name="content" class="fs-input" style="height:32px;font-size:12.5px" placeholder="回复话题..." required>
+    <button type="submit" class="fs-btn sm primary">发送</button>
+  </form>
+</aside>
+
+<!-- Collapsible Right Chat Info Drawer (Members & Shared Docs) -->
+<aside class="im-info-drawer" id="im-info-drawer" aria-label="群信息抽屉">
+  <div style="height:56px;padding:0 16px;border-bottom:1px solid var(--fs-border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+    <strong>群成员 ({{ conv_members | length }})</strong>
+    <button type="button" data-toggle-drawer="im-info-drawer" style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+  </div>
+  <div style="flex:1;overflow-y:auto;padding:12px 14px">
+    {% for u in conv_members %}
+    <div style="display:flex;align-items:center;gap:9px;padding:6px 0">
+      {{ ic.avatar(u.avatar_url, u.avatar_bg, u.avatar_text, 28, 10) }}
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;font-weight:500">{{ u.name }}</div>
+        <div style="font-size:11px;color:var(--fs-text-3)">{{ u.title }}</div>
+      </div>
+      <span style="font-size:10.5px;color:var(--fs-text-3)">{{ u.status_text }}</span>
+    </div>
+    {% endfor %}
+
+    <div style="font-weight:600;font-size:13px;margin:16px 0 8px;padding-top:12px;border-top:1px solid var(--fs-border)">群共享云文档</div>
+    {% for qd in quick_docs[:5] %}
+    <a href="/docs/{{ qd.id }}" style="display:flex;align-items:center;gap:8px;padding:7px 6px;border-radius:6px;font-size:12.5px">
+      {{ ic.doc_badge(qd.doc_type, 18) }}
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ qd.title }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</aside>
+
+<!-- Create Group Modal -->
+<div class="fs-modal-bg" id="new-chat-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong>创建协同群聊</strong>
+      <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+    </div>
+    <form id="new-chat-form" style="display:flex;flex-direction:column;gap:12px">
+      <input type="text" name="name" class="fs-input" placeholder="输入群名称，例如：多端评测验收群" required>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="fs-btn" data-close-modal>取消</button>
+        <button type="submit" class="fs-btn primary">立即创建</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

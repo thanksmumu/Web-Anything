@@ -1,0 +1,67 @@
+{% extends "desktop/base.html" %}
+{% block top_tabs %}
+<nav class="d-top-tabs">
+  <a class="d-top-tab active" href="/desktop/dynamic">综合</a>
+  <a class="d-top-tab" href="/desktop/popular">视频投稿</a>
+</nav>
+{% endblock %}
+{% block content %}
+<div class="d-dyn-layout">
+  <!-- Left 224px UP filter rail (desktop_04_dynamic.png) -->
+  <aside class="d-dyn-side">
+    <a class="d-dyn-filter {% if active_up_uid == 0 %}active{% endif %}" href="/desktop/dynamic">
+      <span class="d-dyn-all-ico">✦</span>
+      <span>全部动态</span>
+    </a>
+    {% for up in followed_ups %}
+    <a class="d-dyn-filter {% if active_up_uid == up.uid %}active{% endif %}" href="/desktop/dynamic?uid={{ up.uid }}">
+      <img src="{{ up.avatar }}" alt="{{ up.uname }}">
+      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ up.uname }}</span>
+    </a>
+    {% endfor %}
+  </aside>
+
+  <!-- Right Dynamic Feed -->
+  <main class="d-dyn-feed">
+    {% if desktop_user %}
+    <form class="d-dyn-card" id="d-dyn-form">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">发布新动态（实时同步至 Web / 手机端）</div>
+      <textarea name="content" rows="2" placeholder="有什么想和大家分享的？" style="width:100%;border:1px solid var(--d-border);border-radius:8px;padding:10px 12px;background:var(--d-surface-2);color:var(--d-text-1);resize:vertical;outline:none;font-size:13px"></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px">
+        <button type="submit" class="d-btn-pink" style="height:32px;font-size:13px">发布动态</button>
+      </div>
+    </form>
+    {% endif %}
+
+    {% for d in dynamics %}
+    <article class="d-dyn-card">
+      <div class="d-dyn-head">
+        <img src="{{ d.avatar }}" alt="{{ d.uname }}">
+        <div>
+          <div style="font-weight:600;color:var(--d-pink);font-size:14px">{{ d.uname }}</div>
+          <div style="font-size:12px;color:var(--d-text-3)">{{ d.created_at | fmt_datetime }}</div>
+        </div>
+      </div>
+      <div class="d-dyn-text">{{ d.content }}</div>
+      {% if d.bvid and d.video_title %}
+      <a class="d-dyn-vref" href="/desktop/video/{{ d.bvid }}">
+        <img src="{{ d.video_cover }}" alt="{{ d.video_title }}">
+        <div class="d-dyn-vref-body">
+          <div style="font-weight:600;font-size:14px;color:var(--d-text-1)">{{ d.video_title }}</div>
+          <div style="font-size:12px;color:var(--d-text-3)">▶ {{ d.video_views | fmt_count }} · 弹幕 {{ d.video_danmaku | fmt_count }} · {{ d.video_duration | fmt_duration }}</div>
+        </div>
+      </a>
+      {% endif %}
+      <div class="d-dyn-foot">
+        <button type="button" class="{% if d.is_liked %}active{% endif %}" data-d-dyn-like="{{ d.id }}">👍 <span>{{ d.likes }}</span></button>
+        {% if d.bvid %}<a href="/desktop/video/{{ d.bvid }}?tab=comments">💬 查看评论</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </main>
+</div>
+
+<div class="d-float-btns">
+  <a class="d-float-btn" href="/desktop/dynamic" title="刷新动态">↻</a>
+</div>
+{% endblock %}

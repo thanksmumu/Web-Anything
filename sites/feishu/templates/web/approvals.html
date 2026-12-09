@@ -1,0 +1,71 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}审批中心 - 飞书{% endblock %}
+{% block content %}
+<section class="task-main" style="max-width:1040px;margin:0 auto">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+    <div>
+      <h1 style="margin:0 0 8px;font-size:20px">飞书审批中心</h1>
+      <div style="display:flex;gap:16px;font-size:13.5px">
+        <a href="/approvals?tab=pending" style="font-weight:{% if active_tab == 'pending' %}600;color:var(--fs-blue){% else %}400;color:var(--fs-text-2){% endif %}">待我审批 ({{ badges.pending_approvals }})</a>
+        <a href="/approvals?tab=mine" style="font-weight:{% if active_tab == 'mine' %}600;color:var(--fs-blue){% else %}400;color:var(--fs-text-2){% endif %}">我发起的</a>
+        <a href="/approvals?tab=done" style="font-weight:{% if active_tab == 'done' %}600;color:var(--fs-blue){% else %}400;color:var(--fs-text-2){% endif %}">已处理</a>
+      </div>
+    </div>
+    <button type="button" class="fs-btn primary" data-open-modal="new-approval-modal">{{ ic.plus(14) }} 发起审批</button>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:12px">
+    {% for a in approvals %}
+    <article data-approval-card="{{ a.id }}" style="background:var(--fs-card-bg);border:1px solid var(--fs-border);border-radius:10px;padding:16px 20px;display:flex;align-items:center;gap:16px">
+      <span class="fs-avatar" style="width:42px;height:42px;background:{{ a.avatar_bg }};font-size:14px">{{ a.avatar_text }}</span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <span class="fs-tag orange">{{ a.category }}</span>
+          <strong style="font-size:15px">{{ a.title }}</strong>
+          <span style="font-size:12px;color:var(--fs-text-3)">{{ a.code }}</span>
+        </div>
+        <div style="font-size:13px;color:var(--fs-text-2)">
+          申请人：{{ a.applicant_name }}（{{ a.applicant_dept }}） · 金额/配额：<strong>{{ a.amount }}</strong>
+        </div>
+        {% if a.detail %}<div style="font-size:12.5px;color:var(--fs-text-3);margin-top:4px">{{ a.detail }}</div>{% endif %}
+        {% if a.decision_note %}<div style="font-size:12px;color:var(--fs-blue);margin-top:4px">审批意见：{{ a.decision_note }}</div>{% endif %}
+      </div>
+      <div style="display:flex;gap:8px;flex-shrink:0" data-approval-actions>
+        {% if a.status == 'pending' %}
+        <button type="button" class="fs-btn sm danger" data-approval-id="{{ a.id }}" data-approval-decide="rejected">驳回</button>
+        <button type="button" class="fs-btn sm success" data-approval-id="{{ a.id }}" data-approval-decide="approved">同意</button>
+        {% else %}
+        <span class="fs-tag {% if a.status == 'approved' %}green{% else %}red{% endif %}" style="padding:4px 10px;font-size:12px">
+          {% if a.status == 'approved' %}✓ 已通过{% else %}✕ 已驳回{% endif %}
+        </span>
+        {% endif %}
+      </div>
+    </article>
+    {% else %}
+    <div style="padding:40px;text-align:center;color:var(--fs-text-3);background:var(--fs-sub-bg);border-radius:10px">当前没有待处理审批</div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="fs-modal-bg" id="new-approval-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong>发起新审批（提交后自动推送消息卡片到三端）</strong>
+      <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+    </div>
+    <form id="new-approval-form" style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <select name="category" class="fs-input"><option value="算力配额">算力配额</option><option value="采购报销">采购报销</option><option value="差旅申请">差旅申请</option><option value="请假申请">请假申请</option></select>
+        <input type="text" name="amount" class="fs-input" value="¥2,400">
+      </div>
+      <input type="text" name="title" class="fs-input" placeholder="审批标题，如「API 评测预算追加」" required>
+      <textarea name="detail" rows="3" class="fs-input" style="height:auto;padding:8px" placeholder="补充申请事由..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="fs-btn" data-close-modal>取消</button>
+        <button type="submit" class="fs-btn primary">提交审批</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -601,6 +601,256 @@ def _probe_dead_ctas(
     }
 
 
+def _probe_engine_closure(
+    page: Any,
+    base_url: str,
+    candidate_routes: list[str],
+    app: Any,
+    reset_route: str | None,
+    reset_method: str,
+    *,
+    max_routes: int = 6,
+    max_controls_per_route: int = 3,
+) -> dict[str, Any]:
+    """App-agnostic Engine Closure Gate:
+    1) Interactive filter chips & city/category tabs must trigger DOM/URL/API/state changes (zero zombie controls).
+    2) Sibling card grids must not collapse >=4 distinct titled cards onto one hardcoded duplicate detail href.
+    3) Mobile (/m*) pages must stay inside the /m namespace (no accidental escapes into PC routes lacking back nav).
+    """
+    dead_engine_controls: list[dict[str, Any]] = []
+    duplicate_card_hrefs: list[dict[str, Any]] = []
+    mobile_route_escapes: list[dict[str, Any]] = []
+    probed_controls: list[dict[str, Any]] = []
+
+    # 1 & 2: Duplicate sibling card href scan + interactive filter/tab liveness on primary + core catalog/detail routes
+    extra_core_routes: list[str] = []
+    for r in sorted(app.url_map.iter_rules(), key=lambda x: x.rule):
+        if "GET" not in (r.methods or set()) or "<" in r.rule:
+            continue
+        if any(
+            r.rule == p or r.rule.startswith(p + "/")
+            for p in ("/hotels", "/flights", "/trains", "/videos", "/items", "/products", "/courses", "/search", "/docs")
+        ):
+            extra_core_routes.append(r.rule)
+    scan_routes = list(dict.fromkeys(list(candidate_routes) + extra_core_routes[:4]))[: max_routes + 3]
+    route_queue = list(scan_routes)
+    seen_scan: set[str] = set()
+    discovered_detail_routes: list[str] = []
+    while route_queue:
+        route = route_queue.pop(0)
+        if route in seen_scan:
+            continue
+        seen_scan.add(route)
+        try:
+            page.goto(base_url + route, wait_until="domcontentloaded", timeout=10_000)
+            page.wait_for_timeout(150)
+
+            if len(discovered_detail_routes) < 2:
+                found_details = page.evaluate(
+                    """() => {
+                      const out = [];
+                      for (const a of document.querySelectorAll('a[href]')) {
+                        const h = (a.getAttribute('href') || '').split('#')[0].split('?')[0];
+                        if (/^\\/[a-z][a-z0-9_-]*\\/[0-9a-zA-Z_-]*[0-9][0-9a-zA-Z_-]*$/.test(h) && !h.startsWith('/m/') && !h.startsWith('/assets/')) {
+                          if (!out.includes(h)) out.push(h);
+                          if (out.length >= 2) break;
+                        }
+                      }
+                      return out;
+                    }"""
+                )
+                for dr in found_details or []:
+                    if dr not in seen_scan and dr not in route_queue and len(discovered_detail_routes) < 2:
+                        discovered_detail_routes.append(dr)
+                        route_queue.append(dr)
+
+            dup_hits = page.evaluate(
+                """() => {
+                  const hits = [];
+                  for (const container of document.querySelectorAll('ul, section, main, [class*="list"], [class*="grid"], [class*="card"]')) {
+                    if (container.closest('footer, nav, header, [class*="footer"], [class*="Footer"], [class*="sitemap"], [class*="seo"], [class*="SEO"], [class*="nav"], [class*="Nav"]')) continue;
+                    const links = [...container.querySelectorAll(':scope > li > a[href], :scope > a[href], :scope > div > a[href]')];
+                    if (links.length < 4) continue;
+                    const byHref = new Map();
+                    for (const a of links) {
+                      if (a.closest('footer, nav, header, [class*="footer"], [class*="Footer"], [class*="sitemap"], [class*="seo"], [class*="SEO"]')) continue;
+                      const href = (a.getAttribute('href') || '').split('#')[0];
+                      const txt = (a.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 40);
+                      if (!href || href === '#' || !txt || txt.length < 4) continue;
+                      const cardEl = a.closest('li, article, [class*="card"], [class*="Card"], [class*="item"], [class*="Item"]') || a;
+                      const hasMedia = !!(a.querySelector('img, picture, video') || (cardEl && cardEl.querySelector('img, picture, video')));
+                      const isEntityDetailHref = /^\\/[a-z][a-z0-9_-]*\\/[0-9a-zA-Z_-]*[0-9][0-9a-zA-Z_-]*$/.test(href.split('?')[0])
+                        || /^https?:\\/\\//.test(href);
+                      if (!hasMedia && !isEntityDetailHref) continue;
+                      if (/\\/results$/.test(href.split('?')[0])) continue;
+                      if (!byHref.has(href)) byHref.set(href, new Set());
+                      byHref.get(href).add(txt);
+                    }
+                    for (const [href, titles] of byHref.entries()) {
+                      if (titles.size >= 4) {
+                        hits.push({ href, distinct_titles: titles.size, sample_titles: [...titles].slice(0, 3) });
+                      }
+                    }
+                  }
+                  const uniq = [];
+                  for (const h of hits) {
+                    if (!uniq.some(u => u.href === h.href)) uniq.push(h);
+                  }
+                  return uniq.slice(0, 5);
+                }"""
+            )
+            for dh in dup_hits or []:
+                duplicate_card_hrefs.append({"route": route, **dh})
+
+            controls = page.evaluate(
+                """() => {
+                  const sels = [
+                    '[class*="filterCondition-filterItem"]',
+                    '[data-m-room-filter]',
+                    '[data-feed-filter]',
+                    '[data-bt-filter]',
+                    'button.pas_btn_XmTzE',
+                    '[role="tab"]',
+                    'button[class*="chip"]',
+                    'button[class*="filter"]'
+                  ];
+                  const seen = new Set();
+                  const out = [];
+                  for (const sel of sels) {
+                    for (const el of document.querySelectorAll(sel)) {
+                      if (seen.has(el)) continue;
+                      seen.add(el);
+                      const r = el.getBoundingClientRect();
+                      if (r.width < 20 || r.height < 16 || r.bottom <= 0 || r.top > window.innerHeight * 1.4) continue;
+                      const style = getComputedStyle(el);
+                      if (style.display === 'none' || style.visibility === 'hidden') continue;
+                      const txt = (el.innerText || el.textContent || '').trim().replace(/\\s+/g, ' ');
+                      if (!txt || txt.length > 18) continue;
+                      const isActive = el.classList.contains('active') || el.classList.contains('is-active')
+                        || el.classList.contains('pas_active_BaFwc') || el.getAttribute('aria-selected') === 'true'
+                        || el.getAttribute('aria-pressed') === 'true';
+                      if (isActive) continue;
+                      out.push({
+                        label: txt,
+                        el,
+                      });
+                    }
+                  }
+                  const uniq = [];
+                  for (const it of out) {
+                    if (!uniq.some(u => u.label === it.label)) uniq.push(it);
+                  }
+                  const picked = uniq.slice(0, 4);
+                  picked.forEach((it, idx) => {
+                    it.el.setAttribute('data-wa-probe-idx', String(idx));
+                  });
+                  return picked.map((it, idx) => ({ label: it.label, idx }));
+                }"""
+            )
+
+            for ctrl in (controls or [])[:max_controls_per_route]:
+                reqs: list[str] = []
+                _on_req = lambda r: reqs.append(r.url)  # noqa: E731
+                page.on("request", _on_req)
+                try:
+                    before_url = page.url
+                    before_fp = page.evaluate(
+                        """() => {
+                          const visCount = [...document.querySelectorAll('article, li, [class*="Card"], [class*="card"], [class*="row"], tr')]
+                            .filter(e => e.offsetParent !== null && getComputedStyle(e).display !== 'none').length;
+                          const actCount = document.querySelectorAll('.active, .is-active, .pas_active_BaFwc, [aria-pressed="true"], [aria-selected="true"], .is-open, .open, dialog[open]').length;
+                          const bodyLen = (document.body.innerText || '').trim().length;
+                          const sampleLinks = [...document.querySelectorAll('a[href]')].slice(0, 20).map(a => a.getAttribute('href') + ':' + (a.textContent || '').trim().slice(0, 12)).join('|');
+                          return visCount + ':' + actCount + ':' + bodyLen + ':' + sampleLinks;
+                        }"""
+                    )
+                    loc = page.locator(f'[data-wa-probe-idx="{ctrl["idx"]}"]').first
+                    loc.scroll_into_view_if_needed(timeout=2_500)
+                    loc.click(timeout=2_500)
+                    page.wait_for_timeout(320)
+                    after_url = page.url
+                    after_fp = page.evaluate(
+                        """() => {
+                          const visCount = [...document.querySelectorAll('article, li, [class*="Card"], [class*="card"], [class*="row"], tr')]
+                            .filter(e => e.offsetParent !== null && getComputedStyle(e).display !== 'none').length;
+                          const actCount = document.querySelectorAll('.active, .is-active, .pas_active_BaFwc, [aria-pressed="true"], [aria-selected="true"], .is-open, .open, dialog[open]').length;
+                          const bodyLen = (document.body.innerText || '').trim().length;
+                          const sampleLinks = [...document.querySelectorAll('a[href]')].slice(0, 20).map(a => a.getAttribute('href') + ':' + (a.textContent || '').trim().slice(0, 12)).join('|');
+                          return visCount + ':' + actCount + ':' + bodyLen + ':' + sampleLinks;
+                        }"""
+                    )
+                    changed = (after_url != before_url) or (len(reqs) > 0) or (after_fp != before_fp)
+                    rec = {
+                        "route": route,
+                        "label": ctrl["label"],
+                        "changed": changed,
+                        "url_changed": after_url != before_url,
+                        "requests": len(reqs),
+                    }
+                    probed_controls.append(rec)
+                    if not changed:
+                        dead_engine_controls.append(rec)
+                except Exception:
+                    pass
+                finally:
+                    try:
+                        page.remove_listener("request", _on_req)
+                    except Exception:
+                        pass
+        except Exception:
+            continue
+
+    # 3: Mobile (/m*) namespace escape audit (ensure mobile pages don't leak links to PC routes lacking back nav)
+    mobile_routes = [
+        r.rule
+        for r in sorted(app.url_map.iter_rules(), key=lambda x: x.rule)
+        if "GET" in (r.methods or set())
+        and "<" not in r.rule
+        and (r.rule == "/m" or r.rule.startswith("/m/"))
+    ][:6]
+    if mobile_routes:
+        orig_vp = page.viewport_size or {"width": 1440, "height": 1000}
+        page.set_viewport_size({"width": 390, "height": 844})
+        for mroute in mobile_routes:
+            try:
+                page.goto(base_url + mroute, wait_until="domcontentloaded", timeout=10_000)
+                page.wait_for_timeout(120)
+                escapes = page.evaluate(
+                    """() => {
+                      const bad = [];
+                      for (const a of document.querySelectorAll('a[href]')) {
+                        const href = (a.getAttribute('href') || '').trim();
+                        if (!href.startsWith('/')) continue;
+                        if (href === '/m' || href.startsWith('/m/') || href.startsWith('/m?')) continue;
+                        if (href.startsWith('/static/') || href.startsWith('/assets/') || href.startsWith('/_')) continue;
+                        const txt = (a.textContent || '').trim().replace(/\\s+/g, ' ');
+                        if (a.getAttribute('data-desktop-switch') === '1' || /电脑版|桌面版|PC版|客户端|Web端|三端|双端/.test(txt)) continue;
+                        if (href === '/triple' || href === '/dual' || href === '/desktop' || href.startsWith('/desktop/')) continue;
+                        bad.push({ href, label: txt.slice(0, 30) });
+                      }
+                      return bad.slice(0, 10);
+                    }"""
+                )
+                if escapes:
+                    mobile_route_escapes.append({"route": mroute, "escapes": escapes, "count": len(escapes)})
+            except Exception:
+                continue
+        page.set_viewport_size(orig_vp)
+
+    if reset_route:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            app.test_client().open(reset_route, method=reset_method, follow_redirects=True)
+
+    has_fail = bool(dead_engine_controls or duplicate_card_hrefs or mobile_route_escapes)
+    return {
+        "status": "failed" if has_fail else "passed",
+        "probed_controls_count": len(probed_controls),
+        "dead_engine_controls": dead_engine_controls[:12],
+        "duplicate_card_hrefs": duplicate_card_hrefs[:10],
+        "mobile_route_escapes": mobile_route_escapes[:10],
+    }
+
+
 def _load_source_corpus(evidence_dir: Path | None) -> str:
     """Collect captured source text so legitimate domain terms on the source are never false-flagged."""
     if not evidence_dir or not evidence_dir.is_dir():
@@ -827,6 +1077,34 @@ def _build_repair_candidates(report: dict[str, Any]) -> list[dict[str, Any]]:
             bad.get("route", "/"),
             "Visible headings/hero copy and input placeholders must not overlap sibling content",
             f"Layout text overlap on {bad.get('route')}: {bad.get('samples', [])[:2]}",
+        )
+    ec = il.get("engine_closure") or {}
+    if ec.get("dead_engine_controls"):
+        bad = ec["dead_engine_controls"][0]
+        add(
+            "dead_engine_control",
+            "major",
+            bad.get("route", "/"),
+            "Every visible filter chip, category/city tab, and interactive sub-control must trigger a real local engine transition (zero zombie captured DOM controls)",
+            f"Zombie/dead engine control {bad.get('label')!r} on {bad.get('route')} caused zero URL/network/DOM change",
+        )
+    if ec.get("duplicate_card_hrefs"):
+        bad = ec["duplicate_card_hrefs"][0]
+        add(
+            "duplicate_card_href",
+            "major",
+            bad.get("route", "/"),
+            "Distinct catalog/recommendation cards must link to their own distinct local entity routes",
+            f"{bad.get('distinct_titles')} distinct cards on {bad.get('route')} all point to the same hardcoded href {bad.get('href')!r}",
+        )
+    if ec.get("mobile_route_escapes"):
+        bad = ec["mobile_route_escapes"][0]
+        add(
+            "mobile_route_escape",
+            "major",
+            bad.get("route", "/m"),
+            "Mobile (/m*) pages must keep users inside the /m/* navigation stack with working back buttons instead of leaking to PC pages",
+            f"Mobile page {bad.get('route')} leaks {bad.get('count')} link(s) to PC routes: {bad.get('escapes', [])[:3]}",
         )
     if il.get("stale_cache_headers"):
         bad = il["stale_cache_headers"][0]
@@ -1229,6 +1507,11 @@ def run_browser_preflight(
                     page, base_url, ok_routes, app, reset_route, reset_method, max_probes=3
                 )
 
+            # Engine Closure probe (filter/tab liveness + duplicate card href + mobile /m/* escape audit)
+            engine_closure = _probe_engine_closure(
+                page, base_url, ok_routes, app, reset_route, reset_method
+            )
+
             # Stateful Mutation -> Reload Persistence -> USE -> Reset probe (P1-4)
             if probe_mutations:
                 mutation_probe = _probe_stateful_mutation(
@@ -1295,6 +1578,12 @@ def run_browser_preflight(
             failures.append(f"dead_link_storms: {len(dead_link_storms)} route(s)")
         if text_overlap_routes:
             failures.append(f"text_overlaps: {len(text_overlap_routes)} route(s)")
+        if engine_closure.get("dead_engine_controls"):
+            failures.append(f"dead_engine_controls: {len(engine_closure['dead_engine_controls'])} zombie filter/tab control(s)")
+        if engine_closure.get("duplicate_card_hrefs"):
+            failures.append(f"duplicate_card_hrefs: {len(engine_closure['duplicate_card_hrefs'])} collapsed card group(s)")
+        if engine_closure.get("mobile_route_escapes"):
+            failures.append(f"mobile_route_escapes: {len(engine_closure['mobile_route_escapes'])} mobile route(s) leaking to PC")
 
         visual_hygiene = {
             "status": (
@@ -1311,11 +1600,18 @@ def run_browser_preflight(
         interaction_and_layout_audit = {
             "status": (
                 "failed"
-                if (cta_probe.get("dead_ctas") or collapsed_media_routes or dead_link_storms or text_overlap_routes)
+                if (
+                    cta_probe.get("dead_ctas")
+                    or collapsed_media_routes
+                    or dead_link_storms
+                    or text_overlap_routes
+                    or engine_closure.get("status") == "failed"
+                )
                 else ("warning" if stale_cache_headers else "passed")
             ),
             "cta_probe": cta_probe,
             "dead_ctas": cta_probe.get("dead_ctas") or [],
+            "engine_closure": engine_closure,
             "collapsed_media": collapsed_media_routes[:10],
             "dead_link_storms": dead_link_storms[:10],
             "text_overlaps": text_overlap_routes[:10],

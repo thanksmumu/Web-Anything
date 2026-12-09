@@ -1,0 +1,59 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}飞书邮箱 - 星辰研究院{% endblock %}
+{% block content %}
+<aside class="docs-side" style="width:200px">
+  <button type="button" class="fs-btn primary" data-open-modal="compose-mail-modal" style="width:100%;justify-content:center;margin-bottom:14px">{{ ic.plus(14) }} 写邮件</button>
+  <a class="docs-nav-item {% if folder == 'inbox' %}active{% endif %}" href="/mail?folder=inbox">{{ ic.mail_ico(15) }} 收件箱 {% if badges.unread_mails > 0 %}<span style="margin-left:auto;font-size:11.5px;font-weight:600;color:var(--fs-blue)">{{ badges.unread_mails }}</span>{% endif %}</a>
+  <a class="docs-nav-item {% if folder == 'starred' %}active{% endif %}" href="/mail?folder=starred">{{ ic.star(15) }} 星标邮件</a>
+  <a class="docs-nav-item {% if folder == 'sent' %}active{% endif %}" href="/mail?folder=sent">{{ ic.send_ico(14) }} 已发送</a>
+</aside>
+
+<section class="im-list-col" style="width:320px">
+  <div class="im-list-head"><h2 style="font-size:15px">{{ '收件箱' if folder == 'inbox' else ('已发送' if folder == 'sent' else '星标邮件') }}</h2><span style="font-size:12px;color:var(--fs-text-3)">{{ mails | length }} 封</span></div>
+  <div class="im-conv-scroll">
+    {% for m in mails %}
+    <a class="im-conv-row {% if active_mail and active_mail.id == m.id %}active{% endif %}" href="/mail?folder={{ folder }}&id={{ m.id }}" data-read-mail="{{ m.id }}" style="align-items:flex-start;padding:12px">
+      <div class="im-conv-body">
+        <div class="im-conv-top">
+          <span class="im-conv-name" style="{% if m.is_unread %}font-weight:700{% endif %}">{% if m.is_unread %}<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--fs-blue);margin-right:5px"></span>{% endif %}{{ m.sender_name }}</span>
+          <span class="im-conv-time">{{ m.created_at | fmt_hm }}</span>
+        </div>
+        <div style="font-size:13px;font-weight:{{ 600 if m.is_unread else 400 }};color:var(--fs-text-1);margin:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.subject }}</div>
+        <div class="im-conv-prev">{{ m.preview }}</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section style="flex:1;padding:24px 32px;overflow-y:auto;background:var(--fs-card-bg)">
+  {% if active_mail %}
+  <h1 style="margin:0 0 12px;font-size:20px">{{ active_mail.subject }}</h1>
+  <div style="display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--fs-border);margin-bottom:18px;font-size:12.5px;color:var(--fs-text-2)">
+    <strong style="color:var(--fs-text-1)">{{ active_mail.sender_name }}</strong>
+    <span>&lt;{{ active_mail.sender_email }}&gt;</span>
+    <span>→ {{ active_mail.recipient_email }}</span>
+    <span style="margin-left:auto;color:var(--fs-text-3)">{{ active_mail.created_at | fmt_mdhm }}</span>
+  </div>
+  <div style="white-space:pre-line;font-size:14px;line-height:1.8;color:var(--fs-text-1)">{{ active_mail.body }}</div>
+  {% else %}
+  <div style="padding:48px;text-align:center;color:var(--fs-text-3)">选择左侧邮件查看正文</div>
+  {% endif %}
+</section>
+
+<div class="fs-modal-bg" id="compose-mail-modal">
+  <div class="fs-modal" style="width:520px">
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><strong>撰写飞书邮件</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+    <form id="compose-mail-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="email" name="recipient" class="fs-input" value="zhoumingyuan@starlab.ai" placeholder="收件人邮箱..." required>
+      <input type="text" name="subject" class="fs-input" placeholder="邮件主题..." required>
+      <textarea name="body" rows="6" class="fs-input" style="height:auto;padding:10px" placeholder="邮件正文..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="fs-btn" data-close-modal>取消</button>
+        <button type="submit" class="fs-btn primary">发送邮件</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

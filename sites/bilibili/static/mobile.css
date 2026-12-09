@@ -1,0 +1,753 @@
+/* Bilibili Mobile App Surface (/m) — Calibrated to real Android APK (tv.danmaku.bili) captures */
+
+:root {
+  --m-bg: #f1f2f3;
+  --m-white: #ffffff;
+  --m-text-1: #18191c;
+  --m-text-2: #61666d;
+  --m-text-3: #9499a0;
+  --m-pink: #ff6699;
+  --m-pink-soft: #fff0f5;
+  --m-orange-bg: #fff1e6;
+  --m-orange-fg: #ff6633;
+  --m-border: #eceef0;
+  --m-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Roboto, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--m-bg);
+  color: var(--m-text-1);
+  font-family: var(--m-font);
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font-family: inherit; }
+
+.m-app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--m-bg);
+  position: relative;
+  padding-bottom: 62px;
+}
+
+/* Top Search Header (calibrated to apk_04_home.png) */
+.m-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--m-white);
+}
+.m-header-row {
+  height: 48px;
+  padding: 6px 12px 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.m-avatar-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f1f2f3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--m-pink);
+}
+.m-avatar-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.m-search-pill {
+  flex: 1;
+  height: 32px;
+  border-radius: 99px;
+  border: 1.3px solid #d5d9df;
+  background: #fff;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--m-text-3);
+  font-size: 13px;
+  min-width: 0;
+}
+.m-search-pill span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m-head-ico {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3a3d42;
+  flex-shrink: 0;
+}
+.m-head-ico svg { width: 21px; height: 21px; }
+.m-dot-badge {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 99px;
+  background: var(--m-pink);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Channel Tab Bar */
+.m-tabs-row {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 6px 0 8px;
+  border-bottom: 1px solid #f0f1f3;
+  background: var(--m-white);
+}
+.m-tabs-scroll {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.m-tabs-scroll::-webkit-scrollbar { display: none; }
+.m-tab {
+  position: relative;
+  height: 38px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  color: #61666d;
+  white-space: nowrap;
+}
+.m-tab.active {
+  color: var(--m-pink);
+  font-weight: 600;
+}
+.m-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--m-pink);
+}
+.m-tabs-menu {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: #61666d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Dense 2-Column Mobile Feed Grid (calibrated to apk_04_home.png) */
+.m-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 6px;
+}
+.m-card {
+  background: var(--m-white);
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.m-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.m-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-thumb-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 6px 4px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.68) 100%);
+  color: #fff;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.m-thumb-stat { display: inline-flex; align-items: center; gap: 2px; }
+.m-thumb-stat svg { width: 12px; height: 12px; }
+.m-thumb-dur { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.m-card-body { padding: 7px 8px 8px; display: flex; flex-direction: column; flex: 1; }
+.m-card-title {
+  font-size: 13px;
+  line-height: 18px;
+  height: 36px;
+  color: var(--m-text-1);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.m-card-meta {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--m-text-3);
+}
+.m-up-badge {
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 3px;
+  border: 1px solid #b5bac0;
+  border-radius: 3px;
+  color: #8c9198;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.m-tag-orange {
+  font-size: 10px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--m-orange-bg);
+  color: var(--m-orange-fg);
+  flex-shrink: 0;
+}
+.m-card-up-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.m-card-more {
+  border: 0;
+  background: transparent;
+  color: #9499a0;
+  padding: 0 2px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* Mobile Popular / Trending (calibrated to apk_05_trending.png) */
+.m-pop-shortcuts {
+  background: var(--m-white);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 12px 10px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--m-border);
+}
+.m-pop-sc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--m-text-1);
+  position: relative;
+}
+.m-pop-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+}
+.m-pop-new {
+  position: absolute;
+  top: -3px;
+  right: 12px;
+  background: var(--m-pink);
+  color: #fff;
+  font-size: 9px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  border: 1.5px solid #fff;
+}
+
+.m-hlist { background: var(--m-white); }
+.m-hcard {
+  display: flex;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.m-hthumb {
+  position: relative;
+  width: 144px;
+  height: 88px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #e5e7eb;
+}
+.m-hthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-hthumb-dur {
+  position: absolute;
+  right: 5px;
+  bottom: 4px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #fff;
+  font-size: 10px;
+}
+.m-hinfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.m-htitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19px;
+  color: var(--m-text-1);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.m-hmeta { font-size: 11px; color: var(--m-text-3); display: flex; flex-direction: column; gap: 3px; }
+
+/* Mobile Video Player (calibrated to apk_06_video.png) */
+.m-player-box {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: #000;
+}
+.m-player-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+}
+.m-player-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-player-back {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 5;
+}
+.m-dm-layer {
+  position: absolute;
+  inset: 8px 0 36px;
+  pointer-events: none;
+  overflow: hidden;
+}
+.m-dm-fly {
+  position: absolute;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+  animation: m-dm-move 8s linear forwards;
+}
+@keyframes m-dm-move {
+  from { transform: translateX(100%); left: 100%; }
+  to { transform: translateX(-110%); left: 0; }
+}
+.m-player-ctrl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 10px 6px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.78));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+.m-prog {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 99px;
+  cursor: pointer;
+}
+.m-prog-fill { height: 100%; width: 15%; background: var(--m-pink); border-radius: 99px; }
+
+/* Player Sticky Tab + Inline Send Danmaku Bar (apk_06_video.png exact match!) */
+.m-vtabs {
+  background: var(--m-white);
+  height: 44px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--m-border);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.m-vtab {
+  position: relative;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--m-text-2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.m-vtab.active { color: var(--m-pink); font-weight: 600; }
+.m-vtab.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: var(--m-pink);
+  border-radius: 99px;
+}
+.m-dm-pill-wrap {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-radius: 99px;
+  background: #f1f2f3;
+  overflow: hidden;
+  border: 1px solid #e3e5e7;
+}
+.m-dm-pill-wrap input {
+  width: 90px;
+  border: 0;
+  background: transparent;
+  padding: 0 6px 0 6px;
+  font-size: 12px;
+  outline: none;
+  color: var(--m-text-1);
+}
+.m-dm-pill-wrap button[type="submit"] {
+  border: 0;
+  height: 100%;
+  padding: 0 9px;
+  background: #fff;
+  color: var(--m-pink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border-left: 1px solid #e3e5e7;
+}
+
+.m-vinfo-card {
+  background: var(--m-white);
+  padding: 12px 14px 10px;
+  margin-bottom: 8px;
+}
+.m-up-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.m-up-bar img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+.m-follow-pill {
+  margin-left: auto;
+  border: 0;
+  height: 28px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--m-pink);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.m-follow-pill.following { background: #e3e5e7; color: #61666d; }
+
+/* 5-column action bar (apk_06_video.png exact match!) */
+.m-act5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 12px 0 6px;
+  text-align: center;
+}
+.m-act5-btn {
+  border: 0;
+  background: transparent;
+  color: #61666d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.m-act5-btn.active { color: var(--m-pink); }
+.m-act5-btn svg { width: 22px; height: 22px; }
+
+/* Bottom 5-Tab Navigation Bar (apk_04_home.png exact match!) */
+.m-bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  height: 56px;
+  background: var(--m-white);
+  border-top: 1px solid #eceef0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  z-index: 50;
+}
+.m-bnav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #61666d;
+  font-size: 10.5px;
+}
+.m-bnav-item.active { color: var(--m-pink); font-weight: 600; }
+.m-bnav-item svg { width: 22px; height: 22px; }
+
+.m-plus-fab {
+  width: 42px;
+  height: 32px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--m-pink);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(255, 102, 153, 0.35);
+}
+
+/* Modal Sheet (+ Publish / More) */
+.m-sheet-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 90;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.m-sheet-bg.open { display: flex; }
+.m-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 16px 16px 0 0;
+  padding: 16px 16px 24px;
+}
+
+/* Toast */
+.m-toast {
+  position: fixed;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(24, 25, 28, 0.88);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 99px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 120;
+}
+.m-toast.show { opacity: 1; }
+
+
+/* Mobile Polish: Card Action Sheet, Floating 换一换 Pill, Danmaku Color Dot & Comment Like */
+.m-refresh-fab {
+  position: fixed;
+  right: 14px;
+  bottom: 68px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--m-pink);
+  border: 1px solid #ffd4e3;
+  box-shadow: 0 4px 14px rgba(255, 102, 153, 0.22);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  z-index: 38;
+}
+.m-refresh-fab:active { transform: scale(0.96); }
+
+.m-act-sheet-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #18191c;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f1f2f3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.m-act-sheet-btn {
+  width: 100%;
+  border: 0;
+  background: #f6f7f8;
+  color: #18191c;
+  height: 42px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.m-act-sheet-btn:active { background: #eceef0; }
+.m-act-sheet-cancel {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #9499a0;
+  height: 38px;
+  font-size: 13.5px;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.m-dm-pill-wrap .m-dm-color-dot {
+  width: 13px;
+  height: 13px;
+  min-width: 13px;
+  margin-left: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.14);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.m-cmt-like-btn {
+  border: 0;
+  background: transparent;
+  color: #9499a0;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.m-cmt-like-btn.active { color: var(--m-pink); font-weight: 600; }
+
+
+/* V3 Bilibili Mobile: 60fps Motion Canvas, Top-Right ⋮ Overflow, Long-Press Triple Ring, Nested Replies & Handoff Pill */
+.m-motion-canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 1;
+}
+.m-dm-layer { z-index: 3; }
+.m-player-ctrl { z-index: 5; }
+.m-player-more {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px;
+  border: 0; border-radius: 50%; background: rgba(0, 0, 0, 0.45); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  cursor: pointer; z-index: 6;
+}
+
+.m-ring-wrap {
+  position: relative; width: 32px; height: 32px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.m-triple-svg {
+  position: absolute; inset: -3px; width: 38px; height: 38px;
+  transform: rotate(-90deg); pointer-events: none;
+}
+.m-triple-circle {
+  fill: none; stroke: #ff6699; stroke-width: 2.6; stroke-linecap: round;
+  stroke-dasharray: 98; stroke-dashoffset: 98;
+}
+.m-act5-btn.charging .m-triple-circle {
+  transition: stroke-dashoffset 0.65s linear;
+  stroke-dashoffset: 0;
+}
+
+.m-sub-replies {
+  margin-top: 8px; padding: 8px 10px; border-radius: 6px;
+  background: #f6f7f8; color: #18191c;
+}
+
+.bili-handoff-pill {
+  position: absolute; left: 10px; right: 10px; bottom: 38px; z-index: 25;
+  display: none; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; border-radius: 99px;
+  background: rgba(24, 25, 28, 0.92); color: #fff; font-size: 11.5px;
+  border: 1px solid rgba(255, 102, 153, 0.55);
+}
+.bili-handoff-pill.open { display: flex; }
+.bili-ho-btn {
+  border: 0; border-radius: 99px; padding: 3px 9px;
+  background: #ff6699; color: #fff; font-size: 11px; font-weight: 600; cursor: pointer;
+}
+.bili-ho-x { border: 0; background: transparent; color: #9499a0; font-size: 14px; cursor: pointer; }

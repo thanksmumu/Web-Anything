@@ -48,15 +48,52 @@
     bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
   });
 
+  const tripleSyncChan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bili-triple-sync') : null;
+  if (tripleSyncChan) {
+    tripleSyncChan.onmessage = (ev) => {
+      const d = ev.data || {};
+      if (!d.source || d.source === 'web') return;
+      if (d.action === 'reset' || d.action === 'auth_change') {
+        window.location.reload();
+        return;
+      }
+      if (window.__biliWebSync && window.__biliWebSync.onSync(d)) {
+        return; // Handled live with zero page reload!
+      }
+      if (d.action === 'publish' || d.action === 'dynamic') {
+        setTimeout(() => window.location.reload(), 500);
+      }
+    };
+  }
+
   async function apiPost(url, payload = {}) {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      headers: { 'Content-Type': 'application/json', 'X-Bili-Surface': 'web' },
+      body: JSON.stringify({ ...payload, surface: 'web' }),
     });
     const data = await res.json().catch(() => ({ ok: false, error: '请求失败' }));
     if (res.status === 401 && data.auth_required) {
       openLoginModal('password');
+    } else if (data && data.ok && tripleSyncChan && !url.includes('/progress')) {
+      const bvidMatch = url.match(/\/video\/([^/]+)/);
+      const bvid = bvidMatch ? decodeURIComponent(bvidMatch[1]) : (window.__biliWebSync?.bvid || null);
+      let act = payload.action || url.split('/').pop();
+      if (url.includes('/auth/')) act = 'auth_change';
+      tripleSyncChan.postMessage({
+        source: 'web',
+        action: act,
+        detail: payload.text ? `发送弹幕「${String(payload.text).slice(0, 14)}」` : (payload.content ? `发表评论「${String(payload.content).slice(0, 14)}」` : act),
+        bvid,
+        video: data.video || null,
+        danmaku: data.danmaku || null,
+        danmaku_count: data.danmaku_count,
+        comment: data.comment || null,
+        is_followed: data.is_followed,
+        follower_count: data.follower_count,
+        coins_left: data.coins_left,
+        ts: Date.now(),
+      });
     }
     return { status: res.status, data };
   }
@@ -314,9 +351,12 @@
     function persistProgress() {
       fetch(`/api/video/${encodeURIComponent(bvid)}/progress`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ time_sec: currentSec }),
+        headers: { 'Content-Type': 'application/json', 'X-Bili-Surface': 'web' },
+        body: JSON.stringify({ time_sec: currentSec, surface: 'web' }),
       }).catch(() => {});
+      if (tripleSyncChan) {
+        tripleSyncChan.postMessage({ source: 'web', action: 'progress', detail: `播放进度 ${fmtTime(currentSec)}`, bvid, time_sec: currentSec, ts: Date.now() });
+      }
     }
 
     const PLAY_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.86a1 1 0 0 1 1.52-.85l10.8 6.64a1 1 0 0 1 0 1.7l-10.8 6.64a1 1 0 0 1-1.52-.85V4.86z"/></svg>';
@@ -507,6 +547,77 @@
       const coinEl = document.getElementById('pop-coin-count');
       if (coinEl && data.coins_left !== undefined) coinEl.textContent = String(data.coins_left);
     }
+
+    // Zero-Reload Cross-Surface Sync Handler for Web Video Player!
+    window.__biliWebSync = {
+      bvid,
+      onSync(d) {
+        if (d.bvid && d.bvid !== bvid) return false;
+        const srcLabel = d.source === 'desktop' ? '桌面客户端' : d.source === 'mobile' ? '手机 App' : '其他端';
+        if (d.action === 'danmaku' && d.danmaku) {
+          danmakuList.push(d.danmaku);
+          spawnDanmaku(d.danmaku);
+          const cntEl = document.getElementById('dm-count-label');
+          if (cntEl && d.danmaku_count !== undefined) {
+            const sp = cntEl.querySelector('span');
+            if (sp) sp.textContent = String(d.danmaku_count);
+            else cntEl.textContent = String(d.danmaku_count);
+          }
+          if (dmListBox) {
+            const row = document.createElement('div');
+            row.className = 'dm-row';
+            row.dataset.timeSec = String(d.danmaku.time_sec || 0);
+            row.innerHTML = `<span class="t">${fmtTime(d.danmaku.time_sec || 0)}</span><span class="txt"></span>`;
+            row.querySelector('.txt').textContent = d.danmaku.text;
+            row.querySelector('.txt').style.color = d.danmaku.color || '';
+            row.addEventListener('click', () => renderAt(d.danmaku.time_sec || 0, { triggerDanmaku: true, useFrame: true }));
+            dmListBox.prepend(row);
+          }
+          showToast(`实时弹幕 ← ${srcLabel}：${d.danmaku.text}`);
+          return true;
+        }
+        if (d.video) {
+          syncVideoStats({ video: d.video, is_followed: d.is_followed, coins_left: d.coins_left });
+          showToast(`无刷新同步 ← ${srcLabel}：${d.detail || d.action}`);
+          return true;
+        }
+        if (d.action === 'follow' && d.is_followed !== undefined) {
+          syncVideoStats({ video: {}, is_followed: d.is_followed });
+          showToast(`无刷新同步 ← ${srcLabel}：${d.detail || '关注状态更新'}`);
+          return true;
+        }
+        if (d.action === 'comment' && d.comment && commentList) {
+          const c = d.comment;
+          if (!commentList.querySelector(`[data-comment-id="${c.id}"]`)) {
+            const item = document.createElement('article');
+            item.className = 'comment-item';
+            item.dataset.commentId = String(c.id);
+            item.innerHTML = `<img class="comment-avatar" src="${c.author_avatar || '/static/avatars/user_alt.jpg'}" alt=""><div class="comment-main"><div class="comment-author"></div><p class="comment-body"></p><div class="comment-foot"><span>${c.created_str || '刚刚'}</span><button type="button" class="comment-action-btn" data-comment-like="${c.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 21H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h4.5v11zm2 0V9.7l3.1-5.8A1.7 1.7 0 0 1 17.7 5l-.8 4H20a2 2 0 0 1 1.95 2.45l-1.5 7A2.4 2.4 0 0 1 18.1 21H11.5z"/></svg> <span class="cnt">${c.likes || 0}</span></button></div></div>`;
+            item.querySelector('.comment-author').textContent = c.author || '用户';
+            item.querySelector('.comment-body').textContent = c.content || '';
+            item.querySelector('[data-comment-like]')?.addEventListener('click', handleCommentLike);
+            commentList.prepend(item);
+            const totalEl = document.getElementById('comment-total');
+            if (totalEl) totalEl.textContent = String(Number(totalEl.textContent || 0) + 1);
+          }
+          showToast(`实时评论 ← ${srcLabel}：${(c.content || '').slice(0, 14)}`);
+          return true;
+        }
+        if (d.action === 'offline_cache') {
+          showToast(`无刷新同步 ← ${srcLabel}：${d.detail || '离线缓存已更新'}`);
+          return true;
+        }
+        if (d.action === 'progress' && d.time_sec !== undefined && window.BiliShowHandoff && stage) {
+          window.BiliShowHandoff(stage, srcLabel, Number(d.time_sec), (jumpSec) => {
+            firedDanmaku.clear();
+            renderAt(jumpSec, { triggerDanmaku: true, useFrame: true });
+            showToast(`已从 ${srcLabel} 接力续播 ${fmtTime(jumpSec)}`);
+          });
+          return true;
+        }
+        return false;
+      },
+    };
 
     document.querySelectorAll('[data-video-action]').forEach((btn) => {
       btn.addEventListener('click', async () => {

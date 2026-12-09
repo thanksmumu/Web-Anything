@@ -1,0 +1,69 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block content %}
+<section class="cal-main">
+  <header class="cal-bar" style="height:48px">
+    <strong style="font-size:16px">2026年12月 · 桌面端日历视图</strong>
+    <span style="font-size:12px;color:var(--fs-text-3)">点击日程块即可 RSVP 回复</span>
+    <button type="button" class="fs-btn sm primary" data-open-modal="cal-create-modal" style="margin-left:auto">{{ ic.plus(13) }} 新建日程</button>
+  </header>
+  <div class="cal-grid-wrap">
+    <div class="cal-day-headers">
+      <div style="font-size:11px;color:var(--fs-text-3);padding:10px 4px;text-align:center">GMT+8</div>
+      {% for day in week_days %}
+      <div class="cal-dh {% if day.is_today %}today{% endif %}" style="padding:6px 8px">
+        <span style="font-size:12px">{{ day.wd }}</span> <strong style="font-size:16px;margin-left:4px">{{ day.num }}</strong>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="cal-body-grid" style="min-height:728px">
+      <div class="cal-time-col">
+        {% for h in hours %}<div class="cal-time-cell" style="height:52px">{{ '%02d:00' % h }}</div>{% endfor %}
+      </div>
+      {% for day in week_days %}
+      <div class="cal-day-col {% if day.is_today %}today{% endif %}" style="background-size:100% 52px">
+        {% for ev in events_by_day.get(day.day_str, []) %}
+        <div class="cal-ev" style="top:{{ ev.top_px }}px;height:{{ ev.height_px }}px;background:{{ ev.color }}" onclick="document.getElementById('ev-modal-{{ ev.id }}').classList.add('open')">
+          <div class="cal-ev-title">{{ ev.title }}</div>
+          <div class="cal-ev-time">{{ ev.start_hour | fmt_hour }} · {{ ev.location }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% for ev in events %}
+<div class="fs-modal-bg" id="ev-modal-{{ ev.id }}">
+  <div class="fs-modal">
+    <h3 style="margin:0 0 8px">{{ ev.title }}</h3>
+    <div style="font-size:13px;color:var(--fs-text-2);margin-bottom:14px">
+      {{ ev.day_str }} {{ ev.start_hour | fmt_hour }}–{{ ev.end_hour | fmt_hour }} · {{ ev.location }} · 当前：<strong>{{ ev.rsvp_status }}</strong>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="fs-btn sm success" data-ev-id="{{ ev.id }}" data-ev-rsvp="accepted">✓ 接受</button>
+      <button type="button" class="fs-btn sm" data-ev-id="{{ ev.id }}" data-ev-rsvp="tentative">? 待定</button>
+      <button type="button" class="fs-btn sm danger" data-ev-id="{{ ev.id }}" data-ev-rsvp="declined">✕ 谢绝</button>
+      <button type="button" class="fs-btn sm" data-close-modal>关闭</button>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+<div class="fs-modal-bg" id="cal-create-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>新建日程</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
+    <form id="cal-event-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="日程主题..." required>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <select name="day_str" class="fs-input">{% for day in week_days %}<option value="{{ day.day_str }}" {% if day.is_today %}selected{% endif %}>{{ day.day_str }}</option>{% endfor %}</select>
+        <input type="number" step="0.5" name="start_hour" class="fs-input" value="14">
+        <input type="number" step="0.5" name="end_hour" class="fs-input" value="15">
+      </div>
+      <input type="text" name="location" class="fs-input" value="飞书视频会议">
+      <div style="display:flex;justify-content:flex-end;gap:8px"><button type="submit" class="fs-btn primary">保存</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

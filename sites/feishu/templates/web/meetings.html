@@ -1,0 +1,68 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}视频会议 - 飞书{% endblock %}
+{% block content %}
+<section style="flex:1;padding:28px 36px;overflow-y:auto;background:var(--fs-bg)">
+  <div style="max-width:1040px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
+      <div>
+        <h1 style="margin:0 0 4px;font-size:20px">飞书视频会议</h1>
+        <div style="font-size:13px;color:var(--fs-text-3)">高清音视频协作 · 自动沉淀智能纪要（飞书妙记）</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button type="button" class="fs-btn primary" data-open-modal="new-meeting-modal">{{ ic.video_ico(15) }} 发起会议</button>
+        <a class="fs-btn" href="/calendar">{{ ic.calendar(15) }} 预约日程会议</a>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px">
+      <button type="button" data-open-modal="new-meeting-modal" style="text-align:left;padding:18px;border-radius:12px;border:1px solid var(--fs-border);background:var(--fs-card-bg);cursor:pointer;display:flex;align-items:center;gap:14px">
+        <span style="width:44px;height:44px;border-radius:12px;background:#3370ff;color:#fff;display:flex;align-items:center;justify-content:center">{{ ic.video_ico(22) }}</span>
+        <div><div style="font-weight:600;font-size:14.5px;color:var(--fs-text-1)">发起即时会议</div><div style="font-size:12px;color:var(--fs-text-3)">一键生成 9 位会议号</div></div>
+      </button>
+      <a href="/docs/doc_meeting_notes" style="padding:18px;border-radius:12px;border:1px solid var(--fs-border);background:var(--fs-card-bg);display:flex;align-items:center;gap:14px">
+        <span style="width:44px;height:44px;border-radius:12px;background:#7a5af8;color:#fff;display:flex;align-items:center;justify-content:center">{{ ic.mic(22) }}</span>
+        <div><div style="font-weight:600;font-size:14.5px">飞书妙记</div><div style="font-size:12px;color:var(--fs-text-3)">查看会议转写与待办</div></div>
+      </a>
+      <a href="/calendar" style="padding:18px;border-radius:12px;border:1px solid var(--fs-border);background:var(--fs-card-bg);display:flex;align-items:center;gap:14px">
+        <span style="width:44px;height:44px;border-radius:12px;background:#00a870;color:#fff;display:flex;align-items:center;justify-content:center">{{ ic.calendar(22) }}</span>
+        <div><div style="font-weight:600;font-size:14.5px">日程与会议室</div><div style="font-size:12px;color:var(--fs-text-3)">查看忙闲状态与排期</div></div>
+      </a>
+    </div>
+
+    <h2 style="font-size:15px;margin:0 0 12px">今日与近期会议 ({{ meetings | length }})</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      {% for m in meetings %}
+      <article style="background:var(--fs-card-bg);border:1px solid var(--fs-border);border-radius:10px;padding:14px 18px;display:flex;align-items:center;gap:14px">
+        {{ ic.avatar(m.host_avatar, m.avatar_bg, m.avatar_text, 40, 13) }}
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+            <strong style="font-size:14.5px">{{ m.title }}</strong>
+            {% if m.status == 'live' %}<span class="fs-tag green">● 进行中</span>{% elif m.status == 'ended' %}<span class="fs-tag">已结束</span>{% else %}<span class="fs-tag orange">待开始</span>{% endif %}
+          </div>
+          <div style="font-size:12px;color:var(--fs-text-3)">会议号：{{ m.code }} · 组织者：{{ m.host_name }} · {{ m.start_label }}</div>
+        </div>
+        {% if m.status == 'ended' %}
+        <a class="fs-btn sm" href="/docs/doc_meeting_notes">查看智能纪要</a>
+        {% else %}
+        <button type="button" class="fs-btn sm primary" onclick="window.FeishuApp?.showToast('已加入视频会议（{{ m.code }}）· 麦克风已静音')">加入会议</button>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="fs-modal-bg" id="new-meeting-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><strong>发起视频会议</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+    <form id="new-meeting-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="输入会议主题，如：三端同步复盘会" required>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="fs-btn" data-close-modal>取消</button>
+        <button type="submit" class="fs-btn primary">立即发起</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

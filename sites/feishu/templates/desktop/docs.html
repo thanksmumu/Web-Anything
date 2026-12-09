@@ -1,0 +1,67 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block content %}
+<section class="docs-main" style="padding:18px 26px">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div style="display:flex;align-items:center;gap:14px">
+      <h1 style="margin:0;font-size:18px">云文档空间</h1>
+      <a href="/desktop/docs?tab=recent" style="font-size:13px;color:{% if active_tab == 'recent' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">最近</a>
+      <a href="/desktop/docs?tab=mine" style="font-size:13px;color:{% if active_tab == 'mine' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">我创建的</a>
+      <a href="/desktop/docs?tab=starred" style="font-size:13px;color:{% if active_tab == 'starred' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">收藏</a>
+    </div>
+    <button type="button" class="fs-btn primary sm" data-open-modal="new-doc-modal">{{ ic.plus(13) }} 新建文档</button>
+  </div>
+
+  <table class="docs-table">
+    <thead>
+      <tr>
+        <th style="width:45%">标题</th>
+        <th>位置</th>
+        <th>所有者</th>
+        <th>最近更新</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in docs %}
+      <tr>
+        <td>
+          <a href="/desktop/docs/{{ d.id }}" style="font-weight:500;display:inline-flex;align-items:center;gap:8px">
+            {{ ic.doc_badge(d.doc_type, 20) }}
+            <span>{{ d.title }}</span>
+          </a>
+          {% if d.open_comments > 0 %}<span class="fs-tag orange" style="margin-left:6px;display:inline-flex;align-items:center;gap:3px">{{ ic.comment(11) }} {{ d.open_comments }}</span>{% endif %}
+        </td>
+        <td style="color:var(--fs-text-2)">{{ d.folder }}</td>
+        <td>{{ d.owner_name }}</td>
+        <td style="color:var(--fs-text-3)">{{ d.updated_at | fmt_mdhm }}</td>
+        <td><a class="fs-btn sm" href="/desktop/?chat=1&split_doc={{ d.id }}">{{ ic.split_pane(13) }} 聊天分屏打开</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<div class="fs-modal-bg" id="new-doc-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong>新建云文档</strong>
+      <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+    </div>
+    <form id="new-doc-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="输入文档标题..." required>
+      <select name="doc_type" class="fs-input">
+        <option value="doc">云文档（Docx）</option>
+        <option value="wiki">知识库页面（Wiki）</option>
+        <option value="sheet">电子表格（Sheet）</option>
+        <option value="minutes">飞书妙记（Minutes）</option>
+      </select>
+      <textarea name="content" rows="4" class="fs-input" style="height:auto;padding:8px" placeholder="正文内容..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="fs-btn" data-close-modal>取消</button>
+        <button type="submit" class="fs-btn primary">创建</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bilibili Triple-Surface Workbench — Web × Desktop Client × Mobile App</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-2: #1f232c;
+      --border: #2a2f3b;
+      --text: #eceff4;
+      --muted: #8f98a8;
+      --pink: #ff6699;
+      --blue: #00aeec;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    .wb { display: flex; flex-direction: column; height: 100vh; }
+
+    /* Top Control Ribbon */
+    .wb-bar {
+      height: 54px; padding: 0 14px;
+      background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px; flex-shrink: 0; overflow-x: auto;
+    }
+    .wb-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .wb-pill-tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 99px;
+      background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .wb-modes { display: flex; background: var(--panel-2); border-radius: 8px; padding: 3px; gap: 3px; }
+    .wb-mode {
+      border: 0; background: transparent; color: var(--muted);
+      padding: 5px 10px; border-radius: 6px; font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+    .wb-mode.active { background: var(--pink); color: #fff; font-weight: 600; }
+
+    .wb-metrics {
+      display: flex; align-items: center; gap: 8px; margin-left: auto;
+      font-size: 11.5px; color: var(--muted); overflow: hidden;
+    }
+    .wb-metric {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 7px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .wb-metric strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .wb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    .wb-btn {
+      height: 30px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-size: 12px; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .wb-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .wb-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+
+    /* Sync Event Strip */
+    .wb-ticker {
+      height: 30px; padding: 0 16px; background: #13161c; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); flex-shrink: 0;
+      overflow: hidden;
+    }
+    .wb-ev {
+      display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 99px;
+      background: rgba(52, 211, 153, 0.12); color: #a7f3d0; border: 1px solid rgba(52, 211, 153, 0.25);
+      white-space: nowrap;
+    }
+    .wb-ev.web { background: rgba(0, 174, 236, 0.14); color: #7dd3fc; border-color: rgba(0, 174, 236, 0.3); }
+    .wb-ev.desktop { background: rgba(255, 102, 153, 0.14); color: #fbcfe8; border-color: rgba(255, 102, 153, 0.3); }
+    .wb-ev.mobile { background: rgba(245, 158, 11, 0.14); color: #fde68a; border-color: rgba(245, 158, 11, 0.3); }
+
+    /* 3-Surface Stage */
+    .wb-stage {
+      flex: 1; min-height: 0; padding: 12px;
+      display: grid; gap: 12px;
+      grid-template-columns: 1.15fr 1.15fr 390px;
+    }
+    .wb-stage.mode-dm { grid-template-columns: 1fr 400px; }
+    .wb-stage.mode-dm .pane-web { display: none; }
+    .wb-stage.mode-wd { grid-template-columns: 1fr 1fr; }
+    .wb-stage.mode-wd .pane-mobile { display: none; }
+
+    .pane {
+      display: flex; flex-direction: column; min-width: 0; min-height: 0;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: border-color 0.2s;
+    }
+    .pane.flash { border-color: var(--green); box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35); }
+
+    .pane-head {
+      height: 36px; padding: 0 12px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 12px;
+    }
+    .mac-dots { display: flex; gap: 5px; }
+    .mac-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .pane-url {
+      flex: 1; min-width: 0; font-size: 11px; color: var(--muted);
+      background: rgba(0, 0, 0, 0.25); padding: 3px 9px; border-radius: 5px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .pane-open { font-size: 11px; color: var(--blue); text-decoration: none; white-space: nowrap; }
+    .pane-body { flex: 1; position: relative; background: #fff; overflow: hidden; }
+    .pane-body iframe { border: 0; width: 100%; height: 100%; display: block; background: #fff; }
+    .pane-web .scale-frame-wrap, .pane-desktop .scale-frame-wrap { width: 100%; height: 100%; position: relative; overflow: hidden; }
+    .pane-mobile { border-radius: 26px; border: 4px solid #2b303c; }
+    .pane-mobile .pane-head { justify-content: space-between; padding: 0 14px; }
+  </style>
+</head>
+<body>
+  <div class="wb">
+    <header class="wb-bar">
+      <div class="wb-brand">
+        <span style="color:var(--pink);font-size:16px">bilibili</span>
+        <span>Triple-Surface</span>
+        <span class="wb-pill-tag"><span class="wb-dot" style="width:6px;height:6px"></span>无刷新实时弹幕同步</span>
+      </div>
+
+      <div class="wb-modes">
+        <button type="button" class="wb-mode active" data-layout="triple">三端同屏</button>
+        <button type="button" class="wb-mode" data-layout="dm">桌面 + 手机</button>
+        <button type="button" class="wb-mode" data-layout="wd">Web + 桌面</button>
+      </div>
+
+      <button type="button" class="wb-btn primary" id="wb-same-video" data-bvid="{{ sample_bvid }}">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        三端同开同一视频
+      </button>
+      <button type="button" class="wb-btn" id="wb-desktop-dark">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        <span>桌面深色</span>
+      </button>
+      <button type="button" class="wb-btn" id="wb-reset">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-15-6.7L3 13"/></svg>
+        /_reset
+      </button>
+
+      <div class="wb-metrics">
+        <span class="wb-metric"><span class="wb-dot"></span><strong id="m-user">{{ wb_user.uname if wb_user else '未登录' }}</strong></span>
+        <span class="wb-metric">硬币 <strong id="m-coins">--</strong></span>
+        <span class="wb-metric">赞 <strong id="m-likes">--</strong></span>
+        <span class="wb-metric">藏 <strong id="m-favs">--</strong></span>
+        <span class="wb-metric">缓存 <strong id="m-caches">--</strong></span>
+        <span class="wb-metric">弹幕 <strong id="m-dm">--</strong></span>
+        <span class="wb-metric">评论 <strong id="m-cmt">--</strong></span>
+      </div>
+    </header>
+
+    <div class="wb-ticker" id="wb-ticker">
+      <span style="font-weight:600;color:var(--text)">跨端零刷新协同总线：</span>
+      <span id="wb-events-list">三端同开同一视频后，在任意一端发彩色弹幕、点一键三连、离线缓存或发评论，其余两端零刷新即时同飞与联动！</span>
+    </div>
+
+    <main class="wb-stage" id="wb-stage">
+      <!-- Surface 1: Web Browser (1440px) -->
+      <section class="pane pane-web" id="pane-web">
+        <div class="pane-head">
+          <div class="mac-dots">
+            <span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span>
+          </div>
+          <strong style="color:var(--blue)">Surface 1 · Web</strong>
+          <div class="pane-url" id="url-web">bilibili.com/ (1440px 浏览器镜像)</div>
+          <a class="pane-open" href="/" target="_blank">单独打开 ↗</a>
+        </div>
+        <div class="pane-body">
+          <div class="scale-frame-wrap" data-target-width="1440">
+            <iframe id="frame-web" src="/"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Surface 2: macOS Desktop Client (1180px Electron) -->
+      <section class="pane pane-desktop" id="pane-desktop">
+        <div class="pane-head">
+          <div class="mac-dots">
+            <span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span>
+          </div>
+          <strong style="color:var(--pink)">Surface 2 · macOS Desktop</strong>
+          <div class="pane-url" id="url-desktop">哔哩哔哩.app v1.21.0 (1180px Electron)</div>
+          <a class="pane-open" href="/desktop" target="_blank">单独打开 ↗</a>
+        </div>
+        <div class="pane-body">
+          <div class="scale-frame-wrap" data-target-width="1180">
+            <iframe id="frame-desktop" src="/desktop"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Surface 3: Mobile App (390px Android APK) -->
+      <section class="pane pane-mobile" id="pane-mobile">
+        <div class="pane-head">
+          <strong style="color:#fbbf24">Surface 3 · Mobile App</strong>
+          <span style="font-size:11px;color:var(--muted)">tv.danmaku.bili · 390px</span>
+          <a class="pane-open" href="/m" target="_blank">单独打开 ↗</a>
+        </div>
+        <div class="pane-body">
+          <iframe id="frame-mobile" src="/m"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const stage = document.getElementById('wb-stage');
+    const fWeb = document.getElementById('frame-web');
+    const fDesktop = document.getElementById('frame-desktop');
+    const fMobile = document.getElementById('frame-mobile');
+    const syncChan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bili-triple-sync') : null;
+
+    function fitScaledFrames() {
+      document.querySelectorAll('.scale-frame-wrap[data-target-width]').forEach((wrap) => {
+        const targetW = Number(wrap.dataset.targetWidth);
+        const iframe = wrap.querySelector('iframe');
+        const rect = wrap.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const scale = Math.min(1, rect.width / targetW);
+        iframe.style.width = `${targetW}px`;
+        iframe.style.height = `${Math.ceil(rect.height / scale)}px`;
+        iframe.style.transformOrigin = '0 0';
+        iframe.style.transform = `scale(${scale})`;
+      });
+    }
+    window.addEventListener('resize', fitScaledFrames);
+    setTimeout(fitScaledFrames, 60);
+
+    document.querySelectorAll('[data-layout]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-layout]').forEach((b) => b.classList.toggle('active', b === btn));
+        stage.className = 'wb-stage' + (btn.dataset.layout === 'triple' ? '' : ` mode-${btn.dataset.layout}`);
+        setTimeout(fitScaledFrames, 50);
+      });
+    });
+
+    document.getElementById('wb-same-video').addEventListener('click', (e) => {
+      const bvid = e.currentTarget.dataset.bvid;
+      if (!bvid) return;
+      fWeb.src = `/video/${bvid}`;
+      fDesktop.src = `/desktop/video/${bvid}`;
+      fMobile.src = `/m/video/${bvid}`;
+      document.getElementById('url-web').textContent = `bilibili.com/video/${bvid}`;
+      document.getElementById('url-desktop').textContent = `哔哩哔哩.app · player.html (${bvid})`;
+    });
+
+    let desktopDark = false;
+    document.getElementById('wb-desktop-dark').addEventListener('click', (e) => {
+      desktopDark = !desktopDark;
+      try {
+        const doc = fDesktop.contentDocument;
+        if (doc) {
+          if (desktopDark) doc.documentElement.setAttribute('data-theme', 'dark');
+          else doc.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('bili_desktop_theme', desktopDark ? 'dark' : 'light');
+        }
+      } catch (_) {}
+      const sp = e.currentTarget.querySelector('span');
+      if (sp) sp.textContent = desktopDark ? '桌面浅色' : '桌面深色';
+    });
+
+    document.getElementById('wb-reset').addEventListener('click', async () => {
+      await fetch('/_reset', { method: 'POST' });
+      if (syncChan) syncChan.postMessage({ source: 'workbench', action: 'reset', detail: 'SQLite 已字节级重置' });
+      fWeb.src = '/';
+      fDesktop.src = '/desktop';
+      fMobile.src = '/m';
+      refreshState();
+    });
+
+    function flashPanes(source) {
+      ['web', 'desktop', 'mobile'].forEach((s) => {
+        if (s === source) return;
+        const el = document.getElementById(`pane-${s}`);
+        if (!el) return;
+        el.classList.add('flash');
+        setTimeout(() => el.classList.remove('flash'), 900);
+      });
+    }
+
+    async function refreshState() {
+      const res = await fetch('/api/sync/state').catch(() => null);
+      if (!res || !res.ok) return;
+      const data = await res.json();
+      if (!data.ok) return;
+      const u = data.user;
+      document.getElementById('m-user').textContent = u ? u.uname : '未登录';
+      document.getElementById('m-coins').textContent = u ? u.coins : '-';
+      document.getElementById('m-likes').textContent = u ? u.likes : '-';
+      document.getElementById('m-favs').textContent = u ? u.favorites : '-';
+      document.getElementById('m-caches').textContent = u ? u.caches : '-';
+      document.getElementById('m-dm').textContent = data.totals.danmaku;
+      document.getElementById('m-cmt').textContent = data.totals.comments;
+      if (data.events && data.events.length) {
+        const box = document.getElementById('wb-events-list');
+        box.innerHTML = data.events.slice(0, 4).map((ev) => {
+          const label = ev.surface === 'desktop' ? 'Desktop' : ev.surface === 'mobile' ? 'Mobile' : 'Web';
+          return `<span class="wb-ev ${ev.surface}">[${label}] ${ev.detail}</span>`;
+        }).join(' ');
+      }
+    }
+
+    if (syncChan) {
+      syncChan.onmessage = (ev) => {
+        const d = ev.data || {};
+        flashPanes(d.source);
+        refreshState();
+      };
+    }
+    refreshState();
+    setInterval(refreshState, 3000);
+  </script>
+</body>
+</html>

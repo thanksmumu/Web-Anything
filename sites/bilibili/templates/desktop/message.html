@@ -1,0 +1,39 @@
+{% extends "desktop/base.html" %}
+{% block top_tabs %}
+<nav class="d-top-tabs">
+  <a class="d-top-tab active" href="/desktop/message">消息中心</a>
+</nav>
+{% endblock %}
+{% block content %}
+<main class="d-grid-wrap">
+  <div class="d-panel">
+    <h2 style="margin:0 0 14px;font-size:16px">发送私信（实时同步至三端）</h2>
+    <form id="d-msg-form" style="display:flex;gap:10px;margin-bottom:20px">
+      <select name="to_uid" style="height:36px;border-radius:8px;border:1px solid var(--d-border);background:var(--d-surface-2);color:var(--d-text-1);padding:0 10px">
+        {% for c in contacts %}
+        <option value="{{ c.uid }}">{{ c.uname }}</option>
+        {% endfor %}
+      </select>
+      <input type="text" name="content" placeholder="输入私信内容..." required style="flex:1;height:36px;border-radius:8px;border:1px solid var(--d-border);background:var(--d-surface-2);color:var(--d-text-1);padding:0 12px;outline:none">
+      <button type="submit" class="d-btn-pink">发送</button>
+    </form>
+
+    <div style="display:flex;flex-direction:column;gap:10px">
+      {% for m in messages %}
+      <div style="display:flex;gap:12px;padding:12px;border-radius:8px;background:var(--d-surface-2)">
+        <img src="{{ m.sender_avatar }}" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover">
+        <div style="flex:1">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--d-text-3)">
+            <strong style="color:var(--d-text-1)">{{ m.sender_name }} → {{ m.receiver_name }}</strong>
+            <span>{{ m.created_at | fmt_datetime }}</span>
+          </div>
+          <div style="margin-top:4px;font-size:13px">{{ m.content }}</div>
+        </div>
+      </div>
+      {% else %}
+      <div style="color:var(--d-text-3);text-align:center;padding:24px">暂无消息记录</div>
+      {% endfor %}
+    </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,265 @@
+{% import "_icons.html" as ic %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feishu (飞书) Triple-Surface Workbench — Web × macOS Desktop × Mobile App</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --panel: #171b24;
+      --panel-2: #1f2532;
+      --border: #2b3242;
+      --text: #eef2f8;
+      --muted: #939eb2;
+      --blue: #3370ff;
+      --cyan: #00c4cc;
+      --green: #34d399;
+      --orange: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+    .wb { display: flex; flex-direction: column; height: 100vh; }
+    .wb-bar {
+      height: 54px; padding: 0 14px; background: var(--panel); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0; overflow-x: auto;
+    }
+    .wb-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .wb-tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 99px;
+      background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .wb-btn {
+      height: 30px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text); font-size: 12px; cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .wb-btn:hover { border-color: var(--blue); color: #8cb2ff; }
+    .wb-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+
+    .wb-metrics { display: flex; align-items: center; gap: 7px; margin-left: auto; font-size: 11.5px; color: var(--muted); }
+    .wb-metric {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 7px; border-radius: 6px;
+      background: var(--panel-2); border: 1px solid var(--border); white-space: nowrap;
+    }
+    .wb-metric strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .wb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    .wb-ticker {
+      height: 30px; padding: 0 16px; background: #131720; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 10px; font-size: 11.5px; color: var(--muted); flex-shrink: 0; overflow: hidden;
+    }
+    .wb-ev {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; white-space: nowrap;
+    }
+    .wb-ev.web { background: rgba(51, 112, 255, 0.18); color: #93b8ff; border: 1px solid rgba(51, 112, 255, 0.35); }
+    .wb-ev.desktop { background: rgba(0, 196, 204, 0.16); color: #7ef2f6; border: 1px solid rgba(0, 196, 204, 0.35); }
+    .wb-ev.mobile { background: rgba(245, 158, 11, 0.16); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    .wb-stage {
+      flex: 1; min-height: 0; padding: 12px; display: grid; gap: 12px;
+      grid-template-columns: 1.15fr 1.15fr 390px;
+    }
+    .pane {
+      display: flex; flex-direction: column; min-width: 0; min-height: 0;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: border-color 0.2s;
+    }
+    .pane.flash { border-color: var(--green); box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.35); }
+    .pane-head {
+      height: 36px; padding: 0 12px; background: var(--panel-2); border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; flex-shrink: 0; font-size: 12px;
+    }
+    .mac-dots { display: flex; gap: 5px; }
+    .mac-dots span { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .pane-url {
+      flex: 1; min-width: 0; font-size: 11px; color: var(--muted);
+      background: rgba(0, 0, 0, 0.25); padding: 3px 9px; border-radius: 5px;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .pane-open { font-size: 11px; color: #7aa7ff; text-decoration: none; white-space: nowrap; }
+    .pane-body { flex: 1; position: relative; background: #fff; overflow: hidden; }
+    .pane-body iframe { border: 0; width: 100%; height: 100%; display: block; background: #fff; }
+    .scale-wrap { width: 100%; height: 100%; position: relative; overflow: hidden; }
+    .pane-mobile { border-radius: 26px; border: 4px solid #2b3242; }
+  </style>
+</head>
+<body>
+  <div class="wb">
+    <header class="wb-bar">
+      <div class="wb-brand">
+        {{ ic.feishu_logo(22) }}
+        <span>Feishu Triple-Surface</span>
+        <span class="wb-tag"><span class="wb-dot" style="width:6px;height:6px"></span>无刷新增量同步</span>
+      </div>
+
+      <button type="button" class="wb-btn active" data-scene="chat">{{ ic.chat(13) }} 消息 + 桌面分屏文档</button>
+      <button type="button" class="wb-btn" data-scene="docs">{{ ic.doc(13) }} 三端云文档</button>
+      <button type="button" class="wb-btn" data-scene="bitable">{{ ic.kanban_ico(13) }} 三端多维表格</button>
+      <button type="button" class="wb-btn" data-scene="calendar">{{ ic.calendar(13) }} 三端日历</button>
+      <button type="button" class="wb-btn" data-scene="approval">{{ ic.approval(13) }} 审批闭环</button>
+      <button type="button" class="wb-btn" id="wb-dark">{{ ic.moon(13) }} 桌面深色</button>
+      <button type="button" class="wb-btn" id="wb-reset">{{ ic.undo(13) }} /_reset</button>
+
+      <div class="wb-metrics">
+        <span class="wb-metric"><span class="wb-dot"></span><strong id="m-user">{{ current_user.name }}</strong></span>
+        <span class="wb-metric">消息 <strong id="m-msg">--</strong></span>
+        <span class="wb-metric">文档 <strong id="m-doc">--</strong></span>
+        <span class="wb-metric">批注 <strong id="m-cmt">--</strong></span>
+        <span class="wb-metric">日程 <strong id="m-ev">--</strong></span>
+        <span class="wb-metric">待办 <strong id="m-task">--</strong></span>
+        <span class="wb-metric">待审 <strong id="m-app">--</strong></span>
+      </div>
+    </header>
+
+    <div class="wb-ticker">
+      <span style="font-weight:600;color:var(--text)">跨端办公协同总线：</span>
+      <span id="wb-events">在任意一端发消息、引用回复、撤回、点表情、改 WYSIWYG 文档、划词批注或审批，其余两端零刷新实时更新。</span>
+    </div>
+
+    <main class="wb-stage">
+      <!-- Surface 1: Feishu Web (1440px) -->
+      <section class="pane" id="pane-web">
+        <div class="pane-head">
+          <div class="mac-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <strong style="color:#7aa7ff">Surface 1 · Web</strong>
+          <div class="pane-url" id="url-web">feishu.cn/next/messenger/ (1440px · 156px 蓝灰主栏)</div>
+          <a class="pane-open" href="/" target="_blank">单独打开 ↗</a>
+        </div>
+        <div class="pane-body">
+          <div class="scale-wrap" data-target-width="1440"><iframe id="frame-web" src="/?chat=1"></iframe></div>
+        </div>
+      </section>
+
+      <!-- Surface 2: Feishu macOS Desktop (1220px) -->
+      <section class="pane" id="pane-desktop">
+        <div class="pane-head">
+          <div class="mac-dots"><span style="background:#ff5f57"></span><span style="background:#febc2e"></span><span style="background:#28c840"></span></div>
+          <strong style="color:var(--cyan)">Surface 2 · macOS Desktop</strong>
+          <div class="pane-url" id="url-desktop">Lark.app (1220px · 一体化原生标题栏 + 60px 窄栏 + 右侧分屏文档)</div>
+          <a class="pane-open" href="/desktop/?chat=1&split_doc=doc_arch_v2" target="_blank">单独打开 ↗</a>
+        </div>
+        <div class="pane-body">
+          <div class="scale-wrap" data-target-width="1220"><iframe id="frame-desktop" src="/desktop/?chat=1&split_doc=doc_arch_v2"></iframe></div>
+        </div>
+      </section>
+
+      <!-- Surface 3: Feishu Mobile App (390px) -->
+      <section class="pane pane-mobile" id="pane-mobile">
+        <div class="pane-head">
+          <strong style="color:#fbbf24">Surface 3 · Mobile App</strong>
+          <span style="font-size:11px;color:var(--muted)">飞书 App · 390px</span>
+          <a class="pane-open" href="/m" target="_blank">单独打开 ↗</a>
+        </div>
+        <div class="pane-body">
+          <iframe id="frame-mobile" src="/m/chat/1"></iframe>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const fWeb = document.getElementById('frame-web');
+    const fDesktop = document.getElementById('frame-desktop');
+    const fMobile = document.getElementById('frame-mobile');
+    const syncChan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('feishu-triple-sync') : null;
+
+    function fitFrames() {
+      document.querySelectorAll('.scale-wrap[data-target-width]').forEach((wrap) => {
+        const tw = Number(wrap.dataset.targetWidth);
+        const ifr = wrap.querySelector('iframe');
+        const r = wrap.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const sc = Math.min(1, r.width / tw);
+        ifr.style.width = `${tw}px`;
+        ifr.style.height = `${Math.ceil(r.height / sc)}px`;
+        ifr.style.transformOrigin = '0 0';
+        ifr.style.transform = `scale(${sc})`;
+      });
+    }
+    window.addEventListener('resize', fitFrames);
+    setTimeout(fitFrames, 60);
+
+    const SCENES = {
+      chat: { web: '/?chat=1', desktop: '/desktop/?chat=1&split_doc=doc_arch_v2', mobile: '/m/chat/1' },
+      docs: { web: '/docs/doc_arch_v2', desktop: '/desktop/docs/doc_arch_v2', mobile: '/m/docs/doc_arch_v2' },
+      bitable: { web: '/docs/doc_okrs_q4', desktop: '/desktop/docs/doc_okrs_q4', mobile: '/m/docs/doc_okrs_q4' },
+      calendar: { web: '/calendar', desktop: '/desktop/calendar', mobile: '/m/calendar' },
+      approval: { web: '/approvals', desktop: '/desktop/?chat=5', mobile: '/m/workplace' },
+    };
+
+    document.querySelectorAll('[data-scene]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-scene]').forEach((b) => b.classList.toggle('active', b === btn));
+        const sc = SCENES[btn.dataset.scene];
+        fWeb.src = sc.web;
+        fDesktop.src = sc.desktop;
+        fMobile.src = sc.mobile;
+      });
+    });
+
+    let darkOn = false;
+    document.getElementById('wb-dark').addEventListener('click', (e) => {
+      darkOn = !darkOn;
+      try {
+        const doc = fDesktop.contentDocument;
+        if (doc) {
+          if (darkOn) doc.documentElement.setAttribute('data-theme', 'dark');
+          else doc.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('feishu_theme_desktop', darkOn ? 'dark' : 'light');
+        }
+      } catch (_) {}
+      e.currentTarget.textContent = darkOn ? '切换浅色' : '桌面深色';
+    });
+
+    document.getElementById('wb-reset').addEventListener('click', async () => {
+      await fetch('/_reset', { method: 'POST' });
+      if (syncChan) syncChan.postMessage({ source: 'workbench', action: 'reset' });
+      fWeb.src = '/?chat=1';
+      fDesktop.src = '/desktop/?chat=1&split_doc=doc_arch_v2';
+      fMobile.src = '/m/chat/1';
+      refreshState();
+    });
+
+    async function refreshState() {
+      const res = await fetch('/api/sync/state').catch(() => null);
+      if (!res || !res.ok) return;
+      const d = await res.json();
+      if (!d.ok) return;
+      document.getElementById('m-user').textContent = `${d.user.name} (${d.user.status_text})`;
+      document.getElementById('m-msg').textContent = d.totals.messages;
+      document.getElementById('m-doc').textContent = d.totals.docs;
+      document.getElementById('m-cmt').textContent = d.totals.doc_comments;
+      document.getElementById('m-ev').textContent = d.totals.events;
+      document.getElementById('m-task').textContent = d.totals.tasks_open;
+      document.getElementById('m-app').textContent = d.totals.approvals_pending;
+      if (d.events && d.events.length) {
+        document.getElementById('wb-events').innerHTML = d.events.slice(0, 4).map((ev) => {
+          const tag = ev.surface === 'desktop' ? 'Desktop' : ev.surface === 'mobile' ? 'Mobile' : 'Web';
+          return `<span class="wb-ev ${ev.surface}">[${tag}] ${ev.detail}</span>`;
+        }).join(' ');
+      }
+    }
+
+    if (syncChan) {
+      syncChan.onmessage = (ev) => {
+        const src = (ev.data || {}).source;
+        ['web', 'desktop', 'mobile'].forEach((s) => {
+          if (s === src) return;
+          const p = document.getElementById(`pane-${s}`);
+          if (p) { p.classList.add('flash'); setTimeout(() => p.classList.remove('flash'), 900); }
+        });
+        refreshState();
+      };
+    }
+    refreshState();
+    setInterval(refreshState, 3000);
+  </script>
+</body>
+</html>

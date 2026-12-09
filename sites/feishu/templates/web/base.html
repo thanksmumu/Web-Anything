@@ -1,0 +1,148 @@
+{% import "_icons.html" as ic %}<!doctype html>
+<html lang="zh-CN" data-surface="web">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}飞书 - 星辰研究院{% endblock %}</title>
+  <link rel="stylesheet" href="/static/feishu.css">
+</head>
+<body data-current-uid="{{ current_user.uid }}">
+  <div class="fs-shell">
+    <!-- Official 156px Slate-Blue Feishu Web Navigation Rail (Calibrated to live feishu.cn step_12) -->
+    <aside class="fs-rail" aria-label="飞书主导航">
+      <div class="fs-rail-top">
+        <button type="button" id="fs-avatar-btn" class="fs-avatar" style="width:34px;height:34px;background:{{ current_user.avatar_bg }};border:0;cursor:pointer" title="{{ current_user.name }} · 点击切换状态或账号">
+          {% if current_user.avatar_url %}<img src="{{ current_user.avatar_url }}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">{% else %}{{ current_user.avatar_text }}{% endif %}
+          <span class="fs-avatar-status {{ current_user.status }}"></span>
+        </button>
+        <button type="button" class="fs-rail-plus" data-open-modal="quick-create-modal" title="快捷新建（群聊/文档/多维表格/日程/审批）">{{ ic.plus(16) }}</button>
+      </div>
+
+      <button type="button" class="fs-rail-search" data-open-modal="cmdk-modal">
+        {{ ic.search(14) }}
+        <span>搜索 (⌘+K)</span>
+      </button>
+
+      <nav class="fs-rail-nav">
+        <a class="fs-rail-item {% if nav_active == 'messenger' %}active{% endif %}" href="/">
+          {{ ic.chat(17, nav_active == 'messenger') }}
+          <span>消息</span>
+          {% if badges.unread_msgs > 0 %}<span class="fs-rail-badge">{{ badges.unread_msgs }}</span>{% endif %}
+        </a>
+        <a class="fs-rail-item {% if nav_active == 'meetings' %}active{% endif %}" href="/meetings">
+          {{ ic.video_ico(17) }}
+          <span>视频会议</span>
+        </a>
+        <a class="fs-rail-item {% if nav_active == 'calendar' %}active{% endif %}" href="/calendar">
+          {{ ic.calendar(17) }}
+          <span>日历</span>
+        </a>
+        <a class="fs-rail-item {% if nav_active == 'docs' %}active{% endif %}" href="/docs">
+          {{ ic.doc(17) }}
+          <span>云文档</span>
+        </a>
+        <a class="fs-rail-item {% if nav_active == 'contacts' %}active{% endif %}" href="/contacts">
+          {{ ic.contacts(17) }}
+          <span>通讯录</span>
+        </a>
+        <a class="fs-rail-item {% if nav_active == 'mail' %}active{% endif %}" href="/mail">
+          {{ ic.mail_ico(17) }}
+          <span>邮箱</span>
+          {% if badges.unread_mails > 0 %}<span class="fs-rail-badge blue">{{ badges.unread_mails }}</span>{% endif %}
+        </a>
+        <a class="fs-rail-item {% if nav_active == 'tasks' %}active{% endif %}" href="/tasks">
+          {{ ic.task(17) }}
+          <span>任务</span>
+          {% if badges.pending_tasks > 0 %}<span class="fs-rail-badge blue">{{ badges.pending_tasks }}</span>{% endif %}
+        </a>
+        <a class="fs-rail-item {% if nav_active in ('workplace', 'approvals') %}active{% endif %}" href="/workplace">
+          {{ ic.workplace(17) }}
+          <span>工作台</span>
+          {% if badges.pending_approvals > 0 %}<span class="fs-rail-badge">{{ badges.pending_approvals }}</span>{% endif %}
+        </a>
+      </nav>
+
+      <div class="fs-rail-foot">
+        <div class="fs-org-chip">
+          {{ ic.feishu_logo(18) }}
+          <span>星辰研究院</span>
+        </div>
+        <button type="button" class="fs-rail-foot-link" data-theme-toggle>
+          {{ ic.moon(14) }} <span>浅色 / 深色</span>
+        </button>
+        <a class="fs-rail-foot-link" href="/desktop">
+          {{ ic.download(14) }} <span>下载飞书客户端</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- User Switch & Status Popover -->
+    <div class="fs-user-pop" id="fs-user-pop">
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--fs-border);margin-bottom:10px">
+        {{ ic.avatar(current_user.avatar_url, current_user.avatar_bg, current_user.avatar_text, 40, 14) }}
+        <div>
+          <div style="font-weight:600;font-size:14px">{{ current_user.name }}</div>
+          <div style="font-size:11.5px;color:var(--fs-text-3)">{{ current_user.title }} · {{ current_user.status_text }}</div>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--fs-text-3);margin-bottom:6px">个人状态（三端同步）</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px">
+        <button type="button" class="fs-btn sm" data-set-status="online"><span style="width:7px;height:7px;border-radius:50%;background:#34c724"></span>在线</button>
+        <button type="button" class="fs-btn sm" data-set-status="busy"><span style="width:7px;height:7px;border-radius:50%;background:#f54a45"></span>会议中</button>
+        <button type="button" class="fs-btn sm" data-set-status="focus"><span style="width:7px;height:7px;border-radius:50%;background:#7a5af8"></span>专注中</button>
+        <button type="button" class="fs-btn sm" data-set-status="dnd"><span style="width:7px;height:7px;border-radius:50%;background:#8f959e"></span>勿扰</button>
+      </div>
+      <div style="font-size:11px;color:var(--fs-text-3);margin-bottom:6px">切换协作成员账号</div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        {% for u in all_users[:5] %}
+        {% if u.uid != current_user.uid %}
+        <button type="button" class="fs-btn sm" data-switch-user="{{ u.username }}" style="justify-content:flex-start">
+          {{ ic.avatar(u.avatar_url, u.avatar_bg, u.avatar_text, 20, 9) }}
+          <span>{{ u.name }}</span>
+          <span style="margin-left:auto;font-size:11px;color:var(--fs-text-3)">{{ u.title[:6] }}</span>
+        </button>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <main class="fs-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <!-- Global Command-K Search Modal -->
+  <div class="fs-modal-bg" id="cmdk-modal">
+    <div class="fs-modal" style="width:520px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong style="display:inline-flex;align-items:center;gap:6px">{{ ic.search(15) }} 飞书全局搜索 (⌘+K)</strong>
+        <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+      </div>
+      <input type="search" id="cmdk-input" class="fs-input" placeholder="输入关键词搜索聊天记录、云文档、多维表格、任务或成员..." autocomplete="off">
+      <div id="cmdk-results" style="margin-top:10px;max-height:300px;overflow-y:auto">
+        <div style="color:var(--fs-text-3);font-size:12px;padding:10px">试试搜索「三端」「OKR」「审批」「A100」或同事姓名…</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Create Modal -->
+  <div class="fs-modal-bg" id="quick-create-modal">
+    <div class="fs-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong>快捷创建</strong>
+        <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <a class="fs-btn" href="/docs" style="height:40px;justify-content:flex-start">{{ ic.doc(15) }} 新建云文档 / 多维表格</a>
+        <a class="fs-btn" href="/meetings" style="height:40px;justify-content:flex-start">{{ ic.video_ico(15) }} 发起视频会议</a>
+        <a class="fs-btn" href="/calendar" style="height:40px;justify-content:flex-start">{{ ic.calendar(15) }} 预约日程会议</a>
+        <a class="fs-btn" href="/approvals" style="height:40px;justify-content:flex-start">{{ ic.approval(15) }} 发起流程审批</a>
+        <a class="fs-btn" href="/tasks" style="height:40px;justify-content:flex-start">{{ ic.task(15) }} 创建团队任务</a>
+        <a class="fs-btn" href="/mail" style="height:40px;justify-content:flex-start">{{ ic.mail_ico(15) }} 撰写飞书邮件</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/feishu.js"></script>
+</body>
+</html>

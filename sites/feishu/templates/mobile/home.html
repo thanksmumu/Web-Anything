@@ -1,0 +1,41 @@
+{% extends "mobile/base.html" %}
+{% import "_icons.html" as ic %}
+{% block page_title %}消息{% endblock %}
+{% block content %}
+<button type="button" class="fm-search-bar" data-open-modal="cmdk-modal">
+  {{ ic.search(14) }}<span>搜索消息、文档、日程、联系人</span>
+</button>
+
+{% if pinned_convs %}
+<div class="im-quick-pins" style="background:#fff;padding:8px 14px 10px">
+  {% for pc in pinned_convs %}
+  <a class="im-qpin" href="/m/chat/{{ pc.id }}">
+    {{ ic.avatar(pc.avatar_url, pc.avatar_bg, pc.avatar_text, 40, 13) }}
+    <span class="lbl">{{ pc.name[:4] }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<section class="fm-list">
+  {% for c in conversations %}
+  <a class="fm-conv" href="/m/chat/{{ c.id }}">
+    <span class="fs-avatar" style="width:44px;height:44px;background:{{ c.avatar_bg }};font-size:15px">
+      {% if c.avatar_url %}<img src="{{ c.avatar_url }}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">{% else %}{{ c.avatar_text }}{% endif %}
+      {% if c.unread_count > 0 %}<span style="position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:{{ '#8f959e' if c.is_muted else '#f54a45' }};color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center">{{ c.unread_count }}</span>{% endif %}
+    </span>
+    <div class="fm-conv-body">
+      <div class="fm-conv-top">
+        <span class="fm-conv-name">{{ c.name }}</span>
+        {% if c.tag %}<span class="fs-tag {% if c.tag == '机器人' %}orange{% elif c.tag == '外部' %}ext{% endif %}" style="font-size:10px">{{ c.tag }}</span>{% endif %}
+        <span class="fm-conv-time">{{ c.last_time }}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <div class="fm-conv-prev" style="flex:1">{{ c.last_preview }}</div>
+        {% if c.is_muted %}<span class="im-mute-ico">{{ ic.mute_ico(12) }}</span>{% endif %}
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

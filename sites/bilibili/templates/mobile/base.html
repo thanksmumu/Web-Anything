@@ -1,0 +1,105 @@
+{% import "_icons.html" as ic %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>{% block title %}哔哩哔哩 (゜-゜)つロ 干杯~ - 手机端{% endblock %}</title>
+  <link rel="stylesheet" href="/static/mobile.css">
+</head>
+<body>
+  <div class="m-app">
+    {% block header %}
+    <header class="m-topbar">
+      <div class="m-header-row">
+        <a class="m-avatar-circle" href="/m/mine" aria-label="我的账号">
+          {% if m_user %}
+          <img src="{{ m_user.avatar }}" alt="{{ m_user.uname }}">
+          {% else %}
+          <span>登录</span>
+          {% endif %}
+        </a>
+        <a class="m-search-pill" href="/m/search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span>搜索视频、番剧、UP主</span>
+        </a>
+        <a class="m-head-ico" href="/m/channel/game" title="游戏中心" aria-label="游戏中心">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="11" rx="5"/><path d="M8 10v4M6 12h4"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/><circle cx="17.5" cy="13" r="1" fill="currentColor"/></svg>
+        </a>
+        <a class="m-head-ico" href="/m/mine?tab=messages" title="消息" aria-label="消息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M4 7l8 5.5L20 7"/></svg>
+          {% if m_stats.unread_msgs > 0 %}<span class="m-dot-badge">{{ m_stats.unread_msgs }}</span>{% endif %}
+        </a>
+      </div>
+
+      {% if show_top_tabs %}
+      <nav class="m-tabs-row" aria-label="手机端频道">
+        <div class="m-tabs-scroll">
+          {% for tab in m_top_tabs %}
+          <a class="m-tab {% if m_top_tab == tab.id %}active{% endif %}" href="{{ tab.href }}">{{ tab.label }}</a>
+          {% endfor %}
+        </div>
+        <a class="m-tabs-menu" href="/m/search" title="全部分区" aria-label="全部分区">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </a>
+      </nav>
+      {% endif %}
+    </header>
+    {% endblock %}
+
+    {% block content %}{% endblock %}
+
+    {% if not hide_bottom_nav %}
+    <!-- Official 5-Tab Bottom Navigation Bar (calibrated to apk_04_home.png) -->
+    <nav class="m-bottom-nav" aria-label="底部导航">
+      <a class="m-bnav-item {% if m_bottom_tab == 'home' %}active{% endif %}" href="/m">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>首页</span>
+      </a>
+      <a class="m-bnav-item {% if m_bottom_tab == 'dynamic' %}active{% endif %}" href="/m/dynamic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 4.5c2.6 0 4 2.1 2.5 4.2M19.5 12c0 2.6-2.1 4-4.2 2.5M12 19.5c-2.6 0-4-2.1-2.5-4.2M4.5 12c0-2.6 2.1-4 4.2-2.5"/></svg>
+        <span>动态</span>
+      </a>
+      <button type="button" class="m-plus-fab" id="m-plus-fab" aria-label="发布内容">+</button>
+      <a class="m-bnav-item {% if m_bottom_tab == 'mall' %}active{% endif %}" href="/m/mall">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span>会员购</span>
+      </a>
+      <a class="m-bnav-item {% if m_bottom_tab == 'mine' %}active{% endif %}" href="/m/mine">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="13" rx="3.5"/><path d="M8.5 3.5l2.5 3M15.5 3.5l-2.5 3"/><circle cx="9.2" cy="12.5" r="1" fill="currentColor"/><circle cx="14.8" cy="12.5" r="1" fill="currentColor"/></svg>
+        <span>我的</span>
+      </a>
+    </nav>
+    {% endif %}
+
+    <!-- Center '+' Publish Bottom Sheet -->
+    <div class="m-sheet-bg" id="m-publish-sheet">
+      <div class="m-sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <strong style="font-size:15px">发布内容（实时同步三端）</strong>
+          <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;color:#9499a0;cursor:pointer">×</button>
+        </div>
+        <form id="m-dyn-form" style="margin-bottom:14px">
+          <textarea name="content" rows="2" placeholder="发一条动态和大家聊聊..." style="width:100%;border:1px solid #e3e5e7;border-radius:8px;padding:8px 10px;font-size:13px;outline:none"></textarea>
+          <button type="submit" style="margin-top:6px;width:100%;height:34px;border:0;border-radius:8px;background:var(--m-pink);color:#fff;font-weight:600;cursor:pointer">发布动态</button>
+        </form>
+        <div style="border-top:1px solid #f1f2f3;padding-top:12px">
+          <div style="font-size:12px;color:#9499a0;margin-bottom:6px">或快捷投稿视频</div>
+          <form id="m-pub-form" style="display:flex;flex-direction:column;gap:8px">
+            <input type="text" name="title" placeholder="输入视频标题..." required style="height:34px;border:1px solid #e3e5e7;border-radius:8px;padding:0 10px;font-size:13px">
+            <div style="display:flex;gap:8px">
+              <select name="channel" style="flex:1;height:34px;border:1px solid #e3e5e7;border-radius:8px;padding:0 8px;font-size:12px">
+                <option value="生活">生活</option><option value="科技">科技</option><option value="游戏">游戏</option><option value="动画">动画</option>
+              </select>
+              <select name="cover" style="flex:1;height:34px;border:1px solid #e3e5e7;border-radius:8px;padding:0 8px;font-size:12px">
+                {% for sc in m_sample_covers %}<option value="{{ sc.cover }}">{{ sc.title[:10] }}</option>{% endfor %}
+              </select>
+            </div>
+            <button type="submit" style="height:34px;border:1px solid var(--m-pink);border-radius:8px;background:#fff0f5;color:var(--m-pink);font-weight:600;cursor:pointer">立即投稿</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/mobile.js"></script>
+</body>
+</html>

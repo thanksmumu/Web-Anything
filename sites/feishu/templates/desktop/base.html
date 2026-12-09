@@ -1,0 +1,110 @@
+{% import "_icons.html" as ic %}<!doctype html>
+<html lang="zh-CN" data-surface="desktop">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}飞书桌面客户端 - 星辰研究院{% endblock %}</title>
+  <link rel="stylesheet" href="/static/feishu.css">
+  <link rel="stylesheet" href="/static/feishu_desktop.css">
+</head>
+<body data-current-uid="{{ current_user.uid }}">
+  <div class="fd-shell">
+    <!-- Authentic Lark.app Integrated macOS Titlebar (No invented browser tabs!) -->
+    <header class="fd-titlebar">
+      <div class="fd-mac-dots" aria-hidden="true">
+        <span style="background:#ff5f57"></span>
+        <span style="background:#febc2e"></span>
+        <span style="background:#28c840"></span>
+      </div>
+      <div class="fd-nav-hist">
+        <button type="button" onclick="history.back()" title="后退">‹</button>
+        <button type="button" onclick="history.forward()" title="前进">›</button>
+      </div>
+
+      <button type="button" class="fd-cmd-search" data-open-modal="cmdk-modal">
+        {{ ic.search(13) }}
+        <span>搜索消息、文档、联系人、日程</span>
+        <span class="fd-kbd">⌘ K</span>
+      </button>
+
+      <div style="display:flex;align-items:center;gap:6px;margin-left:auto">
+        <a class="fd-tb-btn" href="/desktop/meetings" title="发起视频会议">{{ ic.video_ico(14) }}</a>
+        <button type="button" class="fd-tb-btn" data-theme-toggle title="切换深色/浅色模式">{{ ic.moon(14) }}</button>
+        <button type="button" class="fd-tb-user" id="fs-avatar-btn" title="{{ current_user.name }} · {{ current_user.status_text }}">
+          {{ ic.avatar(current_user.avatar_url, current_user.avatar_bg, current_user.avatar_text, 24, 10) }}
+          <span class="fd-status-dot {{ current_user.status }}"></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="fd-body">
+      <!-- Authentic 60px Slate-Blue Lark.app Icon Rail -->
+      <aside class="fd-rail" aria-label="飞书桌面端导航">
+        <a class="fd-rail-btn {% if d_nav == 'messenger' %}active{% endif %}" href="/desktop" title="消息">
+          {{ ic.chat(19, d_nav == 'messenger') }}<span>消息</span>
+          {% if badges.unread_msgs > 0 %}<span class="fd-rail-dot">{{ badges.unread_msgs }}</span>{% endif %}
+        </a>
+        <a class="fd-rail-btn {% if d_nav == 'meetings' %}active{% endif %}" href="/desktop/meetings" title="视频会议">
+          {{ ic.video_ico(19) }}<span>会议</span>
+        </a>
+        <a class="fd-rail-btn {% if d_nav == 'calendar' %}active{% endif %}" href="/desktop/calendar" title="日历">
+          {{ ic.calendar(19) }}<span>日历</span>
+        </a>
+        <a class="fd-rail-btn {% if d_nav == 'docs' %}active{% endif %}" href="/desktop/docs" title="云文档">
+          {{ ic.doc(19) }}<span>文档</span>
+        </a>
+        <a class="fd-rail-btn {% if d_nav == 'mail' %}active{% endif %}" href="/desktop/mail" title="邮箱">
+          {{ ic.mail_ico(19) }}<span>邮箱</span>
+          {% if badges.unread_mails > 0 %}<span class="fd-rail-dot" style="background:#3370ff">{{ badges.unread_mails }}</span>{% endif %}
+        </a>
+        <a class="fd-rail-btn {% if d_nav == 'tasks' %}active{% endif %}" href="/desktop/tasks" title="任务">
+          {{ ic.task(19) }}<span>任务</span>
+        </a>
+        <a class="fd-rail-btn {% if d_nav in ('workplace', 'approvals') %}active{% endif %}" href="/desktop/approvals" title="审批与工作台">
+          {{ ic.workplace(19) }}<span>工作台</span>
+          {% if badges.pending_approvals > 0 %}<span class="fd-rail-dot">{{ badges.pending_approvals }}</span>{% endif %}
+        </a>
+
+        <div style="margin-top:auto;display:flex;flex-direction:column;gap:6px;align-items:center">
+          <a class="fd-rail-btn" href="/triple" title="返回三端同屏工作台">
+            {{ ic.feishu_logo(20) }}
+          </a>
+        </div>
+      </aside>
+
+      <main class="fd-workspace">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="fs-user-pop" id="fs-user-pop" style="left:auto;right:14px;top:46px">
+    <div style="font-weight:600;margin-bottom:8px">{{ current_user.name }} · {{ current_user.title }}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
+      <button type="button" class="fs-btn sm" data-set-status="online"><span style="width:7px;height:7px;border-radius:50%;background:#34c724"></span>在线</button>
+      <button type="button" class="fs-btn sm" data-set-status="busy"><span style="width:7px;height:7px;border-radius:50%;background:#f54a45"></span>会议中</button>
+      <button type="button" class="fs-btn sm" data-set-status="focus"><span style="width:7px;height:7px;border-radius:50%;background:#7a5af8"></span>专注中</button>
+      <button type="button" class="fs-btn sm" data-set-status="dnd"><span style="width:7px;height:7px;border-radius:50%;background:#8f959e"></span>勿扰</button>
+    </div>
+    <div style="font-size:11px;color:var(--fs-text-3);margin-bottom:6px">切换协同账号</div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      {% for u in all_users[:4] %}{% if u.uid != current_user.uid %}
+      <button type="button" class="fs-btn sm" data-switch-user="{{ u.username }}" style="justify-content:flex-start">{{ ic.avatar(u.avatar_url, u.avatar_bg, u.avatar_text, 18, 9) }} 切换为 {{ u.name }}</button>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+
+  <div class="fs-modal-bg" id="cmdk-modal">
+    <div class="fs-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong>飞书全局搜索 (⌘+K)</strong>
+        <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+      </div>
+      <input type="search" id="cmdk-input" class="fs-input" placeholder="搜消息、云文档、多维表格、任务..." autocomplete="off">
+      <div id="cmdk-results" style="margin-top:10px;max-height:260px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <script src="/static/feishu.js"></script>
+</body>
+</html>

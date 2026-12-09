@@ -34,7 +34,7 @@ import time
 from typing import Any
 from urllib.parse import urlsplit
 
-from PIL import Image, ImageChops, ImageDraw, ImageStat
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 from werkzeug.serving import make_server
 
 
@@ -207,6 +207,74 @@ def compare_screenshots(
     src_gray = src_small.convert("L")
     cand_gray = cand_small.convert("L")
 
+    # Anti-pixel-blindness perceptual metrics (pure Pillow, zero heavy deps):
+    # 1) Active-ink RGB similarity (excludes neutral white/off-white background present in both images)
+    # 2) Active non-white 8x8x8 color palette cosine similarity
+    # 3) Dilated (+/-2px) structural edge F1
+    # 4) Coarse 12x20 macro layout luminance correlation (resilient to photo swaps)
+    src_rgb_bytes = src_small.tobytes()
+    cand_rgb_bytes = cand_small.tobytes()
+    active_diff_sum = 0
+    active_px = 0
+    total_px = sw * sh
+    hist_s = [0] * 512
+    hist_c = [0] * 512
+    for i in range(0, len(src_rgb_bytes), 3):
+        r1, g1, b1 = src_rgb_bytes[i], src_rgb_bytes[i + 1], src_rgb_bytes[i + 2]
+        r2, g2, b2 = cand_rgb_bytes[i], cand_rgb_bytes[i + 1], cand_rgb_bytes[i + 2]
+        bg1 = (r1 >= 238 and g1 >= 238 and b1 >= 238)
+        bg2 = (r2 >= 238 and g2 >= 238 and b2 >= 238)
+        if not bg1:
+            hist_s[((r1 >> 5) << 6) | ((g1 >> 5) << 3) | (b1 >> 5)] += 1
+        if not bg2:
+            hist_c[((r2 >> 5) << 6) | ((g2 >> 5) << 3) | (b2 >> 5)] += 1
+        if not (bg1 and bg2):
+            active_px += 1
+            active_diff_sum += abs(r1 - r2) + abs(g1 - g2) + abs(b1 - b2)
+    active_pixel_similarity = (
+        max(0.0, min(1.0, 1.0 - (active_diff_sum / (active_px * 3.0 * 255.0))))
+        if active_px > 0
+        else 1.0
+    )
+    active_pixel_ratio = active_px / max(1, total_px)
+
+    dot_h = sum(a * b for a, b in zip(hist_s, hist_c))
+    norm_s = math.sqrt(sum(a * a for a in hist_s))
+    norm_c = math.sqrt(sum(b * b for b in hist_c))
+    active_palette_cosine = (dot_h / (norm_s * norm_c)) if (norm_s > 0 and norm_c > 0) else 1.0
+
+    es_img = src_gray.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 28 else 0)
+    ec_img = cand_gray.filter(ImageFilter.FIND_EDGES).point(lambda v: 255 if v > 28 else 0)
+    es_dil = es_img.filter(ImageFilter.MaxFilter(5)).tobytes()
+    ec_dil = ec_img.filter(ImageFilter.MaxFilter(5)).tobytes()
+    es_b = es_img.tobytes()
+    ec_b = ec_img.tobytes()
+    es_cnt = sum(1 for v in es_b if v)
+    ec_cnt = sum(1 for v in ec_b if v)
+    if es_cnt == 0 and ec_cnt == 0:
+        dilated_edge_f1 = 1.0
+    elif es_cnt == 0 or ec_cnt == 0:
+        dilated_edge_f1 = 0.0
+    else:
+        e_rec = sum(1 for v, d in zip(es_b, ec_dil) if v and d) / es_cnt
+        e_prec = sum(1 for v, d in zip(ec_b, es_dil) if v and d) / ec_cnt
+        dilated_edge_f1 = (2.0 * e_prec * e_rec / (e_prec + e_rec)) if (e_prec + e_rec) > 0 else 0.0
+
+    cg_s = src_gray.resize((12, 20), Image.Resampling.BILINEAR).tobytes()
+    cg_c = cand_gray.resize((12, 20), Image.Resampling.BILINEAR).tobytes()
+    n_cg = len(cg_s)
+    ms = sum(cg_s) / n_cg
+    mc = sum(cg_c) / n_cg
+    vs = sum((x - ms) ** 2 for x in cg_s)
+    vc = sum((y - mc) ** 2 for y in cg_c)
+    if vs < 1e-6 and vc < 1e-6:
+        coarse_layout_corr = 1.0
+    elif vs < 1e-6 or vc < 1e-6:
+        coarse_layout_corr = 0.0
+    else:
+        cov_cg = sum((x - ms) * (y - mc) for x, y in zip(cg_s, cg_c))
+        coarse_layout_corr = max(0.0, min(1.0, cov_cg / math.sqrt(vs * vc)))
+
     def mean_window_ssim(box: tuple[int, int, int, int], win: int = 12) -> float:
         x0, y0, x1, y1 = box
         scores: list[float] = []
@@ -282,6 +350,11 @@ def compare_screenshots(
         "candidate_size": list(cand_img.size),
         "ssim": round(global_ssim, 4),
         "pixel_similarity": round(pixel_similarity, 4),
+        "active_pixel_similarity": round(active_pixel_similarity, 4),
+        "active_pixel_ratio": round(active_pixel_ratio, 4),
+        "active_palette_cosine": round(active_palette_cosine, 4),
+        "dilated_edge_f1": round(dilated_edge_f1, 4),
+        "coarse_layout_corr": round(coarse_layout_corr, 4),
         "top_mismatch_regions": top_regions,
         "annotated_diff_png": annotated_path_str,
     }

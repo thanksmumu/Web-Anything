@@ -1,0 +1,41 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}通讯录 - 飞书{% endblock %}
+{% block content %}
+<aside class="task-side">
+  <div style="font-weight:600;font-size:15px;padding:4px 10px 12px;display:flex;align-items:center;gap:8px">{{ ic.feishu_logo(18) }} 星辰研究院</div>
+  <a class="docs-nav-item {% if not active_dept %}active{% endif %}" href="/contacts">{{ ic.contacts(15) }} 全部成员 ({{ all_users | length }})</a>
+  {% for dept in departments %}
+  <a class="docs-nav-item {% if active_dept == dept %}active{% endif %}" href="/contacts?dept={{ dept | urlencode }}">{{ ic.members(15) }} {{ dept }}</a>
+  {% endfor %}
+  <div class="docs-sec-label">团队群组</div>
+  {% for g in groups %}
+  <a class="docs-nav-item" href="/?chat={{ g.id }}" style="font-size:12.5px">{{ ic.chat(14) }} {{ g.name }}</a>
+  {% endfor %}
+</aside>
+
+<section class="task-main">
+  <h1 style="margin:0 0 16px;font-size:19px">{{ active_dept or '星辰研究院 · 组织架构' }}</h1>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+    {% for u in members %}
+    <div style="background:var(--fs-card-bg);border:1px solid var(--fs-border);border-radius:10px;padding:16px;display:flex;align-items:center;gap:14px">
+      <span class="fs-avatar" style="width:46px;height:46px;background:{{ u.avatar_bg }};font-size:16px">
+        {{ u.avatar_text }}
+        <span class="fs-avatar-status {{ u.status }}" style="border-color:var(--fs-card-bg)"></span>
+      </span>
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:6px">
+          <strong style="font-size:15px">{{ u.name }}</strong>
+          <span class="fs-tag {% if u.status == 'online' %}green{% elif u.status == 'busy' %}red{% else %}purple{% endif %}">{{ u.status_text }}</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--fs-text-2);margin-top:3px">{{ u.title }} · {{ u.department }}</div>
+        <div style="font-size:11.5px;color:var(--fs-text-3);margin-top:2px">{{ u.email }}</div>
+      </div>
+      {% if u.uid != current_user.uid %}
+      <button type="button" class="fs-btn sm primary" data-start-dm="{{ u.uid }}">发消息</button>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

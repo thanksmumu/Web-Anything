@@ -1,0 +1,68 @@
+{% extends "mobile/base.html" %}
+{% import "_icons.html" as ic %}
+{% set show_top_tabs = True %}
+{% block content %}
+<main class="m-feed-grid" aria-label="手机端双列推荐流">
+  {% for v in videos %}
+  <article class="m-card" data-card-bvid="{{ v.bvid }}">
+    <a class="m-thumb" href="/m/video/{{ v.bvid }}">
+      <img src="{{ v.cover }}" alt="{{ v.title }}">
+      <div class="m-thumb-bar">
+        <span class="m-thumb-stat">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+        <span class="m-thumb-stat">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+        <span class="m-thumb-dur">{{ v.duration | fmt_duration }}</span>
+      </div>
+    </a>
+    <div class="m-card-body">
+      <a class="m-card-title" href="/m/video/{{ v.bvid }}">{{ v.title }}</a>
+      <div class="m-card-meta">
+        {% if v.is_cached %}
+        <span class="m-tag-orange" style="background:#e6f7ff;color:#00aeec">已缓存</span>
+        {% elif v.likes >= 55000 %}
+        <span class="m-tag-orange">{{ (v.likes // 10000) }}万赞</span>
+        {% else %}
+        <span class="m-up-badge">UP</span>
+        {% endif %}
+        <span class="m-card-up-name">{{ v.owner_name }}</span>
+        <button type="button" class="m-card-more"
+                data-open-card-sheet="{{ v.bvid }}"
+                data-card-title="{{ v.title }}"
+                data-card-wl="{{ 1 if v.is_watch_later else 0 }}"
+                data-card-cached="{{ 1 if v.is_cached else 0 }}"
+                title="更多操作">⋮</button>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</main>
+
+<!-- Floating Mobile 换一换 Refresh Pill -->
+<a class="m-refresh-fab" href="/m?offset={{ next_offset }}" aria-label="换一换推荐">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+  <span>换一换</span>
+</a>
+
+<!-- Native-style Bottom Card Action Sheet -->
+<div class="m-sheet-bg" id="m-card-sheet">
+  <div class="m-sheet">
+    <div class="m-act-sheet-title" id="m-cs-title">视频操作</div>
+    <button type="button" class="m-act-sheet-btn" id="m-cs-wl">
+      <span id="m-cs-wl-lbl">加入稍后再看</span>
+      <span style="color:#9499a0;font-size:12px">三端同步 ›</span>
+    </button>
+    <button type="button" class="m-act-sheet-btn" id="m-cs-cache">
+      <span id="m-cs-cache-lbl">离线缓存 (1080P 高清)</span>
+      <span style="color:#00aeec;font-size:12px">同步至桌面 ›</span>
+    </button>
+    <button type="button" class="m-act-sheet-btn" id="m-cs-fav">
+      <span>收藏到默认收藏夹</span>
+      <span style="color:#ff6699;font-size:12px">收藏 ›</span>
+    </button>
+    <button type="button" class="m-act-sheet-btn" id="m-cs-hide" style="color:#61666d">
+      <span>不感兴趣 · 减少此类推荐</span>
+      <span style="font-size:12px">隐藏</span>
+    </button>
+    <button type="button" class="m-act-sheet-cancel" data-close-sheet>取消</button>
+  </div>
+</div>
+{% endblock %}

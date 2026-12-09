@@ -1,0 +1,40 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block content %}
+<section style="flex:1;padding:22px 28px;overflow-y:auto;background:var(--fs-bg)">
+  <div style="max-width:940px;margin:0 auto">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <h1 style="margin:0;font-size:18px">视频会议</h1>
+      <button type="button" class="fs-btn sm primary" data-open-modal="new-meeting-modal">{{ ic.video_ico(14) }} 发起会议</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      {% for m in meetings %}
+      <article style="background:var(--fs-card-bg);border:1px solid var(--fs-border);border-radius:10px;padding:14px 16px;display:flex;align-items:center;gap:14px">
+        {{ ic.avatar(m.host_avatar, m.avatar_bg, m.avatar_text, 38, 13) }}
+        <div style="flex:1">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+            <strong>{{ m.title }}</strong>
+            {% if m.status == 'live' %}<span class="fs-tag green">● 进行中</span>{% elif m.status == 'ended' %}<span class="fs-tag">已结束</span>{% else %}<span class="fs-tag orange">待开始</span>{% endif %}
+          </div>
+          <div style="font-size:12px;color:var(--fs-text-3)">会议号：{{ m.code }} · {{ m.host_name }} · {{ m.start_label }}</div>
+        </div>
+        {% if m.status == 'ended' %}
+        <a class="fs-btn sm" href="/desktop/docs/doc_meeting_notes">智能纪要</a>
+        {% else %}
+        <button type="button" class="fs-btn sm primary" onclick="window.FeishuApp?.showToast('桌面端已进入视频会议 {{ m.code }}')">加入会议</button>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<div class="fs-modal-bg" id="new-meeting-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>发起视频会议</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
+    <form id="new-meeting-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="会议主题..." required>
+      <div style="display:flex;justify-content:flex-end"><button type="submit" class="fs-btn primary">立即发起</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

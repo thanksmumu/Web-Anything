@@ -1,0 +1,167 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}日历 - 飞书{% endblock %}
+{% block content %}
+<aside class="cal-side">
+  <div style="font-weight:600;font-size:14px;display:flex;justify-content:space-between">
+    <span>2026年12月</span>
+    <span style="color:var(--fs-text-3)">‹ ›</span>
+  </div>
+  <div class="mini-cal-grid">
+    {% for wd in ['日','一','二','三','四','五','六'] %}
+    <div style="color:var(--fs-text-3);font-size:11px;padding-bottom:4px">{{ wd }}</div>
+    {% endfor %}
+    <div class="mini-cal-day" style="color:var(--fs-text-3);opacity:.55">29</div>
+    <div class="mini-cal-day" style="color:var(--fs-text-3);opacity:.55">30</div>
+    {% for d in range(1, 32) %}
+    <div class="mini-cal-day {% if d == 8 %}today{% endif %}">{{ d }}</div>
+    {% endfor %}
+  </div>
+
+  <button type="button" class="fs-btn primary" data-open-modal="cal-create-modal" style="justify-content:center">{{ ic.plus(14) }} 新建日程</button>
+
+  <div>
+    <div style="font-size:12px;font-weight:600;color:var(--fs-text-2);margin-bottom:8px">我管理的日历</div>
+    <div style="display:flex;flex-direction:column;gap:6px;font-size:13px">
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked> <span>{{ current_user.name }} · 研发主日历</span></label>
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked> <span>项目里程碑排期</span></label>
+    </div>
+  </div>
+  <div>
+    <div style="font-size:12px;font-weight:600;color:var(--fs-text-2);margin-bottom:8px">我订阅的</div>
+    <div style="display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--fs-text-2)">
+      <label style="display:flex;align-items:center;gap:8px"><input type="checkbox" checked> <span>星辰研究院公共日历</span></label>
+    </div>
+  </div>
+</aside>
+
+<section class="cal-main">
+  <header class="cal-bar">
+    <span class="fs-btn sm">今天</span>
+    <strong style="font-size:17px">2026年12月</strong>
+    <span style="font-size:12px;color:var(--fs-text-3)">第 50 周 · 启明星园区</span>
+    <div style="margin-left:auto;display:flex;gap:4px">
+      <a class="fs-btn sm {% if cal_view == 'day' %}primary{% endif %}" href="/calendar?view=day">日</a>
+      <a class="fs-btn sm {% if cal_view == 'week' %}primary{% endif %}" href="/calendar?view=week">周</a>
+      <a class="fs-btn sm {% if cal_view == 'month' %}primary{% endif %}" href="/calendar?view=month">月</a>
+    </div>
+  </header>
+
+  <div class="cal-grid-wrap">
+    <div class="cal-day-headers">
+      <div style="font-size:11px;color:var(--fs-text-3);padding:12px 6px;text-align:center">GMT+8</div>
+      {% for day in week_days %}
+      <div class="cal-dh {% if day.is_today %}today{% endif %}">
+        <div style="font-size:12px">{{ day.wd }}</div>
+        <div class="cal-dh-num">{{ day.num }}</div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="cal-body-grid">
+      <div class="cal-now-line" title="当前时间 18:30"></div>
+      <div class="cal-time-col">
+        {% for h in hours %}<div class="cal-time-cell">{{ '%02d:00' % h }}</div>{% endfor %}
+      </div>
+      {% for day in week_days %}
+      <div class="cal-day-col {% if day.is_today %}today{% endif %}">
+        {% for ev in events_by_day.get(day.day_str, []) %}
+        <div class="cal-ev"
+             style="top:{{ ev.top_px }}px;height:{{ ev.height_px }}px;background:{{ ev.color }}"
+             onclick="document.getElementById('ev-modal-{{ ev.id }}').classList.add('open')">
+          <div class="cal-ev-title">{{ ev.title }}</div>
+          <div class="cal-ev-time">{{ ev.start_hour | fmt_hour }} - {{ ev.end_hour | fmt_hour }} · {{ ev.location }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <button type="button" class="cal-fab" data-open-modal="cal-create-modal" title="新建日程">{{ ic.plus(22) }}</button>
+</section>
+
+{% for ev in events %}
+<div class="fs-modal-bg" id="ev-modal-{{ ev.id }}">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+      <div>
+        <span class="fs-tag" style="background:{{ ev.color }};color:#fff;margin-bottom:6px">{{ ev.calendar_name }}</span>
+        <h3 style="margin:0;font-size:17px">{{ ev.title }}</h3>
+      </div>
+      <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+    </div>
+    <div style="font-size:13px;color:var(--fs-text-2);display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+      <div>时间：{{ ev.day_str }} {{ ev.start_hour | fmt_hour }} – {{ ev.end_hour | fmt_hour }}</div>
+      <div>地点：{{ ev.location }}</div>
+      <div>组织者：{{ ev.organizer_name }}</div>
+      {% if ev.description %}<div>议程：{{ ev.description }}</div>{% endif %}
+      <div>当前回复：<strong>{% if ev.rsvp_status == 'accepted' %}已接受{% elif ev.rsvp_status == 'tentative' %}待定{% elif ev.rsvp_status == 'declined' %}已谢绝{% else %}未回复{% endif %}</strong></div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button type="button" class="fs-btn sm {% if ev.rsvp_status == 'accepted' %}success{% endif %}" data-ev-id="{{ ev.id }}" data-ev-rsvp="accepted">✓ 接受</button>
+      <button type="button" class="fs-btn sm {% if ev.rsvp_status == 'tentative' %}primary{% endif %}" data-ev-id="{{ ev.id }}" data-ev-rsvp="tentative">待定</button>
+      <button type="button" class="fs-btn sm {% if ev.rsvp_status == 'declined' %}danger{% endif %}" data-ev-id="{{ ev.id }}" data-ev-rsvp="declined">谢绝</button>
+    </div>
+  </div>
+</div>
+{% endfor %}
+
+<!-- Feishu Split-View Event Creator: Left Form + Right Live Busy/Free Timeline (Calibrated to step_47_shot_1) -->
+<div class="fs-modal-bg" id="cal-create-modal" data-all-events='{{ events | tojson }}'>
+  <div class="fs-modal cal-split-modal">
+    <div class="cal-split-grid">
+      <form id="cal-event-form" class="cal-split-form">
+        <div style="display:flex;align-items:center;gap:8px">
+          <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+          <input type="text" name="title" class="fs-input" style="font-size:15px;font-weight:600" placeholder="添加主题，如「三端同步压测复盘」" required>
+          <button type="submit" class="fs-btn primary">保存</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1.3fr 0.85fr 0.85fr;gap:8px">
+          <select name="day_str" id="cal-new-day" class="fs-input">{% for day in week_days %}<option value="{{ day.day_str }}" {% if day.is_today %}selected{% endif %}>{{ day.day_str }} ({{ day.wd }})</option>{% endfor %}</select>
+          <input type="number" step="0.5" min="8" max="20" name="start_hour" id="cal-new-start" class="fs-input" value="13">
+          <input type="number" step="0.5" min="9" max="21" name="end_hour" id="cal-new-end" class="fs-input" value="14.5">
+        </div>
+        <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px">
+          <select name="location" class="fs-input">
+            <option value="启明星会议室 3F">启明星会议室 3F（空闲）</option>
+            <option value="北极星会议室 5F">北极星会议室 5F（空闲）</option>
+            <option value="飞书视频会议">飞书视频会议（自动生成链接）</option>
+            <option value="云端会议室 A">云端会议室 A</option>
+          </select>
+          <select name="color" class="fs-input">
+            <option value="#3370FF">飞书蓝 · 研发主日历</option>
+            <option value="#00A870">森林绿 · 联调评审</option>
+            <option value="#7A5AF8">星辰紫 · 设计评审</option>
+            <option value="#F56A00">活力橙 · 项目里程碑</option>
+          </select>
+        </div>
+        <div style="font-size:12px;color:var(--fs-text-2)">
+          <div style="font-weight:600;margin-bottom:6px">参与者（实时检测右侧忙闲冲突）</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            {% for u in all_users[:5] %}
+            <label style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid var(--fs-border);border-radius:99px;font-size:12px;background:var(--fs-sub-bg)">
+              <input type="checkbox" checked> {{ u.name }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+        <textarea name="description" rows="4" class="fs-input" style="height:auto;padding:8px" placeholder="添加日程描述、议程文档链接..."></textarea>
+      </form>
+
+      <div class="cal-split-busy">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+          <strong style="font-size:13px" id="cal-busy-day-title">2026-12-08 忙闲时间轴</strong>
+          <span class="fs-tag green" id="cal-conflict-tag">无冲突 · 可预约</span>
+        </div>
+        <div class="cal-busy-track" id="cal-busy-track">
+          {% for h in range(8, 20) %}
+          <div style="position:absolute;left:6px;top:{{ (h - 8) * 28 + 4 }}px;font-size:10px;color:var(--fs-text-3)">{{ '%02d:00' % h }}</div>
+          {% endfor %}
+          <div id="cal-busy-existing"></div>
+          <div class="cal-busy-preview" id="cal-busy-preview">新日程预览</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

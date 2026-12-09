@@ -1,0 +1,45 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block content %}
+<section class="im-list-col" style="width:290px">
+  <div class="im-list-head">
+    <h2 style="font-size:15px">飞书邮箱</h2>
+    <button type="button" class="fs-btn sm primary" data-open-modal="compose-mail-modal">{{ ic.plus(12) }} 写邮件</button>
+  </div>
+  <div class="im-filter-tabs">
+    <a class="im-ftab {% if folder == 'inbox' %}active{% endif %}" href="/desktop/mail?folder=inbox">收件箱</a>
+    <a class="im-ftab {% if folder == 'sent' %}active{% endif %}" href="/desktop/mail?folder=sent">已发送</a>
+  </div>
+  <div class="im-conv-scroll">
+    {% for m in mails %}
+    <a class="im-conv-row {% if active_mail and active_mail.id == m.id %}active{% endif %}" href="/desktop/mail?folder={{ folder }}&id={{ m.id }}" data-read-mail="{{ m.id }}" style="align-items:flex-start;padding:11px">
+      <div class="im-conv-body">
+        <div class="im-conv-top"><span class="im-conv-name">{{ m.sender_name }}</span><span class="im-conv-time">{{ m.created_at | fmt_hm }}</span></div>
+        <div style="font-size:12.5px;font-weight:600;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.subject }}</div>
+        <div class="im-conv-prev">{{ m.preview }}</div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section style="flex:1;padding:22px 28px;overflow-y:auto;background:var(--fs-card-bg)">
+  {% if active_mail %}
+  <h1 style="margin:0 0 10px;font-size:18px">{{ active_mail.subject }}</h1>
+  <div style="font-size:12px;color:var(--fs-text-3);padding-bottom:12px;border-bottom:1px solid var(--fs-border);margin-bottom:16px">
+    {{ active_mail.sender_name }} &lt;{{ active_mail.sender_email }}&gt; · {{ active_mail.created_at | fmt_mdhm }}
+  </div>
+  <div style="white-space:pre-line;font-size:13.5px;line-height:1.75">{{ active_mail.body }}</div>
+  {% endif %}
+</section>
+<div class="fs-modal-bg" id="compose-mail-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>撰写邮件</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
+    <form id="compose-mail-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="email" name="recipient" class="fs-input" value="zhoumingyuan@starlab.ai" required>
+      <input type="text" name="subject" class="fs-input" placeholder="邮件主题..." required>
+      <textarea name="body" rows="5" class="fs-input" style="height:auto;padding:8px" placeholder="正文..."></textarea>
+      <div style="display:flex;justify-content:flex-end"><button type="submit" class="fs-btn primary">发送</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

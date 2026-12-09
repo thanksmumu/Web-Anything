@@ -1,0 +1,236 @@
+{% import "_icons.html" as ic %}<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ video.title }} - 哔哩哔哩桌面客户端</title>
+  <link rel="stylesheet" href="/static/desktop.css">
+</head>
+<body>
+  <div class="d-player-shell">
+    <!-- Clean Dedicated Desktop Player Window Bar (Calibrated to desktop_06_player.png) -->
+    <header class="d-player-topbar">
+      <a class="d-player-home-btn" href="/desktop">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+        <span>回到主界面</span>
+      </a>
+      <a class="d-player-nav-btn" href="/desktop/video/{{ prev_bvid }}" title="上一个视频">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <a class="d-player-nav-btn" href="/desktop/video/{{ next_bvid }}" title="下一个视频">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+      <div class="d-player-topbar-title">{{ video.title }}</div>
+
+      <div class="d-player-topbar-right">
+        <button type="button" class="d-player-nav-btn" id="d-pin-btn" title="窗口置顶">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a1 1 0 0 0 0-2H8a1 1 0 0 0 0 2h1v4.76z"/></svg>
+        </button>
+        <button type="button" class="d-player-nav-btn" id="d-pip-btn" title="小窗模式 (S)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor"/></svg>
+        </button>
+        <a class="d-player-nav-btn" href="/video/{{ video.bvid }}" title="在 Web 网页端打开同一视频">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="d-player-body">
+      <!-- Left Dark Video Stage with 60fps Motion Canvas + Live Danmaku + Handoff -->
+      <section class="d-stage-col" id="d-video-stage"
+               data-bvid="{{ video.bvid }}"
+               data-duration="{{ video.duration }}"
+               data-resume="{{ resume_sec }}"
+               data-frames='{{ frames | tojson }}'
+               data-danmaku='{{ danmaku_rows | tojson }}'>
+        <div class="d-stage-viewport">
+          <img id="d-stage-img" src="{{ frames[0].src if frames else video.cover }}" alt="{{ video.title }}">
+          <canvas id="d-motion-canvas" class="d-motion-canvas"></canvas>
+          <div class="d-dm-layer" id="d-dm-layer"></div>
+        </div>
+
+        <div class="d-stage-controls">
+          <div class="d-progress-track" id="d-progress-track">
+            <div class="d-progress-fill" id="d-progress-fill"></div>
+          </div>
+          <div class="d-ctrl-row">
+            <button type="button" class="d-ctrl-btn" id="d-play-toggle" title="播放/暂停 (Space)">⏸</button>
+            <span class="d-time-label" id="d-time-label">00:00 / {{ video.duration | fmt_duration }}</span>
+            <button type="button" class="d-ctrl-btn active" id="d-dm-toggle" title="开关弹幕 (D)">弹✓</button>
+
+            <form class="d-dm-bar" id="d-dm-form">
+              <div class="d-dm-colors" title="选择弹幕颜色">
+                <input type="hidden" name="color" id="d-dm-color" value="#ff6699">
+                <button type="button" class="d-dm-swatch" data-d-color="#ffffff" style="background:#ffffff" title="纯白"></button>
+                <button type="button" class="d-dm-swatch active" data-d-color="#ff6699" style="background:#ff6699" title="B站粉"></button>
+                <button type="button" class="d-dm-swatch" data-d-color="#00aeec" style="background:#00aeec" title="天依蓝"></button>
+                <button type="button" class="d-dm-swatch" data-d-color="#ffd700" style="background:#ffd700" title="高能金"></button>
+                <button type="button" class="d-dm-swatch" data-d-color="#52c41a" style="background:#52c41a" title="弹幕绿"></button>
+              </div>
+              <input type="text" name="text" placeholder="发个友善的弹幕见证当下" autocomplete="off">
+              <button type="submit">发送</button>
+            </form>
+
+            <button type="button" class="d-ctrl-btn" id="d-speed-btn" title="切换倍速">1x</button>
+            <div class="d-qual-wrap" id="d-quality-wrap">
+              <button type="button" class="d-ctrl-btn" id="d-quality-btn" style="color:#ff6699">1080P 高清</button>
+              <div class="d-qual-menu" id="d-quality-menu">
+                <button type="button" class="d-qual-opt" data-d-quality="4K 超清">4K 超清 <span class="d-vip" style="font-size:9px">大会员</span></button>
+                <button type="button" class="d-qual-opt active" data-d-quality="1080P 高清">1080P 高清</button>
+                <button type="button" class="d-qual-opt" data-d-quality="720P 流畅">720P 流畅</button>
+              </div>
+            </div>
+            <div class="d-vol-wrap">
+              <button type="button" class="d-ctrl-btn" id="d-vol-btn" title="静音/取消静音">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              </button>
+              <input type="range" id="d-vol-slider" min="0" max="100" value="75" class="d-vol-slider" aria-label="音量">
+            </div>
+            <button type="button" class="d-ctrl-btn" id="d-full-btn" title="全屏">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 380px Dark Info, Comments & Live Danmaku Sidebar -->
+      <aside class="d-player-side">
+        <div class="d-side-tabs">
+          <button type="button" class="d-side-tab {% if active_tab == 'intro' %}active{% endif %}" data-side-tab="intro">简介</button>
+          <button type="button" class="d-side-tab {% if active_tab == 'comments' %}active{% endif %}" data-side-tab="comments">
+            评论 <span class="cnt" id="d-cmt-tab-cnt">{{ comments | length }}</span>
+          </button>
+          <button type="button" class="d-side-tab {% if active_tab == 'danmaku' %}active{% endif %}" data-side-tab="danmaku">
+            弹幕 <span class="cnt" id="d-dm-tab-cnt">{{ danmaku_rows | length }}</span>
+          </button>
+        </div>
+
+        <div class="d-side-scroll">
+          <!-- Intro Panel -->
+          <div data-side-panel="intro" {% if active_tab != 'intro' %}style="display:none"{% endif %}>
+            <div class="d-up-row">
+              <img src="{{ owner.avatar }}" alt="{{ owner.uname }}">
+              <div class="d-up-info">
+                <div class="d-up-name">{{ owner.uname }}</div>
+                <div class="d-up-sub"><span id="d-up-fans">{{ owner.follower_count | fmt_count }}粉丝</span> · {{ video.channel }}区UP主</div>
+              </div>
+              <button type="button" class="d-follow-btn {% if is_followed %}following{% endif %}" data-d-follow="{{ owner.uid }}">
+                {% if is_followed %}已关注{% else %}+ 关注{% endif %}
+              </button>
+            </div>
+
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+              <h1 class="d-v-title" style="flex:1">{{ video.title }}</h1>
+              {% if video.description %}
+              <button type="button" id="d-desc-toggle" style="border:0;background:transparent;color:#8c9198;font-size:12px;cursor:pointer;white-space:nowrap;padding:2px 0">展开 ⌄</button>
+              {% endif %}
+            </div>
+            <div class="d-v-stats">
+              <span>▶ {{ video.views | fmt_count }}</span>
+              <span>弹 <span id="d-dm-count">{{ video.danmaku_count | fmt_count }}</span></span>
+              <span>{{ video.pubdate | fmt_datetime }}</span>
+            </div>
+            {% if video.description %}
+            <p id="d-desc-body" style="display:none;font-size:12px;color:#9499a0;line-height:1.6;margin:0 0 12px">{{ video.description }}</p>
+            {% endif %}
+
+            <!-- 5-button Desktop Action Row: 赞 / 币 / 藏 / 缓存 / 分享 -->
+            <div class="d-action-grid">
+              <button type="button" class="d-act-btn {% if act.is_liked %}active{% endif %}" data-d-action="like" data-bvid="{{ video.bvid }}" title="单击点赞 / 长按一键三连">
+                {{ ic.thumb_up(24) }}
+                <span data-cnt>{{ video.likes | fmt_count }}</span>
+              </button>
+              <button type="button" class="d-act-btn {% if act.coin_count > 0 %}active{% endif %}" data-d-action="coin" data-bvid="{{ video.bvid }}">
+                {{ ic.bili_coin(24) }}
+                <span data-cnt>{{ video.coins | fmt_count }}</span>
+              </button>
+              <button type="button" class="d-act-btn {% if act.is_favorited %}active{% endif %}" data-d-action="favorite" data-bvid="{{ video.bvid }}">
+                {{ ic.star_solid(24) }}
+                <span data-cnt>{{ video.favorites | fmt_count }}</span>
+              </button>
+              <button type="button" class="d-act-btn {% if is_cached %}active{% endif %}" data-d-cache="{{ video.bvid }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                <span data-cnt>{% if is_cached %}已缓存{% else %}缓存{% endif %}</span>
+              </button>
+              <button type="button" class="d-act-btn" data-d-action="share" data-bvid="{{ video.bvid }}">
+                {{ ic.share_arrow(24) }}
+                <span data-cnt>{{ video.shares | fmt_count }}</span>
+              </button>
+            </div>
+
+            <div class="d-triple-bar">
+              <button type="button" class="d-triple-btn" data-d-action="triple" data-bvid="{{ video.bvid }}">一键三连（赞 · 币 · 藏）</button>
+            </div>
+
+            <div style="font-size:13px;font-weight:600;color:#c9cdd4;margin-bottom:10px">接下来播放</div>
+            {% for rv in related %}
+            <a class="d-rel-card" href="/desktop/video/{{ rv.bvid }}">
+              <div class="d-rel-thumb">
+                <img src="{{ rv.cover }}" alt="{{ rv.title }}">
+                <span class="d-rel-dur">{{ rv.duration | fmt_duration }}</span>
+              </div>
+              <div class="d-rel-info">
+                <div class="d-rel-title">{{ rv.title }}</div>
+                <div class="d-rel-meta">{{ rv.owner_name }}</div>
+                <div class="d-rel-meta">▶ {{ rv.views | fmt_count }} · 弹 {{ rv.danmaku_count | fmt_count }}</div>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+
+          <!-- Comments Panel -->
+          <div data-side-panel="comments" {% if active_tab != 'comments' %}style="display:none"{% endif %}>
+            <form class="d-cmt-form" id="d-cmt-form" data-bvid="{{ video.bvid }}">
+              <input type="text" name="content" placeholder="发送一条友善的评论..." autocomplete="off">
+              <button type="submit">发布</button>
+            </form>
+            <div id="d-cmt-list">
+              {% for c in comments %}
+              <div class="d-cmt-item">
+                <img src="{{ c.author_avatar or '/static/avatars/user_alt.jpg' }}" alt="">
+                <div class="d-cmt-body">
+                  <div class="d-cmt-author">{{ c.author }}</div>
+                  <div class="d-cmt-text">{{ c.content }}</div>
+                  <div class="d-cmt-foot">
+                    <span>{{ c.created_at | fmt_datetime }}</span>
+                    <button type="button" class="{% if c.is_liked %}active{% endif %}" data-d-cmt-like="{{ c.id }}">👍 <span>{{ c.likes }}</span></button>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Live Danmaku List Panel -->
+          <div data-side-panel="danmaku" {% if active_tab != 'danmaku' %}style="display:none"{% endif %}>
+            <div class="d-dm-list-head">
+              <span style="width:48px">时间</span>
+              <span style="flex:1">弹幕内容（点击跳转）</span>
+              <span style="width:74px;text-align:right">发送者</span>
+            </div>
+            <div id="d-dm-list">
+              {% for dm in danmaku_rows %}
+              <div class="d-dm-list-row" data-seek-sec="{{ dm.time_sec }}">
+                <span class="d-dm-t">{{ dm.time_sec | fmt_duration }}</span>
+                <span class="d-dm-txt" style="color:{{ dm.color or '#e3e5e7' }}">{{ dm.text }}</span>
+                <span class="d-dm-au">{{ dm.author or '观众' }}</span>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="d-mini-pip" id="d-mini-pip">
+      <img src="{{ video.cover }}" alt="{{ video.title }}">
+      <div class="d-mini-pip-bar">
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">{{ video.title }}</span>
+        <button type="button" data-close-pip style="border:0;background:transparent;color:#ff6699;cursor:pointer;font-size:12px">恢复</button>
+      </div>
+    </div>
+  </div>
+  <script src="/static/bili_motion.js"></script>
+  <script src="/static/desktop.js"></script>
+</body>
+</html>

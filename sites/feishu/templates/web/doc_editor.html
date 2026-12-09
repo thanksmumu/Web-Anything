@@ -1,0 +1,176 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}{{ doc.title }} - 飞书云文档{% endblock %}
+{% block content %}
+<div class="doc-ed-wrap">
+  <header class="doc-ed-bar">
+    <a class="fs-btn sm" href="/docs">← 返回云文档</a>
+    <span style="color:var(--fs-text-3);font-size:12px">{{ doc.folder }} /</span>
+    {{ ic.doc_badge(doc.doc_type, 20) }}
+    <strong style="font-size:14px">{{ doc.title }}</strong>
+    <span class="fs-tag green" id="doc-save-status">已保存 · 三端实时同步</span>
+    <div style="margin-left:auto;display:flex;gap:8px">
+      <button type="button" class="fs-btn sm" data-doc-star="{{ doc.id }}" data-starred="{{ 1 if doc.is_starred else 0 }}">
+        {{ ic.star(13, doc.is_starred) }} {{ '已收藏' if doc.is_starred else '收藏' }}
+      </button>
+      <button type="button" class="fs-btn sm primary" data-open-modal="share-doc-modal">{{ ic.share(13) }} 分享到群聊</button>
+    </div>
+  </header>
+
+  <div class="doc-ed-body">
+    {% if not bitable_rows %}
+    <!-- Auto-Generated Left Document Outline (目录) -->
+    <aside class="doc-outline-side" id="doc-outline-side" aria-label="文档目录">
+      <div style="font-size:12px;font-weight:600;color:var(--fs-text-3);margin-bottom:8px;padding:0 8px">目录</div>
+      <div id="doc-outline-list"></div>
+    </aside>
+    {% endif %}
+
+    <!-- Main Canvas: Interactive Feishu Bitable OR WYSIWYG Block Editor -->
+    <section class="doc-ed-canvas" style="{% if bitable_rows %}max-width:none;padding:24px 32px{% endif %}">
+      {% if bitable_rows %}
+      <div class="bt-wrap" id="bitable-root" data-doc-id="{{ doc.id }}" data-doc-title="{{ doc.title }}">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          {{ ic.doc_badge('sheet', 28) }}
+          <h1 style="margin:0;font-size:24px">{{ doc.title }}</h1>
+        </div>
+        <div style="font-size:12px;color:var(--fs-text-3);margin-bottom:14px">
+          多维表格 · 所有者：{{ doc.owner_name }} · 点击任意单元格或状态标签即可在线修改并实时同步三端
+        </div>
+
+        <div class="bt-toolbar">
+          <button type="button" class="fs-btn sm primary" data-bt-filter="全部">全部 ({{ bitable_rows | length }})</button>
+          <button type="button" class="fs-btn sm" data-bt-filter="进行中">进行中</button>
+          <button type="button" class="fs-btn sm" data-bt-filter="已完成">已完成</button>
+          <button type="button" class="fs-btn sm" data-bt-filter="风险中">风险中</button>
+          <button type="button" class="fs-btn sm primary" id="bt-add-row" style="margin-left:auto">{{ ic.plus(13) }} 添加记录</button>
+          <button type="button" class="fs-btn sm" id="bt-save-btn">保存并同步三端</button>
+        </div>
+
+        <table class="bt-table" id="bitable-table">
+          <thead>
+            <tr>
+              <th style="width:19%">目标 Objective</th>
+              <th style="width:29%">关键结果 KR</th>
+              <th style="width:10%">负责人</th>
+              <th style="width:11%">状态</th>
+              <th style="width:7%">优先级</th>
+              <th style="width:15%">进度</th>
+              <th style="width:9%">截止</th>
+            </tr>
+          </thead>
+          <tbody id="bitable-tbody">
+            {% for r in bitable_rows %}
+            <tr data-bt-row="{{ r.id }}" data-bt-status="{{ r.status }}">
+              <td><input class="bt-cell-inp" data-bt-field="objective" value="{{ r.objective }}"></td>
+              <td><input class="bt-cell-inp" data-bt-field="kr" value="{{ r.kr }}"></td>
+              <td><input class="bt-cell-inp" data-bt-field="owner" value="{{ r.owner }}"></td>
+              <td>
+                <select class="bt-status-sel {% if r.status == '已完成' %}done{% elif r.status == '风险中' %}risk{% else %}doing{% endif %}" data-bt-field="status">
+                  <option value="进行中" {% if r.status == '进行中' %}selected{% endif %}>进行中</option>
+                  <option value="已完成" {% if r.status == '已完成' %}selected{% endif %}>已完成</option>
+                  <option value="风险中" {% if r.status == '风险中' %}selected{% endif %}>风险中</option>
+                </select>
+              </td>
+              <td><span class="fs-tag {% if r.priority == 'P0' %}red{% else %}orange{% endif %}" data-bt-priority>{{ r.priority }}</span></td>
+              <td style="white-space:nowrap">
+                <div class="bt-prog-cell">
+                  <span class="bt-prog-bar"><span style="width:{{ r.progress }}%"></span></span>
+                  <input type="number" min="0" max="100" class="bt-cell-inp" data-bt-field="progress" value="{{ r.progress }}" style="width:38px;padding:1px 2px;text-align:right"><span>%</span>
+                </div>
+              </td>
+              <td><input class="bt-cell-inp" data-bt-field="due" value="{{ r.due }}" style="font-size:12px;color:var(--fs-text-3)"></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <form id="doc-save-form" data-doc-id="{{ doc.id }}">
+        <input type="text" name="title" class="doc-ed-title" value="{{ doc.title }}">
+        <div style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--fs-text-3);margin-bottom:14px">
+          {{ ic.avatar(doc.avatar_url, doc.avatar_bg, doc.avatar_text, 22, 9) }}
+          <span>所有者：{{ doc.owner_name }} · 最近更新：{{ doc.updated_at | fmt_mdhm }}</span>
+          <span style="color:var(--fs-blue)">输入 / 呼出块菜单 · 划选文字发起黄色高亮批注</span>
+        </div>
+
+        <div class="doc-toolbar">
+          <button type="button" class="doc-tb-btn" data-doc-insert="h2">+ H2 标题</button>
+          <button type="button" class="doc-tb-btn" data-doc-insert="h3">+ H3 小节</button>
+          <button type="button" class="doc-tb-btn" data-doc-insert="callout">+ 高亮块</button>
+          <button type="button" class="doc-tb-btn" data-doc-insert="todo">+ 待办清单</button>
+          <button type="submit" class="doc-tb-btn primary" style="margin-left:auto">保存并同步三端</button>
+        </div>
+
+        <div id="doc-wysiwyg" class="doc-wysiwyg" contenteditable="true" spellcheck="false"
+             data-comment-quotes='{{ comments | map(attribute="quote") | select | list | tojson }}'>{{ doc.content | render_doc_md }}</div>
+      </form>
+      {% endif %}
+    </section>
+
+    <!-- Right Inline Comment Sidebar -->
+    <aside class="doc-cmt-side">
+      <div style="font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px">
+        {{ ic.comment(15) }}
+        <span>文档批注 (<span id="doc-cmt-count">{{ comments | length }}</span>)</span>
+      </div>
+      <div id="doc-cmt-quote-preview" style="display:none;font-size:11.5px;color:var(--fs-blue);background:var(--fs-blue-soft);padding:6px 8px;border-radius:6px;margin-bottom:8px"></div>
+      <form id="doc-cmt-form" data-doc-id="{{ doc.id }}" style="display:flex;gap:6px;margin-bottom:14px">
+        <input type="hidden" id="doc-cmt-quote" value="">
+        <input type="text" name="content" class="fs-input" style="height:32px;font-size:12.5px" placeholder="添加协作批注..." required>
+        <button type="submit" class="fs-btn sm primary">发送</button>
+      </form>
+      <div id="doc-cmt-list" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px">
+        {% for c in comments %}
+        <div data-cmt-card-quote="{{ c.quote }}" style="background:var(--fs-card-bg);border:1px solid var(--fs-border);border-radius:8px;padding:10px 12px;opacity:{{ 0.55 if c.is_resolved else 1 }}">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+            {{ ic.avatar(c.avatar_url, c.avatar_bg, c.avatar_text, 22, 10) }}
+            <strong style="font-size:12.5px">{{ c.author_name }}</strong>
+            <span style="margin-left:auto;font-size:11px;color:var(--fs-text-3)">{{ c.created_at | fmt_mdhm }}</span>
+          </div>
+          {% if c.quote %}
+          <div style="font-size:11.5px;color:var(--fs-text-3);border-left:2px solid #f59e0b;padding-left:6px;margin-bottom:5px">{{ c.quote }}</div>
+          {% endif %}
+          <div style="font-size:13px;line-height:1.5;margin-bottom:6px">{{ c.content }}</div>
+          <button type="button" class="fs-btn sm" data-resolve-cmt="{{ c.id }}" style="height:24px;font-size:11px">{{ '已解决（重开）' if c.is_resolved else '✓ 标记解决' }}</button>
+        </div>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- Text Selection Comment Popover -->
+<div class="doc-sel-pop" id="doc-sel-pop">
+  <button type="button">{{ ic.comment(13) }} 划词高亮批注</button>
+</div>
+
+<!-- Slash Command Menu (Feishu Signature!) -->
+<div class="doc-slash-menu" id="doc-slash-menu">
+  <div style="font-size:11px;color:var(--fs-text-3);padding:3px 8px">插入基础块（/ 命令）</div>
+  <button type="button" class="doc-slash-opt" data-slash-insert="h2"><span>H2 章节标题</span><small>##</small></button>
+  <button type="button" class="doc-slash-opt" data-slash-insert="h3"><span>H3 小节标题</span><small>###</small></button>
+  <button type="button" class="doc-slash-opt" data-slash-insert="callout"><span>蓝色高亮块</span><small>Callout</small></button>
+  <button type="button" class="doc-slash-opt" data-slash-insert="todo"><span>待办任务清单</span><small>Todo</small></button>
+  <button type="button" class="doc-slash-opt" data-slash-insert="hr"><span>分割线</span><small>---</small></button>
+</div>
+
+<div class="fs-modal-bg" id="share-doc-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong>分享到群聊</strong>
+      <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+    </div>
+    <form id="share-doc-form" data-doc-id="{{ doc.id }}" style="display:flex;flex-direction:column;gap:10px">
+      <label style="font-size:12.5px;color:var(--fs-text-2)">选择目标群聊或联系人：</label>
+      <select name="conversation_id" class="fs-input">
+        {% for sc in share_convs %}<option value="{{ sc.id }}">{{ sc.name }}</option>{% endfor %}
+      </select>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+        <button type="button" class="fs-btn" data-close-modal>取消</button>
+        <button type="submit" class="fs-btn primary">发送卡片</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

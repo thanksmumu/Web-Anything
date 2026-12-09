@@ -1,0 +1,103 @@
+{% import "_icons.html" as ic %}
+<!doctype html>
+<html lang="zh-CN" data-surface="mobile">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>{{ conv.name }} - 飞书手机端</title>
+  <link rel="stylesheet" href="/static/feishu.css">
+  <link rel="stylesheet" href="/static/feishu_mobile.css">
+</head>
+<body data-current-uid="{{ current_user.uid }}">
+  <div class="fm-chat-wrap">
+    <header class="fm-header">
+      <a href="/m" style="font-size:20px;color:#1f2329;padding-right:6px">‹</a>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
+          {{ conv.name }} {% if conv.kind == 'group' %}<span style="font-size:12px;color:#8f959e;font-weight:400">({{ conv.member_count }})</span>{% endif %}
+        </div>
+      </div>
+      <a href="/m/docs" class="fm-ico-btn" title="云文档">{{ ic.doc(18) }}</a>
+    </header>
+
+    <div class="fm-chat-stream" id="im-msg-stream">
+      <div class="im-date-sep" style="font-size:11px">今天 · 12月8日</div>
+      {% for m in messages %}
+      {% if not m.reply_to_id %}
+      <div class="fm-msg {% if m.sender_uid == current_user.uid %}mine{% endif %}" data-msg-id="{{ m.id }}">
+        {{ ic.avatar(m.avatar_url, m.avatar_bg, m.avatar_text, 34, 12) }}
+        <div class="fm-msg-col">
+          <div style="font-size:11px;color:#8f959e;margin-bottom:3px;display:flex;align-items:center;gap:5px">
+            <span>{{ m.sender_name }} · {{ m.created_at | fmt_hm }}</span>
+            {% if m.sender_uid == current_user.uid %}{{ ic.check_ring(12) }}{% endif %}
+          </div>
+
+          {% if m.msg_type == 'recalled' %}
+          <div class="im-recalled">{{ m.content }}</div>
+          {% elif m.msg_type == 'doc_card' and m.card %}
+          <a href="/m/docs/{{ m.card.doc_id }}" class="im-card" style="width:260px">
+            <div class="im-card-head" style="padding:8px 10px;font-size:12px;gap:6px;justify-content:flex-start">{{ ic.doc(13) }} <span>{{ m.card.title }}</span></div>
+            <div class="im-card-body" style="padding:9px 10px;font-size:12px">{{ m.card.summary }}</div>
+            <div class="im-card-foot" style="padding:6px 10px;font-size:11.5px;color:#3370ff;font-weight:600">点击协作文档 ›</div>
+          </a>
+          {% elif m.msg_type == 'approval_card' and m.card %}
+          <div class="im-card" style="width:266px" data-approval-card="{{ m.card.approval_id }}">
+            <div class="im-card-head approval" style="padding:8px 10px;font-size:12px">
+              <span style="display:inline-flex;align-items:center;gap:5px">{{ ic.approval(13) }} {{ m.card.code }}</span>
+              <span data-approval-badge>{{ '已通过' if m.card.status == 'approved' else ('已驳回' if m.card.status == 'rejected' else '待审批') }}</span>
+            </div>
+            <div class="im-card-body" style="padding:9px 10px;font-size:12px">
+              <div style="font-weight:600;color:#1f2329">{{ m.card.title }}</div>
+              <div style="margin-top:3px">{{ m.card.applicant }} · {{ m.card.amount }}</div>
+            </div>
+            <div class="im-card-foot" style="padding:6px 10px" data-approval-actions>
+              {% if m.card.status == 'pending' %}
+              <button type="button" class="fs-btn sm danger" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="rejected">驳回</button>
+              <button type="button" class="fs-btn sm success" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="approved">同意</button>
+              {% else %}
+              <span class="fs-tag {% if m.card.status == 'approved' %}green{% else %}red{% endif %}">{{ '✓ 已审批通过' if m.card.status == 'approved' else '✕ 已驳回' }}</span>
+              {% endif %}
+            </div>
+          </div>
+          {% elif m.msg_type == 'event_card' and m.card %}
+          <div class="im-card" style="width:266px">
+            <div class="im-card-head" style="padding:8px 10px;font-size:12px;background:#00a870">
+              <span>日程邀请</span><span>{{ m.card.rsvp_status }}</span>
+            </div>
+            <div class="im-card-body" style="padding:9px 10px;font-size:12px">
+              <div style="font-weight:600;color:#1f2329">{{ m.card.title }}</div>
+              <div style="margin-top:3px">{{ m.card.time_str }} · {{ m.card.location }}</div>
+            </div>
+            <div class="im-card-foot" style="padding:6px 10px">
+              <button type="button" class="fs-btn sm success" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="accepted">接受</button>
+              <button type="button" class="fs-btn sm" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="tentative">待定</button>
+            </div>
+          </div>
+          {% else %}
+          <div class="fm-bubble">{{ m.content }}</div>
+          {% endif %}
+
+          {% if m.msg_type != 'recalled' %}
+          <div class="im-react-row" data-react-row="{{ m.id }}" style="margin-top:4px">
+            {% for emo, cnt in m.reactions.items() %}
+            <button type="button" class="im-react-pill" style="font-size:11px;padding:1px 6px" data-react-msg="{{ m.id }}" data-emoji="{{ emo }}">{{ emo }} {{ cnt }}</button>
+            {% endfor %}
+          </div>
+          {% if m.thread_count > 0 %}
+          <div style="font-size:11px;color:#3370ff;margin-top:4px">{{ m.thread_count }} 条话题回复 ›</div>
+          {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <form class="fm-composer" id="im-send-form" data-conv-id="{{ conv.id }}">
+      <input type="text" name="content" placeholder="发消息给 {{ conv.name }}..." autocomplete="off">
+      <button type="submit" class="fs-btn primary sm" style="border-radius:16px">发送</button>
+    </form>
+  </div>
+  <script src="/static/feishu.js"></script>
+</body>
+</html>

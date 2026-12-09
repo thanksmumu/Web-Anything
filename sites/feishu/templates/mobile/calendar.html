@@ -1,0 +1,38 @@
+{% extends "mobile/base.html" %}
+{% import "_icons.html" as ic %}
+{% block page_title %}日历 · 12月{% endblock %}
+{% block content %}
+<nav class="fm-week-strip">
+  {% for day in week_days %}
+  <a class="fm-day-pill {% if active_day == day.day_str %}active{% endif %}" href="/m/calendar?day={{ day.day_str }}">
+    <span>{{ day.wd[-1:] }}</span>
+    <span class="num">{{ day.num }}</span>
+    {% if day_counts.get(day.day_str, 0) > 0 %}<span class="fm-day-dot"></span>{% endif %}
+  </a>
+  {% endfor %}
+</nav>
+
+<section style="padding-top:4px">
+  {% for ev in events %}
+  <article class="fm-card" style="border-left:4px solid {{ ev.color }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <strong style="font-size:14.5px">{{ ev.title }}</strong>
+      <span class="fs-tag {% if ev.rsvp_status == 'accepted' %}green{% elif ev.rsvp_status == 'declined' %}red{% else %}orange{% endif %}">
+        {% if ev.rsvp_status == 'accepted' %}已接受{% elif ev.rsvp_status == 'declined' %}已谢绝{% elif ev.rsvp_status == 'tentative' %}待定{% else %}未回复{% endif %}
+      </span>
+    </div>
+    <div style="font-size:12px;color:#646a73;margin-bottom:8px;display:flex;align-items:center;gap:6px">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <span>{{ ev.start_hour | fmt_hour }} – {{ ev.end_hour | fmt_hour }} · {{ ev.location }}</span>
+    </div>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="fs-btn sm {% if ev.rsvp_status == 'accepted' %}success{% endif %}" data-ev-id="{{ ev.id }}" data-ev-rsvp="accepted">✓ 接受</button>
+      <button type="button" class="fs-btn sm" data-ev-id="{{ ev.id }}" data-ev-rsvp="tentative">待定</button>
+      <button type="button" class="fs-btn sm" data-ev-id="{{ ev.id }}" data-ev-rsvp="declined">谢绝</button>
+    </div>
+  </article>
+  {% else %}
+  <div class="fm-card" style="text-align:center;color:#8f959e;padding:28px 12px">当日暂无日程安排</div>
+  {% endfor %}
+</section>
+{% endblock %}

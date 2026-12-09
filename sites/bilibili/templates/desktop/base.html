@@ -1,0 +1,158 @@
+{% import "_icons.html" as ic %}<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}哔哩哔哩桌面客户端 - bilibili{% endblock %}</title>
+  <link rel="stylesheet" href="/static/desktop.css">
+</head>
+<body>
+  <div class="d-shell">
+    <!-- Official 64px macOS Desktop Client Left Rail -->
+    <aside class="d-rail" aria-label="客户端导航">
+      <button type="button" class="d-rail-back" onclick="history.back()" title="返回上一页" aria-label="返回">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <nav class="d-rail-nav">
+        <a class="d-rail-item {% if desktop_rail == 'home' %}active{% endif %}" href="/desktop">
+          <svg viewBox="0 0 24 24" fill="{% if desktop_rail == 'home' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>首页</span>
+        </a>
+        <a class="d-rail-item {% if desktop_rail == 'selected' %}active{% endif %}" href="/desktop/selected">
+          <svg viewBox="0 0 24 24" fill="{% if desktop_rail == 'selected' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+          <span>精选</span>
+        </a>
+        <a class="d-rail-item {% if desktop_rail == 'dynamic' %}active{% endif %}" href="/desktop/dynamic">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 4.5c2.6 0 4 2.1 2.5 4.2M19.5 12c0 2.6-2.1 4-4.2 2.5M12 19.5c-2.6 0-4-2.1-2.5-4.2M4.5 12c0-2.6 2.1-4 4.2-2.5"/></svg>
+          <span>动态</span>
+        </a>
+        <a class="d-rail-item {% if desktop_rail == 'mine' %}active{% endif %}" href="/desktop/mine">
+          <svg viewBox="0 0 24 24" fill="{% if desktop_rail == 'mine' %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6.5" width="17" height="13" rx="3.5"/><path d="M8.5 3.5l2.5 3M15.5 3.5l-2.5 3"/><circle cx="9.2" cy="12.5" r="1" fill="currentColor"/><circle cx="14.8" cy="12.5" r="1" fill="currentColor"/></svg>
+          <span>我的</span>
+        </a>
+      </nav>
+
+      <div class="d-rail-bottom">
+        <div class="d-rail-avatar-wrap">
+          <button type="button" class="d-rail-avatar" id="d-avatar-btn" title="{% if desktop_user %}{{ desktop_user.uname }}{% else %}登录账号{% endif %}">
+            {% if desktop_user %}
+            <img src="{{ desktop_user.avatar }}" alt="{{ desktop_user.uname }}">
+            {% else %}
+            <span style="font-size:11px;color:var(--d-pink);font-weight:700">登录</span>
+            {% endif %}
+          </button>
+          <div class="d-user-pop" id="d-user-pop">
+            {% if desktop_user %}
+            <div class="d-pop-head">
+              <img src="{{ desktop_user.avatar }}" alt="">
+              <div>
+                <div class="d-pop-name">{{ desktop_user.uname }}</div>
+                <div class="d-pop-badges">
+                  <span class="d-lv">LV{{ desktop_user.level }}</span>
+                  {% if desktop_user.is_vip %}<span class="d-vip">{{ desktop_user.vip_label or '大会员' }}</span>{% endif %}
+                </div>
+              </div>
+            </div>
+            <div class="d-pop-stats">
+              <a href="/desktop/mine?tab=following"><strong>{{ desktop_stats.following }}</strong><span>关注</span></a>
+              <a href="/desktop/mine?tab=favorites"><strong>{{ desktop_stats.favs }}</strong><span>收藏</span></a>
+              <a href="/desktop/mine?tab=caches"><strong>{{ desktop_stats.caches }}</strong><span>离线缓存</span></a>
+            </div>
+            <div style="font-size:11px;color:var(--d-text-3);margin-bottom:6px">硬币: <strong>{{ desktop_user.coins }}</strong> · 快捷切换账号（三端同步）</div>
+            <div class="d-pop-switch">
+              {% for au in desktop_alt_users %}
+              {% if au.uid != desktop_user.uid %}
+              <button type="button" class="d-pop-switch-btn" data-switch-account="{{ au.username }}">
+                <img src="{{ au.avatar }}" alt="">
+                <span>切换到 {{ au.uname }} (LV{{ au.level }})</span>
+              </button>
+              {% endif %}
+              {% endfor %}
+            </div>
+            <a class="d-pop-link" href="/desktop/mine?tab=caches"><span>离线缓存管理</span><span>{{ desktop_stats.caches }} ›</span></a>
+            <a class="d-pop-link" href="/desktop/settings"><span>客户端设置</span><span>›</span></a>
+            <button type="button" class="d-pop-link" data-d-logout><span>退出登录</span><span>›</span></button>
+            {% else %}
+            <div style="font-weight:600;margin-bottom:8px">登录哔哩哔哩桌面客户端</div>
+            <div style="font-size:12px;color:var(--d-text-3);margin-bottom:10px">点击下方本地账号一键登录，三端即时同步：</div>
+            <div class="d-pop-switch">
+              {% for au in desktop_alt_users %}
+              <button type="button" class="d-pop-switch-btn" data-switch-account="{{ au.username }}">
+                <img src="{{ au.avatar }}" alt="">
+                <span>{{ au.uname }} (LV{{ au.level }})</span>
+              </button>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <a class="d-rail-icon-btn {% if desktop_rail == 'creator' %}active{% endif %}" href="/desktop/creator" title="投稿">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4m0 0l-4 4m4-4l4 4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        </a>
+        <a class="d-rail-icon-btn {% if desktop_rail == 'message' %}active{% endif %}" href="/desktop/message" title="消息">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4.5 7l7.5 5.5L19.5 7"/></svg>
+          {% if desktop_stats.unread_msgs > 0 %}<span class="d-rail-badge">{{ desktop_stats.unread_msgs }}</span>{% endif %}
+        </a>
+        <button type="button" class="d-rail-icon-btn" data-theme-toggle title="切换深色模式" aria-label="深色模式">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+        </button>
+        <a class="d-rail-icon-btn {% if desktop_rail == 'settings' %}active{% endif %}" href="/desktop/settings" title="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Desktop Content Pane -->
+    <div class="d-main">
+      <header class="d-topbar">
+        <a class="d-logo" href="/desktop" aria-label="哔哩哔哩桌面端首页">
+          {{ ic.bili_logo('#ff6699', 68, 30) }}
+        </a>
+
+        {% block top_tabs %}
+        <nav class="d-top-tabs" aria-label="频道">
+          {% for tab in desktop_top_tabs %}
+          <a class="d-top-tab {% if desktop_top_tab == tab.id %}active{% endif %}" href="{{ tab.href }}">{{ tab.label }}</a>
+          {% endfor %}
+        </nav>
+        {% endblock %}
+
+        <div class="d-search-box">
+          <form class="d-search-form" action="/desktop/search" method="get" role="search">
+            <input type="search" name="q" value="{{ query or '' }}" placeholder="搜索你感兴趣的视频" autocomplete="off">
+            <button type="submit" aria-label="搜索">{{ ic.search() }}</button>
+          </form>
+          <div class="d-search-drop">
+            {% if desktop_search_history %}
+            <div id="d-sd-hist-wrap" style="margin-bottom:10px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                <div class="d-sd-title" style="margin:0">搜索历史</div>
+                <button type="button" id="d-clear-search-hist" style="border:0;background:transparent;color:var(--d-text-3);font-size:11px;cursor:pointer">清空</button>
+              </div>
+              <div class="d-sd-chips">
+                {% for kw in desktop_search_history %}
+                <a class="d-sd-chip" href="/desktop/search?q={{ kw | urlencode }}">{{ kw }}</a>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+            <div class="d-sd-title">bilibili 热搜</div>
+            {% for hs in desktop_hot_searches[:8] %}
+            <a class="d-sd-item" href="/desktop/search?q={{ hs.keyword | urlencode }}">
+              <span class="d-sd-rank {% if hs.rank <= 3 %}top{% endif %}">{{ hs.rank }}</span>
+              <span>{{ hs.keyword }}</span>
+              {% if hs.badge %}<span class="d-sd-badge">{{ hs.badge }}</span>{% endif %}
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+      </header>
+
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+  <script src="/static/desktop.js"></script>
+</body>
+</html>

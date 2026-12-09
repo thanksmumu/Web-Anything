@@ -18,9 +18,13 @@ from db import (
     ensure_runtime_db,
     get_conn,
     hash_password,
+    record_sync_event,
     reset_runtime_db,
     verify_password,
 )
+from desktop_surface import desktop_bp
+from mobile_surface import mobile_bp
+from triple_workbench import triple_bp
 
 
 ROOT = Path(__file__).resolve().parent
@@ -1297,9 +1301,38 @@ def api_video_action(bvid: str):
                     "INSERT INTO follows(follower_uid, target_uid, created_at) VALUES (?, ?, ?)", (uid, target_uid, now)
                 )
                 conn.execute("UPDATE users SET follower_count = follower_count + 1 WHERE uid = ?", (target_uid,))
+        elif action == "triple":
+            # Atomic 一键三连 (Like + Coin + Favorite) synced across Web / Desktop / Mobile
+            like_delta = 0 if act["is_liked"] else 1
+            coin_add = 1 if (act["coin_count"] < 2 and user["coins"] >= 1) else 0
+            if coin_add:
+                conn.execute("UPDATE users SET coins = coins - ? WHERE uid = ?", (coin_add, uid))
+            def_f = conn.execute(
+                "SELECT id FROM favorite_folders WHERE uid = ? ORDER BY is_default DESC, id ASC LIMIT 1", (uid,)
+            ).fetchone()
+            fav_delta = 0
+            if def_f and not act["is_favorited"]:
+                conn.execute(
+                    "INSERT OR IGNORE INTO favorite_items(folder_id, uid, bvid, added_at) VALUES (?, ?, ?, ?)",
+                    (int(def_f["id"]), uid, bvid, now),
+                )
+                fav_delta = 1
+            conn.execute(
+                """UPDATE user_video_actions
+                   SET is_liked = 1, coin_count = coin_count + ?, is_favorited = 1, updated_at = ?
+                   WHERE uid = ? AND bvid = ?""",
+                (coin_add, now, uid, bvid),
+            )
+            conn.execute(
+                "UPDATE videos SET likes = likes + ?, coins = coins + ?, favorites = favorites + ? WHERE bvid = ?",
+                (like_delta, coin_add, fav_delta, bvid),
+            )
         else:
             return jsonify({"ok": False, "error": "未知操作"}), 400
 
+        surface = str(data.get("surface") or request.headers.get("X-Bili-Surface") or "web")
+        act_cn = {"like": "点赞", "coin": "投币", "favorite": "收藏", "watch_later": "稍后再看", "share": "分享", "follow": "关注", "triple": "一键三连"}.get(action, action)
+        record_sync_event(conn, surface, action, f"{act_cn}《{v['title'][:14]}》", bvid=bvid, uid=uid)
         conn.commit()
         updated_v = dict(conn.execute("SELECT * FROM videos WHERE bvid = ?", (bvid,)).fetchone())
         updated_act = dict(conn.execute("SELECT * FROM user_video_actions WHERE uid = ? AND bvid = ?", (uid, bvid)).fetchone())
@@ -1373,6 +1406,8 @@ def api_send_danmaku(bvid: str):
             (bvid, time_sec, text, color, user["uid"], user["uname"], now),
         )
         conn.execute("UPDATE videos SET danmaku_count = danmaku_count + 1 WHERE bvid = ?", (bvid,))
+        surface = str(data.get("surface") or request.headers.get("X-Bili-Surface") or "web")
+        record_sync_event(conn, surface, "danmaku", f"发送弹幕「{text[:14]}」", bvid=bvid, uid=user["uid"])
         conn.commit()
         dm_count = int(conn.execute("SELECT danmaku_count FROM videos WHERE bvid = ?", (bvid,)).fetchone()[0])
         return jsonify(
@@ -1416,6 +1451,8 @@ def api_post_comment(bvid: str):
                VALUES (?, ?, ?, ?, ?, ?, 0, ?)""",
             (bvid, parent_id, user["uid"], user["uname"], user["avatar"], content, now),
         )
+        surface = str(data.get("surface") or request.headers.get("X-Bili-Surface") or "web")
+        record_sync_event(conn, surface, "comment", f"发表评论「{content[:14]}」", bvid=bvid, uid=user["uid"])
         conn.commit()
         return jsonify(
             {
@@ -1561,6 +1598,8 @@ def api_post_dynamic():
             "INSERT INTO dynamics(uid, content, bvid, likes, created_at) VALUES (?, ?, NULL, 0, ?)",
             (user["uid"], content, now),
         )
+        surface = str(data.get("surface") or request.headers.get("X-Bili-Surface") or "web")
+        record_sync_event(conn, surface, "dynamic", f"发布动态「{content[:14]}」", uid=user["uid"])
         conn.commit()
         return jsonify(
             {
@@ -1675,6 +1714,8 @@ def api_creator_publish():
             "INSERT INTO dynamics(uid, content, bvid, likes, created_at) VALUES (?, ?, ?, 0, ?)",
             (user["uid"], f"发布了新投稿《{title}》，欢迎三连支持！", bvid, now),
         )
+        surface = str(data.get("surface") or request.headers.get("X-Bili-Surface") or "web")
+        record_sync_event(conn, surface, "publish", f"新投稿《{title[:14]}》", bvid=bvid, uid=user["uid"])
         conn.commit()
         return jsonify({"ok": True, "bvid": bvid, "url": f"/video/{bvid}"})
     finally:
@@ -1710,6 +1751,10 @@ def favicon():
 
 
 ensure_runtime_db()
+
+app.register_blueprint(desktop_bp)
+app.register_blueprint(mobile_bp)
+app.register_blueprint(triple_bp)
 
 
 if __name__ == "__main__":

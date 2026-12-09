@@ -1,0 +1,86 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block top_tabs %}{% endblock %}
+{% block content %}
+<div class="d-selected-wrap">
+  <section class="d-selected-stage" id="d-video-stage"
+           data-bvid="{{ video.bvid }}"
+           data-duration="{{ video.duration }}"
+           data-resume="0"
+           data-frames='{{ frames | tojson }}'
+           data-danmaku='{{ danmaku_rows | tojson }}'>
+    <div class="d-selected-media d-stage-viewport">
+      <img id="d-stage-img" src="{{ frames[0].src if frames else video.cover }}" alt="{{ video.title }}">
+      <div class="d-dm-layer" id="d-dm-layer"></div>
+      <div class="d-selected-scrim"></div>
+
+      <!-- Prev / Next floating arrow switcher (desktop_03_selected.png) -->
+      <div class="d-selected-arrows">
+        <a href="/desktop/selected?i={{ prev_idx }}" title="上一个精选视频" aria-label="上一个">▲</a>
+        <a href="/desktop/selected?i={{ next_idx }}" title="下一个精选视频" aria-label="下一个">▼</a>
+      </div>
+
+      <!-- Bottom overlay: UP + title + right action cluster -->
+      <div class="d-selected-overlay">
+        <div class="d-sel-left">
+          <div class="d-sel-up">
+            <img src="{{ owner.avatar }}" alt="{{ owner.uname }}">
+            <div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <strong style="font-size:15px">{{ owner.uname }}</strong>
+                <button type="button" class="d-follow-btn {% if is_followed %}following{% endif %}" data-d-follow="{{ owner.uid }}" style="height:26px;padding:0 12px;font-size:12px">
+                  {% if is_followed %}已关注{% else %}+ 关注{% endif %}
+                </button>
+              </div>
+              <div style="font-size:12px;color:#d2d6dc;margin-top:2px">
+                <span id="d-up-fans">{{ owner.follower_count | fmt_count }}粉丝</span> · {{ video.views | fmt_count }}播放
+              </div>
+            </div>
+          </div>
+          <h1 class="d-sel-title">{{ video.title }}</h1>
+          <a class="d-sel-tag" href="/desktop/video/{{ video.bvid }}">
+            <span>合集 · {{ video.channel }}区精选 {{ current_idx + 1 }}/{{ total_videos }}</span>
+            <span>进入详情播放 ›</span>
+          </a>
+        </div>
+
+        <div class="d-sel-actions">
+          <button type="button" class="d-sel-act {% if act.is_liked %}active{% endif %}" data-d-action="like" data-bvid="{{ video.bvid }}">
+            {{ ic.thumb_up(26) }}<span data-cnt>{{ video.likes | fmt_count }}</span>
+          </button>
+          <button type="button" class="d-sel-act {% if act.coin_count > 0 %}active{% endif %}" data-d-action="coin" data-bvid="{{ video.bvid }}">
+            {{ ic.bili_coin(26) }}<span data-cnt>{{ video.coins | fmt_count }}</span>
+          </button>
+          <button type="button" class="d-sel-act {% if act.is_favorited %}active{% endif %}" data-d-action="favorite" data-bvid="{{ video.bvid }}">
+            {{ ic.star_solid(26) }}<span data-cnt>{{ video.favorites | fmt_count }}</span>
+          </button>
+          <button type="button" class="d-sel-act" data-d-action="share" data-bvid="{{ video.bvid }}">
+            {{ ic.share_arrow(26) }}<span data-cnt>{{ video.shares | fmt_count }}</span>
+          </button>
+          <a class="d-sel-act" href="/desktop/video/{{ video.bvid }}?tab=comments" title="查看评论">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 3V7a2 2 0 0 1 2-2z"/></svg>
+            <span>{{ comments | length }}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="d-stage-controls">
+      <div class="d-progress-track" id="d-progress-track">
+        <div class="d-progress-fill" id="d-progress-fill"></div>
+      </div>
+      <div class="d-ctrl-row">
+        <button type="button" class="d-ctrl-btn" id="d-play-toggle">⏸</button>
+        <span class="d-time-label" id="d-time-label">00:00 / {{ video.duration | fmt_duration }}</span>
+        <button type="button" class="d-ctrl-btn active" id="d-dm-toggle">弹✓</button>
+        <form class="d-dm-bar" id="d-dm-form">
+          <input type="text" name="text" placeholder="发条弹幕一起聊" autocomplete="off">
+          <button type="submit">发送</button>
+        </form>
+        <button type="button" class="d-ctrl-btn" id="d-speed-btn">1x</button>
+        <span class="d-ctrl-btn" style="cursor:default">自动</span>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

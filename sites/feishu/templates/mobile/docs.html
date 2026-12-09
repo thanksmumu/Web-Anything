@@ -1,0 +1,25 @@
+{% extends "mobile/base.html" %}
+{% import "_icons.html" as ic %}
+{% block page_title %}云文档{% endblock %}
+{% block content %}
+<div style="display:flex;gap:8px;padding:10px 12px 4px">
+  <a class="fs-btn sm {% if active_tab == 'recent' %}primary{% endif %}" href="/m/docs?tab=recent">最近访问</a>
+  <a class="fs-btn sm {% if active_tab == 'starred' %}primary{% endif %}" href="/m/docs?tab=starred">收藏文档</a>
+  <button type="button" class="fs-btn sm" data-open-modal="m-quick-modal" style="margin-left:auto">{{ ic.plus(12) }} 新建</button>
+</div>
+
+<section class="fm-list" style="margin-top:6px">
+  {% for d in docs %}
+  <a class="fm-conv" href="/m/docs/{{ d.id }}">
+    {{ ic.doc_badge(d.doc_type, 36) }}
+    <div class="fm-conv-body">
+      <div class="fm-conv-top">
+        <span class="fm-conv-name" style="font-size:14px">{{ d.title }}</span>
+        {% if d.open_comments > 0 %}<span class="fs-tag orange" style="font-size:10px;display:inline-flex;align-items:center;gap:3px">{{ ic.comment(10) }} {{ d.open_comments }}</span>{% endif %}
+      </div>
+      <div class="fm-conv-prev">{{ d.owner_name }} · {{ d.folder }} · {{ d.updated_at | fmt_mdhm }}</div>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

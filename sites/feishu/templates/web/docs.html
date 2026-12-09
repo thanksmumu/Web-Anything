@@ -1,0 +1,150 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}云文档 - 飞书{% endblock %}
+{% block content %}
+<aside class="docs-side" aria-label="云文档目录">
+  <div style="display:flex;align-items:center;gap:8px;padding:4px 8px 12px;font-weight:700;font-size:15px">
+    {{ ic.feishu_logo(20) }}
+    <span>飞书云文档</span>
+  </div>
+  <a class="docs-nav-item {% if not active_folder %}active{% endif %}" href="/docs">{{ ic.home_ico(15) }} 主页</a>
+  <a class="docs-nav-item {% if active_folder == '我的文档库' %}active{% endif %}" href="/docs?folder=我的文档库">{{ ic.folder(15) }} 我的文档库</a>
+  <a class="docs-nav-item {% if active_folder == '知识库 · 论文发布' %}active{% endif %}" href="/docs?folder=知识库 · 论文发布">{{ ic.wiki(15) }} 知识库</a>
+  <a class="docs-nav-item {% if active_folder == '智能纪要' %}active{% endif %}" href="/docs?folder=智能纪要">{{ ic.mic(15) }} 智能纪要</a>
+
+  <div class="docs-side-sec">置顶文档</div>
+  {% for d in pinned_docs %}
+  <a class="docs-nav-item" href="/docs/{{ d.id }}">
+    {{ ic.doc_badge(d.doc_type, 16) }}
+    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</span>
+  </a>
+  {% endfor %}
+
+  <div class="docs-side-sec">我的文档库</div>
+  {% for d in all_docs_tree %}
+  <a class="docs-nav-item" href="/docs/{{ d.id }}">
+    {{ ic.doc_badge(d.doc_type, 15) }}
+    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</span>
+  </a>
+  {% endfor %}
+</aside>
+
+<section class="docs-main">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+    <h1 style="margin:0;font-size:20px">主页</h1>
+    <div style="position:relative">
+      <button type="button" class="fs-btn primary" id="docs-new-drop-btn">{{ ic.plus(14) }} 新建 ▾</button>
+      <div class="im-pop-menu" id="docs-new-drop-menu" style="top:calc(100% + 6px);bottom:auto;left:auto;right:0;width:210px">
+        <button type="button" class="im-pop-item" data-new-doc-type="doc">{{ ic.doc_badge('doc', 18) }} <span>云文档（Docx）</span></button>
+        <button type="button" class="im-pop-item" data-new-doc-type="sheet">{{ ic.doc_badge('sheet', 18) }} <span>多维表格（Bitable）</span></button>
+        <button type="button" class="im-pop-item" data-new-doc-type="wiki">{{ ic.doc_badge('wiki', 18) }} <span>知识库页面（Wiki）</span></button>
+        <button type="button" class="im-pop-item" data-new-doc-type="minutes">{{ ic.doc_badge('minutes', 18) }} <span>飞书妙记（Minutes）</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 Quick Action Cards (Calibrated to live Feishu Drive step_34_shot_1) -->
+  <div class="docs-action-cards">
+    <button type="button" class="docs-acard" data-new-doc-type="doc">
+      {{ ic.doc_badge('doc', 36) }}
+      <div><div style="font-weight:600;font-size:14px">新建云文档</div><div style="font-size:12px;color:var(--fs-text-3)">斜杠命令与划词批注</div></div>
+    </button>
+    <button type="button" class="docs-acard" data-new-doc-type="sheet">
+      {{ ic.doc_badge('sheet', 36) }}
+      <div><div style="font-weight:600;font-size:14px">新建多维表格</div><div style="font-size:12px;color:var(--fs-text-3)">OKR 台账与结构化视图</div></div>
+    </button>
+    <a class="docs-acard" href="/docs/doc_okrs_q4">
+      {{ ic.doc_badge('wiki', 36) }}
+      <div><div style="font-weight:600;font-size:14px">Q4 OKR 多维总表</div><div style="font-size:12px;color:var(--fs-text-3)">立即体验在线单元格协作</div></div>
+    </a>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <div style="display:flex;gap:18px;font-size:13.5px">
+      <a href="/docs?tab=recent" style="color:{% if active_tab == 'recent' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">最近访问</a>
+      <a href="/docs?tab=mine" style="color:{% if active_tab == 'mine' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">归我所有</a>
+      <a href="/docs?tab=shared" style="color:{% if active_tab == 'shared' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">与我共享</a>
+      <a href="/docs?tab=starred" style="color:{% if active_tab == 'starred' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">收藏</a>
+    </div>
+    <div style="display:flex;gap:4px">
+      <button type="button" class="fs-btn sm primary" id="docs-view-list-btn" title="列表视图">{{ ic.list_ico(14) }}</button>
+      <button type="button" class="fs-btn sm" id="docs-view-grid-btn" title="宫格视图">{{ ic.grid_ico(14) }}</button>
+    </div>
+  </div>
+
+  <table class="docs-table" id="docs-list-view">
+    <thead>
+      <tr>
+        <th style="width:44%">标题</th>
+        <th>位置</th>
+        <th>所有者</th>
+        <th>创建时间</th>
+        <th>最近更新</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in docs %}
+      <tr>
+        <td>
+          <a href="/docs/{{ d.id }}" style="display:inline-flex;align-items:center;gap:9px;font-weight:500">
+            {{ ic.doc_badge(d.doc_type, 20) }}
+            <span>{{ d.title }}</span>
+            {% if d.is_pinned %}<span class="fs-tag">置顶</span>{% endif %}
+            {% if d.open_comments > 0 %}<span class="fs-tag orange" style="display:inline-flex;align-items:center;gap:3px">{{ ic.comment(11) }} {{ d.open_comments }}</span>{% endif %}
+          </a>
+        </td>
+        <td style="color:var(--fs-text-2)">{{ d.folder }}</td>
+        <td>
+          <span style="display:inline-flex;align-items:center;gap:6px">
+            {{ ic.avatar(d.avatar_url, d.avatar_bg, d.avatar_text, 22, 9) }}
+            <span>{{ d.owner_name }}</span>
+          </span>
+        </td>
+        <td style="color:var(--fs-text-3)">{{ d.created_at | fmt_mdhm }}</td>
+        <td style="color:var(--fs-text-3)">{{ d.updated_at | fmt_mdhm }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="docs-grid-cards" id="docs-grid-view" style="display:none">
+    {% for d in docs %}
+    <a class="docs-grid-card" href="/docs/{{ d.id }}">
+      <div style="display:flex;align-items:center;gap:10px">
+        {{ ic.doc_badge(d.doc_type, 28) }}
+        <strong style="font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</strong>
+      </div>
+      <div style="font-size:12px;color:var(--fs-text-3)">{{ d.folder }} · 更新于 {{ d.updated_at | fmt_mdhm }}</div>
+      <div style="display:flex;align-items:center;gap:6px;margin-top:auto">
+        {{ ic.avatar(d.avatar_url, d.avatar_bg, d.avatar_text, 20, 9) }}
+        <span style="font-size:12px;color:var(--fs-text-2)">{{ d.owner_name }}</span>
+        {% if d.open_comments > 0 %}<span class="fs-tag orange" style="margin-left:auto">{{ d.open_comments }} 批注</span>{% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="fs-modal-bg" id="new-doc-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong>新建云文档 / 多维表格</strong>
+      <button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;color:var(--fs-text-3);cursor:pointer">×</button>
+    </div>
+    <form id="new-doc-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="输入标题..." required>
+      <select name="doc_type" id="new-doc-type-sel" class="fs-input">
+        <option value="doc">云文档（Docx）</option>
+        <option value="sheet">多维表格（Bitable）</option>
+        <option value="wiki">知识库页面（Wiki）</option>
+        <option value="minutes">飞书妙记（Minutes）</option>
+      </select>
+      <textarea name="content" rows="4" class="fs-input" style="height:auto;padding:8px" placeholder="正文内容（可选）..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px">
+        <button type="button" class="fs-btn" data-close-modal>取消</button>
+        <button type="submit" class="fs-btn primary">立即创建</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

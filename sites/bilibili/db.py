@@ -194,6 +194,26 @@ CREATE TABLE IF NOT EXISTS search_history (
     keyword TEXT NOT NULL,
     searched_at INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS offline_caches (
+    uid INTEGER NOT NULL,
+    bvid TEXT NOT NULL,
+    quality TEXT NOT NULL DEFAULT '1080P 高清',
+    size_mb INTEGER NOT NULL DEFAULT 64,
+    surface TEXT NOT NULL DEFAULT 'desktop',
+    cached_at INTEGER NOT NULL,
+    PRIMARY KEY (uid, bvid)
+);
+
+CREATE TABLE IF NOT EXISTS sync_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    surface TEXT NOT NULL DEFAULT 'web',
+    action TEXT NOT NULL,
+    detail TEXT NOT NULL DEFAULT '',
+    bvid TEXT DEFAULT NULL,
+    uid INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL
+);
 """
 
 
@@ -488,6 +508,16 @@ def build_seed_db(force: bool = False) -> Path:
             (DEFAULT_ACTIVE_UID, kw, now - 3600 * (idx + 1)),
         )
 
+    # 7. Seed 2 initial offline cached videos for Desktop/Mobile cache shelves
+    if len(videos) >= 4:
+        for idx, v in enumerate(videos[:2]):
+            size_mb = max(28, min(420, int(v.get("duration", 180)) // 3))
+            conn.execute(
+                """INSERT OR IGNORE INTO offline_caches(uid, bvid, quality, size_mb, surface, cached_at)
+                   VALUES (?, ?, '1080P 高清', ?, 'desktop', ?)""",
+                (DEFAULT_ACTIVE_UID, v["bvid"], size_mb, now - 7200 * (idx + 1)),
+            )
+
     conn.commit()
     conn.close()
     os.replace(tmp_db, SEED_DB)
@@ -522,6 +552,27 @@ def get_conn() -> sqlite3.Connection:
     conn = sqlite3.connect(RUNTIME_DB, timeout=10.0)
     conn.row_factory = sqlite3.Row
     return conn
+
+
+def record_sync_event(
+    conn: sqlite3.Connection,
+    surface: str,
+    action: str,
+    detail: str,
+    *,
+    bvid: str | None = None,
+    uid: int = 0,
+) -> int:
+    """Append a cross-surface sync audit event inside an active SQLite transaction."""
+    surf = (surface or "web").strip().lower()
+    if surf not in ("web", "desktop", "mobile", "system"):
+        surf = "web"
+    cur = conn.execute(
+        """INSERT INTO sync_events(surface, action, detail, bvid, uid, created_at)
+           VALUES (?, ?, ?, ?, ?, ?)""",
+        (surf, action, detail[:160], bvid, int(uid or 0), int(time.time())),
+    )
+    return int(cur.lastrowid or 0)
 
 
 if __name__ == "__main__":

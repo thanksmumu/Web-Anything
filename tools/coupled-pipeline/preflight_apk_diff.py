@@ -1,0 +1,789 @@
+#!/usr/bin/env python3
+"""Deterministic Android APK (Screenshot + uiautomator XML) vs Mobile Web Candidate Diff.
+
+Bridges Android native/CRN APK captures into WebAnything's Coupled Pipeline & Synthetic Visual
+Verifier stack so mobile mirrors are audited with the exact same deterministic evidence packet
+as Web-to-Web mirrors:
+- Reuses `preflight_visual_diff.compare_screenshots` (12x12 patch SSIM, Pixel Similarity, 4x4 grid
+  Top-K red-box localization & annotated side-by-side PNGs).
+- Parses Android `uiautomator` XML to extract deduplicated visible text, visible interactive
+  control count, and viewport-normalized element geometry (`media`/`text`/`control`/`container`).
+- Reuses `preflight_visual_diff.compute_text_f1` & `BOILERPLATE_RE` for Text Token F1, missing/extra
+  tokens, control delta / bloat detection, and meta-copy leak scanning.
+- Reuses `webanything.synthetic_visual.compare_geometry` + `GEOMETRY_SCRIPT` to score 24x24 layout
+  geometry, density, columns, spacing, and `source_fidelity` composite gate against Android UI bounds.
+
+Writes schema-compatible `preflight-diff.json` + `preflight-diff-<stem>.png` outside the candidate.
+"""
+
+from __future__ import annotations
+
+import argparse
+import contextlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import threading
+import time
+from typing import Any
+from urllib.parse import urlsplit
+import xml.etree.ElementTree as ET
+
+from PIL import Image
+from werkzeug.serving import make_server
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parents[1]
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+if str(REPO_ROOT / "src") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from preflight_visual_diff import (
+    BOILERPLATE_RE,
+    _is_loopback,
+    _load_flask_app,
+    compare_screenshots,
+    compute_text_f1,
+)
+from webanything.synthetic_visual import GEOMETRY_SCRIPT, compare_geometry, validate_geometry
+from webanything.synthetic_visual_verify import SOURCE_FIDELITY_MINIMUMS, SOURCE_FIDELITY_WEIGHTS
+
+
+BOUNDS_RE = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
+PUA_RE = re.compile(r"[\ue000-\uf8ff\U000f0000-\U0010ffff]+")
+INTERNAL_DESC_RE = re.compile(
+    r"^(?:car_testid_|tab_item_|gs_|pick_|c_car_trace|hotel_inquiery|inquire main|flight way|"
+    r"uc_ctriphome|ctriphome|navigation$|image$|头像$|\d{5,}$)",
+    re.IGNORECASE,
+)
+
+
+def _parse_bounds(raw: str) -> tuple[int, int, int, int] | None:
+    m = BOUNDS_RE.match(raw or "")
+    if not m:
+        return None
+    x0, y0, x1, y1 = map(int, m.groups())
+    if x1 <= x0 or y1 <= y0:
+        return None
+    return x0, y0, x1, y1
+
+
+def _clean_text(raw: str, *, is_desc: bool = False) -> str:
+    txt = PUA_RE.sub("", raw or "").strip()
+    txt = re.sub(r"\s+", " ", txt)
+    if not txt:
+        return ""
+    if is_desc and INTERNAL_DESC_RE.search(txt):
+        return ""
+    return txt
+
+
+def _classify_android_node(el: ET.Element, text: str) -> str:
+    cls = (el.attrib.get("class") or "").lower()
+    clickable = el.attrib.get("clickable") == "true"
+    if any(k in cls for k in ("imageview", "imagebutton", "videoview", "surfaceview")):
+        return "media"
+    if any(k in cls for k in ("edittext", "button", "switch", "checkbox", "radiobutton", "togglebutton", "spinner")):
+        return "control"
+    if "textview" in cls:
+        return "control" if clickable else "text"
+    if clickable:
+        return "control"
+    return "container"
+
+
+def parse_uiautomator_xml(
+    xml_path: Path,
+    *,
+    img_width: int,
+    img_height: int,
+    crop_top_px: int,
+    crop_bottom_px: int,
+) -> dict[str, Any]:
+    """Extract visible text, interactive controls, and synthetic_visual geometry from uiautomator XML."""
+    root = ET.parse(xml_path).getroot()
+    vp_h = max(1, crop_bottom_px - crop_top_px)
+    vp_w = max(1, img_width)
+
+    # First collect all leaf/text node texts so parent containers with duplicate content-desc are skipped.
+    descendant_texts: dict[int, set[str]] = {}
+
+    def _collect_desc(node: ET.Element) -> set[str]:
+        acc: set[str] = set()
+        t = _clean_text(node.attrib.get("text") or "")
+        if t:
+            acc.add(t)
+        for child in node:
+            acc.update(_collect_desc(child))
+        descendant_texts[id(node)] = acc
+        return acc
+
+    _collect_desc(root)
+
+    visible_texts: list[str] = []
+    seen_text_boxes: list[tuple[str, int, int, int, int]] = []
+    clickable_boxes: list[tuple[int, int, int, int]] = []
+    geom_elements: list[dict[str, Any]] = []
+
+    for el in root.iter("node"):
+        if el.attrib.get("package") == "com.android.systemui":
+            continue
+        b = _parse_bounds(el.attrib.get("bounds") or "")
+        if not b:
+            continue
+        x0, y0, x1, y1 = b
+        # Clip to cropped app viewport
+        cy0 = max(crop_top_px, y0)
+        cy1 = min(crop_bottom_px, y1)
+        cx0 = max(0, x0)
+        cx1 = min(vp_w, x1)
+        if cx1 - cx0 < 4 or cy1 - cy0 < 4:
+            continue
+
+        ry0 = cy0 - crop_top_px
+        ry1 = cy1 - crop_top_px
+        rw = cx1 - cx0
+        rh = ry1 - ry0
+
+        raw_text = _clean_text(el.attrib.get("text") or "")
+        raw_desc = _clean_text(el.attrib.get("content-desc") or "", is_desc=True)
+        chosen_text = raw_text
+        if not chosen_text and raw_desc:
+            # Only fall back to content-desc on leaf nodes with no descendant visible text,
+            # and filter out non-visible Android QA/telemetry IDs, generic "image" placeholders,
+            # numeric view tags, and screen-reader-only icon hints that never render visibly.
+            child_texts = descendant_texts.get(id(el), set())
+            is_non_visible_meta = (
+                "_" in raw_desc
+                or raw_desc.isdigit()
+                or raw_desc.lower() in {"image", "icon", "img", "avatar"}
+                or raw_desc in {"头像", "单程列表页"}
+                or raw_desc.startswith(("头部信息:", "第"))
+                or raw_desc.endswith(("图标", "按钮", "箭头"))
+                or any(k in raw_desc for k in ("列表页", "入口区域", "文案", "容器", "模块"))
+            )
+            if not child_texts and not is_non_visible_meta:
+                chosen_text = raw_desc
+
+        if chosen_text:
+            # Deduplicate near-identical text in overlapping spatial cell
+            dup = False
+            for pt, px0, py0, px1, py1 in seen_text_boxes:
+                if pt == chosen_text and abs(px0 - cx0) <= 36 and abs(py0 - ry0) <= 36:
+                    dup = True
+                    break
+            if not dup:
+                seen_text_boxes.append((chosen_text, cx0, ry0, cx1, ry1))
+                visible_texts.append(chosen_text)
+
+        if el.attrib.get("clickable") == "true" and not (rw >= vp_w * 0.96 and rh >= vp_h * 0.85):
+            # Deduplicate nested clickable wrappers sharing nearly the same bounds
+            near = False
+            for bx0, by0, bx1, by1 in clickable_boxes:
+                if abs(bx0 - cx0) <= 18 and abs(by0 - ry0) <= 18 and abs(bx1 - cx1) <= 18 and abs(by1 - ry1) <= 18:
+                    near = True
+                    break
+            if not near:
+                clickable_boxes.append((cx0, ry0, cx1, ry1))
+
+        # Exclude full-screen root wrappers from geometry elements
+        area_frac = (rw * rh) / float(vp_w * vp_h)
+        if area_frac > 0.85:
+            continue
+        category = _classify_android_node(el, chosen_text)
+        # Skip empty non-clickable layout containers to avoid inflating container density
+        if category == "container" and len(list(el)) > 0 and area_frac > 0.45:
+            continue
+        if len(geom_elements) < 350:
+            geom_elements.append(
+                {
+                    "category": category,
+                    "x": round(cx0, 1),
+                    "y": round(ry0, 1),
+                    "width": round(rw, 1),
+                    "height": round(rh, 1),
+                }
+            )
+
+    landmarks: dict[str, dict[str, float]] = {
+        "header": {"x": 0.0, "y": 0.0, "width": float(vp_w), "height": round(vp_h * 0.10, 1)},
+        "main": {"x": 0.0, "y": round(vp_h * 0.10, 1), "width": float(vp_w), "height": round(vp_h * 0.81, 1)},
+    }
+    if any(el["y"] >= vp_h * 0.89 and el["category"] in {"control", "text"} for el in geom_elements):
+        landmarks["nav"] = {
+            "x": 0.0,
+            "y": round(vp_h * 0.90, 1),
+            "width": float(vp_w),
+            "height": round(vp_h * 0.10, 1),
+        }
+
+    geometry = {
+        "viewport": {"width": vp_w, "height": vp_h},
+        "elements": geom_elements,
+        "landmarks": landmarks,
+    }
+    # CRN / React Native --compressed dumps sometimes collapse touchable controls into 2-4 outer frames
+    # despite exposing dozens of visible text nodes; mark control count ungrounded rather than reporting false bloat.
+    reported_controls: int | None = len(clickable_boxes)
+    if len(clickable_boxes) < 6 and len(visible_texts) >= 40:
+        reported_controls = None
+
+    return {
+        "visible_text": "\n".join(visible_texts),
+        "visible_text_items": len(visible_texts),
+        "visible_controls": reported_controls,
+        "geometry": geometry,
+    }
+
+
+def _crop_apk_viewport(
+    apk_png: Path,
+    out_png: Path,
+    *,
+    crop_top_frac: float = 0.045,
+    crop_bottom_frac: float = 0.025,
+) -> tuple[int, int, int, int]:
+    with Image.open(apk_png).convert("RGB") as im:
+        w, h = im.size
+        top = int(round(h * crop_top_frac))
+        bottom = int(round(h * (1.0 - crop_bottom_frac)))
+        cropped = im.crop((0, top, w, bottom))
+        out_png.parent.mkdir(parents=True, exist_ok=True)
+        cropped.save(out_png)
+        return w, h, top, bottom
+
+
+def run_apk_diff_preflight(
+    manifest_path: Path,
+    output_json: Path,
+    *,
+    candidate_root: Path | None = None,
+    base_url: str | None = None,
+    mobile_width: int = 390,
+    mobile_height: int = 844,
+    crop_top_frac: float = 0.045,
+    crop_bottom_frac: float = 0.025,
+) -> dict[str, Any]:
+    from playwright.sync_api import sync_playwright
+
+    t0 = time.perf_counter()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    entries = manifest.get("routes") if isinstance(manifest, dict) else manifest
+    if not isinstance(entries, list) or not entries:
+        raise ValueError("manifest must contain a non-empty 'routes' list")
+
+    output_dir = output_json.resolve().parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+    tmp_dir = output_dir / ".apk_viewport_cache"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+
+    server = None
+    server_thread = None
+    previous = Path.cwd()
+    route_diffs: list[dict[str, Any]] = []
+    repair_candidates: list[dict[str, Any]] = []
+
+    try:
+        if not base_url:
+            if candidate_root is None:
+                raise ValueError("either --base-url or --candidate-root must be provided")
+            os.chdir(candidate_root.resolve())
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                app = _load_flask_app(candidate_root.resolve())
+            server = make_server("127.0.0.1", 0, app, threaded=True)
+            base_url = f"http://127.0.0.1:{server.server_port}"
+            server_thread = threading.Thread(target=server.serve_forever, daemon=True)
+            server_thread.start()
+        base_url = base_url.rstrip("/")
+
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            context = browser.new_context(
+                viewport={"width": mobile_width, "height": mobile_height},
+                device_scale_factor=2,
+                service_workers="block",
+            )
+            page = context.new_page()
+
+            def on_route(route_obj: Any, req: Any) -> None:
+                parsed = urlsplit(req.url)
+                if parsed.scheme in {"data", "blob", "about"} or _is_loopback(parsed.hostname):
+                    route_obj.continue_()
+                else:
+                    route_obj.abort("blockedbyclient")
+
+            page.route("**/*", on_route)
+
+            for idx, item in enumerate(entries, 1):
+                stem = str(item["stem"])
+                route_path = str(item["route"])
+                apk_png = Path(item["apk_png"]).expanduser().resolve()
+                apk_xml = Path(item["apk_xml"]).expanduser().resolve() if item.get("apk_xml") else None
+
+                cropped_apk = tmp_dir / f"{stem}_apk_viewport.png"
+                w, h, top_px, bot_px = _crop_apk_viewport(
+                    apk_png,
+                    cropped_apk,
+                    crop_top_frac=float(item.get("crop_top_frac", crop_top_frac)),
+                    crop_bottom_frac=float(item.get("crop_bottom_frac", crop_bottom_frac)),
+                )
+
+                console_errors: list[str] = []
+                page_errors: list[str] = []
+                page.on("console", lambda m, ce=console_errors: ce.append(m.text) if m.type == "error" else None)
+                page.on("pageerror", lambda e, pe=page_errors: pe.append(str(e)))
+
+                resp = page.goto(base_url + route_path, wait_until="domcontentloaded", timeout=15_000)
+                try:
+                    page.wait_for_load_state("networkidle", timeout=2_500)
+                except Exception:
+                    pass
+                page.wait_for_timeout(200)
+
+                status_code = resp.status if resp else 0
+                cand_png = tmp_dir / f"{stem}_candidate.png"
+                page.screenshot(path=str(cand_png), full_page=False)
+
+                cand_dom = page.evaluate(
+                    r"""() => {
+                      const vh = window.innerHeight;
+                      const vw = window.innerWidth;
+                      // Extract viewport-visible text only (apples-to-apples with viewport-cropped APK uiautomator XML)
+                      const vpTexts = [];
+                      if (document.body) {
+                        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                        let node;
+                        while ((node = walker.nextNode())) {
+                          const s = (node.nodeValue || '').trim();
+                          if (!s) continue;
+                          const el = node.parentElement;
+                          if (!el) continue;
+                          const tag = el.tagName;
+                          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'OPTION') continue;
+                          const cs = getComputedStyle(el);
+                          if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) continue;
+                          const r = el.getBoundingClientRect();
+                          if (r.width <= 0 || r.height <= 0) continue;
+                          if (r.bottom <= 0 || r.top >= vh || r.right <= 0 || r.left >= vw) continue;
+                          vpTexts.push(s);
+                        }
+                      }
+                      const text = vpTexts.join('\n');
+                      const placeholders = [];
+                      for (const el of document.querySelectorAll('input[placeholder],textarea[placeholder],select')) {
+                        const r = el.getBoundingClientRect();
+                        if (r.width <= 0 || r.height <= 0 || r.bottom <= 0 || r.top >= vh) continue;
+                        if (el.tagName === 'SELECT') {
+                          const opt = el.options[el.selectedIndex];
+                          if (opt && opt.textContent.trim()) placeholders.push(opt.textContent.trim());
+                        } else {
+                          const ph = (el.getAttribute('placeholder') || '').trim();
+                          if (ph) placeholders.push(ph);
+                        }
+                      }
+                      const selector = 'a[href],button,input:not([type=hidden]),select,textarea,[role=button]';
+                      let visibleControls = 0;
+                      let inViewportControls = 0;
+                      for (const el of document.querySelectorAll(selector)) {
+                        const r = el.getBoundingClientRect();
+                        if (r.width > 1 && r.height > 1) {
+                          visibleControls += 1;
+                          if (r.bottom > 0 && r.top < vh) inViewportControls += 1;
+                        }
+                      }
+                      const imgs = [...document.querySelectorAll('img')];
+                      const brokenImgs = imgs.filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src);
+                      const upscaledImgs = imgs.filter(i => {
+                        if (!i.complete || i.naturalWidth === 0) return false;
+                        const r = i.getBoundingClientRect();
+                        return (r.width >= 60 || r.height >= 60) && (r.width > i.naturalWidth * 2.2 || r.height > i.naturalHeight * 2.2);
+                      }).map(i => i.src);
+                      const svgs = [...document.querySelectorAll('svg')].filter(s => {
+                        const r = s.getBoundingClientRect();
+                        return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < vh;
+                      });
+                      let primitiveSvgs = 0;
+                      for (const s of svgs) {
+                        const shapes = s.querySelectorAll('path,rect,circle,ellipse,line,polygon,polyline');
+                        const paths = [...s.querySelectorAll('path')];
+                        const hasRichCurve = paths.some(pt => {
+                          const d = pt.getAttribute('d') || '';
+                          return (d.match(/[CcQqSsTtAa]/g) || []).length >= 2 || d.length >= 60;
+                        });
+                        if (shapes.length <= 3 && !hasRichCurve) primitiveSvgs += 1;
+                      }
+                      const fontSizes = new Set();
+                      const fontWeights = new Set();
+                      for (const el of document.querySelectorAll('body *')) {
+                        if (!el.childNodes || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+                        const r = el.getBoundingClientRect();
+                        if (r.width <= 0 || r.height <= 0 || r.bottom <= 0 || r.top >= vh) continue;
+                        const cs = getComputedStyle(el);
+                        fontSizes.add(Math.round(parseFloat(cs.fontSize) || 0));
+                        fontWeights.add(String(cs.fontWeight));
+                      }
+                      const tabLinks = [...document.querySelectorAll('nav.m-tabbar a[href], footer nav a[href]')].map(a => {
+                        try { return new URL(a.getAttribute('href'), location.href).pathname; } catch (_) { return ''; }
+                      }).filter(Boolean);
+                      const svgText = document.querySelectorAll('svg text').length;
+                      const overflowPx = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
+                      return {
+                        text,
+                        placeholders: placeholders.join('\n'),
+                        visible_controls: visibleControls,
+                        in_viewport_controls: inViewportControls,
+                        broken_images: brokenImgs,
+                        upscaled_images: upscaledImgs,
+                        visible_svg_icons: svgs.length,
+                        primitive_svg_icons: primitiveSvgs,
+                        distinct_font_sizes: fontSizes.size,
+                        distinct_font_weights: fontWeights.size,
+                        tabbar_routes: [...new Set(tabLinks)],
+                        svg_text_nodes: svgText,
+                        overflow_px: overflowPx,
+                      };
+                    }"""
+                )
+
+                cand_geom = None
+                try:
+                    cand_geom = validate_geometry(page.evaluate(GEOMETRY_SCRIPT))
+                except Exception:
+                    cand_geom = None
+
+                annotated_png = output_dir / f"preflight-diff-{stem}.png"
+                vis = compare_screenshots(cropped_apk, cand_png, annotated_out=annotated_png)
+
+                xml_parsed = None
+                if apk_xml and apk_xml.is_file():
+                    xml_parsed = parse_uiautomator_xml(
+                        apk_xml,
+                        img_width=w,
+                        img_height=h,
+                        crop_top_px=top_px,
+                        crop_bottom_px=bot_px,
+                    )
+
+                src_text = xml_parsed["visible_text"] if xml_parsed else ""
+                src_controls = xml_parsed["visible_controls"] if xml_parsed else None
+                cand_visible_blob = cand_dom["text"] + "\n" + cand_dom.get("placeholders", "")
+                text_metrics = compute_text_f1(src_text, cand_visible_blob) if src_text else None
+
+                # Geometry comparison (uiautomator bounds vs Playwright DOM bounds)
+                geom_scores = None
+                composite_score = None
+                source_fidelity_gate = None
+                if xml_parsed and cand_geom:
+                    geom_scores = compare_geometry(xml_parsed["geometry"], cand_geom)
+                    full_scores = {"masked_region": vis["pixel_similarity"], **geom_scores}
+                    composite_score = round(
+                        sum(full_scores[k] * SOURCE_FIDELITY_WEIGHTS[k] for k in SOURCE_FIDELITY_WEIGHTS),
+                        4,
+                    )
+                    source_fidelity_gate = {
+                        "masked_region_min": SOURCE_FIDELITY_MINIMUMS["masked_region"],
+                        "composite_min": SOURCE_FIDELITY_MINIMUMS["composite"],
+                        "masked_region_passed": vis["pixel_similarity"] >= SOURCE_FIDELITY_MINIMUMS["masked_region"],
+                        "composite_passed": composite_score >= SOURCE_FIDELITY_MINIMUMS["composite"],
+                        "passed": (
+                            vis["pixel_similarity"] >= SOURCE_FIDELITY_MINIMUMS["masked_region"]
+                            and composite_score >= SOURCE_FIDELITY_MINIMUMS["composite"]
+                        ),
+                    }
+                else:
+                    source_fidelity_gate = {
+                        "masked_region_min": SOURCE_FIDELITY_MINIMUMS["masked_region"],
+                        "composite_min": SOURCE_FIDELITY_MINIMUMS["composite"],
+                        "masked_region_passed": vis["pixel_similarity"] >= SOURCE_FIDELITY_MINIMUMS["masked_region"],
+                        "composite_passed": None,
+                        "passed": False,
+                    }
+
+                src_lower = src_text.lower()
+                scan_blob = cand_dom["text"] + "\n" + cand_dom.get("placeholders", "")
+                raw_leaks = [m.group(0).strip() for m in BOILERPLATE_RE.finditer(scan_blob)]
+                meta_leaks = sorted({t for t in raw_leaks if not (src_lower and t.lower() in src_lower)})
+
+                # Compare viewport-visible controls against APK screen controls (uiautomator only sees viewport)
+                cand_vp_controls = cand_dom["in_viewport_controls"]
+                control_delta = cand_vp_controls - src_controls if src_controls is not None else None
+                control_bloat = bool(
+                    src_controls is not None
+                    and src_controls >= 5
+                    and cand_vp_controls > max(int(src_controls * 1.6) + 10, src_controls + 20)
+                )
+
+                entry = {
+                    "route": route_path,
+                    "stem": stem,
+                    "source_apk_png": str(apk_png),
+                    "source_apk_xml": str(apk_xml) if (apk_xml and apk_xml.is_file()) else None,
+                    "xml_available": bool(xml_parsed),
+                    "http_status": status_code,
+                    "viewport": [mobile_width, mobile_height],
+                    "visual": vis,
+                    "text_f1": text_metrics,
+                    "apk_geometry": geom_scores,
+                    "source_fidelity_composite": composite_score,
+                    "source_fidelity_gate": source_fidelity_gate,
+                    "source_visible_controls": src_controls,
+                    "candidate_visible_controls": cand_vp_controls,
+                    "candidate_total_dom_controls": cand_dom["visible_controls"],
+                    "control_delta": control_delta,
+                    "control_bloat_detected": control_bloat,
+                    "boilerplate_disclaimer_hits": len(raw_leaks),
+                    "meta_copy_leaks": meta_leaks,
+                    "runtime_hygiene": {
+                        "broken_images": cand_dom["broken_images"],
+                        "upscaled_images": cand_dom["upscaled_images"],
+                        "svg_text_nodes": cand_dom["svg_text_nodes"],
+                        "overflow_px": cand_dom["overflow_px"],
+                        "console_errors": console_errors,
+                        "page_errors": page_errors,
+                    },
+                    "craft_signals": {
+                        "visible_svg_icons": cand_dom["visible_svg_icons"],
+                        "primitive_svg_icons": cand_dom["primitive_svg_icons"],
+                        "primitive_svg_ratio": round(
+                            cand_dom["primitive_svg_icons"] / max(1, cand_dom["visible_svg_icons"]), 4
+                        ),
+                        "distinct_font_sizes": cand_dom["distinct_font_sizes"],
+                        "distinct_font_weights": cand_dom["distinct_font_weights"],
+                        "tabbar_routes": cand_dom["tabbar_routes"],
+                    },
+                }
+                route_diffs.append(entry)
+
+                # Emit prioritized repair candidates matching validate_verifier_artifacts.py schema
+                ev_files = [p for p in ["preflight-diff.json", vis["annotated_diff_png"]] if p]
+                if status_code >= 400:
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-route-http",
+                            "gate": "route_coverage",
+                            "severity": "critical",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Mobile route {route_path} returns HTTP 200",
+                            "observed": f"Returned HTTP {status_code}",
+                            "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+                if cand_dom["broken_images"] or cand_dom["overflow_px"] > 0 or cand_dom["svg_text_nodes"] > 0 or console_errors or page_errors:
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-runtime-hygiene",
+                            "gate": "runtime_hygiene",
+                            "severity": "critical",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": "0 broken images, 0 overflow, 0 svg text logos, 0 JS errors",
+                            "observed": json.dumps(entry["runtime_hygiene"], ensure_ascii=False)[:400],
+                            "evidence_paths": ev_files,
+                        }
+                    )
+                if vis["ssim"] < 0.45:
+                    zones = ", ".join(f"{r['zone']}({r['diff_score']:.2f})" for r in vis["top_mismatch_regions"][:3])
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-visual-ssim",
+                            "gate": "visual_fidelity",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"APK visual alignment SSIM >= 0.45 on {route_path}",
+                            "observed": f"SSIM={vis['ssim']:.3f} (PixelSim={vis['pixel_similarity']:.3f}); worst zones: {zones}",
+                            "evidence_paths": ev_files,
+                        }
+                    )
+                if not source_fidelity_gate["masked_region_passed"]:
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-pixel-gate",
+                            "gate": "source_fidelity_pixel_gate",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"WebAnything source_fidelity PixelSim >= {SOURCE_FIDELITY_MINIMUMS['masked_region']:.2f} on {route_path}",
+                            "observed": f"PixelSim={vis['pixel_similarity']:.3f} (composite={composite_score})",
+                            "evidence_paths": ev_files,
+                        }
+                    )
+                if not xml_parsed:
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-xml-evidence-gap",
+                            "gate": "apk_xml_grounding",
+                            "severity": "minor",
+                            "routing_action": "evidence_gap",
+                            "route": route_path,
+                            "expected": f"uiautomator XML dump captured alongside APK screenshot for {route_path}",
+                            "observed": f"Missing uiautomator XML for {stem}; Text F1 and control delta could not be measured",
+                            "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+                elif text_metrics and text_metrics["source_tokens"] >= 20 and text_metrics["f1"] < 0.30:
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-text-f1",
+                            "gate": "content_fidelity",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"APK visible text token F1 >= 0.30 on {route_path}",
+                            "observed": (
+                                f"Text F1={text_metrics['f1']:.3f} (P={text_metrics['precision']:.3f}, "
+                                f"R={text_metrics['recall']:.3f}); top missing: {text_metrics['top_missing_tokens'][:10]}"
+                            ),
+                            "evidence_paths": ev_files,
+                        }
+                    )
+                if meta_leaks:
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-meta-copy",
+                            "gate": "meta_copy_leak",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": "Zero leaked simulation/engineering copy",
+                            "observed": f"Leaked tokens: {meta_leaks[:8]}",
+                            "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+                if control_bloat:
+                    repair_candidates.append(
+                        {
+                            "id": f"APK-{idx:02d}-control-bloat",
+                            "gate": "hallucinated_ui",
+                            "severity": "major",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Viewport interactive controls stay aligned with APK on {route_path}",
+                            "observed": (
+                                f"Viewport controls={cand_vp_controls} vs APK={src_controls} "
+                                f"(delta={control_delta:+d})"
+                            ),
+                            "evidence_paths": ev_files,
+                        }
+                    )
+
+            context.close()
+            browser.close()
+
+        # Mandatory Primary-Nav Coverage audit (prevents silently skipping main bottom-bar tabs like /m/trips)
+        discovered_tabs: list[str] = []
+        for r in route_diffs:
+            for p_item in (r.get("craft_signals") or {}).get("tabbar_routes") or []:
+                if p_item not in discovered_tabs:
+                    discovered_tabs.append(p_item)
+        covered_paths = {urlsplit(r["route"]).path.rstrip("/") or "/" for r in route_diffs}
+        missing_primary_tabs = [
+            t for t in discovered_tabs if (t.rstrip("/") or "/") not in covered_paths
+        ]
+        primary_nav_coverage = {
+            "discovered_primary_tabs": discovered_tabs,
+            "covered_primary_tabs": [t for t in discovered_tabs if t not in missing_primary_tabs],
+            "missing_primary_tabs": missing_primary_tabs,
+            "coverage_ratio": round(
+                (len(discovered_tabs) - len(missing_primary_tabs)) / max(1, len(discovered_tabs)), 4
+            ) if discovered_tabs else 1.0,
+            "status": "warning" if missing_primary_tabs else "passed",
+        }
+        if missing_primary_tabs:
+            repair_candidates.append(
+                {
+                    "id": "APK-NAV-COVERAGE",
+                    "gate": "primary_nav_coverage",
+                    "severity": "major",
+                    "routing_action": "evidence_gap",
+                    "route": missing_primary_tabs[0],
+                    "expected": "100% of candidate primary bottom-bar tabs are included in APK visual verification",
+                    "observed": f"Unverified primary navigation tabs omitted from manifest: {missing_primary_tabs}",
+                    "evidence_paths": ["preflight-diff.json"],
+                }
+            )
+
+        mean_ssim = round(sum(r["visual"]["ssim"] for r in route_diffs) / max(1, len(route_diffs)), 4)
+        mean_pixel = round(sum(r["visual"]["pixel_similarity"] for r in route_diffs) / max(1, len(route_diffs)), 4)
+        mean_active_pixel = round(
+            sum(r["visual"]["active_pixel_similarity"] for r in route_diffs) / max(1, len(route_diffs)), 4
+        )
+        mean_active_palette = round(
+            sum(r["visual"]["active_palette_cosine"] for r in route_diffs) / max(1, len(route_diffs)), 4
+        )
+        mean_edge_f1 = round(
+            sum(r["visual"]["dilated_edge_f1"] for r in route_diffs) / max(1, len(route_diffs)), 4
+        )
+        mean_coarse_layout = round(
+            sum(r["visual"]["coarse_layout_corr"] for r in route_diffs) / max(1, len(route_diffs)), 4
+        )
+        f1_vals = [r["text_f1"]["f1"] for r in route_diffs if r["text_f1"]]
+        mean_f1 = round(sum(f1_vals) / len(f1_vals), 4) if f1_vals else None
+        comp_vals = [r["source_fidelity_composite"] for r in route_diffs if r["source_fidelity_composite"] is not None]
+        mean_comp = round(sum(comp_vals) / len(comp_vals), 4) if comp_vals else None
+
+        report = {
+            "schema_version": 2,
+            "mode": "apk_uiautomator_vs_mobile_web",
+            "status": "warning" if repair_candidates else "passed",
+            "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
+            "routes_compared": len(route_diffs),
+            "xml_grounded_routes": sum(1 for r in route_diffs if r["xml_available"]),
+            "primary_nav_coverage": primary_nav_coverage,
+            "mean_ssim": mean_ssim,
+            "mean_pixel_similarity": mean_pixel,
+            "mean_active_pixel_similarity": mean_active_pixel,
+            "mean_active_palette_cosine": mean_active_palette,
+            "mean_dilated_edge_f1": mean_edge_f1,
+            "mean_coarse_layout_corr": mean_coarse_layout,
+            "mean_text_f1": mean_f1,
+            "mean_source_fidelity_composite": mean_comp,
+            "routes": route_diffs,
+            "repair_candidates": repair_candidates,
+        }
+        output_json.parent.mkdir(parents=True, exist_ok=True)
+        output_json.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return report
+    finally:
+        if server is not None:
+            server.shutdown()
+            server.server_close()
+        if server_thread is not None:
+            server_thread.join(timeout=2)
+        os.chdir(previous)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run WebAnything visual+XML diff preflight for Android APK vs /m")
+    parser.add_argument("manifest", type=Path, help="JSON manifest mapping routes to apk_png and optional apk_xml")
+    parser.add_argument("output_json", type=Path, help="Output preflight-diff.json path")
+    parser.add_argument("--candidate-root", type=Path, default=None)
+    parser.add_argument("--base-url", type=str, default=None)
+    parser.add_argument("--width", type=int, default=390)
+    parser.add_argument("--height", type=int, default=844)
+    args = parser.parse_args()
+
+    report = run_apk_diff_preflight(
+        args.manifest.resolve(),
+        args.output_json.resolve(),
+        candidate_root=args.candidate_root.resolve() if args.candidate_root else None,
+        base_url=args.base_url,
+        mobile_width=args.width,
+        mobile_height=args.height,
+    )
+    print(
+        f"APK_PREFLIGHT_DONE routes={report['routes_compared']} xml={report['xml_grounded_routes']} "
+        f"mean_ssim={report['mean_ssim']} mean_pixel={report['mean_pixel_similarity']} "
+        f"mean_f1={report['mean_text_f1']} mean_comp={report['mean_source_fidelity_composite']} "
+        f"repair_candidates={len(report['repair_candidates'])}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

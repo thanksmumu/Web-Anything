@@ -2027,3 +2027,19 @@ body.creator-page-body { background: #fafafa; }
   .login-modal { grid-template-columns: 1fr; width: 440px; }
   .login-qr-col { display: none; }
 }
+
+
+/* Cross-Surface Playback Progress Handoff Pill */
+.bili-handoff-pill {
+  position: absolute; left: 16px; bottom: 56px; z-index: 30;
+  display: none; align-items: center; gap: 10px;
+  padding: 7px 14px; border-radius: 99px;
+  background: rgba(24, 25, 28, 0.92); color: #fff; font-size: 12.5px;
+  border: 1px solid rgba(255, 102, 153, 0.55); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.bili-handoff-pill.open { display: inline-flex; }
+.bili-ho-btn {
+  border: 0; border-radius: 99px; padding: 3px 10px;
+  background: #ff6699; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.bili-ho-x { border: 0; background: transparent; color: #9499a0; font-size: 15px; cursor: pointer; }

@@ -1,0 +1,39 @@
+{% extends "desktop/base.html" %}
+{% import "_icons.html" as ic %}
+{% block top_tabs %}
+<nav class="d-top-tabs">
+  <a class="d-top-tab {% if sort == 'default' %}active{% endif %}" href="/desktop/search?q={{ query | urlencode }}&sort=default">综合排序</a>
+  <a class="d-top-tab {% if sort == 'views' %}active{% endif %}" href="/desktop/search?q={{ query | urlencode }}&sort=views">最多播放</a>
+  <a class="d-top-tab {% if sort == 'pubdate' %}active{% endif %}" href="/desktop/search?q={{ query | urlencode }}&sort=pubdate">最新发布</a>
+  <a class="d-top-tab {% if sort == 'danmaku' %}active{% endif %}" href="/desktop/search?q={{ query | urlencode }}&sort=danmaku">最多弹幕</a>
+</nav>
+{% endblock %}
+{% block content %}
+<main class="d-grid-wrap">
+  {% if query %}
+  <div style="margin-bottom:14px;font-size:13px;color:var(--d-text-2)">
+    共找到 <strong>{{ videos | length }}</strong> 条与「<span style="color:var(--d-pink)">{{ query }}</span>」相关的结果
+  </div>
+  {% endif %}
+  <section class="d-grid">
+    {% for v in videos %}
+    <article class="d-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+      <a class="d-thumb" href="/desktop/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <div class="d-thumb-overlay">
+          <span class="d-thumb-stat">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+          <span class="d-thumb-stat">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+          <span class="d-thumb-dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <a class="d-card-title" href="/desktop/video/{{ v.bvid }}">{{ v.title }}</a>
+      <div class="d-card-meta">
+        <span class="d-up-tag">UP</span><span>{{ v.owner_name }}</span><span>· {{ v.pubdate | fmt_date }}</span>
+      </div>
+    </article>
+    {% else %}
+    <div class="d-panel">未找到匹配的视频，换个关键词试试。</div>
+    {% endfor %}
+  </section>
+</main>
+{% endblock %}

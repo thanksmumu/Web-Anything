@@ -1,0 +1,52 @@
+{% extends "mobile/base.html" %}
+{% set show_top_tabs = True %}
+{% block content %}
+<!-- Top Shortcut Circles (calibrated to apk_05_trending.png) -->
+<section class="m-pop-shortcuts">
+  <a class="m-pop-sc" href="/m/popular?sub=rank">
+    <span class="m-pop-circle" style="background:#ff6699">榜</span>
+    <span>排行榜</span>
+  </a>
+  <a class="m-pop-sc" href="/m/popular?sub=weekly">
+    <span class="m-pop-circle" style="background:#f5c736">周</span>
+    <span class="m-pop-new">已更新</span>
+    <span>每周必看</span>
+  </a>
+  <a class="m-pop-sc" href="/m/popular?sub=must">
+    <span class="m-pop-circle" style="background:#f08a24">必</span>
+    <span>入站必刷</span>
+  </a>
+  <a class="m-pop-sc" href="/m/mine?tab=caches">
+    <span class="m-pop-circle" style="background:#00aeec">存</span>
+    <span>离线缓存</span>
+  </a>
+</section>
+
+<!-- 1-Column Horizontal Trending Feed -->
+<section class="m-hlist">
+  {% for v in videos %}
+  <a class="m-hcard" href="/m/video/{{ v.bvid }}">
+    <div class="m-hthumb">
+      <img src="{{ v.cover }}" alt="{{ v.title }}">
+      <span class="m-hthumb-dur">{{ v.duration | fmt_duration }}</span>
+    </div>
+    <div class="m-hinfo">
+      <div class="m-htitle">{{ v.title }}</div>
+      <div class="m-hmeta">
+        <div>
+          {% if v.likes >= 55000 %}
+          <span class="m-tag-orange">{{ (v.likes // 10000) }}万点赞</span>
+          {% elif v.views >= 1000000 %}
+          <span class="m-tag-orange">百万播放</span>
+          {% else %}
+          <span class="m-tag-orange">很多人分享</span>
+          {% endif %}
+        </div>
+        <div><span class="m-up-badge">UP</span> {{ v.owner_name }}</div>
+        <div>▶ {{ v.views | fmt_count }}观看 · {{ v.pubdate | fmt_date }}</div>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -215,9 +215,11 @@ The controller has already run deterministic local preflight checks and written:
    dynamic external requests, broken <img> naturalWidth===0, desktop/responsive overflow,
    visual_hygiene [severe upscaled blurry hero/player images, synthetic <svg><text> header logos,
    emoji icon controls, raw native <select> inside media players], interaction_and_layout_audit
-   [dead conversion CTAs, href-less / self-loop dead-link storms, 0px collapsed card media,
-   overlapping hero/placeholder text, and stale .js/.css Cache-Control headers], and live stateful
-   write -> reload persistence -> USE -> /_reset probing), and
+   [dead conversion CTAs, engine_closure (dead/zombie filter chips & category tabs, duplicate
+   hardcoded sibling card hrefs, and mobile /m/* links escaping to PC routes), href-less /
+   self-loop dead-link storms, 0px collapsed card media, overlapping hero/placeholder text, and
+   stale .js/.css Cache-Control headers], and live stateful write -> reload persistence -> USE ->
+   /_reset probing), and
 3. when frozen source captures exist under evidence/, preflight-diff.json + annotated side-by-side
    preflight-diff-*.png images (global SSIM, Top-K mismatch red bounding boxes, Text F1 missing
    tokens, visible control count delta, subpage_coverage [uncaptured candidate nav route families
@@ -300,6 +302,12 @@ Write these artifacts under ${args.output}:
   Use routing_action="evidence_gap" whenever source DOM/layout/assets for that route or state are
   absent from workspace/evidence/ so the Builder performs targeted source recapture first; use
   routing_action="local_repair" when sufficient source evidence already exists locally.
+- craft-rubric.json (schema_version 1): independent per-route visual craft assessment with
+  { "schema_version": 1, "judge_role": "independent_blind_vlm_craft_judge", "site_id": "${args.siteId}",
+    "routes": [{ "stem", "route", "scores": { "icon_and_asset_craft", "typography_and_density",
+    "chrome_and_native_feel", "layout_and_ia_match", "content_authenticity" } (1.0-5.0 each),
+    "observed_flaws": ["concrete flaw + zone/component"], "human_distinguishable_in_seconds": <number> }] }.
+  Every route with mean < 4.8 MUST cite >=1 concrete visual flaw; never inflate scores above deterministic evidence.
 - verifier-notes.md with a concise evidence-backed summary.
 
 Execute the task replay and route checks before visual comparison; batch checks over the same
@@ -382,6 +390,17 @@ async function main() {
       });
     } catch {
       // Best-effort post-validation; verifier-result.json remains authoritative if missing.
+    }
+    try {
+      await promisify(execFile)(preflightPython, [
+        "-B",
+        fileURLToPath(new URL("./quality_scorecard.py", import.meta.url)),
+        args.output,
+      ], {
+        timeout: 30_000, maxBuffer: 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+      });
+    } catch {
+      // Best-effort 5-dimension quality scorecard emission.
     }
   };
   try {

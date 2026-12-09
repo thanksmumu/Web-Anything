@@ -1,0 +1,47 @@
+{% extends "desktop/base.html" %}
+{% block top_tabs %}
+<nav class="d-top-tabs">
+  <a class="d-top-tab active" href="/desktop/creator">桌面端快捷投稿</a>
+</nav>
+{% endblock %}
+{% block content %}
+<main class="d-grid-wrap">
+  <div class="d-panel">
+    <h2 style="margin:0 0 16px;font-size:17px">发布视频稿件（发布后 Web / 桌面 / 手机三端首页立即可见）</h2>
+    <form id="d-publish-form" style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">视频标题</label>
+        <input type="text" name="title" required placeholder="输入稿件标题..." style="width:100%;height:38px;border-radius:8px;border:1px solid var(--d-border);background:var(--d-surface-2);color:var(--d-text-1);padding:0 12px">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">分区</label>
+          <select name="channel" style="width:100%;height:38px;border-radius:8px;border:1px solid var(--d-border);background:var(--d-surface-2);color:var(--d-text-1);padding:0 10px">
+            <option value="科技">科技</option>
+            <option value="游戏">游戏</option>
+            <option value="知识">知识</option>
+            <option value="生活">生活</option>
+            <option value="动画">动画</option>
+            <option value="音乐">音乐</option>
+          </select>
+        </div>
+        <div>
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">选择封面</label>
+          <select name="cover" style="width:100%;height:38px;border-radius:8px;border:1px solid var(--d-border);background:var(--d-surface-2);color:var(--d-text-1);padding:0 10px">
+            {% for sc in sample_covers %}
+            <option value="{{ sc.cover }}">{{ sc.title[:22] }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+      <div>
+        <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">简介</label>
+        <textarea name="description" rows="3" placeholder="介绍一下你的视频..." style="width:100%;border-radius:8px;border:1px solid var(--d-border);background:var(--d-surface-2);color:var(--d-text-1);padding:10px 12px"></textarea>
+      </div>
+      <div>
+        <button type="submit" class="d-btn-pink">立即投稿并同步三端</button>
+      </div>
+    </form>
+  </div>
+</main>
+{% endblock %}
