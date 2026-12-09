@@ -810,11 +810,8 @@ def select_in_page_probe_candidates(
 
         bbox = act.get("bbox") or act.get("rect") or {}
         region = _infer_web_region(bbox, viewport_w=vw, viewport_h=vh)
-        bx = float(bbox.get("x") or 0.0)
-        bw = float(bbox.get("width") or 0.0)
         is_chrome = (
             region in ("top_bar", "bottom_tab")
-            or (vw > 0 and bx < vw * 0.16 and bw < vw * 0.22)
             or any(k in label for k in ("导航栏", "打开菜单", "回到顶部", "返回顶部", "无障碍", "联系客服", "活动横幅"))
         )
 
@@ -968,6 +965,12 @@ def audit_web_coverage(
     ]
 
     in_page_states_total = sum(len(t.get("in_page_states") or []) for t in templates)
+    in_page_screenshots_total = sum(
+        1
+        for t in templates
+        for st in (t.get("in_page_states") or [])
+        if isinstance(st, dict) and st.get("screenshot")
+    )
     conv = dict(convergence_meta or {})
     stop_reason = str(conv.get("stop_reason") or "offline_export")
     remaining_frontier = int(conv.get("remaining_frontier_count") or 0)
@@ -983,6 +986,7 @@ def audit_web_coverage(
         "templates_total": len(templates),
         "edges_total": len(edges),
         "in_page_states_total": in_page_states_total,
+        "in_page_screenshots_total": in_page_screenshots_total,
         "js_discovered_routes_total": js_discovered_routes,
         "stop_reason": stop_reason,
         "remaining_frontier_count": remaining_frontier,
@@ -1113,7 +1117,24 @@ def export_evidence_dir_to_dsw_graph(
         tab_part = _tab_partition_for_route(local_route, sub.get("subdomain_label") or "")
         archetype, rec_depth_tier = classify_page_archetype(snap, auth_wall=auth_wall)
         seo_noise = detect_seo_directory_noise(snap.get("actions") or [])
-        in_page_states = list(snap.get("in_page_states") or [])
+        raw_in_page_states = list(snap.get("in_page_states") or [])
+        in_page_states: list[dict[str, Any]] = []
+        for raw_st in raw_in_page_states:
+            if not isinstance(raw_st, dict):
+                continue
+            st_copy = dict(raw_st)
+            st_id = str(st_copy.get("state_id") or "").strip()
+            src_st_png = routes_dir / f"{st_id}.in-page.png" if st_id else None
+            if (src_st_png is None or not src_st_png.is_file()) and st_copy.get("screenshot_path"):
+                cand_png = Path(str(st_copy["screenshot_path"]))
+                if cand_png.is_file():
+                    src_st_png = cand_png
+            if src_st_png is not None and src_st_png.is_file() and st_id:
+                dst_st_png = screenshots_out / f"{st_id}.png"
+                if not dst_st_png.exists() or dst_st_png.stat().st_mtime < src_st_png.stat().st_mtime:
+                    shutil.copy2(src_st_png, dst_st_png)
+                st_copy["screenshot"] = f"screenshots/{st_id}.png"
+            in_page_states.append(st_copy)
         tpl = {
             "template_id": tpl_id,
             "structure_hash": struct_hash,
@@ -1155,9 +1176,10 @@ def export_evidence_dir_to_dsw_graph(
                     "action_type": "tap",
                     "result_type": "in_page_update",
                     "safety_tag": None,
-                    "transition_frames": [],
+                    "transition_frames": [st["screenshot"]] if st.get("screenshot") else [],
                     "edge_kind": "in_page_state",
                     "after_structure_hash": st.get("structure_hash") or "",
+                    "after_screenshot": st.get("screenshot") or "",
                 }
             )
 
@@ -1264,8 +1286,15 @@ def export_evidence_dir_to_dsw_graph(
         convergence_meta=convergence_meta,
     )
     graph["stats"]["in_page_states_total"] = coverage["in_page_states_total"]
+    graph["stats"]["in_page_screenshots_total"] = coverage["in_page_screenshots_total"]
     graph["stats"]["stop_reason"] = coverage["stop_reason"]
     graph["stats"]["is_exploration_complete"] = coverage["is_exploration_complete"]
+
+    pool_dir = evidence_dir / "authorized-browser-export" / "assets" / "_shared_pool"
+    if pool_dir.is_dir():
+        pool_files = [p for p in pool_dir.iterdir() if p.is_file() and not p.name.startswith(".")]
+        graph["stats"]["asset_pool_unique_files"] = len(pool_files)
+        graph["stats"]["asset_pool_total_bytes"] = sum(p.stat().st_size for p in pool_files)
 
     _atomic_write_json(out_dir / "static_prior.json", static_prior)
     _atomic_write_json(out_dir / "graph.json", graph)
@@ -1498,20 +1527,32 @@ class WebGraphExplorer:
                     sig = ("in_page_update", after_hash, after_text_sig)
                     if sig not in seen_state_sigs:
                         seen_state_sigs.add(sig)
-                        in_page_states.append(
-                            {
-                                "state_id": f"{route_id}_probe_{idx + 1}",
-                                "trigger_label": cand["label"],
-                                "trigger_selector": cand["selector"],
-                                "region": cand["region"],
-                                "transition_kind": "in_page_update",
-                                "target_url": landed_url,
-                                "target_local_route": canonical_local_route(landed_url, seed_url=self.cfg.seed_url),
-                                "structure_hash": after_hash,
-                                "action_count": len(after_snap.get("actions") or []),
-                                "new_labels_sample": new_labels[:6],
-                            }
-                        )
+                        state_id = f"{route_id[:44]}_p{idx + 1}"
+                        shot_meta: dict[str, Any] | None = None
+                        if not cand.get("is_chrome"):
+                            try:
+                                shot_meta = worker.capture_in_page_screenshot(
+                                    session_id,
+                                    state_id=state_id,
+                                )
+                            except Exception:
+                                shot_meta = None
+                        state_entry: dict[str, Any] = {
+                            "state_id": state_id,
+                            "trigger_label": cand["label"],
+                            "trigger_selector": cand["selector"],
+                            "region": cand["region"],
+                            "transition_kind": "in_page_update",
+                            "target_url": landed_url,
+                            "target_local_route": canonical_local_route(landed_url, seed_url=self.cfg.seed_url),
+                            "structure_hash": after_hash,
+                            "action_count": len(after_snap.get("actions") or []),
+                            "new_labels_sample": new_labels[:6],
+                        }
+                        if shot_meta is not None:
+                            state_entry["screenshot_path"] = shot_meta["path"]
+                            state_entry["screenshot_bytes"] = shot_meta["bytes"]
+                        in_page_states.append(state_entry)
                     # Harvest any links revealed inside the opened tab/modal/drawer
                     for lk in _candidate_internal_links(
                         after_snap,

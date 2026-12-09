@@ -407,10 +407,15 @@ def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) 
     app = Flask(__name__)
     state = {"logout_clicked": False}
 
+    @app.get("/static/shared.css")
+    def shared_css():
+        from flask import Response
+        return Response("body{font-family:sans-serif;background:#fff;color:#111}", mimetype="text/css")
+
     @app.get("/")
     def index():
         return render_template_string(
-            """<!doctype html><html><head><title>PreLogin Demo</title></head><body>
+            """<!doctype html><html><head><title>PreLogin Demo</title><link rel="stylesheet" href="/static/shared.css"></head><body>
             <header style="height:60px;display:flex;gap:16px">
               <a href="/">首页</a>
               <a href="/guides">攻略广场</a>
@@ -437,7 +442,7 @@ def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) 
             for city in ("beijing", "shanghai", "chengdu", "hangzhou", "xian", "xiamen")
         )
         return render_template_string(
-            f"""<!doctype html><html><head><title>攻略广场</title></head><body>
+            f"""<!doctype html><html><head><title>攻略广场</title><link rel="stylesheet" href="/static/shared.css"></head><body>
             <header style="height:60px"><a href="/">首页</a></header>
             <main style="margin-top:160px">{cards}{slug_cards}</main></body></html>"""
         )
@@ -566,10 +571,26 @@ def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) 
         assert conv["stop_reason"] == "frontier_exhausted"
         assert cov["is_exploration_complete"] is True
         assert cov["uncaptured_nav_families_count"] == 0
-        # 3. In-page L1 -> L2 probing discovered both DOM tab switch + JS navigation + hidden /events route
+        # 3. In-page L1 -> L2 probing discovered both DOM tab switch (+ screenshot!) + JS navigation + hidden /events route
         assert cov["in_page_states_total"] >= 1
+        assert cov["in_page_screenshots_total"] >= 1
         assert cov["js_discovered_routes_total"] >= 1
         graph = json.loads((ev_dir / "web_graph" / "graph.json").read_text(encoding="utf-8"))
+        assert graph["stats"]["in_page_screenshots_total"] >= 1
+        in_page_shots = [
+            st["screenshot"]
+            for t in graph["templates"]
+            for st in (t.get("in_page_states") or [])
+            if st.get("screenshot")
+        ]
+        assert len(in_page_shots) >= 1
+        assert all((ev_dir / "web_graph" / rel).is_file() for rel in in_page_shots)
+        # 3b. Cross-route shared asset deduplication stored /static/shared.css ONCE in _shared_pool
+        pool_dir = ev_dir / "authorized-browser-export" / "assets" / "_shared_pool"
+        assert pool_dir.is_dir()
+        pool_files = [p for p in pool_dir.iterdir() if p.is_file() and not p.name.startswith(".")]
+        assert len(pool_files) == 1
+        assert graph["stats"]["asset_pool_unique_files"] == 1
         captured_routes = {t["activity"] for t in graph["templates"]}
         assert "/vip" in captured_routes
         assert "/events" in captured_routes

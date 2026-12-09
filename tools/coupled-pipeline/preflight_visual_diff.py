@@ -528,6 +528,19 @@ def _audit_asset_utilization(candidate_root: Path, captures: list[dict[str, Any]
                 if p.is_file() and p.suffix.lower() in visual_exts and p.stat().st_size > 0:
                     h = hashlib.sha256(p.read_bytes()).hexdigest()
                     captured_files.setdefault(h, p)
+        ajson = cap.get("assets_json")
+        if ajson and ajson.is_file():
+            try:
+                adoc = json.loads(ajson.read_text(encoding="utf-8"))
+                for item in adoc.get("assets") or []:
+                    if not isinstance(item, dict):
+                        continue
+                    p = Path(str(item.get("path") or ""))
+                    if p.is_file() and p.suffix.lower() in visual_exts and p.stat().st_size > 0:
+                        h = str(item.get("sha256") or "") or hashlib.sha256(p.read_bytes()).hexdigest()
+                        captured_files.setdefault(h, p)
+            except Exception:
+                pass
 
     inline_svg_audit = _audit_inline_svgs(candidate_root, captures)
     total = len(captured_files)

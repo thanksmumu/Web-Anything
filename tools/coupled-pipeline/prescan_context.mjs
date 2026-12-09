@@ -20,7 +20,7 @@ export function loadPrescanContext(evidenceRoot) {
     const templates = Array.isArray(graph.templates) ? graph.templates : [];
     const convLine =
       coverage && coverage.stop_reason
-        ? `- Exploration convergence: stop_reason=${coverage.stop_reason}, complete=${Boolean(coverage.is_exploration_complete)}, in_page_states=${coverage.in_page_states_total ?? 0}, js_routes=${coverage.js_discovered_routes_total ?? 0}, remaining_frontier=${coverage.remaining_frontier_count ?? 0}.`
+        ? `- Exploration convergence: stop_reason=${coverage.stop_reason}, complete=${Boolean(coverage.is_exploration_complete)}, in_page_states=${coverage.in_page_states_total ?? 0} (screenshots=${coverage.in_page_screenshots_total ?? 0}), js_routes=${coverage.js_discovered_routes_total ?? 0}, remaining_frontier=${coverage.remaining_frontier_count ?? 0}.`
         : null;
     const lines = [
       "Pre-scanned 0-LLM Web Site Map & Risk Gates (DSW-Hybrid Full-Mode Accelerator):",
@@ -32,7 +32,15 @@ export function loadPrescanContext(evidenceRoot) {
       const authNote = tpl.auth_redirect_detected ? " [AUTH_GATED]" : "";
       const arch = tpl.page_archetype ? ` [${tpl.page_archetype}->${tpl.recommended_depth_tier || "interactive_read"}]` : "";
       const seoNote = tpl.seo_noise && tpl.seo_noise.seo_noise_detected ? " [SEO_NOISE_PRUNE]" : "";
-      const statesNote = Array.isArray(tpl.in_page_states) && tpl.in_page_states.length > 0 ? `, in_page_states=${tpl.in_page_states.length}` : "";
+      const inPageList = Array.isArray(tpl.in_page_states) ? tpl.in_page_states : [];
+      const inPageShots = inPageList
+        .filter((s) => s && s.screenshot)
+        .slice(0, 2)
+        .map((s) => `${s.trigger_label || s.state_id}->${s.screenshot}`);
+      const statesNote =
+        inPageList.length > 0
+          ? `, in_page_states=${inPageList.length}${inPageShots.length > 0 ? ` [${inPageShots.join("; ")}]` : ""}`
+          : "";
       lines.push(
         `  * ${tpl.template_id} ${tpl.activity || "/"} (${tpl.title_hint || ""}${authNote})${arch}${seoNote} — svgs=${tpl.inline_svg_count ?? 0}${statesNote}, screenshot=${tpl.sample_screenshot || "none"}`,
       );

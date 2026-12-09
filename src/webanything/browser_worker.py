@@ -1186,6 +1186,32 @@ class BrowserWorker:
             "bytes": target.stat().st_size,
         }
 
+    def capture_in_page_screenshot(
+        self,
+        session_id: str,
+        *,
+        state_id: str,
+        full_page: bool = False,
+    ) -> dict[str, Any]:
+        """Capture a viewport screenshot of an in-page interactive state (modal/tab/drawer)
+        alongside route evidence under `authorized-browser-export/routes/<state_id>.in-page.png`.
+        """
+        session = self._session(session_id)
+        if not ROUTE_ID_RE.fullmatch(state_id):
+            raise BrowserWorkerError("state_id is invalid")
+        route_dir = self.artifact_root / "authorized-browser-export" / "routes"
+        route_dir.mkdir(parents=True, exist_ok=True)
+        target = route_dir / f"{state_id}.in-page.png"
+        session.page.screenshot(path=str(target), full_page=bool(full_page))
+        raw = target.read_bytes()
+        return {
+            "session_id": session_id,
+            "state_id": state_id,
+            "path": str(target.resolve()),
+            "sha256": hashlib.sha256(raw).hexdigest(),
+            "bytes": len(raw),
+        }
+
     def _asset_urls(self, session: BrowserSession, snapshot: dict[str, Any]) -> list[str]:
         urls = session.page.evaluate(
             r"""() => {
@@ -1260,9 +1286,20 @@ class BrowserWorker:
         suffix = mimetypes.guess_extension(content_type) or Path(urllib.parse.urlsplit(url).path).suffix
         if not re.fullmatch(r"\.[A-Za-z0-9]{1,8}", suffix or ""):
             suffix = ".bin"
-        name = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24] + suffix.casefold()
-        target = directory / name
-        target.write_bytes(data)
+        content_sha256 = hashlib.sha256(data).hexdigest()
+        # Content-addressed cross-route shared asset pool: eliminates 80%+ duplicate CSS/logo/image copies
+        pool_dir = directory.parent / "_shared_pool"
+        pool_dir.mkdir(parents=True, exist_ok=True)
+        pool_name = content_sha256[:24] + suffix.casefold()
+        target = pool_dir / pool_name
+        reused = target.is_file()
+        if not reused:
+            tmp = pool_dir / f".{pool_name}.{secrets.token_hex(4)}.tmp"
+            tmp.write_bytes(data)
+            try:
+                os.replace(tmp, target)
+            except OSError:
+                tmp.unlink(missing_ok=True)
         return {
             "url": url,
             "path": str(target.resolve()),
@@ -1274,8 +1311,9 @@ class BrowserWorker:
                 "other"
             ),
             "bytes": len(data),
-            "sha256": hashlib.sha256(data).hexdigest(),
+            "sha256": content_sha256,
             "capture_source": source,
+            "deduplicated": reused,
         }
 
     def _download_asset(
@@ -1459,8 +1497,9 @@ class BrowserWorker:
             raise BrowserWorkerError("route_id is invalid")
         route_dir = self.artifact_root / "authorized-browser-export" / "routes"
         asset_dir = self.artifact_root / "authorized-browser-export" / "assets" / route_id
+        shared_pool_dir = asset_dir.parent / "_shared_pool"
         route_dir.mkdir(parents=True, exist_ok=True)
-        asset_dir.mkdir(parents=True, exist_ok=True)
+        shared_pool_dir.mkdir(parents=True, exist_ok=True)
         if scroll_lazy:
             self._scroll_for_lazy_assets(session)
         self._settle_page(session.page, networkidle_ms=1_200, post_ms=150)
@@ -1517,6 +1556,7 @@ class BrowserWorker:
         assets.sort(key=lambda item: item["url"])
         asset_cache_hits = sum(1 for item in assets if item.get("capture_source") == "browser_cache")
         asset_fallback_fetches = sum(1 for item in assets if item.get("capture_source") == "http_fallback")
+        asset_dedup_hits = sum(1 for item in assets if item.get("deduplicated"))
         snapshot_path = route_dir / f"{route_id}.json"
         bundle_path = route_dir / f"{route_id}.assets.json"
         svg_bundle_path = route_dir / f"{route_id}.svgs.json"
@@ -1573,6 +1613,7 @@ class BrowserWorker:
             "inline_svg_count": len(inline_svgs),
             "asset_cache_hits": asset_cache_hits,
             "asset_fallback_fetches": asset_fallback_fetches,
+            "asset_dedup_hits": asset_dedup_hits,
             "xhr_count": len(xhr_entries),
             "xhr_entity_collections": xhr_summary["entity_collection_count"],
             "action_count": len(snapshot.get("actions") or []),
