@@ -970,7 +970,7 @@ def reset():
 
 
 def test_live_diff_workbench_url_mapping_parity_and_api(tmp_path: Path) -> None:
-    import live_diff_workbench as ldw
+    ldw = _load_mod("live_diff_workbench_test", "tools/coupled-pipeline/live_diff_workbench.py")
 
     # 1) URL mapping: known channels vs newly discovered missing routes
     lp, reason = ldw.map_real_url_to_local_path("https://hotels.ctrip.com/hotels/list?city=2", "https://www.ctrip.com")
@@ -1004,14 +1004,30 @@ def test_live_diff_workbench_url_mapping_parity_and_api(tmp_path: Path) -> None:
     assert "泳池" in wp_res["missing_filters"]
     assert "口碑榜" in wp_res["missing_headings"]
 
-    # 3) Item classification
+    # 3) Item classification + QR-boundary upgrade & headless-degraded detection
     assert ldw._classify_item({"auth_blocked": True}) == "auth_required"
     assert ldw._classify_item({"local_path": None}) == "missing_route"
+    assert ldw._classify_item({"local_path": "/attractions", "qr_boundary_upgraded": True, "viewport_ssim": 0.2}) == "upgraded_from_qr"
+    assert ldw._classify_item({"local_path": "/flights", "headless_degraded": True, "viewport_ssim": 0.3}) == "headless_degraded"
     assert ldw._classify_item({"local_path": "/", "viewport_ssim": 0.85, "widget_parity": {"overall_score": 0.8}}) == "aligned"
     assert ldw._classify_item({"local_path": "/x", "viewport_ssim": 0.30, "widget_parity": {"overall_score": 0.5}}) == "major_gap"
     assert ldw._classify_item({"local_path": "/y", "viewport_ssim": 0.60, "widget_parity": {"overall_score": 0.7}}) == "needs_polish"
 
-    # 4) Flask API state & gap report
+    is_qr, is_deg, _ = ldw._detect_real_capture_quality(
+        "https://car.ctrip.com/zuche/landing",
+        {"body_text": "让旅行更幸福 扫码体验优质租车 用携程APP或微信扫一扫", "counts": {"headings": 3, "buttons": 2, "visible_links": 10, "forms": 0, "visible_imgs": 2}},
+        {"scroll_height": 1800, "counts": {"headings": 8, "buttons": 12, "inputs": 4, "filters": 6, "forms": 1, "tabs": 3, "visible_links": 20}},
+    )
+    assert is_qr is True and is_deg is False
+
+    is_qr2, is_deg2, _ = ldw._detect_real_capture_quality(
+        "https://flights.ctrip.com/online/channel/domestic",
+        {"body_text": "", "counts": {"headings": 0, "buttons": 0, "visible_links": 0, "forms": 0, "visible_imgs": 0}},
+        {"scroll_height": 1800, "counts": {"headings": 6, "buttons": 20, "inputs": 4, "filters": 2, "forms": 1, "tabs": 3, "visible_links": 18}},
+    )
+    assert is_qr2 is False and is_deg2 is True
+
+    # 4) Flask API state, SSIM mean exclusion, visible-snap endpoints & gap report
     st = ldw.DiffWorkbenchState(
         site_id="ctrip",
         local_url="http://127.0.0.1:5189",
@@ -1020,20 +1036,45 @@ def test_live_diff_workbench_url_mapping_parity_and_api(tmp_path: Path) -> None:
         evidence_dir=None,
         work_dir=tmp_path / "wb",
     )
+    # Seed one real comparable page + one QR-upgraded + one headless-degraded; verify mean SSIM excludes the latter two
+    st.items["home"].update({"viewport_ssim": 0.80, "widget_parity": {"overall_score": 0.90}, "status": "aligned"})
+    st.items["attractions_home"].update({"viewport_ssim": 0.15, "qr_boundary_upgraded": True, "status": "upgraded_from_qr"})
+    st.items["flights_home"].update({"viewport_ssim": 0.20, "headless_degraded": True, "status": "headless_degraded"})
+
     client = ldw.create_app(st).test_client()
     r_idx = client.get("/")
     assert r_idx.status_code == 200
-    assert "左右真假对比" in r_idx.get_data(as_text=True)
+    html = r_idx.get_data(as_text=True)
+    assert "左右真假对比" in html
+    assert "功能超越" in html
+    assert "无头受限" in html
+    assert "打开可见窗" in html
+    assert "抓拍可见窗对比" in html
 
     r_st = client.get("/api/state")
     assert r_st.status_code == 200
     payload = r_st.get_json()
     assert len(payload["items"]) == len(ldw.CTRIP_SEED_PAIRS)
     assert payload["summary"]["total_items"] == len(ldw.CTRIP_SEED_PAIRS)
+    assert payload["summary"]["comparable_count"] == 1
+    assert payload["summary"]["mean_viewport_ssim"] == 0.8
+    assert payload["summary"]["status_counts"]["upgraded_from_qr"] >= 1
+    assert payload["summary"]["status_counts"]["headless_degraded"] >= 1
+    worst_ids = {w["id"] for w in payload["summary"]["worst_gaps"]}
+    assert "attractions_home" not in worst_ids
+    assert "flights_home" not in worst_ids
 
     r_gap = client.get("/api/gap-report")
     assert r_gap.status_code == 200
     assert r_gap.get_json()["site_id"] == "ctrip"
+
+    r_cap = client.post("/api/visible-snap/capture", json={"item_id": "flights_home"})
+    assert r_cap.status_code == 400
+    assert r_cap.get_json()["ok"] is False
+
+    r_cls = client.post("/api/visible-snap/close")
+    assert r_cls.status_code == 200
+    assert r_cls.get_json()["closed"] is True
 
 
 

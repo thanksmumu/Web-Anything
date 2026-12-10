@@ -23,6 +23,7 @@ import argparse
 import hashlib
 import json
 import os
+import queue
 import re
 import sys
 import threading
@@ -51,6 +52,21 @@ DANGEROUS_TEXT_RE = re.compile(
     re.I,
 )
 AUTH_WALL_HOST_RE = re.compile(r"(passport|login|signin|auth)\.", re.I)
+
+# Real Ctrip PC pages that only display a "scan QR code to use mobile App" boundary
+QR_BOUNDARY_TEXT_RE = re.compile(
+    r"(扫码体验|扫一扫|携程\s*APP\s*扫码|扫码下载|扫码购票|扫码预订|微信扫一扫|用携程APP或微信|让旅行更幸福.*扫码)",
+    re.I,
+)
+KNOWN_PC_QR_BOUNDARY_HOSTS = ("piao.ctrip.com", "bus.ctrip.com", "ship.ctrip.com")
+KNOWN_PC_QR_BOUNDARY_PREFIXES = (
+    ("car.ctrip.com", "/zuche/landing"),
+    ("huodong.ctrip.com", "/things-to-do/list"),
+    ("huodong.ctrip.com", "/things-to-do/web-home"),
+)
+EXCLUDED_FROM_MEAN_STATUSES = frozenset(
+    {"upgraded_from_qr", "headless_degraded", "auth_required", "missing_route", "pending"}
+)
 
 # Curated comprehensive Ctrip seed pairs covering L0 channels + deep L1/L2 transactional pages
 CTRIP_SEED_PAIRS: list[dict[str, Any]] = [
@@ -424,11 +440,88 @@ def _compute_widget_parity(real_t: dict[str, Any], local_t: dict[str, Any]) -> d
     }
 
 
+def _is_known_pc_qr_boundary_url(url: str) -> bool:
+    if not url:
+        return False
+    p = urlparse(url)
+    host = (p.hostname or "").lower()
+    path = (p.path or "/").lower()
+    if host in KNOWN_PC_QR_BOUNDARY_HOSTS:
+        return True
+    for h_pre, p_pre in KNOWN_PC_QR_BOUNDARY_PREFIXES:
+        if host == h_pre and path.startswith(p_pre):
+            return True
+    return False
+
+
+def _detect_real_capture_quality(
+    real_url: str,
+    real_t: dict[str, Any],
+    local_t: dict[str, Any],
+    *,
+    allow_headless_degraded: bool = True,
+) -> tuple[bool, bool, str]:
+    """Detect (is_qr_upgraded, is_headless_degraded, note) for a real-vs-local capture pair."""
+    real_text = (real_t.get("body_text") or "").strip()
+    rc = real_t.get("counts") or {}
+    lc = local_t.get("counts") or {}
+
+    local_interactive = (
+        int(lc.get("buttons") or 0)
+        + int(lc.get("inputs") or 0)
+        + int(lc.get("filters") or 0)
+        + int(lc.get("forms") or 0)
+        + int(lc.get("tabs") or 0)
+    )
+    local_rich = (
+        local_interactive >= 6
+        or (int(local_t.get("scroll_height") or 0) >= 1000 and int(lc.get("headings") or 0) >= 3)
+        or (int(lc.get("visible_links") or 0) >= 12 and int(lc.get("headings") or 0) >= 3)
+    )
+
+    real_headings = int(rc.get("headings") or 0)
+    real_buttons = int(rc.get("buttons") or 0)
+    real_links = int(rc.get("visible_links") or 0)
+    real_forms = int(rc.get("forms") or 0)
+    real_imgs = int(rc.get("visible_imgs") or 0)
+
+    has_qr_copy = bool(QR_BOUNDARY_TEXT_RE.search(real_text))
+    known_qr_url = _is_known_pc_qr_boundary_url(real_url)
+
+    # 1) Real PC page is a QR-only "scan to use App" boundary while our replica is a full bookable page
+    if local_rich and (
+        (known_qr_url and (has_qr_copy or len(real_text) < 900 or real_headings <= 4 or real_imgs <= 4))
+        or (has_qr_copy and real_headings <= 4 and real_forms == 0 and len(real_text) < 1200)
+    ):
+        return (
+            True,
+            False,
+            "真站 PC 端仅提供扫码跳转 App 的边界页，本地已升级为完整可订交易页（不计入 PC SSIM 惩罚，视觉基准请参考手机端 App）",
+        )
+
+    # 2) Real site returned a blank/degraded shell in headless browser
+    if allow_headless_degraded and (
+        len(real_text) < 80
+        or (real_links < 3 and real_buttons < 3 and real_headings < 2)
+    ):
+        return (
+            False,
+            True,
+            "真站在无头浏览器下返回空壳/受限页，已从均值惩罚中剔除；请点击「📸 打开可见窗」正常加载后再点「📸 抓拍可见窗对比」",
+        )
+
+    return False, False, ""
+
+
 def _classify_item(item: dict[str, Any]) -> str:
     if item.get("auth_blocked"):
         return "auth_required"
     if not item.get("local_path"):
         return "missing_route"
+    if item.get("qr_boundary_upgraded"):
+        return "upgraded_from_qr"
+    if item.get("headless_degraded"):
+        return "headless_degraded"
     ssim = item.get("viewport_ssim")
     wp = (item.get("widget_parity") or {}).get("overall_score")
     if ssim is None:
@@ -473,8 +566,98 @@ class DiffWorkbenchState:
             "note": "未检测（点击「真站登录 / 检测登录态」）",
         }
         self.login_window_open = False
+        self.visible_snap_open = False
+        self.visible_snap_url = ""
+        self._vsnap_cmd_q: queue.Queue[dict[str, Any]] = queue.Queue()
+        self._vsnap_thread: threading.Thread | None = None
+        self._cached_evidence_index: list[dict[str, Any]] = []
 
+        self._build_cached_evidence_index()
         self._load_or_seed()
+
+    def _build_cached_evidence_index(self) -> None:
+        self._cached_evidence_index = []
+        if not self.evidence_dir:
+            return
+        routes_dir = self.evidence_dir / "authorized-browser-export" / "routes"
+        if not routes_dir.is_dir():
+            return
+        for rjson in sorted(routes_dir.glob("*.json")):
+            if any(
+                rjson.name.endswith(s)
+                for s in (".assets.json", ".svgs.json", ".xhr.json", ".xhr-summary.json", ".styles.json", ".in-page.json")
+            ):
+                continue
+            try:
+                snap = json.loads(rjson.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            src_url = str(snap.get("source_url") or snap.get("url") or "")
+            if not src_url or is_low_value_seo_url(src_url):
+                continue
+            vis_png = routes_dir / f"{rjson.stem}.source-visible.png"
+            full_png = routes_dir / f"{rjson.stem}.source-full.png"
+            if not vis_png.is_file():
+                continue
+            action_count = int(snap.get("action_count") or 0)
+            auth_redir = bool(snap.get("auth_redirect_detected"))
+            local_path, _ = map_real_url_to_local_path(src_url, self.real_origin)
+            self._cached_evidence_index.append(
+                {
+                    "src_url": src_url,
+                    "local_path": local_path,
+                    "vis_png": vis_png,
+                    "full_png": full_png if full_png.is_file() else None,
+                    "is_rich": (action_count >= 8 and not auth_redir),
+                    "action_count": action_count,
+                }
+            )
+
+    def _find_cached_evidence(self, real_url: str, local_path: str | None) -> tuple[Path | None, Path | None]:
+        norm_u = real_url.rstrip("/")
+        for entry in self._cached_evidence_index:
+            if not entry.get("is_rich"):
+                continue
+            if entry["src_url"].rstrip("/") == norm_u or (local_path and entry.get("local_path") == local_path):
+                return entry["vis_png"], entry["full_png"]
+        return None, None
+
+    def _reclassify_loaded_item(self, it: dict[str, Any]) -> None:
+        real_url = str(it.get("real_url") or "")
+        if not it.get("local_path") and real_url:
+            mapped, _ = map_real_url_to_local_path(real_url, self.real_origin)
+            if mapped:
+                it["local_path"] = mapped
+
+        source_mode = str(it.get("source_mode") or "")
+        # Never downgrade an explicit visible-browser real capture
+        if source_mode == "visible_browser_snap":
+            it["headless_degraded"] = False
+            it["status"] = _classify_item(it)
+            return
+
+        if it.get("local_path") and _is_known_pc_qr_boundary_url(real_url):
+            it["qr_boundary_upgraded"] = True
+            it["headless_degraded"] = False
+            it["source_mode"] = "pc_qr_boundary"
+            it["quality_note"] = "真站 PC 端仅提供扫码跳转 App 的边界页，本地已升级为完整可订交易页（不计入 PC SSIM 惩罚，视觉基准请参考手机端 App）"
+        elif (
+            source_mode in ("live_real", "headless_degraded")
+            and not it.get("auth_blocked")
+            and not it.get("qr_boundary_upgraded")
+        ):
+            wp = it.get("widget_parity") or {}
+            rc = wp.get("real_counts") or {}
+            f1 = it.get("text_f1")
+            if rc and (
+                (int(rc.get("visible_links") or 0) < 3 and int(rc.get("buttons") or 0) < 3 and int(rc.get("headings") or 0) < 2)
+                or (f1 == 0.0 and int(rc.get("headings") or 0) == 0)
+            ):
+                it["headless_degraded"] = True
+                it["source_mode"] = "headless_degraded"
+                it["quality_note"] = "真站在无头浏览器下返回空壳/受限页，已从均值惩罚中剔除；请点击「📸 打开可见窗」正常加载后再点「📸 抓拍可见窗对比」"
+
+        it["status"] = _classify_item(it)
 
     def _log(self, msg: str) -> None:
         line = f"[{datetime.now().strftime('%H:%M:%S')}] {msg}"
@@ -535,34 +718,25 @@ class DiffWorkbenchState:
                 }
 
         # Hydrate cached authenticated screenshots from --evidence-dir so user immediately sees real captures
-        if self.evidence_dir and (self.evidence_dir / "authorized-browser-export" / "routes").is_dir():
-            routes_dir = self.evidence_dir / "authorized-browser-export" / "routes"
-            for rjson in sorted(routes_dir.glob("*.json")):
-                if any(rjson.name.endswith(s) for s in (".assets.json", ".svgs.json", ".xhr.json", ".xhr-summary.json", ".styles.json", ".in-page.json")):
-                    continue
-                try:
-                    snap = json.loads(rjson.read_text(encoding="utf-8"))
-                except Exception:
-                    continue
-                src_url = str(snap.get("source_url") or snap.get("url") or "")
-                if not src_url or is_low_value_seo_url(src_url):
-                    continue
-                vis_png = routes_dir / f"{rjson.stem}.source-visible.png"
-                full_png = routes_dir / f"{rjson.stem}.source-full.png"
-                if not vis_png.is_file():
-                    continue
-                local_path, _ = map_real_url_to_local_path(src_url, self.real_origin)
-                # Match existing seed item by local_path or real_url
-                matched_id = None
-                for iid, it in self.items.items():
-                    if (local_path and it.get("local_path") == local_path) or it.get("real_url") == src_url:
-                        matched_id = iid
-                        break
-                if matched_id and not self.items[matched_id].get("right_png"):
-                    self.items[matched_id]["right_png"] = str(vis_png)
-                    if full_png.is_file():
-                        self.items[matched_id]["right_full_png"] = str(full_png)
-                    self.items[matched_id]["source_mode"] = "cached_auth_evidence"
+        for entry in self._cached_evidence_index:
+            src_url = entry["src_url"]
+            local_path = entry["local_path"]
+            vis_png = entry["vis_png"]
+            full_png = entry["full_png"]
+            matched_id = None
+            for iid, it in self.items.items():
+                if (local_path and it.get("local_path") == local_path) or it.get("real_url") == src_url:
+                    matched_id = iid
+                    break
+            if matched_id and not self.items[matched_id].get("right_png"):
+                self.items[matched_id]["right_png"] = str(vis_png)
+                if full_png and full_png.is_file():
+                    self.items[matched_id]["right_full_png"] = str(full_png)
+                self.items[matched_id]["source_mode"] = "cached_auth_evidence"
+
+        # Re-classify existing items so QR-boundary upgrades and headless-degraded shells are cleanly separated
+        for it in self.items.values():
+            self._reclassify_loaded_item(it)
         self._save()
 
     def check_auth_state(self) -> dict[str, Any]:
@@ -683,6 +857,265 @@ class DiffWorkbenchState:
 
         threading.Thread(target=_worker, daemon=True).start()
         return True
+
+    def open_visible_snap_window(self, real_url: str) -> dict[str, Any]:
+        """Open (or navigate) a user-visible normal Chromium window for live snapshot comparison."""
+        target = real_url or self.real_origin
+        if self._vsnap_thread and self._vsnap_thread.is_alive() and self.visible_snap_open:
+            evt = threading.Event()
+            res: dict[str, Any] = {}
+            self._vsnap_cmd_q.put({"op": "goto", "url": target, "event": evt, "result": res})
+            evt.wait(timeout=20)
+            self._log(f"📸 可见真站窗已导航至：{target}")
+            return {"opened": True, "reused": True, "url": res.get("url") or target, "ok": res.get("ok", True)}
+
+        # Drain any leftover commands from a previous closed session
+        while not self._vsnap_cmd_q.empty():
+            try:
+                self._vsnap_cmd_q.get_nowait()
+            except queue.Empty:
+                break
+
+        def _vsnap_loop() -> None:
+            from playwright.sync_api import sync_playwright
+
+            self.visible_snap_open = True
+            self.visible_snap_url = target
+            self._log(f"📸 已弹出可见真站 Chromium 窗口：{target}（正常加载/登录完成后点「📸 抓拍可见窗对比」）")
+            try:
+                with sync_playwright() as p:
+                    b = p.chromium.launch(headless=False, args=["--window-size=1460,980"])
+                    ctx_kw: dict[str, Any] = {"viewport": {"width": 1440, "height": 900}, "locale": "zh-CN"}
+                    if self.storage_state.is_file():
+                        ctx_kw["storage_state"] = str(self.storage_state)
+                    ctx = b.new_context(**ctx_kw)
+                    page = ctx.new_page()
+                    try:
+                        page.goto(target, wait_until="domcontentloaded", timeout=30000)
+                    except Exception as exc:
+                        self._log(f"可见真站窗加载提示：{exc}")
+
+                    while b.is_connected():
+                        try:
+                            open_pages = [pg for pg in ctx.pages if not pg.is_closed()]
+                        except Exception:
+                            break
+                        if not open_pages:
+                            break
+                        active_pg = open_pages[-1]
+                        try:
+                            self.visible_snap_url = active_pg.url
+                        except Exception:
+                            pass
+
+                        cmd = None
+                        try:
+                            cmd = self._vsnap_cmd_q.get_nowait()
+                        except queue.Empty:
+                            cmd = None
+
+                        if cmd:
+                            op = cmd.get("op")
+                            evt = cmd.get("event")
+                            res_box = cmd.get("result")
+                            if res_box is None:
+                                res_box = {}
+                            try:
+                                if op == "close":
+                                    res_box["ok"] = True
+                                    if evt:
+                                        evt.set()
+                                    break
+                                elif op == "goto":
+                                    u = cmd["url"]
+                                    active_pg.goto(u, wait_until="domcontentloaded", timeout=30000)
+                                    self.visible_snap_url = active_pg.url
+                                    res_box["ok"] = True
+                                    res_box["url"] = self.visible_snap_url
+                                elif op == "capture":
+                                    r_png = Path(cmd["right_png"])
+                                    r_full = Path(cmd["right_full_png"])
+                                    try:
+                                        self.storage_state.parent.mkdir(parents=True, exist_ok=True)
+                                        ctx.storage_state(path=str(self.storage_state))
+                                    except Exception:
+                                        pass
+                                    try:
+                                        active_pg.set_viewport_size({"width": 1440, "height": 900})
+                                        active_pg.wait_for_timeout(250)
+                                    except Exception:
+                                        pass
+                                    real_t = active_pg.evaluate(TELEMETRY_JS)
+                                    active_pg.screenshot(path=str(r_png), full_page=False)
+                                    try:
+                                        sh = min(6000, max(900, int(real_t.get("scroll_height") or 900)))
+                                        active_pg.screenshot(path=str(r_full), clip={"x": 0, "y": 0, "width": 1440, "height": sh})
+                                    except Exception:
+                                        pass
+                                    res_box["ok"] = True
+                                    res_box["real_t"] = real_t
+                                    res_box["final_url"] = active_pg.url
+                            except Exception as exc:
+                                res_box["ok"] = False
+                                res_box["error"] = str(exc)
+                            finally:
+                                if evt:
+                                    evt.set()
+
+                        try:
+                            active_pg.wait_for_timeout(350)
+                        except Exception:
+                            break
+                    try:
+                        b.close()
+                    except Exception:
+                        pass
+            except Exception as exc:
+                self._log(f"可见真站窗口退出：{exc}")
+            finally:
+                self.visible_snap_open = False
+                self.visible_snap_url = ""
+                self._log("可见真站窗口已关闭。")
+
+        self._vsnap_thread = threading.Thread(target=_vsnap_loop, daemon=True)
+        self._vsnap_thread.start()
+        return {"opened": True, "reused": False, "url": target}
+
+    def close_visible_snap_window(self) -> dict[str, Any]:
+        if not self.visible_snap_open:
+            return {"closed": True, "was_open": False}
+        evt = threading.Event()
+        res: dict[str, Any] = {}
+        self._vsnap_cmd_q.put({"op": "close", "event": evt, "result": res})
+        evt.wait(timeout=5)
+        return {"closed": True, "was_open": True}
+
+    def capture_visible_snap(self, item_id: str) -> dict[str, Any]:
+        """Snapshot the currently open visible real-browser tab and diff against our local replica."""
+        if not self.visible_snap_open:
+            return {"ok": False, "error": "请先点击「📸 打开可见窗」打开并加载真站页面后再抓拍对比"}
+        if item_id not in self.items:
+            return {"ok": False, "error": f"unknown item_id: {item_id}"}
+
+        base = dict(self.items[item_id])
+        real_url = base["real_url"]
+        local_path = base.get("local_path")
+        slug = _slug_for_url(real_url)
+        right_png = self.shots_dir / f"{slug}.right.png"
+        right_full_png = self.shots_dir / f"{slug}.right-full.png"
+        left_png = self.shots_dir / f"{slug}.left.png"
+        left_full_png = self.shots_dir / f"{slug}.left-full.png"
+        diff_png = self.shots_dir / f"{slug}.diff.png"
+
+        # 1) Capture live visible real tab on the visible-browser owner thread
+        evt = threading.Event()
+        cap_res: dict[str, Any] = {}
+        self._vsnap_cmd_q.put(
+            {
+                "op": "capture",
+                "right_png": str(right_png),
+                "right_full_png": str(right_full_png),
+                "event": evt,
+                "result": cap_res,
+            }
+        )
+        if not evt.wait(timeout=30) or not cap_res.get("ok"):
+            err = cap_res.get("error") or "抓拍可见窗超时，请确认窗口仍在打开状态"
+            self._log(f"抓拍可见窗失败 {item_id}: {err}")
+            return {"ok": False, "error": err}
+
+        real_t = cap_res.get("real_t") or {}
+        final_real_url = cap_res.get("final_url") or real_url
+
+        # 2) Capture local replica at identical 1440x900 viewport
+        local_t: dict[str, Any] = {}
+        if local_path:
+            from playwright.sync_api import sync_playwright
+
+            with sync_playwright() as p:
+                b = p.chromium.launch(headless=True)
+                ctx_l = b.new_context(viewport={"width": 1440, "height": 900}, locale="zh-CN")
+                pl = ctx_l.new_page()
+                try:
+                    pl.goto(self.local_url + local_path, wait_until="domcontentloaded", timeout=15000)
+                    pl.wait_for_timeout(1200)
+                    local_t = pl.evaluate(TELEMETRY_JS)
+                    pl.screenshot(path=str(left_png), full_page=False)
+                    try:
+                        sh_l = min(6000, max(900, int(local_t.get("scroll_height") or 900)))
+                        pl.screenshot(path=str(left_full_png), clip={"x": 0, "y": 0, "width": 1440, "height": sh_l})
+                    except Exception:
+                        pass
+                except Exception as exc:
+                    self._log(f"本地副本抓取失败 {local_path}: {exc}")
+                b.close()
+
+        # 3) Compute visual diff, below-fold SSIM, text F1, and widget parity
+        viewport_ssim = None
+        pixel_sim = None
+        below_fold_ssim = None
+        top_diff_zones: list[dict[str, Any]] = []
+        text_f1 = None
+        widget_parity = None
+
+        if right_png.is_file() and left_png.is_file():
+            try:
+                vis = pvd.compare_screenshots(right_png, left_png, annotated_out=diff_png)
+                viewport_ssim = vis.get("ssim")
+                pixel_sim = vis.get("pixel_similarity")
+                top_diff_zones = vis.get("top_mismatch_regions") or []
+            except Exception as exc:
+                self._log(f"可见窗视觉对比异常 {item_id}: {exc}")
+
+        if right_full_png.is_file() and left_full_png.is_file():
+            try:
+                fp = pvd.compare_full_page_screenshots(right_full_png, left_full_png, band_height=900)
+                below_fold_ssim = fp.get("below_fold_mean_ssim")
+            except Exception:
+                pass
+
+        if real_t and local_t:
+            try:
+                f1_res = pvd.compute_text_f1(real_t.get("body_text") or "", local_t.get("body_text") or "")
+                text_f1 = f1_res.get("f1")
+            except Exception:
+                pass
+            widget_parity = _compute_widget_parity(real_t, local_t)
+
+        qr_upgraded, _, qr_note = _detect_real_capture_quality(
+            final_real_url, real_t, local_t, allow_headless_degraded=False
+        )
+        rec = {
+            **base,
+            "real_title": real_t.get("title") or base.get("real_title") or "",
+            "local_title": local_t.get("title") or base.get("local_title") or "",
+            "auth_blocked": False,
+            "qr_boundary_upgraded": qr_upgraded,
+            "headless_degraded": False,
+            "quality_note": qr_note or f"📸 来自用户可见真实浏览器实拍（{final_real_url}）",
+            "source_mode": "pc_qr_boundary" if qr_upgraded else "visible_browser_snap",
+            "viewport_ssim": viewport_ssim,
+            "below_fold_ssim": below_fold_ssim,
+            "pixel_similarity": pixel_sim,
+            "text_f1": text_f1,
+            "widget_parity": widget_parity,
+            "top_diff_zones": top_diff_zones[:5],
+            "left_png": str(left_png) if left_png.is_file() else "",
+            "right_png": str(right_png) if right_png.is_file() else "",
+            "diff_png": str(diff_png) if diff_png.is_file() else "",
+            "left_full_png": str(left_full_png) if left_full_png.is_file() else "",
+            "right_full_png": str(right_full_png) if right_full_png.is_file() else "",
+            "captured_at": _now_iso(),
+        }
+        rec["status"] = _classify_item(rec)
+        with self.lock:
+            self.items[item_id] = rec
+            self._save()
+        self._log(
+            f"📸 可见窗实拍对比完成 {rec['label']}: status={rec['status']} ssim={viewport_ssim} "
+            f"bf={below_fold_ssim} f1={text_f1} wp={(widget_parity or {}).get('overall_score')}"
+        )
+        return {"ok": True, "item": rec}
 
     def launch_paired_browsers_async(self, local_path: str = "/", real_url: str = "") -> None:
         real_target = real_url or self.real_origin
@@ -815,6 +1248,30 @@ class DiffWorkbenchState:
             except Exception as exc:
                 self._log(f"本地副本抓取失败 {local_path}: {exc}")
 
+        # 2.5 Detect PC QR-boundary upgrades and headless-degraded empty shells
+        qr_boundary_upgraded = False
+        headless_degraded = False
+        quality_note = ""
+        if not auth_blocked and local_path:
+            qr_boundary_upgraded, headless_degraded, quality_note = _detect_real_capture_quality(
+                real_url, real_t, local_t, allow_headless_degraded=True
+            )
+            if qr_boundary_upgraded:
+                source_mode = "pc_qr_boundary"
+                headless_degraded = False
+            elif headless_degraded:
+                # Try falling back to a rich cached authorized-browser-export screenshot first
+                c_vis, c_full = self._find_cached_evidence(real_url, local_path)
+                if c_vis and c_vis.is_file():
+                    right_png = c_vis
+                    if c_full and c_full.is_file():
+                        right_full_png = c_full
+                    source_mode = "cached_auth_evidence"
+                    headless_degraded = False
+                    quality_note = "无头实时抓取受限，已自动回退到已登录历史真站截图（如需最新实拍可用「📸 打开可见窗」）"
+                else:
+                    source_mode = "headless_degraded"
+
         # 3. Compute Visual Diff + Below-Fold Diff + Text F1 + Widget Parity
         viewport_ssim = None
         pixel_sim = None
@@ -839,7 +1296,7 @@ class DiffWorkbenchState:
             except Exception:
                 pass
 
-        if real_t and local_t:
+        if real_t and local_t and source_mode != "cached_auth_evidence":
             try:
                 f1_res = pvd.compute_text_f1(real_t.get("body_text") or "", local_t.get("body_text") or "")
                 text_f1 = f1_res.get("f1")
@@ -857,6 +1314,9 @@ class DiffWorkbenchState:
             "real_title": real_t.get("title") or existing.get("real_title") or "",
             "local_title": local_t.get("title") or "",
             "auth_blocked": auth_blocked,
+            "qr_boundary_upgraded": qr_boundary_upgraded,
+            "headless_degraded": headless_degraded,
+            "quality_note": quality_note,
             "source_mode": source_mode,
             "viewport_ssim": viewport_ssim,
             "below_fold_ssim": below_fold_ssim,
@@ -1149,7 +1609,16 @@ class DiffWorkbenchState:
     def summary_report(self) -> dict[str, Any]:
         with self.lock:
             items = list(self.items.values())
-        counts = {"aligned": 0, "needs_polish": 0, "major_gap": 0, "missing_route": 0, "auth_required": 0, "pending": 0}
+        counts = {
+            "aligned": 0,
+            "needs_polish": 0,
+            "major_gap": 0,
+            "upgraded_from_qr": 0,
+            "headless_degraded": 0,
+            "missing_route": 0,
+            "auth_required": 0,
+            "pending": 0,
+        }
         ssims: list[float] = []
         bf_ssims: list[float] = []
         wps: list[float] = []
@@ -1159,6 +1628,9 @@ class DiffWorkbenchState:
             counts[st] = counts.get(st, 0) + 1
             dk = f"L{int(it.get('depth') or 0)}"
             by_depth[dk] = by_depth.get(dk, 0) + 1
+            # Exclude QR-boundary upgrades and headless-degraded empty shells from dragging down true SSIM/parity means
+            if st in EXCLUDED_FROM_MEAN_STATUSES:
+                continue
             if isinstance(it.get("viewport_ssim"), (int, float)):
                 ssims.append(float(it["viewport_ssim"]))
             if isinstance(it.get("below_fold_ssim"), (int, float)):
@@ -1174,7 +1646,10 @@ class DiffWorkbenchState:
             "auth_status": self.auth_status,
             "explorer_running": self.explorer_running,
             "login_window_open": self.login_window_open,
+            "visible_snap_open": self.visible_snap_open,
+            "visible_snap_url": self.visible_snap_url,
             "total_items": len(items),
+            "comparable_count": len(ssims),
             "frontier_count": len(self.frontier),
             "status_counts": counts,
             "depth_counts": by_depth,
@@ -1206,6 +1681,7 @@ WORKBENCH_HTML = r"""<!doctype html>
   .kpi.bad strong { color: #f85149; }
   .kpi.warn strong { color: #d29922; }
   .kpi.ok strong { color: #3fb950; }
+  .kpi.info strong { color: #39c5cf; }
   .actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
   .btn { border: 1px solid #30363d; background: #21262d; color: #e6edf3; border-radius: 6px; padding: 6px 11px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; }
   .btn:hover { background: #30363d; }
@@ -1238,9 +1714,15 @@ WORKBENCH_HTML = r"""<!doctype html>
   .b-aligned { background: rgba(46,160,67,.2); color: #3fb950; }
   .b-needs_polish { background: rgba(210,153,34,.2); color: #e3b341; }
   .b-major_gap { background: rgba(248,81,73,.2); color: #ff7b72; }
+  .b-upgraded_from_qr { background: rgba(57,197,207,.2); color: #56d4dd; }
+  .b-headless_degraded { background: rgba(210,153,34,.22); color: #f0b72f; }
   .b-missing_route { background: rgba(163,113,247,.25); color: #d2a8ff; }
   .b-auth_required { background: rgba(139,148,158,.2); color: #8b949e; }
   .b-pending { background: #21262d; color: #8b949e; }
+  .ctx-banner { padding: 10px 14px; font-size: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #30363d; }
+  .ctx-banner.qr { background: rgba(57,197,207,.14); color: #79e2ea; }
+  .ctx-banner.degraded { background: rgba(210,153,34,.16); color: #f2cc60; }
+  .ctx-banner.vsnap { background: rgba(46,160,67,.14); color: #56d364; }
 
   .main { display: flex; flex-direction: column; min-height: 0; background: #0d1117; }
   .detail-bar { background: #161b22; border-bottom: 1px solid #30363d; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -1301,6 +1783,8 @@ WORKBENCH_HTML = r"""<!doctype html>
           <span class="chip" data-st="major_gap" onclick="setStatusFilter('major_gap', this)">差距大</span>
           <span class="chip" data-st="needs_polish" onclick="setStatusFilter('needs_polish', this)">待打磨</span>
           <span class="chip" data-st="aligned" onclick="setStatusFilter('aligned', this)">已对齐</span>
+          <span class="chip" data-st="upgraded_from_qr" onclick="setStatusFilter('upgraded_from_qr', this)">功能超越</span>
+          <span class="chip" data-st="headless_degraded" onclick="setStatusFilter('headless_degraded', this)">无头受限</span>
           <span class="chip" data-st="auth_required" onclick="setStatusFilter('auth_required', this)">需登录</span>
         </div>
         <div style="display:flex;gap:6px;">
@@ -1330,8 +1814,11 @@ WORKBENCH_HTML = r"""<!doctype html>
           <button class="mode-tab" data-mode="anatomy" onclick="setViewMode('anatomy', this)">控件与缺失功能解剖</button>
         </div>
         <div class="metric-pills" id="item-metrics"></div>
-        <div style="display:flex;gap:6px;">
-          <button class="btn btn-blue" onclick="recaptureCurrent()">🔄 实时重抓此页对比</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-blue" onclick="recaptureCurrent()">🔄 实时重抓对比</button>
+          <button class="btn btn-orange" id="btn-vsnap-open" onclick="openVisibleSnap()" title="用正常可见 Chromium 打开当前真站页面（无头受限页如机票/火车票/订单专用）">📸 打开可见窗</button>
+          <button class="btn btn-green" id="btn-vsnap-cap" onclick="captureVisibleSnap()" title="把可见窗里已加载好的真实页面直接抓拍并与左侧本地副本做像素与控件对比">📸 抓拍可见窗对比</button>
+          <button class="btn" id="btn-vsnap-close" style="display:none" onclick="closeVisibleSnap()">✖ 关可见窗</button>
         </div>
       </div>
 
@@ -1351,9 +1838,21 @@ const STATUS_LABELS = {
   aligned: ['已对齐', 'b-aligned'],
   needs_polish: ['待打磨', 'b-needs_polish'],
   major_gap: ['差距大', 'b-major_gap'],
+  upgraded_from_qr: ['🚀 功能超越', 'b-upgraded_from_qr'],
+  headless_degraded: ['⚠️ 无头受限', 'b-headless_degraded'],
   missing_route: ['路由未实现', 'b-missing_route'],
   auth_required: ['需真站登录', 'b-auth_required'],
   pending: ['待对比', 'b-pending'],
+};
+
+const SOURCE_LABELS = {
+  live_real: '真站实时抓拍',
+  visible_browser_snap: '📸 可见真站实拍',
+  cached_auth_evidence: '已登录历史真站截图',
+  pc_qr_boundary: '真站 PC 扫码引流页',
+  headless_degraded: '无头受限(需可见窗实拍)',
+  auth_wall: '登录墙拦截',
+  pending: '待抓取',
 };
 
 function fmtPct(v) { return (v === null || v === undefined) ? '--' : (v * 100).toFixed(1) + '%'; }
@@ -1378,9 +1877,11 @@ function renderTopbar() {
   document.getElementById('kpi-bar').innerHTML =
     `<span class="kpi">已探路由<strong>${s.total_items || 0}</strong></span>` +
     `<span class="kpi">深度<strong>${depthTxt || 'L0'}</strong></span>` +
-    `<span class="kpi">均SSIM<strong>${s.mean_viewport_ssim ?? '--'}</strong></span>` +
+    `<span class="kpi" title="仅统计可公平对比的 ${s.comparable_count || 0} 页（已自动剔除 PC 扫码页与无头空壳页）">均SSIM<strong>${s.mean_viewport_ssim ?? '--'}</strong></span>` +
     `<span class="kpi">均控件对齐<strong>${fmtPct(s.mean_widget_parity)}</strong></span>` +
     `<span class="kpi bad">差距大/未实现<strong>${(sc.major_gap || 0) + (sc.missing_route || 0)}</strong></span>` +
+    `<span class="kpi info">功能超越<strong>${sc.upgraded_from_qr || 0}</strong></span>` +
+    `<span class="kpi warn">无头受限<strong>${sc.headless_degraded || 0}</strong></span>` +
     `<span class="kpi ok">已对齐<strong>${sc.aligned || 0}</strong></span>`;
   const auth = s.auth_status || {};
   const pill = document.getElementById('auth-pill');
@@ -1389,6 +1890,10 @@ function renderTopbar() {
   pill.title = auth.note || '';
   document.getElementById('btn-explore').style.display = s.explorer_running ? 'none' : '';
   document.getElementById('btn-stop').style.display = s.explorer_running ? '' : 'none';
+  const vsnapOpen = !!s.visible_snap_open;
+  document.getElementById('btn-vsnap-close').style.display = vsnapOpen ? '' : 'none';
+  document.getElementById('btn-vsnap-open').textContent = vsnapOpen ? '📸 在可见窗打开此页' : '📸 打开可见窗';
+  document.getElementById('btn-vsnap-cap').style.opacity = vsnapOpen ? '1' : '0.72';
 }
 
 function setStatusFilter(st, el) {
@@ -1504,15 +2009,36 @@ function renderStage() {
     ? `<div class="empty-state">🔒 真站此页需要登录账号才能查看<br><button class="btn btn-orange" onclick="openLoginWindow()">🔐 点击弹出真站登录窗口</button></div>`
     : (it.right_full_png || it.right_png
         ? `<img src="/api/shot/${it.id}/${it.right_full_png ? 'right_full' : 'right'}?t=${ts}" alt="real">`
-        : `<div class="empty-state">尚未抓取真站截图，点击「🔄 实时重抓此页对比」或「▶ 深度探索对比」</div>`);
+        : `<div class="empty-state">尚未抓取真站截图，点击「🔄 实时重抓对比」或「📸 打开可见窗」</div>`);
 
+  let rightBanner = '';
+  if (it.status === 'headless_degraded') {
+    rightBanner = `<div class="ctx-banner degraded">
+      <span>⚠️ ${it.quality_note || '真站此页在无头模式下返回空壳/受限，已从均值中剔除。'}</span>
+      <span style="display:flex;gap:6px;">
+        <button class="btn btn-orange" onclick="openVisibleSnap()">📸 打开可见窗</button>
+        <button class="btn btn-green" onclick="captureVisibleSnap()">📸 抓拍可见窗对比</button>
+      </span>
+    </div>`;
+  } else if (it.status === 'upgraded_from_qr') {
+    rightBanner = `<div class="ctx-banner qr">
+      <span>🚀 ${it.quality_note || '真站 PC 端仅展示扫码引流页，本地已升级为完整可订交易页（不计入 PC SSIM 惩罚）。'}</span>
+    </div>`;
+  } else if (it.source_mode === 'visible_browser_snap') {
+    rightBanner = `<div class="ctx-banner vsnap">
+      <span>${it.quality_note || '📸 当前对比来自用户可见真实浏览器实拍'}</span>
+    </div>`;
+  }
+
+  const srcLbl = SOURCE_LABELS[it.source_mode] || it.source_mode || '真站实时抓拍';
   stage.innerHTML = `
     <div class="pane">
       <div class="pane-hd"><span>🟦 左：我的本地副本 (${VIEW_MODE === 'live_split' ? '实时可点击 · 1440px等比缩放' : '全页截图'})</span><a href="${localFullUrl || '#'}" target="_blank">${it.local_path || '未实现'}</a></div>
       <div class="pane-bd ${VIEW_MODE === 'live_split' && localFullUrl ? 'iframe-host' : ''}" id="left-pane-bd">${leftBody}</div>
     </div>
     <div class="pane">
-      <div class="pane-hd"><span>🟩 右：真实携程 (${it.source_mode === 'cached_auth_evidence' ? '已登录历史真站截图' : '真站实时抓拍'})</span><a href="${it.real_url}" target="_blank">${it.real_url}</a></div>
+      <div class="pane-hd"><span>🟩 右：真实携程 (${srcLbl})</span><a href="${it.real_url}" target="_blank">${it.real_url}</a></div>
+      ${rightBanner}
       <div class="pane-bd">${rightBody}</div>
     </div>`;
   fitScaledIframes();
@@ -1565,6 +2091,36 @@ async function recaptureCurrent() {
   });
   refresh();
 }
+async function openVisibleSnap() {
+  const it = STATE.items.find(x => x.id === ACTIVE_ID) || {};
+  await fetch('/api/visible-snap/open', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ real_url: it.real_url || '' }),
+  });
+  refresh();
+}
+async function captureVisibleSnap() {
+  const btn = document.getElementById('btn-vsnap-cap');
+  const prev = btn.textContent;
+  btn.textContent = '⏳ 抓拍对比中…';
+  try {
+    const r = await fetch('/api/visible-snap/capture', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ item_id: ACTIVE_ID }),
+    });
+    const res = await r.json();
+    if (!res.ok) alert(res.error || '抓拍失败，请先点击「📸 打开可见窗」');
+  } finally {
+    btn.textContent = prev;
+  }
+  refresh();
+}
+async function closeVisibleSnap() {
+  await fetch('/api/visible-snap/close', { method: 'POST' });
+  refresh();
+}
 async function openPairedBrowsers() {
   const it = STATE.items.find(x => x.id === ACTIVE_ID) || {};
   await fetch('/api/paired-browsers', {
@@ -1576,7 +2132,7 @@ async function openPairedBrowsers() {
 
 refresh();
 setInterval(async () => {
-  if (STATE.summary && (STATE.summary.explorer_running || STATE.summary.login_window_open)) {
+  if (STATE.summary && (STATE.summary.explorer_running || STATE.summary.login_window_open || STATE.summary.visible_snap_open)) {
     const wasAuth = !!(STATE.summary.auth_status && STATE.summary.auth_status.authenticated);
     await refresh();
     const nowAuth = !!(STATE.summary && STATE.summary.auth_status && STATE.summary.auth_status.authenticated);
@@ -1652,6 +2208,22 @@ def create_app(state: DiffWorkbenchState) -> Flask:
             real_url=body.get("real_url") or "",
         )
         return jsonify({"launched": True})
+
+    @app.post("/api/visible-snap/open")
+    def api_visible_snap_open():
+        body = request.get_json(silent=True) or {}
+        return jsonify(state.open_visible_snap_window(real_url=body.get("real_url") or ""))
+
+    @app.post("/api/visible-snap/capture")
+    def api_visible_snap_capture():
+        body = request.get_json(silent=True) or {}
+        item_id = body.get("item_id") or ""
+        res = state.capture_visible_snap(item_id=item_id)
+        return jsonify(res), (200 if res.get("ok") else 400)
+
+    @app.post("/api/visible-snap/close")
+    def api_visible_snap_close():
+        return jsonify(state.close_visible_snap_window())
 
     @app.get("/api/shot/<item_id>/<kind>")
     def api_shot(item_id: str, kind: str):
