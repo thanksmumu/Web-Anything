@@ -2,18 +2,20 @@
 {% import "_icons.html" as ic %}
 {% block title %}工作台 - 飞书{% endblock %}
 {% block content %}
-<section class="task-main" style="max-width:1200px;margin:0 auto">
-  <!-- Calibrated to live Feishu Workplace header (search pill left; 获取应用 / 创建应用 / 设置 right) -->
-  <div class="wp-topbar">
-    <button type="button" class="fs-btn" data-open-modal="cmdk-modal" style="width:340px;justify-content:flex-start;color:var(--fs-text-3);border-radius:18px;padding:0 14px">
-      {{ ic.search(14) }} <span>搜索</span> <span style="margin-left:auto;font-size:11px;opacity:.7">(⌘+K)</span>
-    </button>
-    <div class="wp-top-actions">
-      <a class="wp-top-link" href="/workplace?cat=全部">{{ ic.grid_ico(14) }} <span>获取应用</span></a>
-      <button type="button" class="wp-top-link" data-open-modal="quick-create-modal">{{ ic.plus(14) }} <span>创建应用</span></button>
-      <a class="wp-top-link" href="/contacts">{{ ic.contacts(14) }} <span>设置</span></a>
+<div style="flex:1;min-width:0;overflow-y:auto;background:var(--fs-sub-bg)">
+  <div style="background:var(--fs-card-bg);border-bottom:1px solid var(--fs-border-soft);padding:12px 32px">
+    <div class="wp-topbar" style="max-width:1200px;margin:0 auto">
+      <button type="button" class="fs-btn" data-open-modal="cmdk-modal" style="width:340px;justify-content:flex-start;color:var(--fs-text-3);border-radius:18px;padding:0 14px">
+        {{ ic.search(14) }} <span>搜索</span> <span style="margin-left:auto;font-size:11px;opacity:.7">(⌘+K)</span>
+      </button>
+      <div class="wp-top-actions">
+        <a class="wp-top-link" href="/workplace?cat=全部">{{ ic.grid_ico(14) }} <span>获取应用</span></a>
+        <button type="button" class="wp-top-link" data-open-modal="quick-create-modal">{{ ic.plus(14) }} <span>创建应用</span></button>
+        <a class="wp-top-link" href="/contacts">{{ ic.contacts(14) }} <span>设置</span></a>
+      </div>
     </div>
   </div>
+  <section class="task-main" style="max-width:1200px;margin:0 auto">
 
   <!-- Favorite Apps 5-Column Grid + "+ 添加常用" card matching real Feishu Workplace -->
   <div class="wp-grid" style="margin-bottom:30px">
@@ -49,5 +51,6 @@
     </a>
     {% endfor %}
   </div>
-</section>
+  </section>
+</div>
 {% endblock %}

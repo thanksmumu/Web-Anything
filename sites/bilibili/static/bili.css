@@ -3079,7 +3079,7 @@ body.bili-mall-body { background: #f6f7f8; }
   align-items: center;
   justify-content: center;
 }
-.vip-hero-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.vip-hero-thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
 .vh-thumb {
   position: relative;
   border: 2px solid transparent;
@@ -3118,33 +3118,54 @@ body.bili-mall-body { background: #f6f7f8; }
   text-overflow: ellipsis;
 }
 .vip-account-card {
-  width: 280px;
+  width: 272px;
   flex-shrink: 0;
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   border-radius: 12px;
-  padding: 18px;
+  padding: 14px;
   box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
 }
-.vac-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-.vac-top img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
-.vac-user { display: flex; flex-direction: column; gap: 4px; }
-.vac-user strong { font-size: 15px; color: var(--bili-text); }
-.vac-divider { text-align: center; font-size: 12px; color: #9499a0; margin: 10px 0; position: relative; }
-.vac-perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; margin-bottom: 14px; }
-.vac-perk { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; color: #61666d; }
-.vp-ico { width: 30px; height: 30px; border-radius: 8px; background: #fff0f5; color: #fb7299; font-weight: 700; font-size: 12px; display: inline-flex; align-items: center; justify-content: center; }
+.vac-top-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #5d5e66, #7a7c87);
+  color: #fff;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.vac-top-banner img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.4); }
+.vac-user { display: flex; flex-direction: column; gap: 3px; }
+.vac-user strong { font-size: 14px; color: #fff; }
+.vac-divider { text-align: center; font-size: 11.5px; color: #9499a0; margin: 8px 0; }
+.vac-perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; margin-bottom: 12px; }
+.vac-perk { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: #61666d; }
+.vac-perk strong { font-size: 15px; font-weight: 700; color: var(--bili-text); }
+.vac-btn-row { display: flex; gap: 8px; align-items: center; }
 .vac-cta {
-  width: 100%;
-  height: 38px;
-  border-radius: 19px;
+  flex: 1;
+  height: 36px;
+  border-radius: 18px;
   border: 0;
   background: linear-gradient(90deg, #fb7299, #ff85a8);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   position: relative;
+}
+.vac-gift-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  border: 1px solid #fb7299;
+  background: #fff;
+  color: #fb7299;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
 }
 .vac-price-pill {
   position: absolute;
@@ -3157,18 +3178,20 @@ body.bili-mall-body { background: #f6f7f8; }
   font-size: 10px;
   font-weight: 700;
 }
-.vac-meta { margin-top: 10px; font-size: 11.5px; color: #9499a0; text-align: center; }
 
 .vip-main { padding-top: 16px; }
-.vip-strip-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+.vip-strip-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
 .vip-strip-card {
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding: 18px 20px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #fff5f8, #f9f6ff);
+  background: linear-gradient(135deg, #fff5f8, #fffafc);
   border: 1px solid #f5e6ec;
 }
+.vip-strip-card.mint { background: linear-gradient(135deg, #effbf5, #f6fdf9); border-color: #dcf5e7; }
+.vip-strip-card.blue { background: linear-gradient(135deg, #f0f7ff, #f7fbff); border-color: #dcebfd; }
+.vip-strip-card.gold { background: linear-gradient(135deg, #fff9ee, #fffdf7); border-color: #f8ebcf; }
 .vip-strip-card strong { font-size: 16px; color: var(--bili-text); }
 .vip-strip-card span { font-size: 12.5px; color: #9499a0; }

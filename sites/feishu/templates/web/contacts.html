@@ -15,7 +15,10 @@
 </aside>
 
 <section class="task-main">
-  <h1 style="margin:0 0 16px;font-size:19px">{{ active_dept or '星辰研究院 · 组织架构' }}</h1>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--fs-border-soft)">
+    <h1 style="margin:0;font-size:19px">{{ active_dept or '组织内联系人' }}</h1>
+    <button type="button" class="fs-btn sm" data-open-modal="quick-create-modal" style="border-color:var(--fs-blue);color:var(--fs-blue)">{{ ic.plus(13) }} 添加企业成员</button>
+  </div>
   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
     {% for u in members %}
     <div style="background:var(--fs-card-bg);border:1px solid var(--fs-border);border-radius:10px;padding:16px;display:flex;align-items:center;gap:14px">

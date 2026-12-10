@@ -28,9 +28,17 @@
       <div style="display:flex;gap:14px;font-size:13.5px">
         <a href="/tasks?scope={{ task_scope }}&view=list" style="display:inline-flex;align-items:center;gap:5px;padding-bottom:6px;border-bottom:2px solid {% if task_view == 'list' %}var(--fs-blue);color:var(--fs-blue);font-weight:600{% else %}transparent;color:var(--fs-text-2){% endif %}">{{ ic.list_ico(14) }} 列表</a>
         <a href="/tasks?scope={{ task_scope }}&view=kanban" style="display:inline-flex;align-items:center;gap:5px;padding-bottom:6px;border-bottom:2px solid {% if task_view == 'kanban' %}var(--fs-blue);color:var(--fs-blue);font-weight:600{% else %}transparent;color:var(--fs-text-2){% endif %}">{{ ic.kanban_ico(14) }} 看板</a>
+        <a href="/okr" style="display:inline-flex;align-items:center;gap:5px;padding-bottom:6px;border-bottom:2px solid transparent;color:var(--fs-text-2)">仪表盘</a>
       </div>
     </div>
     <button type="button" class="fs-btn primary" data-open-modal="new-task-modal">{{ ic.plus(14) }} 新建任务</button>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:12.5px;color:var(--fs-text-2)">
+    <button type="button" class="fs-btn sm" data-open-modal="new-task-modal">{{ ic.plus(12) }} 新建任务</button>
+    <a href="/tasks?scope=mine&view={{ task_view }}" style="padding:3px 9px;border-radius:5px;background:var(--fs-selected);color:var(--fs-blue);font-weight:500">筛选 · 未完成</a>
+    <span>排序：优先级</span>
+    <span>分组：自定义分组</span>
   </div>
 
   {% if task_view == 'kanban' %}

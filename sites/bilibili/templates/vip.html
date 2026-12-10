@@ -14,7 +14,7 @@
         <span id="vh-title">《{{ vip_shows[0].title }}》</span>
       </a>
       <div class="vip-hero-thumbs" id="vip-hero-thumbs">
-        {% for s in vip_shows[:5] %}
+        {% for s in vip_shows[:6] %}
         <button type="button" class="vh-thumb {% if loop.first %}active{% endif %}"
                 data-cover="{{ s.cover }}" data-title="{{ s.title }}" data-bvid="{{ s.bvid }}">
           <img src="{{ s.cover }}" alt="{{ s.title }}">
@@ -25,27 +25,29 @@
       </div>
     </div>
 
-    <!-- Frosted-glass VIP Account Card matching real account.bilibili.com/big -->
+    <!-- Authenticated Frosted-glass VIP Account Card matching real account.bilibili.com/big -->
     <aside class="vip-account-card">
-      <div class="vac-top">
+      <div class="vac-top-banner">
         <img src="{{ current_user.avatar if current_user else '/static/avatars/user_default.jpg' }}" alt="">
         <div class="vac-user">
           <strong>{{ current_user.uname if current_user else '未登录' }}</strong>
-          <span class="vip-badge">{{ current_user.vip_label if current_user and current_user.is_vip else '普通会员' }}</span>
+          <span class="vip-badge">{{ current_user.vip_label if current_user and current_user.is_vip else '大会员' }}</span>
         </div>
       </div>
-      <div class="vac-divider">大会员特权</div>
+      <div class="vac-divider">我的大会员</div>
       <div class="vac-perks">
-        <div class="vac-perk"><span class="vp-ico">HD</span><span>会员超清看</span></div>
-        <div class="vac-perk"><span class="vp-ico">免</span><span>会员免费看</span></div>
-        <div class="vac-perk"><span class="vp-ico">先</span><span>会员抢先看</span></div>
-        <div class="vac-perk"><span class="vp-ico">音</span><span>杜比全景声</span></div>
+        <div class="vac-perk"><strong>{{ current_user.coins if current_user else 0 }}</strong><span>大积分</span></div>
+        <div class="vac-perk"><strong>{{ current_user.b_coins if current_user else 5 }}</strong><span>卡券包</span></div>
+        <div class="vac-perk"><strong>6</strong><span>开通记录</span></div>
+        <div class="vac-perk"><strong>已开</strong><span>自动续期</span></div>
       </div>
-      <button type="button" class="vac-cta" id="vip-renew-btn">
-        {% if current_user and current_user.is_vip %}续费大会员{% else %}成为大会员{% endif %}
-        <span class="vac-price-pill">低至0.4元/天</span>
-      </button>
-      <div class="vac-meta">当前持有 {{ current_user.coins if current_user else 0 }} 枚硬币 · {{ current_user.b_coins if current_user else 0 }} B币 · LV{{ current_user.level if current_user else 0 }}</div>
+      <div class="vac-btn-row">
+        <button type="button" class="vac-cta" id="vip-renew-btn">
+          {% if current_user and current_user.is_vip %}续费年度大会员{% else %}开通大会员{% endif %}
+          <span class="vac-price-pill">低至0.4元/天</span>
+        </button>
+        <button type="button" class="vac-gift-btn" onclick="document.getElementById('vip-renew-btn').click()">赠送</button>
+      </div>
     </aside>
   </div>
 </section>
@@ -53,19 +55,23 @@
 
 {% block body %}
 <main class="bili-container vip-main">
-  <!-- Horizontal Privilege Bar matching real account.bilibili.com/big -->
+  <!-- 4 Pastel Privilege Cards matching real authenticated account.bilibili.com/big -->
   <section class="vip-strip-row">
-    <a class="vip-strip-card" href="/anime">
+    <a class="vip-strip-card pink" href="/anime">
       <strong>超大专属 ›</strong>
-      <span>超级大会员专属电视端与4K臻彩视听</span>
+      <span>超级大会员专属特权</span>
     </a>
-    <a class="vip-strip-card" href="/movie">
-      <strong>大会员权益 ›</strong>
-      <span>番剧国创抢先看 · 院线电影免费点播</span>
+    <a class="vip-strip-card mint" href="/movie">
+      <strong>视听权益 ›</strong>
+      <span>畅享版权内容免费看、4K、杜比音效等</span>
     </a>
-    <a class="vip-strip-card" href="/mall">
-      <strong>福利领取 ›</strong>
-      <span>每月B币券 · 漫画漫读券 · 会员购满减礼</span>
+    <a class="vip-strip-card blue" href="/channel/电视剧">
+      <strong>社区权益 ›</strong>
+      <span>专属装扮、闪屏，点亮你的哔哩哔哩</span>
+    </a>
+    <a class="vip-strip-card gold" href="/mall">
+      <strong>生态权益 ›</strong>
+      <span>游戏礼包、会员购优惠、综艺抢先看</span>
     </a>
   </section>
 
