@@ -371,6 +371,19 @@ def map_real_url_to_local_path(
                 return "/read", "exact_read"
             if low_path.startswith("/cheese"):
                 return "/cheese", "exact_cheese"
+            if low_path.startswith("/v/topic/detail"):
+                tid = (qs.get("topic_id") or ["134242"])[0]
+                return f"/topic/{tid}", "exact_topic"
+            if low_path.startswith("/v/customer-service"):
+                return "/customer-service", "exact_customer_service"
+            if low_path.startswith("/blackroom/notice"):
+                return "/blackroom/notice", "exact_blackroom_notice"
+            if low_path.startswith("/blackroom"):
+                return "/blackroom", "exact_blackroom"
+            if low_path.startswith("/blackboard/x/act_list") or low_path.startswith("/blackboard/topic_list"):
+                return "/activity", "exact_activity"
+            if low_path.startswith("/bubble/"):
+                return "/topic/134242", "mapped_bubble_topic"
             if low_path.startswith("/v/") or low_path.startswith("/c/"):
                 prefix = "/v/" if low_path.startswith("/v/") else "/c/"
                 seg = low_path.split(prefix, 1)[1].strip("/").split("/")[0]
@@ -378,7 +391,7 @@ def map_real_url_to_local_path(
                     "douga": "动画", "music": "音乐", "dance": "舞蹈", "game": "游戏",
                     "knowledge": "知识", "tech": "科技数码", "sports": "体育运动", "car": "汽车",
                     "life": "VLOG", "food": "美食", "kichiku": "鬼畜", "fashion": "时尚美妆",
-                    "ent": "娱乐", "cinephile": "影视", "information": "资讯",
+                    "ent": "娱乐", "cinephile": "影视", "information": "资讯", "shortplay": "小剧场",
                 }
                 ch = v_map.get(seg, "动画")
                 return f"/channel/{quote(ch)}", "mapped_channel"
@@ -422,6 +435,10 @@ def map_real_url_to_local_path(
         if host == "account.bilibili.com":
             if "/coin" in low_path:
                 return "/account/coin", "exact_coin"
+            if "/setting" in low_path:
+                return "/account/setting", "exact_account_setting"
+            if "/account/home" in low_path or "/site/home" in low_path:
+                return "/account/home", "exact_account_home"
             return "/vip", "exact_vip"
         return None, "missing_route"
 
@@ -746,6 +763,8 @@ NON_C_END_B2B_HOSTS = (
     "dst.ctrip.com",
     "rulecenter.ctrip.com",
     "cm.bilibili.com",
+    "e.bilibili.com",
+    "cc.bilibili.com",
     "ir.bilibili.com",
     "jobs.bilibili.com",
     "app.bilibili.com",

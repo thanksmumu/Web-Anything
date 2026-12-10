@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}小黑屋 - 社区中心 - 哔哩哔哩{% endblock %}
+
+{% block body %}
+<!-- Dark-Blue Illustrated Banner matching real www.bilibili.com/blackroom/ban -->
+<section class="bbr-hero">
+  <div class="bili-container bbr-hero-inner">
+    <div class="bbr-user-box">
+      <div class="bbr-uhead">
+        <img src="{{ current_user.avatar if current_user else '/static/avatars/user_default.jpg' }}" alt="头像">
+        <div>
+          <strong>{{ current_user.uname if current_user else '青空旅人' }}</strong>
+          <span>遵守社区准则，无封禁记录</span>
+        </div>
+      </div>
+      <div class="bbr-ugrid">
+        <div class="bbr-ustat"><strong>100</strong><span>我的节操</span></div>
+        <div class="bbr-ustat"><strong>0</strong><span>封禁次数</span></div>
+      </div>
+    </div>
+
+    <div class="bbr-notice-box">
+      <div class="bbr-nhead">
+        <strong>社区公告板</strong>
+        <a href="/blackroom/notice">更多 ›</a>
+      </div>
+      <ul class="bbr-nlist">
+        <li><a href="/blackroom/notice"><em class="pin">置顶</em> 新版社区公约上线了！共同维护友善弹幕环境</a><span>2026-10-26</span></li>
+        <li><a href="/blackroom/notice">2026年十一月第四周风纪委员周报</a><span>2026-12-04</span></li>
+        <li><a href="/blackroom/notice">2026年十一月第三周风纪委员周报</a><span>2026-11-26</span></li>
+        <li><a href="/blackroom/notice">关于持续治理评论区刷屏与引战行为的公告</a><span>2026-11-18</span></li>
+      </ul>
+    </div>
+
+    <div class="bbr-rules-box">
+      <a class="bbr-rule-link" href="/blackroom/notice">社区规范 ›</a>
+      <a class="bbr-rule-link" href="/blackroom/notice">处罚条例 v2.0 ›</a>
+      <a class="bbr-join-btn" href="/customer-service">加入风纪委员会</a>
+    </div>
+  </div>
+</section>
+
+<main class="bili-container bbr-main">
+  <div class="bbr-toolbar">
+    <div class="bbr-tabs">
+      <a href="/blackroom" class="{% if active_tab == 'ban' %}active{% endif %}">公示动态</a>
+      <a href="/blackroom/notice" class="{% if active_tab == 'notice' %}active{% endif %}">社区公告板</a>
+    </div>
+    <div class="bbr-filters">
+      <select aria-label="来源筛选"><option>全部来源</option><option>评论区</option><option>私信</option><option>弹幕</option></select>
+      <select aria-label="类型筛选"><option>全部类型</option><option>发布违规信息</option><option>人身攻击</option><option>垃圾广告</option></select>
+    </div>
+  </div>
+
+  <div class="bbr-cards">
+    {% for item in cases %}
+    <article class="bbr-card">
+      <span class="bbr-skull">⚖</span>
+      <div class="bbr-card-head">
+        <div class="bbr-uico">TV</div>
+        <div>
+          <div class="bbr-uname">{{ item.user }}</div>
+          <div class="bbr-reason">{{ item.reason }} <strong class="bbr-punish">{{ item.punishment }}</strong></div>
+        </div>
+      </div>
+      <div class="bbr-case-body">
+        <div class="bbr-case-lbl">案情：</div>
+        <p>{{ item.detail }}</p>
+        <div class="bbr-case-meta">公示时间：{{ item.date }} · 来源：{{ item.source }}</div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</main>
+
+<style>
+.bbr-hero { background: linear-gradient(120deg, #273262 0%, #374a87 55%, #233059 100%); padding: 26px 0; color: #fff; }
+.bbr-hero-inner { padding-bottom: 0 !important; display: grid; grid-template-columns: 280px minmax(0, 1fr) 210px; gap: 20px; align-items: stretch; }
+.bbr-user-box { background: rgba(255,255,255,0.94); color: #18191c; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.bbr-uhead { display: flex; align-items: center; gap: 12px; }
+.bbr-uhead img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; }
+.bbr-uhead strong { display: block; font-size: 15px; }
+.bbr-uhead span { font-size: 12px; color: #61666d; }
+.bbr-ugrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.bbr-ustat { background: #f6f7f8; border: 1px solid #e3e5e7; border-radius: 8px; padding: 10px; text-align: center; }
+.bbr-ustat strong { display: block; font-size: 22px; color: #18191c; }
+.bbr-ustat span { font-size: 12px; color: #61666d; }
+.bbr-notice-box { background: rgba(45,126,216,0.52); border: 1px solid rgba(255,255,255,0.28); border-radius: 12px; padding: 16px 20px; }
+.bbr-nhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 16px; }
+.bbr-nhead a { color: #fff; font-size: 12px; text-decoration: none; border: 1px solid rgba(255,255,255,0.45); padding: 2px 10px; border-radius: 4px; }
+.bbr-nlist { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+.bbr-nlist li { display: flex; justify-content: space-between; gap: 12px; }
+.bbr-nlist a { color: #fff; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bbr-nlist em.pin { font-style: normal; background: #00aeec; padding: 1px 5px; border-radius: 3px; font-size: 11px; margin-right: 6px; }
+.bbr-nlist span { color: rgba(255,255,255,0.75); font-size: 12px; flex-shrink: 0; }
+.bbr-rules-box { display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.bbr-rule-link { background: rgba(255,255,255,0.92); color: #18191c; text-decoration: none; padding: 9px 14px; border-radius: 8px; font-size: 13.5px; font-weight: 600; text-align: center; }
+.bbr-join-btn { background: #00aeec; color: #fff; text-decoration: none; padding: 11px 14px; border-radius: 10px; font-size: 15px; font-weight: 700; text-align: center; box-shadow: 0 4px 12px rgba(0,174,236,0.35); }
+.bbr-main { padding-top: 22px; padding-bottom: 48px; }
+.bbr-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.bbr-tabs { display: flex; gap: 24px; font-size: 16px; }
+.bbr-tabs a { color: #61666d; text-decoration: none; padding-bottom: 4px; }
+.bbr-tabs a.active { color: #18191c; font-weight: 700; border-bottom: 2px solid #00aeec; }
+.bbr-filters { display: flex; gap: 10px; }
+.bbr-filters select { border: 1px solid #e3e5e7; border-radius: 6px; padding: 6px 12px; font-size: 13px; background: #fff; }
+.bbr-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bbr-card { position: relative; background: #fff; border: 1px solid #eceef0; border-radius: 10px; padding: 20px; }
+.bbr-skull { position: absolute; top: 0; right: 18px; background: #f25d8e; color: #fff; width: 32px; height: 34px; display: grid; place-items: center; border-radius: 0 0 6px 6px; font-size: 15px; }
+.bbr-card-head { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+.bbr-uico { width: 42px; height: 42px; border-radius: 50%; background: #eef1f4; color: #9499a0; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.bbr-uname { font-size: 13.5px; color: #61666d; }
+.bbr-reason { font-size: 14px; font-weight: 600; color: #18191c; margin-top: 3px; }
+.bbr-punish { color: #f25d8e; margin-left: 6px; }
+.bbr-case-lbl { font-size: 12px; color: #9499a0; margin-bottom: 6px; }
+.bbr-case-body p { margin: 0 0 12px; font-size: 13px; color: #4e535b; line-height: 1.7; }
+.bbr-case-meta { font-size: 12px; color: #9499a0; border-top: 1px solid #f1f2f3; padding-top: 10px; }
+</style>
+{% endblock %}

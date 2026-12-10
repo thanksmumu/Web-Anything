@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}{{ '个人中心' if active_sub == 'home' else '我的信息' }} - 哔哩哔哩{% endblock %}
+
+{% block body %}
+<!-- Bright Cyan Cloud Top Strip matching real account.bilibili.com/account/setting -->
+<section class="bacc-cloud-bar">
+  <div class="bili-container bacc-cloud-inner">
+    <span class="bacc-cloud-logo">bilibili</span>
+  </div>
+</section>
+
+<main class="bili-container bacc-shell">
+  <!-- Full 14-item Personal Center Sidebar matching real account.bilibili.com -->
+  <aside class="bacc-side">
+    <div class="bacc-side-title">个人中心</div>
+    <a href="/account/home" class="{% if active_sub == 'home' %}active{% endif %}">🏠 首 页</a>
+    <a href="/vip">⭐ 大 会 员</a>
+    <a href="/vip#points">🎁 会员积分</a>
+    <a href="/account/setting" class="{% if active_sub == 'setting' %}active{% endif %}">👤 我的信息</a>
+    <a href="/account/setting#avatar">🖼 我的头像</a>
+    <a href="/space/{{ current_user.uid }}">🏅 粉丝勋章</a>
+    <a href="/space/{{ current_user.uid }}">🏆 成就勋章</a>
+    <a href="/account/setting#security">🛡 账号安全</a>
+    <a href="/blackroom">🚫 黑名单管理</a>
+    <a href="/account/coin">🪙 我的硬币</a>
+    <a href="/history">🕒 我的记录</a>
+    <a href="/customer-service">📄 实名认证</a>
+    <a href="/vip">🎟 邀请注册</a>
+    <a href="/message">🔔 通知设置</a>
+    <div class="bacc-side-sep"></div>
+    <a href="/space/{{ current_user.uid }}">个人空间 ›</a>
+    <a href="/account/coin">我的钱包 ›</a>
+  </aside>
+
+  <section class="bacc-main">
+    {% if active_sub == 'home' %}
+    <div class="bacc-section-head"><span></span> 账号概览</div>
+    <div class="bacc-home-card">
+      <img src="{{ current_user.avatar }}" alt="{{ current_user.uname }}" class="bacc-home-ava">
+      <div class="bacc-home-meta">
+        <h2>{{ current_user.uname }} <span class="bacc-lv">LV{{ current_user.level }}</span> {% if current_user.is_vip %}<span class="bacc-vip">{{ current_user.vip_label or '大会员' }}</span>{% endif %}</h2>
+        <p>{{ current_user.bio or '这个人很懒，什么都没有写～' }}</p>
+        <div class="bacc-home-nums">
+          <span>硬币：<strong>{{ current_user.coins }}</strong></span>
+          <span>B币：<strong>{{ current_user.b_coins }}</strong></span>
+          <span>关注：<strong>{{ user_stats.following }}</strong></span>
+          <span>收藏：<strong>{{ user_stats.fav }}</strong></span>
+        </div>
+      </div>
+      <a class="bacc-save-btn" href="/account/setting" style="text-decoration:none">修改资料</a>
+    </div>
+    {% else %}
+    <div class="bacc-section-head"><span></span> 我的信息</div>
+    <form class="bacc-form" id="bacc-profile-form">
+      <div class="bacc-row">
+        <label for="bacc-uname">昵称：</label>
+        <div class="bacc-ctrl">
+          <input id="bacc-uname" name="uname" type="text" value="{{ current_user.uname }}" required>
+          <span class="bacc-hint">注：修改一次昵称需要消耗 6 个硬币</span>
+        </div>
+      </div>
+      <div class="bacc-row">
+        <label>用户名：</label>
+        <div class="bacc-ctrl bacc-static">bili_{{ current_user.uid }}</div>
+      </div>
+      <div class="bacc-row">
+        <label for="bacc-bio">我的签名：</label>
+        <div class="bacc-ctrl">
+          <textarea id="bacc-bio" name="bio" rows="4" placeholder="设置您的签名- ( ゜- ゜)つロ">{{ current_user.bio }}</textarea>
+        </div>
+      </div>
+      <div class="bacc-row">
+        <label>性别：</label>
+        <div class="bacc-ctrl bacc-gender-group">
+          <label class="bacc-pill"><input type="radio" name="gender" value="男" checked><span>男</span></label>
+          <label class="bacc-pill"><input type="radio" name="gender" value="女"><span>女</span></label>
+          <label class="bacc-pill"><input type="radio" name="gender" value="保密"><span>保密</span></label>
+        </div>
+      </div>
+      <div class="bacc-row">
+        <label for="bacc-bday">出生日期：</label>
+        <div class="bacc-ctrl">
+          <input id="bacc-bday" name="birthday" type="date" value="2000-01-01">
+        </div>
+      </div>
+      <div class="bacc-row">
+        <label>学校信息：</label>
+        <div class="bacc-ctrl bacc-static" style="color:#9499a0">*学校信息已同步至个人空间展示</div>
+      </div>
+      <div class="bacc-submit-wrap">
+        <button type="submit" class="bacc-save-btn">保存</button>
+        <span id="bacc-save-msg" style="margin-left:14px;font-size:13px;color:#00aeec"></span>
+      </div>
+    </form>
+    {% endif %}
+  </section>
+</main>
+
+<style>
+.bacc-cloud-bar { height: 86px; background: #00a0d8; position: relative; overflow: hidden; }
+.bacc-cloud-inner { padding-bottom: 0 !important; height: 100%; display: flex; align-items: center; }
+.bacc-cloud-logo { font-size: 36px; font-weight: 800; color: #fff; letter-spacing: -1px; }
+.bacc-shell { max-width: 980px; margin-top: 22px; padding-bottom: 56px; display: grid; grid-template-columns: 168px minmax(0, 1fr); background: #fff; border: 1px solid #e3e5e7; border-radius: 6px; padding-left: 0 !important; padding-right: 0 !important; overflow: hidden; }
+.bacc-side { border-right: 1px solid #eceef0; background: #fafafa; }
+.bacc-side-title { height: 50px; display: grid; place-items: center; font-size: 16px; color: #9499a0; border-bottom: 1px solid #eceef0; }
+.bacc-side a { display: block; padding: 12px 20px; text-decoration: none; color: #18191c; font-size: 13.5px; }
+.bacc-side a:hover { background: #eff1f4; }
+.bacc-side a.active { background: #00a1d6; color: #fff; font-weight: 600; }
+.bacc-side-sep { height: 1px; background: #eceef0; margin: 6px 0; }
+.bacc-main { padding: 0 32px 36px; }
+.bacc-section-head { height: 50px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #eceef0; color: #00a1d6; font-size: 14.5px; font-weight: 600; margin-bottom: 24px; }
+.bacc-section-head span { width: 4px; height: 16px; border-radius: 2px; background: #00a1d6; display: inline-block; }
+.bacc-form { display: flex; flex-direction: column; gap: 20px; }
+.bacc-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; font-size: 13.5px; }
+.bacc-row > label { text-align: right; color: #4e535b; padding-top: 8px; }
+.bacc-ctrl input[type="text"], .bacc-ctrl input[type="date"] { height: 34px; width: 240px; border: 1px solid #d7dbe0; border-radius: 4px; padding: 0 10px; font-size: 13.5px; }
+.bacc-ctrl textarea { width: 100%; max-width: 520px; border: 1px solid #d7dbe0; border-radius: 4px; padding: 10px 12px; font-size: 13.5px; box-sizing: border-box; }
+.bacc-hint { margin-left: 14px; font-size: 12.5px; color: #9499a0; }
+.bacc-static { padding-top: 8px; color: #61666d; }
+.bacc-gender-group { display: flex; gap: 10px; padding-top: 4px; }
+.bacc-pill input { display: none; }
+.bacc-pill span { display: inline-block; padding: 5px 14px; border: 1px solid #d7dbe0; border-radius: 4px; cursor: pointer; font-size: 13px; color: #61666d; }
+.bacc-pill input:checked + span { background: #00a1d6; border-color: #00a1d6; color: #fff; font-weight: 600; }
+.bacc-submit-wrap { padding-top: 16px; border-top: 1px solid #f1f2f3; text-align: center; }
+.bacc-save-btn { background: #00a1d6; color: #fff; border: 0; border-radius: 4px; padding: 9px 38px; font-size: 14px; cursor: pointer; }
+.bacc-home-card { display: flex; align-items: center; gap: 22px; background: #f8fafc; border: 1px solid #eceef0; border-radius: 10px; padding: 24px; }
+.bacc-home-ava { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.bacc-home-meta { flex: 1; }
+.bacc-home-meta h2 { margin: 0 0 8px; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+.bacc-lv { background: #ff6b3d; color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 3px; }
+.bacc-vip { background: #fb7299; color: #fff; font-size: 11px; padding: 1px 7px; border-radius: 3px; }
+.bacc-home-meta p { margin: 0 0 12px; font-size: 13.5px; color: #61666d; }
+.bacc-home-nums { display: flex; gap: 22px; font-size: 13px; color: #61666d; }
+.bacc-home-nums strong { color: #00a1d6; font-size: 15px; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('bacc-profile-form');
+  const msg = document.getElementById('bacc-save-msg');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const res = await fetch('/api/account/profile', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ uname: fd.get('uname'), bio: fd.get('bio') }),
+      });
+      const data = await res.json();
+      if (msg) msg.textContent = data.ok ? '✓ 个人资料已保存' : (data.error || '保存失败');
+    });
+  }
+});
+</script>
+{% endblock %}

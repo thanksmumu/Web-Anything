@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}客服中心 - 哔哩哔哩{% endblock %}
+
+{% block body %}
+<!-- Bright Cyan Header Banner matching real www.bilibili.com/v/customer-service -->
+<section class="bcs-banner">
+  <div class="bili-container bcs-banner-inner">
+    <div class="bcs-logo-txt">bilibili <span>客服中心</span></div>
+    <p>全天候自助服务 · 账号安全、大会员、投稿与社区问题一站式解决</p>
+  </div>
+</section>
+
+<main class="bili-container bcs-main">
+  <!-- 2x5 Self-Service Pastel Icon Grid -->
+  <section class="bcs-sec">
+    <h2>自助服务</h2>
+    <div class="bcs-grid">
+      {% for ico, lbl, bg, href in services %}
+      <a class="bcs-tile" href="{{ href }}">
+        <span class="bcs-circle" style="background:{{ bg }};">{{ ico }}</span>
+        <span>{{ lbl }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- FAQ Accordion with 3 Tabs -->
+  <section class="bcs-sec">
+    <div class="bcs-faq-head">
+      <h2>猜你想问</h2>
+      <a href="/blackroom">社区公约 ›</a>
+    </div>
+    <div class="bcs-tabs" id="bcs-tabs">
+      <button type="button" class="bcs-tab active" data-cat="all">猜你想问</button>
+      <button type="button" class="bcs-tab" data-cat="account">账号相关</button>
+      <button type="button" class="bcs-tab" data-cat="vip">付费增值</button>
+    </div>
+    <div class="bcs-faq-list" id="bcs-faq-list">
+      {% for faq in faqs %}
+      <details class="bcs-faq-item" data-cat="{{ faq.cat }}">
+        <summary><span class="bcs-dot">•</span> {{ faq.q }}</summary>
+        <p>{{ faq.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+
+<style>
+.bcs-banner { background: linear-gradient(135deg, #27b4f5 0%, #4ec9ff 60%, #76d7ff 100%); color: #fff; padding: 34px 0; text-align: center; }
+.bcs-banner-inner { padding-bottom: 0 !important; }
+.bcs-logo-txt { font-size: 32px; font-weight: 800; letter-spacing: -0.5px; }
+.bcs-logo-txt span { font-size: 20px; font-weight: 600; margin-left: 8px; opacity: 0.95; }
+.bcs-banner p { margin: 8px 0 0; font-size: 14px; opacity: 0.92; }
+.bcs-main { max-width: 1080px; padding-top: 32px; padding-bottom: 56px; }
+.bcs-sec { margin-bottom: 42px; }
+.bcs-sec h2 { margin: 0 0 24px; font-size: 20px; font-weight: 600; color: #18191c; }
+.bcs-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 28px 18px; }
+.bcs-tile { display: flex; flex-direction: column; align-items: center; gap: 10px; text-decoration: none; color: #4e535b; font-size: 13px; }
+.bcs-tile:hover { color: #00aeec; }
+.bcs-circle { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
+.bcs-faq-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.bcs-faq-head h2 { margin: 0; }
+.bcs-faq-head a { color: #9499a0; text-decoration: none; font-size: 13px; }
+.bcs-tabs { display: flex; gap: 10px; margin-bottom: 16px; }
+.bcs-tab { border: 1px solid #e3e5e7; background: #fff; color: #61666d; padding: 6px 14px; border-radius: 4px; font-size: 13px; cursor: pointer; }
+.bcs-tab.active { border-color: #00aeec; color: #00aeec; font-weight: 600; background: #f0faff; }
+.bcs-faq-item { border-bottom: 1px solid #f1f2f3; padding: 14px 4px; }
+.bcs-faq-item summary { cursor: pointer; font-size: 14.5px; color: #18191c; list-style: none; display: flex; align-items: center; gap: 8px; }
+.bcs-dot { color: #00aeec; font-weight: 800; }
+.bcs-faq-item p { margin: 10px 0 2px 16px; font-size: 13.5px; color: #61666d; line-height: 1.7; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#bcs-tabs .bcs-tab').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('#bcs-tabs .bcs-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const c = btn.dataset.cat;
+      document.querySelectorAll('#bcs-faq-list .bcs-faq-item').forEach(el => {
+        el.style.display = (c === 'all' || el.dataset.cat === c) ? '' : 'none';
+      });
+    };
+  });
+});
+</script>
+{% endblock %}

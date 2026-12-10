@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}{{ topic.title }} | bilibili话题{% endblock %}
+
+{% block body %}
+<div class="btopic-bg">
+  <main class="btopic-wrap">
+    <!-- Topic Header Card matching real www.bilibili.com/v/topic/detail -->
+    <section class="btopic-head-card">
+      <div class="btopic-initiator">
+        <img src="{{ topic.avatar }}" alt="{{ topic.initiator }}">
+        <span>{{ topic.initiator }} 发起</span>
+      </div>
+      <h1>{{ topic.title }}</h1>
+      <div class="btopic-stats">{{ topic.views }}浏览 · {{ topic.discussions }}讨论</div>
+      <p class="btopic-desc">{{ topic.desc }}</p>
+      <div class="btopic-actions">
+        <button type="button" class="btopic-join-btn" id="btopic-open-compose">参与话题</button>
+        <button type="button" class="btopic-ico-btn" id="btopic-like-btn">👍 <span id="btopic-like-cnt">{{ topic.likes }}</span></button>
+        <button type="button" class="btopic-ico-btn" id="btopic-fav-btn">☆ <span>{{ topic.favs }}</span></button>
+        <button type="button" class="btopic-ico-btn">↗ <span>{{ topic.shares }}</span></button>
+      </div>
+    </section>
+
+    <!-- Campaign Promo Strip -->
+    <section class="btopic-promo-card">
+      <div>
+        <div class="btopic-promo-title">🚩 {{ topic.campaign_title }}</div>
+        <div class="btopic-promo-sub">{{ topic.campaign_deadline }}截止 &nbsp; <span>{{ topic.title }}!</span></div>
+      </div>
+      <a class="btopic-orange-btn" href="/creator">立即参与</a>
+    </section>
+
+    <!-- Inline Topic Discussion Composer -->
+    <section class="btopic-compose" id="btopic-compose" style="display:none;">
+      <textarea id="btopic-post-text" rows="3" placeholder="分享你关于「{{ topic.title }}」的观点与推荐…"></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:10px;">
+        <button type="button" class="btopic-ico-btn" id="btopic-cancel-btn">取消</button>
+        <button type="button" class="btopic-join-btn" id="btopic-submit-btn">发布讨论</button>
+      </div>
+    </section>
+
+    <!-- Sort Tabs + Feed Cards -->
+    <section class="btopic-feed-box">
+      <div class="btopic-tabs">
+        <a href="/topic/{{ topic.id }}?sort=hot" class="{% if active_sort == 'hot' %}active{% endif %}">热门</a>
+        <a href="/topic/{{ topic.id }}?sort=new" class="{% if active_sort == 'new' %}active{% endif %}">最新</a>
+      </div>
+
+      <div id="btopic-feed-list">
+        {% for v in videos %}
+        <article class="btopic-card">
+          <div class="btopic-card-head">
+            <a class="btopic-up" href="/space/{{ v.owner_mid }}">
+              <img src="{{ v.owner_avatar }}" alt="{{ v.owner_name }}">
+              <div>
+                <strong>{{ v.owner_name }}</strong>
+                <span>{{ v.pubdate | fmt_date }} · 投稿了视频</span>
+              </div>
+            </a>
+            <button type="button" class="btopic-follow-btn">+ 关注</button>
+          </div>
+          <a class="btopic-video-embed" href="/video/{{ v.bvid }}">
+            <div class="btopic-vthumb">
+              <img src="{{ v.cover }}" alt="{{ v.title }}">
+              <span class="btopic-vdur">{{ v.duration | fmt_duration }}</span>
+            </div>
+            <div class="btopic-vinfo">
+              <h3>{{ v.title }}</h3>
+              <p>{{ v.description }}</p>
+              <div class="btopic-vstats">▶ {{ v.views | fmt_count }} &nbsp;&nbsp; 💬 {{ v.danmaku_count | fmt_count }}</div>
+            </div>
+          </a>
+          <div class="btopic-card-foot">
+            <span>↗ {{ v.shares | fmt_count }}</span>
+            <span>💬 {{ (v.danmaku_count // 2) + 18 }}</span>
+            <span>👍 {{ v.likes | fmt_count }}</span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</div>
+
+<style>
+.btopic-bg { background: #f6f7f8; min-height: calc(100vh - 64px); padding: 18px 0 48px; }
+.btopic-wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.btopic-head-card { background: linear-gradient(180deg, #e8f1f8 0%, #f5f7fa 100%); border-radius: 10px; padding: 22px 24px; }
+.btopic-initiator { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.78); padding: 4px 12px 4px 4px; border-radius: 18px; font-size: 12px; color: #61666d; margin-bottom: 10px; }
+.btopic-initiator img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.btopic-head-card h1 { margin: 0 0 8px; font-size: 22px; color: #18191c; }
+.btopic-stats { font-size: 12.5px; color: #9499a0; margin-bottom: 10px; }
+.btopic-desc { margin: 0 0 16px; font-size: 13.5px; color: #4e535b; line-height: 1.65; }
+.btopic-actions { display: flex; align-items: center; gap: 18px; }
+.btopic-join-btn { background: #00aeec; color: #fff; border: 0; border-radius: 6px; padding: 8px 22px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.btopic-ico-btn { background: transparent; border: 0; color: #61666d; font-size: 13px; cursor: pointer; }
+.btopic-promo-card { background: #fff; border-radius: 8px; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+.btopic-promo-title { font-size: 14px; font-weight: 600; color: #18191c; }
+.btopic-promo-sub { font-size: 12px; color: #9499a0; margin-top: 4px; }
+.btopic-promo-sub span { color: #ff7f24; }
+.btopic-orange-btn { background: #ff7f24; color: #fff; text-decoration: none; padding: 7px 18px; border-radius: 18px; font-size: 13px; font-weight: 600; }
+.btopic-compose { background: #fff; border-radius: 8px; padding: 16px 20px; }
+.btopic-compose textarea { width: 100%; border: 1px solid #e3e5e7; border-radius: 6px; padding: 10px 12px; font-size: 13.5px; box-sizing: border-box; resize: vertical; }
+.btopic-feed-box { background: #fff; border-radius: 8px; padding: 0 20px 12px; }
+.btopic-tabs { display: flex; gap: 28px; border-bottom: 1px solid #f1f2f3; padding-top: 14px; margin-bottom: 10px; }
+.btopic-tabs a { text-decoration: none; color: #61666d; font-size: 14px; padding-bottom: 10px; border-bottom: 2px solid transparent; }
+.btopic-tabs a.active { color: #00aeec; font-weight: 600; border-bottom-color: #00aeec; }
+.btopic-card { padding: 16px 0; border-bottom: 1px solid #f1f2f3; }
+.btopic-card:last-child { border-bottom: 0; }
+.btopic-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.btopic-up { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.btopic-up img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.btopic-up strong { display: block; font-size: 14px; color: #fb7299; }
+.btopic-up span { font-size: 12px; color: #9499a0; }
+.btopic-follow-btn { background: transparent; border: 0; color: #00aeec; font-size: 13px; cursor: pointer; }
+.btopic-video-embed { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 14px; border: 1px solid #eceef0; border-radius: 8px; overflow: hidden; text-decoration: none; color: inherit; background: #fff; }
+.btopic-vthumb { position: relative; aspect-ratio: 16 / 10; background: #18191c; }
+.btopic-vthumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.btopic-vdur { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,0.68); color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 3px; }
+.btopic-vinfo { padding: 12px 14px 10px 0; display: flex; flex-direction: column; }
+.btopic-vinfo h3 { margin: 0 0 8px; font-size: 15px; color: #18191c; line-height: 1.4; }
+.btopic-vinfo p { margin: 0; font-size: 12.5px; color: #61666d; line-height: 1.5; flex: 1; }
+.btopic-vstats { font-size: 12px; color: #9499a0; margin-top: 8px; }
+.btopic-card-foot { display: flex; justify-content: space-between; padding: 12px 40px 0; font-size: 12.5px; color: #61666d; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const openBtn = document.getElementById('btopic-open-compose');
+  const box = document.getElementById('btopic-compose');
+  const cancelBtn = document.getElementById('btopic-cancel-btn');
+  const submitBtn = document.getElementById('btopic-submit-btn');
+  const ta = document.getElementById('btopic-post-text');
+  const list = document.getElementById('btopic-feed-list');
+  if (openBtn && box) openBtn.onclick = () => { box.style.display = 'block'; ta && ta.focus(); };
+  if (cancelBtn && box) cancelBtn.onclick = () => { box.style.display = 'none'; };
+  if (submitBtn && ta && list) {
+    submitBtn.onclick = () => {
+      const txt = ta.value.trim();
+      if (!txt) return;
+      const art = document.createElement('article');
+      art.className = 'btopic-card';
+      art.innerHTML = '<div class="btopic-card-head"><div class="btopic-up"><div><strong>{{ current_user.uname if current_user else "我" }}</strong><span>刚刚 · 参与话题</span></div></div></div><p style="margin:6px 0 0;font-size:14px;color:#18191c;line-height:1.65"></p>';
+      art.querySelector('p').textContent = txt;
+      list.prepend(art);
+      ta.value = '';
+      box.style.display = 'none';
+    };
+  }
+  const lb = document.getElementById('btopic-like-btn');
+  const lc = document.getElementById('btopic-like-cnt');
+  if (lb && lc) lb.onclick = () => { lc.textContent = String(parseInt(lc.textContent || '22', 10) + 1); };
+});
+</script>
+{% endblock %}

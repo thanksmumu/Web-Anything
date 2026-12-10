@@ -1631,6 +1631,161 @@ def account_coin_page():
     return render_template("coin.html", query="")
 
 
+@app.route("/account/home")
+@app.route("/account/setting")
+def account_setting_page():
+    active_sub = "home" if request.path.rstrip("/") == "/account/home" else "setting"
+    return render_template("account_setting.html", active_sub=active_sub, query="")
+
+
+@app.route("/api/account/profile", methods=["POST"])
+def api_account_profile():
+    data = request.get_json(silent=True) or {}
+    uname = str(data.get("uname") or "").strip()[:32]
+    bio = str(data.get("bio") or "").strip()[:200]
+    if not uname:
+        return jsonify({"ok": False, "error": "昵称不能为空"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "error": "请先登录"}), 401
+        conn.execute("UPDATE users SET uname = ?, bio = ? WHERE uid = ?", (uname, bio, user["uid"]))
+        conn.commit()
+        return jsonify({"ok": True, "uname": uname, "bio": bio})
+    finally:
+        conn.close()
+
+
+@app.route("/topic")
+@app.route("/topic/<topic_id>")
+@app.route("/v/topic/detail")
+def topic_detail_page(topic_id: str | None = None):
+    tid = topic_id or request.args.get("topic_id", "134242").strip() or "134242"
+    active_sort = request.args.get("sort", "hot").strip() or "hot"
+    topics = {
+        "134242": {
+            "id": "134242", "title": "上B站聊推理", "initiator": "好奇星人知识喵",
+            "avatar": "/static/avatars/user_alt.jpg", "views": "1.2亿", "discussions": "13.4万",
+            "likes": 22, "favs": 46, "shares": 3,
+            "campaign_title": "推理多重宇宙 · 冬季征稿", "campaign_deadline": "2027-01-15 23:59",
+            "desc": "B站人文读书「推理季」高能集结！无论你痴迷本格、新本格、社会派还是硬核悬疑解说，这里都是你的专属讨论主场。",
+            "channels": ("知识", "影视", "动画"),
+        },
+        "135221": {
+            "id": "135221", "title": "科技数码年度好物大赏", "initiator": "科技探索君",
+            "avatar": "/static/avatars/user_default.jpg", "views": "8640万", "discussions": "9.2万",
+            "likes": 85, "favs": 140, "shares": 24,
+            "campaign_title": "2026 硬核评测激励计划", "campaign_deadline": "2027-01-31 23:59",
+            "desc": "分享你今年最满意的数码装备、AI 效率工具与极客 DIY 作品，一起盘点年度最值得关注的科技趋势。",
+            "channels": ("科技数码", "游戏", "知识"),
+        },
+    }
+    topic = topics.get(tid, topics["134242"])
+    conn = get_conn()
+    try:
+        order = "pubdate DESC" if active_sort == "new" else "views DESC"
+        ch_tuple = topic["channels"]
+        placeholders = ",".join("?" for _ in ch_tuple)
+        rows = [
+            dict(r)
+            for r in conn.execute(
+                f"SELECT * FROM videos WHERE channel IN ({placeholders}) ORDER BY {order} LIMIT 12",
+                ch_tuple,
+            ).fetchall()
+        ]
+        if not rows:
+            rows = _portal_videos(conn, 10)
+        return render_template("topic_detail.html", topic=topic, videos=rows, active_sort=active_sort, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/blackroom")
+@app.route("/blackroom/ban")
+@app.route("/blackroom/notice")
+@app.route("/blackroom/notice/<subkind>")
+def blackroom_page(subkind: str | None = None):
+    active_tab = "notice" if "/notice" in request.path else "ban"
+    cases = [
+        {
+            "user": "违规账号_8421", "reason": "在私信中发布违规引流信息", "punishment": "永久封禁",
+            "source": "私信举报", "date": "2026-12-09",
+            "detail": "经核实，该账号通过批量私信向其他用户发送站外不明链接并诱导下载非官方应用，严重违反《哔哩哔哩社区公约》，已依法依规予以永久封禁处理。提醒广大用户切勿轻信站外陌生链接。",
+        },
+        {
+            "user": "违规账号_3910", "reason": "在评论区批量发布刷屏广告", "punishment": "封禁 30 天",
+            "source": "评论区风纪", "date": "2026-12-08",
+            "detail": "该账号在多个热门分区视频评论区高频发布与视频内容无关的商业推广及重复刷屏文案，干扰正常社区讨论秩序，经核实予以 30 天封禁并清理全部违规评论。",
+        },
+        {
+            "user": "违规账号_5512", "reason": "在弹幕中发布引战与人身攻击言论", "punishment": "封禁 15 天",
+            "source": "弹幕举报", "date": "2026-12-07",
+            "detail": "该账号在番剧与赛事直播弹幕中持续发送辱骂、恶意剧透与人身攻击内容，破坏观影氛围。经风纪委员会众裁与审核复核，处以 15 天封禁并扣除社区节操值。",
+        },
+        {
+            "user": "违规账号_1208", "reason": "搬运他人原创稿件冒充自制", "punishment": "封禁 14 天",
+            "source": "版权申诉", "date": "2026-12-06",
+            "detail": "未经原作者授权擅自搬运站内外原创视频并勾选「自制」声明参加激励活动，核实后已下架侵权稿件并取消活动资格。",
+        },
+        {
+            "user": "违规账号_7743", "reason": "恶意诱导互动与虚假抽奖信息", "punishment": "永久封禁",
+            "source": "动态举报", "date": "2026-12-05",
+            "detail": "发布虚假抽奖动态骗取关注并引导用户添加站外联系方式，存在较高诈骗风险，平台已第一时间封禁处置。",
+        },
+        {
+            "user": "违规账号_6029", "reason": "多次违规发布不实资讯误导观众", "punishment": "封禁 7 天",
+            "source": "资讯核查", "date": "2026-12-04",
+            "detail": "在资讯分区多次拼接旧闻并编造夸大标题误导社区讨论，提醒后仍未整改，现按社区规范予以 7 天封禁公示。",
+        },
+    ]
+    return render_template("blackroom.html", active_tab=active_tab, cases=cases, query="")
+
+
+@app.route("/activity")
+@app.route("/blackboard/x/act_list")
+@app.route("/blackboard/x/act_list/")
+def activity_list_page():
+    active_cat = request.args.get("cat", "").strip()
+    events = [
+        {"title": "2026 冬季新番资讯站 · 追番日历全公开", "cat": "番剧", "date": "2026-12-08 15:06:07", "cover": "/static/portals/anime_hero.jpg", "href": "/anime", "desc": "涵盖本季 30+ 独家与高口碑新番，一键追番领取专属装扮与大会员福利。"},
+        {"title": "未来实验室 · 硬核黑科技入侵征稿", "cat": "科技", "date": "2026-12-05 14:58:35", "cover": "/static/portals/cheese_hero.jpg", "href": "/channel/%E7%A7%91%E6%8A%80%E6%95%B0%E7%A0%81", "desc": "AI 工程、机器人DIY、极客硬件评测全赛道开放，瓜分百万创作激励池！"},
+        {"title": "国创动画冬季盛典 · 高燃二创激励计划", "cat": "国创", "date": "2026-12-02 10:30:00", "cover": "/static/portals/guochuang_hero.jpg", "href": "/guochuang", "desc": "围绕《牧神记》《凡人修仙传》《灵笼》等热门国创投稿混剪与深度解析。"},
+        {"title": "宝藏影单在B站 · 年度口碑佳片展映", "cat": "影视", "date": "2026-11-28 20:06:34", "cover": "/static/portals/movie_hero.jpg", "href": "/movie", "desc": "高分院线大片、经典纪录片与年度必看剧集限时畅看。"},
+        {"title": "BilibiliWorld 2026 冬季嘉年华专题", "cat": "游戏", "date": "2026-11-24 12:00:00", "cover": "/static/portals/mall_hero.jpg", "href": "/mall", "desc": "线下舞台演出、热门游戏试玩、UP主签售与限定周边抢先看。"},
+        {"title": "年度音乐盘点 · 盛夏与冬日歌单征集", "cat": "音乐", "date": "2026-11-20 18:15:00", "cover": "/static/portals/anime_poster_alt.jpg", "href": "/v/popular/music", "desc": "翻唱、原创、演奏与虚拟歌姬全品类参与，冲击全站音乐热榜！"},
+    ]
+    filtered = [e for e in events if not active_cat or e["cat"] == active_cat] or events
+    return render_template("activity_list.html", active_cat=active_cat, events=filtered, query="")
+
+
+@app.route("/customer-service")
+@app.route("/v/customer-service")
+@app.route("/v/customer-service/")
+def customer_service_page():
+    services = [
+        ("🕒", "历史留言", "#fff5e6", "/message"),
+        ("🔁", "账号找回申诉", "#ffedf2", "/account/setting"),
+        ("💬", "社区违规申诉", "#ffedf2", "/blackroom"),
+        ("📄", "稿件申诉", "#fff5e6", "/creator"),
+        ("📱", "手机换绑", "#ffedf2", "/account/setting"),
+        ("🎮", "游戏常见问题", "#eaf7fd", "/game"),
+        ("⭐", "大会员续费", "#ffedf2", "/vip"),
+        ("👤", "账号安全管理", "#fff5e6", "/account/setting"),
+        ("❓", "帮助中心", "#fff5e6", "/blackroom/notice"),
+        ("🔒", "账号封禁申诉", "#ffedf2", "/blackroom"),
+    ]
+    faqs = [
+        {"cat": "account", "q": "我要如何投稿视频或专栏稿件？", "a": "点击页面右上角粉色「投稿」按钮进入创作中心，填写稿件标题、选择分区与封面，点击「立即投稿」即可发布并自动同步至个人空间与动态。"},
+        {"cat": "account", "q": "如何修改昵称、个人签名与账号信息？", "a": "进入「个人中心 → 我的信息」（/account/setting），修改昵称或个人签名后点击「保存」即可实时生效。"},
+        {"cat": "account", "q": "哔哩哔哩游戏账号如何查询与管理？", "a": "在顶部导航栏进入「游戏中心 → 我的」，即可统一查看已玩游戏、预约记录与历史下载。"},
+        {"cat": "vip", "q": "大会员有哪些核心权益？", "a": "开通大会员可畅享正版番剧/国创/电影抢先看、1080P60/4K 杜比视界高码率画质、每月 B币券返还与会员购专属折扣。"},
+        {"cat": "vip", "q": "硬币怎么获取与使用？", "a": "每日登录可获得 1 枚登录硬币，可在视频/番剧播放页给喜欢的作品投币支持，也可在「个人中心 → 我的硬币」查看近一周明细。"},
+        {"cat": "vip", "q": "会员购预售商品和漫展门票什么时候发货/出票？", "a": "展演电子票购票成功后实时出票；预售周边将按商品详情页标注的预计出货月份依次安排发货。"},
+    ]
+    return render_template("customer_service.html", services=services, faqs=faqs, query="")
+
+
 @app.route("/match")
 @app.route("/match/competition")
 @app.route("/match/detail/<match_id>")
