@@ -126,6 +126,15 @@
           <a href="/vacations/grouptravel" class="lsn_son_nav_LbhRN {% if active_subnav == 'grouptravel' %}active{% endif %}">跟团游</a>
           <a href="/vacations/results?category=private" class="lsn_son_nav_LbhRN">私家团</a>
           <a href="/vacations/results?category=free" class="lsn_son_nav_LbhRN">自由行</a>
+          <a href="/vacations/results?category=cruise" class="lsn_son_nav_LbhRN">邮轮</a>
+          <a href="/vacations/results?category=daytrip" class="lsn_son_nav_LbhRN">一日游</a>
+          <a href="/vacations/results?category=custom" class="lsn_son_nav_LbhRN">定制旅游</a>
+          <a href="/vacations/results?category=nearby" class="lsn_son_nav_LbhRN">周边游</a>
+          <a href="/vacations/results?category=luxury" class="lsn_son_nav_LbhRN">高端游</a>
+          <a href="/vacations/results?category=study" class="lsn_son_nav_LbhRN">游学</a>
+          <a href="/vacations/results?category=visa" class="lsn_son_nav_LbhRN">签证</a>
+          <a href="/vacations/results?category=insurance" class="lsn_son_nav_LbhRN">保险</a>
+          <a href="/corporate" class="lsn_son_nav_LbhRN">企业会奖</a>
         </div>
         {% endif %}
       </div>
@@ -168,8 +177,10 @@
         <a href="/gifts" class="lsn_top_nav_qdgwe"><span class="pc_home-lipinka lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">礼品卡</span></a>
         {% if active_nav == 'gifts' %}
         <div class="lsn_son_nav_wrap_TJFu2">
-          <a href="/gifts" class="lsn_son_nav_LbhRN {% if active_subnav == 'gifts_home' %}active{% endif %}">礼品卡首页</a>
+          <a href="/gifts" class="lsn_son_nav_LbhRN {% if active_subnav in ('gifts', 'gifts_home') %}active{% endif %}">礼品卡首页</a>
           <a href="/gifts/enterprise" class="lsn_son_nav_LbhRN {% if active_subnav == 'enterprise' %}active{% endif %}">企业采购</a>
+          <a href="/gifts?category=%E5%BF%83%E6%84%8F%E9%80%81%E7%A4%BC" class="lsn_son_nav_LbhRN">心意送礼</a>
+          <a href="/gifts?category=%E7%A6%8F%E8%A2%8B%E5%8D%A1" class="lsn_son_nav_LbhRN">礼品卡福袋</a>
         </div>
         {% endif %}
       </div>

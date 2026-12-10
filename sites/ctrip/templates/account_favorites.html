@@ -1,41 +1,159 @@
 {% extends "account_layout.html" %}
 {% block content %}
-<section class="ct-card">
-  <div class="ct-card-header">
-    <h1>我的收藏（{{ favorites|length }}）</h1>
-    <a href="/hotels" class="ct-btn ct-btn-sm">发现更多好酒店</a>
+<style>
+  .mf-box { background: #fff; border: 1px solid #e4eaf2; border-radius: 4px; overflow: hidden; }
+  .mf-tabs { display: flex; gap: 28px; padding: 0 22px; border-bottom: 1px solid #e6ebf2; background: #fff; }
+  .mf-tab {
+    padding: 14px 4px; font-size: 14px; color: #333; border: none; background: transparent;
+    cursor: pointer; border-bottom: 2px solid transparent; font-weight: 500;
+  }
+  .mf-tab.active { color: #0086f6; font-weight: 600; border-bottom-color: #0086f6; }
+  .mf-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 22px; background: #fafbfd; border-bottom: 1px solid #f0f3f7;
+  }
+  .mf-filter-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px;
+    border: 1px solid #dce3ec; border-radius: 3px; background: #fff;
+    font-size: 12px; color: #455873; cursor: pointer;
+  }
+  .mf-filter-chip.active { border-color: #0086f6; color: #0086f6; background: #eef6ff; }
+  .mf-batch-btn {
+    padding: 5px 14px; border: 1px solid #dce3ec; border-radius: 3px;
+    background: #fff; font-size: 12px; color: #333; cursor: pointer;
+  }
+  .mf-batch-btn.active { background: #0086f6; color: #fff; border-color: #0086f6; }
+
+  .mf-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    padding: 18px 22px 22px;
+  }
+  .mf-card {
+    border: 1px solid #edf0f5;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .16s ease;
+  }
+  .mf-card:hover { box-shadow: 0 4px 14px rgba(15, 41, 77, .1); }
+  .mf-img-wrap { position: relative; height: 142px; overflow: hidden; background: #f2f5fa; }
+  .mf-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mf-type-badge {
+    position: absolute; left: 0; top: 0;
+    background: rgba(15, 25, 40, .72); color: #fff;
+    font-size: 11px; padding: 2px 7px;
+  }
+  .mf-body { padding: 10px 10px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .mf-title { font-size: 13px; font-weight: 600; color: #222; line-height: 1.4; margin: 0 0 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mf-price { color: #ff6600; font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .mf-price small { font-size: 11px; font-weight: 400; color: #8c96a4; margin-left: 2px; }
+  .mf-drop { display: inline-block; background: #fff0e6; color: #ff5a00; font-size: 10px; padding: 0 4px; border-radius: 2px; margin-left: 4px; }
+  .mf-meta { font-size: 11px; color: #8c96a4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mf-del-form { margin: 8px 0 0; }
+  .mf-del-btn { width: 100%; padding: 4px 8px; border: 1px solid #e2e8f0; border-radius: 3px; background: #fafbfd; color: #66758c; font-size: 11px; cursor: pointer; }
+  .mf-del-btn:hover { border-color: #f85149; color: #d93025; background: #fff5f5; }
+  .mf-pager { display: flex; justify-content: flex-end; align-items: center; gap: 12px; padding: 12px 22px 18px; font-size: 12px; color: #66758c; border-top: 1px solid #f0f3f7; }
+
+  @media (max-width: 1080px) { .mf-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 720px) { .mf-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+
+<section class="mf-box">
+  <div class="mf-tabs" role="tablist" id="mf-tabs">
+    <button type="button" role="tab" class="mf-tab active" data-ftype="all">全部 ({{ favorites|length }})</button>
+    <button type="button" role="tab" class="mf-tab" data-ftype="hotel">酒店</button>
+    <button type="button" role="tab" class="mf-tab" data-ftype="flight">低价机票</button>
+  </div>
+
+  <div class="mf-toolbar">
+    <div style="display:flex;gap:10px;align-items:center;">
+      <label class="mf-filter-chip" id="mf-drop-chip">
+        <input type="checkbox" id="mf-drop-cb" style="margin:0;"> 降价
+      </label>
+      <span style="font-size:12px;color:#8c96a4;">共 <strong id="mf-count">{{ favorites|length }}</strong> 条收藏</span>
+    </div>
+    <button type="button" class="mf-batch-btn" id="mf-batch-btn">批量管理</button>
   </div>
 
   {% if favorites %}
-  <div class="ct-fav-grid">
+  <div class="mf-grid" id="mf-grid">
     {% for fav in favorites %}
-    <article class="ct-fav-card" data-fav-id="{{ fav.item_id }}">
-      <img class="ct-fav-thumb" src="{{ fav.image }}" alt="{{ fav.title }}">
-      <div class="ct-fav-body">
+    <article class="mf-card" data-fav-id="{{ fav.item_id }}" data-ftype="{{ fav.item_type }}" data-drop="{{ '1' if fav.price < 900 else '0' }}">
+      <a href="{{ fav.url }}" class="mf-img-wrap">
+        <img src="{{ fav.image }}" alt="{{ fav.title }}">
+        <span class="mf-type-badge">{{ '机票订阅' if fav.item_type == 'flight' else '酒店' }}</span>
+      </a>
+      <div class="mf-body">
         <div>
-          <h3 class="ct-fav-title"><a href="{{ fav.url }}" style="color:#0f294d;">{{ fav.title }}</a></h3>
-          <div class="ct-fav-meta">{{ fav.city }} · 评分 {{ fav.score }}分 · 收藏于 {{ fav.created_at }}</div>
-        </div>
-        <div class="ct-fav-foot">
-          <strong class="ct-price-amount" style="font-size:18px;">¥{{ fav.price }}<small style="font-size:12px;font-weight:400;">起</small></strong>
-          <div style="display:flex;gap:6px;">
-            <a href="{{ fav.url }}" class="ct-btn ct-btn-primary ct-btn-sm">查看详情</a>
-            <form method="post" action="/api/favorites/toggle" style="margin:0;">
-              <input type="hidden" name="item_type" value="{{ fav.item_type }}">
-              <input type="hidden" name="item_id" value="{{ fav.item_id }}">
-              <button type="submit" class="ct-btn ct-btn-sm">取消收藏</button>
-            </form>
+          <h3 class="mf-title"><a href="{{ fav.url }}">{{ fav.title }}</a></h3>
+          <div class="mf-price">
+            ¥{{ fav.price }}<small>起</small>
+            {% if fav.price < 900 %}<span class="mf-drop">降</span>{% endif %}
           </div>
+          <div class="mf-meta">★ {{ fav.score }}分 · {{ fav.city }}</div>
         </div>
+        <form method="post" action="/api/favorites/toggle" class="mf-del-form">
+          <input type="hidden" name="item_type" value="{{ fav.item_type }}">
+          <input type="hidden" name="item_id" value="{{ fav.item_id }}">
+          <button type="submit" class="mf-del-btn">取消收藏</button>
+        </form>
       </div>
     </article>
     {% endfor %}
   </div>
+  <div class="mf-pager">
+    <span>第1页</span>
+    <span style="color:#b5bec9;">首页</span>
+    <span style="color:#b5bec9;">上一页</span>
+    <a href="/hotels" style="color:#0086f6;">发现更多 ›</a>
+  </div>
   {% else %}
-    <div style="text-align:center;padding:42px 20px;color:#718096;">
-      <p style="margin:0 0 12px;">您还没有收藏任何酒店或旅行产品</p>
+    <div style="text-align:center;padding:48px 20px;color:#718096;">
+      <p style="margin:0 0 12px;">您还没有收藏任何酒店或低价机票</p>
       <a href="/hotels" class="ct-btn ct-btn-primary ct-btn-sm">去逛逛精选酒店</a>
     </div>
   {% endif %}
 </section>
+
+<script>
+(function(){
+  let curType = 'all';
+  const tabs = document.querySelectorAll('#mf-tabs .mf-tab');
+  const dropCb = document.getElementById('mf-drop-cb');
+  const dropChip = document.getElementById('mf-drop-chip');
+  const batchBtn = document.getElementById('mf-batch-btn');
+  const cards = document.querySelectorAll('#mf-grid .mf-card');
+  const cnt = document.getElementById('mf-count');
+
+  function applyFilter() {
+    let shown = 0;
+    const onlyDrop = dropCb && dropCb.checked;
+    if (dropChip) dropChip.classList.toggle('active', onlyDrop);
+    cards.forEach(c => {
+      const okType = (curType === 'all' || c.dataset.ftype === curType);
+      const okDrop = (!onlyDrop || c.dataset.drop === '1');
+      const vis = okType && okDrop;
+      c.style.display = vis ? '' : 'none';
+      if (vis) shown++;
+    });
+    if (cnt) cnt.textContent = shown;
+  }
+
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    curType = t.dataset.ftype;
+    applyFilter();
+  }));
+  if (dropCb) dropCb.addEventListener('change', applyFilter);
+  if (batchBtn) batchBtn.addEventListener('click', () => {
+    batchBtn.classList.toggle('active');
+    batchBtn.textContent = batchBtn.classList.contains('active') ? '完成管理' : '批量管理';
+  });
+})();
+</script>
 {% endblock %}

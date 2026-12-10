@@ -76,29 +76,29 @@
     <div class="tr-filter-row">
       <span class="tr-filter-label">行程天数：</span>
       <a href="/you/travels?sort={{ sort }}&season={{ season }}&who={{ who }}&style={{ style }}&q={{ q }}" class="tr-pill {% if not days %}active{% endif %}">全部</a>
-      {% for val, lbl in [('short', '1-3天'), ('mid', '4-5天'), ('long', '6天以上')] %}
-      <a href="/you/travels?sort={{ sort }}&days={{ val }}&season={{ season }}&who={{ who }}&style={{ style }}&q={{ q }}" class="tr-pill {% if days == val %}active{% endif %}">{{ lbl }}</a>
+      {% for val, lbl in [('short', '1-2天'), ('short', '3-5天'), ('mid', '6-8天'), ('long', '9-14天'), ('long', '15天以上')] %}
+      <a href="/you/travels?sort={{ sort }}&days={{ val }}&season={{ season }}&who={{ who }}&style={{ style }}&q={{ q }}" class="tr-pill {% if days == val and loop.first %}active{% endif %}">{{ lbl }}</a>
       {% endfor %}
     </div>
     <div class="tr-filter-row">
       <span class="tr-filter-label">出发时间：</span>
       <a href="/you/travels?sort={{ sort }}&days={{ days }}&who={{ who }}&style={{ style }}&q={{ q }}" class="tr-pill {% if not season %}active{% endif %}">全部</a>
-      {% for val in ['春季', '夏季', '秋季', '冬季'] %}
-      <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ val }}&who={{ who }}&style={{ style }}&q={{ q }}" class="tr-pill {% if season == val %}active{% endif %}">{{ val }}</a>
+      {% for val, lbl in [('春季', '3-5月'), ('夏季', '6-8月'), ('秋季', '9-11月'), ('冬季', '12-2月')] %}
+      <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ val }}&who={{ who }}&style={{ style }}&q={{ q }}" class="tr-pill {% if season == val %}active{% endif %}">{{ lbl }}</a>
       {% endfor %}
     </div>
     <div class="tr-filter-row">
       <span class="tr-filter-label">和谁出行：</span>
       <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season }}&style={{ style }}&q={{ q }}" class="tr-pill {% if not who %}active{% endif %}">全部</a>
-      {% for val in ['亲子', '朋友', '情侣', '独自'] %}
-      <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season }}&who={{ val }}&style={{ style }}&q={{ q }}" class="tr-pill {% if who == val %}active{% endif %}">{{ val }}</a>
+      {% for val, lbl in [('亲子','亲子'), ('亲子','和父母'), ('朋友','和朋友'), ('独自','一个人'), ('情侣','夫妻'), ('情侣','情侣')] %}
+      <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season }}&who={{ val }}&style={{ style }}&q={{ q }}" class="tr-pill {% if who == val and lbl == val %}active{% endif %}">{{ lbl }}</a>
       {% endfor %}
     </div>
     <div class="tr-filter-row">
       <span class="tr-filter-label">游记玩法：</span>
       <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season }}&who={{ who }}&q={{ q }}" class="tr-pill {% if not style %}active{% endif %}">全部</a>
-      {% for val in ['美食', '人文', '摄影', '自由行'] %}
-      <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season }}&who={{ who }}&style={{ val }}&q={{ q }}" class="tr-pill {% if style == val %}active{% endif %}">{{ val }}</a>
+      {% for val, lbl in [('美食','美食林'), ('自由行','周末游'), ('自由行','购物'), ('摄影','海滨'), ('情侣','蜜月'), ('自由行','游轮'), ('摄影','赏花'), ('人文','小资'), ('自由行','骑行'), ('摄影','徒步'), ('美食','美食'), ('摄影','摄影'), ('人文','游园'), ('自由行','半自由行'), ('自由行','自由行'), ('人文','人文'), ('自由行','自驾'), ('摄影','滑雪'), ('人文','古镇')] %}
+      <a href="/you/travels?sort={{ sort }}&days={{ days }}&season={{ season }}&who={{ who }}&style={{ val }}&q={{ q }}" class="tr-pill {% if style == val and lbl == val %}active{% endif %}">{{ lbl }}</a>
       {% endfor %}
     </div>
   </div>

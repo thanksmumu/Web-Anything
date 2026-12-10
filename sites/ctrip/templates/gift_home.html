@@ -1,173 +1,357 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>携程礼品卡 - 商务馈赠、员工福利、节日送礼、心意电子卡</title>
-  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/assets/mirror.css">
-  <link rel="stylesheet" href="/assets/gift-extra.css">
-</head>
-<body class="ct-gift-body" data-capture="gift-home">
-  <header class="gf-header">
-    <div class="gf-header-inner">
-      <div class="gf-brand">
-        <a href="/" class="gf-logo" id="brand-home" title="携程旅行网">
-          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
-        </a>
-        <nav class="gf-nav" aria-label="主导航">
-          <a href="/">首页</a>
-          <a href="/hotels">酒店</a>
-          <a href="/flights">机票</a>
-          <a href="/trains">火车票</a>
-          <a href="/vacations">旅游度假</a>
-          <a href="/gifts" id="nav-gift-home" class="active">礼品卡</a>
-        </nav>
-      </div>
-      <div class="gf-header-right">
-        <a href="/my/home">我的携程</a>
-        <a href="/orders">我的订单</a>
-        <a href="/my/messages">通知{% if unread_count %}<span class="gf-unread-dot">{{ unread_count }}</span>{% endif %}</a>
-        <a href="/customer-service">客服 95010</a>
-      </div>
-    </div>
-  </header>
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'gifts' %}
+{% set active_subnav = 'gifts' %}
+{% block extra_head %}
+<link rel="stylesheet" href="/assets/gift-extra.css">
+<style>
+  .lp-wrap { max-width: 1120px; margin: 0 auto; padding: 18px 24px 42px; }
+  .lp-top-grid { display: grid; grid-template-columns: 1fr 276px; gap: 16px; margin-bottom: 14px; }
+  .lp-promo {
+    background: linear-gradient(125deg, #a7cdf5 0%, #7bb4f0 48%, #5b9de8 100%);
+    border-radius: 12px;
+    padding: 28px 34px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 176px;
+    position: relative;
+    overflow: hidden;
+  }
+  .lp-promo-kicker { font-size: 16px; font-weight: 500; opacity: .95; margin-bottom: 6px; }
+  .lp-promo h1 { margin: 0 0 10px; font-size: 32px; font-weight: 800; letter-spacing: 1px; color: #fff; }
+  .lp-promo-sub { font-size: 13px; opacity: .92; margin: 0; }
+  .lp-promo-art {
+    width: 196px;
+    height: 120px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(15, 55, 115, .25);
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,.55);
+  }
+  .lp-promo-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-  <section class="gf-hero">
-    <div class="gf-wrap gf-hero-grid">
+  .lp-bal-card {
+    background: #fff;
+    border: 1px solid #e7edf5;
+    border-radius: 12px;
+    padding: 20px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    box-shadow: 0 4px 16px rgba(15, 41, 77, .05);
+  }
+  .lp-bal-lbl { font-size: 13px; color: #66758c; }
+  .lp-bal-val { font-size: 26px; font-weight: 700; color: #0f294d; margin: 4px 0 10px; }
+  .lp-bal-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff8f00, #ff6600);
+    color: #fff;
+    padding: 7px 26px;
+    border-radius: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .lp-bal-btn:hover { opacity: .92; }
+  .lp-bal-links { display: flex; gap: 14px; font-size: 12px; color: #455873; border-top: 1px solid #f0f3f7; padding-top: 10px; width: 100%; justify-content: center; }
+  .lp-bal-links a:hover { color: #0086f6; }
+
+  .lp-notice {
+    background: #f7f9fc;
+    border-radius: 6px;
+    padding: 9px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #5b6d82;
+    margin-bottom: 22px;
+  }
+  .lp-notice a { color: #0086f6; }
+
+  /* Horizontal Category Tabs matching lipin.ctrip.com */
+  .lp-tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    border-bottom: 1px solid #eef1f6;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .lp-tab {
+    position: relative;
+    padding: 8px 4px 12px;
+    font-size: 15px;
+    color: #333;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+  }
+  .lp-tab:hover { color: #0086f6; }
+  .lp-tab.active { color: #0f294d; font-weight: 700; border-bottom-color: #0f294d; }
+  .lp-hot-tag {
+    position: absolute;
+    top: -4px;
+    left: 2px;
+    background: #ff4d4f;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 0 4px;
+    border-radius: 3px;
+    line-height: 14px;
+  }
+
+  /* HOT Ranking + Gift Cards Row */
+  .lp-rank-layout {
+    display: grid;
+    grid-template-columns: 168px 1fr;
+    gap: 16px;
+    margin-bottom: 34px;
+    align-items: stretch;
+  }
+  .lp-rank-badge {
+    background: linear-gradient(160deg, #d7c5b2 0%, #c1ac96 100%);
+    border-radius: 12px;
+    padding: 22px 16px;
+    color: #4a3723;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .lp-rank-trophy {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+  }
+  .lp-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .lp-card {
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .16s ease, transform .16s ease;
+  }
+  .lp-card:hover { box-shadow: 0 8px 22px rgba(15,41,77,.1); transform: translateY(-2px); }
+  .lp-card-img { position: relative; height: 152px; overflow: hidden; background: #f6f8fb; }
+  .lp-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .lp-rank-num {
+    position: absolute;
+    left: 0;
+    top: 0;
+    background: #222;
+    color: #f6d58e;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 0 0 8px 0;
+  }
+  .lp-card-bd { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .lp-card-title { font-size: 14px; font-weight: 600; color: #222; margin: 0 0 4px; }
+  .lp-card-sub { font-size: 12px; color: #8c96a4; margin: 0 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lp-card-foot { display: flex; justify-content: space-between; align-items: center; }
+  .lp-price { color: #ff5a00; font-size: 16px; font-weight: 700; }
+  .lp-buy { padding: 4px 12px; background: #eef6ff; color: #0086f6; border-radius: 14px; font-size: 12px; font-weight: 600; }
+  .lp-buy:hover { background: #0086f6; color: #fff; }
+
+  /* Fudai Section */
+  .lp-center-h2 { text-align: center; font-size: 22px; font-weight: 700; color: #0f294d; margin: 32px 0 18px; }
+  .lp-fudai-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 34px; }
+  .lp-fudai-tile {
+    background: linear-gradient(180deg, #fffdf9 0%, #fff6ea 100%);
+    border: 1px solid #f5dfc0;
+    border-radius: 12px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lp-fudai-tile:hover { box-shadow: 0 6px 18px rgba(217,119,6,.14); }
+  .lp-fudai-top { display: flex; justify-content: space-between; align-items: center; }
+  .lp-fudai-title { font-size: 20px; font-weight: 800; color: #222; line-height: 1.3; }
+  .lp-fudai-title em { font-style: normal; color: #ff4d1a; }
+  .lp-fu-icon {
+    width: 44px; height: 52px; border-radius: 8px;
+    background: linear-gradient(145deg, #ffba52, #f5821f);
+    color: #fff; font-size: 20px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Enterprise & Mindful Gifting */
+  .lp-ent-box {
+    background: linear-gradient(135deg, #1b2430 0%, #2b384a 100%);
+    color: #e6c684;
+    border-radius: 12px;
+    padding: 26px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .lp-ent-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .lp-ent-item { background: rgba(255,255,255,.07); border: 1px solid rgba(230,198,132,.25); border-radius: 8px; padding: 12px 14px; color: #e2e8f0; font-size: 12px; }
+  .lp-ent-item strong { display: block; color: #f4d38b; font-size: 14px; margin-bottom: 4px; }
+
+  @media (max-width: 1024px) {
+    .lp-top-grid, .lp-rank-layout { grid-template-columns: 1fr; }
+    .lp-cards-grid, .lp-fudai-row { grid-template-columns: repeat(2, 1fr); }
+    .lp-ent-box { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="lp-wrap" data-capture="gift-home">
+  <!-- Top Promo Banner + Account Balance Card (matches lipin.ctrip.com) -->
+  <div class="lp-top-grid">
+    <a href="/gifts/virtual/471" class="lp-promo">
       <div>
-        <h1>携程礼品卡 · 把美好旅程送给重要的人</h1>
-        <p class="gf-hero-sub">覆盖酒店、机票、旅游度假、火车票、邮轮及门票玩乐全品类消费抵扣。支持电子卡秒发券密、实体鎏金礼盒顺丰直达、心意祝福定制与企业福利批量采购。</p>
-        <div class="gf-hero-pills">
-          <span class="gf-hero-pill">任我行全品类通用</span>
-          <span class="gf-hero-pill">100-1000元自定义面额</span>
-          <span class="gf-hero-pill">支持正规增值税发票</span>
-          <span class="gf-hero-pill">3年超长有效期</span>
-        </div>
-        <a href="/gifts/virtual/471" class="gf-hero-cta">立即选购热销电子卡 &rsaquo;</a>
+        <div class="lp-promo-kicker">预购礼品卡</div>
+        <h1>乐享增值大礼包</h1>
+        <p class="lp-promo-sub">任我行全品类通用 · 电子卡秒发券密 · 实体礼盒顺丰直达 · 3年超长有效期</p>
       </div>
-      <div class="gf-hero-visual">
+      <div class="lp-promo-art">
         <img src="/assets/gifts/43a163b5d4628820968d2160.jpg" alt="携程礼品卡热销卡面展示">
       </div>
+    </a>
+    <div class="lp-bal-card">
+      <div class="lp-bal-lbl">账户余额</div>
+      <div class="lp-bal-val">¥ 0.00 <span style="font-size:16px;color:#9aa5b5;">›</span></div>
+      <a href="/my/wallet" class="lp-bal-btn">立即充值</a>
+      <div class="lp-bal-links">
+        <a href="/my/wallet">领用礼品卡</a>
+        <span style="color:#dce3ec;">|</span>
+        <a href="/orders?type=gift">查询卡面额</a>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <main class="gf-wrap">
-    <div class="gf-notice" role="region" aria-label="礼品卡快讯">
+  <div class="lp-notice" role="region" aria-label="礼品卡快讯">
+    <span>携程礼品卡快讯：福袋产品政策调整 · 热销电子任我行卡下单即发券密，买5000立赠120元旅行金</span>
+    <a href="/orders?type=gift">查看我的礼品卡订单 ›</a>
+  </div>
+
+  <!-- Category Tabs (matching official lipin.ctrip.com) -->
+  <nav class="lp-tabs-bar" role="tablist" id="gift-category-tabs" aria-label="礼品卡分类">
+    {% for tab in category_tabs %}
+    <a href="/gifts{% if tab.value %}?category={{ tab.value | urlencode }}{% endif %}"
+       role="tab"
+       aria-selected="{{ 'true' if active_category == tab.value else 'false' }}"
+       data-gift-cat="{{ tab.value }}"
+       class="lp-tab {% if active_category == tab.value %}active{% endif %}">
+      {% if loop.first %}<span class="lp-hot-tag">HOT</span>热销榜{% else %}{{ tab.label }}{% endif %}
+    </a>
+    {% endfor %}
+    <a href="/gifts/enterprise" class="lp-tab">商务答谢</a>
+    <a href="/gifts?category={{ '电子卡' | urlencode }}" class="lp-tab">邮件赠礼</a>
+  </nav>
+
+  <!-- HOT Ranking Showcase + Cards Grid -->
+  <section class="lp-rank-layout" aria-label="热销榜礼品卡">
+    <div class="lp-rank-badge">
       <div>
-        <span class="gf-notice-badge">携程礼品卡快讯</span>
-        <span>热销电子任我行卡下单即发券密；双季福袋买5000立赠120元旅行金；企业采购专线 95010 转 7 转 1。</span>
+        <div style="font-size:19px;font-weight:800;margin-bottom:4px;">HOT热销榜</div>
+        <div style="font-size:12px;opacity:.85;">由销量、浏览等得出</div>
       </div>
-      <a href="/orders?type=gift">查看我的礼品卡订单 &rsaquo;</a>
+      <div class="lp-rank-trophy">🏆</div>
+      <div style="font-size:12px;">共 <strong id="gf-visible-count">{{ cards|length }}</strong> 款精选</div>
     </div>
-
-    <!-- Category Tabs -->
-    <section class="gf-tabs-bar" aria-label="礼品卡分类">
-      <div class="gf-tabs" role="tablist" id="gift-category-tabs">
-        {% for tab in category_tabs %}
-        <a href="/gifts{% if tab.value %}?category={{ tab.value | urlencode }}{% endif %}"
-           role="tab"
-           aria-selected="{{ 'true' if active_category == tab.value else 'false' }}"
-           data-gift-cat="{{ tab.value }}"
-           class="gf-tab {% if active_category == tab.value %}active{% endif %}">{{ tab.label }}</a>
-        {% endfor %}
-      </div>
-      <span class="gf-tab-count">热销榜 · 共 <strong id="gf-visible-count">{{ cards|length }}</strong> 款礼品卡</span>
-    </section>
-
-    <!-- Main Gift Card Grid -->
-    <section class="gf-grid" id="gift-card-grid" aria-label="礼品卡列表">
-      {% for card in cards %}
-      <article class="gf-card" data-card-id="{{ card.id }}" data-card-category="{{ card.category }}">
+    <div class="lp-cards-grid" id="gift-card-grid">
+      {% for card in cards[:3] %}
+      <article class="lp-card" data-card-id="{{ card.id }}" data-card-category="{{ card.category }}">
         <a href="/gifts/virtual/{{ card.id }}"
-           class="gf-card-img-wrap"
+           class="lp-card-img"
            {% if card.id == '471' %}id="gift-electronic-card-0"{% endif %}>
-          <img src="{{ card.thumb_image }}" alt="{{ card.title }}" loading="eager">
-          <span class="gf-card-rank">TOP {{ '%02d'|format(card.sales_rank) }}</span>
-          <span class="gf-card-type-pill">{{ card.scope }} · {{ card.card_type }}</span>
+          <img src="{{ card.thumb_image }}" alt="{{ card.title }}">
+          <span class="lp-rank-num">{{ '%02d'|format(card.sales_rank) }}</span>
         </a>
-        <div class="gf-card-body">
+        <div class="lp-card-bd">
           <div>
-            <h3 class="gf-card-title">
-              <a href="/gifts/virtual/{{ card.id }}" style="color:inherit;">{{ card.title }}</a>
-            </h3>
-            <p class="gf-card-sub">{{ card.subtitle }}</p>
-            {% if card.bonus_text %}
-            <span class="gf-card-bonus">{{ card.bonus_text }}</span>
-            {% endif %}
+            <h3 class="lp-card-title"><a href="/gifts/virtual/{{ card.id }}">{{ card.title }}</a></h3>
+            <p class="lp-card-sub">{{ card.subtitle }}</p>
           </div>
-          <div class="gf-card-foot">
-            <span class="gf-card-price">¥{{ card.default_amount }}<small>起</small></span>
-            <a href="/gifts/virtual/{{ card.id }}" class="gf-buy-link">立即选购</a>
+          <div class="lp-card-foot">
+            <span class="lp-price">¥{{ card.default_amount }}<small style="font-size:11px;font-weight:400;color:#8c96a4;">起</small></span>
+            <a href="/gifts/virtual/{{ card.id }}" class="lp-buy">立即选购</a>
           </div>
         </div>
       </article>
       {% endfor %}
-    </section>
-
-    <!-- Fudai Highlight Block -->
-    <section class="gf-section-box" id="fudai-section">
-      <div class="gf-section-head">
-        <h2>礼品卡福袋 · 储值赠礼金</h2>
-        <a href="/gifts?category={{ '福袋卡' | urlencode }}">查看全部福袋 &rsaquo;</a>
-      </div>
-      <div class="gf-fudai-grid">
-        {% for fc in fudai_cards %}
-        <a href="/gifts/virtual/{{ fc.id }}" class="gf-fudai-card">
-          <div>
-            <div style="font-size:17px;font-weight:700;color:#0f294d;margin-bottom:4px;">{{ fc.title }}</div>
-            <div style="font-size:13px;color:#5c6b7e;">{{ fc.subtitle }}</div>
-          </div>
-          <span style="flex-shrink:0;padding:8px 16px;background:#ff5a00;color:#fff;border-radius:8px;font-weight:700;font-size:13px;">立即抢购</span>
-        </a>
-        {% endfor %}
-      </div>
-    </section>
-
-    <!-- Enterprise Solutions Block -->
-    <section class="gf-section-box" id="enterprise-section">
-      <div class="gf-section-head">
-        <h2>携程企业福利 · 采购解决方案</h2>
-        <a href="/gifts/virtual/8801">前往企业专享卡采购 &rsaquo;</a>
-      </div>
-      <div class="gf-ent-grid">
-        <div class="gf-ent-tile">
-          <h3>全场景员工福利</h3>
-          <p>覆盖节日福利、司龄激励与商旅补贴，支持企业定制专属卡面及祝福函。</p>
-        </div>
-        <div class="gf-ent-tile">
-          <h3>合规财税发票</h3>
-          <p>支持对公银行转账与在线支付，快速开具正规增值税电子普通/专用发票。</p>
-        </div>
-        <div class="gf-ent-tile">
-          <h3>专属大客户服务</h3>
-          <p>一对一企业采购顾问全程跟进（热线：95010 转 7 转 1，09:00-18:00）。</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Collapsible non-obstructing enterprise inquiry dock -->
-  <div class="gf-float-dock" id="gf-float-dock">
-    <div class="gf-float-popover" id="gf-float-popover" hidden>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong style="color:#0f294d;font-size:14px;">企业采购顾问</strong>
-        <button type="button" id="gf-float-close" style="border:0;background:none;color:#66758c;cursor:pointer;font-size:15px;" aria-label="收起浮窗">&times;</button>
-      </div>
-      <p style="margin:0 0 8px;">根据企业福利与商务礼赠需求，提供专属定制方案与开票服务。</p>
-      <div style="font-weight:700;color:#0070e0;margin-bottom:10px;">采购热线：95010 转 7 转 1</div>
-      <a href="/gifts/virtual/8801" style="display:block;text-align:center;padding:7px 12px;background:#0086f6;color:#fff;border-radius:6px;font-weight:600;">查看企业专享卡</a>
     </div>
-    <button type="button" class="gf-float-btn" id="gf-float-toggle" aria-expanded="false">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>
-      <span>企业采购 / 客服</span>
-    </button>
+  </section>
+
+  <!-- Fudai Gift Cards Section -->
+  <h2 class="lp-center-h2" id="fudai-section">福袋礼品卡</h2>
+  <section class="lp-fudai-row">
+    {% set fudai_presets = [('买5000', '送120', '任我行电子卡'), ('买3000', '送80', '任我行电子卡'), ('买2000', '送50', '任我行电子卡'), ('买1000', '送30', '任我行电子卡')] %}
+    {% for buy_t, bonus_t, scope_t in fudai_presets %}
+    {% set target_fc = fudai_cards[loop.index0] if loop.index0 < fudai_cards|length else (cards[0] if cards else {'id': '471'}) %}
+    <a href="/gifts/virtual/{{ target_fc.id }}" class="lp-fudai-tile">
+      <div class="lp-fudai-top">
+        <div class="lp-fudai-title">{{ buy_t }}<br><em>{{ bonus_t }}</em></div>
+        <div class="lp-fu-icon">福</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8c6e4b;">
+        <span>{{ scope_t }}</span>
+        <span style="color:#ff5a00;font-weight:700;">立即抢购 ›</span>
+      </div>
+    </a>
+    {% endfor %}
+  </section>
+
+  <!-- Heartfelt Gifting (Physical vs Electronic) -->
+  <h2 class="lp-center-h2">心意送礼 送礼更有新意</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:32px;">
+    <a href="/gifts?category={{ '实体经典' | urlencode }}" style="border:1px solid #e6ebf2;border-radius:10px;padding:18px 22px;background:#fafcff;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <strong style="font-size:17px;color:#0f294d;">实体卡</strong>
+        <p style="margin:6px 0 0;font-size:13px;color:#66758c;">鎏金礼盒装 · 顺丰包邮直达 · 商务答谢体面之选</p>
+      </div>
+      <span style="padding:7px 16px;background:#0086f6;color:#fff;border-radius:16px;font-size:13px;font-weight:600;">去选购 ›</span>
+    </a>
+    <a href="/gifts?category={{ '电子卡' | urlencode }}" style="border:1px solid #e6ebf2;border-radius:10px;padding:18px 22px;background:#fafcff;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <strong style="font-size:17px;color:#0f294d;">电子卡</strong>
+        <p style="margin:6px 0 0;font-size:13px;color:#66758c;">下单秒发券密 · 支持微信/邮件心意转赠 · 灵活面额</p>
+      </div>
+      <span style="padding:7px 16px;background:#0086f6;color:#fff;border-radius:16px;font-size:13px;font-weight:600;">去选购 ›</span>
+    </a>
   </div>
 
-  <footer class="gf-footer">
-    Copyright &copy; 1999-2026, ctrip.com. All rights reserved. | 上海携程国际旅行社有限公司（单用途预付卡备案号：310000CCH0021）| 客服热线：95010
-  </footer>
-  <script src="/assets/mirror.js"></script>
-  <script src="/assets/gifts.js"></script>
-</body>
-</html>
+  <!-- Enterprise Solutions Banner -->
+  <section class="lp-ent-box" id="enterprise-section">
+    <div style="flex:1;">
+      <div style="font-size:13px;opacity:.85;margin-bottom:4px;">携程企业福利-解决方案</div>
+      <h2 style="margin:0 0 8px;font-size:22px;color:#f4d38b;">企业采购 · 员工福利与商务馈赠定制</h2>
+      <div class="lp-ent-grid">
+        <div class="lp-ent-item"><strong>全场景员工福利</strong>覆盖节日福利、司龄激励与商旅补贴，支持定制企业专属卡面。</div>
+        <div class="lp-ent-item"><strong>合规财税发票</strong>支持对公转账与在线支付，快速开具正规增值税电子普通/专用发票。</div>
+        <div class="lp-ent-item"><strong>专属大客户服务</strong>一对一采购顾问跟进（热线：95010 转 7 转 1，09:00-18:00）。</div>
+      </div>
+    </div>
+    <a href="/gifts/enterprise" style="flex-shrink:0;padding:10px 24px;border:1px solid #e6c684;border-radius:20px;color:#f4d38b;font-weight:600;white-space:nowrap;">查看企业采购方案 ›</a>
+  </section>
+</div>
+<script src="/assets/gifts.js"></script>
+{% endblock %}

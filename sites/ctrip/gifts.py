@@ -81,8 +81,11 @@ def install(app, connect=None):
         cards = [c for c in all_cards if not raw_cat or c['category'] == raw_cat]
         fudai_cards = [c for c in all_cards if c['category'] == '福袋卡']
 
+        from account import get_session_state
         return render_template(
             'gift_home.html',
+            page_title='携程礼品卡,商务馈赠,员工福利,活动奖品,节日送礼',
+            session_state=get_session_state(db_connect),
             cards=cards,
             all_cards=all_cards,
             fudai_cards=fudai_cards,

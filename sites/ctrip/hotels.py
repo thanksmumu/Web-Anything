@@ -224,7 +224,22 @@ def _render_hotel_card_html(h: dict, stay_qs: str) -> str:
 def install(app, connect):
     @app.get('/hotels')
     def hotel_entry():
-        return render_template('capture-hotel-entry.html')
+        from account import get_session_state
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute(
+                'SELECT * FROM hotels ORDER BY CASE city WHEN "上海" THEN 0 WHEN "北京" THEN 1 WHEN "杭州" THEN 2 WHEN "三亚" THEN 3 ELSE 4 END, score DESC, id ASC'
+            ).fetchall()]
+        finally:
+            conn.close()
+        active_city = (request.args.get('city') or request.args.get('destination') or '上海').strip()
+        return render_template(
+            'hotels_home.html',
+            page_title='携程酒店预订 - 国内海外酒店价格查询【携程酒店】',
+            session_state=get_session_state(connect),
+            featured_hotels=rows[:24],
+            active_city=active_city,
+        )
 
     @app.get('/api/hotels/search')
     def api_hotels_search():

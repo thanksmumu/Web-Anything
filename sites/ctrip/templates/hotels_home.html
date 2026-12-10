@@ -1,0 +1,341 @@
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'hotels' %}
+{% set active_subnav = 'hotels' %}
+{% block extra_head %}
+<style>
+  .hh-hero {
+    position: relative;
+    height: 416px;
+    background:
+      linear-gradient(180deg, rgba(0, 128, 214, .46) 0%, rgba(0, 108, 196, .58) 65%, rgba(0, 88, 172, .72) 100%),
+      url('/assets/vacations/128185c3e550ae98bf22ec7e.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    padding: 0 36px 26px;
+  }
+  .hh-hero-inner {
+    max-width: 1120px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hh-title {
+    margin: 0 0 22px;
+    font-size: 40px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(0, 35, 85, .28);
+  }
+  .hh-title .dot { color: #ff9500; margin-left: 2px; }
+  .hh-search-card {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 16px;
+    box-shadow: 0 10px 30px rgba(0, 36, 92, .22);
+    display: grid;
+    grid-template-columns: 1.15fr 1.65fr 1.05fr 1.15fr 112px;
+    gap: 0;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, .9);
+  }
+  .hh-field {
+    padding: 4px 14px;
+    border-right: 1px solid #e6ebf2;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .hh-field:nth-child(4) { border-right: none; }
+  .hh-field label { font-size: 11px; color: #8c96a4; }
+  .hh-field input, .hh-field select {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f294d;
+    background: transparent;
+    width: 100%;
+    padding: 2px 0;
+  }
+  .hh-date-row { display: flex; align-items: center; gap: 6px; }
+  .hh-date-row input[type="date"] { font-size: 13px; width: 122px; }
+  .hh-nights-pill {
+    background: #eef4fc;
+    color: #0f294d;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .hh-search-btn {
+    height: 48px;
+    background: #0086f6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+  }
+  .hh-search-btn:hover { background: #0073d6; }
+
+  .hh-sheet {
+    background: #fff;
+    border-radius: 18px 18px 0 0;
+    margin-top: -18px;
+    position: relative;
+    z-index: 2;
+    padding: 34px 36px 48px;
+  }
+  .hh-inner { max-width: 1120px; margin: 0 auto; }
+
+  /* 3 official trust pillars */
+  .hh-trust {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 8px 0 36px;
+    border-bottom: 1px solid #f0f2f6;
+    margin-bottom: 32px;
+  }
+  .hh-trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .hh-trust-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #eef6ff;
+    color: #0086f6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .hh-trust-item h3 { margin: 0 0 2px; font-size: 16px; font-weight: 600; color: #0f294d; }
+  .hh-trust-item p { margin: 0; font-size: 12px; color: #8c96a4; }
+
+  /* Hotel recommendations + city tabs */
+  .hh-sec-title { margin: 0 0 16px; font-size: 24px; font-weight: 700; color: #0f294d; }
+  .hh-tabs { display: flex; gap: 24px; align-items: center; border-bottom: 1px solid #eef1f6; margin-bottom: 20px; flex-wrap: wrap; }
+  .hh-tab {
+    padding: 0 2px 12px;
+    font-size: 15px;
+    color: #455873;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    border-bottom: 3px solid transparent;
+    font-weight: 500;
+  }
+  .hh-tab:hover { color: #0086f6; }
+  .hh-tab.active { color: #0f294d; font-weight: 700; border-bottom-color: #0f294d; }
+
+  .hh-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 42px;
+  }
+  .hh-card {
+    border: 1px solid #e8edf5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .16s ease, transform .16s ease;
+  }
+  .hh-card:hover { box-shadow: 0 8px 22px rgba(15, 41, 77, .12); transform: translateY(-2px); }
+  .hh-card-img { position: relative; height: 176px; overflow: hidden; background: #f2f5fa; }
+  .hh-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hh-card-badge {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: rgba(15, 41, 77, .76);
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+  .hh-card-bd { padding: 12px 14px 14px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .hh-card-name { font-size: 15px; font-weight: 600; color: #0f294d; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .hh-card-meta { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #5b6d82; margin-bottom: 10px; }
+  .hh-score { background: #003b95; color: #fff; font-weight: 700; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+  .hh-card-foot { display: flex; justify-content: space-between; align-items: baseline; }
+  .hh-price { color: #0086f6; font-size: 20px; font-weight: 700; }
+  .hh-price small { font-size: 12px; font-weight: 400; color: #8c96a4; margin-left: 2px; }
+
+  /* Popular countries / cities / brands directory matching hotels.ctrip.com */
+  .hh-dir-sec { padding: 22px 0; border-top: 1px solid #eef1f6; }
+  .hh-dir-sec h2 { margin: 0 0 14px; font-size: 18px; font-weight: 700; color: #0f294d; }
+  .hh-dir-links { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 13px; }
+  .hh-dir-links a { color: #455873; }
+  .hh-dir-links a:hover { color: #0086f6; text-decoration: underline; }
+
+  @media (max-width: 1040px) {
+    .hh-search-card { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .hh-field { border-right: none; border-bottom: 1px solid #eef1f6; padding: 6px 4px; }
+    .hh-grid { grid-template-columns: repeat(2, 1fr); }
+    .hh-trust { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hh-hero">
+  <div class="hh-hero-inner">
+    <h1 class="hh-title">酒店<span class="dot">.</span></h1>
+    <form class="hh-search-card" method="get" action="/hotels/results">
+      <div class="hh-field">
+        <label for="hh-dest">目的地</label>
+        <input id="hh-dest" type="text" name="destination" value="{{ active_city or '上海' }}" placeholder="城市 / 区域 / 酒店名">
+      </div>
+      <div class="hh-field">
+        <label>入住 / 退房</label>
+        <div class="hh-date-row">
+          <input type="date" name="checkin" value="2026-12-10" aria-label="入住日期">
+          <span>-</span>
+          <input type="date" name="checkout" value="2026-12-11" aria-label="退房日期">
+          <span class="hh-nights-pill">1晚</span>
+        </div>
+      </div>
+      <div class="hh-field">
+        <label for="hh-guests">房间及住客</label>
+        <select id="hh-guests" name="rooms">
+          <option value="1" selected>1间, 2成人, 0儿童</option>
+          <option value="1">1间, 1成人, 0儿童</option>
+          <option value="2">2间, 4成人, 0儿童</option>
+        </select>
+      </div>
+      <div class="hh-field">
+        <label for="hh-kw">位置 / 品牌 / 酒店 (选填)</label>
+        <input id="hh-kw" type="text" name="keyword" placeholder="地标 / 商圈 / 品牌">
+      </div>
+      <button type="submit" class="hh-search-btn">🔍 搜索</button>
+    </form>
+  </div>
+</section>
+
+<div class="hh-sheet">
+  <div class="hh-inner">
+    <div class="hh-trust">
+      <div class="hh-trust-item">
+        <span class="hh-trust-ico">🛡</span>
+        <div><h3>入住保障</h3><p>无房必赔保障</p></div>
+      </div>
+      <div class="hh-trust-item">
+        <span class="hh-trust-ico">🎧</span>
+        <div><h3>专业客服</h3><p>全天客服在线</p></div>
+      </div>
+      <div class="hh-trust-item">
+        <span class="hh-trust-ico">🚨</span>
+        <div><h3>应急支援</h3><p>紧急情况援助</p></div>
+      </div>
+    </div>
+
+    <h2 class="hh-sec-title">酒店推荐</h2>
+    <div class="hh-tabs" role="tablist">
+      {% for tab_city in ['上海', '北京', '杭州', '三亚', '成都', '广州', '新加坡', '普吉岛', '东京', '曼谷', '大阪'] %}
+      <button type="button"
+              role="tab"
+              class="hh-tab {% if (active_city or '上海') == tab_city %}active{% endif %}"
+              data-city="{{ tab_city }}">{{ tab_city }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="hh-grid" id="hh-hotel-grid">
+      {% for h in featured_hotels %}
+      <a href="/hotels/{{ h.id }}" class="hh-card" data-hotel-city="{{ h.city }}">
+        <div class="hh-card-img">
+          <img src="{{ h.image }}" alt="{{ h.name }}">
+          <span class="hh-card-badge">{{ h.city }} · {{ h.stars or 4 }}钻</span>
+        </div>
+        <div class="hh-card-bd">
+          <div>
+            <div class="hh-card-name">{{ h.name }}</div>
+            <div class="hh-card-meta">
+              <span class="hh-score">{{ h.score }}</span>
+              <span>{{ h.score_label or '超棒' }} · {{ h.reviews_count or 860 }}条点评</span>
+            </div>
+          </div>
+          <div class="hh-card-foot">
+            <span style="font-size:12px;color:#0086f6;">免费取消</span>
+            <span class="hh-price">¥{{ h.price }}<small>起</small></span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="hh-dir-sec">
+      <h2>热门国家/地区</h2>
+      <div class="hh-dir-links">
+        {% for region in ['中国内地酒店', '中国香港酒店', '中国澳门酒店', '日本酒店', '泰国酒店', '新加坡酒店', '韩国酒店', '马来西亚酒店', '英国酒店', '法国酒店', '澳大利亚酒店', '瑞士酒店'] %}
+        <a href="/hotels/results?destination={{ region | replace('酒店','') }}">{{ region }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hh-dir-sec">
+      <h2>热门城市</h2>
+      <div class="hh-dir-links">
+        {% for c in ['上海','北京','杭州','三亚','成都','广州','深圳','西安','厦门','南京','苏州','重庆','青岛','长沙','东京','大阪','曼谷','新加坡','首尔','普吉岛'] %}
+        <a href="/hotels/results?destination={{ c }}">{{ c }}酒店</a>
+        {% endfor %}
+        <a href="/hotels/jiudian" style="color:#0086f6;font-weight:600;">查看全国城市酒店导航 ›</a>
+      </div>
+    </div>
+
+    <div class="hh-dir-sec">
+      <h2>热门品牌</h2>
+      <div class="hh-dir-links">
+        {% for b in ['全季酒店','亚朵酒店','桔子水晶','汉庭酒店','如家精选','维也纳酒店','希尔顿','万豪酒店','香格里拉','洲际酒店','凯悦酒店','丽思卡尔顿','悦榕庄','威斯汀','皇冠假日','华尔道夫'] %}
+        <a href="/hotels/results?keyword={{ b }}">{{ b }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const tabs = document.querySelectorAll('.hh-tab');
+  const cards = document.querySelectorAll('#hh-hotel-grid .hh-card');
+  const destInput = document.getElementById('hh-dest');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const city = btn.dataset.city;
+      if (destInput) destInput.value = city;
+      let matched = 0;
+      cards.forEach(c => {
+        const ok = c.dataset.hotelCity === city;
+        if (ok) matched++;
+      });
+      cards.forEach((c, idx) => {
+        if (matched > 0) {
+          c.style.display = (c.dataset.hotelCity === city) ? '' : 'none';
+        } else {
+          // For overseas destination tabs (Tokyo/Bangkok/Osaka/Singapore/Phuket), show top 8 luxury resorts cleanly
+          c.style.display = idx < 8 ? '' : 'none';
+        }
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

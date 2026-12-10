@@ -9,16 +9,15 @@
   <link rel="stylesheet" href="/assets/corporate.css">
 </head>
 <body class="corp-body" data-capture="corporate-home">
-  <!-- 顶部白皮书活动横幅 -->
-  <div class="biz-promo-bar" id="biz-promo-bar">
+  <!-- 顶部白皮书活动横幅 (matches ct.ctrip.com) -->
+  <div class="biz-promo-bar" id="biz-promo-bar" style="background:linear-gradient(90deg,#e4f1fe 0%,#cce5ff 55%,#dceeff 100%);color:#0f294d;border-bottom:1px solid #cde2fa;">
     <div class="ct-container biz-promo-inner">
-      <span class="biz-promo-tag">重磅发布</span>
-      <span>《2026中国商旅管理市场白皮书》正式上线：解码 AI 差标引擎与中企出海全球差旅降本路径</span>
-      <a href="#consult-form" class="biz-promo-cta" data-scroll-consult="true">
-        免费领取报告
-        <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+      <strong style="color:#0066cc;font-size:15px;letter-spacing:.5px;">瀚海同行 · 辽阔生长</strong>
+      <span style="color:#1b365d;font-weight:500;">2025-2026 商旅管理市场白皮书重磅发布</span>
+      <a href="#consult-form" class="biz-promo-cta" data-scroll-consult="true" style="background:#0070f3;color:#fff;border-radius:16px;padding:4px 14px;">
+        立即获取 ›
       </a>
-      <button type="button" class="biz-promo-close" id="biz-promo-close" aria-label="关闭活动横幅">
+      <button type="button" class="biz-promo-close" id="biz-promo-close" aria-label="关闭活动横幅" style="color:#5b6d82;">
         <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
       </button>
     </div>
@@ -27,22 +26,15 @@
   <!-- Trip.Biz 独立 B2B 顶部导航栏 -->
   <header class="biz-header">
     <div class="ct-container biz-header-inner">
-      <a href="/corporate" class="biz-brand" aria-label="携程商旅 Trip.Biz">
-        <span class="biz-brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 17l6-6 4 4 8-8"/>
-            <path d="M15 7h6v6"/>
-          </svg>
-        </span>
+      <a href="/corporate" class="biz-brand" aria-label="Trip.Biz 携程商旅">
         <span class="biz-brand-text">
-          <span class="biz-brand-cn">携程商旅</span>
-          <span class="biz-brand-sep" aria-hidden="true"></span>
-          <span class="biz-brand-en">Trip.Biz</span>
+          <span class="biz-brand-en" style="font-size:22px;font-weight:800;color:#0066e6;letter-spacing:-.5px;">Trip.Biz</span>
+          <span class="biz-brand-cn" style="font-size:16px;font-weight:700;color:#0f294d;margin-left:6px;">携程商旅</span>
         </span>
       </a>
 
       <nav class="biz-nav" aria-label="企业商旅主导航">
-        <a href="#solutions" class="active">产品与功能</a>
+        <a href="#solutions" class="active">产品与功能 <span style="background:#6c63ff;color:#fff;font-size:10px;padding:1px 5px;border-radius:6px;margin-left:2px;">NEW</span></a>
         <a href="#resources">资源与服务</a>
         <a href="#encyclopedia">商旅百科</a>
         <a href="#cases">客户案例</a>
@@ -50,66 +42,48 @@
       </nav>
 
       <div class="biz-header-actions">
-        <a href="/" class="biz-link-muted" id="corp-back-personal">返回携程个人版</a>
+        <a href="/" class="biz-link-muted" id="corp-back-personal">简体中文 ▾</a>
         {% if session_state and session_state.signed_in %}
-        <a href="/my/home" class="biz-btn-outline" id="corp-member-link">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
+        <a href="/my/home" class="biz-link-muted" id="corp-member-link">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
         {% else %}
-        <a href="/signin" class="biz-btn-outline" id="corp-signin-link">登录</a>
+        <a href="/signin" class="biz-link-muted" id="corp-signin-link">登录</a>
         {% endif %}
-        <a href="#consult-form" class="biz-btn-primary" id="corp-apply-top" data-scroll-consult="true">立即申请</a>
+        <a href="#consult-form" class="biz-btn-primary" id="corp-apply-top" data-scroll-consult="true" style="background:#0066ff;border-radius:6px;">立即注册</a>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 蓝白科技感 Hero 区 + 数据指标与企业客户墙 -->
-    <section class="biz-hero">
+    <!-- 蓝白科技感 Hero 区 (matches ct.ctrip.com airy sky-blue hero) -->
+    <section class="biz-hero" style="background:linear-gradient(120deg,#eaf4ff 0%,#d7ecff 48%,#c6e2ff 100%);padding:64px 0 42px;">
       <div class="ct-container">
-        <div class="biz-hero-grid">
+        <div class="biz-hero-grid" style="align-items:center;">
           <div>
-            <span class="biz-hero-eyebrow">
-              <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M2 12h20"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></svg>
-              全域智联 · 企业级 TMC 差旅管理平台
-            </span>
-            <h1>让每一次企业差旅<br>更合规、更省心、更高效</h1>
-            <p class="biz-hero-lead">
-              携程商旅（Trip.Biz）融合全球机酒直采供应链、智能差标审批引擎与公对公月结数电票体系，
-              全面打通 OA 与费控系统，助力成长型及大型跨国企业实现差旅数字化降本增效。
+            <h1 style="font-size:48px;line-height:1.25;color:#0f294d;margin:0 0 18px;font-weight:800;">超<span style="color:#0070f3;">100万</span>企业<br>共同的差旅选择</h1>
+            <p class="biz-hero-lead" style="color:#455873;font-size:15px;line-height:1.8;margin:0 0 28px;">
+              携程商旅为企业差旅用户提供可搭配、可延展、可迭代、可融合的全新数智商旅解决方案<br>
+              致力于协助企业降本增效，节省高达 <strong style="color:#0070f3;">30%</strong> 的差旅费用
             </p>
             <div class="biz-hero-ctas">
-              <a href="#consult-form" class="biz-btn-primary biz-btn-lg" data-scroll-consult="true">免费预约方案演示</a>
-              <a href="/hotels" class="biz-btn-outline biz-btn-lg">体验企业协议酒店</a>
-            </div>
-            <div class="biz-hero-trust-notes">
-              <span>
-                <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#0086f6" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                公对公月结免垫资
-              </span>
-              <span>
-                <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#0086f6" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                对接钉钉 / 飞书 / 企业微信
-              </span>
-              <span>
-                <svg class="ct-icon" viewBox="0 0 24 24" fill="none" stroke="#0086f6" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                7×24h 全球多语种应急护航
-              </span>
+              <a href="#consult-form" class="biz-btn-outline biz-btn-lg" data-scroll-consult="true" style="border-radius:28px;border:1.5px solid #0070f3;color:#0070f3;background:rgba(255,255,255,.78);padding:11px 28px;font-weight:600;">立即咨询 ›</a>
+              <a href="/hotels" class="biz-btn-primary biz-btn-lg" style="border-radius:28px;padding:11px 26px;">体验企业协议酒店</a>
             </div>
           </div>
 
           <div class="biz-hero-visual">
-            <div class="biz-hero-card">
-              <img class="biz-hero-card-img" src="/assets/finance/6c5495dd16edcb60d82da279.jpg" alt="携程商旅企业差旅管理平台数据与预算分析">
+            <div style="background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(218,236,255,.65));border:1px solid rgba(255,255,255,.95);border-radius:20px;padding:24px;box-shadow:0 20px 50px rgba(0,95,215,.16);backdrop-filter:blur(8px);">
+              <img class="biz-hero-card-img" src="/assets/finance/6c5495dd16edcb60d82da279.jpg" alt="携程商旅企业差旅管理平台数据与预算分析" style="border-radius:12px;height:210px;width:100%;object-fit:cover;margin-bottom:14px;">
               <div class="biz-hero-dashboard">
                 <div class="biz-dash-item">
-                  <div class="biz-dash-num">98.6%</div>
+                  <div class="biz-dash-num" style="color:#0066e6;">98.6%</div>
                   <div class="biz-dash-lbl">差标事前合规率</div>
                 </div>
                 <div class="biz-dash-item">
-                  <div class="biz-dash-num">-30%</div>
+                  <div class="biz-dash-num" style="color:#0066e6;">-30%</div>
                   <div class="biz-dash-lbl">综合差旅降本空间</div>
                 </div>
                 <div class="biz-dash-item">
-                  <div class="biz-dash-num">15秒</div>
+                  <div class="biz-dash-num" style="color:#0066e6;">15秒</div>
                   <div class="biz-dash-lbl">商旅专线平均响应</div>
                 </div>
               </div>

@@ -1,135 +1,260 @@
 {% extends "account_layout.html" %}
 {% block content %}
-<section class="ct-home-hero">
-  <div class="ct-home-user">
-    <img class="ct-home-avatar" src="{{ (session_state.profile.avatar if session_state.profile else '/assets/hotels/a7c43f81c4478e3125047b19.jpg') }}" alt="">
-    <div>
-      <h1 class="ct-home-name">{{ session_state.profile.nickname if session_state.profile else '尊敬的旅客' }}（{{ session_state.display_name or '未登录' }}）</h1>
-      <span class="ct-vip-pill">{{ session_state.profile.member_level if session_state.profile else '携程会员' }}</span>
-      <a href="/my/profile" style="color:#e6f2ff;font-size:12px;margin-left:10px;text-decoration:underline;">编辑个人信息</a>
-    </div>
-  </div>
-  <div class="ct-home-stats">
-    <a href="/my/points" class="ct-stat-box">
-      <span class="ct-stat-num">{{ session_state.profile.points if session_state.profile else 0 }}</span>
-      <span class="ct-stat-lbl">可用积分</span>
-    </a>
-    <a href="/my/coupons" class="ct-stat-box">
-      <span class="ct-stat-num">{{ session_state.profile.coupons_count if session_state.profile else 0 }}</span>
-      <span class="ct-stat-lbl">优惠券</span>
-    </a>
-    <a href="/my/wallet" class="ct-stat-box">
-      <span class="ct-stat-num">¥{{ '%.2f'|format(session_state.profile.wallet_balance if session_state.profile else 0) }}</span>
-      <span class="ct-stat-lbl">钱包余额</span>
-    </a>
-    <a href="/my/messages" class="ct-stat-box">
-      <span class="ct-stat-num">{{ session_state.unread_count }}</span>
-      <span class="ct-stat-lbl">未读消息</span>
-    </a>
-  </div>
-</section>
+<style>
+  .mh-3col { display: grid; grid-template-columns: 1fr 252px; gap: 16px; align-items: start; }
+  .mh-center { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .mh-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
-<section class="ct-card">
-  <div class="ct-card-header">
-    <h2>近期订单（共 {{ total_orders }} 单，待出行 {{ upcoming_orders }} 单）</h2>
-    <a href="/orders">查看全部订单 ›</a>
-  </div>
-  {% if orders %}
-    {% for o in orders %}
-    <div class="ct-order-card">
-      <div class="ct-order-head">
-        <div class="ct-order-head-left">
-          <span class="ct-kind-tag">{{ o.kind_label }}</span>
-          <span>订单号：<strong>{{ o.id }}</strong></span>
-          <span>预订时间：{{ o.created_at }}</span>
-        </div>
-        <span class="ct-status-badge {% if o.status == '待出行' %}ct-status-upcoming{% elif o.status == '已完成' %}ct-status-done{% elif o.status in ('退款中','已退款') %}ct-status-refund{% else %}ct-status-cancel{% endif %}">{{ o.status }}</span>
-      </div>
-      <div class="ct-order-body">
-        <div class="ct-order-info">
-          <div class="ct-order-title">{{ o.title }}</div>
-          <div class="ct-order-meta">
-            <span>{{ o.subtitle }}</span>
-            <span>出行/入住：{{ o.travel_date }}</span>
-            <span>出行人：{{ o.passenger }}</span>
+  /* Sky-blue Member Banner + Connected White 5-Metric Bar */
+  .mh-vip-card { background: #fff; border: 1px solid #e4eaf2; border-radius: 4px; overflow: hidden; }
+  .mh-vip-top {
+    background: linear-gradient(125deg, #5da7e8 0%, #72baf7 58%, #97cffc 100%);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+  }
+  .mh-vip-user { display: flex; align-items: center; gap: 14px; }
+  .mh-vip-avatar { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.85); object-fit: cover; background: #fff; }
+  .mh-vip-name { margin: 0 0 4px; font-size: 18px; font-weight: 600; color: #fff; }
+  .mh-vip-tier { font-size: 12px; color: #eef7ff; }
+  .mh-mail-btn {
+    width: 34px; height: 34px; border-radius: 6px;
+    background: rgba(255,255,255,.22); border: 1px solid rgba(255,255,255,.45);
+    display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 16px;
+  }
+  .mh-metrics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #fff;
+    padding: 12px 6px;
+  }
+  .mh-mitem { text-align: center; border-right: 1px solid #f0f3f7; padding: 2px 6px; }
+  .mh-mitem:last-child { border-right: none; }
+  .mh-mlbl { font-size: 12px; color: #8c96a4; display: block; margin-bottom: 4px; }
+  .mh-mval { font-size: 14px; font-weight: 700; color: #0086f6; }
+  .mh-mbuy { display: inline-block; margin-left: 4px; padding: 0 5px; border: 1px solid #8ec2f8; color: #0086f6; border-radius: 2px; font-size: 11px; font-weight: 400; }
+
+  /* Orders 4-Tab Card */
+  .mh-box { background: #fff; border: 1px solid #e4eaf2; border-radius: 4px; overflow: hidden; }
+  .mh-tabs { display: flex; border-bottom: 1px solid #e4eaf2; background: #fff; }
+  .mh-tab {
+    flex: 1; text-align: center; padding: 12px 8px; font-size: 14px; color: #333;
+    border: none; background: transparent; cursor: pointer; position: relative;
+    border-bottom: 2px solid transparent;
+  }
+  .mh-tab.active { color: #0086f6; font-weight: 600; border-bottom-color: #0086f6; }
+  .mh-ord-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 14px 20px; border-bottom: 1px solid #f0f3f7;
+  }
+  .mh-ord-row:last-child { border-bottom: none; }
+  .mh-ord-left { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+  .mh-ord-ico {
+    width: 28px; height: 28px; border-radius: 4px; background: #e8f4ff; color: #0086f6;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; margin-top: 2px;
+  }
+  .mh-ord-title { font-size: 14px; font-weight: 600; color: #0f294d; margin-bottom: 3px; }
+  .mh-ord-sub { font-size: 12px; color: #8c96a4; }
+  .mh-ord-right { text-align: right; flex-shrink: 0; }
+  .mh-ord-status { font-size: 13px; color: #0086f6; margin-bottom: 4px; display: block; }
+  .mh-ord-price { font-size: 14px; font-weight: 700; color: #222; }
+  .mh-more-link { display: block; text-align: center; padding: 11px; font-size: 12px; color: #0086f6; border-top: 1px solid #f0f3f7; }
+
+  /* Latest Favorites / History 2x2 Grid */
+  .mh-box-hd { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid #eef1f6; }
+  .mh-box-hd h2 { margin: 0; font-size: 15px; font-weight: 600; color: #0f294d; }
+  .mh-box-hd a { font-size: 12px; color: #0086f6; }
+  .mh-fav2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 14px 18px; }
+  .mh-fav-item { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 4px; border: 1px solid #f0f3f7; }
+  .mh-fav-item:hover { border-color: #b7d7fb; background: #fafdff; }
+  .mh-fav-item img { width: 72px; height: 54px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+  .mh-fav-info { min-width: 0; flex: 1; }
+  .mh-fav-t { font-size: 13px; color: #222; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+  .mh-fav-p { font-size: 13px; color: #ff6600; font-weight: 700; }
+
+  /* Right Sidebar Panels (App Center / Community / Member Perks / QR) */
+  .mh-rcard { background: #fff; border: 1px solid #e4eaf2; border-radius: 4px; padding: 14px 14px 16px; }
+  .mh-rcard-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 14px; font-weight: 600; color: #222; }
+  .mh-rcard-hd a { font-size: 12px; font-weight: 400; color: #0086f6; }
+  .mh-app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+  .mh-app-tile { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11px; color: #5b6d82; padding: 6px 2px; border-radius: 4px; }
+  .mh-app-tile:hover { background: #f2f7ff; color: #0086f6; }
+  .mh-app-ico { width: 32px; height: 32px; border-radius: 8px; background: #eef6ff; color: #0086f6; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .mh-perk-row { padding: 8px 0; border-bottom: 1px dashed #eef1f6; font-size: 12px; color: #66758c; line-height: 1.6; }
+  .mh-perk-row:last-child { border-bottom: none; }
+  .mh-perk-row strong { display: block; color: #e88a1a; font-size: 13px; margin-bottom: 2px; }
+  .mh-rule-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; font-size: 12px; }
+  .mh-rule-links a { color: #0086f6; }
+
+  @media (max-width: 1020px) {
+    .mh-3col { grid-template-columns: 1fr; }
+  }
+</style>
+
+<div class="mh-3col">
+  <div class="mh-center">
+    <!-- Sky-blue VIP Header + 5-Metric Strip -->
+    <section class="mh-vip-card">
+      <div class="mh-vip-top">
+        <div class="mh-vip-user">
+          <img class="mh-vip-avatar" src="{{ (session_state.profile.avatar if session_state.profile else '/assets/hotels/a7c43f81c4478e3125047b19.jpg') }}" alt="">
+          <div>
+            <h1 class="mh-vip-name">{{ session_state.profile.nickname if session_state.profile else '尊敬的会员' }}</h1>
+            <a href="/my/profile" class="mh-vip-tier">{{ session_state.profile.member_level if session_state.profile else '黄金贵宾' }} › · 编辑个人信息</a>
           </div>
         </div>
-        <div class="ct-order-price">
-          <div class="ct-price-amount">¥{{ '%g'|format(o.total) }}</div>
+        <a href="/my/messages" class="mh-mail-btn" title="我的消息">✉</a>
+      </div>
+      <div class="mh-metrics">
+        <div class="mh-mitem">
+          <span class="mh-mlbl">礼品卡</span>
+          <a href="/gifts" class="mh-mval">¥0</a><a href="/gifts" class="mh-mbuy">购买</a>
         </div>
-        <div class="ct-order-actions">
-          <a href="/orders/{{ o.id }}" class="ct-btn ct-btn-primary ct-btn-sm">查看详情</a>
+        <div class="mh-mitem">
+          <span class="mh-mlbl">现金</span>
+          <a href="/my/wallet" class="mh-mval">¥{{ '%.0f'|format(session_state.profile.wallet_balance if session_state.profile else 0) }}</a>
+        </div>
+        <div class="mh-mitem">
+          <span class="mh-mlbl">返现</span>
+          <a href="/my/wallet/cash" class="mh-mval">¥0</a>
+        </div>
+        <div class="mh-mitem">
+          <span class="mh-mlbl">积分</span>
+          <a href="/my/points" class="mh-mval">{{ session_state.profile.points if session_state.profile else 0 }}</a>
+        </div>
+        <div class="mh-mitem">
+          <span class="mh-mlbl">优惠券</span>
+          <a href="/my/coupons" class="mh-mval">{{ session_state.profile.coupons_count if session_state.profile else 0 }}</a>
         </div>
       </div>
-    </div>
-    {% endfor %}
-  {% else %}
-    <p style="color:#718096;">暂无近期订单，<a href="/hotels">去预订酒店</a> 或 <a href="/flights">查询机票</a>。</p>
-  {% endif %}
-</section>
+    </section>
 
-<div class="ct-grid-2">
-  <section class="ct-card">
-    <div class="ct-card-header">
-      <h2>我的收藏</h2>
-      <a href="/my/favorites">全部收藏 ›</a>
-    </div>
-    {% if favorites %}
-      {% for fav in favorites %}
-      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f3f7;">
-        <img src="{{ fav.image }}" alt="{{ fav.title }}" style="width:76px;height:56px;border-radius:6px;object-fit:cover;">
-        <div style="flex:1;min-width:0;">
-          <a href="{{ fav.url }}" style="font-weight:600;color:#0f294d;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ fav.title }}</a>
-          <div style="font-size:12px;color:#66758c;">{{ fav.city }} · {{ fav.score }}分</div>
-        </div>
-        <div style="color:#ff6600;font-weight:700;">¥{{ fav.price }}起</div>
+    <!-- 4-Tab Order Box -->
+    <section class="mh-box">
+      <div class="mh-tabs" role="tablist" id="mh-order-tabs">
+        <button type="button" role="tab" class="mh-tab active" data-ostatus="all">全部订单 ({{ total_orders }})</button>
+        <button type="button" role="tab" class="mh-tab" data-ostatus="待出行">未出行 ({{ upcoming_orders }})</button>
+        <button type="button" role="tab" class="mh-tab" data-ostatus="待支付">待付款</button>
+        <button type="button" role="tab" class="mh-tab" data-ostatus="已完成">待评价</button>
       </div>
-      {% endfor %}
-    {% else %}
-      <p style="color:#718096;">暂无收藏酒店或线路。</p>
-    {% endif %}
-  </section>
+      <div id="mh-order-list">
+        {% if orders %}
+          {% for o in orders %}
+          <a href="/orders/{{ o.id }}" class="mh-ord-row" data-status="{{ o.status }}">
+            <div class="mh-ord-left">
+              <span class="mh-ord-ico">{% if '火车' in o.kind_label %}🚄{% elif '机票' in o.kind_label %}✈{% else %}🏨{% endif %}</span>
+              <div style="min-width:0;">
+                <div class="mh-ord-title">{{ o.title }}</div>
+                <div class="mh-ord-sub">{{ o.travel_date }} · {{ o.subtitle }} · 出行人：{{ o.passenger }}</div>
+              </div>
+            </div>
+            <div class="mh-ord-right">
+              <span class="mh-ord-status">{{ o.status }}</span>
+              <span class="mh-ord-price">¥{{ '%g'|format(o.total) }}</span>
+            </div>
+          </a>
+          {% endfor %}
+        {% else %}
+          <div style="padding:26px;text-align:center;color:#8c96a4;">暂无近期订单，<a href="/hotels" style="color:#0086f6;">去预订酒店</a></div>
+        {% endif %}
+      </div>
+      <a href="/orders" class="mh-more-link">更多订单 ›</a>
+    </section>
 
-  <section class="ct-card">
-    <div class="ct-card-header">
-      <h2>常用旅客快捷入口</h2>
-      <a href="/my/passengers">管理常用旅客 ›</a>
-    </div>
-    {% if passengers %}
-      {% for p in passengers %}
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0f3f7;">
-        <div>
-          <strong>{{ p.name }}</strong>
-          {% if p.is_default %}<span class="ct-kind-tag" style="margin-left:6px;">默认</span>{% endif %}
-          <div style="font-size:12px;color:#66758c;">{{ p.id_type }}：{{ p.masked_id }} · 手机：{{ p.masked_phone }}</div>
+    <!-- Latest Favorites & Browse History Tabs -->
+    <section class="mh-box">
+      <div class="mh-tabs" role="tablist" style="justify-content:flex-start;">
+        <button type="button" role="tab" class="mh-tab active" style="flex:0 0 120px;">最新收藏</button>
+        <a href="/hotels" role="tab" class="mh-tab" style="flex:0 0 120px;">浏览历史</a>
+        <div style="flex:1;display:flex;align-items:center;justify-content:flex-end;padding-right:16px;">
+          <a href="/my/favorites" style="font-size:12px;color:#0086f6;">全部收藏 ›</a>
         </div>
-        <a href="/my/passengers" class="ct-btn ct-btn-sm">编辑</a>
       </div>
-      {% endfor %}
-    {% else %}
-      <p style="color:#718096;">暂无常用旅客，<a href="/my/passengers">立即添加</a>。</p>
-    {% endif %}
-  </section>
+      <div class="mh-fav2">
+        {% for fav in favorites[:4] %}
+        <a href="{{ fav.url }}" class="mh-fav-item">
+          <img src="{{ fav.image }}" alt="{{ fav.title }}">
+          <div class="mh-fav-info">
+            <div class="mh-fav-t">{{ fav.title }}</div>
+            <div style="font-size:11px;color:#8c96a4;margin-bottom:4px;">{{ fav.city }} · {{ fav.score }}分</div>
+            <div class="mh-fav-p">¥{{ fav.price }}<small style="font-weight:400;color:#8c96a4;">起</small></div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <!-- Right Column (App Center, Community, Member Perks, QR) -->
+  <aside class="mh-right">
+    <div class="mh-rcard">
+      <div class="mh-rcard-hd"><span>应用中心</span></div>
+      <div class="mh-app-grid">
+        <a href="/my/points" class="mh-app-tile"><span class="mh-app-ico">👑</span><span>我的特权</span></a>
+        <a href="/flights/actualtime/search" class="mh-app-tile"><span class="mh-app-ico">🛫</span><span>航班动态</span></a>
+        <a href="/my/points" class="mh-app-tile"><span class="mh-app-ico">🎁</span><span>积分兑换</span></a>
+        <a href="/my/messages" class="mh-app-tile"><span class="mh-app-ico">✉</span><span>邮件订阅</span></a>
+      </div>
+    </div>
+
+    <div class="mh-rcard">
+      <div class="mh-rcard-hd"><span>社区</span><a href="/you/members">我的社区主页 ›</a></div>
+      <div class="mh-app-grid">
+        <a href="/guides/shanghai" class="mh-app-tile"><span class="mh-app-ico">🧭</span><span>当地向导</span></a>
+        <a href="/you/asks" class="mh-app-tile"><span class="mh-app-ico">💬</span><span>攻略问答</span></a>
+        <a href="/you/travels" class="mh-app-tile"><span class="mh-app-ico">📖</span><span>精选游记</span></a>
+        <a href="/you/dianping" class="mh-app-tile"><span class="mh-app-ico">⭐</span><span>分享点评</span></a>
+      </div>
+    </div>
+
+    <div class="mh-rcard">
+      <div class="mh-rcard-hd"><span>我的会员特权</span><a href="/my/points">更多 ›</a></div>
+      <div class="mh-perk-row">
+        <strong>积分奖励</strong>
+        预订成交享有积分奖励，会员等级越高，积分累加更多！签到、点评、抽奖等也可获得积分！
+      </div>
+      <div class="mh-perk-row">
+        <strong>积分兑换丰富礼品</strong>
+        您可以登录携程旅行客户端的“会员商城”，使用积分兑换丰富的精美礼品！
+      </div>
+      <div style="margin-top:10px;font-size:12px;font-weight:600;color:#333;">会员互动</div>
+      <div class="mh-rule-links">
+        <a href="/my/points">会员权益平台</a>
+        <a href="/gifts">积分兑换专区</a>
+      </div>
+      <div style="margin-top:10px;font-size:12px;font-weight:600;color:#333;">会员规则</div>
+      <div class="mh-rule-links">
+        <a href="/help">会员升级标准</a>
+        <a href="/help">携程积分规则</a>
+      </div>
+    </div>
+
+    <div class="mh-rcard" style="display:flex;align-items:center;gap:12px;">
+      <div style="flex:1;">
+        <div style="font-size:14px;font-weight:700;color:#0086f6;margin-bottom:4px;">订单贴心提醒，</div>
+        <div style="font-size:13px;color:#333;">行程一手掌握！</div>
+      </div>
+      <img src="/assets/official/ea4a36b97e3cc0de3d057abb.jpg" alt="携程App" style="width:68px;height:68px;border:1px solid #eef1f6;border-radius:4px;">
+    </div>
+  </aside>
 </div>
 
-<section class="ct-card" id="points">
-  <div class="ct-card-header">
-    <h2>黄金贵宾会员特权与资产</h2>
-    <a href="/gifts">前往会员商城 ›</a>
-  </div>
-  <div class="ct-grid-3">
-    <div class="ct-perk-card" id="wallet">
-      <h3>我的钱包</h3>
-      <p>现金与礼品卡可用余额 <strong>¥{{ '%.2f'|format(session_state.profile.wallet_balance if session_state.profile else 0) }}</strong>，预订酒店/机票可直接抵扣。</p>
-    </div>
-    <div class="ct-perk-card" id="coupons">
-      <h3>我的优惠券（{{ session_state.profile.coupons_count if session_state.profile else 0 }}张）</h3>
-      <p>含酒店满300减30券、机票立减20券、高铁优先出票券，有效期至 2026-12-31。</p>
-    </div>
-    <div class="ct-perk-card">
-      <h3>会员积分（{{ session_state.profile.points if session_state.profile else 0 }}分）</h3>
-      <p>黄金贵宾享1.2倍积分加速、酒店延迟退房至14:00、优先客服通道等专属权益。</p>
-    </div>
-  </div>
-</section>
+<script>
+(function(){
+  const tabs = document.querySelectorAll('#mh-order-tabs .mh-tab');
+  const rows = document.querySelectorAll('#mh-order-list .mh-ord-row');
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      const st = t.dataset.ostatus;
+      rows.forEach(r => {
+        r.style.display = (st === 'all' || r.dataset.status === st) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
 {% endblock %}

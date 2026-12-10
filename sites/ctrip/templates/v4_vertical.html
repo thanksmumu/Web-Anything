@@ -82,17 +82,43 @@
   .gt-card-price small { font-size: 12px; font-weight: 400; color: #8c96a4; margin-left: 3px; }
 
   /* 4. Gifts Enterprise (matches lipin_lipinonline_static_intentional.source-visible.png) */
-  .ge-hero { background: linear-gradient(135deg, #161d26 0%, #24303e 52%, #141920 100%); color: #d8b574; padding: 56px 48px; min-height: 460px; display: flex; align-items: center; }
-  .ge-hero-inner { max-width: 1040px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: center; }
-  .ge-kicker { font-size: 14px; color: #d4b270; margin-bottom: 12px; letter-spacing: 1px; }
-  .ge-hero h1 { margin: 0 0 22px; font-size: 38px; font-weight: 500; line-height: 1.35; color: #dfb973; }
-  .ge-cta-btn { display: inline-block; padding: 8px 26px; border: 1px solid #d4b270; border-radius: 20px; color: #e2be79; font-size: 14px; margin-bottom: 40px; }
+  .ge-hero {
+    position: relative;
+    background:
+      linear-gradient(115deg, rgba(13,18,24,.90) 0%, rgba(20,28,36,.74) 55%, rgba(12,16,22,.86) 100%),
+      url('/assets/vacations/6172c8e8c76e839f8c231992.jpg') center/cover no-repeat;
+    color: #d8b574;
+    padding: 64px 56px;
+    min-height: 820px;
+    display: flex;
+    align-items: center;
+  }
+  .ge-cs-pill {
+    position: absolute;
+    top: 26px;
+    right: 36px;
+    padding: 8px 18px;
+    border-radius: 6px;
+    background: rgba(14,18,24,.82);
+    border: 1px solid rgba(212,178,112,.55);
+    color: #e6c684;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ge-cs-pill:hover { background: rgba(212,178,112,.18); }
+  .ge-hero-inner { max-width: 1080px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: center; }
+  .ge-kicker { font-size: 15px; color: #d4b270; margin-bottom: 14px; letter-spacing: 1px; }
+  .ge-hero h1 { margin: 0 0 26px; font-size: 42px; font-weight: 500; line-height: 1.38; color: #dfb973; }
+  .ge-cta-btn { display: inline-block; padding: 9px 28px; border: 1px solid #d4b270; border-radius: 20px; color: #e2be79; font-size: 14px; margin-bottom: 96px; }
   .ge-cta-btn:hover { background: #d4b270; color: #161d26; }
-  .ge-steps { font-size: 12px; color: #c4c9d1; margin-bottom: 8px; }
-  .ge-hotline { font-size: 22px; color: #fff; font-weight: 600; margin-bottom: 4px; }
+  .ge-steps { font-size: 12px; color: #c4c9d1; margin-bottom: 10px; }
+  .ge-hotline { font-size: 24px; color: #fff; font-weight: 600; margin-bottom: 6px; }
   .ge-hours { font-size: 12px; color: #9ea8b8; }
-  .ge-card-art { background: linear-gradient(145deg, #272b33 0%, #14161a 100%); border: 1px solid rgba(212,178,112,.45); border-radius: 14px; height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 18px 40px rgba(0,0,0,.45); position: relative; }
-  .ge-diamond { width: 72px; height: 72px; background: linear-gradient(135deg, #f6dca0 0%, #c99d4e 100%); clip-path: polygon(20% 0%, 80% 0%, 100% 32%, 50% 100%, 0% 32%); margin-bottom: 18px; }
+  .ge-card-art { background: linear-gradient(145deg, #272b33 0%, #101216 100%); border: 1px solid rgba(212,178,112,.5); border-radius: 16px; height: 280px; width: 220px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 24px 56px rgba(0,0,0,.6); position: relative; }
+  .ge-card-art::before { content: ""; position: absolute; inset: -18px; border: 1px solid rgba(212,178,112,.28); border-radius: 50%; pointer-events: none; }
+  .ge-diamond { width: 76px; height: 76px; background: linear-gradient(135deg, #f6dca0 0%, #c99d4e 100%); clip-path: polygon(20% 0%, 80% 0%, 100% 32%, 50% 100%, 0% 32%); margin-bottom: 22px; }
   .ge-form-box { max-width: 1040px; margin: 28px auto 0; background: #fff; border: 1px solid #e6ebf2; border-radius: 6px; padding: 24px 28px; }
 
   /* 5. You Members (matches you_members_2.source-visible.png) */
@@ -169,33 +195,58 @@
 {% elif mode == 'hotels_dir' %}
   <div class="v-wrap">
     <div class="hd-crumb"><a href="/hotels">酒店预订</a> &gt; <span>酒店导航</span></div>
-    <p class="hd-intro">携程酒店为您提供国内酒店预订、实时酒店价格、特惠酒店预订以及住宿推荐，精选国内热门城市高品质酒店、精品民宿、商务连锁酒店与五星度假酒店供您选择。</p>
+    <p class="hd-intro">携程酒店为您提供国内酒店预订、实时酒店价格、特惠酒店预订以及住宿推荐，精选了国内数万家酒店、宾馆、青年旅舍、青年旅社、经济连锁酒店、星级酒店供您选择，覆盖酒店图片、房间照片、酒店电话、酒店地址以及真实用户的酒店点评等网上订酒店可享携程更多优惠。酒店导航，酒店团购，特价酒店，选携程更放心！</p>
 
     <div class="hd-bar"><span>热门地标</span><a href="/hotels">更多地标 &gt;</a></div>
-    <div class="hd-links-grid">
-      {% for lm in ['旅游景点附近酒店','商业大厦附近酒店','交通设施附近酒店','城市地标酒店','地铁线附近酒店','机场高铁周边酒店','亲子主题度假酒店','海景泳池精选酒店'] %}
+    <div class="hd-links-grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));">
+      {% for lm in ['旅游景点附近酒店','医疗卫生附近酒店','文化教育附近酒店','政府机关附近酒店','餐馆服务附近酒店','休闲娱乐附近酒店','综合商场附近酒店','宾馆饭店附近酒店','运动场馆附近酒店','商务大厦附近酒店','交通设施附近酒店','城市地标酒店','地铁线附近酒店预订'] %}
       <a href="/hotels/results?keyword={{ lm }}">{{ lm }}</a>
       {% endfor %}
     </div>
 
     <div class="hd-bar"><span>热门品牌</span><a href="/hotels">更多品牌 &gt;</a></div>
-    <div class="hd-links-grid">
-      {% for b in ['7天连锁酒店','如家快捷酒店','汉庭酒店','锦江之星','香格里拉酒店','格林豪泰','亚朵酒店','全季酒店','希尔顿','凯宾斯基','皇冠假日酒店','威斯汀酒店','万豪酒店','凯悦酒店','洲际酒店','半岛酒店'] %}
+    <div class="hd-links-grid" style="grid-template-columns:repeat(8,1fr);">
+      {% for b in ['7天连锁酒店','如家快捷酒店','汉庭酒店','锦江之星','香格里拉酒店','格林豪泰','莫泰168','布丁酒店','桔子酒店','希尔顿','凯宾斯基','皇冠假日酒店','威斯汀酒店','假日酒店','喜来登酒店','维也纳酒店','星程酒店','宜必思酒店','洲际酒店','万豪酒店','速8酒店','凯悦酒店','百时快捷酒店','半岛酒店','诺富特酒店','A-D城市品牌','E-H城市品牌','J-N城市品牌','P-S城市品牌','T-X城市品牌','Y-Z城市品牌','连锁酒店预订'] %}
       <a href="/hotels/results?keyword={{ b }}">{{ b }}</a>
       {% endfor %}
     </div>
 
     <div class="hd-bar"><span>全部省市</span><a href="/hotels">全部酒店 &gt;</a></div>
-    {% for prov, city_list in [('热门地区', ['北京','上海','天津','重庆','杭州','成都','三亚','西安']), ('华东酒店', ['上海','杭州','苏州','南京','厦门','青岛']), ('西南华南', ['成都','三亚','广州','深圳','丽江','桂林'])] %}
+    {% for prov, city_list in [
+      ('热门地区', ['北京','上海','天津','重庆','香港','澳门']),
+      ('安徽酒店', ['黄山','安庆','蚌埠','亳州','巢湖','池州','滁州','阜阳','合肥','淮北','淮南','铜陵','芜湖','宿州','宣城','马鞍山','六安']),
+      ('福建酒店', ['厦门','福州','龙岩','宁德','泉州','三明','漳州','南平','莆田']),
+      ('甘肃酒店', ['兰州','嘉峪关','酒泉','庆阳','天水','武威','张掖','白银','定西','金昌','陇南']),
+      ('广东酒店', ['广州','深圳','珠海','东莞','佛山','惠州','江门','汕头','湛江','中山','清远','韶关','肇庆']),
+      ('广西酒店', ['桂林','南宁','北海','柳州','阳朔','玉林','崇左','防城港','梧州']),
+      ('贵州酒店', ['贵阳','安顺','遵义','凯里','六盘水','铜仁','兴义','荔波']),
+      ('海南酒店', ['三亚','海口','万宁','陵水','琼海','文昌','保亭','儋州']),
+      ('河北酒店', ['石家庄','秦皇岛','唐山','保定','承德','邯郸','廊坊','张家口','沧州']),
+      ('河南酒店', ['郑州','洛阳','开封','安阳','焦作','南阳','商丘','新乡','许昌','登封']),
+      ('黑龙江酒店', ['哈尔滨','大庆','牡丹江','齐齐哈尔','佳木斯','黑河','漠河','伊春']),
+      ('湖北酒店', ['武汉','宜昌','襄阳','荆州','十堰','恩施','黄石','咸宁']),
+      ('湖南酒店', ['长沙','张家界','湘西','岳阳','衡阳','常德','株洲','湘潭','郴州']),
+      ('江苏酒店', ['南京','苏州','无锡','常州','扬州','南通','徐州','连云港','盐城','镇江','昆山']),
+      ('浙江酒店', ['杭州','宁波','温州','嘉兴','湖州','绍兴','金华','舟山','台州','丽水','义乌','乌镇']),
+      ('四川酒店', ['成都','九寨沟','乐山','峨眉山','绵阳','宜宾','泸州','西昌','康定','稻城']),
+      ('云南酒店', ['昆明','丽江','大理','西双版纳','香格里拉','腾冲','玉溪','红河','普洱'])
+    ] %}
     <div class="hd-prov-row">
       <div class="hd-prov-name">{{ prov }}</div>
       <div class="hd-prov-cities">
         {% for c in city_list %}
-        <a href="/hotels/results?city={{ c }}">{{ c }}酒店导航</a>
+        <a href="/hotels/results?destination={{ c }}">{{ c }}酒店导航</a>
         {% endfor %}
       </div>
     </div>
     {% endfor %}
+
+    <div class="hd-bar"><span>酒店类型</span><a href="/hotels">全部类型 &gt;</a></div>
+    <div class="hd-links-grid">
+      {% for ht in ['五星级/豪华酒店','四星级/高档酒店','三星级/舒适酒店','经济型连锁酒店','亲子度假酒店','海景度假酒店','温泉私汤酒店','精品民宿客栈','机场中转酒店','高铁站附近酒店'] %}
+      <a href="/hotels/results?keyword={{ ht }}">{{ ht }}</a>
+      {% endfor %}
+    </div>
 
     <div class="hd-bar"><span>精选可订酒店（共 {{ hotels|length }} 家）</span><a href="/hotels">去搜索酒店 &gt;</a></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
@@ -215,17 +266,26 @@
 {% elif mode == 'grouptravel' %}
   <div class="v-wrap">
     <div class="gt-top-search">
-      <a href="/vacations/grouptravel" class="gt-station">📍 {{ city or '上海' }} 站 ▾</a>
+      <a href="/vacations/grouptravel" class="gt-station">📍 {{ city or '杭州' }} 站 ▾</a>
       <form class="gt-search-form" method="get" action="/vacations/grouptravel">
-        <span class="gt-search-tag">出发地参团</span>
-        <input type="text" name="q" value="{{ q }}" placeholder="请输入目的地、主题或关键字（如：杭州、三亚、北京、云南）">
+        <span class="gt-search-tag">出发地参团 ▾</span>
+        <input type="text" name="q" value="{{ q }}" placeholder="请输入目的地、主题或关键字">
         <button type="submit">🔍 搜索</button>
       </form>
     </div>
 
     <div class="gt-hero-grid">
       <div class="gt-dir">
-        {% for gtitle, gcities in [('热门推荐', ['上海','杭州','三亚','北京','云南','成都']), ('江南/华东', ['杭州','苏州','乌镇','上海']), ('海岛/阳光', ['三亚','厦门','日本邮轮']), ('西南/山水', ['云南','成都','桂林']), ('华北/人文', ['北京','西安'])] %}
+        {% for gtitle, gcities in [
+          ('热门推荐', ['哈尔滨','杭州','土耳其','三亚','丽江','长白山']),
+          ('澳新/中东非', ['新西兰','澳大利亚','悉尼','墨尔本','珀斯']),
+          ('欧洲/美洲', ['土耳其','冰岛','意大利','格鲁吉亚','瑞士']),
+          ('东南亚/日韩', ['新加坡','巴厘岛','马来西亚','泰国','越南']),
+          ('黑龙江/吉林/辽宁', ['哈尔滨','漠河','伊春','牡丹江','大兴安岭']),
+          ('云南/四川', ['丽江','西双版纳','大理市','昆明','腾冲']),
+          ('海南/北京', ['三亚','万宁','海口','陵水','西沙群岛','琼海']),
+          ('广东/广西', ['广州','潮汕地区','汕头','深圳','珠海','湛江'])
+        ] %}
         <div class="gt-dir-sec">
           <div class="gt-dir-title">{{ gtitle }}</div>
           <div class="gt-dir-links">
@@ -237,33 +297,60 @@
         {% endfor %}
       </div>
       <div class="gt-right-col">
-        <a href="/vacations/detail/{{ packages[0].id if packages else 'p3541461' }}" class="gt-banner">
-          <img src="/assets/vacations/6172c8e8c76e839f8c231992.jpg" alt="携程精选跟团游">
-          <div class="gt-banner-cap">
-            <div style="font-size:18px;font-weight:700;">携程优选跟团游 · 0购物纯玩保障</div>
-            <div style="font-size:12px;opacity:.9;margin-top:4px;">精选金牌导游与高钻酒店，透明行程随时退</div>
+        <a href="/vacations/detail/{{ packages[0].id if packages else 'p3541461' }}" class="gt-banner" style="height:290px;background:linear-gradient(135deg,#2a7de1 0%,#5aa5f5 52%,#7cc0ff 100%);">
+          <img src="/assets/vacations/6172c8e8c76e839f8c231992.jpg" alt="出境早鸟跟团游" style="opacity:.48;">
+          <div class="gt-banner-cap" style="left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);background:rgba(15,41,77,.58);text-align:center;min-width:340px;padding:18px 28px;">
+            <div style="display:inline-block;background:#ffce2c;color:#7a3e00;font-size:13px;font-weight:700;padding:3px 12px;border-radius:12px;margin-bottom:8px;">早订早优惠 · 0购物纯玩保障</div>
+            <div style="font-size:34px;font-weight:800;letter-spacing:2px;">出境早鸟</div>
+            <div style="font-size:14px;opacity:.96;margin-top:6px;">最高立减 1500 元/人 · 金牌导游透明行程</div>
           </div>
         </a>
         <div class="gt-sub-banners">
-          <a href="/vacations/grouptravel?city=杭州" class="gt-sub-card c1"><strong style="font-size:18px;">安心游</strong><span style="font-size:12px;opacity:.92;">纯玩无购物 · 安心畅玩</span></a>
-          <a href="/vacations/grouptravel?city=云南" class="gt-sub-card c2"><strong style="font-size:18px;">当地参团</strong><span style="font-size:12px;opacity:.92;">深度玩当地 · 灵活出发</span></a>
-          <a href="/vacations/grouptravel?city=三亚" class="gt-sub-card c3"><strong style="font-size:18px;">私家团</strong><span style="font-size:12px;opacity:.92;">一单一团 · 品质出游</span></a>
+          <a href="/vacations/grouptravel?city=杭州" class="gt-sub-card c1"><strong style="font-size:20px;">安心游</strong><span style="font-size:12px;opacity:.92;">安心畅玩 · 透明退改</span></a>
+          <a href="/vacations/grouptravel?city=云南" class="gt-sub-card c2"><strong style="font-size:20px;">当地参团</strong><span style="font-size:12px;opacity:.92;">深度玩当地 · 灵活出发</span></a>
+          <a href="/vacations/grouptravel?city=三亚" class="gt-sub-card c3"><strong style="font-size:20px;">私家团</strong><span style="font-size:12px;opacity:.92;">品质出游 · 一单一团</span></a>
         </div>
       </div>
     </div>
 
     <div class="gt-sec-head">
-      <div class="gt-sec-badge">精选跟团游</div>
+      <div class="gt-sec-badge">出境跟团游</div>
       <div class="gt-sec-tabs">
         <a href="/vacations/grouptravel" class="{% if not city %}active{% endif %}">精选</a>
-        {% for c in ['上海','杭州','三亚','北京','云南','桂林','成都','日本'] %}
+        {% for c in ['巴厘岛','新加坡','首尔','普吉岛','曼谷','日本','东京','迪拜'] %}
+        <a href="/vacations/grouptravel?city={{ c }}" class="{% if city == c %}active{% endif %}">{{ c }}</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="gt-grid" style="margin-bottom:28px;">
+      {% for p in packages[:8] %}
+      <a href="/vacations/detail/{{ p.id }}" class="gt-card">
+        <div class="gt-card-img">
+          <img src="{{ p.image }}" alt="{{ p.title }}">
+          <span class="gt-card-tag">{{ p.category or '出发地参团' }}</span>
+          <span class="gt-card-dep">{{ p.departure }}出发</span>
+        </div>
+        <div class="gt-card-body">
+          <div class="gt-card-title">{{ p.title }}</div>
+          <div class="gt-card-price">¥{{ p.adult_price }}<small>起 · {{ p.score }}分</small></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+
+    <div class="gt-sec-head" style="border-bottom-color:#0086f6;">
+      <div class="gt-sec-badge" style="background:#0086f6;">国内跟团游</div>
+      <div class="gt-sec-tabs">
+        <a href="/vacations/grouptravel" class="{% if not city %}active{% endif %}">全部国内</a>
+        {% for c in ['上海','杭州','三亚','北京','云南','桂林','成都','西安'] %}
         <a href="/vacations/grouptravel?city={{ c }}" class="{% if city == c %}active{% endif %}">{{ c }}</a>
         {% endfor %}
       </div>
     </div>
 
     <div class="gt-grid">
-      {% for p in packages %}
+      {% for p in packages[4:12] %}
       <a href="/vacations/detail/{{ p.id }}" class="gt-card">
         <div class="gt-card-img">
           <img src="{{ p.image }}" alt="{{ p.title }}">
@@ -281,6 +368,7 @@
 
 {% elif mode == 'gifts_enterprise' %}
   <section class="ge-hero">
+    <a href="/customer-service" class="ge-cs-pill">🎧 在线客服</a>
     <div class="ge-hero-inner">
       <div>
         <div class="ge-kicker">携程企业福利-解决方案</div>
@@ -293,7 +381,7 @@
       <div class="ge-card-art">
         <div class="ge-diamond"></div>
         <div style="font-size:15px;color:#e5c27b;font-weight:600;letter-spacing:2px;">携程企业尊享卡</div>
-        <div style="font-size:12px;color:#99a3b1;margin-top:4px;">支持定制卡面 · 增值税专票</div>
+        <div style="font-size:12px;color:#99a3b1;margin-top:6px;">支持定制卡面 · 增值税专票</div>
       </div>
     </div>
   </section>
