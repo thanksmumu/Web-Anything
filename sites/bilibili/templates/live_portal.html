@@ -26,7 +26,7 @@
       <div class="live-stage-foot">
         <div class="live-stage-info">
           <strong id="live-stage-title">{{ active_room.title }}</strong>
-          <span id="live-stage-host">UP {{ active_room.host }} · {{ active_room.online }} 人看过</span>
+          <span id="live-stage-host">UP {{ active_room.host }} · {{ active_room.online }} 人看过 · <a id="live-stage-enter" href="/live/{{ active_room.room_id }}" style="color:#00aeec;font-weight:600">进入直播间 ›</a></span>
         </div>
         <form class="live-dm-form" id="live-dm-form">
           <input type="text" id="live-dm-input" placeholder="发送实时直播弹幕..." autocomplete="off">
@@ -88,7 +88,7 @@
     </div>
     <div class="live-grid-5">
       {% for rm in rooms %}
-      <button type="button" class="live-room-card" data-switch-room='{{ rm | tojson }}'>
+      <a class="live-room-card" href="/live/{{ rm.room_id }}">
         <div class="lr-thumb">
           <img src="{{ rm.cover }}" alt="{{ rm.title }}">
           <span class="lr-online">{{ rm.online }}</span>
@@ -96,7 +96,7 @@
         </div>
         <div class="lr-title">{{ rm.title }}</div>
         <div class="lr-host">{{ ic.up_badge() }} {{ rm.host }}</div>
-      </button>
+      </a>
       {% endfor %}
     </div>
   </section>

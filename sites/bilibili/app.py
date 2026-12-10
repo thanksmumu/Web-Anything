@@ -22,6 +22,7 @@ from db import (
     reset_runtime_db,
     verify_password,
 )
+from captured_data import get_captured_vertical, get_in_page_triggers
 from desktop_surface import desktop_bp
 from mobile_surface import mobile_bp
 from triple_workbench import triple_bp
@@ -1185,8 +1186,11 @@ def message_page():
 
 
 @app.route("/creator")
+@app.route("/creator/<subpage>")
 @app.route("/member/platform/home")
-def creator_page():
+@app.route("/member/platform/<path:subpath>")
+def creator_page(subpage: str = "", subpath: str = ""):
+    active_creator_tab = (subpage or subpath or "home").strip("/").split("/")[0] or "home"
     conn = get_conn()
     try:
         user = get_current_user(conn)
@@ -1213,6 +1217,7 @@ def creator_page():
             my_videos=my_videos,
             sample_covers=sample_covers,
             creator_metrics=creator_metrics,
+            active_creator_tab=active_creator_tab,
             channels=["生活", "游戏", "科技", "知识", "动画", "音乐", "美食", "影视"],
             query="",
         )
@@ -1240,57 +1245,51 @@ def bangumi_portal():
         vids = _portal_videos(conn, 24)
         weekdays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
         times = ["周一 11:00", "周二 18:00", "周三 19:00", "周四 11:00", "周五 18:00", "周六 10:00", "周日 11:00"]
+        captured_rows = get_captured_vertical("guochuang" if is_gc else "anime", limit=16)
         if is_gc:
-            catalog_titles = [
-                ("牧神记", "残老村少年的奇幻冒险之旅", "更新至第18话", "9.8", "682.4万追番", "/static/portals/guochuang_hero.jpg", "BV1Y11kzrEMd"),
-                ("凡人修仙传", "韩立星海飞驰新篇章开启", "更新至第132话", "9.7", "1120.5万追番", "/static/covers/BV1Y11kzrEMd.jpg", "BV1Y11kzrEMd"),
-                ("灵笼：落子无悔", "末日废土终极悬念揭晓", "全16话", "9.6", "948.2万追番", "/static/covers/BV1tBkezYELo.jpg", "BV1tBkezYELo"),
-                ("罗小黑战记", "温暖治愈的妖灵世界日常", "全40话", "9.9", "835.0万追番", "/static/covers/BV1KB1rztE4P.jpg", "BV1KB1rztE4P"),
-                ("沧元图", "东方玄幻高燃水墨打戏", "更新至第26话", "9.5", "540.8万追番", "/static/portals/anime_hero.jpg", "BV1u91kzKEBj"),
-                ("时光代理人", "穿梭照片背后的悬疑救赎", "全24话", "9.8", "780.1万追番", "/static/portals/anime_poster_alt.jpg", "BV15e1BzeEoj"),
-                ("雾山五行", "国风水墨燃爆巅峰之作", "全7话", "9.9", "695.3万追番", "/static/covers/BV12CyUzVEBP.jpg", "BV12CyUzVEBP"),
-                ("中国奇谭", "八个根植于传统文化的奇幻故事", "全8话", "9.8", "610.4万追番", "/static/covers/BV1zJ1ez4Egt.jpg", "BV1zJ1ez4Egt"),
-                ("画江湖之不良人", "乱世江湖权谋与热血", "全12话", "9.6", "520.9万追番", "/static/portals/movie_hero.jpg", "BV1u91kzKEBj"),
-                ("镇魂街", "罗刹街守护灵热血重燃", "更新至第14话", "9.4", "492.0万追番", "/static/covers/BV1xc1CzhE62.jpg", "BV1xc1CzhE62"),
-                ("百妖谱", "桃夭行医治百妖的浮世绘", "全12话", "9.5", "418.6万追番", "/static/covers/BV15e1BzeEoj.jpg", "BV15e1BzeEoj"),
-                ("镖人", "大漠硬核武侠史诗动画", "全15话", "9.7", "386.2万追番", "/static/covers/BV1971zzAEb8.jpg", "BV1971zzAEb8"),
-            ]
             style_tags = ["原创", "小说改", "动态漫", "漫画改", "游戏改", "布袋戏"]
-            hot_titles = ["凡人修仙传", "罗小黑战记", "牧神记", "灵笼"]
-        else:
-            catalog_titles = [
-                ("葬送的芙莉莲", "魔王讨伐后的温柔旅途", "全28话", "9.9", "912.6万追番", "/static/portals/anime_hero.jpg", "BV15e1BzeEoj"),
-                ("孤独摇滚！", "社恐吉他少女的乐队日常", "全12话", "9.9", "876.4万追番", "/static/portals/anime_poster_alt.jpg", "BV1zJ1ez4Egt"),
-                ("香格里拉边境", "粪作猎人挑战神作网游", "更新至第36话", "9.5", "486.3万追番", "/static/covers/BV1Y11kzrEMd.jpg", "BV1Y11kzrEMd"),
-                ("咒术回战", "涩谷事变高燃对决全集", "全47话", "9.6", "1085.2万追番", "/static/covers/BV1u91kzKEBj.jpg", "BV1u91kzKEBj"),
-                ("明日方舟：黎明前奏", "罗德岛战术小队硬核启程", "全16话", "9.7", "764.0万追番", "/static/covers/BV1tBkezYELo.jpg", "BV1tBkezYELo"),
-                ("迷宫饭", "在地下城烹饪魔物料理", "全24话", "9.8", "532.1万追番", "/static/covers/BV1KB1rztE4P.jpg", "BV1KB1rztE4P"),
-                ("进击的巨人 最终季", "自由与羁绊的史诗终章", "全30话", "9.8", "960.5万追番", "/static/portals/guochuang_hero.jpg", "BV1Y11kzrEMd"),
-                ("鬼灭之刃 柱训练篇", "鬼杀队全员集结备战", "全8话", "9.7", "845.0万追番", "/static/covers/BV15e1BzeEoj.jpg", "BV15e1BzeEoj"),
-                ("间谍过家家", "临时家庭的爆笑日常", "全37话", "9.7", "1125.8万追番", "/static/covers/BV1MZkvzzESB.jpg", "BV1MZkvzzESB"),
-                ("辉夜大小姐想让我告白", "天才们的恋爱头脑战", "全37话", "9.8", "995.4万追番", "/static/covers/BV1971zzAEb8.jpg", "BV1971zzAEb8"),
-                ("胆大党", "超自然与外星人的狂想曲", "全12话", "9.6", "624.7万追番", "/static/covers/BV1zJ1ez4Egt.jpg", "BV1zJ1ez4Egt"),
-                ("我推的孩子", "演艺圈背后的光与影", "全24话", "9.5", "734.2万追番", "/static/portals/mall_hero.jpg", "BV1tBkezYELo"),
+            ep_cycle = ["更新至第18话", "更新至第132话", "全16话", "全40话", "更新至第26话", "全24话", "全12话", "全15话"]
+            fallback_titles = [
+                ("牧神记", "残老村少年的奇幻冒险之旅", "更新至第18话", "9.8", "682.4万追番", "/static/portals/guochuang_hero.jpg"),
+                ("凡人修仙传", "韩立星海飞驰新篇章开启", "更新至第132话", "9.7", "1120.5万追番", "/static/covers/BV1Y11kzrEMd.jpg"),
             ]
+        else:
             style_tags = ["原创", "小说改", "特摄", "漫画改", "游戏改", "布袋戏"]
-            hot_titles = ["葬送的芙莉莲", "孤独摇滚！", "迷宫饭", "咒术回战"]
+            ep_cycle = ["全28话", "全12话", "更新至第24话", "全24话", "全16话", "更新至第13话", "全26话", "全12话"]
+            fallback_titles = [
+                ("葬送的芙莉莲", "魔王讨伐后的温柔旅途", "全28话", "9.9", "912.6万追番", "/static/portals/anime_hero.jpg"),
+                ("孤独摇滚！", "社恐吉他少女的乐队日常", "全12话", "9.9", "876.4万追番", "/static/portals/anime_poster_alt.jpg"),
+            ]
 
-        by_bvid = {v["bvid"]: v for v in vids}
         items: list[dict[str, Any]] = []
-        for idx, (t, sub, ep, sc, ch, cover_url, bvid) in enumerate(catalog_titles):
-            v = by_bvid.get(bvid, vids[idx % len(vids)])
-            items.append({
-                "title": t,
-                "subtitle": sub,
-                "ep_label": ep,
-                "score": sc,
-                "chase_label": ch,
-                "cover": cover_url,
-                "bvid": v["bvid"],
-                "weekday": weekdays[idx % len(weekdays)],
-                "time_badge": times[idx % len(times)],
-                "views": v["views"],
-            })
+        if captured_rows:
+            for idx, row in enumerate(captured_rows[:14]):
+                v = vids[idx % len(vids)]
+                sc = str((row.get("extra") or {}).get("score") or f"{9.9 - (idx % 6) * 0.1:.1f}").rstrip("分")
+                ch = f"{max(120, 980 - idx * 52)}.{(idx * 3 + 4) % 10}万追番"
+                items.append({
+                    "title": row["title"],
+                    "subtitle": row.get("subtitle") or f"{portal_title}高分必看佳作",
+                    "ep_label": ep_cycle[idx % len(ep_cycle)],
+                    "score": sc,
+                    "chase_label": ch,
+                    "cover": row["cover"],
+                    "bvid": v["bvid"],
+                    "ep_id": f"ep84684{22 + (idx % 10)}",
+                    "md_id": f"md282287{75 + (idx % 10)}",
+                    "weekday": weekdays[idx % len(weekdays)],
+                    "time_badge": times[idx % len(times)],
+                    "views": v["views"],
+                })
+        else:
+            for idx, (t, sub, ep, sc, ch, cover_url) in enumerate(fallback_titles):
+                v = vids[idx % len(vids)]
+                items.append({
+                    "title": t, "subtitle": sub, "ep_label": ep, "score": sc,
+                    "chase_label": ch, "cover": cover_url, "bvid": v["bvid"],
+                    "weekday": weekdays[idx % len(weekdays)], "time_badge": times[idx % len(times)], "views": v["views"],
+                })
+        hot_titles = [it["title"] for it in items[:4]]
         if active_sort == "score":
             rank_items = sorted(items, key=lambda x: float(x["score"]), reverse=True)
         elif active_sort == "views":
@@ -1546,26 +1545,61 @@ def bangumi_media_page(md_id: str):
 
 
 def _manga_catalog_data() -> list[dict[str, Any]]:
+    cap_manga = get_captured_vertical("manga", limit=18)
+    genres = ["奇幻", "校园", "古风", "悬疑", "都市", "科幻", "热血", "日常"]
+    if cap_manga:
+        out = []
+        for idx, row in enumerate(cap_manga):
+            g = row.get("subtitle") if row.get("subtitle") in genres else genres[idx % len(genres)]
+            mc_match = re.search(r"(mc\d+)", row.get("href") or "", flags=re.I)
+            mc_id = mc_match.group(1).lower() if mc_match else f"mc{26444 + idx}"
+            out.append({
+                "mc_id": mc_id,
+                "title": row["title"],
+                "author": f"哔哩哔哩漫画签约作者",
+                "genre": g,
+                "status": f"更新至{48 + idx * 14}话",
+                "cover": row["cover"],
+                "desc": row.get("subtitle") or f"正版高人气{g}漫画《{row['title']}》，每日持续更新中。",
+                "score": f"{9.8 - (idx % 5) * 0.1:.1f}",
+                "weekday": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][idx % 7],
+            })
+        return out
     return [
-        {"mc_id": "mc26444", "title": "星穹旅人与白银之塔", "author": "青羽工作室", "genre": "奇幻", "status": "更新至142话", "cover": "/static/portals/anime_hero.jpg", "desc": "穿越星海的年轻绘师与沉睡千年的魔法少女携手解开白银之塔的古老预言。"},
-        {"mc_id": "mc26445", "title": "盛夏乐队日记", "author": "橘子汽水", "genre": "校园", "status": "更新至88话", "cover": "/static/portals/anime_poster_alt.jpg", "desc": "四位性格迥异的高中生在天台组建轻音社，用吉他与鼓点奏响属于夏天的旋律。"},
-        {"mc_id": "mc26446", "title": "山海御剑录", "author": "墨染九州", "genre": "古风", "status": "更新至210话", "cover": "/static/portals/guochuang_hero.jpg", "desc": "水墨仙侠世界里，落魄剑修偶得山海残卷，踏上斩妖除魔与寻道问心的传奇征程。"},
-        {"mc_id": "mc26447", "title": "霓虹侦探社", "author": "零点咖啡", "genre": "悬疑", "status": "更新至116话", "cover": "/static/portals/movie_hero.jpg", "desc": "赛博都市的雨夜里，只接奇案的私家侦探逐步揭开记忆交易背后的惊天阴谋。"},
-        {"mc_id": "mc26448", "title": "次元漫展风云", "author": "可乐加冰", "genre": "都市", "status": "更新至64话", "cover": "/static/portals/mall_hero.jpg", "desc": "同人画师与策展团队从零筹办大型ACG嘉年华的热血幕后喜剧故事。"},
-        {"mc_id": "mc26449", "title": "量子代码骑士", "author": "极客猫", "genre": "科幻", "status": "更新至95话", "cover": "/static/portals/cheese_hero.jpg", "desc": "当虚拟引擎与现实世界边界消融，天才程序员化身架构骑士守护数字文明。"},
+        {"mc_id": "mc26444", "title": "星穹旅人与白银之塔", "author": "青羽工作室", "genre": "奇幻", "status": "更新至142话", "cover": "/static/portals/anime_hero.jpg", "desc": "穿越星海的年轻绘师与沉睡千年的魔法少女携手解开白银之塔的古老预言。", "score": "9.8", "weekday": "周一"},
     ]
 
 
 @app.route("/manga")
+@app.route("/manga/classify")
+@app.route("/manga/ranking")
+@app.route("/manga/updates")
+@app.route("/manga/account-center")
+@app.route("/manga/app-download")
+@app.route("/manga/eden")
+@app.route("/manga/blackboard")
 @app.route("/manga/detail/<mc_id>")
+@app.route("/manga/<mc_id>")
 def manga_portal(mc_id: str | None = None):
-    active_tab = request.args.get("tab", "home").strip() or "home"
+    path = request.path.rstrip("/")
+    if path.endswith("/classify"):
+        active_tab = "classify"
+    elif path.endswith("/ranking"):
+        active_tab = "ranking"
+    elif path.endswith("/updates"):
+        active_tab = "updates"
+    elif path.endswith("/account-center"):
+        active_tab = "account"
+    elif path.endswith("/app-download"):
+        active_tab = "download"
+    else:
+        active_tab = request.args.get("tab", "home").strip() or "home"
     active_genre = request.args.get("genre", "").strip()
     catalog = _manga_catalog_data()
     filtered = [m for m in catalog if not active_genre or m["genre"] == active_genre] or catalog
     detail_manga = None
-    if mc_id:
-        m = next((x for x in catalog if x["mc_id"] == mc_id), catalog[0])
+    if mc_id and mc_id.lower().startswith("mc"):
+        m = next((x for x in catalog if x["mc_id"] == mc_id.lower()), catalog[0])
         detail_manga = {
             **m,
             "chapters": [{"num": i, "title": f"第{i:03d}话 冒险启程"} for i in range(1, 25)],
@@ -1584,6 +1618,8 @@ def manga_portal(mc_id: str | None = None):
 @app.route("/game/ranks")
 @app.route("/game/discover")
 @app.route("/game/mine")
+@app.route("/game/jiazhang")
+@app.route("/game/kf")
 def game_portal():
     path = request.path
     if path.startswith("/game/ranks"):
@@ -1593,26 +1629,41 @@ def game_portal():
         page_title = "发现好游戏"
     elif path.startswith("/game/mine"):
         active_tab, page_title = "mine", "我的游戏"
+    elif path.startswith("/game/jiazhang"):
+        active_tab, page_title = "mine", "游戏中心家长监护"
+    elif path.startswith("/game/kf"):
+        active_tab, page_title = "mine", "游戏中心客服"
     else:
         active_tab, page_title = "home", "游戏中心"
     active_cat = request.args.get("cat", "").strip()
     active_rank = request.args.get("board", "hot").strip() or "hot"
-    games = [
-        {"name": "星穹远征：终末纪元", "publisher": "星辰互动研发团队", "heat": "86608万", "subtitle": "次时代开放世界战术RPG，支持跨端互通与实时协作战斗，公测福利全服开启。", "score": "9.4", "genre": "二次元 · 角色扮演", "badge": "官方推荐", "cta": "下载", "cover": "/static/covers/BV1tBkezYELo.jpg", "promo": "/static/portals/anime_hero.jpg"},
-        {"name": "山海剑匣（PC端游版）", "publisher": "九州墨韵工作室", "heat": "85646万", "subtitle": "国风开放大世界动作冒险佳作，御剑遨游山海画卷，支持高帧率 PC 端游体验。", "score": "9.2", "genre": "动作 · 国风", "badge": "PC端游", "cta": "下载", "cover": "/static/portals/guochuang_hero.jpg", "promo": "/static/portals/guochuang_hero.jpg"},
-        {"name": "蔚蓝战线：星海计划", "publisher": "苍穹网络科技", "heat": "78210万", "subtitle": "经典二次元策略养成与实时海战玩法，全新冬季主题海域活动火热进行中。", "score": "8.9", "genre": "策略 · 养成", "badge": "热游榜第1", "cta": "下载", "cover": "/static/portals/anime_hero.jpg", "promo": "/static/portals/anime_poster_alt.jpg"},
-        {"name": "像素工坊物语", "publisher": "方块灵感工坊", "heat": "64120万", "subtitle": "高自由度建造与多人联机沙盒生存，打造专属梦幻庄园与地下城冒险。", "score": "9.1", "genre": "沙盒 · 独立游戏", "badge": "口碑精选", "cta": "下载", "cover": "/static/covers/BV1Y11kzrEMd.jpg", "promo": "/static/covers/BV1Y11kzrEMd.jpg"},
-        {"name": "节奏霓虹 Live", "publisher": "音浪企划社", "heat": "59300万", "subtitle": "收录百首人气ACG原声的高帧率音游，支持自定义谱面与好友实时联机打歌。", "score": "9.5", "genre": "音乐 · 休闲", "badge": "新游榜第2", "cta": "预约", "cover": "/static/portals/anime_poster_alt.jpg", "promo": "/static/portals/mall_hero.jpg"},
-        {"name": "苍穹机甲联赛", "publisher": "重工互动", "heat": "52840万", "subtitle": "硬核3V3机甲竞技对抗，自定义机身涂装与武器模组，新赛季冲分开启。", "score": "8.7", "genre": "竞技 · 射击", "badge": "赛事联动", "cta": "下载", "cover": "/static/covers/BV1u91kzKEBj.jpg", "promo": "/static/covers/BV1u91kzKEBj.jpg"},
-        {"name": "幻境卡牌大师", "publisher": "星辉桌面娱乐", "heat": "48900万", "subtitle": "深度卡组构筑与快节奏策略对决，零氪金公平竞技天梯模式。", "score": "8.8", "genre": "卡牌 · 策略", "badge": "新游预约", "cta": "预约", "cover": "/static/portals/mall_hero.jpg", "promo": "/static/portals/movie_hero.jpg"},
-        {"name": "荒野星途", "publisher": "深空探索工作室", "heat": "44210万", "subtitle": "轻科幻合作探索与基地建设，与好友共同揭开未知星球遗迹之谜。", "score": "9.0", "genre": "生存 · 冒险", "badge": "预约热榜", "cta": "预约", "cover": "/static/portals/movie_hero.jpg", "promo": "/static/portals/cheese_hero.jpg"},
-        {"name": "长安百妖录", "publisher": "盛唐志怪社", "heat": "39600万", "subtitle": "盛唐志怪国风回合制RPG，全语音剧情演绎与水墨手绘美术表现。", "score": "8.6", "genre": "回合 · 国风", "badge": "新游榜第5", "cta": "下载", "cover": "/static/covers/BV12CyUzVEBP.jpg", "promo": "/static/covers/BV12CyUzVEBP.jpg"},
-        {"name": "代码世界：架构师", "publisher": "极客猫工坊", "heat": "35100万", "subtitle": "硬核逻辑解谜与自动化产线建造，用可视化指令构建庞大算力网络。", "score": "9.3", "genre": "独立 · 模拟", "badge": "编辑推荐", "cta": "下载", "cover": "/static/portals/cheese_hero.jpg", "promo": "/static/portals/cheese_hero.jpg"},
-    ]
+    cap_games = get_captured_vertical("game", limit=16)
+    genres = ["二次元 · 角色扮演", "动作 · 开放世界", "策略 · 养成", "沙盒 · 独立游戏", "竞技 · 射击", "卡牌 · 策略"]
+    badges = ["官方推荐", "PC端游", "热游榜第1", "口碑精选", "新游预约", "赛事联动"]
+    if cap_games:
+        games = []
+        for idx, g in enumerate(cap_games[:12]):
+            ex = g.get("extra") or {}
+            games.append({
+                "name": g["title"],
+                "publisher": ex.get("developer_name") or "哔哩哔哩游戏发行",
+                "heat": f"{max(24000, 88600 - idx * 4850)}万",
+                "subtitle": g.get("subtitle") or "哔哩哔哩正版热门游戏，支持 PC 与移动端数据互通。",
+                "score": f"{9.5 - (idx % 6) * 0.1:.1f}",
+                "genre": genres[idx % len(genres)],
+                "badge": badges[idx % len(badges)],
+                "cta": "预约" if idx % 3 == 2 else "下载",
+                "cover": g["cover"],
+                "promo": g["cover"],
+            })
+    else:
+        games = [
+            {"name": "星布谷地（PC版）", "publisher": "哔哩哔哩游戏", "heat": "86608万", "subtitle": "次时代开放世界佳作。", "score": "9.4", "genre": "二次元 · 角色扮演", "badge": "官方推荐", "cta": "下载", "cover": "/static/covers/BV1tBkezYELo.jpg", "promo": "/static/portals/anime_hero.jpg"},
+        ]
     rank_columns = [
         ("热门游戏榜", games[:5]),
-        ("PC端游榜", games[1:6]),
-        ("游戏预约榜", games[4:9]),
+        ("PC端游榜", games[1:6] if len(games) >= 6 else games[:5]),
+        ("游戏预约榜", games[4:9] if len(games) >= 9 else games[:5]),
     ]
     return render_template(
         "game_portal.html",
@@ -1633,9 +1684,409 @@ def account_coin_page():
 
 @app.route("/account/home")
 @app.route("/account/setting")
+@app.route("/account/realname")
+@app.route("/account/answer")
+@app.route("/account/official")
+@app.route("/account/dynamic")
+@app.route("/passport")
+@app.route("/passport/account/security")
 def account_setting_page():
-    active_sub = "home" if request.path.rstrip("/") == "/account/home" else "setting"
+    p = request.path.rstrip("/")
+    if p == "/account/home":
+        active_sub = "home"
+    elif p.endswith("/realname"):
+        active_sub = "realname"
+    elif p.endswith("/answer"):
+        active_sub = "answer"
+    elif p.endswith("/official"):
+        active_sub = "official"
+    elif "passport" in p:
+        active_sub = "security"
+    else:
+        active_sub = "setting"
     return render_template("account_setting.html", active_sub=active_sub, query="")
+
+
+@app.route("/pay")
+@app.route("/pay/wallet")
+@app.route("/pay/bcoin")
+def pay_wallet_page():
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        uid = user["uid"] if user else DEFAULT_ACTIVE_UID
+        txs = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM wallet_transactions WHERE uid = ? ORDER BY created_at DESC, id DESC LIMIT 20",
+                (uid,),
+            ).fetchall()
+        ]
+        return render_template("pay_wallet.html", transactions=txs, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/api/pay/recharge", methods=["POST"])
+def api_pay_recharge():
+    data = request.get_json(silent=True) or {}
+    try:
+        amount = int(data.get("amount", 6))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "充值金额无效"}), 400
+    if amount <= 0 or amount > 5000:
+        return jsonify({"ok": False, "error": "单次充值范围 1~5000 B币"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        if not user:
+            return jsonify({"ok": False, "error": "请先登录"}), 401
+        conn.execute("UPDATE users SET b_coins = b_coins + ? WHERE uid = ?", (amount, user["uid"]))
+        conn.execute(
+            "INSERT INTO wallet_transactions(uid, kind, amount, title, created_at) VALUES (?, 'recharge', ?, ?, ?)",
+            (user["uid"], amount, "B币余额在线充值", int(time.time())),
+        )
+        record_sync_event(conn, "web", "bcoin_recharge", f"充值 +{amount} B币", uid=user["uid"])
+        conn.commit()
+        new_bal = int(conn.execute("SELECT b_coins FROM users WHERE uid = ?", (user["uid"],)).fetchone()[0])
+        return jsonify({"ok": True, "b_coins": new_bal, "added": amount})
+    finally:
+        conn.close()
+
+
+@app.route("/live/<room_id>")
+def live_room_page(room_id: str):
+    conn = get_conn()
+    try:
+        all_rooms = _live_rooms_catalog(conn)
+        room = next((r for r in all_rooms if str(r["room_id"]) == str(room_id)), all_rooms[0])
+        dm_rows = [
+            dict(r)
+            for r in conn.execute(
+                "SELECT * FROM live_danmaku WHERE room_id IN (?, 'default') ORDER BY id ASC LIMIT 60",
+                (str(room["room_id"]),),
+            ).fetchall()
+        ]
+        other_rooms = [r for r in all_rooms if r["room_id"] != room["room_id"]][:5]
+        return render_template("live_room.html", room=room, danmaku_list=dm_rows, other_rooms=other_rooms, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/api/live/<room_id>/danmaku", methods=["POST"])
+def api_live_danmaku(room_id: str):
+    data = request.get_json(silent=True) or {}
+    gift_name = str(data.get("gift_name") or "").strip()[:32]
+    cost = int(data.get("cost") or 0)
+    content = str(data.get("content") or "").strip()[:120]
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        author = user["uname"] if user else "游客观众"
+        uid = user["uid"] if user else 0
+        coins_left = user["coins"] if user else 0
+        if gift_name:
+            if user and cost > 0:
+                if int(user["coins"]) < cost:
+                    return jsonify({"ok": False, "error": "硬币余额不足"}), 400
+                conn.execute("UPDATE users SET coins = coins - ? WHERE uid = ?", (cost, uid))
+                coins_left = int(user["coins"]) - cost
+            content = f"投喂了 {gift_name} ×1（{cost}硬币）"
+        if not content:
+            return jsonify({"ok": False, "error": "弹幕内容不能为空"}), 400
+        conn.execute(
+            "INSERT INTO live_danmaku(room_id, uid, author, content, gift_name, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+            (str(room_id), uid, author, content, gift_name, int(time.time())),
+        )
+        conn.commit()
+        return jsonify({"ok": True, "author": author, "content": content, "gift_name": gift_name, "coins": coins_left})
+    finally:
+        conn.close()
+
+
+@app.route("/music")
+@app.route("/music/rank")
+def music_rank_page():
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 24)
+        cap_music = get_captured_vertical("music", limit=20)
+        tracks = []
+        if cap_music:
+            for idx, m in enumerate(cap_music):
+                v = vids[idx % len(vids)]
+                tracks.append({
+                    "title": m["title"],
+                    "subtitle": m.get("subtitle") or v["owner_name"],
+                    "cover": m["cover"],
+                    "bvid": v["bvid"],
+                    "heat": f"{max(12.4, 98.6 - idx * 3.9):.1f}万",
+                })
+        else:
+            for idx, v in enumerate(vids[:12]):
+                tracks.append({"title": v["title"], "subtitle": v["owner_name"], "cover": v["cover"], "bvid": v["bvid"], "heat": fmt_count(v["views"])})
+        return render_template("music_rank.html", tracks=tracks, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/opus")
+@app.route("/opus/<opus_id>")
+def opus_detail_page(opus_id: str | None = None):
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 8)
+        cap_acts = get_captured_vertical("activity", limit=6)
+        opus_pool = [
+            {
+                "id": "1131342502318571528",
+                "title": "2026年冬季社区风纪周报与优质创作观察",
+                "author": "哔哩哔哩社区小助手",
+                "avatar": "/static/avatars/user_default.jpg",
+                "date": "2026-12-09 18:00",
+                "cover": cap_acts[0]["cover"] if cap_acts else vids[0]["cover"],
+                "bvid": vids[0]["bvid"],
+                "likes": 1842,
+                "paragraphs": [
+                    "本周社区整体讨论氛围持续向好，知识、科技数码与影视解说分区涌现出大量高密度优质评论与长评笔记。",
+                    "风纪委员会累计完成 4,210 起争议评论与弹幕众裁，恶意引流与人身攻击类举报平均响应时效进一步缩短。",
+                    "欢迎大家在观看喜爱的视频时积极使用一键三连与友善弹幕，共同建设更有温度的交流空间。",
+                ],
+            },
+            {
+                "id": "1131342502318571529",
+                "title": "冬季新番与国创高燃名场面幕后解析合集",
+                "author": "追番观测站",
+                "avatar": "/static/avatars/user_alt.jpg",
+                "date": "2026-12-08 14:20",
+                "cover": cap_acts[1]["cover"] if len(cap_acts) > 1 else vids[1]["cover"],
+                "bvid": vids[1]["bvid"],
+                "likes": 2910,
+                "paragraphs": [
+                    "本季多部高口碑番剧与国创动画在作画张数、配乐编排与分镜叙事上实现了新的突破。",
+                    "我们整理了观众讨论度最高的 10 场名场面制作幕后访谈与原画解析，点击下方关联视频即可进入高清连播。",
+                ],
+            },
+        ]
+        selected = next((x for x in opus_pool if x["id"] == (opus_id or "")), opus_pool[0])
+        more = [x for x in opus_pool if x["id"] != selected["id"]]
+        for idx, v in enumerate(vids[:3]):
+            more.append({"id": f"113134250231857153{idx}", "title": v["title"], "author": v["owner_name"], "cover": v["cover"]})
+        return render_template("opus_detail.html", opus=selected, more_opus=more, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/list")
+@app.route("/list/<list_id>")
+def playlist_view_page(list_id: str | None = None):
+    lid = list_id or "popular-mix"
+    bvid_q = request.args.get("bvid", "").strip()
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 16)
+        current_v = next((v for v in vids if v["bvid"] == bvid_q), vids[0])
+        playlist = {"id": lid, "title": "高能精选合集 · 热门连播单"}
+        return render_template("playlist_view.html", playlist=playlist, current_video=current_v, videos=vids, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/judgement")
+@app.route("/judgement/index")
+def judgement_page():
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        uid = user["uid"] if user else DEFAULT_ACTIVE_UID
+        base_cases = [
+            {"id": "JC-9041", "scene": "视频评论区", "reason": "恶意刷屏广告", "excerpt": "加群领免费内部资源 xxx8888 限时有效！！！", "context": "该评论在 10 分钟内于 14 个热门科技视频评论区重复发布相同引流文案。", "base_guilty": 84, "base_clean": 6},
+            {"id": "JC-9042", "scene": "番剧弹幕", "reason": "恶意剧透 / 引战", "excerpt": "剧透警告：下集主角直接领便当，没看漫画的别瞎猜了", "context": "在当季新番第 1 话正片高潮处连续发送原著结局剧透并嘲讽动画党观众。", "base_guilty": 71, "base_clean": 18},
+            {"id": "JC-9043", "scene": "动态评论区", "reason": "人身攻击争议", "excerpt": "这个评测的测试方法不够严谨，建议补一下室温对照数据", "context": "观众就数码测评方法提出质疑，语气直接但未含脏话或人格侮辱。", "base_guilty": 9, "base_clean": 76},
+        ]
+        votes_rows = conn.execute("SELECT case_id, uid, verdict FROM judgement_votes").fetchall()
+        cases = []
+        for c in base_cases:
+            my_vote = ""
+            g_add = 0
+            cl_add = 0
+            for vr in votes_rows:
+                if vr["case_id"] == c["id"]:
+                    if vr["verdict"] == "guilty":
+                        g_add += 1
+                    elif vr["verdict"] == "clean":
+                        cl_add += 1
+                    if vr["uid"] == uid:
+                        my_vote = vr["verdict"]
+            cases.append({
+                **c,
+                "guilty_votes": c["base_guilty"] + g_add,
+                "clean_votes": c["base_clean"] + cl_add,
+                "my_vote": my_vote,
+            })
+        return render_template("judgement.html", cases=cases, query="")
+    finally:
+        conn.close()
+
+
+@app.route("/api/judgement/vote", methods=["POST"])
+def api_judgement_vote():
+    data = request.get_json(silent=True) or {}
+    case_id = str(data.get("case_id") or "").strip()[:32]
+    verdict = str(data.get("verdict") or "").strip()
+    if not case_id or verdict not in ("guilty", "clean", "abstain"):
+        return jsonify({"ok": False, "error": "参数无效"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        uid = user["uid"] if user else DEFAULT_ACTIVE_UID
+        conn.execute(
+            "INSERT INTO judgement_votes(case_id, uid, verdict, created_at) VALUES (?, ?, ?, ?) "
+            "ON CONFLICT(case_id, uid) DO UPDATE SET verdict = excluded.verdict, created_at = excluded.created_at",
+            (case_id, uid, verdict, int(time.time())),
+        )
+        conn.commit()
+        base_map = {"JC-9041": (84, 6), "JC-9042": (71, 18), "JC-9043": (9, 76)}
+        bg, bc = base_map.get(case_id, (20, 10))
+        g_add = conn.execute("SELECT COUNT(*) FROM judgement_votes WHERE case_id = ? AND verdict = 'guilty'", (case_id,)).fetchone()[0]
+        c_add = conn.execute("SELECT COUNT(*) FROM judgement_votes WHERE case_id = ? AND verdict = 'clean'", (case_id,)).fetchone()[0]
+        return jsonify({"ok": True, "case_id": case_id, "verdict": verdict, "guilty_votes": bg + g_add, "clean_votes": bc + c_add})
+    finally:
+        conn.close()
+
+
+@app.route("/app")
+@app.route("/love")
+@app.route("/h")
+@app.route("/bubble")
+@app.route("/bubble/home/<bubble_id>")
+@app.route("/festival")
+@app.route("/html/aboutUs.html")
+@app.route("/html/<path:html_page>")
+@app.route("/link")
+@app.route("/link/p/center/index")
+def community_hub_page(bubble_id: str | None = None, html_page: str | None = None):
+    p = request.path.rstrip("/")
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 12)
+        anime_caps = get_captured_vertical("anime", limit=8)
+        act_caps = get_captured_vertical("activity", limit=8)
+        if p == "/app":
+            hub = {
+                "page_title": "哔哩哔哩下载中心",
+                "badge": "全平台客户端 · 跨端实时同步",
+                "heading": "哔哩哔哩多端客户端下载",
+                "subtitle": "覆盖 macOS / Windows 桌面客户端、iOS / Android 手机 App 与大屏端，所有账号状态、收藏、历史与弹幕共享实时同步。",
+                "banner_bg": "linear-gradient(120deg,#00aeec 0%,#007bb8 100%)",
+                "cta_href": "/triple",
+                "cta_label": "进入三端同屏联动台 ›",
+                "cols": 3,
+                "cards": [
+                    {"title": "哔哩哔哩 PC 桌面客户端", "desc": "高帧率 4K 硬解播放、离线缓存、无边框沉浸小窗体验。", "href": "/desktop", "cover": vids[0]["cover"]},
+                    {"title": "哔哩哔哩 手机 App（iOS / Android）", "desc": "随时随地刷推荐、发动态、看竖屏直播与离线追番。", "href": "/m", "cover": vids[1]["cover"]},
+                    {"title": "哔哩哔哩 网页端（当前版本）", "desc": "免安装即开即用，完整 15 分区、番剧、漫画、直播与创作中心。", "href": "/", "cover": vids[2]["cover"]},
+                ],
+            }
+        elif p == "/love":
+            hub = {
+                "page_title": "哔哩哔哩公益",
+                "badge": "B站公益 · 让善意被看见",
+                "heading": "哔哩哔哩公益平台",
+                "subtitle": "聚焦乡村教育、生态保护与青少年科普，与千万 UP 主和观众一起传递温暖力量。",
+                "banner_bg": "linear-gradient(120deg,#ff6b8b 0%,#fb7299 100%)",
+                "cta_href": "/activity",
+                "cta_label": "查看公益专题活动 ›",
+                "cols": 3,
+                "cards": [
+                    {"title": "哔哩哔哩美丽小学计划", "desc": "为偏远地区学校援建多媒体教室与科普图书角，点亮求知梦想。", "href": f"/video/{vids[0]['bvid']}", "cover": vids[0]["cover"]},
+                    {"title": "守护湿地与珍稀野生动物", "desc": "联合纪录片团队与环保组织记录生态修复进展，支持自然教育。", "href": "/documentary", "cover": (act_caps[0]["cover"] if act_caps else vids[1]["cover"])},
+                    {"title": "青春心理健康守护专线", "desc": "联合专业公益机构提供免费青少年科普与情绪关怀支持。", "href": "/customer-service", "cover": vids[2]["cover"]},
+                ],
+            }
+        elif p == "/h":
+            cards = [
+                {"title": it["title"], "desc": it.get("subtitle") or "精选插画 / 摄影相簿作品", "href": f"/video/{vids[idx % len(vids)]['bvid']}", "cover": it["cover"]}
+                for idx, it in enumerate((anime_caps or vids)[:8])
+            ]
+            hub = {
+                "page_title": "哔哩哔哩相簿",
+                "badge": "绘你所想 · 拍你所爱",
+                "heading": "哔哩哔哩相簿精选画廊",
+                "subtitle": "汇聚站内人气画师原创插画、同人设定图与摄影视觉作品集。",
+                "banner_bg": "linear-gradient(120deg,#6c5ce7 0%,#a29bfe 100%)",
+                "cta_href": "/manga",
+                "cta_label": "逛哔哩哔哩漫画 ›",
+                "cols": 4,
+                "cards": cards,
+            }
+        elif p.startswith("/bubble"):
+            cards = [
+                {"title": v["title"], "desc": f"UP {v['owner_name']} · {v['channel']}兴趣圈热帖", "href": f"/video/{v['bvid']}", "cover": v["cover"]}
+                for v in vids[:8]
+            ]
+            hub = {
+                "page_title": "虚拟歌姬小站 - 哔哩哔哩小站",
+                "badge": "兴趣小站 · 虚拟歌姬 & 同好圈",
+                "heading": "哔哩哔哩兴趣小站",
+                "subtitle": "发现虚拟歌姬、VOCALOID 原创调校、二次元音乐与高能同好讨论。",
+                "banner_bg": "linear-gradient(120deg,#00b894 0%,#00aeec 100%)",
+                "cta_href": "/music",
+                "cta_label": "查看全站音乐榜 ›",
+                "cols": 4,
+                "cards": cards,
+            }
+        elif p == "/festival":
+            cards = [
+                {"title": a["title"], "desc": a.get("subtitle") or "次元干杯舞乐会热门企划", "href": f"/video/{vids[idx % len(vids)]['bvid']}", "cover": a["cover"]}
+                for idx, a in enumerate((act_caps or vids)[:8])
+            ]
+            hub = {
+                "page_title": "次元干杯舞乐会 - 哔哩哔哩",
+                "badge": "年度盛典专题",
+                "heading": "次元干杯舞乐会 · 冬季狂欢专场",
+                "subtitle": "宅舞、演奏、原创国风与虚拟舞台跨界联动，重温高燃现场瞬间！",
+                "banner_bg": "linear-gradient(120deg,#ff5e92 0%,#ff9a5a 100%)",
+                "cta_href": "/channel/%E8%88%9E%E8%B9%88",
+                "cta_label": "进入舞蹈分区 ›",
+                "cols": 4,
+                "cards": cards,
+            }
+        elif p.startswith("/link"):
+            hub = {
+                "page_title": "个人中心 - bilibili link",
+                "badge": "bilibili link · 直播与开播管理",
+                "heading": "直播个人中心（bilibili link）",
+                "subtitle": "管理你的开播间信息、场控权限、礼物收益与直播互动数据。",
+                "banner_bg": "linear-gradient(120deg,#2d3759 0%,#00aeec 100%)",
+                "cta_href": "/live",
+                "cta_label": "返回哔哩哔哩直播 ›",
+                "cols": 3,
+                "cards": [
+                    {"title": "我的直播间管理", "desc": "设置房间标题、分区标签与开播封面。", "href": "/live", "cover": vids[0]["cover"]},
+                    {"title": "B币与收益钱包", "desc": "查看 B币余额、充值记录与创作者激励。", "href": "/pay", "cover": vids[1]["cover"]},
+                    {"title": "创作中心数据台", "desc": "查看近期稿件播放、点赞与粉丝增长趋势。", "href": "/creator", "cover": vids[2]["cover"]},
+                ],
+            }
+        else:
+            hub = {
+                "page_title": "关于我们 - 哔哩哔哩",
+                "badge": "哔哩哔哩 (゜-゜)つロ 干杯~",
+                "heading": "关于哔哩哔哩",
+                "subtitle": "哔哩哔哩是中国年轻世代高度聚集的文化社区和视频平台，致力于构建多元、开放、友善的内容生态。",
+                "banner_bg": "linear-gradient(120deg,#00aeec 0%,#fb7299 100%)",
+                "cta_href": "/customer-service",
+                "cta_label": "联系客服与帮助中心 ›",
+                "cols": 3,
+                "cards": [
+                    {"title": "社区规则与小黑屋", "desc": "公开透明的社区治理与风纪委员会众裁机制。", "href": "/blackroom", "cover": vids[0]["cover"]},
+                    {"title": "UP 主创作生态", "desc": "全方位创作工具、流量激励与商业合作支持。", "href": "/creator", "cover": vids[1]["cover"]},
+                    {"title": "哔哩哔哩公益", "desc": "以内容连接善意，长期投入教育与自然环保公益。", "href": "/love", "cover": vids[2]["cover"]},
+                ],
+            }
+        return render_template("community_hub.html", hub=hub, query="")
+    finally:
+        conn.close()
 
 
 @app.route("/api/account/profile", methods=["POST"])
@@ -1747,14 +2198,25 @@ def blackroom_page(subkind: str | None = None):
 @app.route("/blackboard/x/act_list/")
 def activity_list_page():
     active_cat = request.args.get("cat", "").strip()
-    events = [
-        {"title": "2026 冬季新番资讯站 · 追番日历全公开", "cat": "番剧", "date": "2026-12-08 15:06:07", "cover": "/static/portals/anime_hero.jpg", "href": "/anime", "desc": "涵盖本季 30+ 独家与高口碑新番，一键追番领取专属装扮与大会员福利。"},
-        {"title": "未来实验室 · 硬核黑科技入侵征稿", "cat": "科技", "date": "2026-12-05 14:58:35", "cover": "/static/portals/cheese_hero.jpg", "href": "/channel/%E7%A7%91%E6%8A%80%E6%95%B0%E7%A0%81", "desc": "AI 工程、机器人DIY、极客硬件评测全赛道开放，瓜分百万创作激励池！"},
-        {"title": "国创动画冬季盛典 · 高燃二创激励计划", "cat": "国创", "date": "2026-12-02 10:30:00", "cover": "/static/portals/guochuang_hero.jpg", "href": "/guochuang", "desc": "围绕《牧神记》《凡人修仙传》《灵笼》等热门国创投稿混剪与深度解析。"},
-        {"title": "宝藏影单在B站 · 年度口碑佳片展映", "cat": "影视", "date": "2026-11-28 20:06:34", "cover": "/static/portals/movie_hero.jpg", "href": "/movie", "desc": "高分院线大片、经典纪录片与年度必看剧集限时畅看。"},
-        {"title": "BilibiliWorld 2026 冬季嘉年华专题", "cat": "游戏", "date": "2026-11-24 12:00:00", "cover": "/static/portals/mall_hero.jpg", "href": "/mall", "desc": "线下舞台演出、热门游戏试玩、UP主签售与限定周边抢先看。"},
-        {"title": "年度音乐盘点 · 盛夏与冬日歌单征集", "cat": "音乐", "date": "2026-11-20 18:15:00", "cover": "/static/portals/anime_poster_alt.jpg", "href": "/v/popular/music", "desc": "翻唱、原创、演奏与虚拟歌姬全品类参与，冲击全站音乐热榜！"},
-    ]
+    cap_acts = get_captured_vertical("activity", limit=18)
+    cats = ["番剧", "科技", "国创", "影视", "游戏", "音乐"]
+    hrefs = ["/anime", "/channel/%E7%A7%91%E6%8A%80%E6%95%B0%E7%A0%81", "/guochuang", "/movie", "/game", "/music"]
+    if cap_acts:
+        events = []
+        for idx, a in enumerate(cap_acts):
+            cat = cats[idx % len(cats)]
+            events.append({
+                "title": a["title"],
+                "cat": cat,
+                "date": a.get("subtitle") or "2026-12-08 15:00:00",
+                "cover": a["cover"],
+                "href": hrefs[idx % len(hrefs)],
+                "desc": f"哔哩哔哩「{cat}」官方专题企划 · 参与投稿与互动瓜分创作激励池。",
+            })
+    else:
+        events = [
+            {"title": "2026 冬季新番资讯站 · 追番日历全公开", "cat": "番剧", "date": "2026-12-08 15:06:07", "cover": "/static/portals/anime_hero.jpg", "href": "/anime", "desc": "涵盖本季 30+ 独家与高口碑新番，一键追番领取专属装扮与大会员福利。"},
+        ]
     filtered = [e for e in events if not active_cat or e["cat"] == active_cat] or events
     return render_template("activity_list.html", active_cat=active_cat, events=filtered, query="")
 
@@ -1837,39 +2299,43 @@ def match_portal(match_id: str | None = None):
 def movie_portal():
     active_genre = request.args.get("genre", "").strip()
     active_region = request.args.get("region", "").strip()
+    path = request.path.rstrip("/")
+    portal_map = {
+        "/tv": ("tv", "电视剧", "热播剧集"),
+        "/documentary": ("documentary", "纪录片", "高分纪录"),
+        "/variety": ("variety", "综艺", "爆笑综艺"),
+    }
+    vertical_key, portal_title, portal_badge = portal_map.get(path, ("movie", "电影", "院线热播"))
     conn = get_conn()
     try:
         vids = _portal_videos(conn, 24)
-        movies_meta = [
-            ("欢迎来龙餐馆", "烟火人间里的暖心喜剧故事", "9.2", "/static/portals/movie_hero.jpg", "BV1Mr1ezGEva"),
-            ("流浪地球3 特别篇", "太阳危机下的星际远征", "9.6", "/static/portals/guochuang_hero.jpg", "BV1Y11kzrEMd"),
-            ("深海奇缘：启航", "跨越海洋与星空的奇幻漂流", "9.1", "/static/portals/anime_hero.jpg", "BV15e1BzeEoj"),
-            ("去你的岛", "我们总会和好的治愈物语", "9.5", "/static/portals/anime_poster_alt.jpg", "BV1Mr1ezGEva"),
-            ("长安三万里", "盛唐诗意画卷与知己豪情", "9.7", "/static/covers/BV12CyUzVEBP.jpg", "BV12CyUzVEBP"),
-            ("星际迷航：新纪元", "探索未知星域的史诗航程", "9.4", "/static/covers/BV1Y11kzrEMd.jpg", "BV1Y11kzrEMd"),
-            ("记忆碎片", "反转不断的烧脑悬疑经典", "9.3", "/static/covers/BV1xc1CzhE62.jpg", "BV1xc1CzhE62"),
-            ("纽约漫游记", "不打卡景点的城市人文实录", "8.9", "/static/covers/BV19g1vzHEMb.jpg", "BV19g1vzHEMb"),
-            ("赛博音浪夜", "霓虹都市里的青春乐队传奇", "9.0", "/static/portals/mall_hero.jpg", "BV1zJ1ez4Egt"),
-            ("白蛇：浮生", "千年一遇的浪漫东方神话", "9.2", "/static/covers/BV1tBkezYELo.jpg", "BV1tBkezYELo"),
-            ("老江湖", "笑泪交织的市井侠义风云", "8.8", "/static/covers/BV1tM1BznECX.jpg", "BV1tM1BznECX"),
-            ("追梦少年团", "温暖治愈的成长喜剧物语", "8.7", "/static/covers/BV1XP1kzzE8q.jpg", "BV1XP1kzzE8q"),
-        ]
-        by_bvid = {v["bvid"]: v for v in vids}
+        cap_items = get_captured_vertical(vertical_key, limit=16)
         movies = []
-        for idx, (t, sub, sc, cover_url, bvid) in enumerate(movies_meta):
-            v = by_bvid.get(bvid, vids[idx % len(vids)])
-            movies.append({
-                "title": t,
-                "subtitle": sub,
-                "score": sc,
-                "cover": cover_url,
-                "bvid": v["bvid"],
-                "views": v["views"],
-            })
+        if cap_items:
+            for idx, item in enumerate(cap_items[:14]):
+                v = vids[idx % len(vids)]
+                sc = str((item.get("extra") or {}).get("score") or f"{9.6 - (idx % 7) * 0.1:.1f}").rstrip("分")
+                movies.append({
+                    "title": item["title"],
+                    "subtitle": item.get("subtitle") or f"B站{portal_title}精选高口碑片单",
+                    "score": sc,
+                    "cover": item["cover"],
+                    "bvid": v["bvid"],
+                    "views": v["views"],
+                })
+        else:
+            for idx, v in enumerate(vids[:12]):
+                movies.append({
+                    "title": v["title"], "subtitle": v["channel"], "score": "9.2",
+                    "cover": v["cover"], "bvid": v["bvid"], "views": v["views"],
+                })
         return render_template(
             "movie_portal.html",
+            portal_title=portal_title,
+            portal_badge=portal_badge,
+            portal_path=path or "/movie",
             featured_movies=movies[:6],
-            rated_movies=movies[2:10],
+            rated_movies=movies[2:10] if len(movies) >= 10 else movies[:8],
             top_movies=movies[:7],
             active_genre=active_genre,
             active_region=active_region,
@@ -1879,29 +2345,50 @@ def movie_portal():
         conn.close()
 
 
+def _live_rooms_catalog(conn: Any) -> list[dict[str, Any]]:
+    live_categories = ["娱乐", "虚拟主播", "游戏", "电台", "生活", "知识", "购物", "团播", "聊天室", "赛事", "帮我玩", "互动玩法"]
+    cap_live = get_captured_vertical("live", limit=20)
+    vids = _portal_videos(conn, 20)
+    rooms: list[dict[str, Any]] = []
+    if cap_live:
+        for idx, item in enumerate(cap_live):
+            ex = item.get("extra") or {}
+            v = vids[idx % len(vids)]
+            rid = str(ex.get("roomid") or ex.get("id") or f"{210000 + idx * 137}")
+            host = str(ex.get("uname") or v["owner_name"])
+            area = str(ex.get("area_v2_name") or item.get("subtitle") or "热门直播")
+            parent_area = str(ex.get("area_v2_parent_name") or live_categories[idx % len(live_categories)])
+            cat = parent_area if parent_area in live_categories else live_categories[idx % len(live_categories)]
+            online = str(ex.get("watched_text") or fmt_count(int(ex.get("online") or max(1800, v["views"] // 8))))
+            rooms.append({
+                "room_id": rid,
+                "title": item["title"],
+                "host": host,
+                "avatar": v["owner_avatar"],
+                "cover": item["cover"],
+                "bvid": v["bvid"],
+                "area": area,
+                "online": online,
+                "cat": cat,
+            })
+    else:
+        for idx, v in enumerate(vids[:12]):
+            rooms.append({
+                "room_id": str(210000 + idx * 137),
+                "title": v["title"], "host": v["owner_name"], "avatar": v["owner_avatar"],
+                "cover": v["cover"], "bvid": v["bvid"], "area": v["channel"],
+                "online": fmt_count(max(1200, v["views"] // 8)), "cat": live_categories[idx % len(live_categories)],
+            })
+    return rooms
+
+
 @app.route("/live")
 def live_portal():
     active_cat = request.args.get("cat", "全部").strip() or "全部"
     live_categories = ["全部", "娱乐", "虚拟主播", "游戏", "电台", "生活", "知识", "购物", "团播", "聊天室", "赛事", "帮我玩", "互动玩法"]
     conn = get_conn()
     try:
-        vids = _portal_videos(conn, 20)
-        # Put gaming/ACG/music/tech streams ahead of food videos for authentic Bilibili Live hero
-        vids.sort(key=lambda x: (0 if x["channel"] in ("游戏", "动画", "音乐", "科技") else 1, -int(x["views"])))
-        area_cycle = ["绝区零", "虚拟主播", "自习室", "手工绘画", "科技直播", "英雄联盟", "电台助眠", "户外生活", "知识科普", "音乐现场"]
-        all_rooms = []
-        for idx, v in enumerate(vids[:15]):
-            area = area_cycle[idx % len(area_cycle)]
-            all_rooms.append({
-                "title": v["title"],
-                "host": v["owner_name"],
-                "avatar": v["owner_avatar"],
-                "cover": v["cover"],
-                "bvid": v["bvid"],
-                "area": area,
-                "online": fmt_count(max(1200, v["views"] // 8)),
-                "cat": live_categories[(idx % (len(live_categories) - 1)) + 1],
-            })
+        all_rooms = _live_rooms_catalog(conn)
         rooms = [r for r in all_rooms if active_cat == "全部" or r["cat"] == active_cat] or all_rooms[:10]
         return render_template(
             "live_portal.html",
@@ -1910,7 +2397,7 @@ def live_portal():
             active_room=rooms[0],
             followed_rooms=all_rooms[1:3],
             side_rooms=all_rooms[2:6],
-            rooms=rooms[:10],
+            rooms=rooms[:15],
             query="",
         )
     finally:
@@ -1924,20 +2411,29 @@ def mall_portal():
     active_kind = request.args.get("kind", "全部").strip() or "全部"
     active_when = request.args.get("when", "全部时间").strip() or "全部时间"
     cities = ["全国", "北京", "上海", "广州", "成都", "杭州", "深圳", "武汉", "重庆", "沈阳"]
-    kinds = ["全部", "展览", "演出", "赛事", "本地生活", "only同人展"]
+    kinds = ["全部", "展览", "演出", "赛事", "本地生活", "only同人展", "手办周边"]
     conn = get_conn()
     try:
-        vids = _portal_videos(conn, 12)
+        cap_mall = get_captured_vertical("mall", limit=12)
         all_events = [
             {"title": "上海 · BilibiliWorld 2026 冬季嘉年华", "city": "上海", "kind": "展览", "date_range": "2026-12-19 - 2026-12-21", "venue": "国家会展中心（上海）", "price": 128, "exclusive": True, "cover": "/static/portals/mall_hero.jpg"},
             {"title": "杭州 · 二次元同人ONLY展 · 空海逢音", "city": "杭州", "kind": "only同人展", "date_range": "2026-12-19", "venue": "杭州国际博览中心 zpark街区", "price": 78, "exclusive": True, "cover": "/static/portals/anime_hero.jpg"},
             {"title": "北京 · 交响动漫视听音乐会 2026巡演", "city": "北京", "kind": "演出", "date_range": "2026-12-20 19:30", "venue": "北京展览馆剧场", "price": 180, "exclusive": True, "cover": "/static/portals/anime_poster_alt.jpg"},
             {"title": "广州 · 萤火虫动漫游戏嘉年华 跨年专场", "city": "广州", "kind": "展览", "date_range": "2026-12-30 - 2027-01-01", "venue": "琶洲保利世贸博览馆", "price": 85, "exclusive": True, "cover": "/static/covers/BV1Y11kzrEMd.jpg"},
-            {"title": "成都 · 2026 国际电竞大师邀请赛总决赛", "city": "成都", "kind": "赛事", "date_range": "2026-12-26 - 2026-12-27", "venue": "成都金融城演艺中心", "price": 220, "exclusive": True, "cover": "/static/covers/BV1tBkezYELo.jpg"},
-            {"title": "深圳 · 国风主题沉浸艺术展 · 山海万象", "city": "深圳", "kind": "本地生活", "date_range": "2026-12-12 - 2027-02-15", "venue": "海上世界文化艺术中心", "price": 68, "exclusive": False, "cover": "/static/portals/guochuang_hero.jpg"},
-            {"title": "武汉 · 光谷ACG冬季动漫盛典", "city": "武汉", "kind": "展览", "date_range": "2026-12-20 - 2026-12-21", "venue": "中国光谷科技会展中心", "price": 65, "exclusive": True, "cover": "/static/covers/BV1MZkvzzESB.jpg"},
-            {"title": "上海 · 热门IP限定主题餐厅冬日企划", "city": "上海", "kind": "本地生活", "date_range": "2026-12-01 - 2027-01-20", "venue": "静安大悦城北座", "price": 39, "exclusive": True, "cover": "/static/portals/movie_hero.jpg"},
         ]
+        # Append real captured bilibiliGoods / BEMOE merchandise with native HD product photos
+        prices = [59, 89, 129, 199, 299, 49, 168, 79, 249, 118, 95]
+        for idx, g in enumerate(cap_mall):
+            all_events.append({
+                "title": g["title"],
+                "city": cities[(idx % (len(cities) - 1)) + 1],
+                "kind": "手办周边",
+                "date_range": "现货发售 · 会员购直邮",
+                "venue": "bilibiliGoods 官方旗舰仓",
+                "price": prices[idx % len(prices)],
+                "exclusive": True,
+                "cover": g["cover"],
+            })
         filtered = [
             e for e in all_events
             if (active_city == "全国" or e["city"] == active_city)
@@ -2009,33 +2505,32 @@ def cheese_portal():
     conn = get_conn()
     try:
         vids = _portal_videos(conn, 16)
-        course_specs = [
-            ("【上新5折】Python + AI 智能体从零到实战全栈课", "零基础构建多模态应用与自动化工作流", 36, "券后 199 元起", "398 元", "AI·互联网", "/static/portals/cheese_hero.jpg", "BV15c1QzYE3t"),
-            ("【限时特惠】氛围感人像与电影级剪辑实战指南", "从构图布光到达芬奇调色一站精通", 22, "券后 99 元起", "198 元", "影视·创作", "/static/portals/movie_hero.jpg", "BV19g1vzHEMb"),
-            ("【0元抢学】2027 考研英语与理工科实验方法论", "真题逻辑拆解与科研效率提升精讲", 128, "免费", "99 元", "考研", "/static/covers/BV1es1RzCEHr.jpg", "BV1es1RzCEHr"),
-            ("【名师通识】中国诗词文化与历史思想十讲", "用现代视角重新理解李白与经典人生选择", 24, "券后 90 元起", "180 元", "通识科普", "/static/covers/BV12CyUzVEBP.jpg", "BV12CyUzVEBP"),
-            ("【高效提升】硬核计算机底层与硬件架构实战课", "操作系统、显存调度与高性能优化精讲", 44, "券后 232 元起", "388 元", "职业职场", "/static/covers/BV15c1QzYE3t.jpg", "BV15c1QzYE3t"),
-            ("【零基础直达】日语 N5-N2 动漫沉浸式全程班", "高频日常表达与听力精练配套题库", 88, "券后 499 元起", "999 元", "语言学习", "/static/portals/anime_poster_alt.jpg", "BV15e1BzeEoj"),
-            ("【进阶实战】深度学习与大模型微调工程课", "PyTorch 源码级实践与推理加速", 40, "券后 269 元起", "499 元", "AI·互联网", "/static/portals/cheese_hero.jpg", "BV1771CzSEso"),
-            ("【生活美学】家庭料理与创意炒饭入门课", "20道零失败家常硬菜与摆盘美学", 18, "券后 69 元起", "129 元", "兴趣生活", "/static/covers/BV1ZZ1azQEkJ.jpg", "BV1ZZ1azQEkJ"),
-            ("【个人成长】宏观经济与社会观察分析方法", "构建独立思考框架与高质量表达能力", 16, "券后 59 元起", "118 元", "个人成长", "/static/covers/BV1KF1CzwE1x.jpg", "BV1KF1CzwE1x"),
-            ("【设计实战】二次元原画构图与光影氛围系统课", "从线条透视到商业级插画落地全流程", 30, "券后 149 元起", "298 元", "影视·创作", "/static/portals/anime_hero.jpg", "BV1Y11kzrEMd"),
-        ]
-        by_bvid = {v["bvid"]: v for v in vids}
+        cap_cheese = get_captured_vertical("cheese", limit=16)
+        price_cycle = [("券后 199 元起", "398 元"), ("券后 99 元起", "198 元"), ("券后 299 元起", "598 元"), ("免费", "99 元"), ("券后 149 元起", "298 元"), ("券后 499 元起", "999 元")]
         all_courses = []
-        for idx, (t, sub, lessons, p, orig, cat, cover_url, bvid) in enumerate(course_specs):
-            v = by_bvid.get(bvid, vids[idx % len(vids)])
-            all_courses.append({
-                "title": t,
-                "subtitle": sub,
-                "lessons": lessons,
-                "price_label": p,
-                "orig_price": orig,
-                "category": cat,
-                "views": v["views"],
-                "cover": cover_url,
-                "bvid": v["bvid"],
-            })
+        if cap_cheese:
+            for idx, c in enumerate(cap_cheese[:12]):
+                v = vids[idx % len(vids)]
+                p, orig = price_cycle[idx % len(price_cycle)]
+                cat = categories[(idx % (len(categories) - 1)) + 1]
+                all_courses.append({
+                    "title": c["title"],
+                    "subtitle": f"bilibili 课堂官方精品课 · {c.get('subtitle') or '高口碑系统学习'}",
+                    "lessons": 16 + (idx % 6) * 12,
+                    "price_label": p,
+                    "orig_price": orig,
+                    "category": cat,
+                    "views": v["views"],
+                    "cover": c["cover"],
+                    "bvid": v["bvid"],
+                })
+        else:
+            for idx, v in enumerate(vids[:8]):
+                all_courses.append({
+                    "title": v["title"], "subtitle": v["channel"], "lessons": 24,
+                    "price_label": "券后 99 元起", "orig_price": "198 元",
+                    "category": "通识科普", "views": v["views"], "cover": v["cover"], "bvid": v["bvid"],
+                })
         filtered = [
             c for c in all_courses
             if (active_cat == "全部分类" or c["category"] == active_cat)
@@ -2047,7 +2542,7 @@ def cheese_portal():
             active_cat=active_cat,
             q=q,
             hero_courses=all_courses[:6],
-            courses=filtered[:6],
+            courses=filtered[:8],
             new_courses=all_courses[4:8],
             rank_courses=all_courses[:5],
             query="",

@@ -4,12 +4,12 @@
 {% set hide_banner_logo = True %}
 {% block body_class %}bili-movie-dark{% endblock %}
 {% block header_class %}portal-overlay-header dark-cinema-header{% endblock %}
-{% block title %}电影 - 哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}
+{% block title %}{{ portal_title | default('电影') }} - 哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}
 {% block header_extra %}
 <section class="movie-hero" id="movie-hero" style="background-image: linear-gradient(90deg, rgba(20,21,26,0.78) 0%, rgba(20,21,26,0.25) 45%, rgba(20,21,26,0.88) 100%), linear-gradient(180deg, rgba(20,21,26,0.5) 0%, rgba(20,21,26,0.08) 50%, #14151a 100%), url('{{ featured_movies[0].cover }}');">
   <div class="movie-hero-inner">
     <div class="movie-hero-left">
-      <span class="movie-vip-tag">院线热播</span>
+      <span class="movie-vip-tag">{{ portal_badge | default('院线热播') }}</span>
       <h1 id="mh-title">{{ featured_movies[0].title }}</h1>
       <p id="mh-sub">{{ featured_movies[0].subtitle }}</p>
       <a class="movie-play-btn" id="mh-link" href="/video/{{ featured_movies[0].bvid }}">立即观看 ›</a>
@@ -93,11 +93,11 @@
     </div>
   </section>
 
-  <!-- 电影热播榜 7-Column Numbered Poster Strip -->
+  <!-- 热播榜 7-Column Numbered Poster Strip -->
   <section class="movie-rank-sec">
     <div class="movie-sec-head">
-      <h2>电影热播榜</h2>
-      <a class="movie-top-btn" href="/v/popular/rank/电影">TOP100 ›</a>
+      <h2>{{ portal_title | default('电影') }}热播榜</h2>
+      <a class="movie-top-btn" href="/v/popular/rank/{{ portal_title | default('电影') | urlencode }}">TOP100 ›</a>
     </div>
     <div class="movie-rank-grid">
       {% for m in top_movies %}

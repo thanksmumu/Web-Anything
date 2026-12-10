@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}风纪委员会 - 社区众裁 - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="bili-container" style="padding-top:20px;max-width:1120px">
+  <section style="background:linear-gradient(120deg,#1a78c2 0%,#00aeec 100%);border-radius:12px;padding:24px 28px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <div>
+      <h1 style="margin:0 0 6px;font-size:23px;font-weight:800">哔哩哔哩风纪委员会</h1>
+      <p style="margin:0;font-size:13.5px;opacity:0.9">由社区资深成员共同参与争议评论与弹幕众裁，维护友善、理性、有序的弹幕社区氛围。</p>
+    </div>
+    <a href="/blackroom" style="padding:9px 16px;border-radius:8px;background:#fff;color:#18191c;font-weight:700;font-size:13px">查看小黑屋公示 ›</a>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px">
+    {% for c in cases %}
+    <div class="j-case-card" data-case-id="{{ c.id }}" style="background:#fff;border:1px solid #e3e5e7;border-radius:10px;padding:20px 24px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span style="font-size:13px;font-weight:700;color:#00aeec">众裁案件 #{{ c.id }} · {{ c.scene }}</span>
+        <span style="font-size:12px;color:#9499a0">举报理由：{{ c.reason }}</span>
+      </div>
+      <div style="background:#f6f7f8;border-left:3px solid #fb7299;padding:12px 16px;border-radius:6px;font-size:14px;color:#18191c;margin-bottom:12px">
+        被举报内容：「{{ c.excerpt }}」
+      </div>
+      <div style="font-size:12.5px;color:#61666d;margin-bottom:14px">上下文说明：{{ c.context }}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div style="display:flex;gap:10px">
+          {% for vkey, vlabel, vbg in [('guilty','违规','#fb7299'),('clean','合规','#22a06b'),('abstain','弃权','#9499a0')] %}
+          <button type="button" class="j-vote-btn" data-case="{{ c.id }}" data-verdict="{{ vkey }}"
+                  style="padding:7px 18px;border-radius:6px;border:1px solid {{ vbg }};background:{% if c.my_vote == vkey %}{{ vbg }}{% else %}#fff{% endif %};color:{% if c.my_vote == vkey %}#fff{% else %}{{ vbg }}{% endif %};font-weight:600;cursor:pointer;font-size:13px">
+            {{ vlabel }}
+          </button>
+          {% endfor %}
+        </div>
+        <span class="j-vote-status" style="font-size:12.5px;color:#61666d">
+          当前众裁：违规 {{ c.guilty_votes }} 票 · 合规 {{ c.clean_votes }} 票{% if c.my_vote %} · 已投票{% endif %}
+        </span>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+</main>
+<script>
+(function(){
+  document.querySelectorAll('.j-vote-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const cid = btn.dataset.case;
+      const verdict = btn.dataset.verdict;
+      const res = await fetch('/api/judgement/vote', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({case_id: cid, verdict}),
+      });
+      const d = await res.json();
+      if (!d.ok) return;
+      const card = btn.closest('.j-case-card');
+      card.querySelectorAll('.j-vote-btn').forEach(b => {
+        const on = b.dataset.verdict === verdict;
+        b.style.background = on ? b.style.borderColor : '#fff';
+        b.style.color = on ? '#fff' : b.style.borderColor;
+      });
+      const st = card.querySelector('.j-vote-status');
+      if (st) st.textContent = `当前众裁：违规 ${d.guilty_votes} 票 · 合规 ${d.clean_votes} 票 · 已投票（已落库）`;
+    });
+  });
+})();
+</script>
+{% endblock %}

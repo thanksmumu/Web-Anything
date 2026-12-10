@@ -1,0 +1,5288 @@
+{
+  "schema_version": 1,
+  "site_id": "bilibili",
+  "stats": {
+    "pool_unique_images_indexed": 5553,
+    "verticals_compiled": 16,
+    "entities_compiled": 282,
+    "unique_assets_materialized": 282,
+    "in_page_trigger_routes": 99,
+    "per_vertical_counts": {
+      "anime": 20,
+      "guochuang": 20,
+      "movie": 20,
+      "tv": 20,
+      "documentary": 20,
+      "variety": 20,
+      "manga": 20,
+      "live": 20,
+      "mall": 11,
+      "cheese": 20,
+      "game": 20,
+      "music": 20,
+      "opus": 2,
+      "activity": 17,
+      "popular": 20,
+      "ogv": 12
+    }
+  },
+  "verticals": {
+    "anime": [
+      {
+        "id": "06db6339cf",
+        "title": "康熙来了 2011",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/anime/fc6719ac773e08.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "season_id": 39117,
+          "epid": 413109,
+          "id": 206395843,
+          "author": "综艺哔哔机"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "0334fa107f",
+        "title": "王者？别闹！",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/anime/70965f7e142c3f.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "season_id": 26015,
+          "epid": 826678,
+          "id": 1255562300,
+          "author": "友人么么哒"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "6f06538f9d",
+        "title": "名侦探柯南（中配）",
+        "subtitle": "小学生的侦探生活",
+        "href": "https://www.bilibili.com/bangumi/play/ep323085",
+        "cover": "/static/captured/anime/e493061115fb66.jpg",
+        "width": 640,
+        "height": 853,
+        "extra": {
+          "season_id": 33415,
+          "link": "https://www.bilibili.com/bangumi/play/ep323085"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "011cf0c2f3",
+        "title": "擅长捉弄的高木同学 第三季",
+        "subtitle": "想要守候的初恋",
+        "href": "https://www.bilibili.com/bangumi/play/ep450006",
+        "cover": "/static/captured/anime/48c950f9af21a0.jpg",
+        "width": 640,
+        "height": 853,
+        "extra": {
+          "season_id": 40156,
+          "link": "https://www.bilibili.com/bangumi/play/ep450006"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "fa950f6a2a",
+        "title": "JOJO的奇妙冒险 黄金之风",
+        "subtitle": "这就是黄金体验",
+        "href": "https://www.bilibili.com/bangumi/play/ss25681",
+        "cover": "/static/captured/anime/39c5539adfd04e.jpg",
+        "width": 480,
+        "height": 640,
+        "extra": {
+          "season_id": 25681,
+          "link": "https://www.bilibili.com/bangumi/play/ss25681"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "71c356a5f3",
+        "title": "鬼灭之刃",
+        "subtitle": "谁都斩不断的羁绊",
+        "href": "https://www.bilibili.com/bangumi/play/ss26801",
+        "cover": "/static/captured/anime/248c1477ef83dc.jpg",
+        "width": 480,
+        "height": 640,
+        "extra": {
+          "season_id": 26801,
+          "link": "https://www.bilibili.com/bangumi/play/ss26801"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "fbb1eb5ebb",
+        "title": "怪兽8号",
+        "subtitle": "怪兽来袭，战力爆表",
+        "href": "https://www.bilibili.com/bangumi/play/ss47556",
+        "cover": "/static/captured/anime/18080fc524721b.jpg",
+        "width": 560,
+        "height": 746,
+        "extra": {
+          "season_id": 47556,
+          "link": "https://www.bilibili.com/bangumi/play/ss47556"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "c9523fc41c",
+        "title": "鬼灭之刃 刀匠村篇",
+        "subtitle": "信念锻刃，尽斩恶鬼",
+        "href": "https://www.bilibili.com/bangumi/play/ss44860",
+        "cover": "/static/captured/anime/939eed6388a489.jpg",
+        "width": 560,
+        "height": 746,
+        "extra": {
+          "season_id": 44860,
+          "link": "https://www.bilibili.com/bangumi/play/ss44860"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "05b99a0d38",
+        "title": "鬼灭之刃 柱训练篇",
+        "subtitle": "羁绊连结，传承信念",
+        "href": "https://www.bilibili.com/bangumi/play/ss47836",
+        "cover": "/static/captured/anime/9159183138d5fc.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 47836,
+          "link": "https://www.bilibili.com/bangumi/play/ss47836"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "7d54594a97",
+        "title": "鬼灭之刃 游郭篇",
+        "subtitle": "斩断鬼所栖身的夜",
+        "href": "https://www.bilibili.com/bangumi/play/ss39433",
+        "cover": "/static/captured/anime/cc8699dd2848a0.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 39433,
+          "link": "https://www.bilibili.com/bangumi/play/ss39433"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "dedfe956dc",
+        "title": "鬼灭之刃 无限列车篇",
+        "subtitle": "潜入无限的梦境中",
+        "href": "https://www.bilibili.com/bangumi/play/ss39444",
+        "cover": "/static/captured/anime/a201d275ea6abe.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 39444,
+          "link": "https://www.bilibili.com/bangumi/play/ss39444"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "fbe96a9a06",
+        "title": "咒术回战 第二季",
+        "subtitle": "天上天下，唯我独尊",
+        "href": "https://www.bilibili.com/bangumi/play/ss45574",
+        "cover": "/static/captured/anime/54ae6122058ca7.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 45574,
+          "link": "https://www.bilibili.com/bangumi/play/ss45574"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "d12cb8eaa9",
+        "title": "常见副作用",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss380825?from_spmid=666.4.0.0",
+        "cover": "/static/captured/anime/b7899b0d08eb99.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      },
+      {
+        "id": "d993975e08",
+        "title": "新米奇妙妙屋 第一季",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss374583?from_spmid=666.4.0.1",
+        "cover": "/static/captured/anime/ed353141794d5e.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      },
+      {
+        "id": "43f3c84a21",
+        "title": "名侦探柯南",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ep8468422?from_spmid=666.4.0.2",
+        "cover": "/static/captured/anime/26a308281c5b51.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      },
+      {
+        "id": "0ce60e100d",
+        "title": "世界顶尖暗杀者转生异世界贵族",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss39481?from_spmid=666.4.0.3",
+        "cover": "/static/captured/anime/e4458219d7f482.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      },
+      {
+        "id": "5c396ad022",
+        "title": "香格里拉边境",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss46086?from_spmid=666.4.0.4",
+        "cover": "/static/captured/anime/d2c4e84923d18a.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      },
+      {
+        "id": "9066787d38",
+        "title": "暗杀者面板数值比勇者还要强",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss112542?from_spmid=666.4.0.5",
+        "cover": "/static/captured/anime/426362303d9c04.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      },
+      {
+        "id": "24c66154e3",
+        "title": "熊熊勇闯异世界",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss34410?from_spmid=666.4.0.6",
+        "cover": "/static/captured/anime/b7f6ca757dbeed.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      },
+      {
+        "id": "dd4179df09",
+        "title": "新猫和老鼠 第五季 中文配音",
+        "subtitle": "尚未观看",
+        "href": "//www.bilibili.com/bangumi/play/ss123730?from_spmid=666.4.mylist.0",
+        "cover": "/static/captured/anime/9bee7d00712c9b.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "anime",
+        "source_type": "dom"
+      }
+    ],
+    "guochuang": [
+      {
+        "id": "c5b0e0869b",
+        "title": "牧神记",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ep6613858?from_spmid=666.5.0.0",
+        "cover": "/static/captured/guochuang/a8c50dea3dc495.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "85a1673ad1",
+        "title": "凡人岁末同乐大会",
+        "subtitle": "",
+        "href": "//www.bilibili.com/blackboard/era/9Y6LubLDMKt9IN8m.html?from_spmid=666.5.0.1",
+        "cover": "/static/captured/guochuang/868c5e1f48edca.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "14f37a2d34",
+        "title": "十二月动画种草激励",
+        "subtitle": "",
+        "href": "//www.bilibili.com/blackboard/era/dGM9qyXjLvRuR2Z5.html?from_spmid=666.5.0.2",
+        "cover": "/static/captured/guochuang/04411f9687d2d9.jpg",
+        "width": 445,
+        "height": 250,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "e4f72a2b0f",
+        "title": "凡人修仙传",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ep3854827?from_spmid=666.5.0.3",
+        "cover": "/static/captured/guochuang/53f0dbd342d810.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "45f5f2b0d9",
+        "title": "灵笼:落子无悔",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ep8037459?from_spmid=666.5.0.4",
+        "cover": "/static/captured/guochuang/bb77b1a9c4a6d1.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "9cc3f4d940",
+        "title": "肥志百科",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ep8463409?from_spmid=666.5.0.5",
+        "cover": "/static/captured/guochuang/d49da155faded1.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "e3453d60f6",
+        "title": "雪王来了！",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ep8659958?from_spmid=666.5.0.6",
+        "cover": "/static/captured/guochuang/ae04cf582b3a6a.jpg",
+        "width": 444,
+        "height": 250,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "5caf7b2bee",
+        "title": "那年那兔那些事儿 第七季",
+        "subtitle": "尚未观看",
+        "href": "//www.bilibili.com/bangumi/play/ss80930?from_spmid=666.5.mylist.0",
+        "cover": "/static/captured/guochuang/1903cefa4e128a.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "b28fe4f17a",
+        "title": "伍六七之记忆碎片",
+        "subtitle": "尚未观看",
+        "href": "//www.bilibili.com/bangumi/play/ss48315?from_spmid=666.5.mylist.1",
+        "cover": "/static/captured/guochuang/426b511c9cf73d.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "cc86ca58ca",
+        "title": "伍六七之暗影宿命",
+        "subtitle": "尚未观看",
+        "href": "//www.bilibili.com/bangumi/play/ss44176?from_spmid=666.5.mylist.2",
+        "cover": "/static/captured/guochuang/eaf0640f132d77.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "68ebf658f3",
+        "title": "伍六七",
+        "subtitle": "看到第1话 88%",
+        "href": "//www.bilibili.com/bangumi/play/ss6360?from_spmid=666.5.mylist.3",
+        "cover": "/static/captured/guochuang/feef86bad6a530.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "41dc094061",
+        "title": "伍六七之玄武国篇",
+        "subtitle": "尚未观看",
+        "href": "//www.bilibili.com/bangumi/play/ss36594?from_spmid=666.5.mylist.4",
+        "cover": "/static/captured/guochuang/2f630805b9852d.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "1c8683d255",
+        "title": "一人之下",
+        "subtitle": "看到第1话 1%",
+        "href": "//www.bilibili.com/bangumi/play/ss5050?from_spmid=666.5.mylist.5",
+        "cover": "/static/captured/guochuang/b10032a69b4c6f.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "49fab6e0ef",
+        "title": "【独家】《镇魂街 第五季》片尾曲《归铃》",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV14QCqzLE9R?from_spmid=666.5.operation.0",
+        "cover": "/static/captured/guochuang/c3b6d747b4c088.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "78d2510719",
+        "title": "【独家】《灵笼:落子无悔》前瞻PV",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV11k1CzaEBZ?from_spmid=666.5.operation.1",
+        "cover": "/static/captured/guochuang/5e6408e31fb5b1.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "11eacf886d",
+        "title": "【独家】《镇魂街第五季》曹焱兵角色PV",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV1fokszbEe7?from_spmid=666.5.operation.2",
+        "cover": "/static/captured/guochuang/cacd8ae1c05f75.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "17fa6cc59f",
+        "title": "你都多大了，还看动画片！？",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV1dSsN66E7M?from_spmid=666.5.operation.3",
+        "cover": "/static/captured/guochuang/1d40e3f32eb0fb.jpg",
+        "width": 555,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "74512cf925",
+        "title": "【独家】《镇魂街第五季》弗洛德角色PV",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV12hkrzHEzB?from_spmid=666.5.operation.4",
+        "cover": "/static/captured/guochuang/1b96df63851a5a.jpg",
+        "width": 499,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "104d9a9d38",
+        "title": "“琵琶一响，镇压全场”",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV1S9Wi6LEH5?from_spmid=666.5.operation.5",
+        "cover": "/static/captured/guochuang/dbdfdaa6fae33a.jpg",
+        "width": 555,
+        "height": 312,
+        "extra": {},
+        "source_route": "guochuang",
+        "source_type": "dom"
+      },
+      {
+        "id": "7a1ad61eb6",
+        "title": "1821万追番",
+        "subtitle": "出品",
+        "href": "//www.bilibili.com/bangumi/play/ss28747?from_spmid=666.16.0.0",
+        "cover": "/static/captured/guochuang/534df7ba1fee73.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {},
+        "source_route": "guochuang_index",
+        "source_type": "dom"
+      }
+    ],
+    "movie": [
+      {
+        "id": "83ba6914a1",
+        "title": "海洋奇缘：启航",
+        "subtitle": "不谈恋爱只谈冒险！",
+        "href": "//www.bilibili.com/bangumi/play/ep8014743?theme=movie&from_spmid=666.7.recommend.0",
+        "cover": "/static/captured/movie/f3929a8745e863.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "9c1d7b9518",
+        "title": "燃烧吧！爸爸",
+        "subtitle": "敲碎爸爸的头盖骨",
+        "href": "//www.bilibili.com/bangumi/play/ep7058280?theme=movie&from_spmid=666.7.recommend.1",
+        "cover": "/static/captured/movie/c5ec1a3f88e4e0.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "6.6"
+        },
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "3d2f21b4d7",
+        "title": "功夫女足",
+        "subtitle": "至尊无敌杯开赛！",
+        "href": "//www.bilibili.com/bangumi/play/ep6512926?theme=movie&from_spmid=666.7.recommend.2",
+        "cover": "/static/captured/movie/d16f8455bc2f39.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "4.3"
+        },
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "86545564d0",
+        "title": "玩具总动员5",
+        "subtitle": "平板电脑牛逼啊",
+        "href": "//www.bilibili.com/bangumi/play/ep7021445?theme=movie&from_spmid=666.7.recommend.3",
+        "cover": "/static/captured/movie/7cb24f909cf771.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "8.9"
+        },
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "3c80e65513",
+        "title": "老江湖",
+        "subtitle": "于谦梁家辉在线打架",
+        "href": "//www.bilibili.com/bangumi/play/ep7011672?theme=movie&from_spmid=666.7.recommend.4",
+        "cover": "/static/captured/movie/c53578e22e10a1.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "4.2"
+        },
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "49f846cbb1",
+        "title": "痴迷",
+        "subtitle": "我是真的真的很爱你",
+        "href": "//www.bilibili.com/bangumi/play/ep7217002?theme=movie&from_spmid=666.7.recommend.5",
+        "cover": "/static/captured/movie/2c2188660e9460.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "9.4"
+        },
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "e8f73510da",
+        "title": "去你的岛",
+        "subtitle": "我们总会和好的",
+        "href": "//www.bilibili.com/bangumi/play/ep8266886?theme=movie&from_spmid=666.7.recommend.6",
+        "cover": "/static/captured/movie/bc74074df324bb.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "9.6"
+        },
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "f77683b529",
+        "title": "加菲猫2",
+        "subtitle": "加菲猫卷入豪门争斗",
+        "href": "//www.bilibili.com/bangumi/play/ep8402282?theme=movie&from_spmid=666.7.recommend.7",
+        "cover": "/static/captured/movie/f80719a2008620.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "39c6178223",
+        "title": "欢迎来龙餐馆",
+        "subtitle": "起锅开灶，好好吃饭",
+        "href": "//www.bilibili.com/bangumi/play/ss317366?theme=movie&from_spmid=666.7.hotlist.0",
+        "cover": "/static/captured/movie/86a8ce9ce4642a.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "a0f29e26ca",
+        "title": "八仙！",
+        "subtitle": "有钱就是年轻啊",
+        "href": "//www.bilibili.com/bangumi/play/ss261336?theme=movie&from_spmid=666.7.hotlist.1",
+        "cover": "/static/captured/movie/660de9c3942f8f.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "311be9bdba",
+        "title": "罗小黑战记2",
+        "subtitle": "看小黑暴打无限！",
+        "href": "//www.bilibili.com/bangumi/play/ss90209?theme=movie&from_spmid=666.7.hotlist.2",
+        "cover": "/static/captured/movie/a8a6f3f6d838a0.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "a1c7306a58",
+        "title": "空枪",
+        "subtitle": "我从来都未输过",
+        "href": "//www.bilibili.com/bangumi/play/ss297253?theme=movie&from_spmid=666.7.hotlist.3",
+        "cover": "/static/captured/movie/5b7c7fe173606e.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "2143be7b0c",
+        "title": "罗小黑战记",
+        "subtitle": "小黑来了，喵！",
+        "href": "//www.bilibili.com/bangumi/play/ss28198?theme=movie&from_spmid=666.7.hotlist.4",
+        "cover": "/static/captured/movie/48950a477ccac0.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "21993ede43",
+        "title": "蜘蛛侠：崭新之日",
+        "subtitle": "虫你的全世界路过",
+        "href": "//www.bilibili.com/bangumi/play/ss218526?theme=movie&from_spmid=666.7.hotlist.5",
+        "cover": "/static/captured/movie/91f8c7c8c68bd9.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "ed95b2799b",
+        "title": "挽救计划",
+        "subtitle": "Amaze！",
+        "href": "//www.bilibili.com/bangumi/play/ss211802?theme=movie&from_spmid=666.7.hotlist.6",
+        "cover": "/static/captured/movie/a7bbd4ae6af95b.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "3d0d155daa",
+        "title": "B站独家",
+        "subtitle": "6折纵享蜘蛛侠全宇宙！",
+        "href": "//www.bilibili.com/blackboard/era/Vw55Sx4w2pAkPfQK.html?from_spmid=666.7.subject.0",
+        "cover": "/static/captured/movie/9a0a6a892c5d00.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "ee005713f4",
+        "title": "赢⚡雷神之锤⚡",
+        "subtitle": "复仇者集结！❤戳这里一键补课~",
+        "href": "//www.bilibili.com/blackboard/era/mnQ7KmkPF9rvDajC.html?from_spmid=666.7.subject.1",
+        "cover": "/static/captured/movie/f140393ce6e50a.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "63001b0ba4",
+        "title": "她的秀场 自带光芒",
+        "subtitle": "刷片赢迪士尼豪华大礼包！",
+        "href": "//www.bilibili.com/blackboard/era/URyEoOQBq6qkCpay.html?spm_id_from=333.1387.0.0&from_spmid=666.7.subject.2",
+        "cover": "/static/captured/movie/9377d11903e04e.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "c8d157cc71",
+        "title": "盒中之海",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss48676?theme=movie&from_spmid=666.7.operation.0",
+        "cover": "/static/captured/movie/f641b7b81cf603.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      },
+      {
+        "id": "e8d551453a",
+        "title": "企鹅公路",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss28047?theme=movie&from_spmid=666.7.operation.1",
+        "cover": "/static/captured/movie/a876c5efc67dee.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "movie",
+        "source_type": "dom"
+      }
+    ],
+    "tv": [
+      {
+        "id": "16055d565b",
+        "title": "金昭玉醉",
+        "subtitle": "双A情侣苏爽复仇！",
+        "href": "//www.bilibili.com/bangumi/play/ep2194647?from_spmid=666.8.recommend.0",
+        "cover": "/static/captured/tv/32ba92c6e96d28.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "8.9"
+        },
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "b80b2b41bb",
+        "title": "亮剑",
+        "subtitle": "铁血军魂铸就英雄史",
+        "href": "//www.bilibili.com/bangumi/play/ep143246?from_spmid=666.8.recommend.1",
+        "cover": "/static/captured/tv/2bdc3727265714.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "9.9"
+        },
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "28f8f85db9",
+        "title": "铠甲勇士刑天",
+        "subtitle": "难以超越的童年经典",
+        "href": "//www.bilibili.com/bangumi/play/ep4857596?from_spmid=666.8.recommend.2",
+        "cover": "/static/captured/tv/0efe5f2c91edee.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "9.7"
+        },
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "9422670eb8",
+        "title": "昭阳公主",
+        "subtitle": "冷宫公主情动帅状元",
+        "href": "//www.bilibili.com/bangumi/play/ep4902587?from_spmid=666.8.recommend.3",
+        "cover": "/static/captured/tv/12b2b1739cc4c3.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "625dbad713",
+        "title": "大理石厅谋杀案（又名：翠鸟谋杀案）",
+        "subtitle": "虚构情节暗藏杀机",
+        "href": "//www.bilibili.com/bangumi/play/ep6240826?from_spmid=666.8.recommend.4",
+        "cover": "/static/captured/tv/a21a32f6db683c.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "374294da74",
+        "title": "炊事班的故事3",
+        "subtitle": "炊事员的爆笑生活",
+        "href": "//www.bilibili.com/bangumi/play/ep146153?from_spmid=666.8.recommend.5",
+        "cover": "/static/captured/tv/66f8aad5a0b647.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "9.9"
+        },
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "9d3b79a57a",
+        "title": "重案六组 第四部",
+        "subtitle": "温情与锐，共破危局",
+        "href": "//www.bilibili.com/bangumi/play/ep2295746?from_spmid=666.8.recommend.6",
+        "cover": "/static/captured/tv/f802776a284b5d.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "502dd49276",
+        "title": "黑白清道夫",
+        "subtitle": "白日拜神，夜晚杀人",
+        "href": "//www.bilibili.com/bangumi/play/ep7371567?from_spmid=666.8.recommend.7",
+        "cover": "/static/captured/tv/e528421ed18285.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "e463d4e341",
+        "title": "洛基 第一季",
+        "subtitle": "诡计之神再就业！",
+        "href": "//www.bilibili.com/bangumi/play/ss340526?from_spmid=666.8.hotlist.0",
+        "cover": "/static/captured/tv/a5d0bfc0587e37.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "5084e48412",
+        "title": "三国演义",
+        "subtitle": "正所谓乱世出英雄",
+        "href": "//www.bilibili.com/bangumi/play/ss33626?from_spmid=666.8.hotlist.1",
+        "cover": "/static/captured/tv/1a3ee390f10d4a.jpg",
+        "width": 480,
+        "height": 300,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "07355d0851",
+        "title": "西游记",
+        "subtitle": "俺老孙来也！",
+        "href": "//www.bilibili.com/bangumi/play/ss33622?from_spmid=666.8.hotlist.2",
+        "cover": "/static/captured/tv/e19b43e19e2188.jpg",
+        "width": 480,
+        "height": 300,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "41c92c091e",
+        "title": "水浒传",
+        "subtitle": "大郎，该吃药了",
+        "href": "//www.bilibili.com/bangumi/play/ss33625?from_spmid=666.8.hotlist.3",
+        "cover": "/static/captured/tv/a271b2147df6c8.jpg",
+        "width": 480,
+        "height": 300,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "b02e5ac591",
+        "title": "红楼梦",
+        "subtitle": "这个妹妹我见过",
+        "href": "//www.bilibili.com/bangumi/play/ss33624?from_spmid=666.8.hotlist.4",
+        "cover": "/static/captured/tv/2a1c294c17f9f3.jpg",
+        "width": 480,
+        "height": 300,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "4858d51864",
+        "title": "雍正王朝",
+        "subtitle": "古装历史剧巅峰之作",
+        "href": "//www.bilibili.com/bangumi/play/ss44480?from_spmid=666.8.hotlist.5",
+        "cover": "/static/captured/tv/191648fb41bd0d.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "68c15786b0",
+        "title": "设局",
+        "subtitle": "野心勃勃的斧头帮",
+        "href": "//www.bilibili.com/bangumi/play/ss323316?from_spmid=666.8.hotlist.6",
+        "cover": "/static/captured/tv/70b947a75065c4.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "adb5c426ab",
+        "title": "找到你的人生好剧",
+        "subtitle": "超200部 8分+好剧",
+        "href": "//www.bilibili.com/bangumi/list/sl71501?navhide=1&from_spmid=666.8.subject.0",
+        "cover": "/static/captured/tv/f54a25ed036c98.jpg",
+        "width": 341,
+        "height": 280,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "7099d795d5",
+        "title": "经典美剧",
+        "subtitle": "新片上线 精彩看不够",
+        "href": "//www.bilibili.com/bangumi/list/sl70314?navhide=1&from_spmid=666.8.subject.1",
+        "cover": "/static/captured/tv/ed106fcaaec3fb.jpg",
+        "width": 341,
+        "height": 280,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "7b45b345f9",
+        "title": "长生契",
+        "subtitle": "方逸伦谢可寅千年之恋",
+        "href": "//www.bilibili.com/bangumi/play/ss215148?from_spmid=666.8.subject.2",
+        "cover": "/static/captured/tv/32e6daa6ca2c56.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "a9f966e834",
+        "title": "神探夏洛克 第一季",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss85532?from_spmid=666.8.operation.0",
+        "cover": "/static/captured/tv/e8d3face215460.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      },
+      {
+        "id": "e1e94c83ae",
+        "title": "暗影蜘蛛侠",
+        "subtitle": "",
+        "href": "//www.bilibili.com/bangumi/play/ss261497?from_spmid=666.8.operation.1",
+        "cover": "/static/captured/tv/69936882a555c6.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "tv",
+        "source_type": "dom"
+      }
+    ],
+    "documentary": [
+      {
+        "id": "56a039ab56",
+        "title": "红树林",
+        "subtitle": "守护红树林的故事",
+        "href": "//www.bilibili.com/bangumi/play/ep7925602?from_spmid=666.9.recommend.0",
+        "cover": "/static/captured/documentary/4a2e0415f09134.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "c423b20eaf",
+        "title": "文明（中配版）",
+        "subtitle": "探索人类创造的渴望",
+        "href": "//www.bilibili.com/bangumi/play/ep6982547?from_spmid=666.9.recommend.1",
+        "cover": "/static/captured/documentary/6d0413d2cf70f3.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "b82d867578",
+        "title": "这就是中国",
+        "subtitle": "张维为解读中国",
+        "href": "//www.bilibili.com/bangumi/play/ep8577431?from_spmid=666.9.recommend.2",
+        "cover": "/static/captured/documentary/3c7ecd5e5249f3.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "a22a7e0e90",
+        "title": "马上看中国史",
+        "subtitle": "给历史开个脑洞",
+        "href": "//www.bilibili.com/bangumi/play/ep8666565?from_spmid=666.9.recommend.3",
+        "cover": "/static/captured/documentary/1a60450b657181.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "fc35895593",
+        "title": "档案",
+        "subtitle": "揭秘历史谜团",
+        "href": "//www.bilibili.com/bangumi/play/ep8587438?from_spmid=666.9.recommend.4",
+        "cover": "/static/captured/documentary/d2fcbfb1fc26a5.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "9.1"
+        },
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "3e5da47e7c",
+        "title": "王阳明",
+        "subtitle": "何为知行合一",
+        "href": "//www.bilibili.com/bangumi/play/ep7653367?from_spmid=666.9.recommend.5",
+        "cover": "/static/captured/documentary/09bf8d35dd89f1.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "3e74b8154d",
+        "title": "锻刀大赛 第1季（中配版）",
+        "subtitle": "谁能锻造最强武器？",
+        "href": "//www.bilibili.com/bangumi/play/ep7543620?from_spmid=666.9.recommend.6",
+        "cover": "/static/captured/documentary/b1162a8753fd91.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "924d9c2ad0",
+        "title": "人间惊鸿客 第二季",
+        "subtitle": "盛唐最闪耀的双子星",
+        "href": "//www.bilibili.com/bangumi/play/ep8211480?from_spmid=666.9.recommend.7",
+        "cover": "/static/captured/documentary/ca201daf27c44c.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "e6c15afdce",
+        "title": "守护解放西·传承季",
+        "subtitle": "守护，锲而不舍！",
+        "href": "//www.bilibili.com/bangumi/play/ss287467?from_spmid=666.9.hotlist.0",
+        "cover": "/static/captured/documentary/f09de85eb4cc34.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "f9e63b68f4",
+        "title": "蓝色星球 第三季",
+        "subtitle": "无人知晓的水下故事",
+        "href": "//www.bilibili.com/bangumi/play/ss342479?from_spmid=666.9.hotlist.1",
+        "cover": "/static/captured/documentary/20e6d60cea34cd.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "52befe8c13",
+        "title": "人生一串 第四季",
+        "subtitle": "天南海北的烧烤故事",
+        "href": "//www.bilibili.com/bangumi/play/ss45189?from_spmid=666.9.hotlist.2",
+        "cover": "/static/captured/documentary/36b34628c151e6.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "805c9c0aa1",
+        "title": "守护解放西·探案季",
+        "subtitle": "全新刑侦警组报道",
+        "href": "//www.bilibili.com/bangumi/play/ss124647?from_spmid=666.9.hotlist.3",
+        "cover": "/static/captured/documentary/0a9c8998aa4911.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "8e22027724",
+        "title": "守护解放西6",
+        "subtitle": "有笑有泪的警务故事",
+        "href": "//www.bilibili.com/bangumi/play/ss109985?from_spmid=666.9.hotlist.4",
+        "cover": "/static/captured/documentary/38954a4d748cd9.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "3dd4682dc9",
+        "title": "守护解放西5",
+        "subtitle": "守护新篇章",
+        "href": "//www.bilibili.com/bangumi/play/ss48055?from_spmid=666.9.hotlist.5",
+        "cover": "/static/captured/documentary/76579bdb463dba.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "805fda40e6",
+        "title": "闪闪的儿科医生4",
+        "subtitle": "闪闪发光，稳稳长大",
+        "href": "//www.bilibili.com/bangumi/play/ss238117?from_spmid=666.9.hotlist.6",
+        "cover": "/static/captured/documentary/e5dc308533df94.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "5f455c7e40",
+        "title": "凌探未来",
+        "subtitle": "买大会员解锁签名照",
+        "href": "//www.bilibili.com/blackboard/era/qgQb2NRlW4aax6CW.html?from_spmid=666.9.subject.1",
+        "cover": "/static/captured/documentary/4af78530ff51b8.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "2d09df9ae9",
+        "title": "敢想敢不同",
+        "subtitle": "原来不合群才是顶级天赋",
+        "href": "//www.bilibili.com/video/BV1NH3j6pEve?from_spmid=666.9.subject.3",
+        "cover": "/static/captured/documentary/ee55a96fc4ae75.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "c91845ddfd",
+        "title": "赴昆仑",
+        "subtitle": "十万只羊和十万个人",
+        "href": "//www.bilibili.com/bangumi/play/ss349230?from_spmid=666.9.producer.0",
+        "cover": "/static/captured/documentary/ccacdae213390f.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "ddaaf2b97d",
+        "title": "文脉春秋·十大千年古城",
+        "subtitle": "观文脉 知春秋",
+        "href": "//www.bilibili.com/bangumi/play/ss383836?from_spmid=666.9.producer.1",
+        "cover": "/static/captured/documentary/07cba4fe6ef3d9.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      },
+      {
+        "id": "1946467e2e",
+        "title": "文物里的青海",
+        "subtitle": "文明萌芽到民族交融",
+        "href": "//www.bilibili.com/bangumi/play/ss373628?from_spmid=666.9.producer.4",
+        "cover": "/static/captured/documentary/29113810f1d9de.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "documentary",
+        "source_type": "dom"
+      }
+    ],
+    "variety": [
+      {
+        "id": "aa44f2eba8",
+        "title": "今晚80后脱口秀",
+        "subtitle": "一席笑谈叙人间百态",
+        "href": "//www.bilibili.com/bangumi/play/ep8575876?from_spmid=666.32.recommend.0",
+        "cover": "/static/captured/variety/49de41417e9f6f.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "31d59b7699",
+        "title": "中国唱将2026",
+        "subtitle": "全力托举 锻造新声",
+        "href": "//www.bilibili.com/bangumi/play/ep8430859?from_spmid=666.32.recommend.1",
+        "cover": "/static/captured/variety/bab93d88a9d2d7.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "b124a90a73",
+        "title": "请记得我",
+        "subtitle": "爱是生命的续集",
+        "href": "//www.bilibili.com/bangumi/play/ep8575719?from_spmid=666.32.recommend.2",
+        "cover": "/static/captured/variety/39e48a8790996c.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "73e8e2ec42",
+        "title": "\"味\"你而来 第二季",
+        "subtitle": "一城一味一味一相逢",
+        "href": "//www.bilibili.com/bangumi/play/ep8695483?from_spmid=666.32.recommend.3",
+        "cover": "/static/captured/variety/db731638305d67.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "c06e6e6e3e",
+        "title": "今晚不加班",
+        "subtitle": "职场人专属下班综艺",
+        "href": "//www.bilibili.com/bangumi/play/ep1740590?from_spmid=666.32.recommend.4",
+        "cover": "/static/captured/variety/4886655acc67f2.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "4.5"
+        },
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "7ebf77fad3",
+        "title": "非正式会谈 第9季",
+        "subtitle": "爆笑开杠世界话题",
+        "href": "//www.bilibili.com/bangumi/play/ep2101033?from_spmid=666.32.recommend.5",
+        "cover": "/static/captured/variety/5e6797e196bda9.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "9.5"
+        },
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "9788a2772d",
+        "title": "我们的歌 第6季",
+        "subtitle": "唱我们的歌！",
+        "href": "//www.bilibili.com/bangumi/play/ep840149?from_spmid=666.32.recommend.6",
+        "cover": "/static/captured/variety/59d98e17a51aca.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "8.0"
+        },
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "868d28049d",
+        "title": "轰隆隆隆遇见你",
+        "subtitle": "我可以坐你旁边吗",
+        "href": "//www.bilibili.com/bangumi/play/ep833037?from_spmid=666.32.recommend.7",
+        "cover": "/static/captured/variety/5b481a181c13b4.jpg",
+        "width": 462,
+        "height": 260,
+        "extra": {
+          "score": "8.4"
+        },
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "809541fd99",
+        "title": "此生要去的100个地方 第二季",
+        "subtitle": "好风景值得亲自抵达",
+        "href": "//www.bilibili.com/bangumi/play/ss348222?from_spmid=666.32.hotlist.0",
+        "cover": "/static/captured/variety/4ea6bf6fcf6251.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "7b9107443f",
+        "title": "KPL系列团综：时差五小时3",
+        "subtitle": "电竞少年成长篇章",
+        "href": "//www.bilibili.com/bangumi/play/ss289370?from_spmid=666.32.hotlist.1",
+        "cover": "/static/captured/variety/fdf11aebb7fe81.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "b44e569d77",
+        "title": "笑有新生2026",
+        "subtitle": "笑有新生爆笑开播",
+        "href": "//www.bilibili.com/bangumi/play/ss349039?from_spmid=666.32.hotlist.2",
+        "cover": "/static/captured/variety/38db1ff2a44e0e.jpg",
+        "width": 640,
+        "height": 401,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "cc0bc44086",
+        "title": "KPL系列团综：时差五小时2",
+        "subtitle": "KPL系列团综",
+        "href": "//www.bilibili.com/bangumi/play/ss107920?from_spmid=666.32.hotlist.3",
+        "cover": "/static/captured/variety/925da9ce2f8364.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "490855b42f",
+        "title": "梦想改造家 第13季",
+        "subtitle": "家从来不止一个形状",
+        "href": "//www.bilibili.com/bangumi/play/ss300163?from_spmid=666.32.hotlist.4",
+        "cover": "/static/captured/variety/c4df7d410c5d8a.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "c904df1d4a",
+        "title": "奔跑吧兄弟 第1季",
+        "subtitle": "跑男团初相遇撕名牌",
+        "href": "//www.bilibili.com/bangumi/play/ss33930?from_spmid=666.32.hotlist.5",
+        "cover": "/static/captured/variety/c140dda880064b.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "528687b71e",
+        "title": "极限挑战 第1季",
+        "subtitle": "男人帮斗智博弈",
+        "href": "//www.bilibili.com/bangumi/play/ss33039?from_spmid=666.32.hotlist.6",
+        "cover": "/static/captured/variety/93d43290bb0f39.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "657e700658",
+        "title": "KPL系列团综",
+        "subtitle": "每周一12点 电竞少年结伴漫游！",
+        "href": "//www.bilibili.com/bangumi/play/ss289370?from_spmid=666.32.subject.0",
+        "cover": "/static/captured/variety/63f575190a58b8.jpg",
+        "width": 240,
+        "height": 196,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "3a65b31bf1",
+        "title": "你好时光 第二季",
+        "subtitle": "每周六晚，行走山河遇见微光",
+        "href": "//www.bilibili.com/bangumi/play/ss282603?from_spmid=666.32.subject.1",
+        "cover": "/static/captured/variety/5ea7a6d85b769b.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "d9f0be327d",
+        "title": "WWE世界摔跤娱乐",
+        "subtitle": "猛男必看 激情摔跤！",
+        "href": "//www.bilibili.com/bangumi/play/ss45508?from_spmid=666.32.subject.2",
+        "cover": "/static/captured/variety/5d38173e1b34b2.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "a160bff0b8",
+        "title": "打歌2026·X舞台",
+        "subtitle": "每周五晚，真直播真开麦",
+        "href": "//www.bilibili.com/bangumi/play/ss299701?from_spmid=666.32.subject.3",
+        "cover": "/static/captured/variety/e7f6be9f2408ca.jpg",
+        "width": 200,
+        "height": 164,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      },
+      {
+        "id": "13a6d4658a",
+        "title": "说唱新世代",
+        "subtitle": "在这里，万物皆可说唱！",
+        "href": "//www.bilibili.com/bangumi/play/ss34053?from_spmid=666.32.operation.0",
+        "cover": "/static/captured/variety/26ef455856b008.jpg",
+        "width": 640,
+        "height": 400,
+        "extra": {},
+        "source_route": "variety",
+        "source_type": "dom"
+      }
+    ],
+    "manga": [
+      {
+        "id": "343a438d9f",
+        "title": "彭德尔顿小姐",
+        "subtitle": "西幻",
+        "href": "/detail/mc41673?from=manga_homepage_card",
+        "cover": "/static/captured/manga/506221cd6b4f96.jpg",
+        "width": 484,
+        "height": 762,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "9274e27585",
+        "title": "薛定谔之羊",
+        "subtitle": "",
+        "href": "/detail/mc32400?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/fd481997e03007.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "365a8d4092",
+        "title": "文豪野犬",
+        "subtitle": "",
+        "href": "/detail/mc26431?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/978cc9f8fbf464.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "42a2c2db93",
+        "title": "尖叫女王",
+        "subtitle": "",
+        "href": "/detail/mc28125?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/552e51f6ecc6a4.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "4801bb8710",
+        "title": "GACHI AKUTA",
+        "subtitle": "",
+        "href": "/detail/mc33681?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/1206001c7b8b3a.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "12685a629d",
+        "title": "本圣女摊牌了",
+        "subtitle": "",
+        "href": "/detail/mc29386?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/870c2f0773fe8a.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "6d84c64003",
+        "title": "小魔头暴露啦！",
+        "subtitle": "",
+        "href": "/detail/mc26908?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/83d71da9f6c66b.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "a1d70d9169",
+        "title": "战队大失格",
+        "subtitle": "",
+        "href": "/detail/mc29433?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/6b5193632c3626.jpg",
+        "width": 282,
+        "height": 375,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "75c9d5e61c",
+        "title": "杖与剑的魔剑谭",
+        "subtitle": "",
+        "href": "/detail/mc31447?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/cac08b61be4dc8.jpg",
+        "width": 438,
+        "height": 584,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "f4c388fcff",
+        "title": "圣女小姐请停止你的奇怪脑补!",
+        "subtitle": "",
+        "href": "/detail/mc32324?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/624a0a339d97ea.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "793c3755dc",
+        "title": "从1级开始的异世界骑士",
+        "subtitle": "",
+        "href": "/detail/mc28241?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/daea7312ec4912.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "f63fe46b42",
+        "title": "全职猎人",
+        "subtitle": "",
+        "href": "/detail/mc25539?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/143a4f27956dad.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "d9e027304c",
+        "title": "迷宫饭",
+        "subtitle": "",
+        "href": "/detail/mc28284?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/35165f498a7f29.jpg",
+        "width": 438,
+        "height": 584,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "6b8ad93b7d",
+        "title": "时光代理人",
+        "subtitle": "",
+        "href": "/detail/mc33603?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/6d2d76321d4069.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "2527a7d844",
+        "title": "孤独摇滚!",
+        "subtitle": "",
+        "href": "/detail/mc29763?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/0f74571603821f.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "99259bc4d7",
+        "title": "结局制造者",
+        "subtitle": "穿越",
+        "href": "/detail/mc41682?from=manga_homepage_card",
+        "cover": "/static/captured/manga/776129afeb9d5e.jpg",
+        "width": 484,
+        "height": 762,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "916c6d4e2e",
+        "title": "坂本日常",
+        "subtitle": "",
+        "href": "/detail/mc33215?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/e21aaf054a369e.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "7320463056",
+        "title": "葬送的芙莉莲",
+        "subtitle": "",
+        "href": "/detail/mc30460?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/87b26cf4806069.jpg",
+        "width": 438,
+        "height": 584,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "cce3767c36",
+        "title": "蠢主人你越界了",
+        "subtitle": "",
+        "href": "/detail/mc35912?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/b3ec7b4ce89a60.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      },
+      {
+        "id": "e8ca575489",
+        "title": "战国千年",
+        "subtitle": "",
+        "href": "/detail/mc25816?from=manga_homepage_selected",
+        "cover": "/static/captured/manga/ad992a3a1d5214.jpg",
+        "width": 282,
+        "height": 376,
+        "extra": {},
+        "source_route": "manga",
+        "source_type": "dom"
+      }
+    ],
+    "live": [
+      {
+        "id": "f67310239e",
+        "title": "比封面更诱人",
+        "subtitle": "萌宅coser",
+        "href": "/<redacted-phone>?hotRank=0",
+        "cover": "/static/captured/live/755d69b88677d0.jpg",
+        "width": 640,
+        "height": 480,
+        "extra": {
+          "roomid": 1722496887,
+          "uname": "美味蟹黄饱__",
+          "area_v2_name": "萌宅coser",
+          "area_v2_parent_name": "娱乐",
+          "online": 28144,
+          "watched_text": "3206人看过",
+          "link": "/<redacted-phone>?hotRank=0"
+        },
+        "source_route": "account",
+        "source_type": "xhr"
+      },
+      {
+        "id": "56b27d6d46",
+        "title": "户外分区「优质户外主播」招募计划",
+        "subtitle": "",
+        "href": "https://www.bilibili.com/opus/<redacted-phone>",
+        "cover": "/static/captured/live/5ae4b745169c4f.jpg",
+        "width": 640,
+        "height": 358,
+        "extra": {
+          "id": 310070,
+          "link": "https://www.bilibili.com/opus/<redacted-phone>"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "85162b0fc9",
+        "title": "【唱见】又能唱又能跳的",
+        "subtitle": "唱见",
+        "href": "/30998821?hotRank=0",
+        "cover": "/static/captured/live/c1ce51ea6537f0.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 30998821,
+          "uname": "开机ll",
+          "area_v2_name": "唱见",
+          "area_v2_parent_name": "娱乐",
+          "online": 72653,
+          "watched_text": "7421人看过",
+          "link": "/30998821?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "d2b1dbece9",
+        "title": "三线歌手退役 直播在线演绎",
+        "subtitle": "唱见",
+        "href": "/<redacted-phone>?hotRank=0",
+        "cover": "/static/captured/live/6573476f75b43a.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 1722164045,
+          "uname": "紫晶Crystal-情感演绎",
+          "area_v2_name": "唱见",
+          "area_v2_parent_name": "娱乐",
+          "online": 4609,
+          "watched_text": "1924人看过",
+          "link": "/<redacted-phone>?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "b2613a0c5b",
+        "title": "影视飓风秋冬大上新~超Duo爆款在这里",
+        "subtitle": "购物",
+        "href": "/22908049?hotRank=0",
+        "cover": "/static/captured/live/b95763172bdb9d.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 22908049,
+          "uname": "飓风商店MediaStore",
+          "area_v2_name": "购物",
+          "area_v2_parent_name": "购物",
+          "online": 1015,
+          "watched_text": "1620人看过",
+          "link": "/22908049?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "0fe9c37fe4",
+        "title": "老郭疯了 三斤海水大虾59.9",
+        "subtitle": "购物",
+        "href": "/24105577?hotRank=0",
+        "cover": "/static/captured/live/e40d6833e8a11f.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 24105577,
+          "uname": "老郭美食",
+          "area_v2_name": "购物",
+          "area_v2_parent_name": "购物",
+          "online": 2551,
+          "watched_text": "3038人看过",
+          "link": "/24105577?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "e2ce75f079",
+        "title": "想换青旅找不到",
+        "subtitle": "颜值",
+        "href": "/<redacted-phone>?hotRank=0",
+        "cover": "/static/captured/live/2d486e60300fcc.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 1861783263,
+          "uname": "ma薯不吃麻薯",
+          "area_v2_name": "颜值",
+          "area_v2_parent_name": "娱乐",
+          "online": 1833,
+          "watched_text": "526人看过",
+          "link": "/<redacted-phone>?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "ea9b1a6ed0",
+        "title": "阿甘解答世间万物",
+        "subtitle": "历史·人文·综合",
+        "href": "/21681139?hotRank=0",
+        "cover": "/static/captured/live/a9e0010095b01a.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 21681139,
+          "uname": "阿甘Jackie",
+          "area_v2_name": "历史·人文·综合",
+          "area_v2_parent_name": "知识",
+          "online": 14913,
+          "watched_text": "2298人看过",
+          "link": "/21681139?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "5f8af347da",
+        "title": "龙餐馆&先祖与神灵",
+        "subtitle": "历史·人文·综合",
+        "href": "/<redacted-phone>?hotRank=0",
+        "cover": "/static/captured/live/621cfa58c97a0c.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 1904418556,
+          "uname": "斯奎奇大王",
+          "area_v2_name": "历史·人文·综合",
+          "area_v2_parent_name": "知识",
+          "online": 448117,
+          "watched_text": "3.4万人看过",
+          "link": "/<redacted-phone>?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "ed4aae8910",
+        "title": "偷吃工厂螺丝被开除被迫直播",
+        "subtitle": "颜值",
+        "href": "/<redacted-phone>?hotRank=0",
+        "cover": "/static/captured/live/067617b33a2c6f.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 1755377409,
+          "uname": "陶桃子rrrr",
+          "area_v2_name": "颜值",
+          "area_v2_parent_name": "娱乐",
+          "online": 2787,
+          "watched_text": "2241人看过",
+          "link": "/<redacted-phone>?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "2bdccbab43",
+        "title": "姐妹一起，高端局",
+        "subtitle": "点唱",
+        "href": "/<redacted-phone>?hotRank=0",
+        "cover": "/static/captured/live/fab14ffc22b1dc.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 1950880345,
+          "uname": "喵喵天-新厅开业",
+          "area_v2_name": "点唱",
+          "area_v2_parent_name": "聊天室",
+          "online": 83473,
+          "watched_text": "94人看过",
+          "link": "/<redacted-phone>?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "0a67720ed9",
+        "title": "鱼神开播了真的假的？",
+        "subtitle": "萌宅coser",
+        "href": "/10448205?hotRank=0",
+        "cover": "/static/captured/live/0a5f70ddcc1cb5.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 10448205,
+          "uname": "鱼子酱不能睡懒觉",
+          "area_v2_name": "萌宅coser",
+          "area_v2_parent_name": "娱乐",
+          "online": 31316,
+          "watched_text": "4601人看过",
+          "link": "/10448205?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "6bd4d983a0",
+        "title": "河南必吃榜",
+        "subtitle": "团播",
+        "href": "/<redacted-phone>?hotRank=0",
+        "cover": "/static/captured/live/b631ac5ef09b69.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 1886947917,
+          "uname": "YS-星落湖",
+          "area_v2_name": "团播",
+          "area_v2_parent_name": "娱乐",
+          "online": 77085,
+          "watched_text": "928人看过",
+          "link": "/<redacted-phone>?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "cd28f47687",
+        "title": "人人豆能成为「教育」高手",
+        "subtitle": "教育学习",
+        "href": "/2594487?hotRank=0",
+        "cover": "/static/captured/live/9778b75155055c.jpg",
+        "width": 640,
+        "height": 640,
+        "extra": {
+          "roomid": 2594487,
+          "uname": "宋浩老师官方",
+          "area_v2_name": "教育学习",
+          "area_v2_parent_name": "知识",
+          "online": 1947,
+          "watched_text": "7765人看过",
+          "link": "/2594487?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "7133732cb7",
+        "title": "原神至冬day4！",
+        "subtitle": "原神",
+        "href": "/33989?hotRank=0",
+        "cover": "/static/captured/live/caa6a89d812067.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 33989,
+          "uname": "泛式",
+          "area_v2_name": "原神",
+          "area_v2_parent_name": "手游",
+          "online": 261678,
+          "watched_text": "2.3万人看过",
+          "link": "/33989?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "55935d48dc",
+        "title": "我chovy！还不会唱歌？进来我教你！",
+        "subtitle": "唱见",
+        "href": "/22200991?hotRank=0",
+        "cover": "/static/captured/live/e0f4efb75b07c4.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 22200991,
+          "uname": "Jason-老湿",
+          "area_v2_name": "唱见",
+          "area_v2_parent_name": "娱乐",
+          "online": 7392,
+          "watched_text": "1303人看过",
+          "link": "/22200991?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "8de1895b40",
+        "title": "想帮助孩子又怕踩坑？带孩子做心理咨询的正确打开方式",
+        "subtitle": "教育学习",
+        "href": "/21623527?hotRank=0",
+        "cover": "/static/captured/live/5ae8cd8374eae6.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 21623527,
+          "uname": "央视频",
+          "area_v2_name": "教育学习",
+          "area_v2_parent_name": "知识",
+          "online": 3889,
+          "watched_text": "3889人气",
+          "link": "/21623527?hotRank=0"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "ba9c0e4329",
+        "title": "央视《新闻频道》正在直播！",
+        "subtitle": "时政",
+        "href": "/8178490",
+        "cover": "/static/captured/live/fb354de7e379fa.jpg",
+        "width": 640,
+        "height": 640,
+        "extra": {
+          "roomid": 8178490,
+          "uname": "央视网",
+          "area_v2_name": "时政",
+          "area_v2_parent_name": "知识",
+          "online": 20557,
+          "watched_text": "2.0万人气",
+          "link": "/8178490"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "eb4969e4e3",
+        "title": "海山！我来辣！",
+        "subtitle": "魔兽世界",
+        "href": "/544618",
+        "cover": "/static/captured/live/603c0d006193a3.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 544618,
+          "uname": "夏一可",
+          "area_v2_name": "魔兽世界",
+          "area_v2_parent_name": "网游",
+          "online": 220370,
+          "watched_text": "1.6万人看过",
+          "link": "/544618"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "1d06252663",
+        "title": "【预告】11日17点 AG vs VIT",
+        "subtitle": "游戏赛事",
+        "href": "/22908869",
+        "cover": "/static/captured/live/39d36265f257c5.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "roomid": 22908869,
+          "uname": "无畏契约赛事",
+          "area_v2_name": "游戏赛事",
+          "area_v2_parent_name": "赛事",
+          "online": 3419336,
+          "watched_text": "341.9万人气",
+          "link": "/22908869"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      }
+    ],
+    "mall": [
+      {
+        "id": "6f6a64470a",
+        "title": "17台Apple/苹果 iPhone手机",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/c8bd7ceebf3d29.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "19f54f2684",
+        "title": "《福田瑠美香2nd写真集》进口日文",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/40ecc05c444a1b.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "82e6717804",
+        "title": "【二批次】bilibiliGoods 轻音少女 轻飘飘茶会time系列 交通卡 Blue款",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/85d4c03676d1de.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "703c851a97",
+        "title": "BEMOE 时光代理人 按动中性笔",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/6016ce9a7730ad.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "213b3a20e0",
+        "title": "《漫画 我的男孩子气女友实在太可爱了 6 特装版 付小册子》进口日文",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/647445d0bf1663.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "375f5309fa",
+        "title": "一发入魂 6款罗技GPW5雪豹",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/30be84b62bbee4.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "f3b1fe7f0b",
+        "title": "《深田恭子 2027年日历 壁挂式&台式》平装 日文原版 其他出版物",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/2d64960288393f.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "a3116412c9",
+        "title": "大笑奶蛙抽象玩偶【从市场买回来的奶蛋】安迪嘎jio赛",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/52ca9c9c55aa86.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "dfcd9adde3",
+        "title": "《不时轻声地以俄语遮羞的邻座艾莉同学 秘闻 灿灿SUN 轻小说 台湾角川》台版轻小说",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/b39a2d34c90566.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "a4720f8381",
+        "title": "Jellycat 邦尼兔毛绒 温柔陪伴礼盒集合",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/bb02c63ad690c8.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "f1036afbd2",
+        "title": "Max Factory figma 孤独的美食家 井之头五郎 松重丰Ver. 更新版 怀旧的定食屋套餐 可动手办",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/mall/29632e70525479.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "bmall",
+        "source_type": "dom_img"
+      }
+    ],
+    "cheese": [
+      {
+        "id": "fb5d518a82",
+        "title": "【限时5折】法语0-B2高级班",
+        "subtitle": "共602课时",
+        "href": "https://www.bilibili.com/cheese/play/ss556?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/badf8ad79563ce.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "568.7万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "d9afc1c956",
+        "title": "抖抖村：人体速写到角色创造（全阶段+全年直播）",
+        "subtitle": "共92课时",
+        "href": "https://www.bilibili.com/cheese/play/ss25394?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/30e44894976a71.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "187.2万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "2286949143",
+        "title": "【限时特惠】奇妙流行声乐课堂：从零开始学唱歌",
+        "subtitle": "共35课时",
+        "href": "https://www.bilibili.com/cheese/play/ss1244?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/5cb2c543c9d564.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "569.6万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "d7098b2b02",
+        "title": "插画家斋藤直葵：1个月画好日系插画",
+        "subtitle": "共16课时",
+        "href": "https://www.bilibili.com/cheese/play/ss6406?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/5d608113314b10.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "275.8万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "cb4c791103",
+        "title": "【限时特惠】英语零基础直达六级",
+        "subtitle": "共570课时",
+        "href": "https://www.bilibili.com/cheese/play/ss811?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/0f1f62a2bfb967.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "524.5万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "136b967e72",
+        "title": "【上新5折】美神降临6周维密薄肌线条弹力带普拉提",
+        "subtitle": "共59课时",
+        "href": "https://www.bilibili.com/cheese/play/ss406403464?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/f0f9221dc6d590.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "1135.2万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "5ec846dd48",
+        "title": "【双11特惠】SOLIDWORKS机械臂大作战",
+        "subtitle": "共29课时",
+        "href": "https://www.bilibili.com/cheese/play/ss865?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/1ab27decbba5c0.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "247.3万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "5cb54a4343",
+        "title": "刘晓艳高中满分英语-高效提分晓艳高考英语系列全套",
+        "subtitle": "共291课时",
+        "href": "https://www.bilibili.com/cheese/play/ss176550299?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/a93e827dbbaa6c.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "106.2万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "217bd42f4a",
+        "title": "零基础入门： 傅佩荣讲《易经》（实战篇）",
+        "subtitle": "共19课时",
+        "href": "https://www.bilibili.com/cheese/play/ss181667674?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/daf7a24b04e22a.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "111.0万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "627af28bbd",
+        "title": "5折|周六野28天蜕变计划：瘦身塑形×体态重塑",
+        "subtitle": "共44课时",
+        "href": "https://www.bilibili.com/cheese/play/ss145663347?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/4bfca352ac9c9f.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "379.9万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "68793c8bd2",
+        "title": "【限时特惠】欧阳春晓：30天维密普拉提居家瘦身",
+        "subtitle": "共47课时",
+        "href": "https://www.bilibili.com/cheese/play/ss15046?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/a4dedc362090d7.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "1720.7万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "d255cb6564",
+        "title": "【涨价倒计时】罗翔：刑法悖论十讲",
+        "subtitle": "共12课时",
+        "href": "https://www.bilibili.com/cheese/play/ss150?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/c5f2bc81bef0c5.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "4109.6万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "a2cb252631",
+        "title": "【影视飓风】只看8节课，用iPhone拍出电影感",
+        "subtitle": "共10课时",
+        "href": "https://www.bilibili.com/cheese/play/ss190402215?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/83933f9905c518.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "1630.4万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "12c08b95a6",
+        "title": "【限时特惠】英语零基础直达口语流利",
+        "subtitle": "共201课时",
+        "href": "https://www.bilibili.com/cheese/play/ss4195?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/410814fa059f28.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "435.3万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "9a1729d9c6",
+        "title": "【限时特惠】英语兔：早该这样学英语！",
+        "subtitle": "共24课时",
+        "href": "https://www.bilibili.com/cheese/play/ss710811134?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/2def1d20c3fc8e.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "406.7万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "0467f68180",
+        "title": "独夫之心AI入门基础课",
+        "subtitle": "共52课时",
+        "href": "https://www.bilibili.com/cheese/play/ss948317406?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/b806ffab6b3ddd.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "3.8万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "e30871e522",
+        "title": "程乐松的哲学课｜天命与人心：重新认知中国信仰",
+        "subtitle": "共22课时",
+        "href": "https://www.bilibili.com/cheese/play/ss720320633?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/fd2fcd43d9dbdd.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "1.4万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "0c6f64a66d",
+        "title": "【限时特惠】无穷小亮的自然大探索",
+        "subtitle": "共60课时",
+        "href": "https://www.bilibili.com/cheese/play/ss430959706?csource=common_channelclass_selectlecture_null&spm_id_from=333.874.selfDef.home_selected_click",
+        "cover": "/static/captured/cheese/380ee299bc724d.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "617.8万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "4595db4419",
+        "title": "【红包返现】张宇丨28考研数学零基础全程班",
+        "subtitle": "共374课时",
+        "href": "https://www.bilibili.com/cheese/play/ss215369511?csource=common_channelclass_newlecture_null&spm_id_from=333.874.selfDef.home_newseason_click",
+        "cover": "/static/captured/cheese/bbd4220c3a8760.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "7.2万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      },
+      {
+        "id": "adda9b9d13",
+        "title": "从小白到接单·用Agent做AI视频",
+        "subtitle": "共17课时",
+        "href": "https://www.bilibili.com/cheese/play/ss966010513?csource=common_channelclass_newlecture_null&spm_id_from=333.874.selfDef.home_newseason_click",
+        "cover": "/static/captured/cheese/bf1f316d8a4eec.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {
+          "score": "3.9万"
+        },
+        "source_route": "cheese",
+        "source_type": "dom"
+      }
+    ],
+    "game": [
+      {
+        "id": "3180a4b6a9",
+        "title": "星布谷地（PC版）",
+        "subtitle": "12月4日正式公测",
+        "href": "",
+        "cover": "/static/captured/game/d1b4a9c8e4a1ee.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "米哈游"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "4c87809f72",
+        "title": "明日方舟（PC版）",
+        "subtitle": "全新SideStory「星星不愿入睡」限时活动现已开启",
+        "href": "",
+        "cover": "/static/captured/game/55e6b3e83d4e82.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "鹰角网络"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "dbb0a1d8cd",
+        "title": "蓝色星原：旅谣（PC版）",
+        "subtitle": "公测现已开启，上线送五星美少女和限定星彩奇波。",
+        "href": "",
+        "cover": "/static/captured/game/3cafb2488c6c24.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {
+          "developer_name": "积咪网络"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "fd05510078",
+        "title": "原神（PC版）",
+        "subtitle": "上海米哈游影铁科技有限公司",
+        "href": "",
+        "cover": "/static/captured/game/7d94224fb5a24c.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "上海米哈游影铁科技有限公司"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "4d1ac6ab19",
+        "title": "明日方舟：终末地（PC版）",
+        "subtitle": "新版本「穿越甚大蘑境与你相逢」现已开启！",
+        "href": "",
+        "cover": "/static/captured/game/197cc560eef366.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "鹰角开拓者"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "c58f4433a1",
+        "title": "鸣潮（PC版）",
+        "subtitle": "库洛游戏",
+        "href": "",
+        "cover": "/static/captured/game/51586f47a19bc7.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "库洛游戏"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "a6fcbe5717",
+        "title": "崩坏：星穹铁道（PC版）",
+        "subtitle": "全新4.7版本「此刻，将群星付之一笑」现已推出！",
+        "href": "",
+        "cover": "/static/captured/game/10cb38ed42f87a.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {
+          "developer_name": "米哈游"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "b55d2372f1",
+        "title": "石器时代（PC版）",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/game/154d31829ba151.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {},
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "8b6007675b",
+        "title": "异环（PC版）",
+        "subtitle": "异环1.1版本现已开启",
+        "href": "",
+        "cover": "/static/captured/game/3cc33d5d854ab6.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "Hotta Studio"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "415f0da57e",
+        "title": "无限大",
+        "subtitle": "成为网红，拯救世界",
+        "href": "",
+        "cover": "/static/captured/game/f9b6ddbbaea931.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {
+          "developer_name": "网易游戏"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "609c04494e",
+        "title": "白银之城",
+        "subtitle": "全新大世界动作冒险RPG",
+        "href": "",
+        "cover": "/static/captured/game/d1f31aa2a1d350.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "乐元素"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "b65f09d91f",
+        "title": "三国志：王道天下",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/game/a2b4f676cb5516.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {},
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "2821e4668e",
+        "title": "归环",
+        "subtitle": "「再日谈测试」招募开启",
+        "href": "",
+        "cover": "/static/captured/game/50488ba55bbe3b.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {
+          "developer_name": "萨罗斯工作室"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "5c917711ce",
+        "title": "无限速",
+        "subtitle": "虹吸工作室",
+        "href": "",
+        "cover": "/static/captured/game/d06931cc49b05c.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "虹吸工作室"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "7e07e6cb5f",
+        "title": "异人之下",
+        "subtitle": "腾讯",
+        "href": "",
+        "cover": "/static/captured/game/2f56176a94e370.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "腾讯"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "1f340a4062",
+        "title": "芙娅之魂",
+        "subtitle": "方尖碑工作室",
+        "href": "",
+        "cover": "/static/captured/game/a89e0d07d90e18.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {
+          "developer_name": "方尖碑工作室"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "b855cd12c1",
+        "title": "不完全燃烧",
+        "subtitle": "库洛游戏",
+        "href": "",
+        "cover": "/static/captured/game/cc2bbda8de3e52.jpg",
+        "width": 128,
+        "height": 128,
+        "extra": {
+          "developer_name": "库洛游戏"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "78826d7316",
+        "title": "崩坏：因缘精灵",
+        "subtitle": "米哈游",
+        "href": "",
+        "cover": "/static/captured/game/4b0d7b2611adb8.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {
+          "developer_name": "米哈游"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "7fb6e8dec4",
+        "title": "三角洲行动",
+        "subtitle": "运营厂商：腾讯天美工作室琳琅团队",
+        "href": "",
+        "cover": "/static/captured/game/bd8f4557287545.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {},
+        "source_route": "game_platform_ranks",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "aa5ba4d2ce",
+        "title": "蓝色星原：旅谣",
+        "subtitle": "运营厂商：芒啾网络",
+        "href": "",
+        "cover": "/static/captured/game/c58ed277d2c4a2.jpg",
+        "width": 512,
+        "height": 512,
+        "extra": {},
+        "source_route": "game_platform_ranks",
+        "source_type": "dom_img"
+      }
+    ],
+    "music": [
+      {
+        "id": "e75ca6c86b",
+        "title": "⚡️ 极 限 四 选 一 ⚡️",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/music/318208587358c6.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {},
+        "source_route": "music_h5_rank",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "3b3fa7d06a",
+        "title": "最强翻唱",
+        "subtitle": "《我乘着风飞过来》素不相识的网友一人一句",
+        "href": "",
+        "cover": "/static/captured/music/786d1640e5e83f.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "music_h5_rank",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "367d00bea4",
+        "title": "《绝区零》挽昼EP | Triple Threat",
+        "subtitle": "绝区零",
+        "href": "",
+        "cover": "/static/captured/music/36b225f7dd05ec.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "music_h5_rank",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "4d87f3ef29",
+        "title": "回到鸟巢，汪苏泷巡演纪录片上线！",
+        "subtitle": "",
+        "href": "https://www.bilibili.com/video/BV1GJCLzoE61/",
+        "cover": "/static/captured/music/8aedc4ab9a8f47.jpg",
+        "width": 640,
+        "height": 130,
+        "extra": {},
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "baddf98dd3",
+        "title": "韦礼安 《失恋一万次》 新歌MV上线！",
+        "subtitle": "",
+        "href": "https://www.bilibili.com/video/BV1xxCezvE9q",
+        "cover": "/static/captured/music/90486817f1d404.jpg",
+        "width": 640,
+        "height": 130,
+        "extra": {},
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "050228e4e1",
+        "title": "张宥浩《没想说再见》MV上线",
+        "subtitle": "",
+        "href": "https://www.bilibili.com/video/BV1BgCBzwEwU",
+        "cover": "/static/captured/music/62164e94ab32b3.jpg",
+        "width": 640,
+        "height": 130,
+        "extra": {},
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "212261524e",
+        "title": "A-Lin《后来的我们》MV上线",
+        "subtitle": "",
+        "href": "https://www.bilibili.com/video/BV1RfCLzFEP3",
+        "cover": "/static/captured/music/3fe148538ee1c6.jpg",
+        "width": 640,
+        "height": 130,
+        "extra": {},
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "8d4b40f3bd",
+        "title": "G.E.M.邓紫棋【任天堂】MV（官方｜4K超清）",
+        "subtitle": "G.E.M.邓紫棋 · 11-20",
+        "href": "https://www.bilibili.com/video/BV1W3CGziEyk/",
+        "cover": "/static/captured/music/16bf586895efb7.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {},
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "28d85bd804",
+        "title": "慌啥子嘛 (赵本山版)",
+        "subtitle": "赵本山",
+        "href": "https://www.bilibili.com/video/BV14XWe6MEkt/",
+        "cover": "/static/captured/music/935eca01fcd62e.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {
+          "score": "4996.2万播放 · 122想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "9784f5ec77",
+        "title": "KILLA",
+        "subtitle": "YOASOBI",
+        "href": "https://www.bilibili.com/video/BV1HW1QzmE6r/",
+        "cover": "/static/captured/music/203fc26339fd4c.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {
+          "score": "131.5万播放 · 7904想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "7c894427c3",
+        "title": "Against the Chains",
+        "subtitle": "1Nm8",
+        "href": "https://www.bilibili.com/video/BV1vG4666Eoa/",
+        "cover": "/static/captured/music/fc762bcd7480e7.jpg",
+        "width": 500,
+        "height": 500,
+        "extra": {
+          "score": "8.1万播放 · 0想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "14330c4ae8",
+        "title": "没有人会来",
+        "subtitle": "希林娜依高",
+        "href": "https://www.bilibili.com/video/BV1qwCazVECF/",
+        "cover": "/static/captured/music/c6cab97058e267.jpg",
+        "width": 500,
+        "height": 500,
+        "extra": {
+          "score": "9.9万播放 · 1想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "505e36a555",
+        "title": "理想",
+        "subtitle": "Bo Peep",
+        "href": "https://www.bilibili.com/video/BV1bcsP6xERc/",
+        "cover": "/static/captured/music/fbcea3553a3aca.jpg",
+        "width": 500,
+        "height": 500,
+        "extra": {
+          "score": "46.2万播放 · 7想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "fce0d573c4",
+        "title": "Shooting Stars",
+        "subtitle": "BC221",
+        "href": "https://www.bilibili.com/video/BV1bCsm61EM8/",
+        "cover": "/static/captured/music/0b22bcdd6f3aed.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {
+          "score": "4.4万播放 · 0想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "89e0a77d3c",
+        "title": "明州谣",
+        "subtitle": "喻越越",
+        "href": "https://www.bilibili.com/video/BV1y51PzEEMN/",
+        "cover": "/static/captured/music/70f7e272c06b0a.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {
+          "score": "2705播放 · 0想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "ab228fed7e",
+        "title": "PANICATTACK",
+        "subtitle": "Marcin",
+        "href": "https://www.bilibili.com/video/BV17jWq68Eu1/",
+        "cover": "/static/captured/music/6f41bcae5a252a.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {
+          "score": "7.6万播放 · 1想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "f066a33d9b",
+        "title": "LAY BACK",
+        "subtitle": "Little B",
+        "href": "https://www.bilibili.com/video/BV1rRoKBFEbd/",
+        "cover": "/static/captured/music/a5ff724fc834cb.jpg",
+        "width": 500,
+        "height": 500,
+        "extra": {
+          "score": "2.6万播放 · 0想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "9874227137",
+        "title": "名も無き詩人のように",
+        "subtitle": "中島美嘉",
+        "href": "https://www.bilibili.com/video/BV1cUy2zAERZ/",
+        "cover": "/static/captured/music/995d71b611b099.jpg",
+        "width": 500,
+        "height": 500,
+        "extra": {
+          "score": "4.3万播放 · 2想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "4050db9313",
+        "title": "遇上你是我的缘 (哼唱版)",
+        "subtitle": "Ong里尤",
+        "href": "https://www.bilibili.com/video/BV13RCFzmEkq/",
+        "cover": "/static/captured/music/4d3f905cc35499.jpg",
+        "width": 300,
+        "height": 300,
+        "extra": {
+          "score": "9302播放 · 0想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      },
+      {
+        "id": "a180b1b807",
+        "title": "Dancing in the Dark",
+        "subtitle": "A2O SOUL/A2O",
+        "href": "https://www.bilibili.com/video/BV1Kqsr6xELe/",
+        "cover": "/static/captured/music/263055c69cf53e.jpg",
+        "width": 500,
+        "height": 500,
+        "extra": {
+          "score": "1141.3万播放 · 6想听"
+        },
+        "source_route": "music_pc_music_center",
+        "source_type": "dom"
+      }
+    ],
+    "opus": [
+      {
+        "id": "7c5b343e9b",
+        "title": "2：BV1MyHHzEECq（评论氛围）",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/opus/c55f0f2d184d72.jpg",
+        "width": 640,
+        "height": 126,
+        "extra": {},
+        "source_route": "opus_1131342502318571528",
+        "source_type": "dom_img"
+      },
+      {
+        "id": "e1fbd0adfe",
+        "title": "三：本周待改进氛围",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/opus/3049e3b43eafaf.jpg",
+        "width": 563,
+        "height": 344,
+        "extra": {},
+        "source_route": "opus_1131342502318571528",
+        "source_type": "dom_img"
+      }
+    ],
+    "activity": [
+      {
+        "id": "f10255b574",
+        "title": "2025年10月新番资讯站",
+        "subtitle": "2025-09-08 15:06:07",
+        "href": "//www.bilibili.com/blackboard/topic/activity-JMZnle6ZzV.html",
+        "cover": "/static/captured/activity/e6b8b08488950c.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "f43df4e281",
+        "title": "未来实验室·黑科技入侵",
+        "subtitle": "2025-03-27 14:58:35",
+        "href": "//www.bilibili.com/blackboard/topic/activity-mTiHYuU0r8.html",
+        "cover": "/static/captured/activity/df4f1e29952d03.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "940adbfc53",
+        "title": "迪士尼勇者召集令·冒险序章",
+        "subtitle": "2025-03-06 15:52:20",
+        "href": "//www.bilibili.com/blackboard/topic/activity-Okj8UTMDrX.html",
+        "cover": "/static/captured/activity/45b15c91d89633.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "11dffc0a48",
+        "title": "宝藏片单在B站宣发",
+        "subtitle": "2024-08-22 20:06:34",
+        "href": "//www.bilibili.com/blackboard/topic/activity-Cjq6iPDnCc.html",
+        "cover": "/static/captured/activity/c919621a5fd41d.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "59d850f46e",
+        "title": "初音未来17周年 系列同人活动",
+        "subtitle": "2024-08-14 17:10:38",
+        "href": "//www.bilibili.com/blackboard/topic/miku17th.html",
+        "cover": "/static/captured/activity/20c5ba2298398c.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "e776f8e7f5",
+        "title": "《猩球崛起：新世界》看片活动",
+        "subtitle": "2024-08-02 19:05:27",
+        "href": "//www.bilibili.com/blackboard/topic/activity-Nt95SUG5kM.html",
+        "cover": "/static/captured/activity/ed83146a9b9592.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "f79a0c1ebd",
+        "title": "FIRST专题",
+        "subtitle": "2024-07-17 18:23:34",
+        "href": "//www.bilibili.com/blackboard/topic/activity-MxOBkHhe31.html",
+        "cover": "/static/captured/activity/0ef6821b3ce3cd.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "6533ddf1e5",
+        "title": "第26届上海国际电影节云展映",
+        "subtitle": "2024-06-21 12:01:27",
+        "href": "//www.bilibili.com/blackboard/topic/activity-qd44THGdAf.html",
+        "cover": "/static/captured/activity/a7066e03607151.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "430ce45366",
+        "title": "功夫熊猫资料馆",
+        "subtitle": "2024-06-20 19:30:25",
+        "href": "//www.bilibili.com/blackboard/topic/activity-Zr70U75Jjy.html",
+        "cover": "/static/captured/activity/900c15fde8f040.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "f0bb53190b",
+        "title": "2024上影节迷你电影单元展映",
+        "subtitle": "2024-06-17 12:09:43",
+        "href": "//www.bilibili.com/blackboard/topic/activity-ha3bGiBqef.html",
+        "cover": "/static/captured/activity/68f8d481f7c836.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "9502b5df72",
+        "title": "皮克斯总动员，一起来皮！",
+        "subtitle": "看片赢乐园门票！",
+        "href": "//www.bilibili.com/blackboard/topic/activity-0LRA8fMQao.html",
+        "cover": "/static/captured/activity/9a50df4ecb12dd.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "bc2c132858",
+        "title": "《杀手疾风号》观影赢大奖",
+        "subtitle": "2024-05-22 03:00:40",
+        "href": "//www.bilibili.com/blackboard/topic/activity-BJSop6iqzL.html",
+        "cover": "/static/captured/activity/8d66bd5031f410.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "3a2086a7a5",
+        "title": "北影大讲堂刘恒场招募",
+        "subtitle": "2024-05-17 14:49:39",
+        "href": "//www.bilibili.com/blackboard/topic/activity-eNUCJpWkKm.html",
+        "cover": "/static/captured/activity/47c19dcaee7b06.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "bdb24fc930",
+        "title": "云上戛纳·第77届戛纳电影节特别企划",
+        "subtitle": "2024-05-13 21:59:57",
+        "href": "//www.bilibili.com/blackboard/topic/activity-3YmDpeQUV6.html",
+        "cover": "/static/captured/activity/e93b81c9aa5a9d.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "49558e6c5c",
+        "title": "B刷电影院·观影拉力赛",
+        "subtitle": "2024-04-24 14:10:09",
+        "href": "//www.bilibili.com/blackboard/topic/activity-oRolInz3Kx.html",
+        "cover": "/static/captured/activity/d6a0b9a3e524b0.jpg",
+        "width": 125,
+        "height": 160,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "61b343ea7e",
+        "title": "公益",
+        "subtitle": "新浪微博",
+        "href": "https://love.bilibili.com/",
+        "cover": "/static/captured/activity/8af93faa694ee1.jpg",
+        "width": 168,
+        "height": 168,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom"
+      },
+      {
+        "id": "2aa833a075",
+        "title": "营业执照",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/activity/96e1cd3741e0a7.jpg",
+        "width": 200,
+        "height": 80,
+        "extra": {},
+        "source_route": "blackboard_x_act_list",
+        "source_type": "dom_img"
+      }
+    ],
+    "popular": [
+      {
+        "id": "bf36a6487d",
+        "title": "当浮两大白！请苑举正和苏恒吃湛江菜",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV1gWCiz1EH5",
+        "cover": "/static/captured/popular/d03c0694b117b7.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "e897c01558",
+        "title": "去了一趟杭州。",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV1BUCiztE9z",
+        "cover": "/static/captured/popular/ba9812237e453e.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "89dbab79fb",
+        "title": "沈腾·斯内普在霍格沃茨的第一堂课",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV1uPCvzzEGC",
+        "cover": "/static/captured/popular/679fb73ed20bfa.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "09e549e05b",
+        "title": "【罗翔】纽约华人厨师遇害案：未成年之恶，惩罚还是矫正？",
+        "subtitle": "人气飙升",
+        "href": "//www.bilibili.com/video/BV192CrzPEoK",
+        "cover": "/static/captured/popular/c1b21aa4ededf5.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "118b324f05",
+        "title": "26下 瑞斯拜四六级必考词汇预测 考前50分",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV172CizfEbL",
+        "cover": "/static/captured/popular/20a20a42183ba8.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "70a53600e9",
+        "title": "珠海航展，有时候模型也是真的！",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV179CLzeE33",
+        "cover": "/static/captured/popular/e93bdb9c1479bd.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "814af9cd1a",
+        "title": "历史总会在意想不到的地方，肘击你。",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV1zUknzEEY4",
+        "cover": "/static/captured/popular/244476b4a9ceec.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "305cb3ada2",
+        "title": "盯着也能被偷光？小偷到底是怎么得手的？",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV12FCMz4EsD",
+        "cover": "/static/captured/popular/01a11b7cc7a159.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "48145bad37",
+        "title": "又又又又又又搬家了",
+        "subtitle": "6万点赞",
+        "href": "//www.bilibili.com/video/BV1WBCizNEgk",
+        "cover": "/static/captured/popular/440e7f19c33454.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "da4ed08ce0",
+        "title": "谁是2026年最烂的电影？爆笑盘点年度十大烂片！烂出精彩烂出水平！",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV1ytCazxEon",
+        "cover": "/static/captured/popular/6e8618bebb9b5d.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "23fd5cdcea",
+        "title": "【自制ai动画】聊斋系列之《陆判》（上）",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV15ikQzZET6",
+        "cover": "/static/captured/popular/8dfb8e167be8c7.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "4293d27e99",
+        "title": "“ 只有人民 才是创造世界历史的动力 ”",
+        "subtitle": "8万点赞",
+        "href": "//www.bilibili.com/video/BV1rykXz3EGD",
+        "cover": "/static/captured/popular/8d57ffa8e65ca8.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "ddbcf5c8c0",
+        "title": "最废命的行业 捕蟹人！月薪10万美金 却没人敢干《恶海捕蟹记》",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV1XbCMzqEp5",
+        "cover": "/static/captured/popular/4c31a643b8eb60.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "e9e5806bd5",
+        "title": "用一台电脑开网吧！32人一机大挑战！",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV1rXkfzFE9K",
+        "cover": "/static/captured/popular/900adc04b2419a.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "01a19abaca",
+        "title": "法官法庭安抚凶手 总统怒斥禽兽 亚裔怒火终点燃",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV1CaCFzYEbj",
+        "cover": "/static/captured/popular/f5ca069787ea7b.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "b0b4e1bfe7",
+        "title": "什么？宗门师兄师姐为守护小师妹，全国各地飞来开启最强形态",
+        "subtitle": "11万点赞",
+        "href": "//www.bilibili.com/video/BV1NNkfzPEdi",
+        "cover": "/static/captured/popular/9fe6273478dcc4.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "3bf26938ad",
+        "title": "行吧",
+        "subtitle": "百万播放",
+        "href": "//www.bilibili.com/video/BV1TACczGEoD",
+        "cover": "/static/captured/popular/d3535a9510b761.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "7fccc07b0d",
+        "title": "苏西说",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV1GsC7zwEjh",
+        "cover": "/static/captured/popular/f6562db865ba7c.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "1703948dc7",
+        "title": "全套皮肤免费领！土豆史诗新版本具体信息一览...",
+        "subtitle": "大家都在聊",
+        "href": "//www.bilibili.com/video/BV1KgCvzvE9b",
+        "cover": "/static/captured/popular/b7a6611bfebcfc.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_all",
+        "source_type": "dom"
+      },
+      {
+        "id": "dff6a660a5",
+        "title": "《无限大》游戏内容介绍",
+        "subtitle": "",
+        "href": "//www.bilibili.com/video/BV1QWkXzdEAe",
+        "cover": "/static/captured/popular/9a40d0bf73bf92.jpg",
+        "width": 412,
+        "height": 232,
+        "extra": {},
+        "source_route": "v_popular_rank_all",
+        "source_type": "dom"
+      }
+    ],
+    "ogv": [
+      {
+        "id": "5ca945c16a",
+        "title": "康熙来了 2011",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/ogv/fc6719ac773e08.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "season_id": 39117,
+          "epid": 413109,
+          "id": 206395843,
+          "author": "综艺哔哔机"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "a7093274b9",
+        "title": "王者？别闹！",
+        "subtitle": "",
+        "href": "",
+        "cover": "/static/captured/ogv/70965f7e142c3f.jpg",
+        "width": 640,
+        "height": 360,
+        "extra": {
+          "season_id": 26015,
+          "epid": 826678,
+          "id": 1255562300,
+          "author": "友人么么哒"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "64ef21665c",
+        "title": "名侦探柯南（中配）",
+        "subtitle": "小学生的侦探生活",
+        "href": "https://www.bilibili.com/bangumi/play/ep323085",
+        "cover": "/static/captured/ogv/e493061115fb66.jpg",
+        "width": 640,
+        "height": 853,
+        "extra": {
+          "season_id": 33415,
+          "link": "https://www.bilibili.com/bangumi/play/ep323085"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "322f500758",
+        "title": "擅长捉弄的高木同学 第三季",
+        "subtitle": "想要守候的初恋",
+        "href": "https://www.bilibili.com/bangumi/play/ep450006",
+        "cover": "/static/captured/ogv/48c950f9af21a0.jpg",
+        "width": 640,
+        "height": 853,
+        "extra": {
+          "season_id": 40156,
+          "link": "https://www.bilibili.com/bangumi/play/ep450006"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "31ed76c6cc",
+        "title": "JOJO的奇妙冒险 黄金之风",
+        "subtitle": "这就是黄金体验",
+        "href": "https://www.bilibili.com/bangumi/play/ss25681",
+        "cover": "/static/captured/ogv/39c5539adfd04e.jpg",
+        "width": 480,
+        "height": 640,
+        "extra": {
+          "season_id": 25681,
+          "link": "https://www.bilibili.com/bangumi/play/ss25681"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "deb221a18d",
+        "title": "鬼灭之刃",
+        "subtitle": "谁都斩不断的羁绊",
+        "href": "https://www.bilibili.com/bangumi/play/ss26801",
+        "cover": "/static/captured/ogv/248c1477ef83dc.jpg",
+        "width": 480,
+        "height": 640,
+        "extra": {
+          "season_id": 26801,
+          "link": "https://www.bilibili.com/bangumi/play/ss26801"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "97d54a0494",
+        "title": "怪兽8号",
+        "subtitle": "怪兽来袭，战力爆表",
+        "href": "https://www.bilibili.com/bangumi/play/ss47556",
+        "cover": "/static/captured/ogv/18080fc524721b.jpg",
+        "width": 560,
+        "height": 746,
+        "extra": {
+          "season_id": 47556,
+          "link": "https://www.bilibili.com/bangumi/play/ss47556"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "c1c5eab9a5",
+        "title": "鬼灭之刃 刀匠村篇",
+        "subtitle": "信念锻刃，尽斩恶鬼",
+        "href": "https://www.bilibili.com/bangumi/play/ss44860",
+        "cover": "/static/captured/ogv/939eed6388a489.jpg",
+        "width": 560,
+        "height": 746,
+        "extra": {
+          "season_id": 44860,
+          "link": "https://www.bilibili.com/bangumi/play/ss44860"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "2573cdf142",
+        "title": "鬼灭之刃 柱训练篇",
+        "subtitle": "羁绊连结，传承信念",
+        "href": "https://www.bilibili.com/bangumi/play/ss47836",
+        "cover": "/static/captured/ogv/9159183138d5fc.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 47836,
+          "link": "https://www.bilibili.com/bangumi/play/ss47836"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "9f9c71a6dd",
+        "title": "鬼灭之刃 游郭篇",
+        "subtitle": "斩断鬼所栖身的夜",
+        "href": "https://www.bilibili.com/bangumi/play/ss39433",
+        "cover": "/static/captured/ogv/cc8699dd2848a0.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 39433,
+          "link": "https://www.bilibili.com/bangumi/play/ss39433"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "bfc7f47809",
+        "title": "鬼灭之刃 无限列车篇",
+        "subtitle": "潜入无限的梦境中",
+        "href": "https://www.bilibili.com/bangumi/play/ss39444",
+        "cover": "/static/captured/ogv/a201d275ea6abe.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 39444,
+          "link": "https://www.bilibili.com/bangumi/play/ss39444"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      },
+      {
+        "id": "ba25596592",
+        "title": "咒术回战 第二季",
+        "subtitle": "天上天下，唯我独尊",
+        "href": "https://www.bilibili.com/bangumi/play/ss45574",
+        "cover": "/static/captured/ogv/54ae6122058ca7.jpg",
+        "width": 320,
+        "height": 427,
+        "extra": {
+          "season_id": 45574,
+          "link": "https://www.bilibili.com/bangumi/play/ss45574"
+        },
+        "source_route": "account_big",
+        "source_type": "xhr"
+      }
+    ]
+  },
+  "in_page_triggers": {
+    "account_history": [
+      {
+        "trigger_label": "更多筛选",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "清空历史",
+        "new_labels": [
+          "取消",
+          "确认"
+        ]
+      }
+    ],
+    "ad": [
+      {
+        "trigger_label": "邮箱登录",
+        "new_labels": [
+          "密码",
+          "邮箱地址"
+        ]
+      },
+      {
+        "trigger_label": "登录",
+        "new_labels": []
+      }
+    ],
+    "b": [
+      {
+        "trigger_label": "登录",
+        "new_labels": [
+          "哔哩哔哩客户端",
+          "用户协议",
+          "请输入密码",
+          "请输入账号",
+          "隐私政策"
+        ]
+      }
+    ],
+    "bangumi_play_ep8200954": [
+      {
+        "trigger_label": "切换为列表选集",
+        "new_labels": [
+          "会员第16集",
+          "会员第17集",
+          "会员第18集",
+          "会员第19集",
+          "会员第20集",
+          "会员第21集",
+          "会员第22集",
+          "会员第23集"
+        ]
+      },
+      {
+        "trigger_label": "切换为正序",
+        "new_labels": [
+          "11消息",
+          "下载客户端",
+          "倍速",
+          "全屏",
+          "切换为倒序",
+          "创作中心",
+          "动态",
+          "历史"
+        ]
+      }
+    ],
+    "bangumi_play_ep8209514": [
+      {
+        "trigger_label": "切换为列表选集",
+        "new_labels": [
+          "会员第2集",
+          "会员第3集",
+          "会员第4集",
+          "会员第5集",
+          "会员第6集",
+          "会员第7集",
+          "会员第9集",
+          "切换为数字选集"
+        ]
+      },
+      {
+        "trigger_label": "切换为倒序",
+        "new_labels": [
+          "11消息",
+          "下载客户端",
+          "倍速",
+          "全屏",
+          "切换为正序",
+          "创作中心",
+          "动态",
+          "历史"
+        ]
+      }
+    ],
+    "bangumi_play_ss43277": [
+      {
+        "trigger_label": "切换为列表选集",
+        "new_labels": [
+          "会员极挑之“互坑”合集真兄弟就是用来“坑”的",
+          "会员极挑之“打工人”合集男人帮的打工之路",
+          "会员极挑之“新人”合集那些被坑过的新人嘉宾",
+          "会员极挑之孙红雷合集孙漂亮的极挑之旅",
+          "会员极挑之张艺兴合集小绵羊变“小狐狸”",
+          "会员极挑之爆笑名场面1看一遍乐一天",
+          "会员极挑之爆笑名场面2让你笑出腹肌",
+          "会员极挑女嘉宾合集人美心善又聪明"
+        ]
+      },
+      {
+        "trigger_label": "切换为倒序",
+        "new_labels": [
+          "11消息",
+          "下载客户端",
+          "倍速",
+          "全屏",
+          "切换为正序",
+          "创作中心",
+          "动态",
+          "历史"
+        ]
+      }
+    ],
+    "bdata_2": [
+      {
+        "trigger_label": "展开工具组",
+        "new_labels": [
+          "收起工具组"
+        ]
+      }
+    ],
+    "bdata": [
+      {
+        "trigger_label": "收起工具组",
+        "new_labels": [
+          "展开工具组"
+        ]
+      }
+    ],
+    "blackboard_help_html": [
+      {
+        "trigger_label": "01视频绿屏/花屏、卡顿/资源占用高如何解决？",
+        "new_labels": [
+          "02视频无法加载怎么办？",
+          "03如果邮箱没有收到激活邮件怎么办？",
+          "04我如何注册bilibili会员？",
+          "05bilibili大会员有哪些福利？",
+          "06为什么注册后无法评论、使用彩色弹幕？"
+        ]
+      },
+      {
+        "trigger_label": "必剪相关",
+        "new_labels": [
+          "01IOS系统 本地音乐导入至必剪",
+          "02遇到草稿丢失或损坏，如何恢复",
+          "03如何申诉侵权的素材内容",
+          "04必剪中对视频进行剪辑、排序、变速",
+          "05如何调整视频的清晰度、码率及帧率",
+          "06如何进行画面旋转、缩放和背景",
+          "07如何为画面增加特效",
+          "08变声功能在哪里找到"
+        ]
+      }
+    ],
+    "bubble_profile_831": [
+      {
+        "trigger_label": "关注",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "展开更多",
+        "new_labels": [
+          "-森久保行野-NO.000002任职于2026年9月11日",
+          "收起"
+        ]
+      },
+      {
+        "trigger_label": "…展开",
+        "new_labels": [
+          "关闭",
+          "我知道了"
+        ]
+      },
+      {
+        "trigger_label": "站务公约",
+        "new_labels": [
+          "关闭",
+          "我知道了"
+        ]
+      }
+    ],
+    "cc": [
+      {
+        "trigger_label": "了解详情",
+        "new_labels": [
+          "INPUT",
+          "请输入关键词"
+        ]
+      }
+    ],
+    "cheese_category_2": [
+      {
+        "trigger_label": "全部分类",
+        "new_labels": [
+          "1.6万共58课时27多省联考·张弓言语全家桶【购后看置顶评论】",
+          "10.3万共32课时王炎数量关系大满贯【购课后看置顶评论】考试考",
+          "12.3万共115课时八哥|考研写作保命班(包10次批改)考研榜",
+          "160.1万共16课时【影视飓风】AI实战课：零基础也能做AI视",
+          "34.4万共58课时张弓言语12箭&言语200题【购后看置顶评论",
+          "4.9万共44课时新面霸课：老夏结构化面试系统课全站课程榜No.",
+          "44.7万共40课时【没咋了】27考研数学冲刺班考研榜No.43",
+          "550.0万共17课时【影视飓风】剪辑全能必修课：从0基础到专业"
+        ]
+      }
+    ],
+    "cheese_category": [
+      {
+        "trigger_label": "通识科普",
+        "new_labels": [
+          "13.6万共57课时王德峰哲学入门课：中西思想的历史比较通识科普",
+          "163.9万共53课时王德峰讲《论语》《孟子》通识科普榜No.6",
+          "24.7万共98课时【上新5折】陈丹青·离题而谈（视频版）陈丹青",
+          "3.9万共31课时【上新5折】不焦虑的活法：钱文忠讲《金刚经》般",
+          "40.8万共19课时《大隋兴亡》让你深刻掌握隋朝从兴到亡的发展脉",
+          "617.4万共56课时王德峰讲《道德经》《庄子》通识科普榜No.",
+          "618.0万共60课时【限时特惠】无穷小亮的自然大探索通识科普榜",
+          "9.7万共20课时【上新5折】高盛元精读《道德经》在《道德经》里"
+        ]
+      }
+    ],
+    "cheese_play_ep3450560": [
+      {
+        "trigger_label": "清晰度",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "字幕",
+        "new_labels": []
+      }
+    ],
+    "cheese_play_ss373175002": [
+      {
+        "trigger_label": "清晰度",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "字幕",
+        "new_labels": []
+      }
+    ],
+    "cm_ad": [
+      {
+        "trigger_label": "邮箱登录",
+        "new_labels": [
+          "密码",
+          "邮箱地址"
+        ]
+      },
+      {
+        "trigger_label": "登录",
+        "new_labels": []
+      }
+    ],
+    "cm_agent": [
+      {
+        "trigger_label": "邮箱登录",
+        "new_labels": [
+          "密码",
+          "邮箱地址"
+        ]
+      },
+      {
+        "trigger_label": "登录",
+        "new_labels": []
+      }
+    ],
+    "cm_api_fees_pc_sync_v2": [
+      {
+        "trigger_label": "清晰度",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "音量",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "3048",
+        "new_labels": [
+          "INPUT",
+          "【买前必看】2026年度枕头大横评！30-2000元，全价位覆盖",
+          "点击复制",
+          "获取视频分享链接"
+        ]
+      }
+    ],
+    "cm_new_art_bricks": [
+      {
+        "trigger_label": "邮箱登录",
+        "new_labels": [
+          "密码",
+          "邮箱地址"
+        ]
+      },
+      {
+        "trigger_label": "登录",
+        "new_labels": []
+      }
+    ],
+    "cm_skydmp": [
+      {
+        "trigger_label": "邮箱登录",
+        "new_labels": [
+          "密码",
+          "邮箱地址"
+        ]
+      },
+      {
+        "trigger_label": "登录",
+        "new_labels": []
+      }
+    ],
+    "cool_creator_detail_2": [
+      {
+        "trigger_label": "去关注",
+        "new_labels": []
+      }
+    ],
+    "e_consult": [
+      {
+        "trigger_label": "预约咨询",
+        "new_labels": []
+      }
+    ],
+    "e_insight": [
+      {
+        "trigger_label": "如何投人群 · 2",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "如何科学度量 · 2",
+        "new_labels": [
+          "解读一",
+          "解读二"
+        ]
+      }
+    ],
+    "e_main_agent": [
+      {
+        "trigger_label": "查看证书",
+        "new_labels": [
+          "关闭证书信息",
+          "广告合作代理商",
+          "我知道了"
+        ]
+      },
+      {
+        "trigger_label": "核心代理商",
+        "new_labels": [
+          "复制 王檬 的联系邮箱",
+          "复制 胡文君 的联系邮箱"
+        ]
+      },
+      {
+        "trigger_label": "服务能力认证",
+        "new_labels": [
+          "了解更多",
+          "复制 刘云坤 的联系邮箱",
+          "复制 陈朝骏 的联系邮箱",
+          "大家电",
+          "家居家装家百",
+          "小家电数码配件",
+          "教育培训",
+          "服装配饰"
+        ]
+      },
+      {
+        "trigger_label": "复制 一鸣 的联系邮箱",
+        "new_labels": [
+          "了解更多",
+          "复制 fresh 的联系邮箱",
+          "复制 于文鹏 的联系邮箱",
+          "大家电",
+          "家居家装家百",
+          "小家电数码配件",
+          "教育培训",
+          "服装配饰"
+        ]
+      }
+    ],
+    "e": [
+      {
+        "trigger_label": "立即合作",
+        "new_labels": [
+          "BUTTON",
+          "请简单描述您的合作需求",
+          "请输入公司名称",
+          "请输入姓名",
+          "请输入手机号码",
+          "请选择行业",
+          "预约咨询"
+        ]
+      }
+    ],
+    "e_partner": [
+      {
+        "trigger_label": "查看证书",
+        "new_labels": [
+          "关闭证书信息",
+          "广告合作代理商",
+          "我知道了"
+        ]
+      },
+      {
+        "trigger_label": "核心代理商",
+        "new_labels": [
+          "复制 王檬 的联系邮箱",
+          "复制 胡文君 的联系邮箱"
+        ]
+      },
+      {
+        "trigger_label": "服务能力认证",
+        "new_labels": [
+          "了解更多",
+          "复制 刘云坤 的联系邮箱",
+          "复制 陈朝骏 的联系邮箱",
+          "大家电",
+          "家居家装家百",
+          "小家电数码配件",
+          "教育培训",
+          "服装配饰"
+        ]
+      },
+      {
+        "trigger_label": "复制 一鸣 的联系邮箱",
+        "new_labels": [
+          "了解更多",
+          "复制 fresh 的联系邮箱",
+          "复制 于文鹏 的联系邮箱",
+          "大家电",
+          "家居家装家百",
+          "小家电数码配件",
+          "教育培训",
+          "服装配饰"
+        ]
+      }
+    ],
+    "game_2": [
+      {
+        "trigger_label": "预约",
+        "new_labels": [
+          "无限大",
+          "预约安卓版"
+        ]
+      }
+    ],
+    "game_3": [
+      {
+        "trigger_label": "预约",
+        "new_labels": [
+          "无限大",
+          "预约安卓版"
+        ]
+      }
+    ],
+    "game": [
+      {
+        "trigger_label": "预约",
+        "new_labels": [
+          "无限大",
+          "预约安卓版"
+        ]
+      }
+    ],
+    "game_platform_2": [
+      {
+        "trigger_label": "预约",
+        "new_labels": [
+          "无限大",
+          "预约安卓版"
+        ]
+      }
+    ],
+    "game_platform_3": [
+      {
+        "trigger_label": "预约",
+        "new_labels": [
+          "无限大",
+          "预约安卓版"
+        ]
+      }
+    ],
+    "game_platform_4": [
+      {
+        "trigger_label": "查看",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "预约",
+        "new_labels": [
+          "哀鸿：城破十日记"
+        ]
+      }
+    ],
+    "game_platform_game_rank_list_game_110885": [
+      {
+        "trigger_label": "更多 ›",
+        "new_labels": [
+          "10三角洲蝶临界剂量干员外观",
+          "11三角洲SR3M改法教学",
+          "12挑战在三角洲用最臭穿搭进绝密",
+          "13三角洲不会告诉你的护甲机制",
+          "14假如三角洲麦晓雯会飞",
+          "1刘晓艳挑战cos德穆兰的一天",
+          "2三角洲SCAR改法合集",
+          "3三角洲S12最强武器改装方案"
+        ]
+      },
+      {
+        "trigger_label": "近期推荐",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "+关注",
+        "new_labels": []
+      }
+    ],
+    "game_platform_game_rank_list_game_111392": [
+      {
+        "trigger_label": "+关注",
+        "new_labels": []
+      }
+    ],
+    "game_platform": [
+      {
+        "trigger_label": "预约",
+        "new_labels": [
+          "无限大",
+          "预约安卓版"
+        ]
+      }
+    ],
+    "game_platform_ranks_2": [
+      {
+        "trigger_label": "下载",
+        "new_labels": [
+          "三角洲行动",
+          "安卓下载",
+          "推送到手机下载",
+          "权限信息",
+          "隐私政策"
+        ]
+      }
+    ],
+    "game_platform_ranks_3": [
+      {
+        "trigger_label": "下载",
+        "new_labels": [
+          "三角洲行动",
+          "安卓下载",
+          "推送到手机下载",
+          "权限信息",
+          "隐私政策"
+        ]
+      }
+    ],
+    "game_platform_ranks_4": [
+      {
+        "trigger_label": "下载",
+        "new_labels": [
+          "三角洲行动",
+          "安卓下载",
+          "推送到手机下载",
+          "权限信息",
+          "隐私政策"
+        ]
+      }
+    ],
+    "game_platform_ranks": [
+      {
+        "trigger_label": "下载",
+        "new_labels": [
+          "三角洲行动",
+          "安卓下载",
+          "推送到手机下载",
+          "权限信息",
+          "隐私政策"
+        ]
+      }
+    ],
+    "history_2": [
+      {
+        "trigger_label": "更多筛选",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "清空历史",
+        "new_labels": [
+          "取消",
+          "确认"
+        ]
+      }
+    ],
+    "history_3": [
+      {
+        "trigger_label": "更多筛选",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "清空历史",
+        "new_labels": [
+          "取消",
+          "确认"
+        ]
+      }
+    ],
+    "history": [
+      {
+        "trigger_label": "更多筛选",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "清空历史",
+        "new_labels": [
+          "取消",
+          "确认"
+        ]
+      }
+    ],
+    "home_2": [
+      {
+        "trigger_label": "BUTTON",
+        "new_labels": [
+          "【视频播客】碳壳+三电机+1000匹?! 国产V8超跑全网抢先解"
+        ]
+      },
+      {
+        "trigger_label": "换一换",
+        "new_labels": [
+          "-LKs-· 11月11日",
+          "3888元一碗面卖给上海人，到底什么样？",
+          "9th频道· 12月1日",
+          "BuriedAlien· 10月13日",
+          "WorkBuddy新用户专享：积分大放送，AI随便用！",
+          "workbuddy",
+          "《复联5》前必看！《复联4》后到底发生了啥？",
+          "【东北喜剧】为什么当代年轻人跟范德彪产生了跨时代共鸣？"
+        ]
+      }
+    ],
+    "home_3": [
+      {
+        "trigger_label": "BUTTON",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "换一换",
+        "new_labels": [
+          "277W粉丝出行区UP主，柴西爱车首曝！",
+          "AI教程零基础入门到精通，从文生视频到AI漫剧全流程都讲透",
+          "NathanRich火锅大王· 7小时前",
+          "Upspeed盛嘉成· 12月4日",
+          "【巫师】全球最大电诈集团的背后，陈志的资本博弈",
+          "一条视频看11月：黄仁勋失业又上岗，欧洲掀桌难独立，中国给大家找",
+          "专业AI视频创作平台",
+          "关于中国人你未曾听说的一面"
+        ]
+      }
+    ],
+    "home": [
+      {
+        "trigger_label": "BUTTON",
+        "new_labels": [
+          "徵羽摩柯生贺曲正式上线！"
+        ]
+      },
+      {
+        "trigger_label": "换一换",
+        "new_labels": [
+          "38.3万204",
+          "【横评实测】历时三个月！花费近2w！2026年度枕头保姆级攻略来",
+          "乌鸦预告片· 昨天 10:09",
+          "信息量爆炸！2027春节档《流浪地球3》首曝片段，杨紫琼加盟！地",
+          "兽医变县长，打响第一枪！细致解说赵本山新剧《走马上任》第一期",
+          "刘老师说电影· 11月6日",
+          "动态视频｜花4999元请机器人拍视频，能行吗？",
+          "同是东亚内卷，日韩打工人，生活差距有多大？"
+        ]
+      }
+    ],
+    "html_help_html": [
+      {
+        "trigger_label": "01视频绿屏/花屏、卡顿/资源占用高如何解决？",
+        "new_labels": [
+          "02视频无法加载怎么办？",
+          "03如果邮箱没有收到激活邮件怎么办？",
+          "04我如何注册bilibili会员？",
+          "05bilibili大会员有哪些福利？",
+          "06为什么注册后无法评论、使用彩色弹幕？"
+        ]
+      },
+      {
+        "trigger_label": "必剪相关",
+        "new_labels": [
+          "01IOS系统 本地音乐导入至必剪",
+          "02遇到草稿丢失或损坏，如何恢复",
+          "03如何申诉侵权的素材内容",
+          "04必剪中对视频进行剪辑、排序、变速",
+          "05如何调整视频的清晰度、码率及帧率",
+          "06如何进行画面旋转、缩放和背景",
+          "07如何为画面增加特效",
+          "08变声功能在哪里找到"
+        ]
+      }
+    ],
+    "huahuo": [
+      {
+        "trigger_label": "我是UP主",
+        "new_labels": [
+          "忘记密码？",
+          "扫描二维码登录",
+          "无法验证？",
+          "注册",
+          "登录",
+          "短信登录>",
+          "请输入密码",
+          "请输入手机号/邮箱"
+        ]
+      }
+    ],
+    "link_p_eden_download": [
+      {
+        "trigger_label": "BUTTON",
+        "new_labels": []
+      }
+    ],
+    "list_ml104267424": [
+      {
+        "trigger_label": "上一个",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "播放/暂停",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "210",
+        "new_labels": [
+          "INPUT",
+          "点击复制",
+          "花5000多体验国际公务舱，“情绪价值”拉满！ 从00:00开始",
+          "获取视频分享链接"
+        ]
+      }
+    ],
+    "list_ml118930744": [
+      {
+        "trigger_label": "上一个",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "播放/暂停",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "清晰度",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "字幕",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "9283",
+        "new_labels": [
+          "3分钟消除肿眼泡|肿内双 日本超火双眼皮操get深邃大眼 从00",
+          "INPUT",
+          "点击复制",
+          "获取视频分享链接"
+        ]
+      }
+    ],
+    "live_2": [
+      {
+        "trigger_label": "切换到第 2 张 Banner",
+        "new_labels": []
+      }
+    ],
+    "live_3": [
+      {
+        "trigger_label": "切换到第 1 张 Banner",
+        "new_labels": [
+          "1085虚拟日常俺来也！伊万酱哒油",
+          "1351购物双十二！最新显卡电脑硬件价格！司徒公社",
+          "2.7万其他单机看major淘汰赛！舰礼最后一天啦巴老师的小号",
+          "39购物年终狂欢季 有线耳机开播了不用配对即插即用音玫尔科技旗舰",
+          "413生活杂谈灵笼新pv藏了哪些细节？酉酒君H",
+          "5.4万原神原神至冬day4！已关注泛式",
+          "8287社会观察·财经中国航展可以看门道也可以看热闹TomCat",
+          "SS主播1135历史·人文·综合全网最爱台湾的直播间小周的两岸频"
+        ]
+      },
+      {
+        "trigger_label": "切换到第 2 张 Banner",
+        "new_labels": [
+          "1085虚拟日常俺来也！伊万酱哒油",
+          "1351购物双十二！最新显卡电脑硬件价格！司徒公社",
+          "2.7万其他单机看major淘汰赛！舰礼最后一天啦巴老师的小号",
+          "39购物年终狂欢季 有线耳机开播了不用配对即插即用音玫尔科技旗舰",
+          "413生活杂谈灵笼新pv藏了哪些细节？酉酒君H",
+          "5.4万原神原神至冬day4！已关注泛式",
+          "8287社会观察·财经中国航展可以看门道也可以看热闹TomCat",
+          "SS主播1135历史·人文·综合全网最爱台湾的直播间小周的两岸频"
+        ]
+      }
+    ],
+    "live_livehime": [
+      {
+        "trigger_label": "BUTTON",
+        "new_labels": []
+      }
+    ],
+    "live_p_eden_area_tags_2": [
+      {
+        "trigger_label": "萌宅coser",
+        "new_labels": [
+          "SS主播 萌宅coser 今天是初音未来 藤月杏 关注 419"
+        ]
+      }
+    ],
+    "live_p_eden_area_tags": [
+      {
+        "trigger_label": "全部",
+        "new_labels": []
+      }
+    ],
+    "love_detail_2": [
+      {
+        "trigger_label": "我要捐款",
+        "new_labels": []
+      }
+    ],
+    "love_detail": [
+      {
+        "trigger_label": "我要捐款",
+        "new_labels": []
+      }
+    ],
+    "m_bangumi_channel_aianimation_2": [
+      {
+        "trigger_label": "独家大小姐与灵能女仆大小姐养了只鬼女仆独家科学修仙时代科学修仙，法力无边独家叫你觉醒血脉，你召唤",
+        "new_labels": []
+      }
+    ],
+    "m_bangumi_channel_aianimation": [
+      {
+        "trigger_label": "独家大小姐与灵能女仆大小姐养了只鬼女仆独家科学修仙时代科学修仙，法力无边独家叫你觉醒血脉，你召唤",
+        "new_labels": []
+      }
+    ],
+    "m_cheese_play_ep2904415": [
+      {
+        "trigger_label": "清晰度",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "字幕",
+        "new_labels": []
+      }
+    ],
+    "m_topic_detail_2": [
+      {
+        "trigger_label": "参与话题",
+        "new_labels": [
+          "​",
+          "好的标题更容易获得支持，选填20字"
+        ]
+      }
+    ],
+    "manga_2": [
+      {
+        "trigger_label": "Go to slide 2",
+        "new_labels": [
+          "古风TOP现在杀还来得及吗！？不小心救了江湖公敌双男主“小大夫，",
+          "漫画人佳作推荐失忆后发现已婚了！十六，二十六一觉醒来身边躺着一个"
+        ]
+      },
+      {
+        "trigger_label": "Previous slide",
+        "new_labels": [
+          "漫画人佳作推荐失忆后发现已婚了！十六，二十六一觉醒来身边躺着一个"
+        ]
+      },
+      {
+        "trigger_label": "排行榜",
+        "new_labels": [
+          "仙尊她心魔缠身古风美强惨",
+          "入间同学入魔了！温柔冒险",
+          "名侦探柯南智商在线恋爱",
+          "国漫榜",
+          "排行榜下一页",
+          "日漫榜",
+          "更多",
+          "最新作品下一页"
+        ]
+      },
+      {
+        "trigger_label": "完结佳作",
+        "new_labels": [
+          "什么叫魔法少女其实都是奔5大爷？奇幻萌",
+          "仙尊她心魔缠身古风美强惨",
+          "刀剑温柔杖与剑的魔剑谭70人热议中",
+          "原创作品下一页",
+          "完结佳作下一页",
+          "异能战斗乔乔的奇妙冒险 彩色版（1-8部）[完结] 共 958 ",
+          "恋爱日常擅长捉弄的（原）高木同学[完结] 共 328 话",
+          "恋爱校园青之箱（蓝箱）[完结] 共 252 话"
+        ]
+      },
+      {
+        "trigger_label": "原创作品",
+        "new_labels": [
+          "12345 政务服务便民热线",
+          "B 站官号关注即送券",
+          "上海市互联网违法和不良信息举报中心",
+          "下载 bilibili 漫画客户端",
+          "互联网 ICP 备案：沪 ICP 备 13002172 号 - ",
+          "什么叫魔法少女其实都是奔5大爷？奇幻萌",
+          "仙尊她心魔缠身古风美强惨",
+          "关于我们"
+        ]
+      }
+    ],
+    "manga_3": [
+      {
+        "trigger_label": "为你推荐",
+        "new_labels": [
+          "古风TOP现在杀还来得及吗！？不小心救了江湖公敌双男主“小大夫，",
+          "小编精选推荐双生兄妹的不同命运步天歌古风乱世之中，被迫分离的同胞"
+        ]
+      },
+      {
+        "trigger_label": "Next slide",
+        "new_labels": [
+          "双女主推荐你饿了可以咬我哦~我的食物看起来很可爱甜宠沉睡近200",
+          "古风TOP现在杀还来得及吗！？不小心救了江湖公敌双男主“小大夫，",
+          "小编精选推荐双生兄妹的不同命运步天歌古风乱世之中，被迫分离的同胞"
+        ]
+      },
+      {
+        "trigger_label": "排行榜",
+        "new_labels": [
+          "仙尊她心魔缠身古风美强惨",
+          "入间同学入魔了！温柔冒险",
+          "名侦探柯南智商在线恋爱",
+          "国漫榜",
+          "排行榜下一页",
+          "日漫榜",
+          "更多",
+          "最新作品下一页"
+        ]
+      },
+      {
+        "trigger_label": "完结佳作",
+        "new_labels": [
+          "什么叫魔法少女其实都是奔5大爷？奇幻萌",
+          "仙尊她心魔缠身古风美强惨",
+          "勇敢战斗火影忍者[完结] 共 702 话",
+          "原创作品下一页",
+          "学生善良家庭教师[完结] 共 417 话",
+          "完结佳作下一页",
+          "恋爱校园辉夜大小姐想让我告白 ~天才们的恋爱头脑战~[完结] 共",
+          "战斗捉鬼胆大党（当哒当）39人热议中"
+        ]
+      },
+      {
+        "trigger_label": "原创作品",
+        "new_labels": [
+          "12345 政务服务便民热线",
+          "B 站官号关注即送券",
+          "上海市互联网违法和不良信息举报中心",
+          "下载 bilibili 漫画客户端",
+          "互联网 ICP 备案：沪 ICP 备 13002172 号 - ",
+          "什么叫魔法少女其实都是奔5大爷？奇幻萌",
+          "仙尊她心魔缠身古风美强惨",
+          "关于我们"
+        ]
+      }
+    ],
+    "manga_account_center_my_favourite": [
+      {
+        "trigger_label": "重试",
+        "new_labels": []
+      }
+    ],
+    "manga_account_center": [
+      {
+        "trigger_label": "重试",
+        "new_labels": []
+      }
+    ],
+    "manga_account_center_read_history": [
+      {
+        "trigger_label": "重试",
+        "new_labels": []
+      }
+    ],
+    "manga_classify_2": [
+      {
+        "trigger_label": "全部",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "重试",
+        "new_labels": []
+      }
+    ],
+    "manga_classify": [
+      {
+        "trigger_label": "重试",
+        "new_labels": []
+      }
+    ],
+    "manga_detail_mc29433": [
+      {
+        "trigger_label": "关注并领取",
+        "new_labels": []
+      }
+    ],
+    "manga_mc27970_445203": [
+      {
+        "trigger_label": "重试",
+        "new_labels": []
+      }
+    ],
+    "manga_mc30124_595886": [
+      {
+        "trigger_label": "重试",
+        "new_labels": []
+      }
+    ],
+    "manga": [
+      {
+        "trigger_label": "Go to slide 2",
+        "new_labels": [
+          "人气热门，进站必看！到底是英雄还是灾厄？怪兽8号唯有变成怪兽，才",
+          "双女主推荐你饿了可以咬我哦~我的食物看起来很可爱甜宠沉睡近200"
+        ]
+      },
+      {
+        "trigger_label": "Previous slide",
+        "new_labels": [
+          "双女主推荐你饿了可以咬我哦~我的食物看起来很可爱甜宠沉睡近200"
+        ]
+      },
+      {
+        "trigger_label": "排行榜",
+        "new_labels": [
+          "仙尊她心魔缠身古风美强惨",
+          "入间同学入魔了！温柔冒险",
+          "名侦探柯南智商在线恋爱",
+          "国漫榜",
+          "排行榜下一页",
+          "日漫榜",
+          "更多",
+          "最新作品下一页"
+        ]
+      },
+      {
+        "trigger_label": "完结佳作",
+        "new_labels": [
+          "什么叫魔法少女其实都是奔5大爷？奇幻萌",
+          "仙尊她心魔缠身古风美强惨",
+          "修罗场恋爱变成克系触手怪后，她们更疯狂了!35人热议中",
+          "兽人团宠狂野之心71人热议中",
+          "勇敢战斗境·界（死神）[完结] 共 708 话",
+          "原创作品下一页",
+          "古灵精怪善良魔卡少女樱CLEARCARD篇[完结] 共 88 话",
+          "吸血鬼神魔终结的炽天使[完结] 共 154 话"
+        ]
+      },
+      {
+        "trigger_label": "原创作品",
+        "new_labels": [
+          "12345 政务服务便民热线",
+          "B 站官号关注即送券",
+          "上海市互联网违法和不良信息举报中心",
+          "下载 bilibili 漫画客户端",
+          "互联网 ICP 备案：沪 ICP 备 13002172 号 - ",
+          "什么叫魔法少女其实都是奔5大爷？奇幻萌",
+          "仙尊她心魔缠身古风美强惨",
+          "关于我们"
+        ]
+      }
+    ],
+    "member_academy_classlist": [
+      {
+        "trigger_label": "萌新必看",
+        "new_labels": [
+          "12.2万05:15投票弹幕操作指南哔哩哔哩客服添加至课程收藏取",
+          "12.6万05:08第一课 星计划UP主入驻指南哔哩哔哩创作中心",
+          "14.6万01:42执 辅 导哔哩哔哩UP主服务中心添加至课程收",
+          "6.4万05:10第四课 在b站运营账号，不得不知的互动技巧哔哩",
+          "6.7万05:15字幕功能操作指南哔哩哔哩客服添加至课程收藏取消",
+          "7.1万07:10第三课 如何提升推荐几率哔哩哔哩创作中心添加至",
+          "7.8万04:03第二课 星计划UP主避坑指南哔哩哔哩创作中心添",
+          "8.3万03:46分段章节操作指南哔哩哔哩客服添加至课程收藏取消"
+        ]
+      },
+      {
+        "trigger_label": "DIV",
+        "new_labels": [
+          "12.2万05:15投票弹幕操作指南哔哩哔哩客服添加至课程收藏取",
+          "12.6万05:08第一课 星计划UP主入驻指南哔哩哔哩创作中心",
+          "14.6万01:42执 辅 导哔哩哔哩UP主服务中心添加至课程收",
+          "6.4万05:10第四课 在b站运营账号，不得不知的互动技巧哔哩",
+          "6.7万05:15字幕功能操作指南哔哩哔哩客服添加至课程收藏取消",
+          "7.1万07:10第三课 如何提升推荐几率哔哩哔哩创作中心添加至",
+          "7.8万04:03第二课 星计划UP主避坑指南哔哩哔哩创作中心添",
+          "8.3万03:46分段章节操作指南哔哩哔哩客服添加至课程收藏取消"
+        ]
+      }
+    ],
+    "member_academy_learncenter": [
+      {
+        "trigger_label": "专题",
+        "new_labels": [
+          "去精选专题"
+        ]
+      }
+    ],
+    "member_academy_serieslist": [
+      {
+        "trigger_label": "萌新指南",
+        "new_labels": []
+      }
+    ],
+    "member_platform_upload_video_frame": [
+      {
+        "trigger_label": "Ask b",
+        "new_labels": [
+          "关闭",
+          "最大化"
+        ]
+      }
+    ],
+    "member_v_video_submit_html_2": [
+      {
+        "trigger_label": "Ask b",
+        "new_labels": [
+          "关闭",
+          "最大化"
+        ]
+      }
+    ],
+    "member_v_video_submit_html": [
+      {
+        "trigger_label": "Ask b",
+        "new_labels": [
+          "关闭",
+          "最大化"
+        ]
+      }
+    ],
+    "space_289499444_fans_follow": [
+      {
+        "trigger_label": "批量操作",
+        "new_labels": [
+          "LABEL",
+          "全选",
+          "复制至",
+          "返回"
+        ]
+      }
+    ],
+    "space_289499444_favlist_2": [
+      {
+        "trigger_label": "0",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "批量操作",
+        "new_labels": [
+          "全选",
+          "取消收藏",
+          "复制至",
+          "清除失效内容",
+          "移动至",
+          "返回"
+        ]
+      }
+    ],
+    "space_289499444_favlist": [
+      {
+        "trigger_label": "0",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "批量操作",
+        "new_labels": [
+          "全选",
+          "取消收藏",
+          "回避型人格",
+          "复制至",
+          "清除失效内容",
+          "移动至",
+          "返回"
+        ]
+      }
+    ],
+    "space_289499444": [
+      {
+        "trigger_label": "置顶视频",
+        "new_labels": [
+          "取消",
+          "搜索我投稿的视频",
+          "确定",
+          "请输入置顶理由"
+        ]
+      }
+    ],
+    "space_289499444_relation_follow_2": [
+      {
+        "trigger_label": "批量操作",
+        "new_labels": [
+          "LABEL",
+          "全选",
+          "复制至",
+          "返回"
+        ]
+      }
+    ],
+    "space_289499444_relation_follow": [
+      {
+        "trigger_label": "批量操作",
+        "new_labels": [
+          "LABEL",
+          "全选",
+          "复制至",
+          "返回"
+        ]
+      }
+    ],
+    "space_289499444_settings": [
+      {
+        "trigger_label": "恢复默认排序",
+        "new_labels": []
+      }
+    ],
+    "space_79061224_favlist": [
+      {
+        "trigger_label": "33",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "26",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "批量操作",
+        "new_labels": [
+          "全选",
+          "复制至",
+          "返回"
+        ]
+      }
+    ],
+    "space": [
+      {
+        "trigger_label": "置顶视频",
+        "new_labels": [
+          "取消",
+          "搜索我投稿的视频",
+          "确定",
+          "请输入置顶理由"
+        ]
+      }
+    ],
+    "trends_content_2": [
+      {
+        "trigger_label": "周榜",
+        "new_labels": []
+      }
+    ],
+    "trends_content_full_2": [
+      {
+        "trigger_label": "日榜",
+        "new_labels": []
+      }
+    ],
+    "trends_content_full": [
+      {
+        "trigger_label": "日榜",
+        "new_labels": []
+      }
+    ],
+    "trends_content": [
+      {
+        "trigger_label": "周榜",
+        "new_labels": []
+      }
+    ],
+    "trends_market_insight": [
+      {
+        "trigger_label": "行业洞察",
+        "new_labels": [
+          "2025bilibili营销通案在B站深度影响年轻人心智，让品牌",
+          "2025年轻人智能生活家趋势白皮书凭借3.4亿月活用户、高粘性社",
+          "bilibili十五大特色人群白皮书洞见B站人群的年轻、好玩、有",
+          "「见新机 · 聚增长」2025哔哩哔哩手机PC行业白皮书哔哩哔哩"
+        ]
+      }
+    ],
+    "v_popular_game": [
+      {
+        "trigger_label": "2026年12月10日 第113期",
+        "new_labels": [
+          "2026年11月22日 第95期",
+          "2026年11月23日 第96期",
+          "2026年11月24日 第97期",
+          "2026年11月25日 第98期",
+          "2026年11月26日 第99期",
+          "2026年11月27日 第100期",
+          "2026年11月28日 第101期",
+          "2026年11月29日 第102期"
+        ]
+      },
+      {
+        "trigger_label": "三角洲行动11月激励计划",
+        "new_labels": [
+          "2026年12月09日 第112期"
+        ]
+      }
+    ],
+    "v_popular_rank_all": [
+      {
+        "trigger_label": "全部上榜视频",
+        "new_labels": [
+          "两个多月调查，终于取得证据"
+        ]
+      }
+    ],
+    "v_popular_rank_bangumi": [
+      {
+        "trigger_label": "全部上榜视频",
+        "new_labels": [
+          "两个多月调查，终于取得证据"
+        ]
+      }
+    ],
+    "vc": [
+      {
+        "trigger_label": "BUTTON",
+        "new_labels": [
+          "【米奇妙妙屋】好帅！今天的精彩～"
+        ]
+      },
+      {
+        "trigger_label": "换一换",
+        "new_labels": [
+          "2026最牛的现象级犯罪港片，影帝飙戏，好久没看到这么爽的片子了",
+          "LKs：我愿意被一直困在楚门的世界【偏见11】",
+          "OiiOii",
+          "seedance 2.5 限时即免！",
+          "【米奇妙妙屋】好帅！今天的精彩～",
+          "【罗翔】波斯王求爱实录：他给的实在太多了",
+          "丹牛食走起· 11月21日",
+          "于谦· 11月19日"
+        ]
+      }
+    ],
+    "video_bv16xnm6pe3d": [
+      {
+        "trigger_label": "清晰度",
+        "new_labels": []
+      }
+    ],
+    "video_bv1eucizteht": [
+      {
+        "trigger_label": "播放/暂停",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "清晰度",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "字幕",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "音量",
+        "new_labels": []
+      },
+      {
+        "trigger_label": "614",
+        "new_labels": [
+          "INPUT",
+          "【徵羽摩柯原创曲】城市显色计划【2026官方生贺曲】 从00:0",
+          "点击复制",
+          "获取视频分享链接"
+        ]
+      }
+    ],
+    "video_bv1nhcfznekg": [
+      {
+        "trigger_label": "展开合集详情",
+        "new_labels": [
+          "收起合集详情"
+        ]
+      },
+      {
+        "trigger_label": "清晰度",
+        "new_labels": [
+          "收起合集详情"
+        ]
+      },
+      {
+        "trigger_label": "倍速",
+        "new_labels": [
+          "收起合集详情"
+        ]
+      },
+      {
+        "trigger_label": "字幕",
+        "new_labels": [
+          "收起合集详情"
+        ]
+      },
+      {
+        "trigger_label": "音量",
+        "new_labels": [
+          "收起合集详情"
+        ]
+      },
+      {
+        "trigger_label": "445",
+        "new_labels": [
+          "INPUT",
+          "收起合集详情",
+          "点击复制",
+          "获取视频分享链接",
+          "还好推理小说不能被AI取代【点到为止56】 从00:00开始分享"
+        ]
+      },
+      {
+        "trigger_label": "简介",
+        "new_labels": [
+          "希望你和我一样爱上推理"
+        ]
+      }
+    ]
+  }
+}

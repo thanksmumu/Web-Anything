@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}我的钱包 - B币充值中心 - 哔哩哔哩{% endblock %}
+{% block body %}
+<main class="bili-container" style="padding-top:20px;max-width:1180px">
+  <div style="display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start">
+    <aside style="background:#fff;border:1px solid #e3e5e7;border-radius:10px;padding:14px 0">
+      <div style="padding:0 18px 12px;font-size:15px;font-weight:700;color:#18191c;border-bottom:1px solid #f1f2f3">B币钱包中心</div>
+      <nav style="display:flex;flex-direction:column;margin-top:6px">
+        <a href="/pay" style="padding:11px 18px;font-size:14px;color:#00aeec;background:#eaf7fd;font-weight:600">我的B币钱包</a>
+        <a href="/account/coin" style="padding:11px 18px;font-size:14px;color:#61666d">我的硬币明细</a>
+        <a href="/vip" style="padding:11px 18px;font-size:14px;color:#61666d">大会员权益中心</a>
+        <a href="/account/setting" style="padding:11px 18px;font-size:14px;color:#61666d">个人中心设置</a>
+      </nav>
+    </aside>
+
+    <section style="display:flex;flex-direction:column;gap:16px">
+      <!-- Balance Card -->
+      <div style="background:linear-gradient(135deg,#00aeec 0%,#0087c9 100%);color:#fff;border-radius:12px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+        <div>
+          <div style="font-size:13px;opacity:0.88">当前账号：{{ current_user.uname if current_user else '游客' }}</div>
+          <div style="display:flex;align-items:baseline;gap:24px;margin-top:10px">
+            <div>
+              <div style="font-size:12px;opacity:0.85">B币余额</div>
+              <div id="pay-bcoin-val" style="font-size:34px;font-weight:800;line-height:1.1">{{ current_user.b_coins if current_user else 0 }} <span style="font-size:14px;font-weight:500">B币</span></div>
+            </div>
+            <div>
+              <div style="font-size:12px;opacity:0.85">硬币余额</div>
+              <div style="font-size:26px;font-weight:700;line-height:1.1">{{ current_user.coins if current_user else 0 }} <span style="font-size:13px;font-weight:500">枚</span></div>
+            </div>
+          </div>
+        </div>
+        <div style="font-size:12.5px;background:rgba(255,255,255,0.16);padding:10px 16px;border-radius:8px;line-height:1.6">
+          1 B币 = 1 元人民币<br>可用于大会员续费、直播打赏、漫画与课堂消费（三端同步）
+        </div>
+      </div>
+
+      <!-- Recharge Panel -->
+      <div style="background:#fff;border:1px solid #e3e5e7;border-radius:10px;padding:22px 24px">
+        <h2 style="margin:0 0 14px;font-size:16px;font-weight:700;color:#18191c">选择充值档位</h2>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px" id="pay-tier-grid">
+          {% for amt, label in [(6,'6 B币 · ¥6'),(15,'15 B币 · ¥15'),(68,'68 B币 · ¥68'),(198,'198 B币 · ¥198')] %}
+          <button type="button" class="pay-tier-btn" data-amt="{{ amt }}"
+                  style="padding:16px 12px;border-radius:8px;border:2px solid {% if loop.first %}#00aeec{% else %}#e3e5e7{% endif %};background:{% if loop.first %}#f0faff{% else %}#fff{% endif %};cursor:pointer;text-align:center">
+            <div style="font-size:18px;font-weight:800;color:#18191c">{{ amt }} B币</div>
+            <div style="font-size:12px;color:#61666d;margin-top:4px">{{ label }}</div>
+          </button>
+          {% endfor %}
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:18px">
+          <button type="button" id="pay-submit-btn" style="padding:10px 28px;border-radius:8px;border:0;background:#00aeec;color:#fff;font-size:14px;font-weight:700;cursor:pointer">立即充值 6 B币</button>
+          <span id="pay-msg" style="font-size:13px;color:#00a1d6"></span>
+        </div>
+      </div>
+
+      <!-- Transaction History -->
+      <div style="background:#fff;border:1px solid #e3e5e7;border-radius:10px;padding:22px 24px">
+        <h2 style="margin:0 0 12px;font-size:16px;font-weight:700;color:#18191c">近期交易账单</h2>
+        <div id="pay-tx-list">
+          {% for tx in transactions %}
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f1f2f3;font-size:13.5px">
+            <div>
+              <div style="font-weight:600;color:#18191c">{{ tx.title }}</div>
+              <div style="font-size:12px;color:#9499a0;margin-top:2px">{{ tx.created_at | fmt_datetime }}</div>
+            </div>
+            <strong style="font-size:15px;color:{% if tx.amount >= 0 %}#22a06b{% else %}#fb7299{% endif %}">
+              {% if tx.amount >= 0 %}+{% endif %}{{ tx.amount }} B币
+            </strong>
+          </div>
+          {% else %}
+          <div style="padding:20px;text-align:center;color:#9499a0;font-size:13px">暂无交易记录</div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  let selectedAmt = 6;
+  const btns = document.querySelectorAll('.pay-tier-btn');
+  const submit = document.getElementById('pay-submit-btn');
+  const msg = document.getElementById('pay-msg');
+  const bal = document.getElementById('pay-bcoin-val');
+  const list = document.getElementById('pay-tx-list');
+  btns.forEach(b => b.addEventListener('click', () => {
+    selectedAmt = parseInt(b.dataset.amt, 10) || 6;
+    btns.forEach(x => { x.style.borderColor = '#e3e5e7'; x.style.background = '#fff'; });
+    b.style.borderColor = '#00aeec';
+    b.style.background = '#f0faff';
+    submit.textContent = `立即充值 ${selectedAmt} B币`;
+  }));
+  if (submit) submit.addEventListener('click', async () => {
+    submit.disabled = true;
+    try {
+      const res = await fetch('/api/pay/recharge', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({amount: selectedAmt}),
+      });
+      const data = await res.json();
+      if (!data.ok) { msg.textContent = data.error || '请先登录'; return; }
+      bal.innerHTML = `${data.b_coins} <span style="font-size:14px;font-weight:500">B币</span>`;
+      msg.textContent = `充值成功！+${selectedAmt} B币已实时到账`;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f1f2f3;font-size:13.5px';
+      row.innerHTML = `<div><div style="font-weight:600;color:#18191c">B币余额在线充值</div><div style="font-size:12px;color:#9499a0;margin-top:2px">刚刚</div></div><strong style="font-size:15px;color:#22a06b">+${selectedAmt} B币</strong>`;
+      list.prepend(row);
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
+{% endblock %}

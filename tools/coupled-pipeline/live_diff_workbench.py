@@ -383,7 +383,17 @@ def map_real_url_to_local_path(
             if low_path.startswith("/blackboard/x/act_list") or low_path.startswith("/blackboard/topic_list"):
                 return "/activity", "exact_activity"
             if low_path.startswith("/bubble/"):
-                return "/topic/134242", "mapped_bubble_topic"
+                return "/bubble", "exact_bubble"
+            if low_path.startswith("/opus/"):
+                return "/opus/1131342502318571528", "exact_opus"
+            if low_path.startswith("/list/"):
+                return "/list/popular-mix", "exact_list"
+            if low_path.startswith("/judgement"):
+                return "/judgement", "exact_judgement"
+            if low_path.startswith("/festival"):
+                return "/festival", "exact_festival"
+            if low_path.startswith("/html/"):
+                return "/html/aboutUs.html", "exact_about"
             if low_path.startswith("/v/") or low_path.startswith("/c/"):
                 prefix = "/v/" if low_path.startswith("/v/") else "/c/"
                 seg = low_path.split(prefix, 1)[1].strip("/").split("/")[0]
@@ -437,9 +447,29 @@ def map_real_url_to_local_path(
                 return "/account/coin", "exact_coin"
             if "/setting" in low_path:
                 return "/account/setting", "exact_account_setting"
+            if "/realname" in low_path:
+                return "/account/realname", "exact_account_realname"
+            if "/answer" in low_path:
+                return "/account/answer", "exact_account_answer"
+            if "/official" in low_path:
+                return "/account/official", "exact_account_official"
             if "/account/home" in low_path or "/site/home" in low_path:
                 return "/account/home", "exact_account_home"
             return "/vip", "exact_vip"
+        if host == "pay.bilibili.com":
+            return "/pay", "exact_pay"
+        if host == "music.bilibili.com":
+            return "/music", "exact_music"
+        if host == "app.bilibili.com":
+            return "/app", "exact_app"
+        if host == "love.bilibili.com":
+            return "/love", "exact_love"
+        if host == "h.bilibili.com":
+            return "/h", "exact_album"
+        if host == "link.bilibili.com":
+            return "/link", "exact_link"
+        if host == "passport.bilibili.com":
+            return "/passport", "exact_passport"
         return None, "missing_route"
 
     is_feishu = (site_id == "feishu") or host.endswith(".feishu.cn") or host == "feishu.cn" or host.endswith(".larksuite.com")

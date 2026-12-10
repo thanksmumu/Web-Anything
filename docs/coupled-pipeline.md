@@ -229,8 +229,23 @@ debugging (`live_diff_workbench.py`), and Builder/Verifier prompts:
    surfaces reuse Web's verified media and live database while grounding surface-exclusive
    features in real device/APK captures (`artifact_gap_detector.py`). Every stateful
    mutation must persist across reload and restore `seed.db == instance.db` via `/_reset`.
+7. **Zero-Waste Capture-to-Site Compilation & Utilization Auditing (`capture_ingestor.py`)**:
+   Full-traversal captures (`authorized-browser-export/` + `web_graph/`) routinely yield
+   hundreds of route templates, thousands of `_shared_pool` native HD images, deduplicated
+   XHR JSON entity lists, and hundreds of `in-page` interactive trigger states. Before
+   hand-authoring synthetic catalogs or placeholder covers, run `capture_ingestor.py`:
+   - `audit`: Measures exact C-end route-family coverage (auto-excluding B2B/investor noise,
+     accounting for Flask Blueprint `url_prefix` routes), XHR endpoint volume, `_shared_pool`
+     asset utilization, and `in-page` interactive trigger coverage, outputting the exact
+     prioritized list of unconsumed C-end families.
+   - `compile-catalog`: Deterministically (0 LLM tokens) fuses deduplicated XHR payloads
+     (`*.xhr.json`), rendered DOM cards (`*.dom.html`), and URL-normalized `_shared_pool`
+     images (`*.assets.json`, decoding AVIF/WebP/PNG via PIL into bounded web-ready JPEGs)
+     into `sites/<site>/captured_catalog.json` + `sites/<site>/static/captured/<vertical>/`,
+     so every vertical portal (Web, Desktop, and Mobile) consumes real captured titles,
+     metadata, and native HD artwork instead of synthetic placeholders.
 
-### Headed Recapture & Live Side-by-Side Workbench Commands
+### Headed Recapture, Zero-Waste Ingestion & Live Workbench Commands
 
 ```bash
 # 1. Recapture headless-degraded routes cleanly in a normal visible browser
@@ -238,7 +253,13 @@ python tools/coupled-pipeline/web_prescan.py recapture \
   --site-id <site> --url <origin> --evidence-dir <evidence_dir> \
   --storage-state <storage_state.json> --requests <web_recapture_requests.json> --headed
 
-# 2. Launch the site-agnostic live side-by-side comparison & visible-snapshot workbench
+# 2. Audit capture utilization & compile XHR + DOM + _shared_pool HD assets into the site mirror
+python tools/coupled-pipeline/capture_ingestor.py audit \
+  --capture-dir <evidence_dir> --site-dir sites/<site> --site-id <site>
+python tools/coupled-pipeline/capture_ingestor.py compile-catalog \
+  --capture-dir <evidence_dir> --site-dir sites/<site> --site-id <site> --max-per-vertical 20
+
+# 3. Launch the site-agnostic live side-by-side comparison & visible-snapshot workbench
 python tools/coupled-pipeline/live_diff_workbench.py \
   --site-id <site> --local-url http://127.0.0.1:5189 --real-origin <origin> \
   --storage-state <storage_state.json> --evidence-dir <evidence_dir> \

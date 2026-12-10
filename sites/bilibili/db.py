@@ -214,6 +214,34 @@ CREATE TABLE IF NOT EXISTS sync_events (
     uid INTEGER NOT NULL DEFAULT 0,
     created_at INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS wallet_transactions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    uid INTEGER NOT NULL,
+    kind TEXT NOT NULL DEFAULT 'recharge',
+    amount INTEGER NOT NULL DEFAULT 0,
+    title TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS live_danmaku (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    room_id TEXT NOT NULL,
+    uid INTEGER NOT NULL DEFAULT 0,
+    author TEXT NOT NULL,
+    content TEXT NOT NULL,
+    gift_name TEXT NOT NULL DEFAULT '',
+    created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_live_danmaku_room ON live_danmaku(room_id, id DESC);
+
+CREATE TABLE IF NOT EXISTS judgement_votes (
+    case_id TEXT NOT NULL,
+    uid INTEGER NOT NULL,
+    verdict TEXT NOT NULL,
+    created_at INTEGER NOT NULL,
+    PRIMARY KEY (case_id, uid)
+);
 """
 
 
@@ -517,6 +545,27 @@ def build_seed_db(force: bool = False) -> Path:
                    VALUES (?, ?, '1080P 高清', ?, 'desktop', ?)""",
                 (DEFAULT_ACTIVE_UID, v["bvid"], size_mb, now - 7200 * (idx + 1)),
             )
+
+    # Seed wallet transactions & sample live danmaku deterministically
+    for idx, (kind, amount, title) in enumerate([
+        ("recharge", 6, "大会员月度赠送 B币券"),
+        ("recharge", 15, "B币余额充值（支付宝）"),
+        ("spend", -15, "开通年度大会员优惠抵扣"),
+    ]):
+        conn.execute(
+            "INSERT INTO wallet_transactions(uid, kind, amount, title, created_at) VALUES (?, ?, ?, ?, ?)",
+            (DEFAULT_ACTIVE_UID, kind, amount, title, now - 86400 * (idx + 1)),
+        )
+
+    for idx, (author, text, gift) in enumerate([
+        ("星辰观众", "主播晚上好，今天这把稳了！", ""),
+        ("深夜弹幕君", "666666 画质超清晰", ""),
+        ("可乐加冰", "投喂了一个 小电视飞船 ×1", "小电视飞船"),
+    ]):
+        conn.execute(
+            "INSERT INTO live_danmaku(room_id, uid, author, content, gift_name, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+            ("default", ALT_USER_UID, author, text, gift, now - 180 * (idx + 1)),
+        )
 
     conn.commit()
     conn.close()

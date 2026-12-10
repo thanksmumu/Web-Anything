@@ -22,16 +22,16 @@
     <a href="/account/setting#avatar">🖼 我的头像</a>
     <a href="/space/{{ current_user.uid }}">🏅 粉丝勋章</a>
     <a href="/space/{{ current_user.uid }}">🏆 成就勋章</a>
-    <a href="/account/setting#security">🛡 账号安全</a>
+    <a href="/passport" class="{% if active_sub == 'security' %}active{% endif %}">🛡 账号安全</a>
     <a href="/blackroom">🚫 黑名单管理</a>
     <a href="/account/coin">🪙 我的硬币</a>
     <a href="/history">🕒 我的记录</a>
-    <a href="/customer-service">📄 实名认证</a>
-    <a href="/vip">🎟 邀请注册</a>
+    <a href="/account/realname" class="{% if active_sub == 'realname' %}active{% endif %}">📄 实名认证</a>
+    <a href="/account/answer" class="{% if active_sub == 'answer' %}active{% endif %}">📝 答题转正</a>
     <a href="/message">🔔 通知设置</a>
     <div class="bacc-side-sep"></div>
     <a href="/space/{{ current_user.uid }}">个人空间 ›</a>
-    <a href="/account/coin">我的钱包 ›</a>
+    <a href="/pay">我的钱包 ›</a>
   </aside>
 
   <section class="bacc-main">
@@ -50,6 +50,22 @@
         </div>
       </div>
       <a class="bacc-save-btn" href="/account/setting" style="text-decoration:none">修改资料</a>
+    </div>
+    {% elif active_sub in ('security', 'realname', 'answer', 'official') %}
+    <div class="bacc-section-head"><span></span> {{ '账号安全中心' if active_sub == 'security' else ('实名认证管理' if active_sub == 'realname' else ('正式会员答题中心' if active_sub == 'answer' else '官方认证中心')) }}</div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="padding:16px 20px;border:1px solid #e3e5e7;border-radius:8px;display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#18191c">当前状态：已通过验证（LV{{ current_user.level }} 正式会员）</div>
+          <div style="font-size:13px;color:#61666d;margin-top:4px">账号 {{ current_user.uname }}（UID {{ current_user.uid }}）已绑定安全手机并完成社区规范校验，支持全站投稿、直播开播与弹幕互动。</div>
+        </div>
+        <span style="padding:4px 12px;border-radius:12px;background:#e8f8f0;color:#22a06b;font-weight:700;font-size:12.5px">已认证</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <a href="/pay" style="padding:14px 16px;border:1px solid #e3e5e7;border-radius:8px;color:#18191c"><strong>我的 B币钱包 ›</strong><div style="font-size:12px;color:#9499a0;margin-top:4px">余额 {{ current_user.b_coins }} B币</div></a>
+        <a href="/judgement" style="padding:14px 16px;border:1px solid #e3e5e7;border-radius:8px;color:#18191c"><strong>风纪委员会 ›</strong><div style="font-size:12px;color:#9499a0;margin-top:4px">参与社区众裁投票</div></a>
+        <a href="/creator" style="padding:14px 16px;border:1px solid #e3e5e7;border-radius:8px;color:#18191c"><strong>UP主创作中心 ›</strong><div style="font-size:12px;color:#9499a0;margin-top:4px">管理投稿与数据</div></a>
+      </div>
     </div>
     {% else %}
     <div class="bacc-section-head"><span></span> 我的信息</div>
