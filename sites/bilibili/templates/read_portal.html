@@ -72,7 +72,7 @@
     <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
     <h2 id="rr-title" style="margin:0 0 8px;font-size:21px"></h2>
     <div id="rr-meta" style="font-size:12.5px;color:#9499a0;margin-bottom:14px"></div>
-    <img id="rr-img" src="" alt="" style="width:100%;max-height:280px;object-fit:cover;border-radius:8px;margin-bottom:14px">
+    <img id="rr-img" src="{{ articles[0].cover if articles else '/static/portals/cheese_hero.jpg' }}" alt="专栏配图" style="width:100%;max-height:280px;object-fit:cover;border-radius:8px;margin-bottom:14px">
     <div id="rr-body" style="font-size:14.5px;line-height:1.85;color:#18191c;white-space:pre-line"></div>
   </div>
 </div>
