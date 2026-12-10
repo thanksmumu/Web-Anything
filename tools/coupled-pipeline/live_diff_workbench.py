@@ -242,6 +242,14 @@ def map_real_url_to_local_path(
     if host in ("www.ctrip.com", "ctrip.com") and low_path in ("/", "/index.html"):
         return "/", "exact_home"
     if host == "hotels.ctrip.com":
+        if low_path.startswith("/international/country"):
+            cid = re.sub(r"\D+", "", low_path.split("/international/country", 1)[1]) or "4"
+            return f"/hotels/international/country/{cid}", "exact_intl_country"
+        if low_path.startswith("/international/landmarks"):
+            return "/hotels/international/landmarks", "exact_intl_landmarks"
+        m_intl_city = re.match(r"^/international/([a-z0-9_-]+)$", low_path)
+        if m_intl_city and m_intl_city.group(1) not in ("", "index"):
+            return f"/hotels/international/{m_intl_city.group(1)}", "exact_intl_city"
         if low_path in ("/", "/hotels", "/hotels/homepage") or low_path.startswith("/international"):
             return "/hotels", "channel_home"
         if low_path.startswith("/hotels/list") or low_path.startswith("/hotel/shanghai") or low_path.startswith("/hotel/beijing"):
@@ -293,6 +301,8 @@ def map_real_url_to_local_path(
             return "/vacations/results", "mapped_list"
         return None, "missing_route"
     if host == "cruise.ctrip.com":
+        if "/search" in low_path or low_path.startswith("/company"):
+            return "/cruise/search", "exact_cruise_search"
         return "/cruise", "exact_cruise"
     if host in ("piao.ctrip.com", "huodong.ctrip.com"):
         if low_path in ("/", "/things-to-do/web-home") or low_path.startswith("/things-to-do/list"):
@@ -339,6 +349,9 @@ def map_real_url_to_local_path(
             return "/gifts/xcb", "exact_xcb"
         if "wechat" in low_path:
             return "/gifts/wechat", "exact_wechat"
+        if low_path.startswith("/notice/detail/"):
+            nid = low_path.split("/notice/detail/", 1)[1].strip("/") or "281"
+            return f"/gifts/notice/{nid}", "exact_notice"
         if low_path.startswith("/physical/"):
             cid = low_path.split("/physical/", 1)[1].strip("/") or "471"
             return f"/gifts/physical/{cid}", "exact_physical"

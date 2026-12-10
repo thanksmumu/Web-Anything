@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>携程邮轮航线筛选 - 邮轮预订</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f4f6f9; color: #333; font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; font-size: 13px; }
+    a { color: inherit; text-decoration: none; }
+    .cs-top { background: #fff; border-bottom: 1px solid #eceff5; }
+    .cs-wrap { max-width: 1180px; margin: 0 auto; padding: 0 12px; }
+    .cs-top-in { height: 64px; display: flex; justify-content: space-between; align-items: center; }
+    .cs-logo { display: inline-block; width: 176px; height: 30px; background: url("/assets/official/8e2712826cfdee9cd83a859e.png") no-repeat left center / contain; text-indent: -9999px; }
+    .cs-top-r { display: flex; gap: 18px; align-items: center; font-size: 13px; color: #455873; }
+    .cs-head-band { padding: 14px 0 12px; }
+    .cs-head-row { display: flex; align-items: center; gap: 22px; }
+    .cs-brand { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .cs-brand h1 { margin: 0; font-size: 22px; font-weight: 700; color: #0f294d; line-height: 1.1; }
+    .cs-brand small { display: block; font-size: 11px; color: #8c96a4; font-style: italic; }
+    .cs-search { flex: 1; max-width: 660px; display: flex; height: 42px; border: 2px solid #ff9900; border-radius: 22px; overflow: hidden; background: #fff; }
+    .cs-search select { border: none; border-right: 1px solid #eceff5; padding: 0 16px; font-size: 13px; color: #0f294d; background: #fff; outline: none; }
+    .cs-search input { flex: 1; border: none; outline: none; padding: 0 14px; font-size: 13px; }
+    .cs-search button { background: #ff9900; color: #fff; border: none; padding: 0 36px; font-size: 15px; font-weight: 600; cursor: pointer; }
+    .cs-crumb { font-size: 12px; color: #8c96a4; margin: 8px 0 10px; }
+    .cs-crumb a { color: #0086f6; }
+
+    .cs-filter-box { background: #fff; border-radius: 4px; border: 1px solid #e7ecf3; margin-bottom: 16px; }
+    .cs-fhead { padding: 10px 16px; border-bottom: 1px solid #eef1f6; display: flex; align-items: center; gap: 10px; font-size: 13px; }
+    .cs-active-chip { background: #e8f3ff; color: #0086f6; padding: 3px 10px; border-radius: 3px; font-size: 12px; }
+    .cs-frow { display: grid; grid-template-columns: 104px 1fr 110px; border-bottom: 1px solid #f2f4f8; padding: 9px 16px; align-items: center; font-size: 12px; }
+    .cs-frow:last-child { border-bottom: none; }
+    .cs-flabel { color: #333; font-weight: 600; }
+    .cs-fopts { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+    .cs-opt { padding: 3px 9px; border-radius: 3px; background: #f6f8fb; color: #455873; }
+    .cs-opt:hover, .cs-opt.active { background: #0086f6; color: #fff; }
+    .cs-fmore { text-align: right; color: #8c96a4; }
+
+    .cs-layout { display: grid; grid-template-columns: 1fr 276px; gap: 16px; align-items: start; }
+    .cs-sort-bar { background: #fff; border: 1px solid #e7ecf3; height: 42px; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; margin-bottom: 14px; }
+    .cs-sort-l { display: flex; gap: 20px; }
+    .cs-sort-l a.active { color: #0086f6; font-weight: 600; }
+    .cs-card { background: #fff; border: 1px solid #e7ecf3; border-radius: 4px; padding: 16px; display: grid; grid-template-columns: 200px 1fr 150px; gap: 16px; margin-bottom: 12px; }
+    .cs-card-img { position: relative; height: 146px; border-radius: 4px; overflow: hidden; }
+    .cs-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cs-card-tag { position: absolute; left: 0; top: 0; background: rgba(15,41,77,.82); color: #fff; font-size: 11px; padding: 3px 8px; }
+    .cs-side { background: #fff; border: 1px solid #e7ecf3; border-radius: 4px; padding: 20px 18px; text-align: center; }
+    .cs-side-badge { display: inline-block; background: #d6b170; color: #fff; font-weight: 700; padding: 5px 18px; border-radius: 3px; margin-bottom: 16px; font-size: 14px; }
+    .cs-adv-item { padding: 10px 0; border-bottom: 1px dashed #eef1f6; text-align: left; }
+    .cs-adv-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <header class="cs-top">
+    <div class="cs-wrap cs-top-in">
+      <a href="/" class="cs-logo">携程旅行</a>
+      <div class="cs-top-r">
+        <a href="/my/home">尊敬的黄金贵宾 ▾</a>
+        <a href="/orders">我的订单 ▾</a>
+        <a href="/customer-service">联系客服</a>
+        <a href="/my/messages">通知</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cs-wrap" style="padding-bottom:44px;">
+    <div class="cs-head-band">
+      <div class="cs-head-row">
+        <a href="/cruise" class="cs-brand">
+          <span style="font-size:32px;">🚢</span>
+          <div><h1>邮轮旅行</h1><small>cruise travel</small></div>
+        </a>
+        <form class="cs-search" method="get" action="/cruise/search">
+          <select name="city">
+            <option value="上海" {% if city == '上海' %}selected{% endif %}>⚓ 上海</option>
+            <option value="天津" {% if city == '天津' %}selected{% endif %}>⚓ 天津</option>
+            <option value="广州" {% if city == '广州' %}selected{% endif %}>⚓ 广州</option>
+            <option value="新加坡" {% if city == '新加坡' %}selected{% endif %}>⚓ 新加坡</option>
+          </select>
+          <input type="text" name="q" value="{{ q }}" placeholder="搜索邮轮、航线或目的地">
+          <button type="submit">搜索</button>
+        </form>
+      </div>
+      <div class="cs-crumb"><a href="/cruise">邮轮预订</a> &gt; <span>全部航线</span></div>
+    </div>
+
+    <section class="cs-filter-box" aria-label="邮轮航线筛选">
+      <div class="cs-fhead">
+        <strong>共 782 个产品</strong>
+        <span class="cs-active-chip">出发城市：{{ city or '上海' }} ×</span>
+        {% if q %}<span class="cs-active-chip">关键词：{{ q }} ×</span>{% endif %}
+        <a href="/cruise/search" style="color:#66758c;font-size:12px;">清空</a>
+      </div>
+      {% for lbl, opts in [
+        ('邮轮航线', ['海轮航线','日韩','中国内地','北欧','地中海','北极','南美洲','南极','远洋','西欧','大西洋','北美洲','爱琴海','东南亚']),
+        ('出行时间', ['2026年 12月','2027年 1月','2月','3月','4月','5月','6月','7月','8月','9月','10月']),
+        ('邮轮品牌', ['MSC地中海邮轮 ▾','诺唯真游轮 ▾','世纪游轮 ▾','皇家加勒比国际游轮 ▾','爱达邮轮（上海） ▾','维多利亚系列游轮 ▾']),
+        ('行程天数', ['1~3天','4~6天','7~9天','10~11天','12~16天','17~33天','33天以上']),
+        ('途径国家', ['欧洲 ▾','亚洲 ▾','北美洲 ▾','南美洲 ▾','大洋洲 ▾','非洲 ▾']),
+        ('产品类型', ['邮轮套餐','邮轮船票']),
+        ('邮轮套餐包含', ['含酒店','往返机票','去程火车票','去程机票','返程机票','往返火车票']),
+        ('服务保障', ['中文领队','含签证服务','免签','携程优选','携程自营']),
+        ('邮轮星级', ['5星','4星','3星','2星及以下']),
+        ('首航/装修时间', ['1年内','3年内','5年内'])
+      ] %}
+      <div class="cs-frow">
+        <div class="cs-flabel">{{ lbl }}</div>
+        <div class="cs-fopts">
+          {% for o in opts %}
+          <a href="/cruise/search?city={{ city }}&q={{ o.split()[0] }}" class="cs-opt {% if q == o.split()[0] %}active{% endif %}">{{ o }}</a>
+          {% endfor %}
+        </div>
+        <div class="cs-fmore">多选 +</div>
+      </div>
+      {% endfor %}
+    </section>
+
+    <div class="cs-layout">
+      <div>
+        <div class="cs-sort-bar">
+          <div class="cs-sort-l">
+            <a href="/cruise/search?sort=all" class="active">综合</a>
+            <a href="/cruise/search?sort=sales">销量</a>
+            <a href="/cruise/search?sort=price">价格 ▾</a>
+          </div>
+          <span style="color:#8c96a4;font-size:12px;">&lt; 1/40 &gt;</span>
+        </div>
+
+        {% set c_imgs = ['/assets/vacations/128185c3e550ae98bf22ec7e.jpg','/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg','/assets/vacations/6172c8e8c76e839f8c231992.jpg','/assets/vacations/46aa8c2790aa5801781d7fd5.jpg'] %}
+        {% for p in packages %}
+        <article class="cs-card">
+          <a href="/vacations/detail/{{ p.id }}" class="cs-card-img">
+            <img src="{{ c_imgs[loop.index0 % 4] }}" alt="{{ p.title }}">
+            <span class="cs-card-tag">邮轮船票 · 日韩航线</span>
+          </a>
+          <div>
+            <a href="/vacations/detail/{{ p.id }}" style="font-size:16px;font-weight:700;color:#0f294d;line-height:1.45;display:block;margin-bottom:8px;">
+              <span style="background:#287dfa;color:#fff;font-size:11px;padding:1px 5px;border-radius:2px;margin-right:6px;">4★</span>{{ p.title }}
+            </a>
+            <div style="font-size:12px;color:#66758c;margin-bottom:8px;">{{ city or '上海' }}登船/离船 · 吃住玩乐全含 · 中文领队随行</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:11px;color:#0086f6;background:#eef6ff;padding:2px 7px;border-radius:2px;">携程自营</span>
+              <span style="font-size:11px;color:#0086f6;background:#eef6ff;padding:2px 7px;border-radius:2px;">免签上船</span>
+              <span style="font-size:11px;color:#c46200;background:#fff4e5;padding:2px 7px;border-radius:2px;">{{ p.score }}分 · 已售{{ p.sales }}</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;text-align:right;border-left:1px dashed #e8edf4;padding-left:14px;">
+            <div>
+              <div style="font-size:24px;font-weight:700;color:#ff6600;">¥{{ p.adult_price }}<small style="font-size:12px;font-weight:400;color:#8c96a4;">起/人</small></div>
+              <div style="font-size:11px;color:#8c96a4;">含港务费与船上餐饮</div>
+            </div>
+            <a href="/vacations/detail/{{ p.id }}" style="background:#ff9900;color:#fff;padding:8px 20px;border-radius:4px;font-weight:600;font-size:13px;">查看航次</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <aside class="cs-side">
+        <div class="cs-side-badge">携程邮轮优势</div>
+        <div class="cs-adv-item"><strong style="color:#0f294d;">🎧 专业售前咨询</strong><div style="font-size:12px;color:#8c96a4;margin-top:3px;">1对1 邮轮顾问更懂航线与房型</div></div>
+        <div class="cs-adv-item"><strong style="color:#0f294d;">🌍 全球航线覆盖</strong><div style="font-size:12px;color:#8c96a4;margin-top:3px;">日韩/地中海/北欧/三峡/南北极</div></div>
+        <div class="cs-adv-item"><strong style="color:#0f294d;">🛡 安心出行保障</strong><div style="font-size:12px;color:#8c96a4;margin-top:3px;">拒签退改与港口突发应急支援</div></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

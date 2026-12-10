@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ city_name }}酒店预订 - 携程海外酒店</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f4f6f9; color: #333; font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; font-size: 13px; }
+    a { color: inherit; text-decoration: none; }
+    .hi-topbar { background: #f4f5f7; border-bottom: 1px solid #e7eaef; font-size: 12px; color: #666; }
+    .hi-wrap { max-width: 1180px; margin: 0 auto; padding: 0 12px; }
+    .hi-topbar-in { height: 34px; display: flex; justify-content: space-between; align-items: center; }
+    .hi-topbar-l, .hi-topbar-r { display: flex; gap: 18px; align-items: center; }
+    .hi-brand-bar { background: #fff; }
+    .hi-brand-in { height: 68px; display: flex; justify-content: space-between; align-items: center; }
+    .hi-logo { display: inline-block; width: 176px; height: 32px; background: url("/assets/official/8e2712826cfdee9cd83a859e.png") no-repeat left center / contain; text-indent: -9999px; }
+    .hi-nav-blue { background: #2577e3; color: #fff; }
+    .hi-nav-in { height: 40px; display: flex; align-items: center; gap: 2px; overflow: hidden; }
+    .hi-nav-in a { padding: 0 12px; height: 40px; display: inline-flex; align-items: center; font-size: 14px; color: #fff; white-space: nowrap; }
+    .hi-nav-in a.active, .hi-nav-in a:hover { background: #0a56bb; font-weight: 600; }
+    .hi-subnav { background: #fff; border-bottom: 1px solid #e4e9f0; }
+    .hi-subnav-in { height: 38px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #b5d2f7; border-top: none; padding: 0 16px; border-radius: 0 0 4px 4px; }
+    .hi-sub-links { display: flex; gap: 18px; font-size: 13px; }
+    .hi-sub-links a.active { color: #0086f6; font-weight: 600; }
+
+    .hi-search-band { background: #fff; padding: 14px 0 18px; box-shadow: 0 3px 10px rgba(15,41,77,.05); margin-bottom: 14px; }
+    .hi-search-box { display: grid; grid-template-columns: 240px 260px 180px 1fr 64px; border: 1px solid #dce3ec; border-radius: 4px; overflow: hidden; background: #fff; }
+    .hi-sfield { padding: 8px 14px; border-right: 1px solid #edf0f5; display: flex; flex-direction: column; gap: 2px; }
+    .hi-sfield label { font-size: 11px; color: #8c96a4; }
+    .hi-sfield input { border: none; outline: none; font-size: 14px; font-weight: 600; color: #0f294d; width: 100%; background: transparent; }
+    .hi-sbtn { background: #287dfa; color: #fff; border: none; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .hi-sbtn:hover { background: #1668e3; }
+
+    .hi-crumb { font-size: 13px; color: #555; margin-bottom: 12px; }
+    .hi-crumb a { color: #0086f6; }
+
+    .hi-filter-card { background: #fff; border-radius: 4px; border: 1px solid #e7ecf3; margin-bottom: 14px; overflow: hidden; }
+    .hi-frow { display: grid; grid-template-columns: 96px 1fr; border-bottom: 1px solid #eef1f6; }
+    .hi-frow:last-child { border-bottom: none; }
+    .hi-flabel { background: #f8fafd; color: #455873; font-weight: 600; padding: 14px 16px; }
+    .hi-fbody { padding: 11px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .hi-ftabs { display: flex; gap: 18px; font-size: 13px; color: #455873; }
+    .hi-ftabs a.active { color: #0086f6; font-weight: 600; border-bottom: 2px solid #0086f6; padding-bottom: 4px; }
+    .hi-fchips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hi-chip { padding: 5px 12px; background: #f5f7fa; border-radius: 3px; color: #333; font-size: 12px; }
+    .hi-chip:hover, .hi-chip.active { background: #e8f3ff; color: #0086f6; font-weight: 600; }
+    .hi-adv { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: #333; align-items: center; }
+
+    .hi-sort-bar { background: #fff; border: 1px solid #e7ecf3; border-radius: 4px; display: grid; grid-template-columns: repeat(5, 1fr) 56px; align-items: center; text-align: center; height: 46px; margin-bottom: 12px; }
+    .hi-sort-bar a { color: #333; font-size: 13px; border-right: 1px solid #eef1f6; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .hi-sort-bar a.active { color: #0086f6; font-weight: 600; }
+
+    .hi-count-bar { background: #fff; border: 1px solid #e7ecf3; border-bottom: none; padding: 14px 18px; font-size: 14px; color: #0f294d; font-weight: 600; }
+    .hi-list { background: #fff; border: 1px solid #e7ecf3; border-radius: 0 0 4px 4px; }
+    .hi-card { display: grid; grid-template-columns: 240px 1fr 180px; gap: 18px; padding: 18px; border-bottom: 1px solid #eef1f6; }
+    .hi-card:hover { background: #fafcff; }
+    .hi-card-img { height: 168px; border-radius: 4px; overflow: hidden; background: #eef3f9; }
+    .hi-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hi-card-title { font-size: 17px; font-weight: 700; color: #0f294d; margin: 0 0 6px; display: block; }
+    .hi-card-title:hover { color: #0086f6; }
+    .hi-stars { color: #ff9900; font-size: 13px; margin-left: 6px; }
+    .hi-card-loc { font-size: 12px; color: #66758c; margin-bottom: 10px; }
+    .hi-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hi-tag { font-size: 11px; color: #0086f6; background: #eef6ff; border: 1px solid #d5e9ff; padding: 2px 7px; border-radius: 2px; }
+    .hi-card-r { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; text-align: right; }
+    .hi-score-row { display: flex; align-items: center; gap: 8px; }
+    .hi-score-badge { background: #3b6fd8; color: #fff; font-weight: 700; font-size: 14px; padding: 4px 8px; border-radius: 4px; }
+    .hi-price { color: #0086f6; font-size: 24px; font-weight: 700; }
+    .hi-price small { font-size: 12px; font-weight: 400; color: #8c96a4; }
+    .hi-cta { display: inline-block; margin-top: 8px; background: #287dfa; color: #fff; padding: 8px 20px; border-radius: 4px; font-size: 13px; font-weight: 600; }
+    .hi-cta:hover { background: #1668e3; }
+  </style>
+</head>
+<body>
+  <div class="hi-topbar">
+    <div class="hi-wrap hi-topbar-in">
+      <div class="hi-topbar-l">
+        <span>让旅行更幸福</span><span>🌐 Language ▾</span><span>网站无障碍</span>
+      </div>
+      <div class="hi-topbar-r">
+        <a href="/my/home">尊敬的黄金贵宾 ▾</a>
+        <a href="/my/messages">消息</a>
+        <a href="/my/home">我的携程 ▾</a>
+        <a href="/orders">我的订单 ▾</a>
+        <a href="/customer-service">客服中心</a>
+      </div>
+    </div>
+  </div>
+  <div class="hi-brand-bar">
+    <div class="hi-wrap hi-brand-in">
+      <a href="/" class="hi-logo">携程旅行</a>
+      <div style="text-align:right;font-size:12px;color:#666;line-height:1.5;">
+        <div>境内：95010</div>
+        <div>（或）400-830-6666</div>
+      </div>
+    </div>
+  </div>
+  <nav class="hi-nav-blue" aria-label="主导航">
+    <div class="hi-wrap hi-nav-in">
+      <a href="/">首页</a>
+      <a href="/hotels" class="active">酒店 ▾</a>
+      <a href="/vacations">旅游 ▾</a>
+      <a href="/vacations/grouptravel">跟团游</a>
+      <a href="/vacations/freetravel">自由行</a>
+      <a href="/flights">机票 ▾</a>
+      <a href="/trains">火车 ▾</a>
+      <a href="/buses">汽车·船 ▾</a>
+      <a href="/cars/rental">用车 ▾</a>
+      <a href="/attractions">门票 ▾</a>
+      <a href="/guides/community">攻略</a>
+      <a href="/global-shop">全球购 ▾</a>
+      <a href="/gifts">礼品卡 ▾</a>
+      <a href="/corporate">商旅 ▾</a>
+      <a href="/cruise">邮轮</a>
+      <a href="/guides/shanghai">目的地</a>
+      <a href="/finance">金融</a>
+      <a href="/help">更多 ▾</a>
+    </div>
+  </nav>
+  <div class="hi-subnav">
+    <div class="hi-wrap">
+      <div class="hi-subnav-in">
+        <div class="hi-sub-links">
+          <a href="/hotels">国内酒店</a>
+          <span style="color:#dce3ec;">|</span>
+          <a href="/hotels/international/{{ city_slug }}" class="active">海外酒店</a>
+        </div>
+        <a href="/orders?type=hotel" style="color:#0086f6;font-size:12px;">酒店订单 &gt;</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hi-search-band">
+    <div class="hi-wrap">
+      <form class="hi-search-box" method="get" action="/hotels/international/{{ city_slug }}">
+        <div class="hi-sfield">
+          <label>目的地/酒店名称</label>
+          <input type="text" name="q" value="{{ q or city_name }}">
+        </div>
+        <div class="hi-sfield">
+          <label>入住时间 — 退房时间 (1晚)</label>
+          <input type="text" value="12月10日(周四)  —  12月11日(周五)" readonly>
+        </div>
+        <div class="hi-sfield">
+          <label>房间及住客</label>
+          <input type="text" value="1间, 1位" readonly>
+        </div>
+        <div class="hi-sfield" style="border-right:none;">
+          <label>关键词（选填）</label>
+          <input type="text" name="kw" value="{{ kw }}" placeholder="机场、火车站、酒店名称或区域">
+        </div>
+        <button type="submit" class="hi-sbtn" aria-label="搜索">🔍</button>
+      </form>
+    </div>
+  </section>
+
+  <main class="hi-wrap" style="padding-bottom:44px;">
+    <div class="hi-crumb">
+      <a href="/">携程</a> &gt; <a href="/hotels">酒店</a> &gt; <span>{{ city_name }}酒店</span>
+    </div>
+
+    <section class="hi-filter-card" aria-label="海外酒店筛选">
+      <div class="hi-frow">
+        <div class="hi-flabel">位置区域</div>
+        <div class="hi-fbody">
+          <div class="hi-ftabs">
+            <a href="/hotels/international/{{ city_slug }}" class="active">机场车站</a>
+            <a href="/hotels/international/{{ city_slug }}?area=center">行政区</a>
+            <a href="/hotels/international/{{ city_slug }}?area=sight">景点</a>
+          </div>
+          <div class="hi-fchips">
+            <a href="/hotels/international/{{ city_slug }}" class="hi-chip active">{{ airport_name }}</a>
+            {% for d in landmarks %}
+            <a href="/hotels/international/{{ city_slug }}?kw={{ d }}" class="hi-chip">{{ d }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="hi-frow">
+        <div class="hi-flabel">星级价格</div>
+        <div class="hi-fbody">
+          <div class="hi-fchips">
+            {% for st_lbl in ['五星(钻)级','四星(钻)级','三星(钻)级','二星(钻)级及以下'] %}
+            <a href="/hotels/international/{{ city_slug }}?star={{ st_lbl }}" class="hi-chip {% if star == st_lbl %}active{% endif %}">{{ st_lbl }}</a>
+            {% endfor %}
+            <span style="width:12px;"></span>
+            {% for pr in ['¥350以下','¥350-700','¥700-950','¥950-1300','¥1300-2300','¥2300-3400','¥3400-5000','¥5000以上'] %}
+            <a href="/hotels/international/{{ city_slug }}?price={{ pr }}" class="hi-chip {% if price == pr %}active{% endif %}">{{ pr }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div class="hi-frow">
+        <div class="hi-flabel">高级筛选</div>
+        <div class="hi-fbody">
+          <div class="hi-adv">
+            {% for adv in ['评分 ▾','点评数 ▾','早餐 ▾','支付方式 ▾','房型 ▾','酒店设施 ▾','优惠促销 ▾','住宿类型 ▾','特色主题 ▾','品牌 ▾','携程服务 ▾'] %}
+            <a href="/hotels/international/{{ city_slug }}?kw={{ adv.split()[0] }}">{{ adv }}</a>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="hi-sort-bar" role="tablist">
+      <a href="/hotels/international/{{ city_slug }}?sort=pop" class="{% if sort == 'pop' %}active{% endif %}">欢迎度排序</a>
+      <a href="/hotels/international/{{ city_slug }}?sort=score" class="{% if sort == 'score' %}active{% endif %}">好评优先</a>
+      <a href="/hotels/international/{{ city_slug }}?sort=price" class="{% if sort == 'price' %}active{% endif %}">低价优先</a>
+      <a href="/hotels/international/{{ city_slug }}?sort=dist" class="{% if sort == 'dist' %}active{% endif %}">直线距离 近→远</a>
+      <a href="/hotels/international/{{ city_slug }}?sort=star" class="{% if sort == 'star' %}active{% endif %}">高星优先</a>
+      <span style="color:#8c96a4;">☰</span>
+    </div>
+
+    <div class="hi-count-bar">携程为您找到 {{ hotel_total }} 家{{ city_name }}酒店</div>
+    <div class="hi-list">
+      {% for h in hotels %}
+      <article class="hi-card">
+        <a href="/hotels/{{ h.id }}" class="hi-card-img">
+          <img src="{{ h.image }}" alt="{{ h.name }}">
+        </a>
+        <div>
+          <a href="/hotels/{{ h.id }}" class="hi-card-title">{{ h.intl_name }}<span class="hi-stars">●●●●</span></a>
+          <div class="hi-card-loc">{{ city_name }} · {{ h.area }} · 距{{ airport_name }}约 25 分钟车程</div>
+          <div class="hi-card-tags">
+            <span class="hi-tag">免费取消</span>
+            <span class="hi-tag">含双早</span>
+            <span class="hi-tag">中文服务</span>
+            <span class="hi-tag">即时确认</span>
+          </div>
+        </div>
+        <div class="hi-card-r">
+          <div class="hi-score-row">
+            <div>
+              <div style="font-size:13px;font-weight:600;color:#287dfa;">很好</div>
+              <div style="font-size:11px;color:#8c96a4;">{{ h.reviews }}条点评</div>
+            </div>
+            <span class="hi-score-badge">{{ h.score }}</span>
+          </div>
+          <div>
+            <div class="hi-price">¥{{ h.price }}<small>起</small></div>
+            <a href="/hotels/{{ h.id }}" class="hi-cta">查看详情</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>

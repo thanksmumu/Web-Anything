@@ -1247,6 +1247,173 @@ def install(app, connect):
             session_state=get_session_state(connect),
         )
 
+    @app.get("/cruise/search")
+    def v4_cruise_search():
+        city = (request.args.get("city") or "上海").strip()
+        q = (request.args.get("q") or "").strip()
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM vacation_packages ORDER BY CASE WHEN title LIKE '%邮轮%' THEN 0 ELSE 1 END, is_featured DESC, sales DESC").fetchall()]
+        finally:
+            conn.close()
+        if q:
+            filtered = [r for r in rows if q.lower() in f"{r.get('title','')} {r.get('destination','')} {r.get('category','')}".lower()]
+            if filtered:
+                rows = filtered
+        return render_template("cruise_search.html", packages=rows[:10], city=city, q=q)
+
+    @app.get("/hotels/international/country/<country_id>")
+    @app.get("/hotels/international/landmarks")
+    def v4_hotels_intl_country(country_id: str = "4"):
+        is_jp = country_id == "42"
+        is_lm = request.path.endswith("/landmarks")
+        if is_lm:
+            country_name = "全球热门地标"
+            country_desc = "覆盖东京银座、巴黎埃菲尔铁塔、新加坡滨海湾、迪拜哈利法塔、曼谷大皇宫、巴厘岛乌布等全球热门地标周边精选酒店，支持免费取消与中文客服保障。"
+            hero_img = "/assets/vacations/6172c8e8c76e839f8c231992.jpg"
+            cities = [
+                {"name": "新加坡", "slug": "singapore73", "count": 1420, "img": "/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg"},
+                {"name": "巴黎", "slug": "paris192", "count": 4890, "img": "/assets/vacations/c9a018caf59ab360f81b6a70.jpg"},
+                {"name": "迪拜", "slug": "dubai220", "count": 2150, "img": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
+                {"name": "首尔", "slug": "seoul274", "count": 3620, "img": "/assets/guides/6f758da52be4a76a858dd781.jpg"},
+                {"name": "巴厘岛", "slug": "bali723", "count": 13209, "img": "/assets/vacations/128185c3e550ae98bf22ec7e.jpg"},
+            ]
+        elif is_jp:
+            country_name = "日本"
+            country_desc = "日本汇集东京都市潮流、京都千年古韵、大阪美食购物与北海道温泉雪景，携程海外酒店提供即时确认、中文入住指引与会员专属优惠。"
+            hero_img = "/assets/vacations/46aa8c2790aa5801781d7fd5.jpg"
+            cities = [
+                {"name": "东京", "slug": "tokyo228", "count": 7820, "img": "/assets/vacations/46aa8c2790aa5801781d7fd5.jpg"},
+                {"name": "大阪", "slug": "osaka219", "count": 5640, "img": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
+                {"name": "京都", "slug": "kyoto734", "count": 3180, "img": "/assets/guides/7423a63a4da727a711001f11.jpg"},
+                {"name": "札幌", "slug": "sapporo641", "count": 1820, "img": "/assets/vacations/a93890ddd46416f85271621c.jpg"},
+                {"name": "冲绳", "slug": "okinawa207", "count": 2190, "img": "/assets/vacations/128185c3e550ae98bf22ec7e.jpg"},
+                {"name": "福冈", "slug": "fukuoka248", "count": 1460, "img": "/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg"},
+                {"name": "名古屋", "slug": "nagoya360", "count": 1240, "img": "/assets/vacations/c9a018caf59ab360f81b6a70.jpg"},
+                {"name": "横滨", "slug": "yokohama252", "count": 980, "img": "/assets/guides/6f758da52be4a76a858dd781.jpg"},
+                {"name": "神户", "slug": "kobe658", "count": 760, "img": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
+            ]
+        else:
+            country_name = "泰国"
+            country_desc = "泰国拥有曼谷大皇宫、普吉岛碧海蓝天、清迈宁曼路文艺慢生活与苏梅岛奢华度假村，携程海外酒店直连全球优质房源，享安心入住保障。"
+            hero_img = "/assets/vacations/c9a018caf59ab360f81b6a70.jpg"
+            cities = [
+                {"name": "普吉岛", "slug": "phuket725", "count": 9863, "img": "/assets/vacations/128185c3e550ae98bf22ec7e.jpg"},
+                {"name": "曼谷", "slug": "bangkok359", "count": 6032, "img": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
+                {"name": "芭堤雅", "slug": "pattaya622", "count": 5120, "img": "/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg"},
+                {"name": "清迈", "slug": "chiangmai623", "count": 3129, "img": "/assets/vacations/46aa8c2790aa5801781d7fd5.jpg"},
+                {"name": "苏梅岛", "slug": "kohsamui1210", "count": 2686, "img": "/assets/vacations/a93890ddd46416f85271621c.jpg"},
+                {"name": "华欣", "slug": "huahin1185", "count": 1848, "img": "/assets/vacations/128185c3e550ae98bf22ec7e.jpg"},
+                {"name": "甲米镇", "slug": "krabi1204", "count": 1214, "img": "/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg"},
+                {"name": "帕岸岛", "slug": "phangan1205", "count": 898, "img": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
+                {"name": "巴冲", "slug": "pakchong1206", "count": 890, "img": "/assets/guides/7423a63a4da727a711001f11.jpg"},
+            ]
+        return render_template(
+            "hotels_intl_country.html",
+            page_title=f"{country_name}酒店预订 - 携程海外酒店",
+            session_state=get_session_state(connect),
+            country_name=country_name,
+            country_desc=country_desc,
+            hero_img=hero_img,
+            cities=cities,
+        )
+
+    @app.get("/hotels/international/<city_slug>")
+    def v4_hotels_intl_city(city_slug: str):
+        city_catalog = {
+            "bali723": ("巴厘岛", "伍拉·赖国际机场", 13209, ["库塔海滩", "水明漾", "乌布中心", "努沙杜瓦"]),
+            "dubai220": ("迪拜", "迪拜国际机场", 4180, ["哈利法塔商圈", "朱美拉棕榈岛", "迪拜码头"]),
+            "lasvegas26282": ("拉斯维加斯", "哈里·里德国际机场", 1640, ["拉斯维加斯大道", "市中心老城"]),
+            "phuket725": ("普吉岛", "普吉国际机场", 9863, ["芭东海滩", "卡伦海滩", "卡塔海滩", "普吉镇"]),
+            "singapore73": ("新加坡", "樟宜国际机场", 1420, ["滨海湾", "乌节路", "圣淘沙岛", "克拉码头"]),
+            "paris192": ("巴黎", "戴高乐国际机场", 4890, ["埃菲尔铁塔", "香榭丽舍大街", "卢浮宫", "歌剧院"]),
+            "kualalumpur315": ("吉隆坡", "吉隆坡国际机场", 5210, ["双子塔商圈", "武吉免登", "茨厂街"]),
+            "seoul274": ("首尔", "仁川国际机场", 3620, ["明洞商圈", "弘大", "江南区", "东大门"]),
+            "chiangmai623": ("清迈", "清迈国际机场", 3129, ["宁曼路", "塔佩门古城", "长康路夜市"]),
+            "boracay1391": ("长滩岛", "卡蒂克兰机场", 890, ["白沙滩S1", "白沙滩S2", "D'Mall商圈"]),
+        }
+        cname, airport, total, landmarks = city_catalog.get(
+            city_slug.lower(), ("海外热门城市", "国际机场", 3200, ["市中心商圈", "热门海滩", "地标景区"])
+        )
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM hotels ORDER BY score DESC, id ASC LIMIT 8").fetchall()]
+        finally:
+            conn.close()
+        intl_hotels = []
+        en_prefixes = [
+            f"Grand {city_slug.rstrip('0123456789').upper()} Resort & Spa",
+            f"The Ritz-Carlton {city_slug.rstrip('0123456789').title()} Bay",
+            f"InterContinental {city_slug.rstrip('0123456789').title()} Center",
+            f"Pullman {city_slug.rstrip('0123456789').title()} Beach Hotel",
+            f"Hyatt Regency {city_slug.rstrip('0123456789').title()} Downtown",
+            f"Shangri-La {city_slug.rstrip('0123456789').title()} Suites",
+        ]
+        for idx, r in enumerate(rows[:6]):
+            intl_hotels.append(
+                {
+                    "id": r["id"],
+                    "name": r["name"],
+                    "intl_name": f"{en_prefixes[idx % len(en_prefixes)]} ({cname}精选度假酒店)",
+                    "area": landmarks[idx % len(landmarks)],
+                    "image": r["image"],
+                    "score": r.get("score") or "4.7",
+                    "reviews": 136 + idx * 84,
+                    "price": max(420, int(r.get("price") or 680)),
+                }
+            )
+        return render_template(
+            "hotels_intl_city.html",
+            city_slug=city_slug,
+            city_name=cname,
+            airport_name=airport,
+            hotel_total=total,
+            landmarks=landmarks,
+            hotels=intl_hotels,
+            q=(request.args.get("q") or "").strip(),
+            kw=(request.args.get("kw") or "").strip(),
+            star=(request.args.get("star") or "").strip(),
+            price=(request.args.get("price") or "").strip(),
+            sort=(request.args.get("sort") or "pop").strip(),
+        )
+
+    @app.get("/gifts/notice/<notice_id>")
+    def v4_gifts_notice(notice_id: str):
+        notices = {
+            "281": {
+                "title": "福袋产品政策调整",
+                "date": "2026-04-09",
+                "date_cn": "2026年4月9日",
+                "lead": "基于新的福袋产品政策，我们将对福袋产品后返标准进行优化调整。自2026年4月10日起，新购福袋将执行以下后返规则：",
+                "rules": [
+                    "1、单季福袋任我行，每份5000元返30元，双季福袋任我行，每份5000元返50元；",
+                    "2、单季福袋任我游，每份5000元返80元，双季福袋任我游，每份5000元返120元。",
+                ],
+                "tip": "2026年4月10日前购买的福袋，仍按原有后返标准执行，不受本次调整影响。",
+            },
+            "232": {
+                "title": "携程礼品卡使用规则与安全提示公告",
+                "date": "2026-03-18",
+                "date_cn": "2026年3月18日",
+                "lead": "为保障您的携程礼品卡账户资金安全与顺畅预订体验，现就礼品卡领用及消费抵扣规则说明如下：",
+                "rules": [
+                    "1、任我行礼品卡适用于酒店、机票、旅游度假、火车票及门票等携程全品类预付产品抵扣；",
+                    "2、请勿通过非官方渠道购买或转卖卡密，绑卡后资金实时归属您的携程账户余额。",
+                ],
+                "tip": "如需大额企业采购与正规预付卡增值税发票，请前往「礼品卡 → 企业采购」联系专属顾问。",
+            },
+        }
+        notice = notices.get(notice_id, notices["281"])
+        return render_template(
+            "gift_subchannel.html",
+            sub_mode="notice",
+            page_title=f"{notice['title']} - 携程礼品卡公告",
+            session_state=get_session_state(connect),
+            notice=notice,
+            cards=[],
+            fudai_cards=[],
+        )
+
     @app.get("/servicechat")
     def v4_servicechat():
         conn = connect()

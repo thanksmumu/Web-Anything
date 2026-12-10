@@ -1,0 +1,75 @@
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'hotels' %}
+{% set compact_sidebar = true %}
+{% block extra_head %}
+<style>
+  .hc-wrap { max-width: 1228px; margin: 0 auto; padding: 14px 28px 48px; }
+  .hc-crumb { font-size: 12px; color: #8c96a4; margin-bottom: 12px; }
+  .hc-crumb a { color: #0086f6; }
+  .hc-grid { display: grid; grid-template-columns: 360px 1fr; gap: 28px; align-items: start; }
+  .hc-left-title { font-size: 20px; font-weight: 700; color: #0f294d; margin: 0 0 12px; }
+  .hc-left-title small { font-size: 14px; font-weight: 400; color: #66758c; margin-left: 6px; }
+  .hc-left-desc { font-size: 13px; color: #5b6d82; line-height: 1.75; margin: 0 0 18px; }
+  .hc-banner { height: 292px; border-radius: 6px; overflow: hidden; margin-bottom: 24px; background: #eef3f9; }
+  .hc-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .hc-sec-head h2 { margin: 0; font-size: 18px; font-weight: 700; color: #0f294d; }
+  .hc-sec-head h2 small { font-size: 14px; font-weight: 400; color: #66758c; margin-left: 6px; }
+  .hc-cities { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 28px; }
+  .hc-city-card { display: block; }
+  .hc-city-thumb { position: relative; height: 124px; border-radius: 6px; overflow: hidden; margin-bottom: 6px; background: #eef3f9; }
+  .hc-city-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .hc-city-name { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, transparent, rgba(0,0,0,.68)); color: #fff; font-size: 14px; font-weight: 600; text-align: center; padding: 14px 6px 6px; }
+  .hc-city-count { font-size: 12px; color: #0086f6; text-align: center; }
+  .hc-brands { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+  .hc-brand-pill { padding: 8px 16px; border: 1px solid #e6ebf2; border-radius: 4px; background: #fafcff; font-size: 13px; color: #455873; }
+  .hc-brand-pill:hover { border-color: #0086f6; color: #0086f6; }
+  @media (max-width: 960px) { .hc-grid { grid-template-columns: 1fr; } .hc-cities { grid-template-columns: repeat(2, 1fr); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hc-wrap">
+  <div class="hc-crumb">
+    <a href="/hotels">海外酒店</a> &gt; <span>{{ country_name }}酒店</span>
+  </div>
+  <div class="hc-grid">
+    <div>
+      <h1 class="hc-left-title">{{ country_name }}<small>概述</small></h1>
+      <p class="hc-left-desc">{{ country_desc }}</p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <a href="/hotels/international/{{ cities[0].slug }}" style="padding:10px 14px;background:#eef6ff;color:#0086f6;border-radius:6px;font-weight:600;">🔍 立即搜索{{ country_name }}热门酒店 →</a>
+        <a href="/vacations/visa?q={{ country_name }}" style="padding:10px 14px;background:#f7f9fc;color:#455873;border-radius:6px;">🛂 查看{{ country_name }}旅游签证办理</a>
+      </div>
+    </div>
+    <div>
+      <div class="hc-banner">
+        <img src="{{ hero_img }}" alt="{{ country_name }}精选酒店风光">
+      </div>
+      <div class="hc-sec-head">
+        <h2>{{ country_name }}<small>热门城市</small></h2>
+        <a href="/hotels/international/{{ cities[0].slug }}" style="font-size:13px;color:#0086f6;">更多 &gt;</a>
+      </div>
+      <div class="hc-cities">
+        {% for c in cities %}
+        <a href="/hotels/international/{{ c.slug }}" class="hc-city-card">
+          <div class="hc-city-thumb">
+            <img src="{{ c.img }}" alt="{{ c.name }}">
+            <span class="hc-city-name">{{ c.name }}</span>
+          </div>
+          <div class="hc-city-count">{{ c.count }}家{{ c.name }}酒店</div>
+        </a>
+        {% endfor %}
+      </div>
+      <div class="hc-sec-head">
+        <h2>{{ country_name }}<small>酒店集团</small></h2>
+      </div>
+      <div class="hc-brands">
+        {% for b in ['万豪旅享家','希尔顿集团','洲际酒店集团','雅高心悦界','香格里拉','悦榕庄','凯悦酒店集团','安缦酒店'] %}
+        <a href="/hotels/international/{{ cities[0].slug }}?kw={{ b }}" class="hc-brand-pill">{{ b }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

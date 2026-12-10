@@ -1,86 +1,92 @@
 {% extends "ctrip_pc_shell.html" %}
-{% set active_nav = 'gifts' %}
-{% set active_subnav = 'xcb' if sub_mode == 'xcb' else 'wechat' %}
+{% set active_nav = 'gifts' if sub_mode != 'notice' else '' %}
+{% set active_subnav = sub_mode if sub_mode in ('xcb', 'wechat') else '' %}
 {% block extra_head %}
 <style>
-  .gs-hero {
-    background: {% if sub_mode == 'xcb' %}linear-gradient(125deg, #ff7b1c 0%, #ff9d3b 55%, #ffc15e 100%){% else %}linear-gradient(125deg, #2185ef 0%, #4ba3f8 55%, #79beff 100%){% endif %};
+  {% if sub_mode == 'wechat' %}
+  .gw-hero {
+    background:
+      radial-gradient(circle at 74% 48%, rgba(214, 152, 46, .48) 0%, rgba(72, 42, 12, .25) 38%, rgba(4, 5, 8, .98) 72%),
+      linear-gradient(90deg, #040508 0%, #09080c 52%, #1d140a 100%);
     color: #fff;
-    padding: 46px 36px;
+    min-height: 760px;
+    padding: 90px 80px 64px;
+    display: flex;
+    align-items: center;
   }
-  .gs-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 44px; }
-  .gs-fudai-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 34px; }
-  .gs-fudai-card {
-    background: #fff; border: 1px solid #f4ddc0; border-radius: 12px; padding: 20px 18px;
-    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    box-shadow: 0 4px 16px rgba(217,119,6,.08);
+  .gw-inner { max-width: 1120px; width: 100%; margin: 0 auto; }
+  .gw-qr-box { width: 174px; background: #fff; padding: 8px; border-radius: 4px; margin-bottom: 10px; }
+  .gw-qr-box img { width: 158px; height: 158px; display: block; object-fit: contain; }
+  .gw-kicker { font-size: 20px; color: #e2be79; margin: 18px 0 8px; font-weight: 500; }
+  .gw-h1 { margin: 0 0 14px; font-size: 46px; font-weight: 500; color: #e5c176; letter-spacing: 2px; line-height: 1.25; }
+  .gw-sub { font-size: 18px; color: #c7b494; margin: 0 0 28px; }
+  .gw-thumbs { display: flex; gap: 14px; flex-wrap: wrap; }
+  .gw-thumb { width: 92px; height: 52px; border: 1px solid rgba(226,190,121,.45); border-radius: 3px; background: rgba(255,255,255,.08); color: #e2be79; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; }
+  .gw-thumb:hover, .gw-thumb.active { border-color: #f3d288; background: rgba(226,190,121,.22); color: #fff; }
+  {% elif sub_mode == 'xcb' %}
+  .gx-hero {
+    background:
+      linear-gradient(125deg, rgba(28, 33, 46, .92) 0%, rgba(36, 42, 58, .86) 55%, rgba(24, 29, 42, .94) 100%),
+      url('/assets/vacations/6172c8e8c76e839f8c231992.jpg') center/cover no-repeat;
+    min-height: 760px;
+    padding: 58px 56px 72px;
+    color: #fff;
   }
-  .gs-fudai-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(217,119,6,.16); }
+  .gx-inner { max-width: 1140px; margin: 0 auto; }
+  .gx-title { margin: 0 0 16px; font-size: 52px; font-weight: 700; color: #d8b589; letter-spacing: 4px; }
+  .gx-pill { display: inline-block; background: #ff5d00; color: #fff; font-size: 16px; font-weight: 600; padding: 5px 18px; border-radius: 4px; margin-bottom: 42px; }
+  .gx-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 36px; }
+  .gx-card { background: #fff; border-radius: 10px; padding: 26px 26px 22px; color: #222; position: relative; overflow: hidden; box-shadow: 0 14px 36px rgba(0,0,0,.28); display: flex; flex-direction: column; justify-content: space-between; min-height: 220px; }
+  .gx-card:hover { transform: translateY(-3px); }
+  .gx-badge { position: absolute; right: 0; top: 0; padding: 8px 22px; font-size: 20px; font-weight: 800; font-style: italic; border-radius: 0 0 0 16px; }
+  .gx-badge.rwx { background: #d6f5ec; color: #0b9d72; }
+  .gx-badge.rwy { background: #dceeff; color: #1976d2; }
+  .gx-card-name { font-size: 20px; color: #333; margin-bottom: 18px; }
+  .gx-card-val { font-size: 24px; color: #222; margin-bottom: 24px; }
+  .gx-card-val strong { font-size: 46px; color: #ff5d00; margin-left: 6px; font-weight: 800; }
+  .gx-card-note { border-top: 1px solid #f0f2f6; padding-top: 12px; font-size: 12px; color: #66758c; }
+  .gx-card-note em { font-style: normal; color: #ff6600; font-weight: 600; }
+  {% else %}
+  .gn-wrap { max-width: 960px; margin: 0 auto; padding: 38px 32px 84px; background: #fff; min-height: 620px; }
+  .gn-title { text-align: center; font-size: 22px; font-weight: 700; color: #1b468f; margin: 0 0 10px; }
+  .gn-date { text-align: center; font-size: 13px; color: #66758c; margin: 0 0 36px; }
+  .gn-body { max-width: 680px; margin: 0 auto; font-size: 14px; color: #333; line-height: 2.1; }
+  .gn-sign { max-width: 680px; margin: 64px auto 0; text-align: right; font-size: 14px; color: #333; line-height: 1.9; }
+  {% endif %}
+  .gs-wrap { max-width: 1180px; margin: 0 auto; padding: 28px 24px 44px; }
+  .gs-fudai-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 30px; }
   .gs-sec-h2 { font-size: 20px; font-weight: 700; color: #0f294d; margin: 0 0 16px; }
-  .gs-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
-  .gs-step { background: #f8fafd; border: 1px solid #e6ebf2; border-radius: 8px; padding: 16px; }
-  .gs-faq { border: 1px solid #e6ebf2; border-radius: 8px; padding: 18px 22px; background: #fff; margin-bottom: 24px; }
-  .gs-faq dt { font-weight: 600; color: #0f294d; margin-top: 12px; font-size: 14px; }
-  .gs-faq dd { margin: 4px 0 0; color: #5b6d82; font-size: 13px; line-height: 1.6; }
-  @media (max-width: 960px) { .gs-fudai-grid, .gs-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 960px) { .gx-cards, .gs-fudai-grid { grid-template-columns: 1fr; } }
 </style>
 {% endblock %}
 
 {% block content %}
-<section class="gs-hero">
-  <div style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
-    <div>
-      <div style="font-size:14px;opacity:.92;margin-bottom:6px;">{% if sub_mode == 'xcb' %}携程礼品卡 · 特惠福袋专场{% else %}携程礼品卡 · 心意送礼{% endif %}</div>
-      <h1 style="margin:0 0 10px;font-size:34px;font-weight:800;">{% if sub_mode == 'xcb' %}储值福袋卡 · 买5000最高送120{% else %}心意送礼 · 送礼更有新意{% endif %}</h1>
-      <p style="margin:0;font-size:14px;opacity:.94;">{% if sub_mode == 'xcb' %}覆盖酒店、机票、旅游、火车票全品类消费抵扣，购卡即赠旅行金，支持开具正规增值税发票。{% else %}支持自定义祝福语与封面主题，电子卡微信一键转赠，实体鎏金礼盒顺丰直达。{% endif %}</p>
+{% if sub_mode == 'wechat' %}
+<section class="gw-hero">
+  <div class="gw-inner">
+    <div class="gw-qr-box">
+      <img src="/assets/official/ea4a36b97e3cc0de3d057abb.jpg" alt="携程App扫码体验心意送礼">
     </div>
-    <a href="/gifts/virtual/{{ cards[0].id if cards else '471' }}" style="padding:11px 28px;background:#fff;color:{% if sub_mode == 'xcb' %}#ff6a00{% else %}#0086f6{% endif %};border-radius:24px;font-weight:700;font-size:15px;">立即选购 ›</a>
+    <div style="font-size:12px;color:#c7b494;margin-bottom:18px;">推荐使用携程app扫一扫体验完整功能</div>
+    <div class="gw-kicker">携程礼品卡</div>
+    <h1 class="gw-h1">心意送礼 让送礼更有新意</h1>
+    <p class="gw-sub">邮件/短信/微信/QQ/电话/实体卡 心意一键触达</p>
+    <div class="gw-thumbs">
+      <a href="/gifts/virtual/{{ cards[0].id if cards else '471' }}" class="gw-thumb active">送礼</a>
+      <a href="/gifts/enterprise" class="gw-thumb">商务答谢</a>
+      <a href="/gifts?category={{ '电子卡' | urlencode }}" class="gw-thumb">节日祝贺</a>
+      <a href="/gifts/xcb" class="gw-thumb">特惠福袋</a>
+    </div>
   </div>
 </section>
-
 <div class="gs-wrap">
-  {% if sub_mode == 'xcb' %}
-  <h2 class="gs-sec-h2">特惠福袋套餐</h2>
-  <div class="gs-fudai-grid">
-    {% set presets = [('买5000', '送120', '任我行电子卡 · 3年有效'), ('买3000', '送80', '任我行电子卡 · 3年有效'), ('买2000', '送50', '任我行电子卡 · 3年有效'), ('买1000', '送30', '任我行电子卡 · 3年有效')] %}
-    {% for buy_t, bonus_t, desc in presets %}
-    {% set target_fc = fudai_cards[loop.index0] if loop.index0 < fudai_cards|length else (cards[0] if cards else {'id': '471'}) %}
-    <a href="/gifts/virtual/{{ target_fc.id }}" class="gs-fudai-card">
-      <div>
-        <div style="font-size:24px;font-weight:800;color:#222;">{{ buy_t }} <span style="color:#ff4d1a;">{{ bonus_t }}</span></div>
-        <div style="font-size:12px;color:#7a6a58;margin-top:6px;">{{ desc }}</div>
-      </div>
-      <div style="padding:8px 0;text-align:center;background:#ff6600;color:#fff;border-radius:6px;font-weight:600;font-size:13px;">立即抢购</div>
-    </a>
-    {% endfor %}
-  </div>
-
-  <h2 class="gs-sec-h2">购买流程 procedure</h2>
-  <div class="gs-steps">
-    <div class="gs-step"><strong>1. 选择福袋档位</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">按出行预算选择 1000–5000 元福袋面额</p></div>
-    <div class="gs-step"><strong>2. 在线支付下单</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">支持微信、支付宝、银联及企业对公支付</p></div>
-    <div class="gs-step"><strong>3. 秒发卡密入账</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">本金与赠金自动绑定至携程礼品卡账户</p></div>
-    <div class="gs-step"><strong>4. 全品类消费抵扣</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">用途广泛、安全便捷、支持开票保障</p></div>
-  </div>
-
-  <div class="gs-faq">
-    <h2 class="gs-sec-h2" style="margin-bottom:8px;">常见问题 question</h2>
-    <dl style="margin:0;">
-      <dt>Q：福袋礼品卡有效期多久？</dt>
-      <dd>A：任我行本金部分自购卡之日起 3 年有效，可多次消费抵扣直至余额用完。</dd>
-      <dt>Q：支持开具增值税发票吗？</dt>
-      <dd>A：支持，购卡完成后可在「我的订单 → 发票抬头」一键申请预付卡增值税电子普通发票。</dd>
-    </dl>
-  </div>
-  {% else %}
   <h2 class="gs-sec-h2">精选心意卡面</h2>
   <div class="gs-fudai-grid">
-    {% for card in cards[:8] %}
+    {% for card in cards[:4] %}
     <a href="/gifts/virtual/{{ card.id }}" style="border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
       <img src="{{ card.thumb_image }}" alt="{{ card.title }}" style="width:100%;height:142px;object-fit:cover;display:block;">
       <div style="padding:12px;">
         <div style="font-size:14px;font-weight:600;color:#222;margin-bottom:4px;">{{ card.title }}</div>
-        <div style="font-size:12px;color:#8c96a4;margin-bottom:8px;">{{ card.subtitle }}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <strong style="color:#ff5a00;font-size:16px;">¥{{ card.default_amount }}起</strong>
           <span style="font-size:12px;color:#0086f6;">定制祝福 ›</span>
@@ -89,6 +95,60 @@
     </a>
     {% endfor %}
   </div>
-  {% endif %}
 </div>
+
+{% elif sub_mode == 'xcb' %}
+<section class="gx-hero">
+  <div class="gx-inner">
+    <h1 class="gx-title">预购有礼 买卡送卡</h1>
+    <div class="gx-pill">礼品卡福袋</div>
+    <div class="gx-cards">
+      {% set presets = [
+        ('双季福袋', '任我行', 'rwx', '买5000送', '80', '180天后发货时加送', '¥80任我行礼品卡'),
+        ('单季福袋', '任我游', 'rwy', '买5000送', '50', '90天后发货时加送', '¥50任我游礼品卡'),
+        ('单季福袋', '任我行', 'rwx', '买5000送', '30', '90天后发货时加送', '¥30任我行礼品卡')
+      ] %}
+      {% for name, badge, cls, pref, bonus, n1, n2 in presets %}
+      {% set target_fc = fudai_cards[loop.index0] if loop.index0 < fudai_cards|length else (cards[0] if cards else {'id': '471'}) %}
+      <a href="/gifts/virtual/{{ target_fc.id }}" class="gx-card">
+        <span class="gx-badge {{ cls }}">{{ badge }}</span>
+        <div>
+          <div class="gx-card-name">{{ name }}</div>
+          <div class="gx-card-val">{{ pref }}<strong>{{ bonus }}</strong></div>
+        </div>
+        <div class="gx-card-note"><em>{{ n1[:4] }}</em>{{ n1[4:] }}<em>{{ n2 }}</em></div>
+      </a>
+      {% endfor %}
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13px;">
+      <a href="/gifts" style="padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;">精选主题</a>
+      <a href="/gifts/xcb" style="padding:8px 18px;border-radius:18px;background:#ff8c00;color:#fff;font-weight:600;">特惠福袋</a>
+      <a href="/gifts/enterprise" style="padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;">企业采购</a>
+      <a href="/gifts/wechat" style="padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;">微信送礼</a>
+      <a href="/help" style="padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;">常见问题</a>
+      <a href="/customer-service" style="padding:8px 18px;border-radius:18px;background:rgba(255,255,255,.14);color:#fff;">在线客服</a>
+    </div>
+  </div>
+</section>
+
+{% else %}
+<article class="gn-wrap">
+  <h1 class="gn-title">{{ notice.title }}</h1>
+  <div class="gn-date">{{ notice.date }}</div>
+  <div class="gn-body">
+    <p>尊敬的用户：</p>
+    <p style="text-indent:2em;">感谢您一直以来对携程礼品卡的支持！</p>
+    <p style="text-indent:2em;">{{ notice.lead }}</p>
+    {% for line in notice.rules %}
+    <p style="text-indent:2em;">{{ line }}</p>
+    {% endfor %}
+    <p style="text-indent:2em;">温馨提示：{{ notice.tip }}</p>
+    <p style="text-indent:2em;">如有疑问，请拨打客服热线 95010。</p>
+  </div>
+  <div class="gn-sign">
+    <div>携程旅行网</div>
+    <div>{{ notice.date_cn }}</div>
+  </div>
+</article>
+{% endif %}
 {% endblock %}

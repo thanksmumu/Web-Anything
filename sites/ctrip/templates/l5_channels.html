@@ -181,8 +181,9 @@
   <div style="border-top:1px solid #eef1f6;padding-top:18px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
     <strong style="color:#0f294d;font-size:16px;">邮轮攻略</strong>
     {% for gt in ['新手入门','邮轮介绍','预订锦囊','出行准备','邮轮专栏'] %}
-    <a href="/you/travels?q={{ gt }}" style="padding:5px 14px;border-radius:14px;background:#f4f7fb;color:#455873;font-size:13px;">{{ gt }}</a>
+    <a href="/cruise/search?q={{ gt }}" role="tab" style="padding:5px 14px;border-radius:14px;background:#f4f7fb;color:#455873;font-size:13px;">{{ gt }}</a>
     {% endfor %}
+    <a href="/cruise/search" style="margin-left:auto;color:#0086f6;font-size:13px;font-weight:600;">全部782条航线筛选 &gt;</a>
   </div>
 </div>
 
@@ -253,12 +254,13 @@
     </div>
     {% endfor %}
   </div>
-  <div style="display:flex;justify-content:center;gap:22px;padding:12px 0;border-top:1px solid #eef1f6;font-size:14px;color:#455873;">
-    <a href="/vacations/visa?q=日本"><strong>热门签证</strong></a>
-    <a href="/vacations/visa?q=意大利">当月优惠</a>
-    <a href="/vacations/visa?q=新加坡">免签/落地签</a>
-    <a href="/vacations/visa?q=美国">美澳非</a>
-    <a href="/forex">更多工具（外币兑换）</a>
+  <div role="tablist" style="display:flex;justify-content:center;gap:22px;padding:12px 0;border-top:1px solid #eef1f6;font-size:14px;color:#455873;flex-wrap:wrap;">
+    <a href="/vacations/visa?q=日本" role="tab"><strong>热门签证</strong></a>
+    <a href="/vacations/visa?q=意大利" role="tab">当月优惠</a>
+    <a href="/vacations/visa?q=新加坡" role="tab">免签</a>
+    <a href="/vacations/visa?q=泰国" role="tab">落地签</a>
+    <a href="/vacations/visa?q=美国" role="tab">美澳非</a>
+    <a href="/forex" role="tab">更多工具（外币兑换）</a>
   </div>
 </div>
 
