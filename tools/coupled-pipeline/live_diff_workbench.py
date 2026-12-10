@@ -43,6 +43,12 @@ if str(REPO_ROOT / "tools" / "coupled-pipeline") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "tools" / "coupled-pipeline"))
 
 import preflight_visual_diff as pvd  # noqa: E402
+from webanything.browser_worker import canonical_local_route  # noqa: E402
+from webanything.capture_quality import (  # noqa: E402
+    EXCLUDED_FROM_VISUAL_MEAN_STATUSES as EXCLUDED_FROM_MEAN_STATUSES,
+    evaluate_pair_capture_quality,
+    is_known_qr_boundary_url,
+)
 from webanything.web_graph_explorer import is_low_value_seo_url  # noqa: E402
 
 
@@ -52,21 +58,6 @@ DANGEROUS_TEXT_RE = re.compile(
     re.I,
 )
 AUTH_WALL_HOST_RE = re.compile(r"(passport|login|signin|auth)\.", re.I)
-
-# Real Ctrip PC pages that only display a "scan QR code to use mobile App" boundary
-QR_BOUNDARY_TEXT_RE = re.compile(
-    r"(扫码体验|扫一扫|携程\s*APP\s*扫码|扫码下载|扫码购票|扫码预订|微信扫一扫|用携程APP或微信|让旅行更幸福.*扫码)",
-    re.I,
-)
-KNOWN_PC_QR_BOUNDARY_HOSTS = ("piao.ctrip.com", "bus.ctrip.com", "ship.ctrip.com")
-KNOWN_PC_QR_BOUNDARY_PREFIXES = (
-    ("car.ctrip.com", "/zuche/landing"),
-    ("huodong.ctrip.com", "/things-to-do/list"),
-    ("huodong.ctrip.com", "/things-to-do/web-home"),
-)
-EXCLUDED_FROM_MEAN_STATUSES = frozenset(
-    {"upgraded_from_qr", "headless_degraded", "auth_required", "missing_route", "pending"}
-)
 
 # Curated comprehensive Ctrip seed pairs covering L0 channels + deep L1/L2 transactional pages
 CTRIP_SEED_PAIRS: list[dict[str, Any]] = [
@@ -221,13 +212,31 @@ def _channel_for_url(url: str) -> str:
     return "首页/其他"
 
 
-def map_real_url_to_local_path(real_url: str, real_origin: str) -> tuple[str | None, str]:
-    """Map an arbitrary discovered real Ctrip URL to our local replica route, or None if unimplemented."""
+def map_real_url_to_local_path(
+    real_url: str,
+    real_origin: str,
+    *,
+    site_id: str | None = None,
+) -> tuple[str | None, str]:
+    """Map an arbitrary discovered real URL to a local replica route, or None if unimplemented.
+
+    Uses the Ctrip adapter for Ctrip domains and falls back to Web-Anything's generic
+    `canonical_local_route()` mapping for any other website.
+    """
     parsed = urlparse(real_url)
     host = (parsed.hostname or "").lower()
     path = (parsed.path or "/").rstrip("/") or "/"
     low_path = path.lower()
     qs = parse_qs(parsed.query)
+
+    # Generic fallback for non-Ctrip sites
+    is_ctrip = (site_id == "ctrip") or host == "ctrip.com" or host.endswith(".ctrip.com")
+    if not is_ctrip:
+        try:
+            canon = canonical_local_route(real_url, seed_url=real_origin)
+            return canon or "/", ("exact_home" if (canon or "/") == "/" else "generic_canonical")
+        except Exception:
+            return path or "/", "generic_path"
 
     # Exact & channel-aware mappings for Ctrip
     if host in ("www.ctrip.com", "ctrip.com") and low_path in ("/", "/index.html"):
@@ -440,18 +449,8 @@ def _compute_widget_parity(real_t: dict[str, Any], local_t: dict[str, Any]) -> d
     }
 
 
-def _is_known_pc_qr_boundary_url(url: str) -> bool:
-    if not url:
-        return False
-    p = urlparse(url)
-    host = (p.hostname or "").lower()
-    path = (p.path or "/").lower()
-    if host in KNOWN_PC_QR_BOUNDARY_HOSTS:
-        return True
-    for h_pre, p_pre in KNOWN_PC_QR_BOUNDARY_PREFIXES:
-        if host == h_pre and path.startswith(p_pre):
-            return True
-    return False
+def _is_known_pc_qr_boundary_url(url: str, *, site_id: str | None = None) -> bool:
+    return is_known_qr_boundary_url(url, site_id=site_id)
 
 
 def _detect_real_capture_quality(
@@ -459,58 +458,17 @@ def _detect_real_capture_quality(
     real_t: dict[str, Any],
     local_t: dict[str, Any],
     *,
+    site_id: str | None = None,
     allow_headless_degraded: bool = True,
 ) -> tuple[bool, bool, str]:
-    """Detect (is_qr_upgraded, is_headless_degraded, note) for a real-vs-local capture pair."""
-    real_text = (real_t.get("body_text") or "").strip()
-    rc = real_t.get("counts") or {}
-    lc = local_t.get("counts") or {}
-
-    local_interactive = (
-        int(lc.get("buttons") or 0)
-        + int(lc.get("inputs") or 0)
-        + int(lc.get("filters") or 0)
-        + int(lc.get("forms") or 0)
-        + int(lc.get("tabs") or 0)
+    """Detect (is_qr_upgraded, is_headless_degraded, note) via shared `webanything.capture_quality`."""
+    return evaluate_pair_capture_quality(
+        real_url,
+        real_t,
+        local_t,
+        site_id=site_id,
+        allow_headless_degraded=allow_headless_degraded,
     )
-    local_rich = (
-        local_interactive >= 6
-        or (int(local_t.get("scroll_height") or 0) >= 1000 and int(lc.get("headings") or 0) >= 3)
-        or (int(lc.get("visible_links") or 0) >= 12 and int(lc.get("headings") or 0) >= 3)
-    )
-
-    real_headings = int(rc.get("headings") or 0)
-    real_buttons = int(rc.get("buttons") or 0)
-    real_links = int(rc.get("visible_links") or 0)
-    real_forms = int(rc.get("forms") or 0)
-    real_imgs = int(rc.get("visible_imgs") or 0)
-
-    has_qr_copy = bool(QR_BOUNDARY_TEXT_RE.search(real_text))
-    known_qr_url = _is_known_pc_qr_boundary_url(real_url)
-
-    # 1) Real PC page is a QR-only "scan to use App" boundary while our replica is a full bookable page
-    if local_rich and (
-        (known_qr_url and (has_qr_copy or len(real_text) < 900 or real_headings <= 4 or real_imgs <= 4))
-        or (has_qr_copy and real_headings <= 4 and real_forms == 0 and len(real_text) < 1200)
-    ):
-        return (
-            True,
-            False,
-            "真站 PC 端仅提供扫码跳转 App 的边界页，本地已升级为完整可订交易页（不计入 PC SSIM 惩罚，视觉基准请参考手机端 App）",
-        )
-
-    # 2) Real site returned a blank/degraded shell in headless browser
-    if allow_headless_degraded and (
-        len(real_text) < 80
-        or (real_links < 3 and real_buttons < 3 and real_headings < 2)
-    ):
-        return (
-            False,
-            True,
-            "真站在无头浏览器下返回空壳/受限页，已从均值惩罚中剔除；请点击「📸 打开可见窗」正常加载后再点「📸 抓拍可见窗对比」",
-        )
-
-    return False, False, ""
 
 
 def _classify_item(item: dict[str, Any]) -> str:
@@ -601,9 +559,13 @@ class DiffWorkbenchState:
                 continue
             action_count = int(snap.get("action_count") or 0)
             auth_redir = bool(snap.get("auth_redirect_detected"))
-            local_path, _ = map_real_url_to_local_path(src_url, self.real_origin)
+            local_path, _ = map_real_url_to_local_path(src_url, self.real_origin, site_id=self.site_id)
+            if not local_path and snap.get("canonical_local_route"):
+                local_path = str(snap["canonical_local_route"])
             self._cached_evidence_index.append(
                 {
+                    "stem": rjson.stem,
+                    "title": str(snap.get("title") or rjson.stem).strip()[:28],
                     "src_url": src_url,
                     "local_path": local_path,
                     "vis_png": vis_png,
@@ -625,7 +587,7 @@ class DiffWorkbenchState:
     def _reclassify_loaded_item(self, it: dict[str, Any]) -> None:
         real_url = str(it.get("real_url") or "")
         if not it.get("local_path") and real_url:
-            mapped, _ = map_real_url_to_local_path(real_url, self.real_origin)
+            mapped, _ = map_real_url_to_local_path(real_url, self.real_origin, site_id=self.site_id)
             if mapped:
                 it["local_path"] = mapped
 
@@ -636,7 +598,7 @@ class DiffWorkbenchState:
             it["status"] = _classify_item(it)
             return
 
-        if it.get("local_path") and _is_known_pc_qr_boundary_url(real_url):
+        if it.get("local_path") and _is_known_pc_qr_boundary_url(real_url, site_id=self.site_id):
             it["qr_boundary_upgraded"] = True
             it["headless_degraded"] = False
             it["source_mode"] = "pc_qr_boundary"
@@ -693,8 +655,39 @@ class DiffWorkbenchState:
             except Exception:
                 pass
 
-        # Seed curated channel pairs if not already present
-        for seed in CTRIP_SEED_PAIRS:
+        # Seed curated channel pairs for Ctrip, or auto-seed from real_origin + evidence_dir for any other site
+        if self.site_id == "ctrip":
+            seed_pairs = CTRIP_SEED_PAIRS
+        else:
+            seed_pairs = [
+                {
+                    "id": "home",
+                    "label": f"{self.site_id} 首页",
+                    "channel": "首页",
+                    "depth": 0,
+                    "local_path": "/",
+                    "real_url": self.real_origin + "/",
+                }
+            ]
+            seen_seed_urls = {self.real_origin + "/", self.real_origin}
+            for entry in self._cached_evidence_index:
+                su = entry["src_url"]
+                if su in seen_seed_urls:
+                    continue
+                seen_seed_urls.add(su)
+                lp = entry.get("local_path") or "/"
+                seed_pairs.append(
+                    {
+                        "id": entry.get("stem") or _slug_for_url(su),
+                        "label": entry.get("title") or lp,
+                        "channel": (lp.strip("/").split("/")[0] if lp.strip("/") else "首页"),
+                        "depth": 0 if lp == "/" else 1,
+                        "local_path": lp,
+                        "real_url": su,
+                    }
+                )
+
+        for seed in seed_pairs:
             if seed["id"] not in self.items:
                 self.items[seed["id"]] = {
                     **seed,
@@ -751,7 +744,12 @@ class DiffWorkbenchState:
                     ctx_kw["storage_state"] = str(self.storage_state)
                 ctx = b.new_context(**ctx_kw)
                 page = ctx.new_page()
-                page.goto("https://my.ctrip.com/myinfo/home", wait_until="domcontentloaded", timeout=20000)
+                auth_probe_url = (
+                    "https://my.ctrip.com/myinfo/home"
+                    if self.site_id == "ctrip"
+                    else self.real_origin + "/"
+                )
+                page.goto(auth_probe_url, wait_until="domcontentloaded", timeout=20000)
                 page.wait_for_timeout(2000)
                 final_url = page.url
                 ok = not bool(AUTH_WALL_HOST_RE.search(urlparse(final_url).hostname or ""))
@@ -787,7 +785,12 @@ class DiffWorkbenchState:
                         ctx_kw["storage_state"] = str(self.storage_state)
                     ctx = b.new_context(**ctx_kw)
                     page = ctx.new_page()
-                    page.goto("https://passport.ctrip.com/user/login?backurl=https%3A%2F%2Fmy.ctrip.com%2Fmyinfo%2Fhome", wait_until="domcontentloaded", timeout=30000)
+                    login_url = (
+                        "https://passport.ctrip.com/user/login?backurl=https%3A%2F%2Fmy.ctrip.com%2Fmyinfo%2Fhome"
+                        if self.site_id == "ctrip"
+                        else self.real_origin + "/"
+                    )
+                    page.goto(login_url, wait_until="domcontentloaded", timeout=30000)
                     deadline = time.time() + 180
                     logged_in = False
                     # Record initial cookie fingerprint so we can detect fresh login cookies even before redirect completes
@@ -1083,7 +1086,7 @@ class DiffWorkbenchState:
             widget_parity = _compute_widget_parity(real_t, local_t)
 
         qr_upgraded, _, qr_note = _detect_real_capture_quality(
-            final_real_url, real_t, local_t, allow_headless_degraded=False
+            final_real_url, real_t, local_t, site_id=self.site_id, allow_headless_degraded=False
         )
         rec = {
             **base,
@@ -1254,7 +1257,7 @@ class DiffWorkbenchState:
         quality_note = ""
         if not auth_blocked and local_path:
             qr_boundary_upgraded, headless_degraded, quality_note = _detect_real_capture_quality(
-                real_url, real_t, local_t, allow_headless_degraded=True
+                real_url, real_t, local_t, site_id=self.site_id, allow_headless_degraded=True
             )
             if qr_boundary_upgraded:
                 source_mode = "pc_qr_boundary"
@@ -1351,7 +1354,7 @@ class DiffWorkbenchState:
             assert real_url, "real_url is required"
             item_id = _slug_for_url(real_url)
             if local_path is None:
-                local_path, _ = map_real_url_to_local_path(real_url, self.real_origin)
+                local_path, _ = map_real_url_to_local_path(real_url, self.real_origin, site_id=self.site_id)
             label = urlparse(real_url).path or real_url
             channel = _channel_for_url(real_url)
             depth = 1
@@ -1523,7 +1526,7 @@ class DiffWorkbenchState:
                                     continue
                                 if is_low_value_seo_url(u, lbl) or DANGEROUS_TEXT_RE.search(lbl):
                                     continue
-                                lp, _ = map_real_url_to_local_path(u, self.real_origin)
+                                lp, _ = map_real_url_to_local_path(u, self.real_origin, site_id=self.site_id)
                                 before_len = len(pool)
                                 _enqueue(
                                     {
@@ -1571,7 +1574,7 @@ class DiffWorkbenchState:
                             if not include_seeds_only:
                                 for d in discovered:
                                     du = d["url"]
-                                    lp, _ = map_real_url_to_local_path(du, self.real_origin)
+                                    lp, _ = map_real_url_to_local_path(du, self.real_origin, site_id=self.site_id)
                                     _enqueue(
                                         {
                                             "id": _slug_for_url(du),
@@ -2037,7 +2040,7 @@ function renderStage() {
       <div class="pane-bd ${VIEW_MODE === 'live_split' && localFullUrl ? 'iframe-host' : ''}" id="left-pane-bd">${leftBody}</div>
     </div>
     <div class="pane">
-      <div class="pane-hd"><span>🟩 右：真实携程 (${srcLbl})</span><a href="${it.real_url}" target="_blank">${it.real_url}</a></div>
+      <div class="pane-hd"><span>🟩 右：真实站点 (${STATE.summary.site_id || 'target'} · ${srcLbl})</span><a href="${it.real_url}" target="_blank">${it.real_url}</a></div>
       ${rightBanner}
       <div class="pane-bd">${rightBody}</div>
     </div>`;

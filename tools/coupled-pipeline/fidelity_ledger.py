@@ -44,6 +44,7 @@ for _p in (str(_SRC_DIR), str(_PIPELINE_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from webanything.capture_quality import classify_source_snapshot_quality  # noqa: E402
 from webanything.web_graph_explorer import (  # noqa: E402
     is_low_value_seo_url,
     normalize_route_family,
@@ -231,19 +232,22 @@ def build_fidelity_ledger(
     seen_recap_urls: set[str] = set()
     matched_local_routes: set[str] = set()
 
-    def _enqueue_url(url: str, *, kind: str, route_family: str, reason: str) -> None:
+    def _enqueue_url(
+        url: str, *, kind: str, route_family: str, reason: str, requires_headed: bool = False
+    ) -> None:
         u = str(url or "").strip()
         if not u or u in seen_recap_urls or is_low_value_seo_url(u):
             return
         seen_recap_urls.add(u)
-        recapture_requests.append(
-            {
-                "kind": kind,
-                "url": u,
-                "route_family": route_family,
-                "reason": reason,
-            }
-        )
+        item = {
+            "kind": kind,
+            "url": u,
+            "route_family": route_family,
+            "reason": reason,
+        }
+        if requires_headed:
+            item["requires_headed"] = True
+        recapture_requests.append(item)
 
     # 1. Process captured route snapshots
     route_jsons = (
@@ -279,12 +283,13 @@ def build_fidelity_ledger(
         has_dom_html = (routes_dir / f"{stem}.dom.html").is_file()
         has_styles = (routes_dir / f"{stem}.styles.json").is_file()
         auth_wall = bool(snap.get("auth_redirect_detected"))
+        cq = classify_source_snapshot_quality(snap, url=src_url)
         text_len = max(
             len(str(snap.get("visible_text") or "").strip()),
             len(str(snap.get("body_text") or "").strip()),
             len(str(snap.get("text") or "").strip()),
         )
-        is_blank = text_len < 3 and len(title.strip()) < 2 and len(snap.get("actions") or []) == 0
+        is_blank = (not cq["is_qr_boundary"]) and text_len < 3 and len(title.strip()) < 2 and len(snap.get("actions") or []) == 0
 
         local_route, resolution = resolve_candidate_route(
             src_route,
@@ -309,6 +314,8 @@ def build_fidelity_ledger(
             if (vis_entry and isinstance(vis_entry.get("text_f1"), dict) and vis_entry["text_f1"].get("f1") is not None)
             else None
         )
+        is_qr_boundary = bool(cq["is_qr_boundary"] or (vis_entry and vis_entry.get("qr_boundary_upgraded")))
+        is_headless_degraded = bool((cq["is_headless_degraded"] or (vis_entry and vis_entry.get("headless_degraded"))) and not is_qr_boundary and not auth_wall)
         int_issues = list(interaction_issues_by_route.get(local_route) or [])
         ev_gaps = list(evidence_gap_routes.get(src_route) or []) + list(evidence_gap_routes.get(local_route) or [])
         loc_repairs = list(local_repair_routes.get(src_route) or []) + list(local_repair_routes.get(local_route) or [])
@@ -316,7 +323,17 @@ def build_fidelity_ledger(
         reasons: list[str] = []
         status = "verified_1to1"
 
-        if auth_wall or is_blank or not has_vis_png or ev_gaps or (require_full_page_evidence and (not has_full_png or not has_dom_html)):
+        if is_headless_degraded:
+            status = "headless_degraded"
+            reasons.append("headless_degraded_capture")
+            _enqueue_url(
+                src_url,
+                kind="headless_degraded_visible_recapture",
+                route_family=normalize_route_family(src_route),
+                reason=cq["reason"] or "Headless source capture degraded; recapture with `web_prescan.py recapture --headed`",
+                requires_headed=True,
+            )
+        elif auth_wall or is_blank or not has_vis_png or ev_gaps or (require_full_page_evidence and (not has_full_png or not has_dom_html)):
             status = "missing_evidence"
             if auth_wall:
                 reasons.append("auth_wall_capture")
@@ -337,6 +354,9 @@ def build_fidelity_ledger(
         elif int_issues:
             status = "interaction_broken"
             reasons.extend(int_issues)
+        elif is_qr_boundary:
+            status = "upgraded_from_qr"
+            reasons.append("source_pc_qr_boundary_upgraded_to_interactive")
         else:
             vis_bad = False
             if vis_ssim is not None and vis_ssim < ssim_threshold:
@@ -469,6 +489,8 @@ def build_fidelity_ledger(
     # 5. Aggregate counts & Affected-Shard Repair Plan
     counts: dict[str, int] = {
         "verified_1to1": 0,
+        "upgraded_from_qr": 0,
+        "headless_degraded": 0,
         "missing_evidence": 0,
         "missing_impl": 0,
         "visual_mismatch": 0,
@@ -479,13 +501,14 @@ def build_fidelity_ledger(
         counts[st] = counts.get(st, 0) + 1
 
     total_entries = len(route_entries)
-    verified_pct = round(counts["verified_1to1"] * 100.0 / max(1, total_entries), 1)
+    good_entries = counts["verified_1to1"] + counts["upgraded_from_qr"]
+    verified_pct = round(good_entries * 100.0 / max(1, total_entries), 1)
 
     shards_map: dict[str, dict[str, Any]] = {}
     frozen_verified_routes: list[str] = []
     for entry in route_entries:
         fam = entry["family"]
-        if entry["status"] == "verified_1to1":
+        if entry["status"] in ("verified_1to1", "upgraded_from_qr"):
             if entry["local_route"]:
                 frozen_verified_routes.append(entry["local_route"])
             continue
@@ -498,7 +521,7 @@ def build_fidelity_ledger(
                 "routes": [],
             },
         )
-        if entry["status"] == "missing_evidence":
+        if entry["status"] in ("missing_evidence", "headless_degraded"):
             shard["needs_recapture"] = True
         else:
             shard["needs_local_repair"] = True
@@ -527,11 +550,14 @@ def build_fidelity_ledger(
     is_fully_1to1 = (
         total_entries > 0
         and counts["missing_evidence"] == 0
+        and counts["headless_degraded"] == 0
         and counts["missing_impl"] == 0
         and counts["visual_mismatch"] == 0
         and counts["interaction_broken"] == 0
         and len(interaction_issues_by_route) == 0
     )
+
+    visible_recapture_requests = [r for r in recapture_requests if r.get("requires_headed")]
 
     ledger = {
         "schema_version": 1,
@@ -545,6 +571,7 @@ def build_fidelity_ledger(
         "ungrounded_candidate_routes_count": len(ungrounded_candidate_routes),
         "ungrounded_candidate_routes": ungrounded_candidate_routes[:40],
         "recapture_url_count": len(recapture_requests),
+        "visible_recapture_url_count": len(visible_recapture_requests),
         "recapture_action_path_count": len(action_path_requests),
         "affected_shards_count": len(shards_map),
         "entries": route_entries,
@@ -553,6 +580,7 @@ def build_fidelity_ledger(
         "schema_version": 1,
         "generated_at": ledger["generated_at"],
         "requests": recapture_requests,
+        "visible_recapture_requests": visible_recapture_requests,
         "action_paths": action_path_requests,
     }
     affected_shards = {

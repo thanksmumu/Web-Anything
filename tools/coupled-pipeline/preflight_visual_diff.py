@@ -37,6 +37,16 @@ from urllib.parse import urlsplit
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageStat
 from werkzeug.serving import make_server
 
+_REPO_ROOT_DIR = Path(__file__).resolve().parents[2]
+_SRC_DIR_PATH = _REPO_ROOT_DIR / "src"
+if str(_SRC_DIR_PATH) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR_PATH))
+
+from webanything.capture_quality import (  # noqa: E402
+    classify_source_snapshot_quality,
+    is_local_rich_interactive,
+)
+
 
 TOKEN_RE = re.compile(r"[a-z0-9]{2,}|[\u4e00-\u9fff]", re.IGNORECASE)
 BOILERPLATE_RE = re.compile(
@@ -1021,6 +1031,7 @@ def run_visual_diff_preflight(
 
                 src_text = ""
                 src_controls = None
+                jdata: dict[str, Any] = {}
                 if cap["json_path"]:
                     try:
                         jdata = json.loads(cap["json_path"].read_text(encoding="utf-8"))
@@ -1029,6 +1040,21 @@ def run_visual_diff_preflight(
                             src_controls = jdata["visible_action_count"]
                     except Exception:
                         pass
+
+                src_quality = (
+                    classify_source_snapshot_quality(
+                        jdata,
+                        url=str(jdata.get("source_url") or jdata.get("url") or ""),
+                    )
+                    if jdata
+                    else {"quality": "ok", "is_qr_boundary": False, "is_headless_degraded": False, "is_auth_wall": False, "reason": ""}
+                )
+                is_qr_upgraded = bool(
+                    src_quality["is_qr_boundary"]
+                    and status_code == 200
+                    and is_local_rich_interactive(cand_dom)
+                )
+                is_headless_degraded = bool(src_quality["is_headless_degraded"] and not is_qr_upgraded)
 
                 text_metrics = compute_text_f1(src_text, cand_dom["text"]) if src_text else None
                 src_lower = src_text.lower()
@@ -1040,7 +1066,9 @@ def run_visual_diff_preflight(
                     cand_dom["visible_controls"] - src_controls if src_controls is not None else None
                 )
                 control_bloat = bool(
-                    src_controls is not None
+                    not is_qr_upgraded
+                    and not is_headless_degraded
+                    and src_controls is not None
                     and src_controls >= 5
                     and cand_dom["visible_controls"] > max(int(src_controls * 1.6) + 10, src_controls + 20)
                 )
@@ -1052,6 +1080,9 @@ def run_visual_diff_preflight(
                     "stem": cap["stem"],
                     "http_status": status_code,
                     "viewport": [vw, vh],
+                    "source_capture_quality": src_quality["quality"],
+                    "qr_boundary_upgraded": is_qr_upgraded,
+                    "headless_degraded": is_headless_degraded,
                     "visual": vis,
                     "full_page_visual": full_page_vis,
                     "text_f1": text_metrics,
@@ -1079,7 +1110,21 @@ def run_visual_diff_preflight(
                             "evidence_paths": ["preflight-diff.json"],
                         }
                     )
-                elif vis["ssim"] < 0.45:
+                elif is_headless_degraded:
+                    repair_candidates.append(
+                        {
+                            "id": f"VD-{idx:02d}-headless-degraded",
+                            "gate": "source_evidence_quality",
+                            "severity": "major",
+                            "routing_action": "evidence_gap",
+                            "route": route_path,
+                            "source_route": src_route_path,
+                            "expected": f"Source capture on {src_route_path} contains full rendered content (not a headless-degraded shell)",
+                            "observed": f"Headless source evidence on {src_route_path} is degraded ({src_quality['reason']}); recapture via `web_prescan.py recapture --headed`",
+                            "evidence_paths": ["preflight-diff.json"],
+                        }
+                    )
+                elif not is_qr_upgraded and vis["ssim"] < 0.45:
                     zones = ", ".join(r["zone"] for r in vis["top_mismatch_regions"][:3]) or "full viewport"
                     repair_candidates.append(
                         {
@@ -1093,7 +1138,7 @@ def run_visual_diff_preflight(
                             "evidence_paths": [p for p in ["preflight-diff.json", vis["annotated_diff_png"]] if p],
                         }
                     )
-                if full_page_vis and full_page_vis.get("bands_compared", 0) >= 2:
+                if not is_qr_upgraded and not is_headless_degraded and full_page_vis and full_page_vis.get("bands_compared", 0) >= 2:
                     bf_ssim = float(full_page_vis.get("below_fold_mean_ssim") or 0.0)
                     h_ratio = float(full_page_vis.get("height_ratio") or 1.0)
                     if bf_ssim < 0.42 or h_ratio < 0.45:
@@ -1109,7 +1154,7 @@ def run_visual_diff_preflight(
                                 "evidence_paths": ["preflight-diff.json"],
                             }
                         )
-                if text_metrics and text_metrics["source_tokens"] >= 30 and text_metrics["f1"] < 0.30:
+                if not is_qr_upgraded and not is_headless_degraded and text_metrics and text_metrics["source_tokens"] >= 30 and text_metrics["f1"] < 0.30:
                     repair_candidates.append(
                         {
                             "id": f"VD-{idx:02d}-text-f1",
@@ -1135,11 +1180,14 @@ def run_visual_diff_preflight(
                             "evidence_paths": ["preflight-diff.json"],
                         }
                     )
-                if control_bloat or (
-                    text_metrics
-                    and text_metrics["source_tokens"] >= 40
-                    and text_metrics["candidate_tokens"] > int(text_metrics["source_tokens"] * 1.4)
-                    and text_metrics["precision"] < 0.45
+                if not is_qr_upgraded and not is_headless_degraded and (
+                    control_bloat
+                    or (
+                        text_metrics
+                        and text_metrics["source_tokens"] >= 40
+                        and text_metrics["candidate_tokens"] > int(text_metrics["source_tokens"] * 1.4)
+                        and text_metrics["precision"] < 0.45
+                    )
                 ):
                     extra_toks = (text_metrics or {}).get("top_extra_candidate_tokens", [])[:10]
                     repair_candidates.append(
@@ -1230,10 +1278,15 @@ def run_visual_diff_preflight(
             )
 
         ok_diffs = [r for r in route_diffs if r.get("http_status") == 200]
+        comparable_diffs = [
+            r for r in ok_diffs if not r.get("qr_boundary_upgraded") and not r.get("headless_degraded")
+        ]
+        qr_upgraded_count = sum(1 for r in route_diffs if r.get("qr_boundary_upgraded"))
+        headless_degraded_count = sum(1 for r in route_diffs if r.get("headless_degraded"))
         mean_ssim = round(
-            sum(r["visual"]["ssim"] for r in ok_diffs) / max(1, len(ok_diffs)), 4
-        ) if ok_diffs else 0.0
-        f1_vals = [r["text_f1"]["f1"] for r in ok_diffs if r["text_f1"]]
+            sum(r["visual"]["ssim"] for r in comparable_diffs) / max(1, len(comparable_diffs)), 4
+        ) if comparable_diffs else 0.0
+        f1_vals = [r["text_f1"]["f1"] for r in comparable_diffs if r["text_f1"]]
         mean_f1 = round(sum(f1_vals) / len(f1_vals), 4) if f1_vals else None
 
         return {
@@ -1242,6 +1295,9 @@ def run_visual_diff_preflight(
             "elapsed_ms": round((time.perf_counter() - t0) * 1000, 1),
             "routes_compared": len(route_diffs),
             "routes_matched_http_200": len(ok_diffs),
+            "routes_comparable": len(comparable_diffs),
+            "upgraded_from_qr_count": qr_upgraded_count,
+            "headless_degraded_count": headless_degraded_count,
             "mean_ssim": mean_ssim,
             "mean_text_f1": mean_f1,
             "routes": route_diffs,

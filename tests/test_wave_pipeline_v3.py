@@ -1077,6 +1077,179 @@ def test_live_diff_workbench_url_mapping_parity_and_api(tmp_path: Path) -> None:
     assert r_cls.get_json()["closed"] is True
 
 
+def test_general_pipeline_capture_quality_ledger_visual_diff_and_generic_workbench(tmp_path: Path) -> None:
+    from PIL import Image, ImageDraw
+    from webanything.capture_quality import classify_source_snapshot_quality
+    from webanything.web_graph_explorer import audit_web_coverage
+
+    fl = _load_mod("fidelity_ledger_cq_test", "tools/coupled-pipeline/fidelity_ledger.py")
+    pvd = _load_mod("pvd_cq_test", "tools/coupled-pipeline/preflight_visual_diff.py")
+    wp_cli = _load_mod("web_prescan_cq_test", "tools/coupled-pipeline/web_prescan.py")
+    ldw = _load_mod("ldw_generic_test", "tools/coupled-pipeline/live_diff_workbench.py")
+
+    # 1) Site-agnostic QR boundary + headless-degraded classification
+    qr_q = classify_source_snapshot_quality(
+        {"visible_text": "Scan the QR code to open in the app for tickets", "action_count": 3},
+        url="https://tickets.example.com/landing",
+        site_id="example",
+    )
+    assert qr_q["quality"] == "qr_only_boundary"
+    assert qr_q["is_qr_boundary"] is True
+
+    deg_q = classify_source_snapshot_quality(
+        {"visible_text": "", "title": "Example", "action_count": 2, "actions": [{"label": "Copyright©"}, {"label": "example.com"}]},
+        url="https://flights.example.com/search",
+        site_id="example",
+    )
+    assert deg_q["quality"] == "headless_degraded"
+    assert deg_q["is_headless_degraded"] is True
+
+    deg_q0 = classify_source_snapshot_quality(
+        {"visible_text": "", "title": "Example", "action_count": 0},
+        url="https://flights.example.com/search",
+        site_id="example",
+    )
+    assert deg_q0["quality"] == "headless_degraded"
+
+    headed_q = classify_source_snapshot_quality(
+        {"visible_text": "", "title": "Example", "action_count": 0},
+        url="https://flights.example.com/search",
+        site_id="example",
+        captured_headed=True,
+    )
+    assert headed_q["quality"] == "ok"
+
+    # 2) web_prescan CLI supports --headed on both scan and recapture
+    parser = wp_cli._build_parser()
+    a_scan = parser.parse_args(["scan", "--site-id", "demo", "--url", "https://example.com/", "--evidence-dir", str(tmp_path), "--headed"])
+    assert a_scan.headed is True
+    a_recap = parser.parse_args(["recapture", "--site-id", "demo", "--url", "https://example.com/", "--evidence-dir", str(tmp_path), "--target-url", "https://example.com/a", "--headed"])
+    assert a_recap.headed is True
+
+    # 3) audit_web_coverage separates qr_only_boundary vs headless_degraded visible recapture
+    cov = audit_web_coverage(
+        {"templates": [], "edges": [], "safety_blocked_events": []},
+        {"seed_url": "https://example.com/", "nav_route_families": []},
+        captured_records=[
+            {
+                "route_id": "qr_p",
+                "source_url": "https://example.com/qr",
+                "canonical_local_route": "/qr",
+                "route_family": "/qr",
+                "capture_quality": "qr_only_boundary",
+                "qr_only_boundary": True,
+                "status": "ok",
+            },
+            {
+                "route_id": "deg_p",
+                "source_url": "https://example.com/live-list",
+                "canonical_local_route": "/live-list",
+                "route_family": "/live-list",
+                "capture_quality": "headless_degraded",
+                "headless_degraded": True,
+                "status": "ok",
+            },
+        ],
+    )
+    assert cov["qr_only_boundaries_count"] == 1
+    assert cov["headless_degraded_routes_count"] == 1
+    assert cov["blank_or_error_routes_count"] == 0
+    assert len(cov["visible_recapture_requests"]) == 1
+    assert cov["visible_recapture_requests"][0]["kind"] == "headless_degraded_visible_recapture"
+    assert cov["visible_recapture_requests"][0]["requires_headed"] is True
+
+    # 4) Build tiny candidate + evidence with 1 normal, 1 QR boundary, 1 headless-degraded route
+    cand = tmp_path / "demo_site"
+    cand.mkdir()
+    (cand / "app.py").write_text(
+        """from flask import Flask, jsonify
+app = Flask(__name__)
+
+@app.get("/")
+def home():
+    return "<html><body style='margin:0;background:#ffffff;font-family:sans-serif'><h1>Example Home</h1><button>Explore</button></body></html>"
+
+@app.get("/qr")
+def qr_upgraded():
+    return '''<html><body style="margin:0;background:#0b132b;color:#fff;font-family:sans-serif">
+      <h1>Book Tickets Directly</h1>
+      <form><input placeholder="City"><input placeholder="Date"><button>Search</button></form>
+      <button>Filter A</button><button>Filter B</button><button>Filter C</button><button>Book Now</button>
+    </body></html>'''
+
+@app.get("/live-list")
+def live_list():
+    return "<html><body style='margin:0;background:#f5f7fa'><h1>Live Flights</h1><button>Book</button></body></html>"
+
+@app.post("/_reset")
+def reset():
+    return jsonify(ok=True)
+""",
+        encoding="utf-8",
+    )
+
+    ev = tmp_path / "demo_ev"
+    rdir = ev / "authorized-browser-export" / "routes"
+    gdir = ev / "web_graph"
+    rdir.mkdir(parents=True)
+    gdir.mkdir(parents=True)
+
+    # Normal white home screenshot + JSON
+    Image.new("RGB", (600, 400), (255, 255, 255)).save(rdir / "home.source-visible.png")
+    (rdir / "home.json").write_text(
+        json.dumps({"source_url": "https://example.com/", "canonical_local_route": "/", "title": "Example Home", "visible_text": "Example Home Explore", "action_count": 10}),
+        encoding="utf-8",
+    )
+    # QR boundary screenshot (bright white) vs dark interactive local page -> intentionally low SSIM, must NOT fail!
+    qr_img = Image.new("RGB", (600, 400), (255, 255, 255))
+    ImageDraw.Draw(qr_img).rectangle([200, 100, 400, 300], fill=(220, 220, 220))
+    qr_img.save(rdir / "qr.source-visible.png")
+    (rdir / "qr.json").write_text(
+        json.dumps({"source_url": "https://example.com/qr", "canonical_local_route": "/qr", "title": "QR Promo", "visible_text": "Scan the QR code to open in the app", "action_count": 2}),
+        encoding="utf-8",
+    )
+    # Headless-degraded empty shell screenshot
+    Image.new("RGB", (600, 400), (255, 255, 255)).save(rdir / "live_list.source-visible.png")
+    (rdir / "live_list.json").write_text(
+        json.dumps({"source_url": "https://example.com/live-list", "canonical_local_route": "/live-list", "title": "Flights", "visible_text": "", "action_count": 0}),
+        encoding="utf-8",
+    )
+
+    vd_rep = pvd.run_visual_diff_preflight(cand, ev, tmp_path / "vd_out")
+    assert vd_rep["upgraded_from_qr_count"] == 1
+    assert vd_rep["headless_degraded_count"] == 1
+    assert vd_rep["routes_comparable"] == 1
+    qr_leads = [c for c in vd_rep["repair_candidates"] if c.get("route") == "/qr"]
+    assert qr_leads == [], f"QR-upgraded route must not emit false visual repair leads: {qr_leads}"
+    deg_leads = [c for c in vd_rep["repair_candidates"] if c.get("route") == "/live-list"]
+    assert len(deg_leads) == 1 and deg_leads[0]["routing_action"] == "evidence_gap"
+
+    vd_path = tmp_path / "preflight-diff.json"
+    vd_path.write_text(json.dumps(vd_rep, ensure_ascii=False), encoding="utf-8")
+    led = fl.build_fidelity_ledger(candidate_root=cand, evidence_dir=ev, visual_report_path=vd_path)
+    assert led["ledger"]["counts"]["upgraded_from_qr"] == 1
+    assert led["ledger"]["counts"]["headless_degraded"] == 1
+    assert led["ledger"]["counts"]["visual_mismatch"] == 0
+    assert "/qr" in led["affected_shards"]["frozen_verified_routes"]
+    assert len(led["recapture_bundle"]["visible_recapture_requests"]) == 1
+    assert led["recapture_bundle"]["visible_recapture_requests"][0]["url"] == "https://example.com/live-list"
+
+    # 5) Generic (non-Ctrip) Live Diff Workbench auto-seeds from evidence_dir without Ctrip seeds
+    wb_st = ldw.DiffWorkbenchState(
+        site_id="example",
+        local_url="http://127.0.0.1:5999",
+        real_origin="https://example.com",
+        storage_state=tmp_path / "ex_storage.json",
+        evidence_dir=ev,
+        work_dir=tmp_path / "ex_wb",
+    )
+    assert "hotels_list_sh" not in wb_st.items
+    assert "home" in wb_st.items
+    assert "qr" in wb_st.items and wb_st.items["qr"]["local_path"] == "/qr"
+    assert "live_list" in wb_st.items and wb_st.items["live_list"]["local_path"] == "/live-list"
+
+
+
 
 
 

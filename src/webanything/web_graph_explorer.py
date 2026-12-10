@@ -37,6 +37,7 @@ from .browser_worker import (
     subdomain_info,
     _same_site,
 )
+from .capture_quality import classify_source_snapshot_quality
 
 # Parameterized path segment detectors for content-free route-family normalization
 _BVID_RE = re.compile(r"^BV[0-9A-Za-z]{6,}$")
@@ -904,6 +905,8 @@ def audit_web_coverage(
     captured_families: set[str] = set()
     auth_gated_routes: list[dict[str, Any]] = []
     blank_or_error_routes: list[dict[str, Any]] = []
+    headless_degraded_routes: list[dict[str, Any]] = []
+    qr_record_boundaries: list[dict[str, Any]] = []
 
     for rec in captured_records:
         fam = str(rec.get("route_family") or normalize_route_family(rec.get("canonical_local_route") or "/"))
@@ -914,6 +917,27 @@ def audit_web_coverage(
                     "landed_url": rec.get("source_url") or "",
                     "canonical_local_route": rec.get("canonical_local_route") or "/",
                     "route_family": fam,
+                }
+            )
+            continue
+        cap_q = str(rec.get("capture_quality") or "")
+        if cap_q == "qr_only_boundary" or rec.get("qr_only_boundary"):
+            qr_record_boundaries.append(
+                {
+                    "route_id": rec.get("route_id") or "",
+                    "route": rec.get("canonical_local_route") or "/",
+                    "source_url": rec.get("source_url") or rec.get("requested_url") or "",
+                }
+            )
+            captured_families.add(fam)
+            continue
+        if cap_q == "headless_degraded" or rec.get("headless_degraded"):
+            headless_degraded_routes.append(
+                {
+                    "route_id": rec.get("route_id") or "",
+                    "canonical_local_route": rec.get("canonical_local_route") or "/",
+                    "source_url": rec.get("source_url") or rec.get("requested_url") or "",
+                    "reason": rec.get("quality_reason") or "headless_degraded",
                 }
             )
             continue
@@ -980,6 +1004,20 @@ def audit_web_coverage(
                     "action": "Expand scan budget or run targeted recapture.",
                 }
             )
+    visible_recapture_requests: list[dict[str, Any]] = []
+    for item in headless_degraded_routes[:16]:
+        u = str(item.get("source_url") or item.get("requested_url") or "")
+        if u and u not in seen_recap_urls and not is_low_value_seo_url(u):
+            seen_recap_urls.add(u)
+            rec_item = {
+                "kind": "headless_degraded_visible_recapture",
+                "url": u,
+                "route_family": normalize_route_family(item.get("canonical_local_route") or "/"),
+                "requires_headed": True,
+                "action": "Run `web_prescan.py recapture --headed --requests ...` or capture via visible browser.",
+            }
+            suggested_recapture.append(rec_item)
+            visible_recapture_requests.append(rec_item)
     for item in blank_or_error_routes[:8]:
         u = str(item.get("source_url") or item.get("requested_url") or "")
         if u and u not in seen_recap_urls and not is_low_value_seo_url(u):
@@ -1001,6 +1039,11 @@ def audit_web_coverage(
         for t in templates
         if t.get("page_archetype") == "qr_only_boundary"
     ]
+    seen_qr_routes = {q.get("route") for q in qr_boundaries}
+    for qb in qr_record_boundaries:
+        if qb.get("route") not in seen_qr_routes:
+            qr_boundaries.append(qb)
+            seen_qr_routes.add(qb.get("route"))
     seo_noise_routes = [
         {
             "template_id": t.get("template_id"),
@@ -1065,6 +1108,9 @@ def audit_web_coverage(
         "auth_gated_routes": auth_gated_routes,
         "qr_only_boundaries_count": len(qr_boundaries),
         "qr_only_boundaries": qr_boundaries,
+        "headless_degraded_routes_count": len(headless_degraded_routes),
+        "headless_degraded_routes": headless_degraded_routes,
+        "visible_recapture_requests": visible_recapture_requests,
         "seo_noise_routes_count": len(seo_noise_routes),
         "seo_noise_routes": seo_noise_routes,
         "blank_or_error_routes_count": len(blank_or_error_routes),
@@ -1150,9 +1196,10 @@ def export_evidence_dir_to_dsw_graph(
                 shutil.copy2(src_png, dst_png)
             rel_png = f"screenshots/{route_id}.png"
 
+        cq = classify_source_snapshot_quality(snap, url=src_url, site_id=site_id)
         text_len = len(str(snap.get("visible_text") or snap.get("text") or ""))
         action_count = len(snap.get("actions") or [])
-        is_blank = (text_len < 12 and action_count == 0)
+        is_blank = (not cq["is_qr_boundary"]) and (text_len < 12 and action_count == 0)
         has_full_shot = (routes_dir / f"{route_id}.source-full.png").is_file()
         has_dom_snap = (routes_dir / f"{route_id}.dom.html").is_file()
 
@@ -1164,6 +1211,10 @@ def export_evidence_dir_to_dsw_graph(
                 "canonical_local_route": local_route,
                 "route_family": fam,
                 "auth_redirect_detected": auth_wall,
+                "capture_quality": cq["quality"],
+                "qr_only_boundary": cq["is_qr_boundary"],
+                "headless_degraded": cq["is_headless_degraded"],
+                "quality_reason": cq["reason"],
                 "is_blank": is_blank,
                 "has_full_screenshot": has_full_shot,
                 "has_dom_snapshot": has_dom_snap,
@@ -1436,6 +1487,7 @@ class WebPrescanConfig:
     probe_l2_depth: int = 2
     probe_hover_menus: bool = True
     max_zero_gain_streak: int = 8
+    headless: bool = True
     recapture_urls: tuple[str, ...] = ()
     recapture_action_paths: tuple[dict[str, Any], ...] = ()
 
@@ -1932,6 +1984,7 @@ class WebGraphExplorer:
             storage_state=storage_path,
             artifact_root=self.cfg.evidence_dir,
             extra_allowed_hosts=self.cfg.extra_allowed_hosts,
+            headless=self.cfg.headless,
         )
         pages_scanned_this_run = 0
         auth_gated_now: list[str] = []
@@ -2097,6 +2150,16 @@ class WebGraphExplorer:
                     )
                 if in_page_states:
                     snap["in_page_states"] = in_page_states
+                cq = classify_source_snapshot_quality(
+                    snap,
+                    url=landed_url,
+                    site_id=self.cfg.site_id,
+                    captured_headed=not self.cfg.headless,
+                )
+                snap["capture_quality"] = cq["quality"]
+                snap["captured_headed"] = not self.cfg.headless
+                if cq["reason"]:
+                    snap["capture_quality_reason"] = cq["reason"]
                 _atomic_write_json(Path(cap["snapshot_path"]), snap)
 
                 captured_records.append(
@@ -2110,11 +2173,16 @@ class WebGraphExplorer:
                         "parent_route_id": parent_rid,
                         "label": label,
                         "auth_redirect_detected": auth_wall,
+                        "capture_quality": cq["quality"],
+                        "qr_only_boundary": cq["is_qr_boundary"],
+                        "headless_degraded": cq["is_headless_degraded"],
+                        "quality_reason": cq["reason"],
+                        "captured_headed": not self.cfg.headless,
                         "inline_svg_count": int(cap.get("inline_svg_count") or 0),
                         "asset_count": int(cap.get("asset_count") or 0),
                         "action_count": int(cap.get("action_count") or 0),
                         "in_page_states_count": len(in_page_states),
-                        "is_blank": int(cap.get("action_count") or 0) == 0 and len(str(snap.get("title") or "")) == 0,
+                        "is_blank": (not cq["is_qr_boundary"]) and int(cap.get("action_count") or 0) == 0 and len(str(snap.get("title") or "")) == 0,
                         "status": "ok",
                     }
                 )
