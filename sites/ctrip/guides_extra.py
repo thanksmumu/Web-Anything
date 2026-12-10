@@ -621,8 +621,11 @@ def install(app, connect=None):
         city_hotels = _load_city_hotels(connect, guide['city'], limit=4)
         default_origin = '北京' if guide['city'] == '上海' else '上海'
         airport_code = CITY_AIRPORT_CODES.get(guide['city'], '')
+        from account import get_session_state
         return render_template(
             'guide_city_dynamic.html',
+            page_title=f"{guide['city']}旅游攻略_{guide['city']}必去景点与行程推荐 - 携程攻略社区",
+            session_state=get_session_state(connect),
             guide=guide,
             all_cities=[
                 {'slug': g['slug'], 'city': g['city'], 'href': '/guides/shanghai' if g['slug'] == 'shanghai' else f"/guides/{g['slug']}"}

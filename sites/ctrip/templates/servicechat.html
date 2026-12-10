@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>携程在线客服 - 7×24小时智能与人工服务</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(10, 26, 62, .72) 0%, rgba(16, 44, 96, .78) 60%, rgba(12, 24, 52, .88) 100%),
+        url('/assets/guides/6f758da52be4a76a858dd781.jpg') center/cover no-repeat;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sc-window {
+      width: min(980px, 94vw);
+      height: min(760px, 90vh);
+      background: #fff;
+      border-radius: 6px;
+      box-shadow: 0 24px 64px rgba(0, 12, 36, .48);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .sc-head {
+      height: 54px;
+      background: #f5f8fc;
+      border-bottom: 1px solid #e4eaf2;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sc-agent { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: #0f294d; }
+    .sc-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #0086f6, #49a6ff); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .sc-head-right { display: flex; align-items: center; gap: 10px; font-size: 12px; }
+    .sc-head-right a { color: #5b6d82; text-decoration: none; padding: 4px 10px; border: 1px solid #d5dce6; border-radius: 4px; background: #fff; }
+    .sc-head-right a:hover { border-color: #0086f6; color: #0086f6; }
+
+    .sc-body { flex: 1; display: grid; grid-template-columns: 1fr 296px; min-height: 0; }
+    .sc-chat-col { display: flex; flex-direction: column; border-right: 1px solid #e4eaf2; min-height: 0; }
+    .sc-messages { flex: 1; overflow-y: auto; padding: 16px 20px; background: #fafbfd; display: flex; flex-direction: column; gap: 14px; }
+    .sc-hist-link { text-align: center; font-size: 12px; color: #0066cc; cursor: pointer; margin-bottom: 4px; }
+    .sc-msg { display: flex; gap: 10px; max-width: 84%; }
+    .sc-msg.user { align-self: flex-end; flex-direction: row-reverse; }
+    .sc-bubble {
+      padding: 10px 14px; border-radius: 8px; font-size: 13px; line-height: 1.65;
+      background: #fff; border: 1px solid #e4eaf2; color: #222;
+    }
+    .sc-msg.user .sc-bubble { background: #0086f6; color: #fff; border-color: #0086f6; }
+    .sc-quick-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sc-quick-btn {
+      padding: 4px 10px; border-radius: 14px; border: 1px solid #b5d6fa;
+      background: #eef6ff; color: #0070e0; font-size: 12px; cursor: pointer;
+    }
+    .sc-quick-btn:hover { background: #0086f6; color: #fff; }
+
+    .sc-composer { height: 148px; border-top: 1px solid #e4eaf2; background: #fff; display: flex; flex-direction: column; padding: 10px 16px 12px; }
+    .sc-toolbar { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; font-size: 12px; color: #66758c; }
+    .sc-composer textarea { flex: 1; border: none; outline: none; resize: none; font-size: 13px; font-family: inherit; color: #222; }
+    .sc-send-row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+    .sc-send-btn { background: #0066e6; color: #fff; border: none; border-radius: 4px; padding: 7px 22px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .sc-send-btn:hover { background: #0052bc; }
+
+    .sc-orders-col { background: #fff; display: flex; flex-direction: column; min-height: 0; }
+    .sc-ord-hd { padding: 12px 16px; border-bottom: 1px solid #eef1f6; font-size: 13px; font-weight: 600; color: #0f294d; }
+    .sc-ord-list { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .sc-ord-card { border: 1px solid #e4eaf2; border-radius: 6px; padding: 10px 12px; background: #fafcff; font-size: 12px; }
+    .sc-ord-card strong { display: block; color: #0f294d; font-size: 13px; margin-bottom: 4px; }
+    .sc-ord-send { margin-top: 8px; width: 100%; padding: 5px 8px; border: 1px solid #0086f6; background: #fff; color: #0086f6; border-radius: 4px; font-size: 12px; cursor: pointer; }
+    .sc-ord-send:hover { background: #0086f6; color: #fff; }
+    @media (max-width: 780px) { .sc-body { grid-template-columns: 1fr; } .sc-orders-col { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="sc-window">
+    <header class="sc-head">
+      <div class="sc-agent">
+        <span class="sc-avatar">🎧</span>
+        <div>
+          <span>携程在线客服</span>
+          <span style="font-size:11px;color:#2ea42a;font-weight:400;margin-left:6px;">● 7×24小时在线</span>
+        </div>
+      </div>
+      <div class="sc-head-right">
+        <a href="/customer-service">客服中心</a>
+        <a href="/help">网站无障碍 / 帮助</a>
+        <a href="/">返回携程首页</a>
+      </div>
+    </header>
+
+    <div class="sc-body">
+      <div class="sc-chat-col">
+        <div class="sc-messages" id="sc-messages">
+          <div class="sc-hist-link" onclick="appendAgent('暂无更早的历史咨询记录，当前会话已加密保护。')">点击查看历史消息</div>
+          <div class="sc-msg">
+            <span class="sc-avatar" style="width:28px;height:28px;font-size:13px;flex-shrink:0;">🎧</span>
+            <div class="sc-bubble">
+              您好，尊敬的黄金贵宾！我是携程智能客服助手，已为您接入酒店、机票、火车票及旅游度假专属服务通道。您可以直接输入问题，或点击右侧订单一键发送咨询：
+              <div class="sc-quick-list">
+                <button type="button" class="sc-quick-btn" onclick="sendText('酒店订单如何免费取消或修改入住日期？')">酒店取消/改期</button>
+                <button type="button" class="sc-quick-btn" onclick="sendText('机票退票手续费怎么计算？')">机票退改签</button>
+                <button type="button" class="sc-quick-btn" onclick="sendText('怎么开具增值税电子发票？')">开发票指引</button>
+                <button type="button" class="sc-quick-btn" onclick="sendText('帮我转接人工客服专员')">转人工客服</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="sc-composer" id="sc-form">
+          <div class="sc-toolbar">
+            <span>😊</span>
+            <span style="cursor:pointer;" onclick="sendText('帮我转接人工客服专员')">👤 转人工</span>
+            <span style="cursor:pointer;" onclick="sendText('查询我的积分和优惠券规则')">🎁 积分/优惠券</span>
+          </div>
+          <textarea id="sc-input" placeholder="请一句话描述您的问题（按 Enter 发送）"></textarea>
+          <div class="sc-send-row">
+            <span style="font-size:11px;color:#99a3b1;">携程客服热线：95010 / 400-830-6666</span>
+            <button type="submit" class="sc-send-btn">发送 ▾</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="sc-orders-col">
+        <div class="sc-ord-hd">我的近期订单（共 {{ orders|length }} 单）</div>
+        <div class="sc-ord-list">
+          {% if orders %}
+            {% for o in orders %}
+            <div class="sc-ord-card">
+              <div style="display:flex;justify-content:space-between;color:#8c96a4;margin-bottom:4px;">
+                <span>订单 {{ o.id }}</span>
+                <span style="color:#0086f6;">{{ o.status }}</span>
+              </div>
+              <strong>{{ o.title }}</strong>
+              <div style="color:#66758c;">{{ o.travel_date }} · ¥{{ '%g'|format(o.total) }}</div>
+              <button type="button" class="sc-ord-send" onclick="sendText('我想咨询订单 {{ o.id }}（{{ o.title }}），状态：{{ o.status }}')">发送此订单咨询</button>
+            </div>
+            {% endfor %}
+          {% else %}
+            <div style="text-align:center;padding:48px 16px;color:#8c96a4;">暂无订单</div>
+          {% endif %}
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const box = document.getElementById('sc-messages');
+    const inp = document.getElementById('sc-input');
+    function appendUser(txt) {
+      const d = document.createElement('div');
+      d.className = 'sc-msg user';
+      d.innerHTML = `<div class="sc-bubble"></div>`;
+      d.querySelector('.sc-bubble').textContent = txt;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+    function appendAgent(txt) {
+      const d = document.createElement('div');
+      d.className = 'sc-msg';
+      d.innerHTML = `<span class="sc-avatar" style="width:28px;height:28px;font-size:13px;flex-shrink:0;">🎧</span><div class="sc-bubble"></div>`;
+      d.querySelector('.sc-bubble').textContent = txt;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+    function replyFor(txt) {
+      if (txt.includes('人工')) return '已为您优先接入黄金贵宾人工专席（工号 8026，预计等待 < 15 秒），您也可直接拨打 95010 贵宾专线。';
+      if (txt.includes('发票')) return '您可以在「我的携程 → 发票抬头」维护抬头信息，并在对应订单详情页点击「申请开票」，电子发票将在 24 小时内发送至您的邮箱。';
+      if (txt.includes('机票') || txt.includes('退票') || txt.includes('改签')) return '国内机票退改签费按航司舱位规则执行；您可以前往「全部订单 → 订单详情」点击「申请退款/改签」，系统将实时试算可退金额。';
+      if (txt.includes('酒店') || txt.includes('取消') || txt.includes('入住')) return '标注「免费取消」的酒店订单在入住当日 18:00 前均可全额无损取消，支持在订单详情页一键操作退款或修改入住日期。';
+      if (txt.includes('订单')) return '已收到您的订单卡片！经核实该订单保障正常生效中，如需办理改期、退单或发票开具，请直接告诉我您的具体诉求。';
+      return '已收到您的咨询：「' + txt + '」。建议您可前往对应订单详情页自助办理，或点击「转人工」由专属客服为您一对一处理。';
+    }
+    function sendText(txt) {
+      const clean = (txt || '').trim();
+      if (!clean) return;
+      appendUser(clean);
+      setTimeout(() => appendAgent(replyFor(clean)), 260);
+    }
+    document.getElementById('sc-form').addEventListener('submit', e => {
+      e.preventDefault();
+      sendText(inp.value);
+      inp.value = '';
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendText(inp.value);
+        inp.value = '';
+      }
+    });
+  </script>
+</body>
+</html>

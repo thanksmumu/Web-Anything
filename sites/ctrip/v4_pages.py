@@ -1114,6 +1114,92 @@ def install(app, connect):
             travels=travels,
         )
 
+    @app.get("/cruise")
+    def v4_cruise_home():
+        city = (request.args.get("city") or "上海").strip()
+        q = (request.args.get("q") or "").strip()
+        conn = connect()
+        try:
+            rows = [dict(r) for r in conn.execute("SELECT * FROM vacation_packages ORDER BY CASE WHEN title LIKE '%邮轮%' THEN 0 ELSE 1 END, is_featured DESC, sales DESC").fetchall()]
+        finally:
+            conn.close()
+        if q:
+            filtered = [r for r in rows if q.lower() in f"{r.get('title','')} {r.get('destination','')} {r.get('category','')}".lower()]
+            if filtered:
+                rows = filtered
+        return render_template(
+            "l5_channels.html",
+            l5_mode="cruise",
+            page_title="携程邮轮旅行 - 豪华邮轮航线预订",
+            session_state=get_session_state(connect),
+            packages=rows[:8],
+            city=city,
+            q=q,
+        )
+
+    @app.route("/vacations/visa", methods=["GET", "POST"])
+    def v4_vacations_visa():
+        if request.method == "POST":
+            vt = (request.form.get("visa_title") or "旅游签证").strip()
+            vp = (request.form.get("visa_price") or "888").strip()
+            conn = connect()
+            try:
+                conn.execute(
+                    """INSERT INTO notifications(category, title, content, sent_at, is_read, deleted)
+                       VALUES('order', ?, ?, ?, 0, 0)""",
+                    (
+                        f"签证预约已受理：{vt[:32]}",
+                        f"参考费用 ¥{vp}，1对1签证顾问将在15分钟内联系您预审材料。",
+                        f"{TODAY_STR} 10:00",
+                    ),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+            return redirect("/vacations/visa?msg=" + quote(f"已提交「{vt[:24]}」办签预约，签证顾问将尽快联系您！"))
+        q = (request.args.get("q") or "").strip()
+        visas = [
+            {"title": "日本个人旅游签证单次/三年多次 · 上海领区极简材料免资产", "price": 299, "note": "5-8个工作日出签", "image": "/assets/vacations/46aa8c2790aa5801781d7fd5.jpg"},
+            {"title": "意大利个人旅游签证官方特加急 · 上海送签+拒签保障", "price": 988, "note": "VIP优先录指纹", "image": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
+            {"title": "法国申根旅游签证官方陪签 · 含行程单与酒店预订单", "price": 888, "note": "1对1预审材料", "image": "/assets/vacations/c9a018caf59ab360f81b6a70.jpg"},
+            {"title": "美国十年个人旅游签证(B1/B2) · 含DS160填表+面签辅导", "price": 1699, "note": "资深美签顾问", "image": "/assets/vacations/128185c3e550ae98bf22ec7e.jpg"},
+            {"title": "英国两年多次旅游签证 · 线上预审+翻译公证一站办理", "price": 1480, "note": "高过签率保障", "image": "/assets/guides/7423a63a4da727a711001f11.jpg"},
+            {"title": "新加坡电子旅游签证 · 全国受理极速出签免寄护照", "price": 268, "note": "3-5个工作日", "image": "/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg"},
+            {"title": "澳大利亚一年多次电子签 · 线上提交免面试", "price": 1280, "note": "家庭同行立减", "image": "/assets/vacations/a93890ddd46416f85271621c.jpg"},
+            {"title": "韩国五年多次个人旅游签证 · 在职/本科/北上广简化", "price": 698, "note": "拒签全退服务", "image": "/assets/guides/6f758da52be4a76a858dd781.jpg"},
+        ]
+        if q:
+            filtered = [v for v in visas if q.lower() in v["title"].lower()]
+            if filtered:
+                visas = filtered
+        return render_template(
+            "l5_channels.html",
+            l5_mode="visa",
+            page_title="携程签证 - 全球各国旅游商务签证办理",
+            session_state=get_session_state(connect),
+            visas=visas,
+            q=q,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.get("/forex")
+    def v4_forex_home():
+        return render_template(
+            "l5_channels.html",
+            l5_mode="forex",
+            page_title="携程外币兑换 - 45种外币在线预约机场取钞",
+            session_state=get_session_state(connect),
+        )
+
+    @app.get("/servicechat")
+    def v4_servicechat():
+        conn = connect()
+        try:
+            orders = [dict(r) for r in conn.execute("SELECT * FROM orders WHERE deleted = 0 ORDER BY created_at DESC, id DESC LIMIT 6").fetchall()]
+        finally:
+            conn.close()
+        return render_template("servicechat.html", orders=orders)
+
     @app.post("/api/v4/quick-action")
     def api_v4_quick_action():
         payload = request.get_json(silent=True) or {}

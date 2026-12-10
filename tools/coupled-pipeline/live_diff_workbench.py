@@ -217,7 +217,7 @@ def map_real_url_to_local_path(real_url: str, real_origin: str) -> tuple[str | N
     if host in ("www.ctrip.com", "ctrip.com") and low_path in ("/", "/index.html"):
         return "/", "exact_home"
     if host == "hotels.ctrip.com":
-        if low_path in ("/", "/hotels"):
+        if low_path in ("/", "/hotels", "/hotels/homepage") or low_path.startswith("/international"):
             return "/hotels", "channel_home"
         if low_path.startswith("/hotels/list") or low_path.startswith("/hotel/shanghai") or low_path.startswith("/hotel/beijing"):
             city_id = (qs.get("city") or [""])[0]
@@ -252,17 +252,25 @@ def map_real_url_to_local_path(real_url: str, real_origin: str) -> tuple[str | N
             return "/vacations", "channel_home"
         if low_path.startswith("/grouptravel"):
             return "/vacations/grouptravel", "exact_group"
+        if low_path.startswith("/visa"):
+            return "/vacations/visa", "exact_visa"
+        if low_path.startswith("/youxue"):
+            return "/vacations/results?category=study", "mapped_study"
         if low_path.startswith("/privategroup"):
             return "/vacations/results?category=private", "mapped_cat"
-        if low_path.startswith("/freetravel"):
+        if low_path.startswith("/freetravel") or low_path.startswith("/idiytour"):
             return "/vacations/results?category=free", "mapped_cat"
         if "/travel/detail/" in low_path or "/tour/detail/" in low_path:
             return "/vacations/detail/p3541461", "mapped_detail"
+        if low_path.startswith("/tour/im/"):
+            return "/servicechat", "mapped_servicechat"
         if low_path.startswith("/list/") or low_path.startswith("/whole"):
             return "/vacations/results", "mapped_list"
         return None, "missing_route"
+    if host == "cruise.ctrip.com":
+        return "/cruise", "exact_cruise"
     if host in ("piao.ctrip.com", "huodong.ctrip.com"):
-        if low_path in ("/", "/things-to-do/web-home"):
+        if low_path in ("/", "/things-to-do/web-home") or low_path.startswith("/things-to-do/list"):
             return "/attractions", "channel_home"
         if "ticket" in low_path or "detail" in low_path:
             return "/attractions/ticket/tk_sh_disney", "mapped_detail"
@@ -280,20 +288,24 @@ def map_real_url_to_local_path(real_url: str, real_origin: str) -> tuple[str | N
     if host == "you.ctrip.com":
         if low_path in ("/", "/place"):
             return "/guides/community", "channel_home"
+        if re.match(r"^/asks/[^/]+/\d+", low_path) or low_path.startswith("/asks/detail"):
+            return "/you/asks/shanghai-disney-early-entry", "mapped_ask_detail"
         if low_path.startswith("/asks"):
             return "/you/asks", "exact_asks"
+        if re.match(r"^/travels/[^/]+/\d+", low_path) or re.match(r"^/travels/\d+", low_path):
+            return "/you/travels/shanghai-disney-bund-3days", "mapped_travel_detail"
         if low_path.startswith("/travels"):
             return "/you/travels", "exact_travels"
         if low_path.startswith("/members"):
             return "/you/members", "exact_members"
         if low_path.startswith("/dianping"):
             return "/you/dianping", "exact_dianping"
-        if "shanghai" in low_path:
-            return "/guides/shanghai", "exact_shanghai"
-        if "beijing" in low_path:
-            return "/guides/beijing", "exact_beijing"
         if "sight/" in low_path:
             return "/attractions/shanghai/disneyland", "mapped_sight"
+        if "beijing" in low_path:
+            return "/guides/beijing", "exact_beijing"
+        if "shanghai" in low_path or low_path.startswith("/place/"):
+            return "/guides/shanghai", "exact_shanghai"
         return None, "missing_route"
     if host == "lipin.ctrip.com":
         if "intentional" in low_path:
@@ -311,6 +323,10 @@ def map_real_url_to_local_path(real_url: str, real_origin: str) -> tuple[str | N
     if host == "my.ctrip.com":
         if "home" in low_path and "passenger" not in low_path and "address" not in low_path and "invoice" not in low_path:
             return "/my/home", "exact_my_home"
+        if "/myinfo/hotel" in low_path:
+            return "/orders?type=hotel", "exact_hotel_orders"
+        if "orderdetail" in low_path or "/myorder/detail" in low_path:
+            return "/orders/CT260001", "mapped_order_detail"
         if "myorder" in low_path:
             return "/orders", "exact_orders"
         if "favorite" in low_path:
@@ -342,6 +358,14 @@ def map_real_url_to_local_path(real_url: str, real_origin: str) -> tuple[str | N
         return "/help", "exact_help"
     if host == "kefu.ctrip.com":
         return "/customer-service", "exact_kefu"
+    if host == "servicechat.ctrip.com":
+        return "/servicechat", "exact_servicechat"
+    if host == "forex.ctrip.com":
+        return "/forex", "exact_forex"
+    if host == "jr.ctrip.com":
+        return "/finance", "exact_finance"
+    if host == "my.ctrip.com" and "/myinfo/hotel" in low_path:
+        return "/orders?type=hotel", "exact_hotel_orders"
     if host == "passport.ctrip.com" and "fastorder" in low_path:
         return "/passport/fast-order", "exact_fastorder"
     return None, "missing_route"
@@ -481,6 +505,8 @@ class DiffWorkbenchState:
                         self.items[it["id"]] = it
                 if isinstance(data.get("auth_status"), dict):
                     self.auth_status = data["auth_status"]
+                if isinstance(data.get("frontier_sample"), list):
+                    self.frontier = [x for x in data["frontier_sample"] if isinstance(x, dict) and x.get("real_url")]
             except Exception:
                 pass
 
@@ -898,10 +924,23 @@ class DiffWorkbenchState:
             self._save()
         return rec
 
-    def start_infinite_explorer(self, *, max_depth: int = 0, max_pages: int = 40, include_seeds_only: bool = False) -> bool:
+    def start_infinite_explorer(
+        self,
+        *,
+        max_depth: int = 0,
+        max_pages: int = 40,
+        include_seeds_only: bool = False,
+        deep_drill: bool = True,
+    ) -> bool:
         if self.explorer_running:
             return False
         self.explorer_stop.clear()
+
+        B2B_LOW_PRIO_HOSTS = ("ct.ctrip.com", "careers.ctrip.com", "u.ctrip.com", "sec.ctrip.com", "ebooking.ctrip.com", "dst.ctrip.com", "rulecenter.ctrip.com", "zc.ctrip.com")
+        CORE_C_END_SEED_IDS = (
+            "hotels_list_sh", "hotels_home", "vacations_group", "vacations_home",
+            "you_travels", "you_asks", "guides_shanghai", "gifts_home", "my_home", "my_favorites", "help_home",
+        )
 
         def _worker() -> None:
             from playwright.sync_api import sync_playwright
@@ -909,30 +948,91 @@ class DiffWorkbenchState:
             self.explorer_running = True
             depth_desc = "无限深度" if max_depth <= 0 else f"最大深度 L{max_depth}"
             pages_desc = "无限页数" if max_pages <= 0 else f"最多 {max_pages} 页"
-            self._log(f"🚀 启动深度对比探索（{depth_desc}，{pages_desc}）…")
+            self._log(f"🚀 启动 L0→L5 深度对比探索（{depth_desc}，{pages_desc}，C端优先纵深下钻）…")
 
-            queue: deque[dict[str, Any]] = deque()
+            pool: list[dict[str, Any]] = []
             seen_urls: set[str] = set()
             seen_families: dict[str, int] = {}
+            host_depth_counts: dict[tuple[str, int], int] = {}
+            depth_visited: dict[int, int] = {}
 
-            # Enqueue all curated seeds first (L0 & L1)
             with self.lock:
-                seed_list = sorted(self.items.values(), key=lambda x: (int(x.get("depth") or 0), x.get("id", "")))
-            for it in seed_list:
-                u = it["real_url"]
-                if u not in seen_urls:
+                existing_items = list(self.items.values())
+                saved_frontier = list(self.frontier)
+
+            # Track already-captured URLs so deep_drill pushes straight into L2->L3->L4->L5 instead of repeating L0/L1
+            already_captured: set[str] = set()
+            for it in existing_items:
+                u = it.get("real_url") or ""
+                d = int(it.get("depth") or 0)
+                depth_visited[d] = depth_visited.get(d, 0) + (1 if it.get("status") != "pending" else 0)
+                if it.get("status") not in ("pending", "auth_required") and it.get("captured_at"):
+                    already_captured.add(u)
                     seen_urls.add(u)
-                    queue.append(
+
+            def _enqueue(task: dict[str, Any]) -> None:
+                u = task["real_url"]
+                if u in seen_urls:
+                    return
+                d = int(task.get("depth") or 0)
+                if max_depth > 0 and d > max_depth:
+                    return
+                pu = urlparse(u)
+                h = (pu.hostname or "").lower()
+                is_b2b = any(h == bh or h.endswith("." + bh) for bh in B2B_LOW_PRIO_HOSTS)
+                max_hd = 2 if is_b2b else 5
+                if d >= 1 and host_depth_counts.get((h, d), 0) >= max_hd:
+                    return
+                fam_path = re.sub(r"\d+", "{id}", (pu.path or "/").rstrip("/") or "/")
+                fam_key = f"{h}{fam_path}"
+                if seen_families.get(fam_key, 0) >= 2:
+                    return
+                seen_families[fam_key] = seen_families.get(fam_key, 0) + 1
+                host_depth_counts[(h, d)] = host_depth_counts.get((h, d), 0) + 1
+                seen_urls.add(u)
+                pool.append(task)
+
+            # 1. Enqueue saved frontier items first
+            for ft in saved_frontier:
+                if isinstance(ft, dict) and ft.get("real_url"):
+                    _enqueue(ft)
+
+            # 2. Enqueue pending/auth_required items (or all seeds if fresh run)
+            for it in sorted(existing_items, key=lambda x: (int(x.get("depth") or 0), x.get("id", ""))):
+                if it["real_url"] not in seen_urls:
+                    _enqueue(
                         {
                             "id": it["id"],
                             "label": it["label"],
                             "channel": it["channel"],
                             "depth": int(it.get("depth") or 0),
                             "local_path": it.get("local_path"),
-                            "real_url": u,
+                            "real_url": it["real_url"],
                             "from": it.get("discovered_from") or "seed",
                         }
                     )
+
+            # 3. If deep_drill & we have few/no L2+ tasks in pool, seed link-harvest pass from core C-end L1 pages
+            has_deep = any(int(x.get("depth") or 0) >= 2 for x in pool)
+            harvest_seeds: list[dict[str, Any]] = []
+            if deep_drill and not include_seeds_only and not has_deep:
+                by_id = {it["id"]: it for it in existing_items}
+                for sid in CORE_C_END_SEED_IDS:
+                    if sid in by_id:
+                        harvest_seeds.append(by_id[sid])
+
+            def _pop_next_task() -> dict[str, Any]:
+                # Depth-stratified priority: strongly favor under-explored deeper levels (L2 -> L3 -> L4 -> L5) and C-end hosts!
+                def _score(t: dict[str, Any]) -> tuple[int, int, int]:
+                    d = int(t.get("depth") or 0)
+                    h = (urlparse(t["real_url"]).hostname or "").lower()
+                    is_b2b = 1 if any(h == bh or h.endswith("." + bh) for bh in B2B_LOW_PRIO_HOSTS) else 0
+                    # Prefer deeper levels that still have < 8 pages so we reliably drill all the way to L5!
+                    need_depth = 0 if (d >= 2 and depth_visited.get(d, 0) < 8) else 1
+                    return (is_b2b, need_depth, -d if d >= 2 else d)
+
+                pool.sort(key=_score)
+                return pool.pop(0)
 
             visited_count = 0
             try:
@@ -946,11 +1046,48 @@ class DiffWorkbenchState:
                     pr = ctx_r.new_page()
                     pl = ctx_l.new_page()
 
-                    while queue and not self.explorer_stop.is_set():
+                    # Fast link-harvest from core C-end pages to kick off L2 frontier immediately
+                    for hs in harvest_seeds:
+                        if self.explorer_stop.is_set():
+                            break
+                        try:
+                            pr.goto(hs["real_url"], wait_until="domcontentloaded", timeout=18000)
+                            pr.wait_for_timeout(1400)
+                            rt = pr.evaluate(TELEMETRY_JS)
+                            base_d = int(hs.get("depth") or 1)
+                            added_here = 0
+                            for lk in rt.get("links") or []:
+                                u = str(lk.get("url") or "")
+                                lbl = str(lk.get("label") or "")
+                                if not u or not _same_brand_domain(u, self.real_origin):
+                                    continue
+                                if is_low_value_seo_url(u, lbl) or DANGEROUS_TEXT_RE.search(lbl):
+                                    continue
+                                lp, _ = map_real_url_to_local_path(u, self.real_origin)
+                                before_len = len(pool)
+                                _enqueue(
+                                    {
+                                        "id": _slug_for_url(u),
+                                        "label": (lbl or urlparse(u).path or u)[:28],
+                                        "channel": _channel_for_url(u),
+                                        "depth": max(2, base_d + 1),
+                                        "local_path": lp,
+                                        "real_url": u,
+                                        "from": hs["id"],
+                                    }
+                                )
+                                if len(pool) > before_len:
+                                    added_here += 1
+                            if added_here:
+                                self._log(f"🌱 从 {hs['label']} 收获 {added_here} 条 L{max(2, base_d + 1)} 深层入口")
+                        except Exception:
+                            pass
+
+                    while pool and not self.explorer_stop.is_set():
                         if max_pages > 0 and visited_count >= max_pages:
                             self._log(f"已达到设定上限 {max_pages} 页，自动暂停（可继续点击启动深入探索）。")
                             break
-                        task = queue.popleft()
+                        task = _pop_next_task()
                         depth = int(task["depth"])
                         if max_depth > 0 and depth > max_depth:
                             continue
@@ -968,25 +1105,14 @@ class DiffWorkbenchState:
                             page_local=pl,
                         )
                         visited_count += 1
+                        depth_visited[depth] = depth_visited.get(depth, 0) + 1
                         with self.lock:
                             self.items[rec["id"]] = rec
-                            # Enqueue newly discovered deeper URLs (capped at 4 samples per URL pattern family so exploration fans out broadly instead of looping on 1000 hotel IDs)
                             if not include_seeds_only:
                                 for d in discovered:
                                     du = d["url"]
-                                    if du in seen_urls:
-                                        continue
-                                    if max_depth > 0 and d["depth"] > max_depth:
-                                        continue
-                                    pu = urlparse(du)
-                                    fam_path = re.sub(r"\d+", "{id}", (pu.path or "/").rstrip("/") or "/")
-                                    fam_key = f"{pu.hostname}{fam_path}"
-                                    if seen_families.get(fam_key, 0) >= 2:
-                                        continue
-                                    seen_families[fam_key] = seen_families.get(fam_key, 0) + 1
-                                    seen_urls.add(du)
                                     lp, _ = map_real_url_to_local_path(du, self.real_origin)
-                                    queue.append(
+                                    _enqueue(
                                         {
                                             "id": _slug_for_url(du),
                                             "label": d["label"][:28],
@@ -997,11 +1123,11 @@ class DiffWorkbenchState:
                                             "from": rec["id"],
                                         }
                                     )
-                            self.frontier = list(queue)[:80]
+                            self.frontier = pool[:120]
                             self._save()
 
                         self._log(
-                            f"  完成 {rec['label']}: status={rec['status']} ssim={rec['viewport_ssim']} "
+                            f"  完成 [L{depth}] {rec['label']}: status={rec['status']} ssim={rec['viewport_ssim']} "
                             f"bf={rec['below_fold_ssim']} wp={(rec['widget_parity'] or {}).get('overall_score')} "
                             f"mode={rec['source_mode']} (新发现 {len(discovered)} 链接)"
                         )
@@ -1011,7 +1137,7 @@ class DiffWorkbenchState:
             finally:
                 self.explorer_running = False
                 self._save()
-                self._log(f"✅ 本轮对比探索结束，共对比 {visited_count} 页，队列剩余 {len(self.frontier)} 待探索路由。")
+                self._log(f"✅ 本轮 L0→L5 对比探索结束，共新增对比 {visited_count} 页，队列剩余 {len(self.frontier)} 待探索路由。")
 
         threading.Thread(target=_worker, daemon=True).start()
         return True
@@ -1247,9 +1373,11 @@ async function refresh() {
 function renderTopbar() {
   const s = STATE.summary || {};
   const sc = s.status_counts || {};
+  const dc = s.depth_counts || {};
+  const depthTxt = Object.keys(dc).sort().map(k => `${k}:${dc[k]}`).join(' ');
   document.getElementById('kpi-bar').innerHTML =
     `<span class="kpi">已探路由<strong>${s.total_items || 0}</strong></span>` +
-    `<span class="kpi">待探队列<strong>${s.frontier_count || 0}</strong></span>` +
+    `<span class="kpi">深度<strong>${depthTxt || 'L0'}</strong></span>` +
     `<span class="kpi">均SSIM<strong>${s.mean_viewport_ssim ?? '--'}</strong></span>` +
     `<span class="kpi">均控件对齐<strong>${fmtPct(s.mean_widget_parity)}</strong></span>` +
     `<span class="kpi bad">差距大/未实现<strong>${(sc.major_gap || 0) + (sc.missing_route || 0)}</strong></span>` +

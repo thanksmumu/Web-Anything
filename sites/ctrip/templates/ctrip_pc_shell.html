@@ -137,13 +137,13 @@
           <a href="/vacations/grouptravel" class="lsn_son_nav_LbhRN {% if active_subnav == 'grouptravel' %}active{% endif %}">跟团游</a>
           <a href="/vacations/results?category=private" class="lsn_son_nav_LbhRN">私家团</a>
           <a href="/vacations/results?category=free" class="lsn_son_nav_LbhRN">自由行</a>
-          <a href="/vacations/results?category=cruise" class="lsn_son_nav_LbhRN">邮轮</a>
+          <a href="/cruise" class="lsn_son_nav_LbhRN {% if active_subnav == 'cruise' %}active{% endif %}">邮轮</a>
           <a href="/vacations/results?category=daytrip" class="lsn_son_nav_LbhRN">一日游</a>
           <a href="/vacations/results?category=custom" class="lsn_son_nav_LbhRN">定制旅游</a>
           <a href="/vacations/results?category=nearby" class="lsn_son_nav_LbhRN">周边游</a>
           <a href="/vacations/results?category=luxury" class="lsn_son_nav_LbhRN">高端游</a>
           <a href="/vacations/results?category=study" class="lsn_son_nav_LbhRN">游学</a>
-          <a href="/vacations/results?category=visa" class="lsn_son_nav_LbhRN">签证</a>
+          <a href="/vacations/visa" class="lsn_son_nav_LbhRN {% if active_subnav == 'visa' %}active{% endif %}">签证</a>
           <a href="/vacations/results?category=insurance" class="lsn_son_nav_LbhRN">保险</a>
           <a href="/corporate" class="lsn_son_nav_LbhRN">企业会奖</a>
         </div>
@@ -181,8 +181,14 @@
 
       <div class="lsn_left_nav_border_ItHt7"></div>
 
-      <div class="lsn_first_nav_wrap_LZamG">
-        <a href="/gifts" class="lsn_top_nav_qdgwe"><span class="pc_home-chujing lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">全球购</span></a>
+      <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'global' %}lsn_first_nav_active_v6VGn{% endif %}">
+        <a href="/forex" class="lsn_top_nav_qdgwe"><span class="pc_home-chujing lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">全球购</span></a>
+        {% if active_nav == 'global' %}
+        <div class="lsn_son_nav_wrap_TJFu2">
+          <a href="/gifts" class="lsn_son_nav_LbhRN">名店购</a>
+          <a href="/forex" class="lsn_son_nav_LbhRN {% if active_subnav == 'forex' %}active{% endif %}">外币兑换</a>
+        </div>
+        {% endif %}
       </div>
       <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'gifts' %}lsn_first_nav_active_v6VGn{% endif %}">
         <a href="/gifts" class="lsn_top_nav_qdgwe"><span class="pc_home-lipinka lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">礼品卡</span></a>

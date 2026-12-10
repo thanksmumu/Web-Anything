@@ -1,198 +1,183 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ guide.city }}旅游攻略_{{ guide.city }}必去景点与行程推荐 - 携程攻略社区</title>
-  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/assets/official/68f4f66a4d5f817859932d25.css">
-  <link rel="stylesheet" href="/assets/mirror.css">
-  <link rel="stylesheet" href="/assets/guides-extra.css">
-</head>
-<body class="gd-body" data-capture="guide-city-dynamic" data-active-nav="guides" data-guide-city="{{ guide.city }}">
-  <header class="gd-header" id="topLayer">
-    <div class="gd-header-inner">
-      <div class="gd-header-left">
-        <a class="gd-logo" href="/" id="brand-home" title="携程旅行网">
-          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
-        </a>
-        <nav class="gd-top-nav" aria-label="主站导航">
-          <a href="/">首页</a>
-          <a href="/hotels">酒店</a>
-          <a href="/flights">机票</a>
-          <a href="/trains">火车票</a>
-          <a href="/vacations">旅游</a>
-          <a href="/guides/community" class="active">攻略社区</a>
-          <a href="/ai-planner">AI行程助手</a>
-        </nav>
-      </div>
-      <ul id="hp_nfes_accountbar" class="tl_nfes_home_header_account_oS-UF" style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:14px;">
-        <li class="tl_home_header_item_JJ5DU tl_first_item_d1lsj"><a href="/signin" style="color:#0f294d;text-decoration:none;background:#f2f8fe;border-radius:16px;padding:6px 14px;font-size:13px;">登录 / 注册</a></li>
-        <li class="tl_home_header_item_JJ5DU"><div class="tl_pc_home_header_order_gcMhX"><button type="button" class="tl_order_title_kSApX">我的订单</button></div></li>
-        <li class="tl_home_header_item_JJ5DU"><div title="携程客服" class="tl_header_icon_wrapper_GsnJ-"><button type="button" aria-label="携程客服">联系客服</button></div></li>
-      </ul>
-    </div>
-  </header>
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'guides' %}
+{% set active_subnav = '' %}
+{% block extra_head %}
+<link rel="stylesheet" href="/assets/guides-extra.css">
+<style>
+  .gp-wrap { max-width: 1120px; margin: 0 auto; padding: 14px 24px 40px; }
+  .gp-search-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .gp-search-box { flex: 1; display: flex; border: 1.5px solid #0086f6; border-radius: 6px; overflow: hidden; height: 42px; background: #fff; }
+  .gp-search-box input { flex: 1; border: none; outline: none; padding: 0 14px; font-size: 14px; }
+  .gp-search-box button { background: #0086f6; color: #fff; border: none; padding: 0 28px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .gp-myhome-btn { height: 42px; padding: 0 18px; border: 1px solid #dce3ec; border-radius: 6px; background: #fff; color: #333; font-size: 13px; display: inline-flex; align-items: center; white-space: nowrap; }
+  .gp-myhome-btn:hover { border-color: #0086f6; color: #0086f6; }
 
-  <main class="gd-page">
-    <div class="gd-subbar">
-      <div class="gd-crumb">
-        <a href="/">携程首页</a> &gt;
-        <a href="/guides/community">旅游攻略社区</a> &gt;
-        <span>{{ guide.city }}旅游攻略</span>
+  .gp-city-title { display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .gp-city-title h1 { margin: 0; font-size: 26px; font-weight: 600; color: #222; }
+  .gp-city-en { font-size: 18px; color: #99a3b1; font-weight: 400; letter-spacing: .5px; }
+
+  .gp-icon-nav { display: flex; align-items: center; gap: 26px; margin-bottom: 16px; flex-wrap: wrap; font-size: 14px; color: #333; }
+  .gp-icon-nav a { display: inline-flex; align-items: center; gap: 5px; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  .gp-icon-nav a:hover, .gp-icon-nav a.active { color: #0086f6; border-bottom-color: #0086f6; font-weight: 600; }
+
+  .gp-hero-banner { position: relative; height: 356px; border-radius: 10px; overflow: hidden; margin-bottom: 24px; background: #eef3f9; }
+  .gp-hero-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gp-hero-overlay {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 24px 26px 18px;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 22, 42, .72) 100%);
+    color: #fff;
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
+  }
+  .gp-must-tabs { display: flex; gap: 24px; border-bottom: 1px solid #eef1f6; margin-bottom: 16px; }
+  .gp-must-tab { padding: 6px 2px 10px; font-size: 16px; color: #666; border: none; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; }
+  .gp-must-tab.active { color: #222; font-weight: 700; border-bottom-color: #0086f6; }
+
+  .gp-sights-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .gp-sight-card { border-radius: 8px; overflow: hidden; border: 1px solid #edf0f5; background: #fff; display: flex; flex-direction: column; }
+  .gp-sight-card:hover { box-shadow: 0 6px 18px rgba(15, 41, 77, .1); }
+  .gp-sight-card img { width: 100%; height: 158px; object-fit: cover; display: block; }
+  .gp-sight-bd { padding: 10px 12px 12px; }
+  .gp-sight-bd h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #222; }
+  .gp-sight-bd p { margin: 4px 0 0; font-size: 12px; color: #66758c; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (max-width: 960px) { .gp-sights-4 { grid-template-columns: repeat(2, 1fr); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="gp-wrap" data-capture="guide-city-dynamic" data-guide-city="{{ guide.city }}">
+  <!-- Search bar matching you.ctrip.com/place/<city>.html -->
+  <div class="gp-search-bar">
+    <form class="gp-search-box" method="get" action="/you/travels">
+      <input id="_gsSearchKeyword" type="search" name="q" placeholder="搜索城市/景点/游记/问答/住宿" autocomplete="off">
+      <button id="gs_search_btn" type="submit">搜索</button>
+    </form>
+    <a href="/you/members" class="gp-myhome-btn">我的主页 ▸</a>
+  </div>
+
+  <div class="gp-city-title">
+    <h1>{{ guide.city }}</h1>
+    <span class="gp-city-en">{{ guide.en_name }}</span>
+    <span style="margin-left:auto;font-size:12px;color:#66758c;">{{ guide.score }} 分 · {{ guide.review_count }} 条点评 · 最佳季节 {{ guide.best_season }}</span>
+  </div>
+
+  <nav class="gp-icon-nav" aria-label="目的地频道导航">
+    <a href="/guides/{{ guide.slug }}" class="active">首页</a>
+    <a href="#sights-sec">⛰ 景点</a>
+    <a href="/hotels/results?destination={{ guide.city|urlencode }}">🏨 住宿</a>
+    <a href="#food-sec">🍜 美食</a>
+    <a href="/gifts">🛍 购物</a>
+    <a href="/you/travels?q={{ guide.city|urlencode }}">📖 游记</a>
+    <a href="/you/asks?q={{ guide.city|urlencode }}">🧭 当地向导</a>
+    <a href="/vacations/results?destination={{ guide.city|urlencode }}">🌴 旅游度假</a>
+  </nav>
+
+  <!-- Full-width scenic hero matching you.ctrip.com/place/beijing1.html -->
+  <section class="gp-hero-banner">
+    <img src="{{ guide.hero_image }}" alt="{{ guide.city }}风光">
+    <div class="gp-hero-overlay">
+      <div>
+        <div style="font-size:18px;font-weight:700;margin-bottom:4px;">{{ guide.tagline }}</div>
+        <div style="font-size:13px;opacity:.92;max-width:720px;">{{ guide.summary }}</div>
       </div>
-      <div class="gd-search-wrap">
-        <input id="_gsSearchKeyword" class="gd-search-input" type="search" placeholder="搜索城市/景点/美食（如 北京、三亚、西安、鼓浪屿）" autocomplete="off">
-        <button id="gs_search_btn" type="button" class="gd-search-btn">搜索攻略</button>
-        <div id="_gsSearchResult" class="gd-search-dropdown" style="display:none;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="/hotels/results?destination={{ guide.city|urlencode }}" style="padding:7px 16px;background:#0086f6;color:#fff;border-radius:18px;font-size:13px;font-weight:600;">订{{ guide.city }}酒店</a>
+        <a href="/vacations/results?destination={{ guide.city|urlencode }}" style="padding:7px 16px;background:#ff7a00;color:#fff;border-radius:18px;font-size:13px;font-weight:600;">查{{ guide.city }}度假</a>
+        <a href="/ai-planner?destination={{ guide.city|urlencode }}" style="padding:7px 16px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:18px;font-size:13px;">AI定制行程</a>
       </div>
     </div>
+  </section>
 
-    <div class="gd-city-pills" aria-label="热门城市攻略切换">
-      <span class="gd-city-pills-label">热门目的地：</span>
+  <!-- 必玩 / 必吃 / 必逛 tabs -->
+  <div class="gp-must-tabs" id="sights-sec">
+    <button type="button" class="gp-must-tab active">必玩</button>
+    <a href="#food-sec" class="gp-must-tab">必吃</a>
+    <a href="#hotels-sec" class="gp-must-tab">必逛 / 住宿</a>
+    <div style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
       {% for c in all_cities %}
-      <a href="{{ c.href }}" class="gd-city-pill {% if c.slug == guide.slug %}active{% endif %}">{{ c.city }}</a>
+      <a href="{{ c.href }}" style="font-size:12px;padding:3px 10px;border-radius:12px;background:{% if c.slug == guide.slug %}#0086f6;color:#fff{% else %}#f4f6f9;color:#555{% endif %};">{{ c.city }}</a>
       {% endfor %}
     </div>
+  </div>
 
-    <section class="gd-hero">
-      <div class="gd-hero-media">
-        <img src="{{ guide.hero_image }}" alt="{{ guide.city }}风光">
-      </div>
-      <div class="gd-hero-body">
-        <div class="gd-hero-eyebrow">
-          <span class="gd-score-badge">{{ guide.score }} 分 · {{ guide.review_count }} 条旅行点评</span>
-          <span class="gd-region-badge">{{ guide.province }} · {{ guide.en_name }}</span>
+  <div class="gp-sights-4">
+    {% for sight in guide.sights %}
+    <a class="gp-sight-card" href="{{ sight.url }}">
+      <img src="{{ sight.image }}" alt="{{ sight.name }}">
+      <div class="gp-sight-bd">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3>{{ sight.name }}</h3>
+          <span style="font-size:12px;color:#0086f6;font-weight:700;">{{ sight.score }}分</span>
         </div>
-        <h1>{{ guide.city }}旅游攻略</h1>
-        <p class="gd-tagline">{{ guide.tagline }}</p>
-        <p class="gd-summary">{{ guide.summary }}</p>
+        <div style="font-size:11px;color:#8c96a4;">{{ sight.tag }}</div>
+        <p>{{ sight.desc }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
 
-        <div class="gd-meta-row">
-          <div class="gd-meta-item"><span>最佳旅行季</span><strong>{{ guide.best_season }}</strong></div>
-          <div class="gd-meta-item"><span>建议游玩天数</span><strong>{{ guide.suggested_days }}</strong></div>
-          <div class="gd-meta-item"><span>人均预算参考</span><strong>{{ guide.avg_budget }}</strong></div>
-        </div>
-
-        <div class="gd-cta-row">
-          <a class="gd-btn primary" href="/hotels/results?destination={{ guide.city|urlencode }}">预订{{ guide.city }}酒店</a>
-          <a class="gd-btn orange" href="/vacations/results?destination={{ guide.city|urlencode }}">查看{{ guide.city }}旅游度假</a>
-          <a class="gd-btn outline" href="/flights/results?origin={{ default_origin|urlencode }}&destination={{ guide.city|urlencode }}&date=2026-11-04&trip=oneway">查往返{{ guide.city }}机票</a>
-          <a class="gd-btn outline" href="/ai-planner?destination={{ guide.city|urlencode }}">AI定制{{ guide.city }}行程</a>
-          {% if airport_code %}
-          <a class="gd-btn outline" href="/flights/airports/{{ airport_code }}">{{ guide.city }}机场攻略</a>
-          {% endif %}
-        </div>
-      </div>
-    </section>
-
-    <section class="gd-section">
-      <div class="gd-section-head">
-        <h2>{{ guide.city }}必去景点</h2>
-        <div class="gd-highlights">
-          {% for hl in guide.highlights %}
-          <span class="gd-hl-chip">{{ hl }}</span>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="gd-sights-grid">
-        {% for sight in guide.sights %}
-        <a class="gd-sight-card" href="{{ sight.url }}">
-          <div class="gd-sight-img-box">
-            <img src="{{ sight.image }}" alt="{{ sight.name }}">
-            <span class="gd-sight-score">{{ sight.score }} 分</span>
-          </div>
-          <div class="gd-sight-body">
-            <h3>{{ sight.name }}</h3>
-            <span class="gd-sight-tag">{{ sight.tag }}</span>
-            <p>{{ sight.desc }}</p>
-          </div>
-        </a>
-        {% endfor %}
-      </div>
-    </section>
-
-    <section class="gd-section">
-      <div class="gd-section-head">
-        <h2>经典推荐行程</h2>
-        <a class="gd-more-link" href="/ai-planner?destination={{ guide.city|urlencode }}">用 AI行程助手 自由调整天数 &raquo;</a>
-      </div>
-      <div class="gd-itinerary-grid">
-        {% for day in guide.itinerary %}
-        <article class="gd-day-card">
-          <div class="gd-day-top">
-            <span class="gd-day-badge">{{ day.day }}</span>
-            <h3>{{ day.title }}</h3>
-          </div>
-          <ul class="gd-day-steps">
-            <li><strong>上午：</strong>{{ day.morning }}</li>
-            <li><strong>下午：</strong>{{ day.afternoon }}</li>
-            <li><strong>晚上：</strong>{{ day.evening }}</li>
-          </ul>
-        </article>
-        {% endfor %}
-      </div>
-    </section>
-
-    {% if city_hotels %}
-    <section class="gd-section">
-      <div class="gd-section-head">
-        <h2>{{ guide.city }}人气优选酒店</h2>
-        <a class="gd-more-link" href="/hotels/results?destination={{ guide.city|urlencode }}">查看全部{{ guide.city }}酒店 &raquo;</a>
-      </div>
-      <div class="gd-hotels-grid">
-        {% for h in city_hotels %}
-        <a class="gd-hotel-card" href="/hotels/{{ h.id }}">
-          <img src="{{ h.image }}" alt="{{ h.name }}">
-          <div class="gd-hotel-body">
-            <h3>{{ h.name }}</h3>
-            <div class="gd-hotel-sub">{{ h.district }} · {{ h.score }}分</div>
-            <div class="gd-hotel-price">¥<strong>{{ h.price }}</strong><span>起/晚</span></div>
-          </div>
-        </a>
-        {% endfor %}
-      </div>
-    </section>
-    {% endif %}
-
-    <section class="gd-two-col">
-      <div class="gd-section">
-        <div class="gd-section-head">
-          <h2>{{ guide.city }}地道美食推荐</h2>
-        </div>
-        <div class="gd-food-list">
-          {% for food in guide.foods %}
-          <span class="gd-food-chip">{{ food }}</span>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="gd-section">
-        <div class="gd-section-head">
-          <h2>实用出行贴士</h2>
-        </div>
-        <ul class="gd-tips-list">
-          {% for tip in guide.tips %}
-          <li>{{ tip }}</li>
-          {% endfor %}
-        </ul>
-      </div>
-    </section>
-  </main>
-
-  <footer class="gd-footer">
-    <div>
-      <a href="/">携程首页</a>
-      <a href="/guides/community">攻略社区</a>
-      <a href="/hotels">酒店预订</a>
-      <a href="/vacations">旅游度假</a>
-      <a href="/ai-planner">AI行程助手</a>
-      <a href="/customer-service">客服中心</a>
+  <!-- Classic Itinerary -->
+  <section class="gd-section">
+    <div class="gd-section-head">
+      <h2>经典推荐行程（建议 {{ guide.suggested_days }} · 预算 {{ guide.avg_budget }}）</h2>
+      <a class="gd-more-link" href="/ai-planner?destination={{ guide.city|urlencode }}">用 AI行程助手 自由调整天数 »</a>
     </div>
-    <p>携程7×24小时客服热线：95010 / 400-830-6666　Copyright &copy; 1999-2026 ctrip.com</p>
-  </footer>
+    <div class="gd-itinerary-grid">
+      {% for day in guide.itinerary %}
+      <article class="gd-day-card">
+        <div class="gd-day-top">
+          <span class="gd-day-badge">{{ day.day }}</span>
+          <h3>{{ day.title }}</h3>
+        </div>
+        <ul class="gd-day-steps">
+          <li><strong>上午：</strong>{{ day.morning }}</li>
+          <li><strong>下午：</strong>{{ day.afternoon }}</li>
+          <li><strong>晚上：</strong>{{ day.evening }}</li>
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
 
-  <script src="/assets/mirror.js"></script>
-  <script src="/assets/guides-extra.js"></script>
-</body>
-</html>
+  {% if city_hotels %}
+  <section class="gd-section" id="hotels-sec">
+    <div class="gd-section-head">
+      <h2>{{ guide.city }}人气优选酒店</h2>
+      <a class="gd-more-link" href="/hotels/results?destination={{ guide.city|urlencode }}">查看全部{{ guide.city }}酒店 »</a>
+    </div>
+    <div class="gd-hotels-grid">
+      {% for h in city_hotels %}
+      <a class="gd-hotel-card" href="/hotels/{{ h.id }}">
+        <img src="{{ h.image }}" alt="{{ h.name }}">
+        <div class="gd-hotel-body">
+          <h3>{{ h.name }}</h3>
+          <div class="gd-hotel-sub">{{ h.district }} · {{ h.score }}分</div>
+          <div class="gd-hotel-price">¥<strong>{{ h.price }}</strong><span>起/晚</span></div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="gd-two-col" id="food-sec">
+    <div class="gd-section">
+      <div class="gd-section-head"><h2>{{ guide.city }}地道美食推荐</h2></div>
+      <div class="gd-food-list">
+        {% for food in guide.foods %}
+        <span class="gd-food-chip">{{ food }}</span>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="gd-section">
+      <div class="gd-section-head"><h2>实用出行贴士</h2></div>
+      <ul class="gd-tips-list">
+        {% for tip in guide.tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+</div>
+<script src="/assets/guides-extra.js"></script>
+{% endblock %}

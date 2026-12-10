@@ -1,0 +1,334 @@
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'vacations' if l5_mode in ('cruise', 'visa') else 'global' %}
+{% set active_subnav = l5_mode %}
+{% block extra_head %}
+<style>
+  .l5-wrap { max-width: 1120px; margin: 0 auto; padding: 18px 24px 44px; }
+  .l5-flash { background: #edf7ed; border: 1px solid #b7e1ba; color: #1f6e2d; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 13px; }
+
+  /* 1. Cruise (matches cruise.ctrip.com 1:1) */
+  .cr-top { display: flex; align-items: center; gap: 18px; margin-bottom: 16px; flex-wrap: wrap; }
+  .cr-brand { display: flex; align-items: center; gap: 8px; }
+  .cr-brand h1 { margin: 0; font-size: 22px; font-weight: 700; color: #0f294d; line-height: 1.1; }
+  .cr-brand small { display: block; font-size: 11px; color: #8c96a4; font-style: italic; }
+  .cr-search { flex: 1; min-width: 280px; display: flex; border: 2px solid #ff9900; border-radius: 22px; overflow: hidden; height: 40px; background: #fff; }
+  .cr-search select { border: none; border-right: 1px solid #eceff5; padding: 0 14px; font-size: 13px; color: #0f294d; background: #fff; outline: none; }
+  .cr-search input { flex: 1; border: none; outline: none; padding: 0 14px; font-size: 13px; }
+  .cr-search button { background: #ff9900; color: #fff; border: none; padding: 0 28px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .cr-hero-grid { display: grid; grid-template-columns: 268px 1fr; gap: 16px; margin-bottom: 28px; }
+  .cr-side-card { border: 1px solid #e4eaf2; border-top: 4px solid #0086f6; border-radius: 6px; padding: 14px 16px; background: #fff; }
+  .cr-side-sec { padding: 10px 0; border-bottom: 1px solid #f0f3f7; }
+  .cr-side-sec:last-child { border-bottom: none; }
+  .cr-side-sec h3 { margin: 0 0 8px; font-size: 14px; font-weight: 600; color: #0f294d; }
+  .cr-side-links { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: #455873; }
+  .cr-side-links a:hover { color: #0086f6; }
+  .cr-banner { position: relative; height: 224px; border-radius: 6px; overflow: hidden; background: linear-gradient(120deg, #003e9c, #0077d6); }
+  .cr-banner img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .76; }
+  .cr-banner-cap { position: absolute; left: 26px; top: 50%; transform: translateY(-50%); color: #fff; text-shadow: 0 2px 10px rgba(0,20,60,.45); }
+  .cr-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; padding: 12px 16px; background: #fafcff; border: 1px solid #edf1f7; border-radius: 6px; text-align: center; font-size: 13px; color: #0f294d; font-weight: 500; }
+  .cr-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 18px; }
+  .cr-tab { padding: 6px 16px; border-radius: 4px; background: #f4f6f9; color: #455873; font-size: 13px; cursor: pointer; border: none; }
+  .cr-tab.active, .cr-tab:hover { background: #0086f6; color: #fff; font-weight: 600; }
+  .cr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .cr-card { border: 1px solid #e6ebf2; border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .cr-card:hover { box-shadow: 0 6px 18px rgba(15, 41, 77, .1); }
+  .cr-card-img { position: relative; height: 152px; overflow: hidden; }
+  .cr-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cr-card-tag { position: absolute; left: 8px; top: 8px; background: rgba(15,41,77,.78); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 3px; }
+  .cr-card-bd { padding: 11px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+  /* 2. Visa (matches vacations.ctrip.com/visa 1:1) */
+  .vs-hero {
+    position: relative;
+    background: linear-gradient(125deg, #c7e8f5 0%, #dcf2ea 55%, #b5e0ec 100%);
+    padding: 28px 36px;
+    min-height: 350px;
+  }
+  .vs-hero-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 36px; align-items: center; }
+  .vs-cont-card { background: rgba(255,255,255,.94); border-radius: 6px; padding: 10px 16px; box-shadow: 0 6px 20px rgba(15,41,77,.08); }
+  .vs-cont-row { padding: 8px 0; border-bottom: 1px solid #eef1f6; }
+  .vs-cont-row:last-child { border-bottom: none; }
+  .vs-cont-row strong { display: block; font-size: 13px; color: #222; margin-bottom: 4px; }
+  .vs-cont-links { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: #555; }
+  .vs-cont-links a:hover { color: #0086f6; }
+  .vs-pillars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; padding: 16px 0; border-bottom: 1px solid #eef1f6; text-align: center; font-size: 13px; color: #5b6d82; margin-bottom: 26px; }
+  .vs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .vs-card { border: 1px solid #e6ebf2; border-radius: 6px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+  .vs-card-img { position: relative; height: 144px; overflow: hidden; }
+  .vs-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vs-vip-ribbon { position: absolute; right: 0; top: 0; background: #0086f6; color: #fff; font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 0 0 0 8px; }
+  .vs-card-cap { background: #1e2430; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; min-height: 64px; }
+
+  /* 3. Forex (matches forex.ctrip.com 1:1) */
+  .fx-hero {
+    background: linear-gradient(120deg, #f8ece3 0%, #f3e0d3 55%, #f7ece4 100%);
+    padding: 32px 36px;
+  }
+  .fx-hero-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 340px 1fr; gap: 44px; align-items: center; }
+  .fx-qr-card { background: #fff; border-radius: 10px; padding: 20px 24px; text-align: center; box-shadow: 0 8px 24px rgba(80,40,10,.08); }
+  .fx-trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 22px 0; border-bottom: 1px solid #eef1f6; margin-bottom: 24px; }
+  .fx-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .fx-panel { background: #fff; border: 1px solid #e6ebf2; border-radius: 8px; padding: 20px 22px; }
+  .fx-rate-row { display: grid; grid-template-columns: 140px 1fr 1fr; padding: 10px 0; border-bottom: 1px dashed #edf0f5; font-size: 13px; align-items: center; }
+  @media (max-width: 960px) {
+    .cr-hero-grid, .vs-hero-inner, .fx-hero-inner, .fx-grid2 { grid-template-columns: 1fr; }
+    .cr-grid, .vs-grid, .fx-trust { grid-template-columns: repeat(2, 1fr); }
+    .vs-pillars { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if l5_mode == 'cruise' %}
+<div class="l5-wrap">
+  <div class="cr-top">
+    <div class="cr-brand">
+      <span style="font-size:32px;">🚢</span>
+      <div><h1>邮轮旅行</h1><small>cruise travel</small></div>
+    </div>
+    <form class="cr-search" method="get" action="/cruise">
+      <select name="city">
+        <option value="上海" {% if city == '上海' %}selected{% endif %}>⚓ 上海</option>
+        <option value="天津" {% if city == '天津' %}selected{% endif %}>⚓ 天津</option>
+        <option value="广州" {% if city == '广州' %}selected{% endif %}>⚓ 广州</option>
+        <option value="新加坡" {% if city == '新加坡' %}selected{% endif %}>⚓ 新加坡</option>
+      </select>
+      <input type="text" name="q" value="{{ q }}" placeholder="搜索邮轮、航线或目的地（如：海洋光谱号、爱达魔都号、日本）">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+
+  <div class="cr-hero-grid">
+    <div class="cr-side-card">
+      <div class="cr-side-sec">
+        <h3>⚓ 出发城市</h3>
+        <div class="cr-side-links">
+          {% for c in ['上海','重庆','天津','广州','新加坡'] %}
+          <a href="/cruise?city={{ c }}">{{ c }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="cr-side-sec">
+        <h3>📅 出行时间</h3>
+        <div class="cr-side-links">
+          {% for t in ['元旦节','春节','12月','1月','2月'] %}
+          <a href="/cruise?q={{ t }}">{{ t }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      <div class="cr-side-sec">
+        <h3>🧭 热门航线</h3>
+        <div class="cr-side-links">
+          {% for r in ['日韩','东南亚','三峡河轮','地中海','北极','欧洲河轮'] %}
+          <a href="/cruise?q={{ r }}">{{ r }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div>
+      <a href="/vacations/detail/{{ packages[0].id if packages else 'p95018801' }}" class="cr-banner" style="display:block;">
+        <img src="/assets/vacations/128185c3e550ae98bf22ec7e.jpg" alt="携程精选豪华邮轮航线">
+        <div class="cr-banner-cap">
+          <div style="font-size:13px;letter-spacing:1px;opacity:.92;">CTRIP CRUISE · 海上度假精选</div>
+          <div style="font-size:32px;font-weight:800;margin:6px 0;">豪华邮轮奇遇季</div>
+          <div style="font-size:14px;">上海 / 新加坡母港启航 · 爱达·魔都号 / 海洋光谱号 / MSC荣耀号</div>
+        </div>
+      </a>
+      <div class="cr-pillars">
+        <div>🛂 签证材料简单</div>
+        <div>🍽 一张船票，吃住全含</div>
+        <div>👨‍👩‍👧‍👦 一家大小，尽享团圆</div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="margin:0 0 4px;font-size:22px;color:#0f294d;">热门航线</h2>
+  <div class="cr-tabs">
+    {% for r in ['日韩','东南亚','三峡河轮','南北极','地中海','欧洲河轮','加勒比海','澳新','中东','西沙群岛'] %}
+    <a href="/cruise?q={{ '' if r == '日韩' else r }}" class="cr-tab {% if (not q and r == '日韩') or q == r %}active{% endif %}">{{ r }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="cr-grid">
+    {% for p in packages %}
+    <a href="/vacations/detail/{{ p.id }}" class="cr-card">
+      <div class="cr-card-img">
+        <img src="{{ p.image }}" alt="{{ p.title }}">
+        <span class="cr-card-tag">{{ p.category or '日韩航线' }}</span>
+      </div>
+      <div class="cr-card-bd">
+        <div style="font-size:14px;font-weight:600;color:#222;line-height:1.45;margin-bottom:8px;">{{ p.title }}</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-size:12px;color:#8c96a4;">{{ p.departure }}出发 · {{ p.score }}分</span>
+          <strong style="color:#ff6600;font-size:18px;">¥{{ p.adult_price }}<small style="font-size:11px;font-weight:400;">起</small></strong>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+{% elif l5_mode == 'visa' %}
+<section class="vs-hero">
+  <div class="vs-hero-inner">
+    <div class="vs-cont-card">
+      {% for cont, countries in [
+        ('亚洲', ['日本','韩国','越南','印度尼西亚','新加坡','泰国']),
+        ('欧洲', ['英国','意大利','西班牙','法国','瑞士','德国']),
+        ('美洲', ['美国','加拿大','阿根廷','巴西','墨西哥']),
+        ('大洋洲', ['澳大利亚','新西兰']),
+        ('非洲', ['埃及','肯尼亚','摩洛哥','南非'])
+      ] %}
+      <div class="vs-cont-row">
+        <strong>{{ cont }}</strong>
+        <div class="vs-cont-links">
+          {% for cn in countries %}
+          <a href="/vacations/visa?q={{ cn }}">{{ cn }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div>
+      <form method="get" action="/vacations/visa" style="display:flex;max-width:440px;margin:0 0 28px auto;border-radius:4px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.08);">
+        <input type="text" name="q" value="{{ q }}" placeholder="请输入签证国家/地区（如：日本、意大利、美国）" style="flex:1;height:40px;border:none;padding:0 14px;font-size:13px;outline:none;">
+        <button type="submit" style="background:#ff9900;color:#fff;border:none;padding:0 24px;font-size:14px;font-weight:600;cursor:pointer;">搜索</button>
+      </form>
+      <div style="font-size:16px;color:#d68a1a;font-style:italic;font-weight:600;">Good Trip</div>
+      <h1 style="margin:4px 0 10px;font-size:38px;color:#0f5c43;line-height:1.25;">公证认证太繁琐？<br>携程一站全搞定</h1>
+      <p style="margin:0;font-size:18px;color:#285046;">全流程线上办理 · 7×24小时 1对1 签证顾问服务</p>
+    </div>
+  </div>
+</section>
+
+<div class="l5-wrap">
+  {% if flash_msg %}<div class="l5-flash">{{ flash_msg }}</div>{% endif %}
+  <div class="vs-pillars">
+    <div><strong>客户至上 专业服务</strong><br><small>CUSTOMER</small></div>
+    <div><strong>快捷服务 实时掌控</strong><br><small>TIME</small></div>
+    <div><strong>热诚周到 办签无忧</strong><br><small>RESPONSIBILITY</small></div>
+    <div><strong>多重平台 预订随心</strong><br><small>INTERFACE</small></div>
+    <div><strong>更优价格 更多实惠</strong><br><small>PRICE</small></div>
+  </div>
+
+  <div style="text-align:center;margin-bottom:20px;">
+    <h2 style="margin:0 0 8px;font-size:24px;color:#222;">超级VIP</h2>
+    <div style="font-size:12px;color:#8c96a4;">7×24小时1对1签证顾问服务 ｜ 专业签证材料讲解及方案分析 ｜ 在线预审资料及专业制作签证材料 ｜ 陪同递签、录取指纹、面签辅导</div>
+  </div>
+
+  <div class="vs-grid">
+    {% for v in visas %}
+    <div class="vs-card">
+      <div class="vs-card-img">
+        <img src="{{ v.image }}" alt="{{ v.title }}">
+        <span class="vs-vip-ribbon">VIP</span>
+      </div>
+      <div class="vs-card-cap">
+        <div style="font-size:12px;line-height:1.45;">{{ v.title }}</div>
+        <strong style="color:#ff9900;font-size:17px;white-space:nowrap;">¥{{ v.price }}</strong>
+      </div>
+      <form method="post" action="/vacations/visa" style="padding:10px 12px;background:#fafbfd;display:flex;justify-content:space-between;align-items:center;">
+        <input type="hidden" name="visa_title" value="{{ v.title }}">
+        <input type="hidden" name="visa_price" value="{{ v.price }}">
+        <span style="font-size:11px;color:#66758c;">{{ v.note }}</span>
+        <button type="submit" style="background:#0086f6;color:#fff;border:none;border-radius:4px;padding:5px 12px;font-size:12px;cursor:pointer;">立即预约办签</button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% else %}
+<!-- Forex (matches forex.ctrip.com 1:1) -->
+<section class="fx-hero">
+  <div class="fx-hero-inner">
+    <div class="fx-qr-card">
+      <div style="font-size:14px;font-weight:700;color:#0076e6;margin-bottom:10px;">国家外汇管理局特许经营</div>
+      <img src="/assets/official/ea4a36b97e3cc0de3d057abb.jpg" alt="手机换外币二维码" style="width:168px;height:168px;border:1px solid #eef1f6;padding:6px;margin-bottom:10px;">
+      <div style="display:inline-block;padding:6px 20px;background:#eef6ff;color:#0076e6;border-radius:20px;font-size:13px;font-weight:600;">扫一扫 手机换外币</div>
+    </div>
+    <div>
+      <h1 style="margin:0 0 12px;font-size:40px;color:#c98d6e;line-height:1.25;">手机扫一扫<br>3步换外币</h1>
+      <p style="margin:0 0 20px;font-size:14px;color:#7a6256;">支持美元、日元、韩元、泰铢、欧元、港币、新加坡元等 45 种外币在线预约，机场/口岸免排队快速取钞。</p>
+      <div style="background:#fff;border-radius:8px;padding:16px 18px;box-shadow:0 4px 14px rgba(0,0,0,.05);max-width:480px;">
+        <div style="font-size:13px;font-weight:600;color:#0f294d;margin-bottom:10px;">实时换汇试算</div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <input type="number" id="fx-cny" value="5000" min="100" step="100" style="width:120px;height:36px;border:1px solid #dce3ec;border-radius:4px;padding:0 10px;font-size:14px;">
+          <span style="font-size:13px;color:#555;">人民币 ≈</span>
+          <select id="fx-cur" style="height:36px;border:1px solid #dce3ec;border-radius:4px;padding:0 10px;font-size:13px;">
+            <option value="6.9292">美元 USD</option>
+            <option value="0.043696">日元 JPY</option>
+            <option value="0.0055">韩元 KRW</option>
+            <option value="0.2143">泰铢 THB</option>
+            <option value="7.6718">欧元 EUR</option>
+            <option value="0.8844">港元 HKD</option>
+            <option value="5.4992">新加坡元 SGD</option>
+          </select>
+          <strong id="fx-out" style="color:#ff5a00;font-size:18px;">721.58</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="l5-wrap">
+  <div class="fx-trust">
+    <div><strong>🛡 专业合作有保障</strong><div style="font-size:12px;color:#8c96a4;margin-top:4px;">接入多家银行、特许机构</div></div>
+    <div><strong>💳 专属外币零钱包</strong><div style="font-size:12px;color:#8c96a4;margin-top:4px;">提供45种外币兑换</div></div>
+    <div><strong>✈ 机场快速取钞</strong><div style="font-size:12px;color:#8c96a4;margin-top:4px;">网点覆盖机场、口岸免排队</div></div>
+    <div><strong>⚡ 线上下单更划算</strong><div style="font-size:12px;color:#8c96a4;margin-top:4px;">天天精彩活动畅享优惠</div></div>
+  </div>
+
+  <div class="fx-grid2">
+    <div class="fx-panel">
+      <h2 style="margin:0 0 12px;font-size:18px;color:#222;">今日汇率</h2>
+      {% for name, buy, sell in [
+        ('🇺🇸 美元 USD', '655.81', '692.92'),
+        ('🇯🇵 日元 JPY', '4.0004', '4.3696'),
+        ('🇰🇷 韩元 KRW', '0.4774', '0.5500'),
+        ('🇹🇭 泰铢 THB', '18.66', '21.43'),
+        ('🇪🇺 欧元 EUR', '697.84', '767.18'),
+        ('🇭🇰 港元 HKD', '83.96', '88.44'),
+        ('🇸🇬 新加坡元 SGD', '497.30', '549.92')
+      ] %}
+      <div class="fx-rate-row">
+        <strong>{{ name }}</strong>
+        <span style="color:#66758c;">买入 <strong>{{ buy }}</strong></span>
+        <span style="color:#0086f6;">卖出 <strong>{{ sell }}</strong></span>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <div class="fx-panel">
+        <h2 style="margin:0 0 14px;font-size:18px;color:#222;">合作伙伴</h2>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:13px;font-weight:600;color:#455873;">
+          <span style="padding:8px 14px;background:#f7f9fc;border-radius:4px;">Travelex 通济隆</span>
+          <span style="padding:8px 14px;background:#f7f9fc;border-radius:4px;">联合货币 United Money</span>
+          <span style="padding:8px 14px;background:#f7f9fc;border-radius:4px;">浦发银行 SPD BANK</span>
+          <span style="padding:8px 14px;background:#f7f9fc;border-radius:4px;">中国银行上海市分行</span>
+        </div>
+      </div>
+      <div class="fx-panel">
+        <h2 style="margin:0 0 14px;font-size:18px;color:#222;">兑换流程</h2>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;font-size:13px;">
+          <div style="padding:12px;background:#f4f9ff;border-radius:6px;"><strong>第一步</strong><div style="margin-top:4px;color:#555;">填写预约订单</div></div>
+          <div style="padding:12px;background:#f4f9ff;border-radius:6px;"><strong>第二步</strong><div style="margin-top:4px;color:#555;">网上锁汇支付</div></div>
+          <div style="padding:12px;background:#f4f9ff;border-radius:6px;"><strong>第三步</strong><div style="margin-top:4px;color:#555;">机场网点取钞</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const cny = document.getElementById('fx-cny'), cur = document.getElementById('fx-cur'), out = document.getElementById('fx-out');
+  function calc(){
+    const v = parseFloat(cny.value || '0') || 0;
+    const r = parseFloat(cur.value || '1') || 1;
+    out.textContent = (v / r).toFixed(2);
+  }
+  if (cny && cur) { cny.addEventListener('input', calc); cur.addEventListener('change', calc); calc(); }
+})();
+</script>
+{% endif %}
+{% endblock %}
