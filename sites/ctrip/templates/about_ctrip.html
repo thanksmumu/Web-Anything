@@ -27,7 +27,11 @@
 
       <div class="biz-header-actions">
         <a href="/orders" class="biz-link-muted">我的订单</a>
+        {% if session_state and session_state.signed_in %}
+        <a href="/my/home" class="biz-btn-outline">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
+        {% else %}
         <a href="/signin" class="biz-btn-outline">登录</a>
+        {% endif %}
       </div>
     </div>
   </header>

@@ -1,91 +1,14 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page_title or '携程旅行网' }}</title>
-  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/assets/pc_verticals.css">
-</head>
-<body class="ct-pc-body" data-active-nav="{{ active_nav or '' }}">
-  <header class="pv-header">
-    <div class="pv-header-top">
-      <div class="pv-brand">
-        <a href="/" class="pv-logo" title="携程旅行网首页">
-          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
-        </a>
-      </div>
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'attractions' if active_nav == 'attractions' else ('buses' if active_nav == 'transport' else ('cars' if active_nav == 'cars' else ('guides' if active_nav == 'guides' else ('finance' if active_nav == 'finance' else active_nav)))) %}
+{% block extra_head %}
+<link rel="stylesheet" href="/assets/pc_verticals.css">
+<style>
+  #ctrip_pc_main.pv-main-wrap { max-width: 1180px; width: 100%; margin: 0 auto; padding: 18px 24px 32px; background: #fff; }
+</style>
+{% endblock %}
 
-      <form class="pv-global-search" method="get" action="/hotels/results">
-        <input type="text" name="keyword" placeholder="搜索酒店、景点门票、攻略或目的地..." autocomplete="off">
-        <button type="submit">搜索</button>
-      </form>
+{% block main_class %}pv-main-wrap{% endblock %}
 
-      <div class="pv-header-actions">
-        {% if session_state.signed_in and session_state.profile %}
-        <a href="/my/home" class="pv-pill-link">
-          <img class="pv-avatar-sm" src="{{ session_state.profile.avatar }}" alt="">
-          <span>{{ session_state.profile.nickname }}</span>
-        </a>
-        <a href="/finance" class="pv-pill-link">
-          余额 <strong data-wallet-balance>¥{{ '%.0f'|format(session_state.profile.wallet_balance) }}</strong>
-        </a>
-        {% else %}
-        <a href="/signin" class="pv-pill-link">登录 / 注册</a>
-        {% endif %}
-        <a href="/orders" class="pv-pill-link">我的订单 ({{ order_count }})</a>
-        <a href="/my/messages" class="pv-pill-link">
-          通知
-          {% if session_state.unread_count > 0 %}
-          <span class="pv-badge-red">{{ session_state.unread_count }}</span>
-          {% endif %}
-        </a>
-        <a href="/m" class="pv-pill-link">手机版</a>
-        <a href="/dual" class="pv-pill-link pv-pill-link--accent">PC+手机双端</a>
-      </div>
-    </div>
-
-    <nav class="pv-nav-strip" aria-label="携程主频道">
-      <div class="pv-nav-inner">
-        <a href="/" class="pv-nav-item">首页</a>
-        <a href="/hotels" class="pv-nav-item {% if active_nav == 'hotels' %}is-active{% endif %}">酒店</a>
-        <a href="/flights" class="pv-nav-item {% if active_nav == 'flights' %}is-active{% endif %}">机票</a>
-        <a href="/trains" class="pv-nav-item {% if active_nav == 'trains' %}is-active{% endif %}">火车票</a>
-        <a href="/vacations" class="pv-nav-item {% if active_nav == 'vacations' %}is-active{% endif %}">旅游度假</a>
-        <a href="/attractions" class="pv-nav-item {% if active_nav == 'attractions' %}is-active{% endif %}">门票·玩乐</a>
-        <a href="/buses" class="pv-nav-item {% if active_nav == 'transport' %}is-active{% endif %}">汽车·船票</a>
-        <a href="/cars/rental" class="pv-nav-item {% if active_nav == 'cars' %}is-active{% endif %}">用车·租车</a>
-        <a href="/guides/community" class="pv-nav-item {% if active_nav == 'guides' %}is-active{% endif %}">攻略社区</a>
-        <a href="/ai-planner" class="pv-nav-item">AI行程</a>
-        <a href="/finance" class="pv-nav-item {% if active_nav == 'finance' %}is-active{% endif %}">钱包·金融</a>
-        <a href="/gifts" class="pv-nav-item">礼品卡</a>
-        <a href="/corporate" class="pv-nav-item">企业商旅</a>
-      </div>
-    </nav>
-  </header>
-
-  <main class="pv-main">
-    {% block content %}{% endblock %}
-  </main>
-
-  <footer class="pv-footer">
-    <div class="pv-footer-links">
-      <a href="/">携程首页</a>
-      <a href="/hotels">酒店预订</a>
-      <a href="/flights">机票查询</a>
-      <a href="/trains">火车票</a>
-      <a href="/attractions">门票玩乐</a>
-      <a href="/cars/rental">用车租车</a>
-      <a href="/buses">汽车船票</a>
-      <a href="/guides/community">同路人攻略社区</a>
-      <a href="/finance">携程钱包</a>
-      <a href="/customer-service">客服中心</a>
-      <a href="/m">手机端 H5</a>
-      <a href="/dual">双端实时同步</a>
-    </div>
-    <div>Copyright © 1999-2026 Ctrip.com (Web-Anything Unified Dual-Surface Replica) · 全业务 SQLite 双端实时同步</div>
-  </footer>
-
-  <script src="/assets/pc_verticals.js"></script>
-</body>
-</html>
+{% block extra_scripts %}
+<script src="/assets/pc_verticals.js"></script>
+{% endblock %}

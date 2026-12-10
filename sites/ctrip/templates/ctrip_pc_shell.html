@@ -156,7 +156,7 @@
         {% endif %}
       </div>
       <div class="lsn_first_nav_wrap_LZamG">
-        <a href="/guides/community" class="lsn_top_nav_qdgwe"><span class="pc_home-travelmap lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">旅游地图</span></a>
+        <a href="/guides/shanghai" class="lsn_top_nav_qdgwe"><span class="pc_home-travelmap lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">旅游地图</span></a>
       </div>
 
       <div class="lsn_left_nav_border_ItHt7"></div>
@@ -208,7 +208,7 @@
             <li>
               <a href="/my/home" class="tl_login_pill">
                 <img src="/assets/hotels/a7c43f81c4478e3125047b19.jpg" alt="">
-                <span>{{ display_name or '尊敬的黄金贵宾' }}</span>
+                <span>{{ (session_state.display_name if session_state else None) or display_name or '尊敬的黄金贵宾' }}</span>
               </a>
             </li>
             <li class="tl_space_vertical_line_Ng4Lz tl_hide_sm"></li>
@@ -224,7 +224,7 @@
       </div>
     </header>
 
-    <main id="ctrip_pc_main">
+    <main id="ctrip_pc_main" class="{% block main_class %}{% endblock %}">
       {% block content %}{% endblock %}
     </main>
 

@@ -51,7 +51,11 @@
 
       <div class="biz-header-actions">
         <a href="/" class="biz-link-muted" id="corp-back-personal">返回携程个人版</a>
+        {% if session_state and session_state.signed_in %}
+        <a href="/my/home" class="biz-btn-outline" id="corp-member-link">{{ session_state.display_name or '尊敬的黄金贵宾' }}</a>
+        {% else %}
         <a href="/signin" class="biz-btn-outline" id="corp-signin-link">登录</a>
+        {% endif %}
         <a href="#consult-form" class="biz-btn-primary" id="corp-apply-top" data-scroll-consult="true">立即申请</a>
       </div>
     </div>

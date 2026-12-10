@@ -118,6 +118,20 @@ body .screen-right .filter-list.mirror-filter-expanded{height:auto!important;max
 @media(max-width:1000px){body[data-capture] .tl_pc_home_header_order_gcMhX #account-order-menu{left:calc(50% - 80px)}}
 @media(max-width:900px){body[data-capture^="ai-planner"]{min-width:0}}
 @media(max-width:900px){body[data-capture="train-home"] #hp_container{padding-left:76px!important}body[data-capture="train-home"] #leftSideNavLayer .lsn_small_left_nav_container_KMgI-{width:76px}body[data-capture="train-home"] #leftSideNavLayer .lsn_top_nav_font_4h1KU,body[data-capture="train-home"] #leftSideNavLayer .lsn_son_nav_wrap_TJFu2{display:none!important}}
+
+/* Safety guard: collapsed mini left nav must never show squeezed submenus */
+#leftSideNavLayer .lsn_mini_left_nav_container_TASuN .lsn_son_nav_wrap_TJFu2{display:none!important}
+
+/* /help search submit button: flex layout so button never wraps under overflow:hidden */
+.m_search{display:flex!important;align-items:stretch!important;width:560px!important;max-width:100%!important;height:34px!important;background:#fff!important;border:1px solid #0086f6!important;border-radius:3px!important;overflow:hidden!important}
+.m_search .keyword{flex:1!important;min-width:0!important;width:auto!important;height:100%!important;float:none!important;border:0!important;padding:0 12px!important;box-sizing:border-box!important}
+.m_search .submit{float:none!important;flex-shrink:0!important;text-indent:0!important;background:#0086f6!important;color:#fff!important;font-size:14px!important;line-height:32px!important;font-weight:600!important;border:none!important;border-radius:0!important;padding:0 16px!important;width:100px!important;height:100%!important;cursor:pointer!important}
+.m_search .submit:hover{background:#0073d6!important}
+
+/* /vacations directory rows & search input: prevent vertical row slicing */
+body[data-capture="vacation-home"] .main_nav .nav_item,
+body[data-capture="vacation-home"] .category_list li{height:auto!important;overflow:visible!important}
+body[data-capture="vacation-home"] .search_wrap input{min-width:260px!important}
 @media(max-width:1400px){body[data-capture^="car-"] #hp_container{padding-left:76px!important}body[data-capture^="car-"] #leftSideNavLayer .lsn_small_left_nav_container_KMgI-{width:76px}body[data-capture^="car-"] #leftSideNavLayer .lsn_top_nav_font_4h1KU,body[data-capture^="car-"] #leftSideNavLayer .lsn_son_nav_wrap_TJFu2{display:none!important}}
 @media(max-width:1180px){html:has(body[data-capture^="car-"]),body[data-capture^="car-"]{overflow-x:clip!important;min-width:0!important}body[data-capture^="car-"] #hp_container,body[data-capture^="car-"] .content,body[data-capture^="car-"] .fl_footer_wrap_ow234,body[data-capture^="car-"] .fl_footer_link_list_OWItH{max-width:100%!important;width:auto!important;min-width:0!important;box-sizing:border-box!important}body[data-capture^="car-"] .fl_footer_link_list_OWItH{display:flex!important;flex-wrap:wrap!important;gap:12px!important}body[data-capture^="car-"] img.cont-image{max-width:100%!important;height:auto!important;display:block}}
 .cui_search_list .search_list_hotel p{line-height:16.5px}

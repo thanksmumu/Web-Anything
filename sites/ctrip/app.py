@@ -141,6 +141,11 @@ def global_search_history():
     return jsonify({'entries': search_history.entries()})
 
 
+@app.get('/favicon.ico')
+def favicon():
+    return redirect('/assets/official/f0a4f00a25edf29fe7176214.ico')
+
+
 @app.get('/trains')
 def trains():
     return render_template('capture-train-home.html')

@@ -43,8 +43,9 @@
   };
 
   if (submit) {
-    if (submit.classList.contains('submit') && !submit.value) {
+    if (submit.classList.contains('submit')) {
       submit.value = '搜索帮助';
+      submit.style.cssText = 'float:none!important;flex-shrink:0!important;background:#0086f6!important;color:#fff!important;font-size:14px!important;line-height:32px!important;height:100%!important;text-indent:0!important;border:0!important;padding:0 16px!important;width:100px!important;font-weight:600!important;cursor:pointer!important;';
     }
     if (submit.classList.contains('s-btn') && !submit.value) {
       submit.value = '搜索';
@@ -100,6 +101,7 @@
     link.addEventListener('click', event => {
       event.preventDefault();
       document.querySelectorAll('#userUlTab li').forEach(item => item.classList.toggle('current', item === tab));
+      try { history.replaceState(null, '', '/help?tab=' + encodeURIComponent(tab.id)); } catch (_) {}
       renderHotTab(tab.id);
     });
   });

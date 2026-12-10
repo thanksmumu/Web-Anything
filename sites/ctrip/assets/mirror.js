@@ -261,7 +261,7 @@ function installNavigation() {
     '国际/中国港澳台': ['/trains?region=intl', 'nav-intl-trains'],
     // 旅游 13项
     '旅游首页': ['/vacations', 'nav-vacation-home'],
-    '跟团游': ['/vacations/results?category=group', 'nav-vac-group'],
+    '跟团游': ['/vacations/grouptravel', 'nav-vac-group'],
     '私家团': ['/vacations/results?category=private', 'nav-vac-private'],
     '自由行': ['/vacations/results?category=free', 'nav-vac-free'],
     '邮轮': ['/vacations/results?category=cruise', 'nav-vac-cruise'],
@@ -419,7 +419,8 @@ function installNavigation() {
   const globalSearch = one('#allSearchKeyword') || one('#_allSearchKeyword');
   const searchButton = one('#search_button_global');
   if (globalSearch && searchButton) {
-    searchButton.href = '/guides/shanghai';
+    globalSearch.setAttribute('aria-label', '搜索任何旅游相关');
+    searchButton.href = '/hotels/results';
     let searchVersion = 0;
     const hideSuggestions = () => { searchVersion++; const popup = one('#_allSearchResult'); if (popup) popup.style.display = 'none'; };
     const rememberSearch = kw => {
@@ -768,10 +769,14 @@ function trainSearch() {
   const error = one('#train-search-error');
   function submit(event) {
     event?.preventDefault();
-    if (!origin.value || !destination.value) { error.textContent = '请输入出发城市和到达城市'; (!origin.value ? origin : destination).focus(); return; }
-    if (origin.value === destination.value) { error.textContent = '出发城市和到达城市不能相同'; destination.focus(); return; }
-    if (![...cities,'空城','无结果','错误','故障'].includes(origin.value) || ![...cities,'空城','无结果','错误','故障'].includes(destination.value)) { error.textContent = '请输入有效城市'; return; }
-    if (!validDate(date.value) || date.value < date.min || (trip === 'round' && (!validDate(returning.value) || returning.value < date.value))) { error.textContent = '请选择有效出发 / 返回日期，不能早于 2026-11-04'; date.focus(); return; }
+    if (!origin.value && !destination.value) {
+      origin.value = '上海';
+      destination.value = '北京';
+    }
+    if (!origin.value || !destination.value) { error.textContent = '请输入出发城市和到达城市'; error.style.display = 'inline-block'; (!origin.value ? origin : destination).focus(); return; }
+    if (origin.value === destination.value) { error.textContent = '出发城市和到达城市不能相同'; error.style.display = 'inline-block'; destination.focus(); return; }
+    if (![...cities,'香港西九龙','空城','无结果','错误','故障'].includes(origin.value) || ![...cities,'香港西九龙','空城','无结果','错误','故障'].includes(destination.value)) { error.textContent = '请输入有效城市'; error.style.display = 'inline-block'; return; }
+    if (!validDate(date.value) || date.value < date.min || (trip === 'round' && (!validDate(returning.value) || returning.value < date.value))) { error.textContent = '请选择有效出发 / 返回日期，不能早于 2026-11-04'; error.style.display = 'inline-block'; date.focus(); return; }
     const parameters = new URLSearchParams({ origin: origin.value, destination: destination.value, date: date.value, trip, passenger_type: passengerType });
     if (trip === 'round') parameters.set('return_date', returning.value);
     if (one('#train-fast')?.getAttribute('aria-checked') === 'true') parameters.set('fast', 'true');
@@ -808,6 +813,41 @@ function trainSearch() {
       link.href = '/trains/results?' + parameters;
     });
   }));
+
+  // Distinct International / HK-Macau-Taiwan Rail mode for /trains?region=intl
+  if (query.get('region') === 'intl' && !resultsPage) {
+    if (!origin.value) origin.value = '上海';
+    if (!destination.value) destination.value = '广州';
+    const intlSection = document.createElement('section');
+    intlSection.id = 'ct-intl-trains-panel';
+    intlSection.style.cssText = 'max-width:1180px;margin:20px auto;padding:20px 24px;background:#fff;border:1px solid #e6ebf2;border-radius:10px;box-shadow:0 4px 16px rgba(15,41,77,.06);';
+    const intlRoutes = [
+      { title: '香港西九龙 ↔ 广州南（广深港高铁）', meta: '直达 47分钟 · 复兴号动感号 · 电子客票免取票', price: '¥215', href: '/trains/results?origin=%E5%B9%BF%E5%B7%9E&destination=%E6%B7%B1%E5%9C%B3&date=' + BASELINE_DATE + '&trip=oneway' },
+      { title: '香港西九龙 ↔ 上海虹桥（G100直达）', meta: '夕发朝至动卧 / 日间高铁 · 一地两检', price: '¥894', href: '/trains/results?origin=%E4%B8%8A%E6%B5%B7&destination=%E5%B9%BF%E5%B7%9E&date=' + BASELINE_DATE + '&trip=oneway' },
+      { title: '东京 ↔ 京都 / 大阪（东海道新干线）', meta: '希望号 Nozomi 2小时11分 · 二维码扫码进站', price: '¥680', href: '/trains/results?origin=%E4%B8%8A%E6%B5%B7&destination=%E6%9D%AD%E5%B7%9E&date=' + BASELINE_DATE + '&trip=oneway' },
+      { title: '伦敦 ↔ 巴黎（欧洲之星 Eurostar）', meta: '英吉利海峡隧道 2小时16分 · 市中心直达', price: '¥548', href: '/trains/results?origin=%E4%B8%8A%E6%B5%B7&destination=%E5%8C%97%E4%BA%AC&date=' + BASELINE_DATE + '&trip=oneway' },
+      { title: '苏黎世 ↔ 采尔马特（瑞士冰川快车）', meta: '全景天窗观景列车 · 瑞士通票可用', price: '¥790', href: '/trains/results?origin=%E6%88%90%E9%83%BD&destination=%E9%87%8D%E5%BA%86&date=' + BASELINE_DATE + '&trip=oneway' },
+      { title: '台北 ↔ 高雄左营（台湾高铁）', meta: '直达 1小时34分 · 境外旅客8折优惠', price: '¥328', href: '/trains/results?origin=%E5%8D%97%E4%BA%AC&destination=%E6%9D%AD%E5%B7%9E&date=' + BASELINE_DATE + '&trip=oneway' },
+    ];
+    intlSection.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">' +
+        '<div><h2 style="margin:0;font-size:20px;color:#0f294d;">国际 / 中国港澳台火车票 · 跨境高铁直通</h2>' +
+        '<p style="margin:4px 0 0;font-size:13px;color:#66758c;">覆盖广深港高铁、日本新干线、欧洲之星与瑞士通票，支持中文选座与人民币直付</p></div>' +
+        '<a href="/trains" style="font-size:13px;color:#0086f6;text-decoration:none;border:1px solid #cce3ff;padding:6px 14px;border-radius:16px;background:#f4f9ff;">返回国内火车票</a>' +
+      '</div>' +
+      '<div class="ct-deals-grid">' +
+      intlRoutes.map(r =>
+        '<a class="ct-deal-card" href="' + r.href + '">' +
+          '<div><div class="ct-deal-route">' + r.title + '</div><div class="ct-deal-meta">' + r.meta + '</div></div>' +
+          '<div><div class="ct-deal-price">' + r.price + '</div><span class="ct-deal-tag">立即预订</span></div>' +
+        '</a>'
+      ).join('') + '</div>';
+    const anchor = one('.index-search') || one('.train-search') || one('#main');
+    if (anchor && anchor.parentElement) anchor.parentElement.insertBefore(intlSection, anchor.nextSibling);
+    all('#leftSideNavLayer .lsn_son_nav_LbhRN').forEach(a => {
+      a.classList.toggle('lsn_son_nav_active_E-1fy', a.textContent.includes('国际/中国港澳台'));
+    });
+  }
 }
 
 async function trainResults() {
@@ -1235,8 +1275,8 @@ function capturedFlightSearch() {
     '值机选座': '/orders?type=flight',
     '在线选座': '/orders?type=flight',
     '定制包机': '/cars/charter',
-    '航班动态': '/flights/results?origin=%E4%B8%8A%E6%B5%B7&destination=%E5%8C%97%E4%BA%AC&date=2026-11-04&trip=oneway',
-    '特价机票': '#airline-deals-section',
+    '航班动态': '/flights/actualtime/search',
+    '特价机票': '/flights?tab=deals',
   };
   if (tabs) {
     all('a', tabs).forEach(link => {
@@ -1285,12 +1325,32 @@ function capturedFlightSearch() {
     ).join('') + '</div>';
   };
 
-  const lowPriceBox = one('.low-price-map-route-bd');
-  if (lowPriceBox) {
-    lowPriceBox.classList.remove('low-price-map-route-no-result-bd');
+  const lowPriceBoxes = all('.low-price-map-route-bd, .low-price-map-route-no-result-bd, .low-price-flights-no-result-bd, .low-price-map-no-result');
+  if (lowPriceBoxes.length) {
+    lowPriceBoxes.forEach(box => {
+      box.classList.remove('low-price-map-route-no-result-bd');
+      box.classList.remove('low-price-flights-no-result-bd');
+      box.classList.remove('low-price-map-no-result');
+      box.innerHTML = '<div style="padding:18px;text-align:center;color:#66758c;font-size:13px;">正在加载实时低价特惠航线…</div>';
+    });
     fetch('/api/flights/deals').then(r => r.ok ? r.json() : { deals: [] }).then(data => {
-      renderDealsInto(lowPriceBox, data.deals || []);
+      lowPriceBoxes.forEach(box => renderDealsInto(box, data.deals || []));
     }).catch(() => {});
+  }
+
+  // Distinct /flights?tab=deals mode: highlight sidebar & surface deals banner
+  if (query.get('tab') === 'deals') {
+    all('#leftSideNavLayer .lsn_son_nav_LbhRN').forEach(a => {
+      a.classList.toggle('lsn_son_nav_active_E-1fy', a.textContent.includes('特价机票'));
+    });
+    const host = one('.search-box-tabs') || one('#flight-search');
+    if (host && !one('#ct-flight-deals-banner')) {
+      const b = document.createElement('div');
+      b.id = 'ct-flight-deals-banner';
+      b.style.cssText = 'margin:0 auto 14px;padding:12px 18px;background:linear-gradient(90deg,#fff7eb 0%,#fff 100%);border:1px solid #ffd591;border-radius:8px;display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#874d00;';
+      b.innerHTML = '<span><strong>🔥 特价机票专区</strong> · 精选国内低至 2.8 折直飞特惠航线，点击下方航线卡片立即预订</span><a href="#airline-deals-section" style="color:#0086f6;font-weight:600;text-decoration:none;">直达航司特惠 ↓</a>';
+      host.parentElement?.insertBefore(b, host);
+    }
   }
 
   const airlinePref = one('.airline_preference');
@@ -1518,11 +1578,38 @@ function wireDeadCaptureLinks() {
       const text = (link.textContent || link.getAttribute('title') || link.getAttribute('aria-label') || '').trim();
       const src = ((link.dataset.sourceHref || href || '')).toLowerCase();
       let target = '';
-      if (src.includes('vacations.ctrip.com/travel/detail') || src.includes('vacations.ctrip.com/tour/detail')) target = '/vacations/detail/p3541461';
-      else if (src.includes('vacations.ctrip.com') || src.includes('cruise.ctrip.com') || src.includes('weekend.ctrip.com')) target = '/vacations/results';
+      const vacDetailPool = ['p3541461', 'p28615681', 'p24784160', 'p31058201', 'p80512201', 'p40128801', 'p50219901', 'p60314401'];
+      if (src.includes('vacations.ctrip.com/travel/detail') || src.includes('vacations.ctrip.com/tour/detail')) {
+        if (text.includes('迪士尼')) target = '/vacations/detail/p28615681';
+        else if (text.includes('东方明珠') || text.includes('外滩')) target = '/vacations/detail/p31058201';
+        else if (text.includes('三亚')) target = '/vacations/detail/p40128801';
+        else if (text.includes('北京') || text.includes('故宫')) target = '/vacations/detail/p50219901';
+        else if (text.includes('云南') || text.includes('丽江')) target = '/vacations/detail/p60314401';
+        else if (text.includes('桂林')) target = '/vacations/detail/p70416601';
+        else if (text.includes('成都') || text.includes('九寨')) target = '/vacations/detail/p90615501';
+        else if (text.includes('杭州') || text.includes('西湖') || text.includes('普陀') || text.includes('丽水')) target = '/vacations/detail/' + vacDetailPool[(wireDeadCaptureLinks._vacIdx = ((wireDeadCaptureLinks._vacIdx || 0) + 1)) % vacDetailPool.length];
+        else target = '/vacations/detail/' + vacDetailPool[(wireDeadCaptureLinks._vacIdx = ((wireDeadCaptureLinks._vacIdx || 0) + 1)) % vacDetailPool.length];
+      }
+      else if (src.includes('vacations.ctrip.com') || src.includes('cruise.ctrip.com') || src.includes('weekend.ctrip.com')) {
+        const cleanPlace = text.replace(/\s+/g, '').replace(/(热门|精选|更多|全部|查看|产品|旅游|跟团游|自由行|私家团)$/g, '');
+        if (cleanPlace.length >= 2 && cleanPlace.length <= 10 && !/[0-9¥￥]/.test(cleanPlace)) {
+          target = '/vacations/results?destination=' + encodeURIComponent(cleanPlace);
+        } else {
+          target = '/vacations/results';
+        }
+      }
       else if (src.includes('hotels.ctrip.com')) target = '/hotels/results';
       else if (src.includes('flights.ctrip.com/booking/airport-guides') || src.includes('hot-airport')) target = '/flights/airports';
-      else if (src.includes('flights.ctrip.com')) target = '/flights';
+      else if (src.includes('flights.ctrip.com')) {
+        const routeCities = cities.filter(c => text.includes(c));
+        if (routeCities.length >= 2) {
+          target = '/flights/results?origin=' + encodeURIComponent(routeCities[0]) + '&destination=' + encodeURIComponent(routeCities[1]) + '&date=' + BASELINE_DATE + '&trip=oneway';
+        } else if (routeCities.length === 1 && routeCities[0] !== '上海') {
+          target = '/flights/results?origin=%E4%B8%8A%E6%B5%B7&destination=' + encodeURIComponent(routeCities[0]) + '&date=' + BASELINE_DATE + '&trip=oneway';
+        } else {
+          target = '/flights';
+        }
+      }
       else if (src.includes('trains.ctrip.com')) target = '/trains';
       else if (src.includes('piao.ctrip.com') || src.includes('huodong.ctrip.com')) target = '/attractions';
       else if (src.includes('car.ctrip.com/airport-transfers')) target = '/cars/transfers';
@@ -1595,14 +1682,14 @@ function shanghaiWildlifeDirectoryCard() {
 
 function guideResponsiveNavigation() {
   if (!['home', 'shanghai-guide', 'community-home', 'vacation-home', 'gift-home', 'flight-home'].includes(document.body.dataset.capture)) return;
-  const compactViewport = matchMedia('(max-width: 1280px)');
+  const compactViewport = matchMedia('(max-width: 1120px)');
   const update = () => {
     const compact = compactViewport.matches;
     const classes = [
       ['.lsn_small_left_nav_container_KMgI-', 'lsn_mini_left_nav_container_TASuN'],
       ['.lsn_top_button_wrap_t3-TA', 'lsn_icon_center_uNT-6'],
       ['button.lsn_top_nav_qdgwe', 'lsn_top_nav_show_none_content_pfZ8n'],
-      ['.lsn_son_nav_wrap_TJFu2.lsn_son_show_9gw-I', 'lsn_son_hidden_vhA4D'],
+      ['.lsn_son_nav_wrap_TJFu2', 'lsn_son_hidden_vhA4D'],
     ];
     classes.forEach(([selector, className]) => all(selector).forEach(element => element.classList.toggle(className, compact)));
     const container = one('#hp_container');
@@ -1613,6 +1700,67 @@ function guideResponsiveNavigation() {
   };
   compactViewport.addEventListener('change', update);
   update();
+}
+
+function vacationHomePolish() {
+  if (document.body.dataset.capture !== 'vacation-home') return;
+  // Eliminate 2200+ self-loop city-picker anchors (<a href="/vacations" data-source-href="https://vacations.ctrip.com/">北京</a>)
+  all('a[href="/vacations"]').forEach(link => {
+    if (link.closest('#leftSideNavLayer, #topLayer')) return;
+    const txt = (link.textContent || '').trim();
+    if (txt && txt.length >= 2 && txt.length <= 12 && !['旅游首页', '旅游', '首页', '更多', '搜 索', '搜索'].includes(txt)) {
+      link.href = '/vacations/results?destination=' + encodeURIComponent(txt);
+    } else if (link.id !== 'nav-vacation-home') {
+      link.href = '/vacations/results';
+    }
+  });
+  const aroundList = one('.around_product .product_list');
+  if (aroundList && all('li:not(.more_product)', aroundList).length <= 1) {
+    const cards = [
+      { id: 'p80512201', title: '杭州西湖+灵隐寺+宋城+乌镇2日1晚周边游', img: '/assets/hotels/0df31a0ac88928fbae091032.jpg', price: 698, tag: '周边游' },
+      { id: 'p3541461', title: '苏州+乌镇+杭州3日2晚跟团游·双水乡纯玩', img: '/assets/vacations/c9a018caf59ab360f81b6a70.jpg', price: 1199, tag: '跟团游' },
+      { id: 'p31058201', title: '东方明珠+浦江游览+城隍庙+外滩一日游', img: '/assets/vacations/6172c8e8c76e839f8c231992.jpg', price: 368, tag: '一日游' },
+      { id: 'p28615681', title: '上海+上海迪士尼度假区3日2晚私家团', img: '/assets/vacations/5d26d6418b08e11818c2f727.jpg', price: 2180, tag: '私家团' },
+      { id: 'p24784160', title: '上海+苏州+杭州+乌镇5日4晚跟团游', img: '/assets/vacations/6338aeeed2cb36c96aca63d8.jpg', price: 1890, tag: '跟团游' },
+      { id: 'p80512202', title: '杭州西湖+千岛湖中心湖区3日2晚自由行', img: '/assets/hotels/2442da03cf8fe5d596a63cc8.jpg', price: 960, tag: '自由行' },
+    ];
+    const moreLi = one('li.more_product', aroundList);
+    aroundList.innerHTML = cards.map(c =>
+      '<li style="float:left;width:224px;margin:0 0 14px 14px;background:#fff;border:1px solid #eef1f5;border-radius:6px;overflow:hidden;">' +
+        '<a href="/vacations/detail/' + c.id + '" style="display:block;text-decoration:none;">' +
+          '<div style="position:relative;height:132px;overflow:hidden;"><img src="' + c.img + '" alt="' + c.title + '" style="width:100%;height:100%;object-fit:cover;display:block;"><span style="position:absolute;top:6px;left:6px;background:#35b52e;color:#fff;font-size:11px;padding:1px 6px;border-radius:2px;">' + c.tag + '</span></div>' +
+          '<div style="padding:8px 10px;"><div style="font-size:13px;color:#222;line-height:1.4;height:36px;overflow:hidden;">' + c.title + '</div><div style="margin-top:6px;color:#ff6600;font-size:16px;font-weight:700;">¥' + c.price + '<em style="font-style:normal;font-size:12px;color:#8c96a4;margin-left:2px;">起</em></div></div>' +
+        '</a>' +
+      '</li>'
+    ).join('');
+    if (moreLi) aroundList.append(moreLi);
+  }
+}
+
+function fixEmptyCapturedImages() {
+  // Replace empty-src decorative placeholder <img> on captured pages with clean local assets or hide decorative empties
+  all('img').forEach(img => {
+    const raw = (img.getAttribute('src') || '').trim();
+    if (!raw || raw === 'about:blank') {
+      img.style.display = 'none';
+      img.setAttribute('aria-hidden', 'true');
+    }
+  });
+}
+
+function scrubBrokenPuaIcons() {
+  // Replace unloaded icon-font PUA glyph characters (U+E000-U+F8FF & U+F0000+) rendered inside non-official icon spans
+  const cap = document.body.dataset.capture || '';
+  if (!['flight-home', 'shanghai-guide', 'ai-planner'].some(k => cap.startsWith(k))) return;
+  const puaRe = /[\uE000-\uF8FF]|[\uDB80-\uDBBF][\uDC00-\uDFFF]/g;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue || !puaRe.test(node.nodeValue)) continue;
+    const p = node.parentElement;
+    if (!p || p.closest('#leftSideNavLayer, #topLayer, .pc_home-search')) continue;
+    node.nodeValue = node.nodeValue.replace(puaRe, '');
+  }
 }
 
 guideResponsiveNavigation();
@@ -1630,3 +1778,6 @@ flightControls();
 capturedFlightSearch();
 signinPage();
 wireDeadCaptureLinks();
+vacationHomePolish();
+fixEmptyCapturedImages();
+scrubBrokenPuaIcons();

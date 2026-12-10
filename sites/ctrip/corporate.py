@@ -418,6 +418,7 @@ def _list_inquiries(connect_fn) -> list[dict]:
 
 def install(app, connect=None):
     connect_fn = connect or _default_connect
+    from account import get_session_state
 
     @app.get('/corporate', endpoint='corporate_home')
     def corporate_home():
@@ -426,6 +427,7 @@ def install(app, connect=None):
         return render_template(
             'corporate_home.html',
             page_title='携程商旅_差旅管理_TMC商旅平台',
+            session_state=get_session_state(connect_fn),
             pain_points=PAIN_POINTS,
             scales=ENTERPRISE_SCALES,
             cases=CORPORATE_CASES,
@@ -439,6 +441,7 @@ def install(app, connect=None):
         return render_template(
             'about_ctrip.html',
             page_title='关于携程',
+            session_state=get_session_state(connect_fn),
             esg_pillars=ABOUT_ESG_PILLARS,
             news_list=ABOUT_NEWS,
             jobs=ABOUT_JOBS,
