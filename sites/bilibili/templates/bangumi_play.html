@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
 {% block title %}{{ bangumi.title }}：{{ current_ep.title }} - 番剧 - 哔哩哔哩{% endblock %}
 
 {% block body %}

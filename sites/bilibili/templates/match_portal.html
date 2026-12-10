@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
 {% block title %}{% if active_match %}{{ active_match.team_a }} vs {{ active_match.team_b }} - {% endif %}哔哩哔哩赛事中心{% endblock %}
 
 {% block body %}
@@ -117,7 +118,9 @@
 
 <style>
 .bmatch-nav-bar { background: #14161e; color: #fff; border-bottom: 1px solid rgba(255,255,255,0.08); }
-.bmatch-nav-inner { height: 52px; display: flex; justify-content: space-between; align-items: center; }
+.bmatch-nav-inner { height: 52px; padding-bottom: 0 !important; display: flex; justify-content: space-between; align-items: center; }
+.bmatch-hero-grid { padding-bottom: 0 !important; display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; }
+.bmatch-scoreboard { padding-bottom: 0 !important; text-align: center; }
 .bmatch-brand { display: flex; align-items: center; gap: 20px; }
 .bmatch-logo { font-size: 18px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 6px; }
 .bmatch-badge { background: #fff; color: #14161e; font-size: 12px; padding: 1px 6px; border-radius: 4px; }

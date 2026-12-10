@@ -1596,17 +1596,18 @@ def game_portal():
     else:
         active_tab, page_title = "home", "游戏中心"
     active_cat = request.args.get("cat", "").strip()
+    active_rank = request.args.get("board", "hot").strip() or "hot"
     games = [
-        {"name": "星穹远征：终末纪元", "subtitle": "次时代开放世界战术RPG · 公测福利全服开启", "score": "9.4", "genre": "二次元 · 角色扮演", "badge": "官方推荐", "cta": "下载", "cover": "/static/covers/BV1tBkezYELo.jpg"},
-        {"name": "山海剑匣（PC端游版）", "subtitle": "国风开放大世界动作冒险，支持跨端互通", "score": "9.2", "genre": "动作 · 国风", "badge": "PC端游", "cta": "下载", "cover": "/static/portals/guochuang_hero.jpg"},
-        {"name": "蔚蓝战线：星海计划", "subtitle": "经典二次元策略养成与实时海战", "score": "8.9", "genre": "策略 · 养成", "badge": "热游榜第1", "cta": "下载", "cover": "/static/portals/anime_hero.jpg"},
-        {"name": "像素工坊物语", "subtitle": "自由建造与多人联机沙盒生存佳作", "score": "9.1", "genre": "沙盒 · 独立游戏", "badge": "口碑精选", "cta": "下载", "cover": "/static/covers/BV1Y11kzrEMd.jpg"},
-        {"name": "节奏霓虹 Live", "subtitle": "收录百首人气ACG原声的高帧率音游", "score": "9.5", "genre": "音乐 · 休闲", "badge": "新游榜第2", "cta": "预约", "cover": "/static/portals/anime_poster_alt.jpg"},
-        {"name": "苍穹机甲联赛", "subtitle": "硬核3V3机甲竞技对抗，赛季冲分开启", "score": "8.7", "genre": "竞技 · 射击", "badge": "赛事联动", "cta": "下载", "cover": "/static/covers/BV1u91kzKEBj.jpg"},
-        {"name": "幻境卡牌大师", "subtitle": "深度构筑与快节奏策略对决", "score": "8.8", "genre": "卡牌 · 策略", "badge": "新游预约", "cta": "预约", "cover": "/static/portals/mall_hero.jpg"},
-        {"name": "荒野星途", "subtitle": "轻科幻合作探索与基地建设", "score": "9.0", "genre": "生存 · 冒险", "badge": "预约热榜", "cta": "预约", "cover": "/static/portals/movie_hero.jpg"},
-        {"name": "长安百妖录", "subtitle": "盛唐志怪国风回合制RPG", "score": "8.6", "genre": "回合 · 国风", "badge": "新游榜第5", "cta": "下载", "cover": "/static/covers/BV12CyUzVEBP.jpg"},
-        {"name": "代码世界：架构师", "subtitle": "硬核逻辑解谜与自动化产线建造", "score": "9.3", "genre": "独立 · 模拟", "badge": "编辑推荐", "cta": "下载", "cover": "/static/portals/cheese_hero.jpg"},
+        {"name": "星穹远征：终末纪元", "publisher": "星辰互动研发团队", "heat": "86608万", "subtitle": "次时代开放世界战术RPG，支持跨端互通与实时协作战斗，公测福利全服开启。", "score": "9.4", "genre": "二次元 · 角色扮演", "badge": "官方推荐", "cta": "下载", "cover": "/static/covers/BV1tBkezYELo.jpg", "promo": "/static/portals/anime_hero.jpg"},
+        {"name": "山海剑匣（PC端游版）", "publisher": "九州墨韵工作室", "heat": "85646万", "subtitle": "国风开放大世界动作冒险佳作，御剑遨游山海画卷，支持高帧率 PC 端游体验。", "score": "9.2", "genre": "动作 · 国风", "badge": "PC端游", "cta": "下载", "cover": "/static/portals/guochuang_hero.jpg", "promo": "/static/portals/guochuang_hero.jpg"},
+        {"name": "蔚蓝战线：星海计划", "publisher": "苍穹网络科技", "heat": "78210万", "subtitle": "经典二次元策略养成与实时海战玩法，全新冬季主题海域活动火热进行中。", "score": "8.9", "genre": "策略 · 养成", "badge": "热游榜第1", "cta": "下载", "cover": "/static/portals/anime_hero.jpg", "promo": "/static/portals/anime_poster_alt.jpg"},
+        {"name": "像素工坊物语", "publisher": "方块灵感工坊", "heat": "64120万", "subtitle": "高自由度建造与多人联机沙盒生存，打造专属梦幻庄园与地下城冒险。", "score": "9.1", "genre": "沙盒 · 独立游戏", "badge": "口碑精选", "cta": "下载", "cover": "/static/covers/BV1Y11kzrEMd.jpg", "promo": "/static/covers/BV1Y11kzrEMd.jpg"},
+        {"name": "节奏霓虹 Live", "publisher": "音浪企划社", "heat": "59300万", "subtitle": "收录百首人气ACG原声的高帧率音游，支持自定义谱面与好友实时联机打歌。", "score": "9.5", "genre": "音乐 · 休闲", "badge": "新游榜第2", "cta": "预约", "cover": "/static/portals/anime_poster_alt.jpg", "promo": "/static/portals/mall_hero.jpg"},
+        {"name": "苍穹机甲联赛", "publisher": "重工互动", "heat": "52840万", "subtitle": "硬核3V3机甲竞技对抗，自定义机身涂装与武器模组，新赛季冲分开启。", "score": "8.7", "genre": "竞技 · 射击", "badge": "赛事联动", "cta": "下载", "cover": "/static/covers/BV1u91kzKEBj.jpg", "promo": "/static/covers/BV1u91kzKEBj.jpg"},
+        {"name": "幻境卡牌大师", "publisher": "星辉桌面娱乐", "heat": "48900万", "subtitle": "深度卡组构筑与快节奏策略对决，零氪金公平竞技天梯模式。", "score": "8.8", "genre": "卡牌 · 策略", "badge": "新游预约", "cta": "预约", "cover": "/static/portals/mall_hero.jpg", "promo": "/static/portals/movie_hero.jpg"},
+        {"name": "荒野星途", "publisher": "深空探索工作室", "heat": "44210万", "subtitle": "轻科幻合作探索与基地建设，与好友共同揭开未知星球遗迹之谜。", "score": "9.0", "genre": "生存 · 冒险", "badge": "预约热榜", "cta": "预约", "cover": "/static/portals/movie_hero.jpg", "promo": "/static/portals/cheese_hero.jpg"},
+        {"name": "长安百妖录", "publisher": "盛唐志怪社", "heat": "39600万", "subtitle": "盛唐志怪国风回合制RPG，全语音剧情演绎与水墨手绘美术表现。", "score": "8.6", "genre": "回合 · 国风", "badge": "新游榜第5", "cta": "下载", "cover": "/static/covers/BV12CyUzVEBP.jpg", "promo": "/static/covers/BV12CyUzVEBP.jpg"},
+        {"name": "代码世界：架构师", "publisher": "极客猫工坊", "heat": "35100万", "subtitle": "硬核逻辑解谜与自动化产线建造，用可视化指令构建庞大算力网络。", "score": "9.3", "genre": "独立 · 模拟", "badge": "编辑推荐", "cta": "下载", "cover": "/static/portals/cheese_hero.jpg", "promo": "/static/portals/cheese_hero.jpg"},
     ]
     rank_columns = [
         ("热门游戏榜", games[:5]),
@@ -1617,11 +1618,17 @@ def game_portal():
         "game_portal.html",
         active_tab=active_tab,
         active_cat=active_cat,
+        active_rank=active_rank,
         page_title=page_title,
         games=games,
         rank_columns=rank_columns,
         query="",
     )
+
+
+@app.route("/account/coin")
+def account_coin_page():
+    return render_template("coin.html", query="")
 
 
 @app.route("/match")

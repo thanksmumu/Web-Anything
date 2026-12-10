@@ -393,6 +393,8 @@ def map_real_url_to_local_path(
                 return "/manga?tab=rank", "exact_manga_rank"
             if "/updates" in low_path:
                 return "/manga?tab=update", "exact_manga_update"
+            if "/account-center" in low_path:
+                return "/manga?tab=mine", "exact_manga_mine"
             return "/manga", "exact_manga"
         if host == "game.bilibili.com":
             if "/ranks" in low_path:
@@ -418,6 +420,8 @@ def map_real_url_to_local_path(
         if host == "message.bilibili.com":
             return "/message", "exact_message"
         if host == "account.bilibili.com":
+            if "/coin" in low_path:
+                return "/account/coin", "exact_coin"
             return "/vip", "exact_vip"
         return None, "missing_route"
 
@@ -782,6 +786,10 @@ def _is_b2b_out_of_scope_url(url: str) -> bool:
             "/correspond",
         )
     ):
+        return True
+    if h == "game.bilibili.com" and (path.startswith("/jiazhang") or path.startswith("/kf")):
+        return True
+    if h == "account.bilibili.com" and path.startswith("/resetpwd"):
         return True
     if h == "www.feishu.cn" and any(
         path == pre or path.startswith(pre + "/")
@@ -1637,6 +1645,49 @@ class DiffWorkbenchState:
                 auth_blocked = True
                 source_mode = "auth_wall"
             else:
+                # Safely dismiss harmless promo/onboarding modal overlays (e.g. promo vouchers,
+                # game launch popups, first-run onboarding dialogs) so visual diff measures the real page.
+                try:
+                    page_real.keyboard.press("Escape")
+                    page_real.wait_for_timeout(250)
+                    dismissed = page_real.evaluate(
+                        """() => {
+                          const sels = [
+                            '[class*="modal"] [class*="close"]',
+                            '[class*="Modal"] [class*="close"]',
+                            '[class*="dialog"] [class*="close"]',
+                            '[class*="Dialog"] [class*="close"]',
+                            '[class*="popup"] [class*="close"]',
+                            '[class*="Popup"] [class*="close"]',
+                            '[role="dialog"] button[aria-label*="关"]',
+                            '[role="dialog"] button[aria-label*="Close"]',
+                            '[role="dialog"] button[aria-label*="close"]',
+                            '.ud__modal__close',
+                            '.bili-modal-close',
+                            '.close-icon',
+                            '.close-btn',
+                          ];
+                          let clicked = 0;
+                          for (const sel of sels) {
+                            for (const el of document.querySelectorAll(sel)) {
+                              const r = el.getBoundingClientRect();
+                              if (r.width < 8 || r.height < 8 || r.width > 80 || r.height > 80) continue;
+                              const st = getComputedStyle(el);
+                              if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) continue;
+                              const txt = (el.innerText || '').trim();
+                              if (txt.length > 4) continue;
+                              el.click();
+                              clicked += 1;
+                              if (clicked >= 2) return clicked;
+                            }
+                          }
+                          return clicked;
+                        }"""
+                    )
+                    if dismissed:
+                        page_real.wait_for_timeout(450)
+                except Exception:
+                    pass
                 real_t = page_real.evaluate(TELEMETRY_JS)
                 page_real.screenshot(path=str(right_png), full_page=False)
                 try:

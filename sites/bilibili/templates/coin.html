@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}我的硬币 - 个人中心 - 哔哩哔哩{% endblock %}
+
+{% block body %}
+<main class="bili-container bcoin-layout">
+  <aside class="bcoin-side">
+    <div class="bcoin-side-head">个人中心</div>
+    <a href="/space/{{ current_user.uid }}">首页</a>
+    <a href="/vip">大会员</a>
+    <a href="/account/coin" class="active">我的硬币</a>
+    <a href="/history">观看历史</a>
+    <a href="/favorites">我的收藏</a>
+    <a href="/message">消息通知</a>
+  </aside>
+
+  <section class="bcoin-main">
+    <div class="bcoin-head">
+      <h1>我的硬币</h1>
+      <div class="bcoin-balance">硬币余额：<strong>{{ current_user.coins }}.0</strong></div>
+    </div>
+
+    <div class="bcoin-card">
+      <h2>硬币记录 <span>您最近一周的硬币变化情况</span></h2>
+      <table class="bcoin-table">
+        <thead>
+          <tr><th>时间</th><th>变化</th><th>原因</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026-12-10 09:12</td><td class="plus">+1</td><td>每日登录奖励</td></tr>
+          <tr><td>2026-12-09 21:40</td><td class="minus">-2</td><td>为视频投币支持</td></tr>
+          <tr><td>2026-12-09 08:55</td><td class="plus">+1</td><td>每日登录奖励</td></tr>
+          <tr><td>2026-12-08 19:20</td><td class="minus">-1</td><td>为番剧投币支持</td></tr>
+          <tr><td>2026-12-08 09:04</td><td class="plus">+1</td><td>每日登录奖励</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bcoin-card">
+      <h2>硬币有什么用？</h2>
+      <ul class="bcoin-help">
+        <li>硬币是哔哩哔哩社区的重要鼓励方式，可用于给喜欢的视频、番剧、专栏投币。</li>
+        <li>每日登录可获得 1 枚登录硬币，投币还可获得对应经验值助力账号升级。</li>
+        <li>修改昵称、参与部分社区活动或兑换专属装扮也可消耗硬币。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<style>
+.bcoin-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; padding-top: 22px; padding-bottom: 48px; align-items: start; }
+.bcoin-side { background: #fff; border: 1px solid #e3e5e7; border-radius: 10px; overflow: hidden; }
+.bcoin-side-head { padding: 14px 18px; font-size: 15px; font-weight: 700; color: #9499a0; border-bottom: 1px solid #f1f2f3; }
+.bcoin-side a { display: block; padding: 12px 18px; text-decoration: none; color: #18191c; font-size: 14px; }
+.bcoin-side a:hover { background: #f6f7f8; }
+.bcoin-side a.active { background: #00aeec; color: #fff; font-weight: 600; }
+.bcoin-head { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #e3e5e7; border-radius: 10px; padding: 18px 24px; margin-bottom: 16px; }
+.bcoin-head h1 { margin: 0; font-size: 20px; color: #18191c; }
+.bcoin-balance { font-size: 15px; color: #61666d; }
+.bcoin-balance strong { font-size: 24px; color: #00aeec; }
+.bcoin-card { background: #fff; border: 1px solid #e3e5e7; border-radius: 10px; padding: 20px 24px; margin-bottom: 16px; }
+.bcoin-card h2 { margin: 0 0 14px; font-size: 16px; color: #18191c; }
+.bcoin-card h2 span { font-size: 12px; color: #9499a0; font-weight: 400; margin-left: 10px; }
+.bcoin-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.bcoin-table th { text-align: left; padding: 10px; background: #f6f7f8; color: #61666d; font-weight: 500; }
+.bcoin-table td { padding: 12px 10px; border-bottom: 1px solid #f1f2f3; color: #18191c; }
+.bcoin-table td.plus { color: #00aeec; font-weight: 700; }
+.bcoin-table td.minus { color: #fb7299; font-weight: 700; }
+.bcoin-help { margin: 0; padding-left: 18px; color: #61666d; font-size: 13.5px; line-height: 1.9; }
+</style>
+{% endblock %}
