@@ -47,7 +47,12 @@ export function loadPrescanContext(evidenceRoot) {
     }
     if (coverage && Array.isArray(coverage.qr_only_boundaries) && coverage.qr_only_boundaries.length > 0) {
       lines.push(
-        `- Official QR-only desktop boundaries (${coverage.qr_only_boundaries.length}): ${coverage.qr_only_boundaries.map((r) => r.route).slice(0, 8).join(", ")}. Keep faithful QR-boundary copy wrapped inside the shared site header/sidebar/footer shell (depth_tier="boundary_shell").`,
+        `- Official PC QR-only App boundaries (${coverage.qr_only_boundaries.length}): ${coverage.qr_only_boundaries.map((r) => r.route).slice(0, 8).join(", ")}. Upgrade these into usable interactive local transactional pages (\`upgraded_from_qr\`) wrapped in the shared site shell and grounded in mobile App/domain semantics (excluded from PC SSIM penalty).`,
+      );
+    }
+    if (coverage && Array.isArray(coverage.headless_degraded_routes) && coverage.headless_degraded_routes.length > 0) {
+      lines.push(
+        `- Headless-degraded source routes (${coverage.headless_degraded_routes.length}): ${coverage.headless_degraded_routes.map((r) => r.canonical_local_route || r.source_url).slice(0, 8).join(", ")}. Do NOT treat blank or copyright-footer-only headless captures as visual truth; recapture cleanly with \`web_prescan.py recapture --headed\` or visible-browser snapshot in \`live_diff_workbench.py\` without bypassing anti-bot controls.`,
       );
     }
     if (coverage && Array.isArray(coverage.seo_noise_routes) && coverage.seo_noise_routes.length > 0) {
@@ -96,7 +101,7 @@ export function loadPrescanContext(evidenceRoot) {
         const ledger = JSON.parse(readFileSync(ledgerPath, "utf8"));
         const c = ledger.counts || {};
         lines.push(
-          `- 1:1 Fidelity Ledger (${ledgerPath}): overall=${ledger.overall_1to1_pct ?? 0}% (verified_1to1=${c.verified_1to1 ?? 0}, missing_evidence=${c.missing_evidence ?? 0}, missing_impl=${c.missing_impl ?? 0}, visual_mismatch=${c.visual_mismatch ?? 0}, interaction_broken=${c.interaction_broken ?? 0}). Always keep \`route_map.json\` updated for any renamed local route so visual diff maps 100% of source captures.`,
+          `- 1:1 Fidelity Ledger (${ledgerPath}): overall=${ledger.overall_1to1_pct ?? 0}% (verified_1to1=${c.verified_1to1 ?? 0}, upgraded_from_qr=${c.upgraded_from_qr ?? 0}, headless_degraded=${c.headless_degraded ?? 0}, missing_evidence=${c.missing_evidence ?? 0}, missing_impl=${c.missing_impl ?? 0}, visual_mismatch=${c.visual_mismatch ?? 0}, interaction_broken=${c.interaction_broken ?? 0}; visible_recapture=${ledger.visible_recapture_url_count ?? 0}). Always keep \`route_map.json\` updated for any renamed local route so visual diff maps 100% of source captures.`,
         );
       } catch {
         // Ignore malformed optional ledger

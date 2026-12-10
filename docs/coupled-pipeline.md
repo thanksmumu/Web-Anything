@@ -184,3 +184,63 @@ the candidate and evidence checkpoint in a fresh SDK thread. A completed
 site still means the existing independent Verifier returned `complete`, not
 that the E2B command merely exited or returned HTTP 200. Deployment remains a
 separate release-gated operation.
+
+## V4 1:1 Fidelity Methodology (Distilled Production Rules)
+
+Production runs on large multi-channel commercial sites distilled six general,
+site-agnostic rules that are now enforced across capture (`web_graph_explorer.py`,
+`web_prescan.py`), quality classification (`src/webanything/capture_quality.py`),
+preflight & ledger (`preflight_visual_diff.py`, `fidelity_ledger.py`), side-by-side
+debugging (`live_diff_workbench.py`), and Builder/Verifier prompts:
+
+1. **Shell Geometry & Navigation Archetype First**: Before refining card interiors,
+   match the exact source shell variant for each route family (expanded sidebar vs.
+   compact icon rail vs. classic multi-row top-nav vs. bare no-sidebar) and align the
+   exact content container width and horizontal origin. Systematic `50-100px` container
+   width mismatches depress patch SSIM across dozens of pages simultaneously.
+2. **Archetype-First Parameterized Template Clustering**: Never map dozens of deep
+   L2-L5 search, city/country, or editorial/notice pages onto a single channel
+   homepage. Cluster discovered routes by structural archetype (`Channel Home`,
+   `Multi-Row Filter Search List`, `Parameterized City/Country Landing`,
+   `Notice/Editorial Detail`, `Shared Account Sub-Layout`) and author one
+   parameterized template per archetype.
+3. **Four-Way Source Capture-Quality Triage (Compliant, Zero Anti-Bot Evasion)**:
+
+   | Classification | Detection Signal (`capture_quality.py`) | Pipeline Action |
+   |---|---|---|
+   | `ok` | Full rendered DOM & substantive interactive controls | Standard visual/DOM/widget comparison & 1:1 ledger gating |
+   | `qr_only_boundary` → `upgraded_from_qr` | Real PC page only shows a "scan QR to open App" redirect while replica provides a rich interactive transactional page | Excluded from PC SSIM penalty, frozen in `frozen_verified_routes`, no false `local_repair` or redundant headless recapture |
+   | `headless_degraded` | Headless capture returns an empty shell or copyright-footer-only boilerplate (`substantive_actions == 0`) | Excluded from SSIM means; automatically falls back to rich cached evidence if available, otherwise routed to `evidence_gap` + `visible_recapture_requests` (`web_prescan.py recapture --headed` or visible-browser snapshot in `live_diff_workbench.py`) |
+   | `b2b_out_of_scope` | Non-C-end B2B marketing subpages, recruitment, security response, or vendor portals | Isolated in a dedicated filter bucket so C-end fidelity metrics remain unpolluted |
+
+4. **Multi-Signal Visual-Structural Fidelity Judgment**: Patch SSIM alone drops sharply
+   when a real commercial site rotates promotional hero banners or uses different
+   photograph palettes. Combine `viewport_ssim`, `below_fold_ssim`, `pixel_similarity`,
+   `text_f1`, `widget_parity`, and Top-K mismatch red boxes to separate benign dynamic
+   photo differences (`pixel_similarity >= 0.80` + `widget_parity >= 0.72`) from real
+   shell, layout, or control gaps.
+5. **Pre-Login Stratified L0→L5 Convergence & Frozen-Route Non-Regression**:
+   Authenticate once upfront (`web_prescan.py login-bridge`), explore depth-stratified
+   L0→L5 with SEO/friend-link pruning and sibling family folding (`max_family_deep`),
+   and scope every repair wave strictly to `affected_shards.json` while freezing
+   already passing `verified_1to1` and `upgraded_from_qr` routes.
+6. **Web-First Cross-Surface Grounding & Reset Hygiene**: Build the Web surface 1:1
+   with local verified assets and SQLite state first; Mobile (`/m/*`) and Desktop
+   surfaces reuse Web's verified media and live database while grounding surface-exclusive
+   features in real device/APK captures (`artifact_gap_detector.py`). Every stateful
+   mutation must persist across reload and restore `seed.db == instance.db` via `/_reset`.
+
+### Headed Recapture & Live Side-by-Side Workbench Commands
+
+```bash
+# 1. Recapture headless-degraded routes cleanly in a normal visible browser
+python tools/coupled-pipeline/web_prescan.py recapture \
+  --site-id <site> --url <origin> --evidence-dir <evidence_dir> \
+  --storage-state <storage_state.json> --requests <web_recapture_requests.json> --headed
+
+# 2. Launch the site-agnostic live side-by-side comparison & visible-snapshot workbench
+python tools/coupled-pipeline/live_diff_workbench.py \
+  --site-id <site> --local-url http://127.0.0.1:5189 --real-origin <origin> \
+  --storage-state <storage_state.json> --evidence-dir <evidence_dir> \
+  --work-dir <work_dir> --port 5201
+```

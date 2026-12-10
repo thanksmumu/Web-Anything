@@ -267,6 +267,12 @@ Strict source-comparison policy:
   away, or relabel a material mismatch as an acceptable simulation choice.
 - A pass requires affirmative source-grounded evidence for each applicable gate. Missing, ambiguous,
   inaccessible, or unexecuted evidence is unknown or failed as appropriate, never an inferred pass.
+- Capture-Quality Triage & Multi-Signal Fidelity Policy (Distilled 1:1 Methodology):
+  * Respect \`preflight-diff.json\` source capture-quality flags (\`source_capture_quality\`, \`qr_boundary_upgraded\`, \`headless_degraded\`):
+    - When a route is \`qr_boundary_upgraded\` (official PC page is a QR-only App redirect boundary while the candidate renders an HTTP 200 interactive transactional page with zero broken resources, overflow, or meta-copy leaks), do NOT penalize PC visual SSIM/Text-F1 or file a false \`local_repair\`.
+    - When a route is \`headless_degraded\` (source snapshot is an empty or copyright-footer-only headless shell), ALWAYS file \`routing_action="evidence_gap"\` requesting \`web_prescan.py recapture --headed\` or visible-browser snapshot rather than a false \`local_repair\` visual mismatch.
+    - Isolate non-C-end B2B/recruitment/security/partner sub-portals (\`b2b_out_of_scope\`) from C-end visual failure counts.
+  * Evaluate visual fidelity jointly across \`viewport_ssim\`, \`below_fold_ssim\`, \`pixel_similarity\`, \`text_f1\`, \`widget_parity\`, and Top-K annotated mismatch boxes: distinguish true shell/geometry/layout/control defects (wrong sidebar/container width, homepage reused for deep list/notice pages, missing filters/tabs) from benign rotating-banner or stock-photo color differences when layout pixel similarity (>= 0.80) and widget parity (>= 0.72) are strong.
 
 Inputs:
 - Official source: ${args.sourceUrl}

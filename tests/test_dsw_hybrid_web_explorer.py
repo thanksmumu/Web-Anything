@@ -377,8 +377,18 @@ def test_coupled_builder_prompt_consumes_prescan_in_full_mode_only(tmp_path: Pat
         ),
         encoding="utf-8",
     )
+    (graph_dir / "coverage_report.json").write_text(
+        json.dumps(
+            {
+                "qr_only_boundaries": [{"route": "/piao"}],
+                "headless_degraded_routes": [{"canonical_local_route": "/flights", "source_url": "https://flights.example.com/"}],
+            }
+        ),
+        encoding="utf-8",
+    )
     helper_js = (REPO_ROOT / "tools" / "coupled-pipeline" / "prescan_context.mjs").as_uri()
     builder_path = REPO_ROOT / "tools" / "coupled-pipeline" / "run_coupled_builder.mjs"
+    verifier_path = REPO_ROOT / "tools" / "coupled-pipeline" / "run_independent_verifier.mjs"
     script = f"""
 import {{ buildPrescanPromptSection }} from {json.dumps(helper_js)};
 const evRoot = {json.dumps(str(ws / "evidence"))};
@@ -387,18 +397,27 @@ const jitSection = buildPrescanPromptSection(evRoot, {{ taskGrounded: true }});
 console.log(JSON.stringify({{
   fullHasPrescan: fullSection.includes("Pre-scanned 0-LLM Web Site Map & Risk Gates"),
   fullHasRiskGate: fullSection.includes("立即支付"),
+  fullHasQrUpgrade: fullSection.includes("upgraded_from_qr"),
+  fullHasHeadlessTriage: fullSection.includes("--headed"),
   jitIsEmpty: jitSection === "",
 }}));
 """
     node_bin = _find_node_binary()
     subprocess.run([node_bin, "--check", str(builder_path)], check=True)
+    subprocess.run([node_bin, "--check", str(verifier_path)], check=True)
+    subprocess.run([node_bin, "--check", str(REPO_ROOT / "tools" / "coupled-pipeline" / "prescan_context.mjs")], check=True)
     proc = subprocess.run([node_bin, "--input-type=module", "-e", script], capture_output=True, text=True, check=True)
     data = json.loads(proc.stdout.strip())
     assert data["fullHasPrescan"] is True
     assert data["fullHasRiskGate"] is True
+    assert data["fullHasQrUpgrade"] is True
+    assert data["fullHasHeadlessTriage"] is True
     assert data["jitIsEmpty"] is True
     builder_src = builder_path.read_text(encoding="utf-8")
     assert "buildPrescanPromptSection(evidenceRoot, { taskGrounded })" in builder_src
+    assert "SHELL GEOMETRY, ARCHETYPE CLUSTERING & CAPTURE-QUALITY TRIAGE RULE" in builder_src
+    verifier_src = verifier_path.read_text(encoding="utf-8")
+    assert "Capture-Quality Triage & Multi-Signal Fidelity Policy" in verifier_src
 
 
 def test_natural_convergence_in_page_probing_and_session_safety(tmp_path: Path) -> None:
