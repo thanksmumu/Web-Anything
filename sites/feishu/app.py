@@ -41,16 +41,22 @@ WEEK_DAYS = [
 ]
 
 WORKPLACE_APPS = [
-    {"name": "云文档", "desc": "多人实时在线文档与知识库", "color": "#3370FF", "icon": "文", "href": "/docs", "cat": "办公协同"},
-    {"name": "飞书审批", "desc": "请假、采购、算力配额一站审批", "color": "#F27B1D", "icon": "批", "href": "/approvals", "cat": "综合OA"},
-    {"name": "飞书任务", "desc": "列表与看板追踪团队交付", "color": "#7A5AF8", "icon": "任", "href": "/tasks", "cat": "项目管理"},
-    {"name": "飞书日历", "desc": "会议室预定与全员日程协同", "color": "#00A870", "icon": "历", "href": "/calendar", "cat": "办公协同"},
-    {"name": "通讯录", "desc": "星辰研究院组织架构与成员状态", "color": "#2B73FF", "icon": "联", "href": "/contacts", "cat": "综合人事"},
-    {"name": "多维表格", "desc": "业务台账、实验数据看板", "color": "#6E56CF", "icon": "表", "href": "/docs/doc_okrs_q4", "cat": "零/低代码"},
-    {"name": "周报助手", "desc": "自动汇总研发进展与阻塞项", "color": "#0099CC", "icon": "报", "href": "/docs/doc_weekly_1208", "cat": "项目管理"},
-    {"name": "智能纪要", "desc": "会议纪要沉淀与待办提取", "color": "#4E6EF2", "icon": "纪", "href": "/docs/doc_meeting_notes", "cat": "办公协同"},
-    {"name": "飞书 OKR", "desc": "季度目标对齐与进度复盘", "color": "#1456F0", "icon": "O", "href": "/docs/doc_okrs_q4", "cat": "目标管理"},
-    {"name": "算力申请", "desc": "GPU 沙盒集群配额快速审批", "color": "#E5487B", "icon": "算", "href": "/approvals", "cat": "综合OA"},
+    {"name": "多维表格", "desc": "业务台账、OKR 与数据看板", "color": "#6E56CF", "icon": "表", "href": "/base", "cat": "零/低代码", "fav": True},
+    {"name": "飞书审批", "desc": "请假、采购、算力配额一站审批", "color": "#F27B1D", "icon": "批", "href": "/approvals", "cat": "综合OA", "fav": True},
+    {"name": "云文档", "desc": "多人实时在线文档与协作编辑", "color": "#3370FF", "icon": "文", "href": "/docs", "cat": "办公协同", "fav": True},
+    {"name": "飞书知识库", "desc": "研发架构、发布稿与团队制度沉淀", "color": "#7A5AF8", "icon": "知", "href": "/wiki", "cat": "办公协同", "fav": True},
+    {"name": "飞书 OKR", "desc": "季度目标对齐与关键结果复盘", "color": "#1456F0", "icon": "O", "href": "/okr", "cat": "目标管理", "fav": True},
+    {"name": "飞书任务", "desc": "列表与看板追踪团队交付进展", "color": "#4E6EF2", "icon": "任", "href": "/tasks", "cat": "项目管理", "fav": True},
+    {"name": "飞书日历", "desc": "会议室预定与全员日程协同", "color": "#00A870", "icon": "历", "href": "/calendar", "cat": "办公协同", "fav": True},
+    {"name": "周报助手", "desc": "自动汇总研发进展与阻塞项", "color": "#0099CC", "icon": "报", "href": "/docs/doc_weekly_1208", "cat": "项目管理", "fav": True},
+    {"name": "飞书妙记", "desc": "会议纪要智能转写与待办提取", "color": "#E5487B", "icon": "纪", "href": "/docs/doc_meeting_notes", "cat": "办公协同", "fav": True},
+    {"name": "通讯录", "desc": "星辰研究院组织架构与成员状态", "color": "#2B73FF", "icon": "联", "href": "/contacts", "cat": "综合人事", "fav": True},
+    {"name": "视频会议", "desc": "高清音视频协作与屏幕共享", "color": "#00B42A", "icon": "会", "href": "/meetings", "cat": "办公协同", "fav": True},
+    {"name": "企业邮箱", "desc": "安全高效的内外部邮件收发", "color": "#165DFF", "icon": "邮", "href": "/mail", "cat": "综合OA", "fav": True},
+    {"name": "算力集群申请", "desc": "GPU 训练节点配额审批流", "color": "#D91AD9", "icon": "算", "href": "/approvals", "cat": "综合OA", "fav": False},
+    {"name": "服务台", "desc": "IT 运维工单、权限申请与问答", "color": "#5B5CE6", "icon": "服", "href": "/?chat=6", "cat": "客户服务", "fav": False},
+    {"name": "入职引导", "desc": "新同学环境配置与导师结对", "color": "#00A870", "icon": "新", "href": "/docs/doc_onboarding", "cat": "综合人事", "fav": False},
+    {"name": "研发规范库", "desc": "接口设计规范与代码评审清单", "color": "#3370FF", "icon": "规", "href": "/docs/doc_arch_v2", "cat": "项目管理", "fav": False},
 ]
 
 app = Flask(
@@ -544,9 +550,64 @@ def web_contacts():
 @app.route("/next/workplace/")
 def web_workplace():
     cat = request.args.get("cat", "全部").strip()
+    fav_apps = [a for a in WORKPLACE_APPS if a.get("fav")]
     apps = WORKPLACE_APPS if cat == "全部" else [a for a in WORKPLACE_APPS if a["cat"] == cat]
-    cats = ["全部", "办公协同", "项目管理", "综合OA", "零/低代码", "综合人事", "目标管理"]
-    return render_template("web/workplace.html", nav_active="workplace", apps=apps, all_apps=WORKPLACE_APPS, categories=cats, active_cat=cat)
+    cats = ["全部", "客户服务", "办公协同", "项目管理", "综合OA", "零/低代码", "综合人事", "目标管理"]
+    return render_template(
+        "web/workplace.html",
+        nav_active="workplace",
+        favorite_apps=fav_apps,
+        apps=apps,
+        all_apps=WORKPLACE_APPS,
+        categories=cats,
+        active_cat=cat,
+    )
+
+
+@app.route("/base")
+def web_base():
+    return redirect("/docs/doc_okrs_q4")
+
+
+@app.route("/wiki")
+def web_wiki():
+    conn = get_conn()
+    try:
+        rows = [
+            dict(r)
+            for r in conn.execute(
+                """SELECT d.*, u.name AS owner_name
+                   FROM docs d JOIN users u ON u.uid = d.owner_uid
+                   ORDER BY d.is_pinned DESC, d.updated_at DESC"""
+            ).fetchall()
+        ]
+        return render_template("web/wiki.html", nav_active="docs", wiki_docs=rows)
+    finally:
+        conn.close()
+
+
+@app.route("/okr")
+def web_okr():
+    conn = get_conn()
+    try:
+        row = conn.execute("SELECT * FROM docs WHERE id = 'doc_okrs_q4'").fetchone()
+        rows = parse_bitable(dict(row)) if row else []
+        objectives: dict[str, list[dict[str, Any]]] = {}
+        for r in rows or []:
+            objectives.setdefault(r.get("objective", "核心目标"), []).append(r)
+        total_krs = len(rows or [])
+        avg_progress = int(round(sum(int(r.get("progress") or 0) for r in (rows or [])) / max(1, total_krs)))
+        risk_count = sum(1 for r in (rows or []) if r.get("status") == "风险中")
+        return render_template(
+            "web/okr.html",
+            nav_active="workplace",
+            objectives=objectives,
+            total_krs=total_krs,
+            avg_progress=avg_progress,
+            risk_count=risk_count,
+        )
+    finally:
+        conn.close()
 
 
 @app.route("/meetings")

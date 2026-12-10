@@ -97,6 +97,42 @@ CTRIP_SEED_PAIRS: list[dict[str, Any]] = [
     {"id": "kefu_home", "label": "客服中心", "channel": "客服帮助", "depth": 0, "local_path": "/customer-service", "real_url": "https://kefu.ctrip.com/index"},
 ]
 
+BILIBILI_SEED_PAIRS: list[dict[str, Any]] = [
+    {"id": "home", "label": "B站首页", "channel": "首页", "depth": 0, "local_path": "/", "real_url": "https://www.bilibili.com/"},
+    {"id": "popular_all", "label": "综合热门", "channel": "热门", "depth": 0, "local_path": "/popular", "real_url": "https://www.bilibili.com/v/popular/all"},
+    {"id": "popular_weekly", "label": "每周必看", "channel": "热门", "depth": 1, "local_path": "/v/popular/weekly", "real_url": "https://www.bilibili.com/v/popular/weekly"},
+    {"id": "popular_history", "label": "入站必刷", "channel": "热门", "depth": 1, "local_path": "/v/popular/history", "real_url": "https://www.bilibili.com/v/popular/history"},
+    {"id": "popular_rank", "label": "全站排行榜", "channel": "排行榜", "depth": 0, "local_path": "/v/popular/rank/all", "real_url": "https://www.bilibili.com/v/popular/rank/all"},
+    {"id": "popular_music", "label": "全站音乐榜", "channel": "热门", "depth": 1, "local_path": "/v/popular/music", "real_url": "https://www.bilibili.com/v/popular/music"},
+    {"id": "anime_home", "label": "番剧频道", "channel": "番剧", "depth": 0, "local_path": "/anime", "real_url": "https://www.bilibili.com/anime"},
+    {"id": "guochuang_home", "label": "国创频道", "channel": "番剧", "depth": 1, "local_path": "/guochuang", "real_url": "https://www.bilibili.com/guochuang"},
+    {"id": "movie_home", "label": "电影频道", "channel": "影视", "depth": 1, "local_path": "/movie", "real_url": "https://www.bilibili.com/movie"},
+    {"id": "live_home", "label": "B站直播", "channel": "直播", "depth": 0, "local_path": "/live", "real_url": "https://live.bilibili.com/"},
+    {"id": "search_python", "label": "搜索结果页", "channel": "搜索", "depth": 1, "local_path": "/search?keyword=AI", "real_url": "https://search.bilibili.com/all?keyword=AI"},
+    {"id": "video_detail", "label": "视频播放页", "channel": "视频播放", "depth": 1, "local_path": "/video/BV1Y11kzrEMd", "real_url": "https://www.bilibili.com/video/BV1GJ411x7h7/"},
+    {"id": "channel_game", "label": "游戏分区", "channel": "分区", "depth": 1, "local_path": "/channel/%E6%B8%B8%E6%88%8F", "real_url": "https://www.bilibili.com/v/game"},
+    {"id": "channel_tech", "label": "科技数码分区", "channel": "分区", "depth": 1, "local_path": "/channel/%E7%A7%91%E6%8A%80%E6%95%B0%E7%A0%81", "real_url": "https://www.bilibili.com/v/tech"},
+    {"id": "channel_music", "label": "音乐分区", "channel": "分区", "depth": 1, "local_path": "/channel/%E9%9F%B3%E4%B9%90", "real_url": "https://www.bilibili.com/v/music"},
+    {"id": "channel_food", "label": "美食分区", "channel": "分区", "depth": 1, "local_path": "/channel/%E7%BE%8E%E9%A3%9F", "real_url": "https://www.bilibili.com/v/food"},
+    {"id": "read_home", "label": "专栏频道", "channel": "专栏", "depth": 1, "local_path": "/read", "real_url": "https://www.bilibili.com/read/home"},
+    {"id": "cheese_home", "label": "B站课堂", "channel": "课堂", "depth": 1, "local_path": "/cheese", "real_url": "https://www.bilibili.com/cheese"},
+    {"id": "mall_home", "label": "会员购", "channel": "会员购", "depth": 1, "local_path": "/mall", "real_url": "https://show.bilibili.com/platform/home.html"},
+    {"id": "vip_home", "label": "大会员中心", "channel": "大会员", "depth": 0, "local_path": "/vip", "real_url": "https://account.bilibili.com/big"},
+]
+
+FEISHU_SEED_PAIRS: list[dict[str, Any]] = [
+    {"id": "messenger", "label": "飞书消息", "channel": "消息", "depth": 0, "local_path": "/", "real_url": "https://www.feishu.cn/next/messenger"},
+    {"id": "docs", "label": "飞书云文档", "channel": "云文档", "depth": 0, "local_path": "/docs", "real_url": "https://www.feishu.cn/drive/home"},
+    {"id": "calendar", "label": "飞书日历", "channel": "日历", "depth": 0, "local_path": "/calendar", "real_url": "https://www.feishu.cn/calendar"},
+    {"id": "workplace", "label": "飞书工作台", "channel": "工作台", "depth": 0, "local_path": "/workplace", "real_url": "https://www.feishu.cn/next/workplace"},
+    {"id": "contacts", "label": "飞书通讯录", "channel": "通讯录", "depth": 0, "local_path": "/contacts", "real_url": "https://www.feishu.cn/next/contacts"},
+    {"id": "tasks", "label": "飞书任务", "channel": "任务", "depth": 0, "local_path": "/tasks", "real_url": "https://www.feishu.cn/next/task/my-tasks"},
+    {"id": "mail", "label": "飞书邮箱", "channel": "邮箱", "depth": 0, "local_path": "/mail", "real_url": "https://www.feishu.cn/mail"},
+    {"id": "meetings", "label": "飞书视频会议", "channel": "会议", "depth": 0, "local_path": "/meetings", "real_url": "https://www.feishu.cn/meetings"},
+    {"id": "approvals", "label": "飞书审批", "channel": "审批", "depth": 0, "local_path": "/approvals", "real_url": "https://www.feishu.cn/approvals"},
+    {"id": "base", "label": "多维表格", "channel": "多维表格", "depth": 1, "local_path": "/base", "real_url": "https://www.feishu.cn/base"},
+]
+
 TELEMETRY_JS = r"""() => {
   const isVis = (el) => {
     if (!el) return false;
@@ -185,6 +221,60 @@ def _slug_for_url(url: str) -> str:
 
 def _channel_for_url(url: str) -> str:
     low = url.lower()
+    if "bilibili.com" in low:
+        if "live.bilibili.com" in low:
+            return "直播"
+        if "search.bilibili.com" in low:
+            return "搜索"
+        if "show.bilibili.com" in low or "mall.bilibili.com" in low:
+            return "会员购"
+        if "t.bilibili.com" in low:
+            return "动态"
+        if "space.bilibili.com" in low:
+            return "个人空间"
+        if "member.bilibili.com" in low:
+            return "创作中心"
+        if "message.bilibili.com" in low:
+            return "消息"
+        if "account.bilibili.com" in low:
+            return "大会员"
+        if "/v/popular/rank" in low:
+            return "排行榜"
+        if "/v/popular" in low:
+            return "热门"
+        if "/video/" in low:
+            return "视频播放"
+        if any(k in low for k in ("/anime", "/guochuang", "/bangumi")):
+            return "番剧"
+        if any(k in low for k in ("/movie", "/tv", "/documentary", "/variety")):
+            return "影视"
+        if "/read" in low:
+            return "专栏"
+        if "/cheese" in low:
+            return "课堂"
+        if "/v/" in low or "/channel/" in low:
+            return "分区"
+        return "首页"
+    if "feishu.cn" in low or "larksuite.com" in low:
+        if "/drive" in low or "/docs" in low or "/wiki" in low:
+            return "云文档"
+        if "/calendar" in low:
+            return "日历"
+        if "/workplace" in low:
+            return "工作台"
+        if "/contacts" in low:
+            return "通讯录"
+        if "/task" in low:
+            return "任务"
+        if "/mail" in low:
+            return "邮箱"
+        if "/meeting" in low or "/vc" in low:
+            return "会议"
+        if "/approval" in low:
+            return "审批"
+        if "/base" in low:
+            return "多维表格"
+        return "消息"
     if "hotels.ctrip.com" in low or "/hotels" in low:
         return "酒店"
     if "flights.ctrip.com" in low or "/flights" in low:
@@ -229,7 +319,91 @@ def map_real_url_to_local_path(
     low_path = path.lower()
     qs = parse_qs(parsed.query)
 
-    # Generic fallback for non-Ctrip sites
+    # Generic fallback + site adapters for non-Ctrip sites
+    is_bilibili = (site_id == "bilibili") or host == "bilibili.com" or host.endswith(".bilibili.com")
+    if is_bilibili:
+        if host in ("www.bilibili.com", "bilibili.com"):
+            if low_path in ("/", "/index.html"):
+                return "/", "exact_home"
+            if low_path.startswith("/v/popular/rank"):
+                part = low_path.split("/v/popular/rank", 1)[1].strip("/") or "all"
+                return f"/v/popular/rank/{part}", "exact_rank"
+            if low_path.startswith("/v/popular/"):
+                tab = low_path.split("/v/popular/", 1)[1].strip("/").split("/")[0] or "all"
+                return (f"/v/popular/{tab}" if tab != "all" else "/popular"), "exact_popular"
+            if low_path.startswith("/anime") or low_path.startswith("/bangumi"):
+                return "/anime", "exact_anime"
+            if low_path.startswith("/guochuang"):
+                return "/guochuang", "exact_guochuang"
+            if low_path.startswith("/movie"):
+                return "/movie", "exact_movie"
+            if low_path.startswith("/tv"):
+                return "/channel/%E7%94%B5%E8%A7%86%E5%89%A7", "exact_tv"
+            if low_path.startswith("/documentary"):
+                return "/channel/%E7%BA%AA%E5%BD%95%E7%89%87", "exact_documentary"
+            if low_path.startswith("/variety"):
+                return "/channel/%E7%BB%BC%E8%89%BA", "exact_variety"
+            if low_path.startswith("/video/"):
+                return "/video/BV1Y11kzrEMd", "mapped_video"
+            if low_path.startswith("/read"):
+                return "/read", "exact_read"
+            if low_path.startswith("/cheese"):
+                return "/cheese", "exact_cheese"
+            if low_path.startswith("/v/"):
+                seg = low_path.split("/v/", 1)[1].strip("/").split("/")[0]
+                v_map = {
+                    "douga": "动画", "music": "音乐", "dance": "舞蹈", "game": "游戏",
+                    "knowledge": "知识", "tech": "科技数码", "sports": "体育运动", "car": "汽车",
+                    "life": "VLOG", "food": "美食", "kichiku": "鬼畜", "fashion": "时尚美妆",
+                    "ent": "娱乐", "cinephile": "影视", "information": "资讯",
+                }
+                ch = v_map.get(seg, "动画")
+                return f"/channel/{quote(ch)}", "mapped_channel"
+            if low_path.startswith("/account/history"):
+                return "/history", "exact_history"
+        if host == "search.bilibili.com":
+            kw = (qs.get("keyword") or qs.get("q") or [""])[0]
+            return (f"/search?keyword={quote(kw)}" if kw else "/search"), "exact_search"
+        if host == "live.bilibili.com":
+            return "/live", "exact_live"
+        if host in ("show.bilibili.com", "mall.bilibili.com"):
+            return "/mall", "exact_mall"
+        if host == "t.bilibili.com":
+            return "/dynamic", "exact_dynamic"
+        if host == "space.bilibili.com":
+            return "/space/1001", "mapped_space"
+        if host == "member.bilibili.com":
+            return "/creator", "exact_creator"
+        if host == "message.bilibili.com":
+            return "/message", "exact_message"
+        if host == "account.bilibili.com":
+            return "/vip", "exact_vip"
+        return None, "missing_route"
+
+    is_feishu = (site_id == "feishu") or host.endswith(".feishu.cn") or host == "feishu.cn" or host.endswith(".larksuite.com")
+    if is_feishu:
+        if "/drive" in low_path or "/docs" in low_path:
+            return "/docs", "exact_docs"
+        if "/wiki" in low_path:
+            return "/wiki", "exact_wiki"
+        if "/base" in low_path:
+            return "/base", "exact_base"
+        if "/calendar" in low_path:
+            return "/calendar", "exact_calendar"
+        if "/workplace" in low_path:
+            return "/workplace", "exact_workplace"
+        if "/contacts" in low_path:
+            return "/contacts", "exact_contacts"
+        if "/task" in low_path:
+            return "/tasks", "exact_tasks"
+        if "/mail" in low_path:
+            return "/mail", "exact_mail"
+        if "/meeting" in low_path or "/vc" in low_path:
+            return "/meetings", "exact_meetings"
+        if "/approval" in low_path:
+            return "/approvals", "exact_approvals"
+        return "/", "exact_messenger"
+
     is_ctrip = (site_id == "ctrip") or host == "ctrip.com" or host.endswith(".ctrip.com")
     if not is_ctrip:
         try:
@@ -724,9 +898,13 @@ class DiffWorkbenchState:
             except Exception:
                 pass
 
-        # Seed curated channel pairs for Ctrip, or auto-seed from real_origin + evidence_dir for any other site
+        # Seed curated channel pairs for known sites, or auto-seed from real_origin + evidence_dir
         if self.site_id == "ctrip":
             seed_pairs = CTRIP_SEED_PAIRS
+        elif self.site_id == "bilibili":
+            seed_pairs = BILIBILI_SEED_PAIRS
+        elif self.site_id == "feishu":
+            seed_pairs = FEISHU_SEED_PAIRS
         else:
             seed_pairs = [
                 {

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% import "_icons.html" as ic %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}哔哩哔哩专栏 - 推荐文章{% endblock %}
+{% block body %}
+<main class="read-layout">
+  <aside class="read-left-nav" aria-label="专栏分类">
+    <div class="read-nav-title">专栏分区</div>
+    {% for cat in categories %}
+    <a class="read-nav-item {% if active_cat == cat %}active{% endif %}" href="/read?cat={{ cat | urlencode }}">{{ cat }}</a>
+    {% endfor %}
+  </aside>
+
+  <section class="read-feed-col">
+    <div class="read-feed-head">
+      <h1>推荐文章{% if active_cat != '推荐' %} · {{ active_cat }}{% endif %}</h1>
+      <div class="read-sort-links">
+        <a href="/read?cat={{ active_cat | urlencode }}&sort=hot" class="{% if active_sort == 'hot' %}active{% endif %}">默认排序</a>
+        <a href="/read?cat={{ active_cat | urlencode }}&sort=new" class="{% if active_sort == 'new' %}active{% endif %}">最新发布</a>
+      </div>
+    </div>
+
+    <div class="read-list">
+      {% for art in articles %}
+      <article class="read-row" data-article='{{ art | tojson }}'>
+        <div class="read-row-main">
+          <div class="read-row-title-line">
+            <button type="button" class="read-title-btn" data-open-article>{{ art.title }}</button>
+            {% if art.collection %}<span class="read-col-tag">{{ art.collection }}</span>{% endif %}
+          </div>
+          <p class="read-excerpt">{{ art.excerpt }}</p>
+          <div class="read-meta">
+            <img src="{{ art.avatar }}" alt="{{ art.author }}" class="read-avatar">
+            <span class="read-author">{{ art.author }}</span>
+            <span class="read-cat-txt">{{ art.category }}</span>
+            <span class="read-stat">{{ ic.play_stat() }} {{ art.views | fmt_count }}</span>
+            <button type="button" class="read-like-btn" data-read-like>{{ ic.thumb_up(14) }} <span class="cnt">{{ art.likes }}</span></button>
+            <span class="read-stat">{{ ic.dm_stat() }} {{ art.comments }}</span>
+          </div>
+        </div>
+        <a class="read-cover" href="/video/{{ art.bvid }}">
+          <img src="{{ art.cover }}" alt="{{ art.title }}">
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="read-right-col">
+    <div class="read-side-card">
+      <h3>专栏热榜</h3>
+      <ol class="read-rank-list">
+        {% for art in articles[:6] %}
+        <li>
+          <span class="rr-num {% if loop.index <= 3 %}top{% endif %}">{{ loop.index }}</span>
+          <a href="/video/{{ art.bvid }}">{{ art.title }}</a>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+    <div class="read-side-card">
+      <h3>创作中心</h3>
+      <p style="font-size:12.5px;color:#61666d;margin:0 0 10px">发布深度图文长评与技术专栏，收获更多读者关注。</p>
+      <a class="primary-btn" href="/creator" style="display:block;text-align:center;line-height:34px;border-radius:6px">写专栏</a>
+    </div>
+  </aside>
+</main>
+
+<div class="modal-backdrop" id="read-reader-modal" role="dialog" aria-modal="true" aria-label="专栏正文">
+  <div class="bili-modal" style="width:680px;max-width:92vw;max-height:82vh;overflow-y:auto">
+    <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+    <h2 id="rr-title" style="margin:0 0 8px;font-size:21px"></h2>
+    <div id="rr-meta" style="font-size:12.5px;color:#9499a0;margin-bottom:14px"></div>
+    <img id="rr-img" src="" alt="" style="width:100%;max-height:280px;object-fit:cover;border-radius:8px;margin-bottom:14px">
+    <div id="rr-body" style="font-size:14.5px;line-height:1.85;color:#18191c;white-space:pre-line"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const modal = document.getElementById('read-reader-modal');
+  document.querySelectorAll('[data-open-article]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const row = btn.closest('.read-row');
+      if (!row) return;
+      const art = JSON.parse(row.dataset.article);
+      document.getElementById('rr-title').textContent = art.title;
+      document.getElementById('rr-meta').textContent = `${art.author} · ${art.category} · ${art.views} 阅读`;
+      document.getElementById('rr-img').src = art.cover;
+      document.getElementById('rr-body').textContent = art.body;
+      if (modal) modal.classList.add('open');
+    });
+  });
+  document.querySelectorAll('[data-read-like]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cnt = btn.querySelector('.cnt');
+      const active = btn.classList.toggle('active');
+      if (cnt) cnt.textContent = String(parseInt(cnt.textContent || '0', 10) + (active ? 1 : -1));
+    });
+  });
+})();
+</script>
+{% endblock %}

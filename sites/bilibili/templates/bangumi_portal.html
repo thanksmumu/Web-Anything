@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+{% import "_icons.html" as ic %}
+{% set compact_header = False %}
+{% set hide_banner_logo = True %}
+{% block body_class %}bili-portal-page{% endblock %}
+{% block header_class %}portal-overlay-header{% endblock %}
+{% block title %}{{ portal_title }} - 哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}
+{% block header_extra %}
+<section class="bangumi-hero" id="bangumi-hero" style="background-image: linear-gradient(180deg, rgba(16,20,30,0.45) 0%, rgba(16,20,30,0.18) 45%, rgba(16,20,30,0.72) 82%, #ffffff 100%), url('{{ hero_items[0].cover }}');">
+  <div class="bangumi-hero-inner">
+    <div class="bangumi-hero-meta">
+      <span class="bangumi-hero-badge">{{ portal_badge }}</span>
+      <h1 class="bangumi-hero-title" id="bh-title">{{ hero_items[0].title }}</h1>
+      <p class="bangumi-hero-sub" id="bh-sub">{{ hero_items[0].subtitle }}</p>
+    </div>
+    <div class="bangumi-hero-cta">
+      <a class="bh-play-pill" id="bh-play-link" href="/video/{{ hero_items[0].bvid }}">
+        <span class="bh-play-dot">{{ ic.play_stat() }}</span>
+        <span class="bh-play-name" id="bh-play-name">{{ hero_items[0].title }}</span>
+        <span class="bh-play-desc" id="bh-play-desc">{{ hero_items[0].ep_label }}</span>
+      </a>
+      <button type="button" class="bh-chase-btn" id="bh-chase-btn" title="追番">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="bangumi-thumb-strip" id="bangumi-thumb-strip">
+    {% for it in hero_items %}
+    <button type="button" class="bh-thumb {% if loop.first %}active{% endif %}"
+            data-cover="{{ it.cover }}" data-title="{{ it.title }}" data-sub="{{ it.subtitle }}"
+            data-ep="{{ it.ep_label }}" data-bvid="{{ it.bvid }}">
+      <img src="{{ it.cover }}" alt="{{ it.title }}">
+      <span class="bh-thumb-lbl">{{ it.title }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<main class="bili-container bangumi-main">
+  <!-- 4 Pastel Quick-Index Cards matching real www.bilibili.com/anime & /guochuang -->
+  <section class="bangumi-index-grid">
+    <div class="b-idx-card pink">
+      <a class="b-idx-head" href="/{{ portal_slug }}?sort=hot">{{ portal_title }}索引 ›</a>
+      <div class="b-idx-links">
+        <a href="/{{ portal_slug }}?sort=chase" class="{% if active_sort == 'chase' %}on{% endif %}">追番人数</a>
+        <a href="/{{ portal_slug }}?sort=score" class="{% if active_sort == 'score' %}on{% endif %}">最高评分</a>
+        <a href="/{{ portal_slug }}?sort=update" class="{% if active_sort == 'update' %}on{% endif %}">更新时间</a>
+        <a href="/{{ portal_slug }}?sort=views" class="{% if active_sort == 'views' %}on{% endif %}">播放数量</a>
+      </div>
+    </div>
+    <div class="b-idx-card mint">
+      <a class="b-idx-head" href="/{{ portal_slug }}">类型风格 ›</a>
+      <div class="b-idx-links cols-3">
+        {% for st in style_tags %}
+        <a href="/{{ portal_slug }}?style={{ st | urlencode }}" class="{% if active_style == st %}on{% endif %}">{{ st }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="b-idx-card blue">
+      <a class="b-idx-head" href="/{{ portal_slug }}">首播时间 ›</a>
+      <div class="b-idx-links cols-4">
+        {% for yr in ['2027','2026','2025','2024','2023','2022','2021','2020'] %}
+        <a href="/{{ portal_slug }}?year={{ yr }}" class="{% if active_year == yr %}on{% endif %}">{{ yr }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="b-idx-card peach">
+      <a class="b-idx-head" href="/search?q={{ portal_title | urlencode }}">热搜 ›</a>
+      <div class="b-idx-links">
+        {% for hs in hot_titles %}
+        <a href="/search?q={{ hs | urlencode }}">{{ hs }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- 新番时间表 -->
+  <section class="bangumi-sec">
+    <div class="bangumi-sec-head">
+      <div class="bangumi-sec-title">
+        <span class="b-sec-dot blue"></span>
+        <h2>新番时间表</h2>
+        <div class="b-week-tabs" id="b-week-tabs">
+          {% for wd in ['最近更新','周一','周二','周三','周四','周五','周六','周日'] %}
+          <button type="button" class="b-wtab {% if loop.first %}active{% endif %}" data-wd="{{ wd }}">{{ wd }}</button>
+          {% endfor %}
+        </div>
+      </div>
+      <a class="b-more-btn" href="/v/popular/rank/{{ portal_title }}">查看全部 ›</a>
+    </div>
+    <div class="bangumi-poster-grid" id="b-timeline-grid">
+      {% for item in timeline_items %}
+      <a class="b-poster-card" href="/video/{{ item.bvid }}" data-wd="{{ item.weekday }}">
+        <div class="b-poster-media">
+          <img src="{{ item.cover }}" alt="{{ item.title }}">
+          <span class="b-time-pill">{{ item.time_badge }}</span>
+          <span class="b-score-badge">{{ item.score }}</span>
+          <span class="b-ep-bottom">{{ item.ep_label }}</span>
+        </div>
+        <div class="b-poster-title">{{ item.title }}</div>
+        <div class="b-poster-sub">{{ item.subtitle }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 热播榜 -->
+  <section class="bangumi-sec">
+    <div class="bangumi-sec-head">
+      <div class="bangumi-sec-title">
+        <span class="b-sec-dot coral"></span>
+        <h2>{{ portal_title }}热播榜</h2>
+      </div>
+      <a class="b-more-btn" href="/v/popular/rank/{{ portal_title }}">查看全部 ›</a>
+    </div>
+    <div class="bangumi-poster-grid">
+      {% for item in rank_items %}
+      <a class="b-poster-card" href="/video/{{ item.bvid }}">
+        <div class="b-poster-media">
+          <img src="{{ item.cover }}" alt="{{ item.title }}">
+          <span class="b-rank-ribbon top-{{ loop.index }}">{{ loop.index }}</span>
+          <span class="b-score-badge">{{ item.score }}</span>
+          <span class="b-ep-bottom">{{ item.ep_label }}</span>
+        </div>
+        <div class="b-poster-title">{{ item.title }}</div>
+        <div class="b-poster-sub">{{ item.chase_label }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Right Floating Jump Rail matching real Bilibili Anime/Guochuang -->
+  <aside class="b-float-rail" aria-label="频道直达">
+    <a href="/anime" class="{% if portal_slug == 'anime' %}active{% endif %}">番剧</a>
+    <a href="/guochuang" class="{% if portal_slug == 'guochuang' %}active{% endif %}">国创</a>
+    <a href="/channel/动画">UP动画</a>
+    <a href="/movie">电影</a>
+    <a href="/channel/电视剧">电视剧</a>
+    <a href="/channel/纪录片">纪录片</a>
+    <a href="/channel/综艺">综艺</a>
+  </aside>
+</main>
+
+<script>
+(function(){
+  const hero = document.getElementById('bangumi-hero');
+  const thumbs = document.querySelectorAll('#bangumi-thumb-strip .bh-thumb');
+  thumbs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      thumbs.forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      if (hero) hero.style.backgroundImage = `linear-gradient(180deg, rgba(16,20,30,0.45) 0%, rgba(16,20,30,0.18) 45%, rgba(16,20,30,0.72) 82%, #ffffff 100%), url('${btn.dataset.cover}')`;
+      const t = document.getElementById('bh-title'); if (t) t.textContent = btn.dataset.title;
+      const s = document.getElementById('bh-sub'); if (s) s.textContent = btn.dataset.sub;
+      const n = document.getElementById('bh-play-name'); if (n) n.textContent = btn.dataset.title;
+      const d = document.getElementById('bh-play-desc'); if (d) d.textContent = btn.dataset.ep;
+      const a = document.getElementById('bh-play-link'); if (a) a.href = '/video/' + btn.dataset.bvid;
+    });
+  });
+  const chaseBtn = document.getElementById('bh-chase-btn');
+  if (chaseBtn) {
+    chaseBtn.addEventListener('click', () => {
+      chaseBtn.classList.toggle('chased');
+      chaseBtn.title = chaseBtn.classList.contains('chased') ? '已追番' : '追番';
+    });
+  }
+  const wtabs = document.querySelectorAll('#b-week-tabs .b-wtab');
+  const cards = document.querySelectorAll('#b-timeline-grid .b-poster-card');
+  wtabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      wtabs.forEach(w => w.classList.remove('active'));
+      tab.classList.add('active');
+      const wd = tab.dataset.wd;
+      cards.forEach(c => {
+        c.style.display = (wd === '最近更新' || c.dataset.wd === wd) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>
+{% endblock %}

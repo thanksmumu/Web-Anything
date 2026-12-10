@@ -17,12 +17,12 @@
         {% else %}
         <a href="/" class="nav-home-link">{{ ic.tv_mini() }}<span>首页</span></a>
         {% endif %}
-        <a href="/channel/番剧">番剧</a>
-        <a href="/popular">直播</a>
+        <a href="/anime">番剧</a>
+        <a href="/live">直播</a>
         <a href="/channel/游戏">游戏中心</a>
-        <a href="/vip">会员购</a>
-        <a href="/channel/动画">漫画</a>
-        <a href="/channel/运动">赛事</a>
+        <a href="/mall">会员购</a>
+        <a href="/guochuang">漫画</a>
+        <a href="/channel/体育运动">赛事</a>
         <a href="/desktop" class="nav-dl-link">{{ ic.download() }}<span>下载客户端</span></a>
       </nav>
 
@@ -121,7 +121,7 @@
       </div>
     </div>
 
-    {% if not compact_header and not space_header %}
+    {% if not compact_header and not space_header and not hide_banner_logo %}
     <div class="bili-banner-logo">
       <a class="bili-wordmark" href="/" aria-label="哔哩哔哩首页">
         <img src="/static/banners/bili_banner_logo.png" alt="bilibili" width="162" height="78">

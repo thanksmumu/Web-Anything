@@ -730,3 +730,140 @@ mark.doc-cmt-mark:hover { background: rgba(255, 204, 0, 0.58); }
   background: var(--fs-card-bg); padding: 18px; display: none; flex-direction: column; gap: 12px;
 }
 .task-detail-drawer.open { display: flex; }
+
+
+/* ---------------- V4 1:1 Fidelity Polish: Docs Quick Action Cards, Workplace Add Card, OKR & Wiki ---------------- */
+.docs-action-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 22px;
+}
+.docs-acard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  background: var(--fs-card-bg);
+  color: var(--fs-text-1);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+}
+.docs-acard:hover {
+  border-color: var(--fs-blue);
+  box-shadow: 0 6px 18px rgba(51, 112, 255, 0.08);
+  transform: translateY(-1px);
+}
+.docs-side-sec {
+  font-size: 11.5px;
+  color: var(--fs-text-3);
+  padding: 14px 10px 5px;
+  font-weight: 500;
+}
+
+/* Workplace V4 Header & +添加常用 Card matching live Feishu Workplace */
+.wp-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+  gap: 16px;
+}
+.wp-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  color: var(--fs-text-2);
+}
+.wp-top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--fs-text-2);
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.wp-top-link:hover { background: var(--fs-hover); color: var(--fs-text-1); }
+.wp-add-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 14px;
+  border-radius: 10px;
+  border: 1px dashed var(--fs-border);
+  background: var(--fs-sub-bg);
+  color: var(--fs-text-2);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.15s, color 0.15s;
+}
+.wp-add-card:hover { border-color: var(--fs-blue); color: var(--fs-blue); }
+.wp-add-ico {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--fs-card-bg);
+  border: 1px solid var(--fs-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--fs-text-2);
+}
+
+/* OKR Dashboard & Wiki Space */
+.okr-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.okr-stat-card {
+  background: var(--fs-card-bg);
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.okr-stat-num { font-size: 26px; font-weight: 700; color: var(--fs-text-1); margin-top: 4px; }
+.okr-obj-card {
+  background: var(--fs-card-bg);
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+.okr-kr-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--fs-border-soft);
+  font-size: 13.5px;
+}
+.wiki-space-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.wiki-space-card {
+  background: var(--fs-card-bg);
+  border: 1px solid var(--fs-border);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.wiki-space-card:hover { border-color: var(--fs-blue); box-shadow: 0 6px 16px rgba(51, 112, 255, 0.08); }

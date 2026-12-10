@@ -2,19 +2,22 @@
 {% import "_icons.html" as ic %}
 {% block title %}工作台 - 飞书{% endblock %}
 {% block content %}
-<section class="task-main" style="max-width:1180px;margin:0 auto">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-    <button type="button" class="fs-btn" data-open-modal="cmdk-modal" style="width:320px;justify-content:flex-start;color:var(--fs-text-3)">
-      {{ ic.search(14) }} 搜索工作台应用与业务数据 (⌘+K)
+<section class="task-main" style="max-width:1200px;margin:0 auto">
+  <!-- Calibrated to live Feishu Workplace header (search pill left; 获取应用 / 创建应用 / 设置 right) -->
+  <div class="wp-topbar">
+    <button type="button" class="fs-btn" data-open-modal="cmdk-modal" style="width:340px;justify-content:flex-start;color:var(--fs-text-3);border-radius:18px;padding:0 14px">
+      {{ ic.search(14) }} <span>搜索</span> <span style="margin-left:auto;font-size:11px;opacity:.7">(⌘+K)</span>
     </button>
-    <div style="display:flex;gap:8px">
-      <a class="fs-btn sm" href="/desktop">{{ ic.download(13) }} 打开桌面客户端</a>
-      <a class="fs-btn sm primary" href="/triple">{{ ic.split_pane(13) }} 进入三端同屏工作台</a>
+    <div class="wp-top-actions">
+      <a class="wp-top-link" href="/workplace?cat=全部">{{ ic.grid_ico(14) }} <span>获取应用</span></a>
+      <button type="button" class="wp-top-link" data-open-modal="quick-create-modal">{{ ic.plus(14) }} <span>创建应用</span></button>
+      <a class="wp-top-link" href="/contacts">{{ ic.contacts(14) }} <span>设置</span></a>
     </div>
   </div>
 
-  <div class="wp-grid" style="margin-bottom:28px">
-    {% for a in all_apps %}
+  <!-- Favorite Apps 5-Column Grid + "+ 添加常用" card matching real Feishu Workplace -->
+  <div class="wp-grid" style="margin-bottom:30px">
+    {% for a in favorite_apps %}
     <a class="wp-card" href="{{ a.href }}">
       <span class="wp-ico" style="background:{{ a.color }}">{{ a.icon }}</span>
       <div style="min-width:0">
@@ -23,21 +26,25 @@
       </div>
     </a>
     {% endfor %}
+    <button type="button" class="wp-add-card" data-open-modal="quick-create-modal">
+      <span class="wp-add-ico">+</span>
+      <span>添加常用</span>
+    </button>
   </div>
 
   <h2 style="font-size:16px;margin:0 0 12px">全部应用</h2>
-  <div style="display:flex;gap:14px;margin-bottom:16px;font-size:13px">
+  <div style="display:flex;gap:16px;margin-bottom:16px;font-size:13px;flex-wrap:wrap">
     {% for c in categories %}
-    <a href="/workplace?cat={{ c | urlencode }}" style="color:{% if active_cat == c %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">{{ c }}</a>
+    <a href="/workplace?cat={{ c | urlencode }}" style="color:{% if active_cat == c %}var(--fs-blue);font-weight:600;border-bottom:2px solid var(--fs-blue);padding-bottom:4px{% else %}var(--fs-text-2){% endif %}">{{ c }}</a>
     {% endfor %}
   </div>
   <div class="wp-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
     {% for a in apps %}
     <a class="wp-card" href="{{ a.href }}">
       <span class="wp-ico" style="background:{{ a.color }}">{{ a.icon }}</span>
-      <div>
-        <div style="font-weight:600">{{ a.name }}</div>
-        <div style="font-size:12px;color:var(--fs-text-3)">{{ a.desc }}</div>
+      <div style="min-width:0">
+        <div style="font-weight:600;font-size:14px">{{ a.name }}</div>
+        <div style="font-size:12px;color:var(--fs-text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ a.desc }}</div>
       </div>
     </a>
     {% endfor %}

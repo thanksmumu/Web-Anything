@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% import "_icons.html" as ic %}
+{% set compact_header = False %}
+{% set hide_banner_logo = True %}
+{% block body_class %}bili-movie-dark{% endblock %}
+{% block header_class %}portal-overlay-header dark-cinema-header{% endblock %}
+{% block title %}电影 - 哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}
+{% block header_extra %}
+<section class="movie-hero" id="movie-hero" style="background-image: linear-gradient(90deg, rgba(20,21,26,0.78) 0%, rgba(20,21,26,0.25) 45%, rgba(20,21,26,0.88) 100%), linear-gradient(180deg, rgba(20,21,26,0.5) 0%, rgba(20,21,26,0.08) 50%, #14151a 100%), url('{{ featured_movies[0].cover }}');">
+  <div class="movie-hero-inner">
+    <div class="movie-hero-left">
+      <span class="movie-vip-tag">院线热播</span>
+      <h1 id="mh-title">{{ featured_movies[0].title }}</h1>
+      <p id="mh-sub">{{ featured_movies[0].subtitle }}</p>
+      <a class="movie-play-btn" id="mh-link" href="/video/{{ featured_movies[0].bvid }}">立即观看 ›</a>
+    </div>
+    <aside class="movie-playlist" aria-label="精选片单">
+      {% for m in featured_movies %}
+      <button type="button" class="mp-item {% if loop.first %}active{% endif %}"
+              data-cover="{{ m.cover }}" data-title="{{ m.title }}" data-sub="{{ m.subtitle }}" data-bvid="{{ m.bvid }}">
+        <div class="mp-title">《{{ m.title }}》</div>
+        <div class="mp-sub">{{ m.subtitle }}</div>
+      </button>
+      {% endfor %}
+    </aside>
+  </div>
+
+  <!-- Dark 4-column translucent index bar matching real www.bilibili.com/movie -->
+  <div class="movie-index-bar">
+    <div class="mi-col">
+      <div class="mi-head">热播 <a href="/movie?sort=views">全部 ›</a></div>
+      <div class="mi-links">
+        <a href="/movie?sort=views">播放数量</a>
+        <a href="/movie?sort=release">上映时间</a>
+        <a href="/movie?sort=update">更新时间</a>
+        <a href="/movie?sort=score">最高评分</a>
+      </div>
+    </div>
+    <div class="mi-col">
+      <div class="mi-head">风格 <a href="/movie">全部 ›</a></div>
+      <div class="mi-links cols-5">
+        {% for g in ['短片','喜剧','动作','科幻','惊悚','剧情','爱情','恐怖','犯罪','悬疑'] %}
+        <a href="/movie?genre={{ g | urlencode }}" class="{% if active_genre == g %}on{% endif %}">{{ g }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="mi-col">
+      <div class="mi-head">地区 <a href="/movie">全部 ›</a></div>
+      <div class="mi-links cols-5">
+        {% for rg in ['中国大陆','美国','韩国','英国','泰国','中国港台','日本','法国','德国','意大利'] %}
+        <a href="/movie?region={{ rg | urlencode }}" class="{% if active_region == rg %}on{% endif %}">{{ rg }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="mi-col">
+      <div class="mi-head">热搜</div>
+      <div class="mi-links">
+        {% for m in featured_movies[:4] %}
+        <a href="/video/{{ m.bvid }}">{{ m.title }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<main class="bili-container movie-main">
+  <!-- Split Highlight Row: Left Preview Player + Right 2x4 Rated Cards -->
+  <section class="movie-split-row">
+    <div class="movie-preview-box">
+      <img src="{{ featured_movies[1].cover }}" alt="{{ featured_movies[1].title }}">
+      <div class="mp-top-bar">
+        <span>{{ featured_movies[1].title }}</span>
+        <a class="mp-watch-pill" href="/video/{{ featured_movies[1].bvid }}">观看正片 ›</a>
+      </div>
+      <div class="mp-bottom-bar">
+        <span>00:12 / 1:53:32</span>
+        <span class="mp-dm-badge">弹幕开</span>
+      </div>
+    </div>
+    <div class="movie-mini-grid">
+      {% for m in rated_movies %}
+      <a class="mm-card" href="/video/{{ m.bvid }}">
+        <div class="mm-thumb">
+          <img src="{{ m.cover }}" alt="{{ m.title }}">
+          <span class="mm-score">{{ m.score }}</span>
+        </div>
+        <div class="mm-title">{{ m.title }}</div>
+        <div class="mm-sub">{{ m.subtitle }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- 电影热播榜 7-Column Numbered Poster Strip -->
+  <section class="movie-rank-sec">
+    <div class="movie-sec-head">
+      <h2>电影热播榜</h2>
+      <a class="movie-top-btn" href="/v/popular/rank/电影">TOP100 ›</a>
+    </div>
+    <div class="movie-rank-grid">
+      {% for m in top_movies %}
+      <a class="mr-card" href="/video/{{ m.bvid }}">
+        <div class="mr-poster">
+          <img src="{{ m.cover }}" alt="{{ m.title }}">
+          <span class="b-rank-ribbon top-{{ loop.index }}">{{ loop.index }}</span>
+          <span class="mm-score">{{ m.score }}</span>
+        </div>
+        <div class="mr-title">{{ m.title }}</div>
+        <div class="mr-sub">{{ m.views | fmt_count }}播放</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const hero = document.getElementById('movie-hero');
+  const items = document.querySelectorAll('.movie-playlist .mp-item');
+  items.forEach(btn => {
+    btn.addEventListener('click', () => {
+      items.forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      if (hero) hero.style.backgroundImage = `linear-gradient(90deg, rgba(20,21,26,0.78) 0%, rgba(20,21,26,0.25) 45%, rgba(20,21,26,0.88) 100%), linear-gradient(180deg, rgba(20,21,26,0.5) 0%, rgba(20,21,26,0.08) 50%, #14151a 100%), url('${btn.dataset.cover}')`;
+      const t = document.getElementById('mh-title'); if (t) t.textContent = btn.dataset.title;
+      const s = document.getElementById('mh-sub'); if (s) s.textContent = btn.dataset.sub;
+      const a = document.getElementById('mh-link'); if (a) a.href = '/video/' + btn.dataset.bvid;
+    });
+  });
+})();
+</script>
+{% endblock %}

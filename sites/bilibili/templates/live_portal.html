@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% import "_icons.html" as ic %}
+{% set compact_header = True %}
+{% block header_class %}compact live-header{% endblock %}
+{% block title %}哔哩哔哩直播，二次元弹幕直播平台{% endblock %}
+{% block body %}
+<main class="bili-container live-main">
+  <!-- 12 Category Pills matching real live.bilibili.com -->
+  <nav class="live-cat-bar" aria-label="直播分区">
+    {% for cat in live_categories %}
+    <a class="live-cat-pill {% if active_cat == cat %}active{% endif %}" href="/live?cat={{ cat | urlencode }}">{{ cat }}</a>
+    {% endfor %}
+  </nav>
+
+  <!-- Hero Split: Left 16:9 Live Stage + Right My Follows & 2x2 Featured Rooms -->
+  <section class="live-hero-grid">
+    <div class="live-stage" id="live-stage">
+      <img id="live-stage-img" src="{{ active_room.cover }}" alt="{{ active_room.title }}">
+      <div class="live-stage-badge"><span class="live-dot"></span>LIVE · {{ active_room.area }}</div>
+      <div class="live-stage-dm" id="live-stage-dm">
+        <span>欢迎来到 {{ active_room.host }} 的直播间</span>
+        <span>66666666</span>
+        <span>主播太强了！</span>
+      </div>
+      <div class="live-stage-foot">
+        <div class="live-stage-info">
+          <strong id="live-stage-title">{{ active_room.title }}</strong>
+          <span id="live-stage-host">UP {{ active_room.host }} · {{ active_room.online }} 人看过</span>
+        </div>
+        <form class="live-dm-form" id="live-dm-form">
+          <input type="text" id="live-dm-input" placeholder="发送实时直播弹幕..." autocomplete="off">
+          <button type="submit">发送</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="live-hero-side">
+      <div class="live-follow-box">
+        <div class="lf-head">
+          <strong>我的关注</strong>
+          <a href="/dynamic">查看更多 ›</a>
+        </div>
+        <div class="lf-list">
+          {% for fr in followed_rooms %}
+          <button type="button" class="lf-row" data-switch-room='{{ fr | tojson }}'>
+            <img src="{{ fr.avatar }}" alt="{{ fr.host }}">
+            <div class="lf-meta">
+              <div class="lf-name">{{ fr.host }}</div>
+              <div class="lf-title">{{ fr.title }}</div>
+            </div>
+            <span class="lf-live-tag">直播中</span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="live-side-cards">
+        {% for rm in side_rooms %}
+        <button type="button" class="live-room-card compact" data-switch-room='{{ rm | tojson }}'>
+          <div class="lr-thumb">
+            <img src="{{ rm.cover }}" alt="{{ rm.title }}">
+            <span class="lr-online">{{ rm.online }}</span>
+            <span class="lr-area">{{ rm.area }}</span>
+          </div>
+          <div class="lr-title">{{ rm.title }}</div>
+          <div class="lr-host">{{ ic.up_badge() }} {{ rm.host }}</div>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Activity Promo Strip matching real live.bilibili.com -->
+  <section class="live-promo-banner">
+    <div class="lp-left">
+      <span class="lp-tag">赛季活动</span>
+      <strong>B站直播创作者激励计划 · 开播打卡领百万流量扶持</strong>
+    </div>
+    <a class="lp-btn" href="/creator">我要开播 ›</a>
+  </section>
+
+  <!-- Recommended Live Rooms 5-Column Grid -->
+  <section class="live-rec-sec">
+    <div class="live-rec-head">
+      <h2>推荐直播{% if active_cat != '全部' %} · {{ active_cat }}{% endif %}</h2>
+      <a class="b-more-btn" href="/live">换一批</a>
+    </div>
+    <div class="live-grid-5">
+      {% for rm in rooms %}
+      <button type="button" class="live-room-card" data-switch-room='{{ rm | tojson }}'>
+        <div class="lr-thumb">
+          <img src="{{ rm.cover }}" alt="{{ rm.title }}">
+          <span class="lr-online">{{ rm.online }}</span>
+          <span class="lr-area">{{ rm.area }}</span>
+        </div>
+        <div class="lr-title">{{ rm.title }}</div>
+        <div class="lr-host">{{ ic.up_badge() }} {{ rm.host }}</div>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const img = document.getElementById('live-stage-img');
+  const title = document.getElementById('live-stage-title');
+  const host = document.getElementById('live-stage-host');
+  const dmLayer = document.getElementById('live-stage-dm');
+  document.querySelectorAll('[data-switch-room]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      try {
+        const rm = JSON.parse(btn.dataset.switchRoom);
+        if (img) img.src = rm.cover;
+        if (title) title.textContent = rm.title;
+        if (host) host.textContent = `UP ${rm.host} · ${rm.online} 人看过`;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch(e) {}
+    });
+  });
+  const form = document.getElementById('live-dm-form');
+  const inp = document.getElementById('live-dm-input');
+  if (form && inp && dmLayer) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const txt = inp.value.trim();
+      if (!txt) return;
+      const sp = document.createElement('span');
+      sp.className = 'mine';
+      sp.textContent = txt;
+      dmLayer.appendChild(sp);
+      if (dmLayer.children.length > 5) dmLayer.firstElementChild.remove();
+      inp.value = '';
+    });
+  }
+})();
+</script>
+{% endblock %}

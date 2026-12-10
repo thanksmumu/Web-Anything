@@ -205,6 +205,10 @@
         </div>
         <div class="up-bio">{{ creator.bio }}</div>
         <div class="up-actions">
+          <button type="button" class="charge-btn" data-video-action="coin" title="为UP主充电">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+            <span>充电</span>
+          </button>
           <button type="button" class="follow-btn {% if is_followed %}active{% endif %}" data-video-action="follow" data-follower-fmt="{{ creator.follower_count | fmt_count }}">{% if is_followed %}已关注 {{ creator.follower_count | fmt_count }}{% else %}+ 关注 {{ creator.follower_count | fmt_count }}{% endif %}</button>
         </div>
       </div>

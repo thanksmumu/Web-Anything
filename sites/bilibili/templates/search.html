@@ -51,6 +51,21 @@
     </div>
   </div>
 
+  {% if featured_card %}
+  <section class="search-featured-card">
+    <a class="sf-thumb" href="/video/{{ featured_card.bvid }}">
+      <img src="{{ featured_card.cover }}" alt="{{ featured_card.title }}">
+      <span class="sf-dur">{{ featured_card.duration | fmt_duration }}</span>
+    </a>
+    <div class="sf-info">
+      <a class="sf-title" href="/video/{{ featured_card.bvid }}">{{ featured_card.title | highlight_kw(query) }}</a>
+      <div class="sf-author">{{ featured_card.owner_name }} · {{ featured_card.views | fmt_count }}播放 · {{ featured_card.channel }}</div>
+      <div class="sf-desc">{{ featured_card.description or featured_card.title }}</div>
+      <a class="sf-cta" href="/video/{{ featured_card.bvid }}">查看详情</a>
+    </div>
+  </section>
+  {% endif %}
+
   {% if videos %}
   <section class="bili-feed-grid search-video-grid">
     {% for v in videos %}

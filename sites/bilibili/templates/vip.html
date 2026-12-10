@@ -1,35 +1,140 @@
 {% extends "base.html" %}
 {% import "_icons.html" as ic %}
-{% set compact_header = True %}
-{% block header_class %}compact{% endblock %}
-{% block title %}大会员-哔哩哔哩{% endblock %}
-{% block body %}
-<main class="page-shell">
-  <div class="vip-hero-card">
-    {% if current_user %}
-    <img class="vip-avatar" src="{{ current_user.avatar }}" alt="{{ current_user.uname }}">
-    <div class="vip-hero-text">
-      <div class="vip-title-row">
-        <h1>{{ current_user.uname }}</h1>
-        <span class="vip-pill-tag">{{ current_user.vip_label or '普通会员' }}</span>
+{% set compact_header = False %}
+{% set hide_banner_logo = True %}
+{% block body_class %}bili-vip-portal{% endblock %}
+{% block header_class %}portal-overlay-header{% endblock %}
+{% block title %}大会员中心 - 哔哩哔哩{% endblock %}
+{% block header_extra %}
+<section class="vip-hero-stage" id="vip-hero-stage" style="background-image: linear-gradient(180deg, rgba(20,18,24,0.55) 0%, rgba(20,18,24,0.35) 55%, #ffffff 100%), url('{{ vip_shows[0].cover }}');">
+  <div class="vip-hero-inner">
+    <div class="vip-hero-left">
+      <a class="vip-hero-play" id="vh-link" href="/video/{{ vip_shows[0].bvid }}">
+        <span class="vh-play-ico">{{ ic.play_stat() }}</span>
+        <span id="vh-title">《{{ vip_shows[0].title }}》</span>
+      </a>
+      <div class="vip-hero-thumbs" id="vip-hero-thumbs">
+        {% for s in vip_shows[:5] %}
+        <button type="button" class="vh-thumb {% if loop.first %}active{% endif %}"
+                data-cover="{{ s.cover }}" data-title="{{ s.title }}" data-bvid="{{ s.bvid }}">
+          <img src="{{ s.cover }}" alt="{{ s.title }}">
+          <span class="vh-vip-corner">大会员</span>
+          <span class="vh-thumb-name">{{ s.title }}</span>
+        </button>
+        {% endfor %}
       </div>
-      <div class="vip-sub-row">当前持有 <strong>{{ current_user.coins }}</strong> 枚硬币 · <strong>{{ current_user.b_coins }}</strong> B币 · LV{{ current_user.level }}</div>
     </div>
-    <a class="vip-cta-btn" href="/popular">去热门片库</a>
-    {% else %}
-    <div class="vip-hero-text">
-      <h1>哔哩哔哩大会员</h1>
-      <div class="vip-sub-row">登录后查看你的大会员权益、B币券与专属高清片库</div>
-    </div>
-    <button type="button" class="vip-cta-btn" data-open-login="password">立即登录</button>
-    {% endif %}
-  </div>
 
-  <div class="vip-perk-grid">
-    <div class="vip-perk-card"><div class="vp-ico">{{ ic.play_stat() }}</div><h3>4K / 高帧率画质</h3><p>畅享站内高清片源、高码率与杜比视听体验。</p></div>
-    <div class="vip-perk-card"><div class="vp-ico">{{ ic.flame() }}</div><h3>番剧国创抢先看</h3><p>热门新番、纪录片与院线影视专享片库。</p></div>
-    <div class="vip-perk-card"><div class="vp-ico">{{ ic.bili_coin(22) }}</div><h3>每月 B 币券福利</h3><p>年度大会员每月赠送 B 币券、装扮折扣与专属铭牌。</p></div>
-    <div class="vip-perk-card"><div class="vp-ico">{{ ic.dm_stat() }}</div><h3>专属彩色弹幕</h3><p>解锁自定义彩色弹幕、评论区专属标识与头像挂件。</p></div>
+    <!-- Frosted-glass VIP Account Card matching real account.bilibili.com/big -->
+    <aside class="vip-account-card">
+      <div class="vac-top">
+        <img src="{{ current_user.avatar if current_user else '/static/avatars/user_default.jpg' }}" alt="">
+        <div class="vac-user">
+          <strong>{{ current_user.uname if current_user else '未登录' }}</strong>
+          <span class="vip-badge">{{ current_user.vip_label if current_user and current_user.is_vip else '普通会员' }}</span>
+        </div>
+      </div>
+      <div class="vac-divider">大会员特权</div>
+      <div class="vac-perks">
+        <div class="vac-perk"><span class="vp-ico">HD</span><span>会员超清看</span></div>
+        <div class="vac-perk"><span class="vp-ico">免</span><span>会员免费看</span></div>
+        <div class="vac-perk"><span class="vp-ico">先</span><span>会员抢先看</span></div>
+        <div class="vac-perk"><span class="vp-ico">音</span><span>杜比全景声</span></div>
+      </div>
+      <button type="button" class="vac-cta" id="vip-renew-btn">
+        {% if current_user and current_user.is_vip %}续费大会员{% else %}成为大会员{% endif %}
+        <span class="vac-price-pill">低至0.4元/天</span>
+      </button>
+      <div class="vac-meta">当前持有 {{ current_user.coins if current_user else 0 }} 枚硬币 · {{ current_user.b_coins if current_user else 0 }} B币 · LV{{ current_user.level if current_user else 0 }}</div>
+    </aside>
   </div>
+</section>
+{% endblock %}
+
+{% block body %}
+<main class="bili-container vip-main">
+  <!-- Horizontal Privilege Bar matching real account.bilibili.com/big -->
+  <section class="vip-strip-row">
+    <a class="vip-strip-card" href="/anime">
+      <strong>超大专属 ›</strong>
+      <span>超级大会员专属电视端与4K臻彩视听</span>
+    </a>
+    <a class="vip-strip-card" href="/movie">
+      <strong>大会员权益 ›</strong>
+      <span>番剧国创抢先看 · 院线电影免费点播</span>
+    </a>
+    <a class="vip-strip-card" href="/mall">
+      <strong>福利领取 ›</strong>
+      <span>每月B币券 · 漫画漫读券 · 会员购满减礼</span>
+    </a>
+  </section>
+
+  <!-- 猜你喜欢 6-Column VIP Poster Grid -->
+  <section class="bangumi-sec">
+    <div class="bangumi-sec-head">
+      <div class="bangumi-sec-title">
+        <span class="b-sec-dot coral"></span>
+        <h2>猜你喜欢</h2>
+      </div>
+      <a class="b-more-btn" href="/anime">更多会员片库 ›</a>
+    </div>
+    <div class="bangumi-poster-grid">
+      {% for s in vip_shows %}
+      <a class="b-poster-card" href="/video/{{ s.bvid }}">
+        <div class="b-poster-media">
+          <img src="{{ s.cover }}" alt="{{ s.title }}">
+          <span class="vh-vip-corner">大会员</span>
+          <span class="b-score-badge">{{ s.score }}</span>
+          <span class="b-ep-bottom">{{ s.ep_label }}</span>
+        </div>
+        <div class="b-poster-title">{{ s.title }}</div>
+        <div class="b-poster-sub">{{ s.subtitle }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
 </main>
+
+<div class="modal-backdrop" id="vip-renew-modal" role="dialog" aria-modal="true" aria-label="续费大会员">
+  <div class="bili-modal small-modal">
+    <button type="button" class="modal-close" data-close-modal aria-label="关闭">×</button>
+    <h3 style="margin:0 0 12px;font-size:17px">选择大会员套餐</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+      <div style="border:2px solid #fb7299;border-radius:10px;padding:12px;background:#fff5f8">
+        <div style="font-weight:700;font-size:14px">连续包年</div>
+        <div style="color:#fb7299;font-size:22px;font-weight:700;margin:4px 0">¥148</div>
+        <div style="font-size:11.5px;color:#9499a0">低至 0.4 元/天 · 赠60B币券</div>
+      </div>
+      <div style="border:1px solid #e3e5e7;border-radius:10px;padding:12px">
+        <div style="font-weight:700;font-size:14px">连续包月</div>
+        <div style="color:#18191c;font-size:22px;font-weight:700;margin:4px 0">¥15</div>
+        <div style="font-size:11.5px;color:#9499a0">随时可取消</div>
+      </div>
+    </div>
+    <button type="button" class="primary-btn" id="vip-confirm-btn" style="width:100%;height:38px;border-radius:8px;background:#fb7299;border-color:#fb7299">确认续费</button>
+    <div id="vip-done-msg" style="display:none;margin-top:10px;text-align:center;color:#00a870;font-weight:600;font-size:13px">续费意向已确认，大会员权益持续生效中</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const hero = document.getElementById('vip-hero-stage');
+  const thumbs = document.querySelectorAll('#vip-hero-thumbs .vh-thumb');
+  thumbs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      thumbs.forEach(x => x.classList.remove('active'));
+      btn.classList.add('active');
+      if (hero) hero.style.backgroundImage = `linear-gradient(180deg, rgba(20,18,24,0.55) 0%, rgba(20,18,24,0.35) 55%, #ffffff 100%), url('${btn.dataset.cover}')`;
+      const t = document.getElementById('vh-title'); if (t) t.textContent = `《${btn.dataset.title}》`;
+      const a = document.getElementById('vh-link'); if (a) a.href = '/video/' + btn.dataset.bvid;
+    });
+  });
+  const modal = document.getElementById('vip-renew-modal');
+  const openBtn = document.getElementById('vip-renew-btn');
+  const conf = document.getElementById('vip-confirm-btn');
+  const done = document.getElementById('vip-done-msg');
+  if (openBtn && modal) openBtn.addEventListener('click', () => { if (done) done.style.display = 'none'; modal.classList.add('open'); });
+  if (conf && done) conf.addEventListener('click', () => { done.style.display = 'block'; });
+})();
+</script>
 {% endblock %}

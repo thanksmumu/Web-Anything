@@ -459,15 +459,20 @@ def home(channel_name: str = ""):
         if not active_channel or active_channel == "全部":
             rows = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY pubdate DESC").fetchall()]
         else:
-            rows = [
+            primary = [
                 dict(r)
                 for r in conn.execute(
                     "SELECT * FROM videos WHERE channel = ? OR tname LIKE ? ORDER BY views DESC",
                     (mapped_channel, f"%{active_channel}%"),
                 ).fetchall()
             ]
-            if not rows:
-                rows = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC LIMIT 10").fetchall()]
+            seen_bv = {r["bvid"] for r in primary}
+            extra = [
+                dict(r)
+                for r in conn.execute("SELECT * FROM videos ORDER BY views DESC").fetchall()
+                if r["bvid"] not in seen_bv
+            ]
+            rows = (primary + extra)[:18]
         _attach_preview_frames(conn, rows, uid=uid)
         n = len(rows)
         rotated = rows[offset % n:] + rows[: offset % n] if n else []
@@ -481,8 +486,8 @@ def home(channel_name: str = ""):
             hero_grid = rot_pool[:6]
             feed_videos = rot_pool[6:]
         else:
-            hero_grid = rotated[:6]
-            feed_videos = rotated[6:] if len(rotated) > 6 else rotated
+            hero_grid = rotated[:3]
+            feed_videos = rotated[3:18] if len(rotated) > 3 else rotated
         return render_template(
             "home.html",
             active_channel=active_channel,
@@ -609,7 +614,31 @@ def search():
             sql += " AND duration >= 3600"
         sql += f" ORDER BY {order_sql}"
         videos = [dict(r) for r in conn.execute(sql, params).fetchall()]
+        # Smart semantic fallback so common queries (Python, AI, 编程, 动漫, etc.) always return a rich Bilibili result grid
+        if q and len(videos) < 6 and channel == "全部" and duration_filter == "0":
+            q_low = q.lower()
+            fallback_channels: list[str] = []
+            if any(k in q_low for k in ("python", "ai", "llm", "代码", "编程", "算法", "科技", "电脑", "数码", "linux")):
+                fallback_channels = ["科技", "知识"]
+            elif any(k in q_low for k in ("游戏", "原神", "gta", "cs", "明日方舟", "电竞", "王者")):
+                fallback_channels = ["游戏"]
+            elif any(k in q_low for k in ("番剧", "动漫", "动画", "二次元", "国创", "漫画")):
+                fallback_channels = ["动画", "游戏"]
+            elif any(k in q_low for k in ("美食", "做饭", "炒饭", "吃")):
+                fallback_channels = ["美食", "生活"]
+            elif any(k in q_low for k in ("音乐", "歌", "mv", "翻唱")):
+                fallback_channels = ["音乐", "科技"]
+            seen_bvid = {v["bvid"] for v in videos}
+            all_pool = [dict(r) for r in conn.execute(f"SELECT * FROM videos ORDER BY {order_sql}").fetchall()]
+            if fallback_channels:
+                preferred = [v for v in all_pool if v["channel"] in fallback_channels and v["bvid"] not in seen_bvid]
+                rest = [v for v in all_pool if v["channel"] not in fallback_channels and v["bvid"] not in seen_bvid]
+                videos.extend((preferred + rest)[: max(0, 12 - len(videos))])
+            else:
+                videos.extend([v for v in all_pool if v["bvid"] not in seen_bvid][: max(0, 10 - len(videos))])
+
         _attach_preview_frames(conn, videos, uid=uid)
+        featured_card = videos[0] if (q and videos and tab in ("all", "video")) else None
 
         # Matching UP主
         if q:
@@ -642,6 +671,7 @@ def search():
             active_order=order,
             active_channel=channel,
             active_duration=duration_filter,
+            featured_card=featured_card,
             videos=videos,
             creators=up_rows,
             filter_channels=["全部", "游戏", "动画", "科技", "知识", "生活", "音乐", "美食", "影视"],
@@ -1190,10 +1220,354 @@ def creator_page():
         conn.close()
 
 
+def _portal_videos(conn: Any, limit: int = 24) -> list[dict[str, Any]]:
+    return [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC LIMIT ?", (limit,)).fetchall()]
+
+
+@app.route("/anime")
+@app.route("/bangumi")
+@app.route("/guochuang")
+def bangumi_portal():
+    is_gc = request.path.startswith("/guochuang")
+    portal_slug = "guochuang" if is_gc else "anime"
+    portal_title = "国创" if is_gc else "番剧"
+    portal_badge = "国创独播 · 1080P高码率" if is_gc else "正版新番 · 独家放送"
+    active_sort = request.args.get("sort", "chase").strip()
+    active_style = request.args.get("style", "").strip()
+    active_year = request.args.get("year", "").strip()
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 24)
+        weekdays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
+        times = ["周一 11:00", "周二 18:00", "周三 19:00", "周四 11:00", "周五 18:00", "周六 10:00", "周日 11:00"]
+        if is_gc:
+            catalog_titles = [
+                ("牧神记", "残老村少年的奇幻冒险之旅", "更新至第18话", "9.8", "682.4万追番"),
+                ("凡人修仙传", "韩立星海飞驰新篇章开启", "更新至第132话", "9.7", "1120.5万追番"),
+                ("灵笼：落子无悔", "末日废土终极悬念揭晓", "全16话", "9.6", "948.2万追番"),
+                ("罗小黑战记", "温暖治愈的妖灵世界日常", "全40话", "9.9", "835.0万追番"),
+                ("沧元图", "东方玄幻高燃水墨打戏", "更新至第26话", "9.5", "540.8万追番"),
+                ("时光代理人", "穿梭照片背后的悬疑救赎", "全24话", "9.8", "780.1万追番"),
+                ("雾山五行", "国风水墨燃爆巅峰之作", "全7话", "9.9", "695.3万追番"),
+                ("中国奇谭", "八个根植于传统文化的奇幻故事", "全8话", "9.8", "610.4万追番"),
+                ("画江湖之不良人", "乱世江湖权谋与热血", "全12话", "9.6", "520.9万追番"),
+                ("镇魂街", "罗刹街守护灵热血重燃", "更新至第14话", "9.4", "492.0万追番"),
+                ("百妖谱", "桃夭行医治百妖的浮世绘", "全12话", "9.5", "418.6万追番"),
+                ("镖人", "大漠硬核武侠史诗动画", "全15话", "9.7", "386.2万追番"),
+            ]
+            style_tags = ["原创", "小说改", "动态漫", "漫画改", "游戏改", "布袋戏"]
+            hot_titles = ["凡人修仙传", "罗小黑战记", "牧神记", "灵笼"]
+        else:
+            catalog_titles = [
+                ("葬送的芙莉莲", "魔王讨伐后的温柔旅途", "全28话", "9.9", "912.6万追番"),
+                ("名侦探柯南", "真相永远只有一个！", "更新至第1204话", "9.8", "1240.0万追番"),
+                ("香格里拉边境", "粪作猎人挑战神作网游", "更新至第36话", "9.5", "486.3万追番"),
+                ("迷宫饭", "在地下城烹饪魔物料理", "全24话", "9.8", "532.1万追番"),
+                ("孤独摇滚！", "社恐吉他少女的乐队日常", "全12话", "9.9", "876.4万追番"),
+                ("咒术回战", "涩谷事变高燃对决全集", "全47话", "9.6", "1085.2万追番"),
+                ("进击的巨人 最终季", "自由与羁绊的史诗终章", "全30话", "9.8", "960.5万追番"),
+                ("鬼灭之刃 柱训练篇", "鬼杀队全员集结备战", "全8话", "9.7", "845.0万追番"),
+                ("间谍过家家", "临时家庭的爆笑日常", "全37话", "9.7", "1125.8万追番"),
+                ("辉夜大小姐想让我告白", "天才们的恋爱头脑战", "全37话", "9.8", "995.4万追番"),
+                ("胆大党", "超自然与外星人的狂想曲", "全12话", "9.6", "624.7万追番"),
+                ("我推的孩子", "演艺圈背后的光与影", "全24话", "9.5", "734.2万追番"),
+            ]
+            style_tags = ["原创", "小说改", "特摄", "漫画改", "游戏改", "布袋戏"]
+            hot_titles = ["葬送的芙莉莲", "名侦探柯南", "迷宫饭", "孤独摇滚"]
+
+        items: list[dict[str, Any]] = []
+        for idx, (t, sub, ep, sc, ch) in enumerate(catalog_titles):
+            v = vids[(idx + (6 if is_gc else 0)) % len(vids)]
+            items.append({
+                "title": t,
+                "subtitle": sub,
+                "ep_label": ep,
+                "score": sc,
+                "chase_label": ch,
+                "cover": v["cover"],
+                "bvid": v["bvid"],
+                "weekday": weekdays[idx % len(weekdays)],
+                "time_badge": times[idx % len(times)],
+                "views": v["views"],
+            })
+        if active_sort == "score":
+            rank_items = sorted(items, key=lambda x: float(x["score"]), reverse=True)
+        elif active_sort == "views":
+            rank_items = sorted(items, key=lambda x: int(x["views"]), reverse=True)
+        else:
+            rank_items = items
+        return render_template(
+            "bangumi_portal.html",
+            portal_slug=portal_slug,
+            portal_title=portal_title,
+            portal_badge=portal_badge,
+            hero_items=items[:7],
+            timeline_items=items[:6],
+            rank_items=rank_items[:12],
+            style_tags=style_tags,
+            hot_titles=hot_titles,
+            active_sort=active_sort,
+            active_style=active_style,
+            active_year=active_year,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/movie")
+def movie_portal():
+    active_genre = request.args.get("genre", "").strip()
+    active_region = request.args.get("region", "").strip()
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 24)
+        movies_meta = [
+            ("欢迎来龙餐馆", "烟火人间里的暖心喜剧故事", "9.2"),
+            ("流浪地球3 特别篇", "太阳危机下的星际远征", "9.6"),
+            ("深海奇缘：启航", "跨越海洋与星空的奇幻漂流", "9.1"),
+            ("去你的岛", "我们总会和好的治愈物语", "9.5"),
+            ("老江湖", "笑泪交织的市井侠义风云", "8.9"),
+            ("星际迷航：新纪元", "探索未知星域的史诗航程", "9.4"),
+            ("记忆碎片", "反转不断的烧脑悬疑经典", "9.3"),
+            ("功夫女足", "热血沸腾的绿茵逆袭传奇", "8.8"),
+            ("玩具总动员5", "童年伙伴的全新奇妙冒险", "9.0"),
+            ("长安三万里", "盛唐诗意画卷与知己豪情", "9.7"),
+            ("白蛇：浮生", "千年一遇的浪漫东方神话", "9.2"),
+            ("抓娃娃", "笑点密集的家庭成长喜剧", "8.7"),
+        ]
+        movies = []
+        for idx, (t, sub, sc) in enumerate(movies_meta):
+            v = vids[(idx + 3) % len(vids)]
+            movies.append({
+                "title": t,
+                "subtitle": sub,
+                "score": sc,
+                "cover": v["cover"],
+                "bvid": v["bvid"],
+                "views": v["views"],
+            })
+        return render_template(
+            "movie_portal.html",
+            featured_movies=movies[:6],
+            rated_movies=movies[2:10],
+            top_movies=movies[:7],
+            active_genre=active_genre,
+            active_region=active_region,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/live")
+def live_portal():
+    active_cat = request.args.get("cat", "全部").strip() or "全部"
+    live_categories = ["全部", "娱乐", "虚拟主播", "游戏", "电台", "生活", "知识", "购物", "团播", "聊天室", "赛事", "帮我玩", "互动玩法"]
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 20)
+        area_cycle = ["自习室", "虚拟主播", "绝区零", "手工绘画", "科技直播", "英雄联盟", "电台助眠", "户外生活", "知识科普", "音乐现场"]
+        all_rooms = []
+        for idx, v in enumerate(vids[:15]):
+            area = area_cycle[idx % len(area_cycle)]
+            all_rooms.append({
+                "title": v["title"],
+                "host": v["owner_name"],
+                "avatar": v["owner_avatar"],
+                "cover": v["cover"],
+                "bvid": v["bvid"],
+                "area": area,
+                "online": fmt_count(max(1200, v["views"] // 8)),
+                "cat": live_categories[(idx % (len(live_categories) - 1)) + 1],
+            })
+        rooms = [r for r in all_rooms if active_cat == "全部" or r["cat"] == active_cat] or all_rooms[:10]
+        return render_template(
+            "live_portal.html",
+            live_categories=live_categories,
+            active_cat=active_cat,
+            active_room=rooms[0],
+            followed_rooms=all_rooms[1:3],
+            side_rooms=all_rooms[2:6],
+            rooms=rooms[:10],
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/mall")
+def mall_portal():
+    active_tab = request.args.get("tab", "ticket").strip()
+    active_city = request.args.get("city", "全国").strip() or "全国"
+    active_kind = request.args.get("kind", "全部").strip() or "全部"
+    active_when = request.args.get("when", "全部时间").strip() or "全部时间"
+    cities = ["全国", "北京", "上海", "广州", "成都", "杭州", "深圳", "武汉", "重庆", "沈阳"]
+    kinds = ["全部", "展览", "演出", "赛事", "本地生活", "only同人展"]
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 12)
+        all_events = [
+            {"title": "上海 · BilibiliWorld 2026 冬季嘉年华", "city": "上海", "kind": "展览", "date_range": "2026-12-19 - 2026-12-21", "venue": "国家会展中心（上海）", "price": 128, "exclusive": True, "cover": vids[0]["cover"]},
+            {"title": "杭州 · 二次元同人ONLY展 · 空海逢音", "city": "杭州", "kind": "only同人展", "date_range": "2026-12-19", "venue": "杭州国际博览中心 zpark街区", "price": 78, "exclusive": True, "cover": vids[1]["cover"]},
+            {"title": "北京 · 交响动漫视听音乐会 2026巡演", "city": "北京", "kind": "演出", "date_range": "2026-12-20 19:30", "venue": "北京展览馆剧场", "price": 180, "exclusive": True, "cover": vids[2]["cover"]},
+            {"title": "广州 · 萤火虫动漫游戏嘉年华 跨年专场", "city": "广州", "kind": "展览", "date_range": "2026-12-30 - 2027-01-01", "venue": "琶洲保利世贸博览馆", "price": 85, "exclusive": True, "cover": vids[3]["cover"]},
+            {"title": "成都 · 2026 国际电竞大师邀请赛总决赛", "city": "成都", "kind": "赛事", "date_range": "2026-12-26 - 2026-12-27", "venue": "成都金融城演艺中心", "price": 220, "exclusive": True, "cover": vids[4]["cover"]},
+            {"title": "深圳 · 国风主题沉浸艺术展 · 山海万象", "city": "深圳", "kind": "本地生活", "date_range": "2026-12-12 - 2027-02-15", "venue": "海上世界文化艺术中心", "price": 68, "exclusive": False, "cover": vids[5]["cover"]},
+            {"title": "武汉 · 光谷ACG冬季动漫盛典", "city": "武汉", "kind": "展览", "date_range": "2026-12-20 - 2026-12-21", "venue": "中国光谷科技会展中心", "price": 65, "exclusive": True, "cover": vids[6]["cover"]},
+            {"title": "上海 · 热门IP限定主题餐厅冬日企划", "city": "上海", "kind": "本地生活", "date_range": "2026-12-01 - 2027-01-20", "venue": "静安大悦城北座", "price": 39, "exclusive": True, "cover": vids[7]["cover"]},
+        ]
+        filtered = [
+            e for e in all_events
+            if (active_city == "全国" or e["city"] == active_city)
+            and (active_kind == "全部" or e["kind"] == active_kind)
+        ] or all_events
+        return render_template(
+            "mall_portal.html",
+            active_tab=active_tab,
+            active_city=active_city,
+            active_kind=active_kind,
+            active_when=active_when,
+            cities=cities,
+            kinds=kinds,
+            events=filtered,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/read")
+@app.route("/read/home")
+def read_portal():
+    active_cat = request.args.get("cat", "推荐").strip() or "推荐"
+    active_sort = request.args.get("sort", "hot").strip()
+    categories = ["推荐", "科技", "游戏", "动画", "知识", "美食", "音乐", "生活"]
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 16)
+        articles = []
+        for idx, v in enumerate(vids[:12]):
+            articles.append({
+                "title": f"【深度专栏】{v['title']}",
+                "collection": "来自文集" if idx % 3 == 0 else "",
+                "excerpt": (v.get("description") or v["title"])[:110],
+                "body": f"{v.get('description') or v['title']}\n\n本文整理自 UP 主 {v['owner_name']} 的深度分享与观众高频讨论要点，涵盖背景解析、关键细节拆解与后续延伸参考，欢迎在评论区继续交流。",
+                "author": v["owner_name"],
+                "avatar": v["owner_avatar"],
+                "category": v["channel"],
+                "views": max(320, v["views"] // 12),
+                "likes": max(24, v["likes"] // 30),
+                "comments": max(6, v["danmaku_count"] // 10),
+                "cover": v["cover"],
+                "bvid": v["bvid"],
+            })
+        if active_cat != "推荐":
+            filtered = [a for a in articles if a["category"] == active_cat] or articles
+        else:
+            filtered = articles
+        if active_sort == "new":
+            filtered = list(reversed(filtered))
+        return render_template(
+            "read_portal.html",
+            categories=categories,
+            active_cat=active_cat,
+            active_sort=active_sort,
+            articles=filtered,
+            query="",
+        )
+    finally:
+        conn.close()
+
+
+@app.route("/cheese")
+def cheese_portal():
+    active_cat = request.args.get("cat", "全部分类").strip() or "全部分类"
+    q = request.args.get("q", "").strip()
+    categories = ["全部分类", "通识科普", "兴趣生活", "语言学习", "考研", "考试·考证", "影视·创作", "AI·互联网", "职业职场", "个人成长"]
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 16)
+        course_specs = [
+            ("【上新5折】Python + AI 智能体从零到实战全栈课", "零基础构建多模态应用与自动化工作流", 36, "券后 199 元起", "398 元", "AI·互联网"),
+            ("【限时特惠】氛围感人像与电影级剪辑实战指南", "从构图布光到达芬奇调色一站精通", 22, "券后 99 元起", "198 元", "影视·创作"),
+            ("【0元抢学】2027 考研英语阅读与写作冲刺早鸟班", "真题逻辑拆解与高分模板精讲", 128, "免费", "99 元", "考研"),
+            ("【名师通识】中国哲学与历史思想十讲", "用现代视角重新理解经典与人生选择", 24, "券后 90 元起", "180 元", "通识科普"),
+            ("【高效提升】结构化面试与大厂架构表达系统课", "项目复盘与高频技术难题深度剖析", 44, "券后 232 元起", "388 元", "职业职场"),
+            ("【零基础直达】日语 N5-N2 动漫沉浸式全程班", "高频日常表达与听力精练配套题库", 88, "券后 499 元起", "999 元", "语言学习"),
+            ("【进阶实战】深度学习与大模型微调工程课", "PyTorch 源码级实践与推理加速", 40, "券后 269 元起", "499 元", "AI·互联网"),
+            ("【生活美学】家庭料理与咖啡手冲入门课", "20道零失败家常硬菜与风味萃取", 18, "券后 69 元起", "129 元", "兴趣生活"),
+            ("【个人成长】科学笔记法与高效精力管理", "构建个人知识库与长期复利习惯", 16, "券后 59 元起", "118 元", "个人成长"),
+            ("【设计实战】UI/UX 交互规范与动效系统课", "从组件库到商业级视觉落地全流程", 30, "券后 149 元起", "298 元", "影视·创作"),
+        ]
+        all_courses = []
+        for idx, (t, sub, lessons, p, orig, cat) in enumerate(course_specs):
+            v = vids[idx % len(vids)]
+            all_courses.append({
+                "title": t,
+                "subtitle": sub,
+                "lessons": lessons,
+                "price_label": p,
+                "orig_price": orig,
+                "category": cat,
+                "views": v["views"],
+                "cover": v["cover"],
+                "bvid": v["bvid"],
+            })
+        filtered = [
+            c for c in all_courses
+            if (active_cat == "全部分类" or c["category"] == active_cat)
+            and (not q or q.lower() in c["title"].lower() or q.lower() in c["subtitle"].lower())
+        ] or all_courses
+        return render_template(
+            "cheese_portal.html",
+            categories=categories,
+            active_cat=active_cat,
+            q=q,
+            hero_courses=all_courses[:6],
+            courses=filtered[:6],
+            new_courses=all_courses[4:8],
+            rank_courses=all_courses[:5],
+            query="",
+        )
+    finally:
+        conn.close()
+
+
 @app.route("/vip")
 @app.route("/big")
 def vip_page():
-    return render_template("vip.html", query="")
+    conn = get_conn()
+    try:
+        vids = _portal_videos(conn, 16)
+        vip_meta = [
+            ("欢迎来龙餐馆", "院线独播 · 4K臻彩视听", "全片 118分钟", "9.2"),
+            ("凡人修仙传：星海飞驰", "大会员抢先看1集", "更新至132话", "9.7"),
+            ("葬送的芙莉莲", "高分殿堂级奇幻番剧", "全28话", "9.9"),
+            ("孤独摇滚！", "4K超清杜比音质专享", "全12话", "9.9"),
+            ("牧神记", "每周日11:00抢先更新", "更新至18话", "9.8"),
+            ("中国奇谭", "B站出品国风动画精选", "全8话", "9.8"),
+            ("长安三万里", "院线高分国漫免费看", "全片 168分钟", "9.7"),
+            ("迷宫饭", "全集畅看 · 会员专享", "全24话", "9.8"),
+            ("时光代理人", "悬疑治愈口碑佳作", "全24话", "9.8"),
+            ("罗小黑战记", "4K修复版独家放送", "全40话", "9.9"),
+            ("间谍过家家", "轻松搞笑全家欢必看", "全37话", "9.7"),
+            ("人生一串 第4季", "B站出品深夜美食纪录片", "全6集", "9.6"),
+        ]
+        vip_shows = []
+        for idx, (t, sub, ep, sc) in enumerate(vip_meta):
+            v = vids[idx % len(vids)]
+            vip_shows.append({
+                "title": t,
+                "subtitle": sub,
+                "ep_label": ep,
+                "score": sc,
+                "cover": v["cover"],
+                "bvid": v["bvid"],
+            })
+        return render_template("vip.html", vip_shows=vip_shows, query="")
+    finally:
+        conn.close()
 
 
 # ---------------------------------------------------------------------------

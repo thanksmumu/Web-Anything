@@ -8,7 +8,7 @@
     <span style="color:var(--fs-text-3);font-size:12px">{{ doc.folder }} /</span>
     {{ ic.doc_badge(doc.doc_type, 20) }}
     <strong style="font-size:14px">{{ doc.title }}</strong>
-    <span class="fs-tag green" id="doc-save-status">已保存 · 三端实时同步</span>
+    <span class="fs-tag green" id="doc-save-status">已保存至云端</span>
     <div style="margin-left:auto;display:flex;gap:8px">
       <button type="button" class="fs-btn sm" data-doc-star="{{ doc.id }}" data-starred="{{ 1 if doc.is_starred else 0 }}">
         {{ ic.star(13, doc.is_starred) }} {{ '已收藏' if doc.is_starred else '收藏' }}
@@ -35,7 +35,7 @@
           <h1 style="margin:0;font-size:24px">{{ doc.title }}</h1>
         </div>
         <div style="font-size:12px;color:var(--fs-text-3);margin-bottom:14px">
-          多维表格 · 所有者：{{ doc.owner_name }} · 点击任意单元格或状态标签即可在线修改并实时同步三端
+          多维表格 · 所有者：{{ doc.owner_name }} · 点击任意单元格或状态标签即可在线协同编辑
         </div>
 
         <div class="bt-toolbar">
@@ -44,7 +44,7 @@
           <button type="button" class="fs-btn sm" data-bt-filter="已完成">已完成</button>
           <button type="button" class="fs-btn sm" data-bt-filter="风险中">风险中</button>
           <button type="button" class="fs-btn sm primary" id="bt-add-row" style="margin-left:auto">{{ ic.plus(13) }} 添加记录</button>
-          <button type="button" class="fs-btn sm" id="bt-save-btn">保存并同步三端</button>
+          <button type="button" class="fs-btn sm" id="bt-save-btn">保存修改</button>
         </div>
 
         <table class="bt-table" id="bitable-table">
@@ -99,7 +99,7 @@
           <button type="button" class="doc-tb-btn" data-doc-insert="h3">+ H3 小节</button>
           <button type="button" class="doc-tb-btn" data-doc-insert="callout">+ 高亮块</button>
           <button type="button" class="doc-tb-btn" data-doc-insert="todo">+ 待办清单</button>
-          <button type="submit" class="doc-tb-btn primary" style="margin-left:auto">保存并同步三端</button>
+          <button type="submit" class="doc-tb-btn primary" style="margin-left:auto">保存文档</button>
         </div>
 
         <div id="doc-wysiwyg" class="doc-wysiwyg" contenteditable="true" spellcheck="false"

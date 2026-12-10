@@ -19,11 +19,11 @@
   </div>
 
   <div class="bili-channel-extra">
-    <a href="/dynamic">{{ ic.quick_icon('article') }}<span>专栏</span></a>
+    <a href="/read">{{ ic.quick_icon('article') }}<span>专栏</span></a>
     <a href="/v/popular/rank/all">{{ ic.quick_icon('activity') }}<span>活动</span></a>
     <a href="/dynamic">{{ ic.quick_icon('community') }}<span>社区中心</span></a>
-    <a href="/v/popular/all">{{ ic.quick_icon('live') }}<span>直播</span></a>
-    <a href="/channel/知识">{{ ic.quick_icon('class') }}<span>课堂</span></a>
+    <a href="/live">{{ ic.quick_icon('live') }}<span>直播</span></a>
+    <a href="/cheese">{{ ic.quick_icon('class') }}<span>课堂</span></a>
     <a href="/v/popular/music">{{ ic.quick_icon('music') }}<span>新歌热榜</span></a>
   </div>
 </section>
@@ -84,10 +84,63 @@
     <a class="bili-float-refresh" href="/?offset={{ next_offset }}" title="换一换">{{ ic.refresh() }}<span>换<br>一<br>换</span></a>
   </section>
   {% else %}
-  <div class="filter-bar" style="padding-top:4px">
-    <h1 style="margin:0;font-size:20px">{{ active_channel }}</h1>
-    <a class="bili-pill" href="/" style="margin-left:auto;padding:0 12px">返回全部推荐</a>
+  <div class="channel-page-head">
+    <span class="channel-head-dot"></span>
+    <h1>{{ active_channel }}</h1>
+    <div class="channel-head-tabs">
+      <a class="ch-tab active" href="/channel/{{ active_channel }}">精选推荐</a>
+      <a class="ch-tab" href="/v/popular/rank/{{ active_channel }}">分区排行</a>
+      <a class="ch-tab" href="/search?q={{ active_channel | urlencode }}">更多{{ active_channel }}</a>
+    </div>
+    <a class="bili-pill" href="/" style="margin-left:auto;padding:0 14px">返回首页</a>
   </div>
+
+  <!-- Real Bilibili Partition Top Row: 2-col Carousel + 3 Video Cards matching www.bilibili.com/v/* -->
+  <section class="channel-hero-row">
+    <div class="bili-carousel channel-carousel" id="bili-carousel">
+      {% for item in carousel_items %}
+      <a class="bili-slide {% if loop.first %}active{% endif %}" href="/video/{{ item.bvid }}" style="--slide-rgb: {{ item.slide_rgb }}">
+        <div class="bili-slide-media">
+          <img src="{{ item.cover }}" alt="{{ item.title }}">
+        </div>
+        <div class="bili-slide-footer">
+          <h2>{{ item.title }}</h2>
+        </div>
+      </a>
+      {% endfor %}
+      <div class="bili-carousel-controls">
+        <div class="bili-dots">
+          {% for item in carousel_items %}
+          <button type="button" class="bili-dot {% if loop.first %}active{% endif %}" aria-label="轮播图 {{ loop.index }}"></button>
+          {% endfor %}
+        </div>
+        <div class="bili-arrow-group">
+          <button type="button" class="bili-arrow" data-carousel-prev aria-label="上一张">‹</button>
+          <button type="button" class="bili-arrow" data-carousel-next aria-label="下一张">›</button>
+        </div>
+      </div>
+    </div>
+
+    {% for v in hero_grid[:3] %}
+    <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+      <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
+        <div class="bili-thumb-stats">
+          <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+          <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+          <span class="dur">{{ v.duration | fmt_duration }}</span>
+        </div>
+      </a>
+      <a class="bili-card-title" href="/video/{{ v.bvid }}" title="{{ v.title }}">{{ v.title }}</a>
+      <div class="bili-card-meta">
+        <span class="bili-up-svg">{{ ic.up_badge() }}</span>
+        <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
+        <span>· {{ v.pubdate | fmt_date }}</span>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
   {% endif %}
 
   <section class="bili-feed-grid">

@@ -1,0 +1,69 @@
+{% extends "web/base.html" %}
+{% import "_icons.html" as ic %}
+{% block title %}飞书 OKR - 星辰研究院{% endblock %}
+{% block content %}
+<aside class="docs-side">
+  <div style="display:flex;align-items:center;gap:8px;padding:4px 8px 12px;font-weight:700;font-size:15px">
+    <span class="wp-ico" style="width:24px;height:24px;border-radius:6px;background:#1456F0;font-size:12px">O</span>
+    <span>飞书 OKR</span>
+  </div>
+  <a class="docs-nav-item active" href="/okr">{{ ic.task(15) }} 2026 Q4 团队目标</a>
+  <a class="docs-nav-item" href="/base">{{ ic.doc_badge('sheet', 15) }} OKR 多维总表</a>
+  <a class="docs-nav-item" href="/docs/doc_weekly_1208">{{ ic.doc(15) }} 每周进度周报</a>
+  <a class="docs-nav-item" href="/tasks">{{ ic.list_ico(15) }} 关联落地任务</a>
+</aside>
+
+<section class="docs-main">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+    <div>
+      <h1 style="margin:0 0 4px;font-size:20px">星辰研究院 · 2026 Q4 OKR</h1>
+      <div style="font-size:12.5px;color:var(--fs-text-3)">周期：2026年10月1日 – 12月31日 · 数据与多维表格实时联动</div>
+    </div>
+    <a class="fs-btn primary" href="/docs/doc_okrs_q4">{{ ic.doc_badge('sheet', 14) }} 在多维表格中编辑</a>
+  </div>
+
+  <div class="okr-summary-grid">
+    <div class="okr-stat-card">
+      <div style="font-size:12px;color:var(--fs-text-3)">总目标数</div>
+      <div class="okr-stat-num">{{ objectives | length }}</div>
+    </div>
+    <div class="okr-stat-card">
+      <div style="font-size:12px;color:var(--fs-text-3)">关键结果 KR</div>
+      <div class="okr-stat-num">{{ total_krs }}</div>
+    </div>
+    <div class="okr-stat-card">
+      <div style="font-size:12px;color:var(--fs-text-3)">整体达成率</div>
+      <div class="okr-stat-num" style="color:var(--fs-blue)">{{ avg_progress }}%</div>
+    </div>
+    <div class="okr-stat-card">
+      <div style="font-size:12px;color:var(--fs-text-3)">风险预警项</div>
+      <div class="okr-stat-num" style="color:#f54a45">{{ risk_count }}</div>
+    </div>
+  </div>
+
+  {% for obj_name, krs in objectives.items() %}
+  <article class="okr-obj-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="fs-tag" style="background:var(--fs-blue);color:#fff;font-weight:700">O{{ loop.index }}</span>
+        <strong style="font-size:16px">{{ obj_name }}</strong>
+      </div>
+      <span style="font-size:13px;font-weight:600;color:var(--fs-blue)">{{ krs | length }} 项 KR</span>
+    </div>
+    {% for r in krs %}
+    <div class="okr-kr-row">
+      <span class="fs-tag {% if r.priority == 'P0' %}red{% else %}orange{% endif %}">{{ r.priority }}</span>
+      <span style="flex:1;font-weight:500">{{ r.kr }}</span>
+      <span style="font-size:12px;color:var(--fs-text-2);width:64px">{{ r.owner }}</span>
+      <span class="fs-tag {% if r.status == '已完成' %}green{% elif r.status == '风险中' %}red{% else %}purple{% endif %}">{{ r.status }}</span>
+      <div class="bt-prog-cell" style="width:110px">
+        <span class="bt-prog-bar" style="width:68px"><span style="width:{{ r.progress }}%"></span></span>
+        <span style="font-size:12px;font-weight:600">{{ r.progress }}%</span>
+      </div>
+      <span style="font-size:12px;color:var(--fs-text-3);width:78px;text-align:right">{{ r.due }}</span>
+    </div>
+    {% endfor %}
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
