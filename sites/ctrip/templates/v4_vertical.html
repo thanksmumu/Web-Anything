@@ -200,7 +200,7 @@
     <div class="hd-bar"><span>精选可订酒店（共 {{ hotels|length }} 家）</span><a href="/hotels">去搜索酒店 &gt;</a></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;">
       {% for h in hotels[:12] %}
-      <a href="/hotels/detail/{{ h.id }}" style="border:1px solid #e6ebf2;border-radius:4px;overflow:hidden;background:#fff;display:block;">
+      <a href="/hotels/{{ h.id }}" style="border:1px solid #e6ebf2;border-radius:4px;overflow:hidden;background:#fff;display:block;">
         <img src="{{ h.image }}" alt="{{ h.name }}" style="width:100%;height:132px;object-fit:cover;display:block;">
         <div style="padding:10px 12px;">
           <div style="font-size:13px;font-weight:600;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ h.name }}</div>

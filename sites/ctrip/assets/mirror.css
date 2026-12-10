@@ -23,6 +23,7 @@ body.ct-nav-collapsed #leftSideNavLayer .lsn_top_nav_qdgwe{justify-content:cente
 body.ct-nav-collapsed #leftSideNavLayer .lsn_top_nav_icon_ijnym{margin-right:0!important}
 
 /* Unified Signed-in Member Dropdown & Notification Badge */
+.tl_nfes_home_header_account_oS-UF button:not(.tl_nfes_home_header_login_IUsnp):not(.ct-signout-btn){border:0!important;background:transparent!important;outline:none;cursor:pointer;color:#333;font-size:13px;padding:0;white-space:nowrap}
 .tl_nfes_home_header_login_wrapper_siwkn{position:relative}
 .tl_nfes_home_header_login_IUsnp{display:inline-flex!important;align-items:center;gap:6px;background:#f2f8fe!important;border-radius:16px!important;padding:4px 10px 4px 5px!important;cursor:pointer;color:#0f294d!important;font-size:13px!important;border:0!important;white-space:nowrap}
 .tl_nfes_home_header_login_IUsnp:hover{color:#0086f6!important;background:#e5f2ff!important}

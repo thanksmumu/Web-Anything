@@ -2010,7 +2010,7 @@ def run_browser_preflight(
             if clean_h.startswith(("/_reset", "/api/", "/signout", "/logout")) or clean_h.endswith(("/delete", "/cancel", "/export")):
                 continue
             seen_check_hrefs.add(clean_h)
-            if len(seen_check_hrefs) > 120:
+            if len(seen_check_hrefs) > 400:
                 break
             try:
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):

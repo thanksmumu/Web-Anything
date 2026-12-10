@@ -1043,6 +1043,10 @@ def install(app, connect):
             city=city,
         )
 
+    @app.get("/hotels/detail/<hotel_id>")
+    def v4_hotel_detail_alias(hotel_id: str):
+        return redirect(f"/hotels/{hotel_id}")
+
     @app.route("/gifts/enterprise", methods=["GET", "POST"])
     def v4_gifts_enterprise():
         if request.method == "POST":
@@ -1053,7 +1057,7 @@ def install(app, connect):
             conn = connect()
             try:
                 conn.execute(
-                    """INSERT INTO notifications(category, title, content, created_at, is_read, deleted)
+                    """INSERT INTO notifications(category, title, content, sent_at, is_read, deleted)
                        VALUES('account', ?, ?, ?, 0, 0)""",
                     (
                         f"企业礼品卡采购意向已受理：{company}",

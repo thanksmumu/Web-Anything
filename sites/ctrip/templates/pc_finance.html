@@ -5,15 +5,15 @@
 <section class="pv-hero pv-hero--gold">
   <div class="pv-hero-top">
     <div>
-      <div style="font-size:12.5px;opacity:0.85;margin-bottom:4px;">{{ prof.member_level }} · {{ prof.nickname }} 的资金与权益中心</div>
+      <div style="font-size:12.5px;opacity:0.85;margin-bottom:4px;">{{ session_state.display_name or '尊敬的黄金贵宾' }} · 资金与权益中心</div>
       <h1>携程钱包与金融服务</h1>
-      <p>实时同步 PC 与手机端余额、积分、优惠券与消费账单 · 预订直接抵扣、取消原路退回钱包</p>
+      <p>余额、积分、优惠券与消费账单统一管理 · 预订直接抵扣、取消原路退回钱包</p>
     </div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;">
       <button type="button" id="pc-daily-signin" class="pv-btn pv-btn--orange" {% if daily_signed_in %}disabled{% endif %}>
         {{ '今日已签到 (+20积分)' if daily_signed_in else '每日签到领 +20 积分' }}
       </button>
-      <a href="/m/wallet" class="pv-btn pv-btn--ghost" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.35);color:#ffffff;">手机端钱包 ›</a>
+      <a href="/my/wallet" class="pv-btn pv-btn--ghost" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.35);color:#ffffff;">我的钱包中心 ›</a>
     </div>
   </div>
 </section>
