@@ -583,20 +583,56 @@ class DiffWorkbenchState:
                     page.goto("https://passport.ctrip.com/user/login?backurl=https%3A%2F%2Fmy.ctrip.com%2Fmyinfo%2Fhome", wait_until="domcontentloaded", timeout=30000)
                     deadline = time.time() + 180
                     logged_in = False
+                    # Record initial cookie fingerprint so we can detect fresh login cookies even before redirect completes
+                    init_cookies = {
+                        c["name"]: c.get("value", "")
+                        for c in ctx.cookies()
+                        if c.get("name") in ("cticket", "ticket_ctrip", "AHeadUserInfo", "UBT_VID")
+                    }
                     while time.time() < deadline:
                         try:
-                            cur = page.url
+                            # MUST use wait_for_timeout (NOT time.sleep) so Playwright sync event loop pumps navigation/cookie events!
+                            page.wait_for_timeout(1000)
                         except Exception:
                             break
-                        host = (urlparse(cur).hostname or "").lower()
-                        if host and not AUTH_WALL_HOST_RE.search(host) and "ctrip.com" in host:
-                            page.wait_for_timeout(1500)
-                            self.storage_state.parent.mkdir(parents=True, exist_ok=True)
-                            ctx.storage_state(path=str(self.storage_state))
-                            logged_in = True
+                        try:
+                            # 1) Check all open pages in context for redirect away from passport/login host
+                            urls = [pg.url for pg in ctx.pages if not pg.is_closed()]
+                            if not urls:
+                                break
+                            nav_ok = False
+                            for u in urls:
+                                host = (urlparse(u).hostname or "").lower()
+                                path_l = (urlparse(u).path or "").lower()
+                                if host and "ctrip.com" in host and not AUTH_WALL_HOST_RE.search(host) and "/login" not in path_l:
+                                    nav_ok = True
+                                    break
+                            # 2) Also check Ctrip auth cookies directly
+                            cur_cookies = {
+                                c["name"]: c.get("value", "")
+                                for c in ctx.cookies()
+                                if c.get("name") in ("cticket", "ticket_ctrip", "AHeadUserInfo")
+                            }
+                            cookie_ok = bool(
+                                (cur_cookies.get("cticket") and cur_cookies.get("cticket") != init_cookies.get("cticket"))
+                                or (cur_cookies.get("ticket_ctrip") and cur_cookies.get("ticket_ctrip") != init_cookies.get("ticket_ctrip"))
+                                or ("IsLogin=T" in cur_cookies.get("AHeadUserInfo", "") and cur_cookies.get("AHeadUserInfo") != init_cookies.get("AHeadUserInfo"))
+                            )
+                            if nav_ok or cookie_ok:
+                                try:
+                                    page.wait_for_timeout(1200)
+                                except Exception:
+                                    pass
+                                self.storage_state.parent.mkdir(parents=True, exist_ok=True)
+                                ctx.storage_state(path=str(self.storage_state))
+                                logged_in = True
+                                break
+                        except Exception:
                             break
-                        time.sleep(1.5)
-                    b.close()
+                    try:
+                        b.close()
+                    except Exception:
+                        pass
                 if logged_in:
                     self.auth_status = {
                         "authenticated": True,
@@ -1004,6 +1040,7 @@ class DiffWorkbenchState:
             "real_origin": self.real_origin,
             "auth_status": self.auth_status,
             "explorer_running": self.explorer_running,
+            "login_window_open": self.login_window_open,
             "total_items": len(items),
             "frontier_count": len(self.frontier),
             "status_counts": counts,
@@ -1213,7 +1250,7 @@ function renderTopbar() {
   const auth = s.auth_status || {};
   const pill = document.getElementById('auth-pill');
   pill.className = 'auth-pill ' + (auth.authenticated ? 'ok' : 'no');
-  pill.textContent = auth.authenticated ? '✅ 真站已登录' : '⚠️ 真站未登录/已过期';
+  pill.textContent = auth.authenticated ? '✅ 真站已登录' : (s.login_window_open ? '⏳ 等待弹窗登录完成…' : '⚠️ 真站未登录/已过期');
   pill.title = auth.note || '';
   document.getElementById('btn-explore').style.display = s.explorer_running ? 'none' : '';
   document.getElementById('btn-stop').style.display = s.explorer_running ? '' : 'none';
@@ -1366,6 +1403,7 @@ function renderLogs() {
   el.scrollTop = el.scrollHeight;
 }
 
+let PREV_AUTH = null;
 async function openLoginWindow() {
   await fetch('/api/auth/login-window', { method: 'POST' });
   refresh();
@@ -1402,9 +1440,17 @@ async function openPairedBrowsers() {
 }
 
 refresh();
-setInterval(() => {
-  if (STATE.summary && STATE.summary.explorer_running) refresh();
-}, 3500);
+setInterval(async () => {
+  if (STATE.summary && (STATE.summary.explorer_running || STATE.summary.login_window_open)) {
+    const wasAuth = !!(STATE.summary.auth_status && STATE.summary.auth_status.authenticated);
+    await refresh();
+    const nowAuth = !!(STATE.summary && STATE.summary.auth_status && STATE.summary.auth_status.authenticated);
+    if (!wasAuth && nowAuth) {
+      const cur = (STATE.items || []).find(x => x.id === ACTIVE_ID);
+      if (cur && cur.auth_blocked) recaptureCurrent();
+    }
+  }
+}, 2500);
 </script>
 </body>
 </html>
