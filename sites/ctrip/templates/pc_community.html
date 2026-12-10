@@ -1,31 +1,107 @@
 {% extends 'pc_vertical_layout.html' %}
 
 {% block content %}
-<section class="pv-hero">
-  <div class="pv-hero-top">
-    <div>
-      <h1>同路人社区 · 真点评 · 真感受</h1>
-      <p>8 城本地达人深度实测攻略 · 真实游记、结伴同行与旅行问答互动社区</p>
-    </div>
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-      <div class="pv-tabs" role="tablist">
-        <a href="/guides/community{% if selected_city != '全部' %}?city={{ selected_city|urlencode }}{% endif %}" class="pv-tab {% if active_comm_tab == 'plaza' %}is-active{% endif %}">广场</a>
-        <a href="/guides/community?tab=buddy" class="pv-tab {% if active_comm_tab == 'buddy' %}is-active{% endif %}">找搭子</a>
-        <a href="/guides/community?tab=follow" class="pv-tab {% if active_comm_tab == 'follow' %}is-active{% endif %}">我的关注</a>
+<style>
+  .yh-search-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .yh-search-box { flex: 1; display: flex; border: 1.5px solid #0086f6; border-radius: 6px; overflow: hidden; height: 42px; background: #fff; }
+  .yh-search-box input { flex: 1; border: none; outline: none; padding: 0 14px; font-size: 14px; }
+  .yh-search-box button { background: #0086f6; color: #fff; border: none; padding: 0 28px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .yh-myhome { height: 42px; padding: 0 18px; border: 1px solid #dce3ec; border-radius: 6px; background: #fff; color: #333; font-size: 13px; display: inline-flex; align-items: center; text-decoration: none; white-space: nowrap; }
+  .yh-stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); background: #f8fafd; border-radius: 6px; margin-bottom: 18px; }
+  .yh-stats-bar a { text-align: center; padding: 12px 10px; font-size: 14px; color: #222; text-decoration: none; border-right: 1px solid #e6ebf2; }
+  .yh-stats-bar a:last-child { border-right: none; }
+  .yh-stats-bar a:hover { color: #0086f6; }
+
+  .yh-portal-grid { display: grid; grid-template-columns: 248px 1fr; gap: 18px; margin-bottom: 24px; }
+  .yh-dir { border: 1px solid #edf0f5; border-radius: 8px; background: #fff; padding: 6px 14px; }
+  .yh-dir-item { padding: 10px 0; border-bottom: 1px solid #f2f4f8; }
+  .yh-dir-item:last-child { border-bottom: none; }
+  .yh-dir-item strong { display: flex; justify-content: space-between; font-size: 14px; color: #222; margin-bottom: 4px; }
+  .yh-dir-links { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: #66758c; }
+  .yh-dir-links a { color: #66758c; text-decoration: none; }
+  .yh-dir-links a:hover { color: #0086f6; }
+
+  .yh-hero-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .yh-hero-pic { position: relative; height: 342px; border-radius: 10px; overflow: hidden; background: #e8f1fa; display: block; }
+  .yh-hero-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yh-headline-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .yh-hl-card { position: relative; height: 124px; border-radius: 8px; overflow: hidden; display: block; }
+  .yh-hl-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .yh-hl-tag { position: absolute; left: 8px; top: 8px; background: #0086f6; color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 3px; font-weight: 600; }
+  .yh-hl-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 10px 8px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.72)); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 920px) { .yh-portal-grid { grid-template-columns: 1fr; } .yh-headline-3 { grid-template-columns: 1fr; } }
+</style>
+
+<!-- 1:1 you.ctrip.com/ Portal Top Bar + 7-Continent Directory + Hero + Headline Travelogues -->
+<div class="yh-search-bar">
+  <form class="yh-search-box" method="get" action="/guides/community">
+    <input type="text" name="q" value="{{ search_q }}" placeholder="搜索城市/景点/游记/问答/住宿">
+    <button type="submit">搜索</button>
+  </form>
+  <a href="/you/members" class="yh-myhome">我的主页 ▸</a>
+</div>
+
+<div class="yh-stats-bar">
+  <a href="/you/dianping"><strong>20,106,267</strong> 个点评</a>
+  <a href="/you/travels"><strong>792,927</strong> 篇游记 ▸</a>
+  <a href="/you/asks"><strong>16,803,807</strong> 个问答 ▸</a>
+</div>
+
+<section class="yh-portal-grid">
+  <div class="yh-dir">
+    {% for region, dests in [
+      ('国内 (含港澳台)', [('上海','/guides/shanghai'), ('北京','/guides/beijing'), ('成都','/guides/chengdu'), ('杭州','/guides/hangzhou')]),
+      ('亚洲', [('新加坡','/guides/shanghai'), ('普吉岛','/guides/sanya'), ('迪拜','/vacations/grouptravel'), ('巴厘岛','/vacations/grouptravel')]),
+      ('欧洲', [('巴塞罗那','/vacations/grouptravel'), ('伦敦','/vacations/grouptravel'), ('佛罗伦萨','/vacations/grouptravel'), ('巴黎','/vacations/grouptravel')]),
+      ('非洲', [('开普敦','/vacations/grouptravel'), ('开罗','/vacations/grouptravel'), ('赫尔格达','/vacations/grouptravel')]),
+      ('北美洲', [('洛杉矶','/vacations/grouptravel'), ('纽约','/vacations/grouptravel'), ('拉斯维加斯','/vacations/grouptravel')]),
+      ('南美洲', [('圣保罗','/vacations/grouptravel'), ('里约热内卢','/vacations/grouptravel'), ('布宜诺斯艾利斯','/vacations/grouptravel')]),
+      ('大洋洲', [('墨尔本','/vacations/grouptravel'), ('悉尼','/vacations/grouptravel'), ('皇后镇','/vacations/grouptravel'), ('黄金海岸','/vacations/grouptravel')])
+    ] %}
+    <div class="yh-dir-item">
+      <strong><span>{{ region }}</span><span style="color:#c2cbd6;font-weight:400;">›</span></strong>
+      <div class="yh-dir-links">
+        {% for dname, dhref in dests %}
+        <a href="{{ dhref }}">{{ dname }}</a>
+        {% endfor %}
       </div>
-      <form method="get" action="/guides/community" style="display:flex;gap:6px;">
-        <input type="text" name="q" value="{{ search_q }}" placeholder="搜目的地、攻略或达人..." class="pv-input" style="min-width:210px;border:none;">
-        <button type="submit" class="pv-btn pv-btn--orange">搜索</button>
-      </form>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="yh-hero-right">
+    <a href="/you/travels" class="yh-hero-pic">
+      <img src="/assets/guides/7423a63a4da727a711001f11.jpg" alt="携程攻略社区精选风光">
+    </a>
+    <div class="yh-headline-3">
+      <a href="/you/travels/xiamen-summer-gulangyu" class="yh-hl-card">
+        <img src="/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg" alt="头条游记1">
+        <span class="yh-hl-tag">头条游记</span>
+        <span class="yh-hl-cap">这个夏天，感受最美好的鼓浪屿慢游</span>
+      </a>
+      <a href="/you/travels/beijing-imperial-autumn-5days" class="yh-hl-card">
+        <img src="/assets/community/32366c0db9f16f62ab3339f9.jpg" alt="头条游记2">
+        <span class="yh-hl-tag">精选</span>
+        <span class="yh-hl-cap">金秋北京5日人文漫游 · 故宫红墙与长城</span>
+      </a>
+      <a href="/you/travels/chengdu-panda-food-3days" class="yh-hl-card">
+        <img src="/assets/guides/50790037cf18b767002b75f4.jpg" alt="头条游记3">
+        <span class="yh-hl-tag">达人实测</span>
+        <span class="yh-hl-cap">成都在左，安逸在右 · 熊猫基地与老火锅</span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- City Filter Strip -->
+<!-- Interactive Community Tabs + City Filter Strip -->
 <section class="pv-card pv-filter-bar" style="padding:14px 18px;">
   <div class="pv-filter-row" style="justify-content:space-between;">
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="pv-filter-label">精选城市</span>
+      <div class="pv-tabs" role="tablist" style="margin-right:8px;">
+        <a href="/guides/community{% if selected_city != '全部' %}?city={{ selected_city|urlencode }}{% endif %}" class="pv-tab {% if active_comm_tab == 'plaza' %}is-active{% endif %}">广场</a>
+        <a href="/guides/community?tab=buddy" class="pv-tab {% if active_comm_tab == 'buddy' %}is-active{% endif %}">找搭子</a>
+        <a href="/guides/community?tab=follow" class="pv-tab {% if active_comm_tab == 'follow' %}is-active{% endif %}">我的关注</a>
+      </div>
       {% for c in all_cities %}
       <a href="/guides/community?city={{ c|urlencode }}{% if active_comm_tab != 'plaza' %}&tab={{ active_comm_tab }}{% endif %}"
          class="pv-chip {% if selected_city == c %}is-active{% endif %}">{{ c }}</a>

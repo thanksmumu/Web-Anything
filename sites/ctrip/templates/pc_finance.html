@@ -1,130 +1,177 @@
-{% extends 'pc_vertical_layout.html' %}
-
-{% block content %}
-{% set prof = session_state.profile or {'wallet_balance': 260, 'points': 3680, 'coupons_count': 5, 'member_level': '黄金贵宾', 'nickname': '旅途星辰'} %}
-<section class="pv-hero pv-hero--gold">
-  <div class="pv-hero-top">
-    <div>
-      <div style="font-size:12.5px;opacity:0.85;margin-bottom:4px;">{{ session_state.display_name or '尊敬的黄金贵宾' }} · 资金与权益中心</div>
-      <h1>携程钱包与金融服务</h1>
-      <p>余额、积分、优惠券与消费账单统一管理 · 预订直接抵扣、取消原路退回钱包</p>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>携程金融 - 携程集团旗下金融科技服务平台</title>
+  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
+  <link rel="stylesheet" href="/assets/pc_verticals.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: "PingFang SC", "Microsoft YaHei", -apple-system, sans-serif; background: #f6f8fb; color: #222; }
+    .jr-hero {
+      position: relative;
+      min-height: 860px;
+      background:
+        linear-gradient(180deg, rgba(8, 16, 36, .78) 0%, rgba(12, 24, 52, .68) 50%, rgba(7, 14, 30, .86) 100%),
+        url('/assets/vacations/6172c8e8c76e839f8c231992.jpg') center/cover no-repeat;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+    .jr-nav-bar {
+      max-width: 1240px; width: 100%; margin: 0 auto; padding: 22px 28px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .jr-logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
+    .jr-nav { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .jr-nav a { color: rgba(255,255,255,.84); text-decoration: none; font-size: 14px; padding-bottom: 4px; border-bottom: 2px solid transparent; white-space: nowrap; }
+    .jr-nav a:hover, .jr-nav a.active { color: #fff; border-bottom-color: #fff; font-weight: 600; }
+    .jr-hero-center {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 40px 24px 110px;
+    }
+    .jr-hero-center h1 { margin: 0 0 18px; font-size: 54px; font-weight: 700; letter-spacing: 4px; color: #fff; }
+    .jr-hero-center p { margin: 0 0 8px; font-size: 20px; color: rgba(255,255,255,.88); font-weight: 300; letter-spacing: 1px; }
+    .jr-hero-actions { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .jr-hero-btn { padding: 10px 26px; border-radius: 22px; text-decoration: none; font-size: 14px; font-weight: 600; }
+    .jr-hero-btn.primary { background: #0086f6; color: #fff; }
+    .jr-hero-btn.ghost { border: 1px solid rgba(255,255,255,.55); color: #fff; background: rgba(255,255,255,.08); }
+    .jr-wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 48px; }
+  </style>
+</head>
+<body data-capture="finance-home">
+  {% set prof = session_state.profile or {'wallet_balance': 260, 'points': 3680, 'coupons_count': 5, 'member_level': '黄金贵宾', 'nickname': '旅途星辰'} %}
+  <section class="jr-hero">
+    <header class="jr-nav-bar">
+      <a href="/finance" class="jr-logo">🐬 携程金融</a>
+      <nav class="jr-nav" aria-label="携程金融导航">
+        <a href="/finance" class="active">首页</a>
+        <a href="#personal-finance">个人金融</a>
+        <a href="#personal-finance">小微金融</a>
+        <a href="/corporate">产业金融</a>
+        <a href="/forex">海外金融</a>
+        <a href="/about">企业社会责任</a>
+        <a href="/my/wallet/safety">安全与风控</a>
+        <a href="/about">关于我们</a>
+        <a href="/corporate">合作伙伴</a>
+        <a href="/">返回携程 ›</a>
+      </nav>
+    </header>
+    <div class="jr-hero-center">
+      <h1>携程金融</h1>
+      <p>携程集团旗下金融科技服务平台</p>
+      <p>依托数字科技能力，深耕旅游金融领域</p>
+      <div class="jr-hero-actions">
+        <a href="#personal-finance" class="jr-hero-btn primary">进入个人钱包与金融服务</a>
+        <a href="/my/wallet" class="jr-hero-btn ghost">我的钱包中心 ›</a>
+      </div>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;">
-      <button type="button" id="pc-daily-signin" class="pv-btn pv-btn--orange" {% if daily_signed_in %}disabled{% endif %}>
-        {{ '今日已签到 (+20积分)' if daily_signed_in else '每日签到领 +20 积分' }}
-      </button>
-      <a href="/my/wallet" class="pv-btn pv-btn--ghost" style="background:rgba(255,255,255,0.14);border-color:rgba(255,255,255,0.35);color:#ffffff;">我的钱包中心 ›</a>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- Live Asset Cards -->
-<section class="pv-grid-3" style="margin-bottom:18px;">
-  <div class="pv-card">
-    <div style="font-size:13px;color:#64748b;margin-bottom:6px;">携程钱包可用余额</div>
-    <div data-wallet-balance style="font-size:32px;font-weight:800;color:#0f294d;margin-bottom:12px;">¥{{ '%.2f'|format(prof.wallet_balance) }}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button type="button" class="pv-btn pv-btn--blue pv-btn--sm" data-pc-topup="500">+ 充值 ¥500</button>
-      <button type="button" class="pv-btn pv-btn--blue pv-btn--sm" data-pc-topup="1000">+ 充值 ¥1000</button>
-      <button type="button" class="pv-btn pv-btn--ghost pv-btn--sm" data-pc-topup="2000">+ ¥2000</button>
-    </div>
-  </div>
-
-  <div class="pv-card">
-    <div style="font-size:13px;color:#64748b;margin-bottom:6px;">会员可用积分</div>
-    <div data-wallet-points style="font-size:32px;font-weight:800;color:#0086f6;margin-bottom:12px;">{{ prof.points }}</div>
-    <div style="font-size:12.5px;color:#475569;">约可抵扣 <strong>¥{{ (prof.points // 100) }}</strong> 酒店/机票订单金额 · 每日签到 +20 积分</div>
-  </div>
-
-  <div class="pv-card">
-    <div style="font-size:13px;color:#64748b;margin-bottom:6px;">可用优惠券 · 拿去花额度</div>
-    <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:12px;">
-      <strong data-wallet-coupons style="font-size:32px;color:#ff6b00;">{{ prof.coupons_count }}</strong>
-      <span style="font-size:13px;color:#64748b;">张券 · 授信额度 <strong>¥100,000</strong></span>
-    </div>
-    <div style="font-size:12.5px;color:#475569;">支持 30 天免息分期 · 订酒店/门票/用车自动匹配最优满减</div>
-  </div>
-</section>
-
-<section class="pv-detail-split">
-  <!-- Left: Recent Order Ledger -->
-  <div class="pv-card">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
-      <h2 style="margin:0;font-size:16.5px;color:#0f294d;">近期消费与订单账单明细</h2>
-      <a href="/orders" class="pv-btn pv-btn--ghost pv-btn--sm">管理全部订单 ›</a>
-    </div>
-    {% if not recent_orders %}
-    <div style="padding:24px 0;text-align:center;color:#94a3b8;font-size:13px;">暂无账单记录</div>
-    {% else %}
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      {% for o in recent_orders %}
-      <a href="/orders/{{ o.id }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid #e5ecf5;text-decoration:none;background:#f8fafc;">
-        <div style="min-width:0;">
-          <div style="display:flex;align-items:center;gap:8px;">
-            <span class="pv-tag">{{ o.kind_label }}</span>
-            <strong style="font-size:14px;color:#0f294d;">{{ o.title }}</strong>
-          </div>
-          <div style="font-size:12px;color:#64748b;margin-top:4px;">订单号 {{ o.id }} · 出行 {{ o.travel_date }} · {{ o.status }}</div>
-        </div>
-        <div style="text-align:right;flex-shrink:0;">
-          <div style="font-size:16px;font-weight:800;color:{{ '#16a34a' if o.status == '已退款' else '#0f294d' }};">
-            {{ '+' if o.status == '已退款' else '-' }}¥{{ o.total|int }}
-          </div>
-          <div style="font-size:11px;color:#94a3b8;">{{ o.created_at }}</div>
-        </div>
-      </a>
-      {% endfor %}
-    </div>
-    {% endif %}
-  </div>
-
-  <!-- Right: Custom Top-up + Coupons + Gift Cards -->
-  <div style="display:flex;flex-direction:column;gap:16px;">
-    <div class="pv-card">
-      <h3 style="margin:0 0 10px;font-size:15.5px;color:#0f294d;">自定义金额快捷充值</h3>
-      <form id="pc-topup-form" style="display:flex;gap:8px;">
-        <input type="number" name="amount" min="1" max="50000" step="100" placeholder="输入充值金额（如 800）" class="pv-input" style="flex:1;">
-        <button type="submit" class="pv-btn pv-btn--blue">立即充值</button>
-      </form>
-    </div>
-
-    <div class="pv-card">
-      <h3 style="margin:0 0 10px;font-size:15.5px;color:#0f294d;">限时领券中心</h3>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;">
-          <div>
-            <div style="font-size:14px;font-weight:800;color:#ea580c;">¥30 酒店满减券</div>
-            <div style="font-size:11.5px;color:#9a3412;">满 ¥300 可用 · 全国高星酒店通用</div>
-          </div>
-          <button type="button" class="pv-btn pv-btn--orange pv-btn--sm" data-pc-claim-coupon="¥30 酒店满减券">立即领取</button>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#eef6ff;border:1px solid #bfdbfe;">
-          <div>
-            <div style="font-size:14px;font-weight:800;color:#0072e5;">¥20 门票/专车立减券</div>
-            <div style="font-size:11.5px;color:#1e40af;">适用于迪士尼、故宫及机场接送专车</div>
-          </div>
-          <button type="button" class="pv-btn pv-btn--blue pv-btn--sm" data-pc-claim-coupon="¥20 门票/专车立减券">立即领取</button>
-        </div>
+  <main class="jr-wrap" id="personal-finance">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:12px;">
+      <div>
+        <div style="font-size:12.5px;color:#64748b;">{{ session_state.display_name or '尊敬的黄金贵宾' }} · 资金与权益中心</div>
+        <h2 style="margin:4px 0 0;font-size:22px;color:#0f294d;">携程钱包与个人金融服务</h2>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="pc-daily-signin" class="pv-btn pv-btn--orange" {% if daily_signed_in %}disabled{% endif %}>
+          {{ '今日已签到 (+20积分)' if daily_signed_in else '每日签到领 +20 积分' }}
+        </button>
+        <a href="/my/wallet" class="pv-btn pv-btn--blue">我的钱包中心 ›</a>
       </div>
     </div>
 
-    {% if gifts %}
-    <div class="pv-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <h3 style="margin:0;font-size:15px;color:#0f294d;">携程礼品卡专区</h3>
-        <a href="/gifts" style="font-size:12px;color:#0086f6;text-decoration:none;font-weight:700;">全部礼品卡 ›</a>
+    <section class="pv-grid-3" style="margin-bottom:18px;">
+      <div class="pv-card">
+        <div style="font-size:13px;color:#64748b;margin-bottom:6px;">携程钱包可用余额</div>
+        <div data-wallet-balance style="font-size:32px;font-weight:800;color:#0f294d;margin-bottom:12px;">¥{{ '%.2f'|format(prof.wallet_balance) }}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="pv-btn pv-btn--blue pv-btn--sm" data-pc-topup="500">+ 充值 ¥500</button>
+          <button type="button" class="pv-btn pv-btn--blue pv-btn--sm" data-pc-topup="1000">+ 充值 ¥1000</button>
+          <button type="button" class="pv-btn pv-btn--ghost pv-btn--sm" data-pc-topup="2000">+ ¥2000</button>
+        </div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        {% for g in gifts %}
-        <a href="/gifts/virtual/{{ g.id }}" style="padding:8px;border:1px solid #e5ecf5;border-radius:8px;text-decoration:none;">
-          <img src="{{ g.thumb_image or g.image }}" alt="{{ g.title }}" style="width:100%;height:70px;object-fit:cover;border-radius:6px;display:block;margin-bottom:5px;">
-          <div style="font-size:12px;font-weight:700;color:#0f294d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ g.title }}</div>
-          <div style="font-size:11.5px;color:#ff6b00;font-weight:700;">¥{{ g.default_amount|int }} 起</div>
-        </a>
-        {% endfor %}
+
+      <div class="pv-card">
+        <div style="font-size:13px;color:#64748b;margin-bottom:6px;">会员可用积分</div>
+        <div data-wallet-points style="font-size:32px;font-weight:800;color:#0086f6;margin-bottom:12px;">{{ prof.points }}</div>
+        <div style="font-size:12.5px;color:#475569;">约可抵扣 <strong>¥{{ (prof.points // 100) }}</strong> 酒店/机票订单金额 · 每日签到 +20 积分</div>
       </div>
-    </div>
-    {% endif %}
-  </div>
-</section>
-{% endblock %}
+
+      <div class="pv-card">
+        <div style="font-size:13px;color:#64748b;margin-bottom:6px;">可用优惠券 · 拿去花额度</div>
+        <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:12px;">
+          <strong data-wallet-coupons style="font-size:32px;color:#ff6b00;">{{ prof.coupons_count }}</strong>
+          <span style="font-size:13px;color:#64748b;">张券 · 授信额度 <strong>¥100,000</strong></span>
+        </div>
+        <div style="font-size:12.5px;color:#475569;">支持 30 天免息分期 · 订酒店/门票/用车自动匹配最优满减</div>
+      </div>
+    </section>
+
+    <section class="pv-detail-split">
+      <div class="pv-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:16.5px;color:#0f294d;">近期消费与订单账单明细</h3>
+          <a href="/orders" class="pv-btn pv-btn--ghost pv-btn--sm">管理全部订单 ›</a>
+        </div>
+        {% if not recent_orders %}
+        <div style="padding:24px 0;text-align:center;color:#94a3b8;font-size:13px;">暂无账单记录</div>
+        {% else %}
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          {% for o in recent_orders %}
+          <a href="/orders/{{ o.id }}" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:10px;border:1px solid #e5ecf5;text-decoration:none;background:#f8fafc;">
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="pv-tag">{{ o.kind_label }}</span>
+                <strong style="font-size:14px;color:#0f294d;">{{ o.title }}</strong>
+              </div>
+              <div style="font-size:12px;color:#64748b;margin-top:4px;">订单号 {{ o.id }} · 出行 {{ o.travel_date }} · {{ o.status }}</div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:16px;font-weight:800;color:{{ '#16a34a' if o.status == '已退款' else '#0f294d' }};">
+                {{ '+' if o.status == '已退款' else '-' }}¥{{ o.total|int }}
+              </div>
+              <div style="font-size:11px;color:#94a3b8;">{{ o.created_at }}</div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="pv-card">
+          <h3 style="margin:0 0 10px;font-size:15.5px;color:#0f294d;">自定义金额快捷充值</h3>
+          <form id="pc-topup-form" style="display:flex;gap:8px;">
+            <input type="number" name="amount" min="1" max="50000" step="100" placeholder="输入充值金额（如 800）" class="pv-input" style="flex:1;">
+            <button type="submit" class="pv-btn pv-btn--blue">立即充值</button>
+          </form>
+        </div>
+
+        <div class="pv-card">
+          <h3 style="margin:0 0 10px;font-size:15.5px;color:#0f294d;">限时领券中心</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:#ea580c;">¥30 酒店满减券</div>
+                <div style="font-size:11.5px;color:#9a3412;">满 ¥300 可用 · 全国高星酒店通用</div>
+              </div>
+              <button type="button" class="pv-btn pv-btn--orange pv-btn--sm" data-pc-claim-coupon="¥30 酒店满减券">立即领取</button>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#eef6ff;border:1px solid #bfdbfe;">
+              <div>
+                <div style="font-size:14px;font-weight:800;color:#0072e5;">¥20 门票/专车立减券</div>
+                <div style="font-size:11.5px;color:#1e40af;">适用于迪士尼、故宫及机场接送专车</div>
+              </div>
+              <button type="button" class="pv-btn pv-btn--blue pv-btn--sm" data-pc-claim-coupon="¥20 门票/专车立减券">立即领取</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="/assets/pc_verticals.js"></script>
+</body>
+</html>
