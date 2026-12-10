@@ -3,13 +3,16 @@
 {% block title %}云文档 - 飞书{% endblock %}
 {% block content %}
 <aside class="docs-side" aria-label="云文档目录">
-  <div style="display:flex;align-items:center;gap:8px;padding:4px 8px 12px;font-weight:700;font-size:15px">
+  <div style="display:flex;align-items:center;gap:8px;padding:4px 8px 10px;font-weight:700;font-size:15px">
     {{ ic.feishu_logo(20) }}
     <span>飞书云文档</span>
   </div>
+  <button type="button" class="fs-input" data-open-modal="cmdk-modal" style="height:30px;margin:0 0 10px;display:flex;align-items:center;gap:6px;color:var(--fs-text-3);font-size:12.5px;cursor:pointer;text-align:left">
+    {{ ic.search(13) }} <span>搜索</span>
+  </button>
   <a class="docs-nav-item {% if not active_folder %}active{% endif %}" href="/docs">{{ ic.home_ico(15) }} 主页</a>
-  <a class="docs-nav-item {% if active_folder == '我的文档库' %}active{% endif %}" href="/docs?folder=我的文档库">{{ ic.folder(15) }} 我的文档库</a>
-  <a class="docs-nav-item {% if active_folder == '知识库 · 论文发布' %}active{% endif %}" href="/docs?folder=知识库 · 论文发布">{{ ic.wiki(15) }} 知识库</a>
+  <a class="docs-nav-item {% if active_folder == '我的文档库' %}active{% endif %}" href="/docs?folder=我的文档库">{{ ic.folder(15) }} 云盘</a>
+  <a class="docs-nav-item" href="/wiki">{{ ic.wiki(15) }} 知识库</a>
   <a class="docs-nav-item {% if active_folder == '智能纪要' %}active{% endif %}" href="/docs?folder=智能纪要">{{ ic.mic(15) }} 智能纪要</a>
 
   <div class="docs-side-sec">置顶文档</div>
@@ -19,6 +22,12 @@
     <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</span>
   </a>
   {% endfor %}
+
+  <div class="docs-side-sec">置顶知识库</div>
+  <a class="docs-nav-item" href="/wiki">
+    {{ ic.doc_badge('wiki', 15) }}
+    <span>星云引擎架构空间</span>
+  </a>
 
   <div class="docs-side-sec">我的文档库</div>
   {% for d in all_docs_tree %}
@@ -66,9 +75,13 @@
       <a href="/docs?tab=shared" style="color:{% if active_tab == 'shared' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">与我共享</a>
       <a href="/docs?tab=starred" style="color:{% if active_tab == 'starred' %}var(--fs-blue);font-weight:600{% else %}var(--fs-text-2){% endif %}">收藏</a>
     </div>
-    <div style="display:flex;gap:4px">
-      <button type="button" class="fs-btn sm primary" id="docs-view-list-btn" title="列表视图">{{ ic.list_ico(14) }}</button>
-      <button type="button" class="fs-btn sm" id="docs-view-grid-btn" title="宫格视图">{{ ic.grid_ico(14) }}</button>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="/docs?tab=recent" style="font-size:12.5px;color:var(--fs-text-2)">筛选</a>
+      <a href="/wiki" style="font-size:12.5px;color:var(--fs-text-2)">显示设置</a>
+      <div style="display:flex;gap:4px">
+        <button type="button" class="fs-btn sm primary" id="docs-view-list-btn" title="列表视图">{{ ic.list_ico(14) }}</button>
+        <button type="button" class="fs-btn sm" id="docs-view-grid-btn" title="宫格视图">{{ ic.grid_ico(14) }}</button>
+      </div>
     </div>
   </div>
 

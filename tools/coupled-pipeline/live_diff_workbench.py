@@ -123,13 +123,12 @@ BILIBILI_SEED_PAIRS: list[dict[str, Any]] = [
 FEISHU_SEED_PAIRS: list[dict[str, Any]] = [
     {"id": "messenger", "label": "飞书消息", "channel": "消息", "depth": 0, "local_path": "/", "real_url": "https://www.feishu.cn/next/messenger"},
     {"id": "docs", "label": "飞书云文档", "channel": "云文档", "depth": 0, "local_path": "/docs", "real_url": "https://www.feishu.cn/drive/home"},
-    {"id": "calendar", "label": "飞书日历", "channel": "日历", "depth": 0, "local_path": "/calendar", "real_url": "https://www.feishu.cn/calendar"},
+    {"id": "wiki", "label": "飞书知识库", "channel": "云文档", "depth": 1, "local_path": "/wiki", "real_url": "https://www.feishu.cn/wiki"},
+    {"id": "calendar", "label": "飞书日历", "channel": "日历", "depth": 0, "local_path": "/calendar", "real_url": "https://www.feishu.cn/calendar/week"},
     {"id": "workplace", "label": "飞书工作台", "channel": "工作台", "depth": 0, "local_path": "/workplace", "real_url": "https://www.feishu.cn/next/workplace"},
     {"id": "contacts", "label": "飞书通讯录", "channel": "通讯录", "depth": 0, "local_path": "/contacts", "real_url": "https://www.feishu.cn/next/contacts"},
     {"id": "tasks", "label": "飞书任务", "channel": "任务", "depth": 0, "local_path": "/tasks", "real_url": "https://www.feishu.cn/next/task/my-tasks"},
     {"id": "mail", "label": "飞书邮箱", "channel": "邮箱", "depth": 0, "local_path": "/mail", "real_url": "https://www.feishu.cn/mail"},
-    {"id": "meetings", "label": "飞书视频会议", "channel": "会议", "depth": 0, "local_path": "/meetings", "real_url": "https://www.feishu.cn/meetings"},
-    {"id": "approvals", "label": "飞书审批", "channel": "审批", "depth": 0, "local_path": "/approvals", "real_url": "https://www.feishu.cn/approvals"},
     {"id": "base", "label": "多维表格", "channel": "多维表格", "depth": 1, "local_path": "/base", "real_url": "https://www.feishu.cn/base"},
 ]
 
@@ -991,20 +990,32 @@ class DiffWorkbenchState:
                     ctx_kw["storage_state"] = str(self.storage_state)
                 ctx = b.new_context(**ctx_kw)
                 page = ctx.new_page()
-                auth_probe_url = (
-                    "https://my.ctrip.com/myinfo/home"
-                    if self.site_id == "ctrip"
-                    else self.real_origin + "/"
-                )
+                if self.site_id == "ctrip":
+                    auth_probe_url = "https://my.ctrip.com/myinfo/home"
+                elif self.site_id == "bilibili":
+                    auth_probe_url = "https://account.bilibili.com/account/home"
+                elif self.site_id == "feishu":
+                    auth_probe_url = f"{self.real_origin}/next/messenger/"
+                else:
+                    auth_probe_url = self.real_origin + "/"
                 page.goto(auth_probe_url, wait_until="domcontentloaded", timeout=20000)
                 page.wait_for_timeout(2000)
                 final_url = page.url
-                ok = not bool(AUTH_WALL_HOST_RE.search(urlparse(final_url).hostname or ""))
+                host_l = (urlparse(final_url).hostname or "").lower()
+                path_l = (urlparse(final_url).path or "").lower()
+                ok = not bool(AUTH_WALL_HOST_RE.search(host_l)) and "/login" not in path_l and "/accounts/page/login" not in path_l
+                if self.site_id == "bilibili":
+                    ck_names = {c.get("name") for c in ctx.cookies()}
+                    ok = ok and bool({"SESSDATA", "DedeUserID"} & ck_names)
+                elif self.site_id == "feishu":
+                    ok = ok and ("feishu.cn" in host_l or "larksuite.com" in host_l) and any(
+                        seg in path_l for seg in ("/next/", "/drive", "/calendar", "/mail", "/wiki", "/base")
+                    )
                 b.close()
             self.auth_status = {
                 "authenticated": ok,
                 "checked_at": _now_iso(),
-                "note": "真站已登录（可深度抓取需登录页面如酒店列表/订单/我的携程）" if ok else "真站登录态已过期（请点击「真站登录」扫码登录后继续深度对比）",
+                "note": f"真站已登录（{self.site_id}，可深度抓取需登录页面）" if ok else f"真站未登录或登录态已过期（请点击「真站登录」扫码登录 {self.site_id}）",
             }
         except Exception as exc:
             self.auth_status = {
@@ -1023,7 +1034,7 @@ class DiffWorkbenchState:
             from playwright.sync_api import sync_playwright
 
             self.login_window_open = True
-            self._log("已弹出可见真站 Chromium 登录窗口，请在窗口内完成携程登录（最长等待 3 分钟）…")
+            self._log(f"已弹出可见真站 Chromium 登录窗口，请在窗口内完成 {self.site_id} 登录（最长等待 3 分钟）…")
             try:
                 with sync_playwright() as p:
                     b = p.chromium.launch(headless=False)
@@ -1032,19 +1043,27 @@ class DiffWorkbenchState:
                         ctx_kw["storage_state"] = str(self.storage_state)
                     ctx = b.new_context(**ctx_kw)
                     page = ctx.new_page()
-                    login_url = (
-                        "https://passport.ctrip.com/user/login?backurl=https%3A%2F%2Fmy.ctrip.com%2Fmyinfo%2Fhome"
-                        if self.site_id == "ctrip"
-                        else self.real_origin + "/"
-                    )
+                    if self.site_id == "ctrip":
+                        login_url = "https://passport.ctrip.com/user/login?backurl=https%3A%2F%2Fmy.ctrip.com%2Fmyinfo%2Fhome"
+                    elif self.site_id == "bilibili":
+                        login_url = "https://passport.bilibili.com/login"
+                    elif self.site_id == "feishu":
+                        login_url = "https://www.feishu.cn/next/messenger/"
+                    else:
+                        login_url = self.real_origin + "/"
                     page.goto(login_url, wait_until="domcontentloaded", timeout=30000)
                     deadline = time.time() + 180
                     logged_in = False
-                    # Record initial cookie fingerprint so we can detect fresh login cookies even before redirect completes
+                    detected_tenant_origin = ""
+                    watch_cookie_names = {
+                        "ctrip": ("cticket", "ticket_ctrip", "AHeadUserInfo", "UBT_VID"),
+                        "bilibili": ("SESSDATA", "DedeUserID", "bili_jct"),
+                        "feishu": ("session", "passport_web_did", "lark_oapi_csrf_token", "session_list"),
+                    }.get(self.site_id, ("session", "token", "sid", "auth"))
                     init_cookies = {
                         c["name"]: c.get("value", "")
                         for c in ctx.cookies()
-                        if c.get("name") in ("cticket", "ticket_ctrip", "AHeadUserInfo", "UBT_VID")
+                        if c.get("name") in watch_cookie_names
                     }
                     while time.time() < deadline:
                         try:
@@ -1053,31 +1072,52 @@ class DiffWorkbenchState:
                         except Exception:
                             break
                         try:
-                            # 1) Check all open pages in context for redirect away from passport/login host
                             urls = [pg.url for pg in ctx.pages if not pg.is_closed()]
                             if not urls:
                                 break
                             nav_ok = False
                             for u in urls:
-                                host = (urlparse(u).hostname or "").lower()
-                                path_l = (urlparse(u).path or "").lower()
-                                if host and "ctrip.com" in host and not AUTH_WALL_HOST_RE.search(host) and "/login" not in path_l:
-                                    nav_ok = True
-                                    break
-                            # 2) Also check Ctrip auth cookies directly
+                                up = urlparse(u)
+                                host = (up.hostname or "").lower()
+                                path_l = (up.path or "").lower()
+                                if self.site_id == "ctrip":
+                                    if host and "ctrip.com" in host and not AUTH_WALL_HOST_RE.search(host) and "/login" not in path_l:
+                                        nav_ok = True
+                                        break
+                                elif self.site_id == "bilibili":
+                                    if host in ("www.bilibili.com", "space.bilibili.com", "account.bilibili.com") and "/login" not in path_l:
+                                        nav_ok = True
+                                        break
+                                elif self.site_id == "feishu":
+                                    if (host.endswith(".feishu.cn") or host.endswith(".larksuite.com")) and not AUTH_WALL_HOST_RE.search(host) and "/accounts/" not in path_l and "/login" not in path_l:
+                                        if any(seg in path_l for seg in ("/next/", "/drive", "/calendar", "/mail", "/wiki", "/base")):
+                                            detected_tenant_origin = f"{up.scheme or 'https'}://{host}"
+                                            nav_ok = True
+                                            break
+                                else:
+                                    if host and not AUTH_WALL_HOST_RE.search(host) and "/login" not in path_l:
+                                        nav_ok = True
+                                        break
                             cur_cookies = {
                                 c["name"]: c.get("value", "")
                                 for c in ctx.cookies()
-                                if c.get("name") in ("cticket", "ticket_ctrip", "AHeadUserInfo")
+                                if c.get("name") in watch_cookie_names
                             }
-                            cookie_ok = bool(
-                                (cur_cookies.get("cticket") and cur_cookies.get("cticket") != init_cookies.get("cticket"))
-                                or (cur_cookies.get("ticket_ctrip") and cur_cookies.get("ticket_ctrip") != init_cookies.get("ticket_ctrip"))
-                                or ("IsLogin=T" in cur_cookies.get("AHeadUserInfo", "") and cur_cookies.get("AHeadUserInfo") != init_cookies.get("AHeadUserInfo"))
-                            )
+                            if self.site_id == "ctrip":
+                                cookie_ok = bool(
+                                    (cur_cookies.get("cticket") and cur_cookies.get("cticket") != init_cookies.get("cticket"))
+                                    or (cur_cookies.get("ticket_ctrip") and cur_cookies.get("ticket_ctrip") != init_cookies.get("ticket_ctrip"))
+                                    or ("IsLogin=T" in cur_cookies.get("AHeadUserInfo", "") and cur_cookies.get("AHeadUserInfo") != init_cookies.get("AHeadUserInfo"))
+                                )
+                            elif self.site_id == "bilibili":
+                                cookie_ok = bool(cur_cookies.get("SESSDATA") and cur_cookies.get("DedeUserID"))
+                            elif self.site_id == "feishu":
+                                cookie_ok = False  # Wait until redirect reaches the user's authenticated Feishu tenant URL
+                            else:
+                                cookie_ok = any(cur_cookies.get(k) and cur_cookies.get(k) != init_cookies.get(k) for k in watch_cookie_names)
                             if nav_ok or cookie_ok:
                                 try:
-                                    page.wait_for_timeout(1200)
+                                    page.wait_for_timeout(1800)
                                 except Exception:
                                     pass
                                 self.storage_state.parent.mkdir(parents=True, exist_ok=True)
@@ -1091,10 +1131,19 @@ class DiffWorkbenchState:
                     except Exception:
                         pass
                 if logged_in:
+                    # For Feishu, rewrite seed URLs from generic www.feishu.cn to the user's real authenticated tenant origin!
+                    if self.site_id == "feishu" and detected_tenant_origin:
+                        with self.lock:
+                            self.real_origin = detected_tenant_origin
+                            for it in self.items.values():
+                                ru = str(it.get("real_url") or "")
+                                if ru.startswith("https://www.feishu.cn"):
+                                    it["real_url"] = ru.replace("https://www.feishu.cn", detected_tenant_origin, 1)
+                        self._log(f"已自动识别飞书真实租户域名：{detected_tenant_origin}")
                     self.auth_status = {
                         "authenticated": True,
                         "checked_at": _now_iso(),
-                        "note": "✅ 真站账号登录成功并已持久化 storage_state，可随时启动无限深度对比！",
+                        "note": f"✅ 真站账号登录成功并已持久化 storage_state（{self.real_origin}），可随时启动深度对比！",
                     }
                     self._log("真站登录成功，已保存最新登录态！")
                 else:
@@ -1437,7 +1486,19 @@ class DiffWorkbenchState:
         # 1. Capture REAL authenticated site
         try:
             page_real.goto(real_url, wait_until="domcontentloaded", timeout=22000)
-            page_real.wait_for_timeout(2400)
+            if self.site_id == "feishu":
+                # Heavy enterprise SPA (/next/messenger, /next/workplace, etc.) needs extra hydration wait
+                for _ in range(10):
+                    page_real.wait_for_timeout(800)
+                    try:
+                        tlen = page_real.evaluate("() => (document.body ? document.body.innerText.trim().length : 0)")
+                        if int(tlen or 0) >= 140:
+                            break
+                    except Exception:
+                        break
+                page_real.wait_for_timeout(800)
+            else:
+                page_real.wait_for_timeout(2400)
             final_real = page_real.url
             real_host = urlparse(final_real).hostname or ""
             real_path_l = (urlparse(final_real).path or "").lower()
