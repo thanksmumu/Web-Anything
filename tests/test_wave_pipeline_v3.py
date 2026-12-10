@@ -969,6 +969,74 @@ def reset():
     assert ga["broken_internal_links"] == []
 
 
+def test_live_diff_workbench_url_mapping_parity_and_api(tmp_path: Path) -> None:
+    import live_diff_workbench as ldw
+
+    # 1) URL mapping: known channels vs newly discovered missing routes
+    lp, reason = ldw.map_real_url_to_local_path("https://hotels.ctrip.com/hotels/list?city=2", "https://www.ctrip.com")
+    assert lp == "/hotels/results?destination=%E4%B8%8A%E6%B5%B7"
+    assert reason == "mapped_list"
+
+    lp2, reason2 = ldw.map_real_url_to_local_path("https://hotels.ctrip.com/brand/hilton", "https://www.ctrip.com")
+    assert lp2 is None
+    assert reason2 == "missing_route"
+
+    lp3, _ = ldw.map_real_url_to_local_path("https://my.ctrip.com/Home/Passenger/PassengerList.aspx", "https://www.ctrip.com")
+    assert lp3 == "/my/passengers"
+
+    # 2) Widget parity + concrete missing tab/filter/heading detection
+    real_t = {
+        "counts": {"headings": 4, "tabs": 4, "buttons": 10, "inputs": 4, "filters": 6, "forms": 2},
+        "tabs": ["酒店", "民宿", "钟点房", "特价精选"],
+        "filters": ["免费取消", "双早", "泳池", "健身房"],
+        "headings": ["上海酒店推荐", "口碑榜"],
+        "scroll_height": 4000,
+    }
+    local_t = {
+        "counts": {"headings": 2, "tabs": 2, "buttons": 5, "inputs": 2, "filters": 2, "forms": 1},
+        "body_text": "上海酒店推荐 酒店 民宿 免费取消 双早",
+        "scroll_height": 2000,
+    }
+    wp_res = ldw._compute_widget_parity(real_t, local_t)
+    assert 0.45 <= wp_res["overall_score"] <= 0.55
+    assert wp_res["height_ratio"] == 0.5
+    assert "钟点房" in wp_res["missing_tabs"]
+    assert "泳池" in wp_res["missing_filters"]
+    assert "口碑榜" in wp_res["missing_headings"]
+
+    # 3) Item classification
+    assert ldw._classify_item({"auth_blocked": True}) == "auth_required"
+    assert ldw._classify_item({"local_path": None}) == "missing_route"
+    assert ldw._classify_item({"local_path": "/", "viewport_ssim": 0.85, "widget_parity": {"overall_score": 0.8}}) == "aligned"
+    assert ldw._classify_item({"local_path": "/x", "viewport_ssim": 0.30, "widget_parity": {"overall_score": 0.5}}) == "major_gap"
+    assert ldw._classify_item({"local_path": "/y", "viewport_ssim": 0.60, "widget_parity": {"overall_score": 0.7}}) == "needs_polish"
+
+    # 4) Flask API state & gap report
+    st = ldw.DiffWorkbenchState(
+        site_id="ctrip",
+        local_url="http://127.0.0.1:5189",
+        real_origin="https://www.ctrip.com",
+        storage_state=tmp_path / "storage.json",
+        evidence_dir=None,
+        work_dir=tmp_path / "wb",
+    )
+    client = ldw.create_app(st).test_client()
+    r_idx = client.get("/")
+    assert r_idx.status_code == 200
+    assert "左右真假对比" in r_idx.get_data(as_text=True)
+
+    r_st = client.get("/api/state")
+    assert r_st.status_code == 200
+    payload = r_st.get_json()
+    assert len(payload["items"]) == len(ldw.CTRIP_SEED_PAIRS)
+    assert payload["summary"]["total_items"] == len(ldw.CTRIP_SEED_PAIRS)
+
+    r_gap = client.get("/api/gap-report")
+    assert r_gap.status_code == 200
+    assert r_gap.get_json()["site_id"] == "ctrip"
+
+
+
 
 
 
