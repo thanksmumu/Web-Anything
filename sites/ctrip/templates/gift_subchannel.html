@@ -1,0 +1,94 @@
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'gifts' %}
+{% set active_subnav = 'xcb' if sub_mode == 'xcb' else 'wechat' %}
+{% block extra_head %}
+<style>
+  .gs-hero {
+    background: {% if sub_mode == 'xcb' %}linear-gradient(125deg, #ff7b1c 0%, #ff9d3b 55%, #ffc15e 100%){% else %}linear-gradient(125deg, #2185ef 0%, #4ba3f8 55%, #79beff 100%){% endif %};
+    color: #fff;
+    padding: 46px 36px;
+  }
+  .gs-wrap { max-width: 1120px; margin: 0 auto; padding: 28px 24px 44px; }
+  .gs-fudai-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 34px; }
+  .gs-fudai-card {
+    background: #fff; border: 1px solid #f4ddc0; border-radius: 12px; padding: 20px 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    box-shadow: 0 4px 16px rgba(217,119,6,.08);
+  }
+  .gs-fudai-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(217,119,6,.16); }
+  .gs-sec-h2 { font-size: 20px; font-weight: 700; color: #0f294d; margin: 0 0 16px; }
+  .gs-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
+  .gs-step { background: #f8fafd; border: 1px solid #e6ebf2; border-radius: 8px; padding: 16px; }
+  .gs-faq { border: 1px solid #e6ebf2; border-radius: 8px; padding: 18px 22px; background: #fff; margin-bottom: 24px; }
+  .gs-faq dt { font-weight: 600; color: #0f294d; margin-top: 12px; font-size: 14px; }
+  .gs-faq dd { margin: 4px 0 0; color: #5b6d82; font-size: 13px; line-height: 1.6; }
+  @media (max-width: 960px) { .gs-fudai-grid, .gs-steps { grid-template-columns: repeat(2, 1fr); } }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="gs-hero">
+  <div style="max-width:1120px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;">
+    <div>
+      <div style="font-size:14px;opacity:.92;margin-bottom:6px;">{% if sub_mode == 'xcb' %}携程礼品卡 · 特惠福袋专场{% else %}携程礼品卡 · 心意送礼{% endif %}</div>
+      <h1 style="margin:0 0 10px;font-size:34px;font-weight:800;">{% if sub_mode == 'xcb' %}储值福袋卡 · 买5000最高送120{% else %}心意送礼 · 送礼更有新意{% endif %}</h1>
+      <p style="margin:0;font-size:14px;opacity:.94;">{% if sub_mode == 'xcb' %}覆盖酒店、机票、旅游、火车票全品类消费抵扣，购卡即赠旅行金，支持开具正规增值税发票。{% else %}支持自定义祝福语与封面主题，电子卡微信一键转赠，实体鎏金礼盒顺丰直达。{% endif %}</p>
+    </div>
+    <a href="/gifts/virtual/{{ cards[0].id if cards else '471' }}" style="padding:11px 28px;background:#fff;color:{% if sub_mode == 'xcb' %}#ff6a00{% else %}#0086f6{% endif %};border-radius:24px;font-weight:700;font-size:15px;">立即选购 ›</a>
+  </div>
+</section>
+
+<div class="gs-wrap">
+  {% if sub_mode == 'xcb' %}
+  <h2 class="gs-sec-h2">特惠福袋套餐</h2>
+  <div class="gs-fudai-grid">
+    {% set presets = [('买5000', '送120', '任我行电子卡 · 3年有效'), ('买3000', '送80', '任我行电子卡 · 3年有效'), ('买2000', '送50', '任我行电子卡 · 3年有效'), ('买1000', '送30', '任我行电子卡 · 3年有效')] %}
+    {% for buy_t, bonus_t, desc in presets %}
+    {% set target_fc = fudai_cards[loop.index0] if loop.index0 < fudai_cards|length else (cards[0] if cards else {'id': '471'}) %}
+    <a href="/gifts/virtual/{{ target_fc.id }}" class="gs-fudai-card">
+      <div>
+        <div style="font-size:24px;font-weight:800;color:#222;">{{ buy_t }} <span style="color:#ff4d1a;">{{ bonus_t }}</span></div>
+        <div style="font-size:12px;color:#7a6a58;margin-top:6px;">{{ desc }}</div>
+      </div>
+      <div style="padding:8px 0;text-align:center;background:#ff6600;color:#fff;border-radius:6px;font-weight:600;font-size:13px;">立即抢购</div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <h2 class="gs-sec-h2">购买流程 procedure</h2>
+  <div class="gs-steps">
+    <div class="gs-step"><strong>1. 选择福袋档位</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">按出行预算选择 1000–5000 元福袋面额</p></div>
+    <div class="gs-step"><strong>2. 在线支付下单</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">支持微信、支付宝、银联及企业对公支付</p></div>
+    <div class="gs-step"><strong>3. 秒发卡密入账</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">本金与赠金自动绑定至携程礼品卡账户</p></div>
+    <div class="gs-step"><strong>4. 全品类消费抵扣</strong><p style="margin:6px 0 0;font-size:12px;color:#66758c;">用途广泛、安全便捷、支持开票保障</p></div>
+  </div>
+
+  <div class="gs-faq">
+    <h2 class="gs-sec-h2" style="margin-bottom:8px;">常见问题 question</h2>
+    <dl style="margin:0;">
+      <dt>Q：福袋礼品卡有效期多久？</dt>
+      <dd>A：任我行本金部分自购卡之日起 3 年有效，可多次消费抵扣直至余额用完。</dd>
+      <dt>Q：支持开具增值税发票吗？</dt>
+      <dd>A：支持，购卡完成后可在「我的订单 → 发票抬头」一键申请预付卡增值税电子普通发票。</dd>
+    </dl>
+  </div>
+  {% else %}
+  <h2 class="gs-sec-h2">精选心意卡面</h2>
+  <div class="gs-fudai-grid">
+    {% for card in cards[:8] %}
+    <a href="/gifts/virtual/{{ card.id }}" style="border:1px solid #e6ebf2;border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;">
+      <img src="{{ card.thumb_image }}" alt="{{ card.title }}" style="width:100%;height:142px;object-fit:cover;display:block;">
+      <div style="padding:12px;">
+        <div style="font-size:14px;font-weight:600;color:#222;margin-bottom:4px;">{{ card.title }}</div>
+        <div style="font-size:12px;color:#8c96a4;margin-bottom:8px;">{{ card.subtitle }}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:#ff5a00;font-size:16px;">¥{{ card.default_amount }}起</strong>
+          <span style="font-size:12px;color:#0086f6;">定制祝福 ›</span>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

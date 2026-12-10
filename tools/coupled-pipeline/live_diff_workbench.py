@@ -298,6 +298,13 @@ def map_real_url_to_local_path(real_url: str, real_origin: str) -> tuple[str | N
     if host == "lipin.ctrip.com":
         if "intentional" in low_path:
             return "/gifts/enterprise", "exact_enterprise"
+        if low_path.startswith("/xcb"):
+            return "/gifts/xcb", "exact_xcb"
+        if "wechat" in low_path:
+            return "/gifts/wechat", "exact_wechat"
+        if low_path.startswith("/physical/"):
+            cid = low_path.split("/physical/", 1)[1].strip("/") or "471"
+            return f"/gifts/physical/{cid}", "exact_physical"
         return "/gifts", "channel_home"
     if host == "ct.ctrip.com":
         return "/corporate", "channel_home"

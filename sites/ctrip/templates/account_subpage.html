@@ -5,43 +5,43 @@
 {% endif %}
 
 {% if active_section == 'coupons' %}
-<section class="ct-card">
-  <div class="ct-card-header" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-    <h1>我的优惠券（{{ coupons|length }}）</h1>
+<section style="background:#fff;padding:4px 0 24px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+    <h1 style="margin:0;font-size:20px;font-weight:600;color:#222;">我的优惠券</h1>
     <form method="post" action="/my/coupons/redeem" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <input type="text" name="code" placeholder="输入券码兑换（如 CTRIP50）" style="padding:7px 12px;border:1px solid #d0d7e2;border-radius:4px;font-size:13px;min-width:210px;">
+      <input type="text" name="code" placeholder="输入券码兑换（如 CTRIP50）" style="padding:6px 12px;border:1px solid #dce3ec;border-radius:3px;font-size:12px;min-width:200px;">
       <button type="submit" class="ct-btn ct-btn-primary ct-btn-sm">券码兑换</button>
     </form>
   </div>
-  <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;">
-    {% for tab_k, tab_lbl in [('unused', '未使用'), ('used', '已使用'), ('expired', '已过期'), ('all', '全部优惠券')] %}
-    <a href="/my/coupons?status={{ tab_k }}&scope={{ scope }}" class="ct-btn ct-btn-sm {% if status == tab_k %}ct-btn-primary{% endif %}">{{ tab_lbl }}</a>
+  <div style="display:flex;gap:24px;align-items:center;padding:10px 16px;background:#f7f9fc;border-radius:3px;margin-bottom:18px;font-size:13px;flex-wrap:wrap;">
+    {% for tab_k, tab_lbl in [('unused', '未使用 (' ~ coupons|length ~ ')'), ('used', '已使用'), ('expired', '已过期'), ('all', '全部优惠券')] %}
+    <a href="/my/coupons?status={{ tab_k }}&scope={{ scope }}" style="color:{% if status == tab_k %}#0086f6;font-weight:600{% else %}#555{% endif %};">{{ tab_lbl }}</a>
     {% endfor %}
-    <span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-      {% for sc_k, sc_lbl in [('all', '全部适用范围'), ('酒店', '酒店'), ('机票', '机票'), ('度假', '度假/门票')] %}
-      <a href="/my/coupons?status={{ status }}&scope={{ sc_k }}" class="ct-btn ct-btn-sm {% if scope == sc_k %}ct-btn-primary{% endif %}">{{ sc_lbl }}</a>
+    <span style="margin-left:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+      {% for sc_k, sc_lbl in [('all', '适用范围'), ('酒店', '酒店'), ('机票', '机票'), ('度假', '门票/度假')] %}
+      <a href="/my/coupons?status={{ status }}&scope={{ sc_k }}" style="color:{% if scope == sc_k %}#0086f6;font-weight:600{% else %}#666{% endif %};">{{ sc_lbl }}</a>
       {% endfor %}
     </span>
   </div>
   {% if coupons %}
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
     {% for c in coupons %}
-    <article style="border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;display:flex;background:#fff;">
-      <div style="width:104px;background:{% if c.status == 'unused' %}linear-gradient(135deg,#ff6a00,#ff9533){% else %}#94a3b8{% endif %};color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px 8px;flex-shrink:0;">
-        <div style="font-size:24px;font-weight:800;">¥{{ c.amount }}</div>
-        <div style="font-size:11px;opacity:0.92;">满¥{{ c.min_spend }}可用</div>
+    <article style="border:1px solid #f0e6e6;border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.03);">
+      <div style="background:{% if c.status == 'unused' %}linear-gradient(180deg,#f99393 0%,#f58383 100%){% else %}#b0bac9{% endif %};color:#fff;padding:24px 12px 20px;position:relative;border-bottom:3px dotted #fff;">
+        <div style="font-size:36px;font-weight:700;line-height:1.1;"><small style="font-size:18px;font-weight:500;">¥</small>{{ c.amount }}</div>
+        <div style="font-size:12px;opacity:.95;margin-top:6px;">满¥{{ c.min_spend }}立减券</div>
       </div>
-      <div style="padding:12px 14px;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px;">
+      <div style="padding:16px 14px 18px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:8px;">
         <div>
-          <div style="font-weight:700;color:#0f294d;font-size:14px;">{{ c.title }}</div>
-          <div style="font-size:12px;color:#64748b;margin-top:3px;">适用：{{ c.scope }} · 有效期至 {{ c.expires_at }}</div>
+          <div style="font-size:13px;color:#333;font-weight:600;margin-bottom:4px;">— {{ c.scope }} —</div>
+          <div style="font-size:12px;color:#666;line-height:1.45;">{{ c.title }}</div>
+          <div style="font-size:11px;color:#99a3b1;margin-top:8px;">有效期：2026-11-01 - {{ c.expires_at }}</div>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:11px;color:#0086f6;background:#eff6ff;padding:2px 8px;border-radius:99px;">{{ '待使用' if c.status == 'unused' else ('已使用' if c.status == 'used' else '已过期') }}</span>
-          {% if c.status == 'unused' %}
-          <a href="{{ '/hotels' if c.scope == '酒店' else ('/flights' if c.scope == '机票' else '/vacations') }}" class="ct-btn ct-btn-primary ct-btn-sm">去使用</a>
-          {% endif %}
-        </div>
+        {% if c.status == 'unused' %}
+        <a href="{{ '/hotels' if c.scope == '酒店' else ('/flights' if c.scope == '机票' else '/vacations') }}" style="display:inline-block;margin-top:6px;padding:4px 16px;border:1px solid #f58383;color:#e85d5d;border-radius:14px;font-size:12px;">去使用</a>
+        {% else %}
+        <span style="font-size:11px;color:#99a3b1;">{{ '已使用' if c.status == 'used' else '已过期' }}</span>
+        {% endif %}
       </div>
     </article>
     {% endfor %}
@@ -52,7 +52,7 @@
 </section>
 
 {% elif active_section == 'points' %}
-<section class="ct-card" style="padding:20px 24px;">
+<section style="background:#fff;padding:4px 0 20px;">
   <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2b8be6;padding-bottom:8px;margin-bottom:14px;">
     <h1 style="margin:0;font-size:15px;font-weight:600;color:#2b8be6;">积分概况</h1>
     <a href="/help" style="font-size:12px;color:#2b8be6;">积分说明</a>
@@ -61,7 +61,6 @@
     <div style="padding:18px 22px;border-right:1px dashed #dde4ee;">
       <div style="font-size:13px;color:#555;margin-bottom:6px;">当前总积分</div>
       <div style="font-size:32px;font-weight:600;color:#2ea42a;line-height:1.15;">{{ points_total }}</div>
-      <div style="font-size:12px;color:#8c96a4;margin-top:6px;">约可抵扣 ¥{{ '%.2f'|format(points_total / 100.0) }} · 黄金贵宾 1.5倍加速</div>
     </div>
     <div style="padding:18px 22px;display:flex;align-items:center;justify-content:center;">
       <a href="/gifts" style="display:inline-block;background:linear-gradient(180deg,#ffbd1b 0%,#ffa200 100%);border:1px solid #e69100;color:#fff;font-size:15px;font-weight:600;padding:10px 34px;border-radius:4px;">积分兑换好礼</a>
@@ -75,6 +74,7 @@
       <a href="/my/points?kind=earn" style="color:{% if kind == 'earn' %}#2b8be6;font-weight:600{% else %}#666{% endif %};">积分获得</a>
       <a href="/my/points?kind=spend" style="color:{% if kind == 'spend' %}#2b8be6;font-weight:600{% else %}#666{% endif %};">积分抵扣</a>
       <a href="/my/points/export" style="color:#2b8be6;">⬇ 下载全部</a>
+      <button type="button" onclick="window.print()" style="border:none;background:transparent;color:#2b8be6;cursor:pointer;font-size:12px;padding:0;">🖨 打印</button>
     </div>
   </div>
   <div style="overflow-x:auto;">
@@ -100,6 +100,9 @@
         {% endfor %}
       </tbody>
     </table>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:12px;padding:12px 8px 4px;font-size:12px;color:#666;">
+    <span>当前第1页</span><span style="color:#bbb;">首页</span><span style="color:#bbb;">上一页</span><a href="/my/points" style="color:#2b8be6;">下一页</a>
   </div>
 </section>
 

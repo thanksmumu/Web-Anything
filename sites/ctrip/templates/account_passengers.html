@@ -1,16 +1,19 @@
 {% extends "account_layout.html" %}
 {% block content %}
-<section class="ct-card">
-  <div class="ct-card-header">
-    <h1>常用旅客信息</h1>
-    <button type="button" id="passenger-add-toggle" class="ct-btn ct-btn-primary ct-btn-sm">+ 新增常用旅客</button>
+<section style="background:#fff;border:1px solid #e4eaf2;border-radius:2px;">
+  <!-- Top compact search & add toolbar matching my.ctrip.com/Home/Passenger/PassengerList.aspx -->
+  <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fafbfd;border-bottom:1px solid #e6ebf2;flex-wrap:wrap;">
+    <label for="pax-search-q" style="font-size:12px;color:#555;">旅客姓名</label>
+    <input type="text" id="pax-search-q" placeholder="中文名/英文名" style="height:28px;border:1px solid #cfd8e3;border-radius:2px;padding:0 10px;font-size:12px;width:180px;">
+    <button type="button" id="pax-search-btn" style="height:28px;padding:0 14px;border:1px solid #cfd8e3;border-radius:2px;background:#fff;color:#333;font-size:12px;cursor:pointer;">查询</button>
+    <button type="button" id="passenger-add-toggle" style="height:28px;padding:0 14px;border:1px solid #cfd8e3;border-radius:2px;background:#fff;color:#0086f6;font-size:12px;font-weight:600;cursor:pointer;">新增</button>
   </div>
 
-  {% if notice_msg %}<div class="ct-alert-success" style="margin-bottom:14px;">{{ notice_msg }}</div>{% endif %}
-  {% if error_msg %}<div class="ct-alert-error" style="margin-bottom:14px;">{{ error_msg }}</div>{% endif %}
+  {% if notice_msg %}<div class="ct-alert-success" style="margin:12px 16px;">{{ notice_msg }}</div>{% endif %}
+  {% if error_msg %}<div class="ct-alert-error" style="margin:12px 16px;">{{ error_msg }}</div>{% endif %}
 
-  <form id="passenger-add-form" method="post" action="/my/passengers" style="background:#f8fafd;border:1px solid #e2eaf4;border-radius:8px;padding:16px;margin-bottom:18px;" {% if not error_msg %}hidden{% endif %}>
-    <h3 style="margin:0 0 12px;font-size:15px;color:#0f294d;">添加常用旅客</h3>
+  <form id="passenger-add-form" method="post" action="/my/passengers" style="background:#f8fafd;border:1px solid #e2eaf4;border-radius:4px;padding:16px;margin:14px 16px;" {% if not error_msg %}hidden{% endif %}>
+    <h3 style="margin:0 0 12px;font-size:14px;color:#0f294d;">添加常用旅客</h3>
     <div class="ct-grid-2" style="margin-bottom:12px;">
       <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:#5c6b7e;">姓名 *
         <input type="text" name="name" id="new-passenger-name" class="ct-input" required placeholder="请填写与证件一致的姓名">
@@ -30,45 +33,51 @@
       </label>
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
-      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;">
         <input type="checkbox" name="is_default" value="1"> 设为默认常用旅客
       </label>
       <div style="display:flex;gap:8px;">
-        <button type="submit" id="new-passenger-submit" class="ct-btn ct-btn-primary">保存旅客</button>
-        <button type="button" id="passenger-add-cancel" class="ct-btn">取消</button>
+        <button type="submit" id="new-passenger-submit" class="ct-btn ct-btn-primary ct-btn-sm">保存旅客</button>
+        <button type="button" id="passenger-add-cancel" class="ct-btn ct-btn-sm">取消</button>
       </div>
     </div>
   </form>
 
   {% if passengers %}
-  <table class="ct-table">
+  <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center;" id="pax-table">
     <thead>
-      <tr>
-        <th>姓名</th>
-        <th>证件类型</th>
-        <th>证件号码</th>
-        <th>手机号</th>
-        <th style="width:150px;">操作</th>
+      <tr style="background:#f4f6f9;color:#666;border-bottom:1px solid #e6ebf2;">
+        <th style="padding:10px 8px;width:54px;"><label><input type="checkbox" id="pax-check-all"> 全选</label></th>
+        <th style="padding:10px 8px;font-weight:500;">姓名</th>
+        <th style="padding:10px 8px;font-weight:500;">手机/电话</th>
+        <th style="padding:10px 8px;font-weight:500;">证件类型</th>
+        <th style="padding:10px 8px;font-weight:500;">证件号码</th>
+        <th style="padding:10px 8px;font-weight:500;">国籍(国家/地区)</th>
+        <th style="padding:10px 8px;font-weight:500;">性别</th>
+        <th style="padding:10px 8px;font-weight:500;">常旅客卡</th>
+        <th style="padding:10px 8px;font-weight:500;width:128px;">操作</th>
       </tr>
     </thead>
     <tbody>
       {% for p in passengers %}
-      <tr>
-        <td><strong>{{ p.name }}</strong>{% if p.is_default %} <span class="ct-kind-tag">默认</span>{% endif %}</td>
-        <td>{{ p.id_type }}</td>
-        <td>{{ p.masked_id }}</td>
-        <td>{{ p.masked_phone }}</td>
-        <td>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="ct-btn ct-btn-sm passenger-edit-btn" data-pid="{{ p.id }}">编辑</button>
-            <form method="post" action="/my/passengers/{{ p.id }}/delete" style="margin:0;">
-              <button type="submit" class="ct-btn ct-btn-danger ct-btn-sm">删除</button>
-            </form>
-          </div>
+      <tr class="pax-row" data-name="{{ p.name }}" style="border-bottom:1px dashed #e6ebf2;">
+        <td style="padding:11px 8px;"><input type="checkbox" class="pax-cb"></td>
+        <td style="padding:11px 8px;color:#222;"><strong>{{ p.name }}</strong>{% if p.is_default %} <span class="ct-kind-tag">默认</span>{% endif %}</td>
+        <td style="padding:11px 8px;color:#555;">{{ p.masked_phone }}</td>
+        <td style="padding:11px 8px;color:#555;">{{ p.id_type }}</td>
+        <td style="padding:11px 8px;color:#555;">{{ p.masked_id }}</td>
+        <td style="padding:11px 8px;color:#555;">中国大陆</td>
+        <td style="padding:11px 8px;color:#555;">{{ '女' if loop.index is odd else '男' }}</td>
+        <td style="padding:11px 8px;color:#555;">{{ '有' if p.is_default else '无' }}</td>
+        <td style="padding:11px 8px;">
+          <button type="button" class="passenger-edit-btn" data-pid="{{ p.id }}" style="border:none;background:none;color:#0086f6;cursor:pointer;font-size:12px;padding:0 4px;">编辑</button>
+          <form method="post" action="/my/passengers/{{ p.id }}/delete" style="display:inline;margin:0;">
+            <button type="submit" style="border:none;background:none;color:#0086f6;cursor:pointer;font-size:12px;padding:0 4px;">删除</button>
+          </form>
         </td>
       </tr>
       <tr id="passenger-edit-row-{{ p.id }}" hidden>
-        <td colspan="5" style="background:#f8fafd;">
+        <td colspan="9" style="background:#f8fafd;padding:12px;text-align:left;">
           <form method="post" action="/my/passengers/{{ p.id }}/edit" class="ct-filter-row">
             <input type="text" name="name" class="ct-input" value="{{ p.name }}" required style="width:120px;">
             <select name="id_type" class="ct-select">
@@ -85,8 +94,30 @@
       {% endfor %}
     </tbody>
   </table>
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#fafbfd;font-size:12px;color:#666;">
+    <span>共 {{ passengers|length }} 位常用旅客</span>
+    <span>◂ 1/1页 ▸</span>
+  </div>
   {% else %}
-    <p style="text-align:center;padding:30px 0;color:#718096;">暂无常用旅客，点击右上角添加后可在预订机票、火车票和酒店时一键填入。</p>
+    <p style="text-align:center;padding:30px 0;color:#718096;">暂无常用旅客，点击上方「新增」添加后可在预订机票、火车票和酒店时一键填入。</p>
   {% endif %}
 </section>
+<script>
+(function(){
+  const q = document.getElementById('pax-search-q');
+  const btn = document.getElementById('pax-search-btn');
+  const allCb = document.getElementById('pax-check-all');
+  function doFilter() {
+    const term = (q && q.value || '').trim().toLowerCase();
+    document.querySelectorAll('#pax-table .pax-row').forEach(r => {
+      r.style.display = (!term || (r.dataset.name || '').toLowerCase().includes(term)) ? '' : 'none';
+    });
+  }
+  if (btn) btn.addEventListener('click', doFilter);
+  if (q) q.addEventListener('keydown', e => { if (e.key === 'Enter') doFilter(); });
+  if (allCb) allCb.addEventListener('change', () => {
+    document.querySelectorAll('.pax-cb').forEach(c => { c.checked = allCb.checked; });
+  });
+})();
+</script>
 {% endblock %}

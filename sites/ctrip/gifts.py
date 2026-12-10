@@ -110,6 +110,42 @@ def install(app, connect=None):
             cards = [c for c in cards if c['category'] == cat]
         return jsonify({'cards': cards, 'count': len(cards)})
 
+    @app.get('/gifts/xcb')
+    def gift_xcb():
+        from account import get_session_state
+        conn = db_connect()
+        try:
+            _ensure_tables(conn)
+            all_cards = [_hydrate_card(r) for r in conn.execute('SELECT * FROM gift_cards ORDER BY sales_rank ASC, id ASC').fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            'gift_subchannel.html',
+            sub_mode='xcb',
+            page_title='携程礼品卡福袋 - 储值赠礼金',
+            session_state=get_session_state(db_connect),
+            cards=all_cards,
+            fudai_cards=[c for c in all_cards if c['category'] == '福袋卡'],
+        )
+
+    @app.get('/gifts/wechat')
+    def gift_wechat():
+        from account import get_session_state
+        conn = db_connect()
+        try:
+            _ensure_tables(conn)
+            all_cards = [_hydrate_card(r) for r in conn.execute('SELECT * FROM gift_cards ORDER BY sales_rank ASC, id ASC').fetchall()]
+        finally:
+            conn.close()
+        return render_template(
+            'gift_subchannel.html',
+            sub_mode='wechat',
+            page_title='携程礼品卡 - 心意送礼',
+            session_state=get_session_state(db_connect),
+            cards=all_cards,
+            fudai_cards=[c for c in all_cards if c['category'] == '福袋卡'],
+        )
+
     @app.get('/gifts/virtual/<card_id>')
     @app.get('/gifts/physical/<card_id>')
     def gift_detail(card_id: str):
@@ -120,6 +156,8 @@ def install(app, connect=None):
         try:
             _ensure_tables(conn)
             row = conn.execute('SELECT * FROM gift_cards WHERE id = ?', (card_id,)).fetchone()
+            if not row and request.path.startswith('/gifts/physical/'):
+                row = conn.execute("SELECT * FROM gift_cards WHERE category = '实体经典' ORDER BY sales_rank ASC LIMIT 1").fetchone()
             if not row:
                 abort(404)
             card = _hydrate_card(row)

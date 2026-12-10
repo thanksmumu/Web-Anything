@@ -9,15 +9,35 @@
   <link rel="stylesheet" href="/assets/mirror.css">
   <link rel="stylesheet" href="/assets/account.css">
   <style>
+    body.ct-account-body { background: #fff !important; }
+    .ct-acc-header { background: #fff !important; border-bottom: 1px solid #edf1f6 !important; box-shadow: none !important; }
+    .ct-acc-header-inner { max-width: 1180px !important; margin: 0 auto !important; padding: 0 !important; height: 64px !important; }
     .ct-acc-header-inner, .ct-acc-brand, .ct-acc-nav-right ul { flex-wrap: wrap; gap: 10px; }
     .ct-acc-home-link, .ct-acc-nav-right a, .ct-acc-nav-right button { white-space: nowrap; }
+    .ct-acc-shell { max-width: 1180px !important; margin: 14px auto 32px !important; padding: 0 !important; gap: 18px !important; align-items: flex-start !important; }
+    .ct-acc-sidebar { width: 150px !important; flex: 0 0 150px !important; background: #fff !important; border: 1px solid #d5e5f7 !important; border-radius: 2px !important; padding: 4px 0 !important; box-shadow: none !important; }
+    .ct-acc-sidebar-title { display: none !important; }
+    .ct-acc-menu a { padding: 9px 14px !important; font-size: 13px !important; color: #333 !important; border-left: 3px solid transparent !important; border-radius: 0 !important; }
+    .ct-acc-menu a:hover { color: #0086f6 !important; background: #f6faff !important; }
+    .ct-acc-menu a.active { color: #0086f6 !important; background: #f0f7ff !important; border-left-color: #0086f6 !important; font-weight: 600 !important; }
+    .ct-acc-main { flex: 1 !important; min-width: 0 !important; }
+    .ct-acc-main > .ct-card { box-shadow: none !important; border: 1px solid #e4eaf2 !important; border-radius: 2px !important; }
     .tl_nfes_home_header_account_oS-UF button { border: none !important; background: transparent !important; outline: none; cursor: pointer; font-size: 13px; color: #333; padding: 0; }
     .tl_nfes_home_header_account_oS-UF .tl_nfes_home_header_login_IUsnp { background: #f2f8fe !important; padding: 4px 10px !important; border-radius: 16px; }
+    .ct-acc-footer { background: #f8fafd !important; border-top: 1px solid #eef2f7 !important; padding: 28px 0 32px !important; margin-top: 36px !important; text-align: left !important; }
+    .ct-acc-foot-grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 28px; }
+    .ct-acc-foot-col { border-right: 1px solid #e5ebf3; padding-right: 20px; }
+    .ct-acc-foot-col h4 { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #333; }
+    .ct-acc-foot-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 12px; font-size: 12px; }
+    .ct-acc-foot-links a { color: #666; }
+    .ct-acc-foot-links a:hover { color: #0086f6; }
     @media (max-width: 780px) {
       .ct-acc-header-inner { height: auto !important; padding: 10px 12px !important; }
       .tl_space_vertical_line_Ng4Lz { display: none !important; }
       .ct-acc-shell { flex-direction: column !important; padding: 12px !important; }
-      .ct-acc-sidebar { width: 100% !important; }
+      .ct-acc-sidebar { width: 100% !important; flex: none !important; }
+      .ct-acc-foot-grid { grid-template-columns: repeat(2, 1fr); padding: 0 14px; }
+      .ct-acc-foot-col { border-right: none; }
     }
   </style>
 </head>
@@ -176,17 +196,46 @@
   </div>
 
   <footer class="ct-acc-footer">
-    <div class="ct-acc-footer-links">
-      <a href="/">携程首页</a>
-      <a href="/hotels">酒店预订</a>
-      <a href="/flights">机票查询</a>
-      <a href="/trains">火车票</a>
-      <a href="/vacations">旅游度假</a>
-      <a href="/customer-service">客服中心</a>
-      <a href="/help">帮助中心</a>
-      <a href="/about">关于携程</a>
+    <div class="ct-acc-foot-grid">
+      <div class="ct-acc-foot-col">
+        <h4>旅游资讯</h4>
+        <div class="ct-acc-foot-links">
+          <a href="/hotels/jiudian">宾馆索引</a><a href="/guides/shanghai">攻略索引</a>
+          <a href="/flights">机票索引</a><a href="/help">网站导航</a>
+          <a href="/vacations">旅游索引</a><a href="/vacations/results?category=cruise">邮轮索引</a>
+          <a href="/corporate">企业差旅索引</a><a href="/trains">火车票索引</a>
+        </div>
+      </div>
+      <div class="ct-acc-foot-col">
+        <h4>加盟合作</h4>
+        <div class="ct-acc-foot-links">
+          <a href="/corporate">分销联盟</a><a href="/about">友情链接</a>
+          <a href="/gifts/enterprise">企业礼品卡采购</a><a href="/vacations/results?category=insurance">保险代理</a>
+          <a href="/corporate">代理合作</a><a href="/hotels/jiudian">酒店加盟</a>
+        </div>
+      </div>
+      <div class="ct-acc-foot-col">
+        <h4>关于携程</h4>
+        <div class="ct-acc-foot-links">
+          <a href="/about">关于携程</a><a href="/customer-service">联系我们</a>
+          <a href="/help">用户协议</a><a href="/help">隐私政策</a>
+          <a href="/you/travels">携程内容中心</a><a href="/help">安全中心</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:18px;font-size:12px;color:#666;line-height:1.8;">
+        <div>
+          <div>境内：95010 或 400-830-6666</div>
+          <div>中国香港：+852-3008-3295</div>
+          <div>中国澳门：+86-21 3406-4888</div>
+          <div>中国台湾：+86-21 3406-4888</div>
+        </div>
+        <div style="text-align:center;">
+          <img src="/assets/official/ea4a36b97e3cc0de3d057abb.jpg" alt="携程App" style="width:92px;height:92px;border:1px solid #e6ebf2;padding:3px;background:#fff;display:block;margin-bottom:4px;">
+          <span>扫码下载携程App</span>
+        </div>
+      </div>
     </div>
-    <div>Copyright© 1999-2026, ctrip.com. All rights reserved. | ICP证：沪B2-20050130 | 客服热线：95010 / 400-830-6666</div>
+    <div style="max-width:1180px;margin:20px auto 0;text-align:center;font-size:12px;color:#999;">Copyright© 1999-2026, ctrip.com. All rights reserved. | ICP证：沪B2-20050130 | 客服热线：95010 / 400-830-6666</div>
   </footer>
 
   <script src="/assets/mirror.js"></script>

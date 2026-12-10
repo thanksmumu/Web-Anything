@@ -1,6 +1,7 @@
 {% extends "ctrip_pc_shell.html" %}
 {% set active_nav = 'flights' if mode == 'flight_status' else ('hotels' if mode == 'hotels_dir' else ('vacations' if mode == 'grouptravel' else ('gifts' if mode == 'gifts_enterprise' else 'guides'))) %}
 {% set active_subnav = 'actualtime' if mode == 'flight_status' else ('jiudian' if mode == 'hotels_dir' else ('grouptravel' if mode == 'grouptravel' else ('enterprise' if mode == 'gifts_enterprise' else ('members' if mode == 'members' else ('dianping' if mode == 'dianping' else ''))))) %}
+{% set compact_sidebar = (mode == 'hotels_dir') %}
 {% block extra_head %}
 <style>
   .v-wrap { max-width: 1120px; margin: 0 auto; padding: 18px 24px 36px; }

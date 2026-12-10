@@ -31,7 +31,18 @@
     .lsn_son_nav_LbhRN { font-size: 13px; color: #666; padding: 4px 6px; border-radius: 6px; display: block; line-height: 18px; }
     .lsn_son_nav_LbhRN:hover, .lsn_son_nav_LbhRN.active { color: #0086f6; font-weight: 500; }
 
-    #hp_container { padding-left: 164px; min-height: 100vh; display: flex; flex-direction: column; min-width: 0; width: 100%; }
+    #hp_container { padding-left: 164px; min-height: 100vh; display: flex; flex-direction: column; min-width: 0; width: 100%; transition: padding-left .15s ease; }
+
+    /* Compact 56px icon-only rail (matches hotels.ctrip.com & hotels.ctrip.com/jiudian default state) */
+    body.ctrip-rail-compact #leftSideNavLayer { width: 56px; overflow-x: hidden; }
+    body.ctrip-rail-compact #hp_container { padding-left: 56px; }
+    body.ctrip-rail-compact .lsn_top_button_wrap_t3-TA { padding-left: 0; justify-content: center; }
+    body.ctrip-rail-compact .lsn_nav_content_wrap_ci7QT { padding: 4px 6px 20px; }
+    body.ctrip-rail-compact .lsn_top_nav_qdgwe { justify-content: center; padding: 8px 0; border-radius: 12px; }
+    body.ctrip-rail-compact .lsn_top_nav_font_4h1KU,
+    body.ctrip-rail-compact .lsn_son_nav_wrap_TJFu2 { display: none !important; }
+    body.ctrip-rail-compact .lsn_first_nav_active_v6VGn > .lsn_top_nav_qdgwe { background: transparent; color: #0086f6; }
+    body.ctrip-rail-compact .lsn_first_nav_active_v6VGn > .lsn_top_nav_qdgwe .lsn_top_nav_icon_ijnym { color: #0086f6; }
     #hp_top_layer { background: #fff; padding: 0 24px; border-bottom: 1px solid #f0f3f7; }
     .tl_header_nav_container_T0v0W { max-width: 1180px; margin: 0 auto; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .tl_logo_search_layout_jqiD8 { display: flex; align-items: center; gap: 22px; flex: 1; min-width: 0; }
@@ -85,12 +96,12 @@
   </style>
   {% block extra_head %}{% endblock %}
 </head>
-<body class="ctrip-pc-shell-body" data-active-nav="{{ active_nav or '' }}">
+<body class="ctrip-pc-shell-body {% if compact_sidebar %}ctrip-rail-compact{% endif %}" data-active-nav="{{ active_nav or '' }}">
   <aside id="leftSideNavLayer" role="navigation" aria-label="携程主导航">
     <div class="lsn_top_button_wrap_t3-TA">
-      <a href="/" class="lsn_button_icon_dvatN" title="携程首页">
+      <button type="button" class="lsn_button_icon_dvatN" style="border:none;background:transparent;" title="展开/收起导航" onclick="document.body.classList.toggle('ctrip-rail-compact')">
         <span class="pc_home-tabbtnIcon"></span>
-      </a>
+      </button>
     </div>
     <div class="lsn_nav_content_wrap_ci7QT">
       <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'hotels' %}lsn_first_nav_active_v6VGn{% endif %}">
@@ -179,8 +190,8 @@
         <div class="lsn_son_nav_wrap_TJFu2">
           <a href="/gifts" class="lsn_son_nav_LbhRN {% if active_subnav in ('gifts', 'gifts_home') %}active{% endif %}">礼品卡首页</a>
           <a href="/gifts/enterprise" class="lsn_son_nav_LbhRN {% if active_subnav == 'enterprise' %}active{% endif %}">企业采购</a>
-          <a href="/gifts?category=%E5%BF%83%E6%84%8F%E9%80%81%E7%A4%BC" class="lsn_son_nav_LbhRN">心意送礼</a>
-          <a href="/gifts?category=%E7%A6%8F%E8%A2%8B%E5%8D%A1" class="lsn_son_nav_LbhRN">礼品卡福袋</a>
+          <a href="/gifts/wechat" class="lsn_son_nav_LbhRN {% if active_subnav == 'wechat' %}active{% endif %}">心意送礼</a>
+          <a href="/gifts/xcb" class="lsn_son_nav_LbhRN {% if active_subnav == 'xcb' %}active{% endif %}">礼品卡福袋</a>
         </div>
         {% endif %}
       </div>
