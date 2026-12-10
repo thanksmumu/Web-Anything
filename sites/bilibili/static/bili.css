@@ -2287,7 +2287,7 @@ body.creator-page-body { background: #fafafa; }
   text-overflow: ellipsis;
 }
 
-.bangumi-main { position: relative; padding-top: 16px; }
+.bangumi-main { position: relative; padding-top: 16px; padding-right: 76px; }
 .bangumi-index-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2418,17 +2418,17 @@ body.creator-page-body { background: #fafafa; }
 .b-float-rail {
   position: fixed;
   right: 10px;
-  top: 52%;
+  top: 62%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   border: 1px solid #e3e5e7;
   border-radius: 8px;
   padding: 6px 4px;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 25;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  z-index: 40;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 .b-float-rail a {
   padding: 6px 8px;

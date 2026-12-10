@@ -12,15 +12,23 @@
     <div class="bili-topbar">
       <nav class="bili-nav-left" aria-label="主导航">
         {% if compact_header or space_header %}
+        {% if live_brand %}
+        <a class="bili-logo-inline" href="/live" style="display:inline-flex;align-items:center;gap:4px">{{ ic.bili_logo('#fb7299', 60, 27) }}<span style="color:#fb7299;font-size:16px;font-weight:700;letter-spacing:-0.5px">直播</span></a>
+        <a href="/" class="nav-home-compact"><span>首页</span></a>
+        {% elif mall_brand %}
+        <a class="bili-logo-inline" href="/mall" style="display:inline-flex;align-items:center;gap:4px">{{ ic.bili_logo('#fb7299', 60, 27) }}<span style="color:#fb7299;font-size:15px;font-weight:700">会员购</span></a>
+        <a href="/" class="nav-home-compact"><span>主站</span></a>
+        {% else %}
         <a class="bili-logo-inline" href="/">{{ ic.bili_logo('#00aeec', 60, 27) }}</a>
         <a href="/" class="nav-home-compact"><span>首页</span><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></a>
+        {% endif %}
         {% else %}
         <a href="/" class="nav-home-link">{{ ic.tv_mini() }}<span>首页</span></a>
         {% endif %}
         <a href="/anime">番剧</a>
-        <a href="/live">直播</a>
+        <a href="/live" {% if live_brand %}style="color:#fb7299;font-weight:600"{% endif %}>直播</a>
         <a href="/channel/游戏">游戏中心</a>
-        <a href="/mall">会员购</a>
+        <a href="/mall" {% if mall_brand %}style="color:#fb7299;font-weight:600"{% endif %}>会员购</a>
         <a href="/guochuang">漫画</a>
         <a href="/channel/体育运动">赛事</a>
         <a href="/desktop" class="nav-dl-link">{{ ic.download() }}<span>下载客户端</span></a>

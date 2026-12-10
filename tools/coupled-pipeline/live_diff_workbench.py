@@ -371,7 +371,7 @@ def map_real_url_to_local_path(
         if host == "t.bilibili.com":
             return "/dynamic", "exact_dynamic"
         if host == "space.bilibili.com":
-            return "/space/1001", "mapped_space"
+            return "/space/354672109", "mapped_space"
         if host == "member.bilibili.com":
             return "/creator", "exact_creator"
         if host == "message.bilibili.com":

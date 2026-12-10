@@ -1242,49 +1242,50 @@ def bangumi_portal():
         times = ["周一 11:00", "周二 18:00", "周三 19:00", "周四 11:00", "周五 18:00", "周六 10:00", "周日 11:00"]
         if is_gc:
             catalog_titles = [
-                ("牧神记", "残老村少年的奇幻冒险之旅", "更新至第18话", "9.8", "682.4万追番"),
-                ("凡人修仙传", "韩立星海飞驰新篇章开启", "更新至第132话", "9.7", "1120.5万追番"),
-                ("灵笼：落子无悔", "末日废土终极悬念揭晓", "全16话", "9.6", "948.2万追番"),
-                ("罗小黑战记", "温暖治愈的妖灵世界日常", "全40话", "9.9", "835.0万追番"),
-                ("沧元图", "东方玄幻高燃水墨打戏", "更新至第26话", "9.5", "540.8万追番"),
-                ("时光代理人", "穿梭照片背后的悬疑救赎", "全24话", "9.8", "780.1万追番"),
-                ("雾山五行", "国风水墨燃爆巅峰之作", "全7话", "9.9", "695.3万追番"),
-                ("中国奇谭", "八个根植于传统文化的奇幻故事", "全8话", "9.8", "610.4万追番"),
-                ("画江湖之不良人", "乱世江湖权谋与热血", "全12话", "9.6", "520.9万追番"),
-                ("镇魂街", "罗刹街守护灵热血重燃", "更新至第14话", "9.4", "492.0万追番"),
-                ("百妖谱", "桃夭行医治百妖的浮世绘", "全12话", "9.5", "418.6万追番"),
-                ("镖人", "大漠硬核武侠史诗动画", "全15话", "9.7", "386.2万追番"),
+                ("牧神记", "残老村少年的奇幻冒险之旅", "更新至第18话", "9.8", "682.4万追番", "/static/portals/guochuang_hero.jpg", "BV1Y11kzrEMd"),
+                ("凡人修仙传", "韩立星海飞驰新篇章开启", "更新至第132话", "9.7", "1120.5万追番", "/static/covers/BV1Y11kzrEMd.jpg", "BV1Y11kzrEMd"),
+                ("灵笼：落子无悔", "末日废土终极悬念揭晓", "全16话", "9.6", "948.2万追番", "/static/covers/BV1tBkezYELo.jpg", "BV1tBkezYELo"),
+                ("罗小黑战记", "温暖治愈的妖灵世界日常", "全40话", "9.9", "835.0万追番", "/static/covers/BV1KB1rztE4P.jpg", "BV1KB1rztE4P"),
+                ("沧元图", "东方玄幻高燃水墨打戏", "更新至第26话", "9.5", "540.8万追番", "/static/portals/anime_hero.jpg", "BV1u91kzKEBj"),
+                ("时光代理人", "穿梭照片背后的悬疑救赎", "全24话", "9.8", "780.1万追番", "/static/portals/anime_poster_alt.jpg", "BV15e1BzeEoj"),
+                ("雾山五行", "国风水墨燃爆巅峰之作", "全7话", "9.9", "695.3万追番", "/static/covers/BV12CyUzVEBP.jpg", "BV12CyUzVEBP"),
+                ("中国奇谭", "八个根植于传统文化的奇幻故事", "全8话", "9.8", "610.4万追番", "/static/covers/BV1zJ1ez4Egt.jpg", "BV1zJ1ez4Egt"),
+                ("画江湖之不良人", "乱世江湖权谋与热血", "全12话", "9.6", "520.9万追番", "/static/portals/movie_hero.jpg", "BV1u91kzKEBj"),
+                ("镇魂街", "罗刹街守护灵热血重燃", "更新至第14话", "9.4", "492.0万追番", "/static/covers/BV1xc1CzhE62.jpg", "BV1xc1CzhE62"),
+                ("百妖谱", "桃夭行医治百妖的浮世绘", "全12话", "9.5", "418.6万追番", "/static/covers/BV15e1BzeEoj.jpg", "BV15e1BzeEoj"),
+                ("镖人", "大漠硬核武侠史诗动画", "全15话", "9.7", "386.2万追番", "/static/covers/BV1971zzAEb8.jpg", "BV1971zzAEb8"),
             ]
             style_tags = ["原创", "小说改", "动态漫", "漫画改", "游戏改", "布袋戏"]
             hot_titles = ["凡人修仙传", "罗小黑战记", "牧神记", "灵笼"]
         else:
             catalog_titles = [
-                ("葬送的芙莉莲", "魔王讨伐后的温柔旅途", "全28话", "9.9", "912.6万追番"),
-                ("名侦探柯南", "真相永远只有一个！", "更新至第1204话", "9.8", "1240.0万追番"),
-                ("香格里拉边境", "粪作猎人挑战神作网游", "更新至第36话", "9.5", "486.3万追番"),
-                ("迷宫饭", "在地下城烹饪魔物料理", "全24话", "9.8", "532.1万追番"),
-                ("孤独摇滚！", "社恐吉他少女的乐队日常", "全12话", "9.9", "876.4万追番"),
-                ("咒术回战", "涩谷事变高燃对决全集", "全47话", "9.6", "1085.2万追番"),
-                ("进击的巨人 最终季", "自由与羁绊的史诗终章", "全30话", "9.8", "960.5万追番"),
-                ("鬼灭之刃 柱训练篇", "鬼杀队全员集结备战", "全8话", "9.7", "845.0万追番"),
-                ("间谍过家家", "临时家庭的爆笑日常", "全37话", "9.7", "1125.8万追番"),
-                ("辉夜大小姐想让我告白", "天才们的恋爱头脑战", "全37话", "9.8", "995.4万追番"),
-                ("胆大党", "超自然与外星人的狂想曲", "全12话", "9.6", "624.7万追番"),
-                ("我推的孩子", "演艺圈背后的光与影", "全24话", "9.5", "734.2万追番"),
+                ("葬送的芙莉莲", "魔王讨伐后的温柔旅途", "全28话", "9.9", "912.6万追番", "/static/portals/anime_hero.jpg", "BV15e1BzeEoj"),
+                ("孤独摇滚！", "社恐吉他少女的乐队日常", "全12话", "9.9", "876.4万追番", "/static/portals/anime_poster_alt.jpg", "BV1zJ1ez4Egt"),
+                ("香格里拉边境", "粪作猎人挑战神作网游", "更新至第36话", "9.5", "486.3万追番", "/static/covers/BV1Y11kzrEMd.jpg", "BV1Y11kzrEMd"),
+                ("咒术回战", "涩谷事变高燃对决全集", "全47话", "9.6", "1085.2万追番", "/static/covers/BV1u91kzKEBj.jpg", "BV1u91kzKEBj"),
+                ("明日方舟：黎明前奏", "罗德岛战术小队硬核启程", "全16话", "9.7", "764.0万追番", "/static/covers/BV1tBkezYELo.jpg", "BV1tBkezYELo"),
+                ("迷宫饭", "在地下城烹饪魔物料理", "全24话", "9.8", "532.1万追番", "/static/covers/BV1KB1rztE4P.jpg", "BV1KB1rztE4P"),
+                ("进击的巨人 最终季", "自由与羁绊的史诗终章", "全30话", "9.8", "960.5万追番", "/static/portals/guochuang_hero.jpg", "BV1Y11kzrEMd"),
+                ("鬼灭之刃 柱训练篇", "鬼杀队全员集结备战", "全8话", "9.7", "845.0万追番", "/static/covers/BV15e1BzeEoj.jpg", "BV15e1BzeEoj"),
+                ("间谍过家家", "临时家庭的爆笑日常", "全37话", "9.7", "1125.8万追番", "/static/covers/BV1MZkvzzESB.jpg", "BV1MZkvzzESB"),
+                ("辉夜大小姐想让我告白", "天才们的恋爱头脑战", "全37话", "9.8", "995.4万追番", "/static/covers/BV1971zzAEb8.jpg", "BV1971zzAEb8"),
+                ("胆大党", "超自然与外星人的狂想曲", "全12话", "9.6", "624.7万追番", "/static/covers/BV1zJ1ez4Egt.jpg", "BV1zJ1ez4Egt"),
+                ("我推的孩子", "演艺圈背后的光与影", "全24话", "9.5", "734.2万追番", "/static/portals/mall_hero.jpg", "BV1tBkezYELo"),
             ]
             style_tags = ["原创", "小说改", "特摄", "漫画改", "游戏改", "布袋戏"]
-            hot_titles = ["葬送的芙莉莲", "名侦探柯南", "迷宫饭", "孤独摇滚"]
+            hot_titles = ["葬送的芙莉莲", "孤独摇滚！", "迷宫饭", "咒术回战"]
 
+        by_bvid = {v["bvid"]: v for v in vids}
         items: list[dict[str, Any]] = []
-        for idx, (t, sub, ep, sc, ch) in enumerate(catalog_titles):
-            v = vids[(idx + (6 if is_gc else 0)) % len(vids)]
+        for idx, (t, sub, ep, sc, ch, cover_url, bvid) in enumerate(catalog_titles):
+            v = by_bvid.get(bvid, vids[idx % len(vids)])
             items.append({
                 "title": t,
                 "subtitle": sub,
                 "ep_label": ep,
                 "score": sc,
                 "chase_label": ch,
-                "cover": v["cover"],
+                "cover": cover_url,
                 "bvid": v["bvid"],
                 "weekday": weekdays[idx % len(weekdays)],
                 "time_badge": times[idx % len(times)],
@@ -1323,27 +1324,28 @@ def movie_portal():
     try:
         vids = _portal_videos(conn, 24)
         movies_meta = [
-            ("欢迎来龙餐馆", "烟火人间里的暖心喜剧故事", "9.2"),
-            ("流浪地球3 特别篇", "太阳危机下的星际远征", "9.6"),
-            ("深海奇缘：启航", "跨越海洋与星空的奇幻漂流", "9.1"),
-            ("去你的岛", "我们总会和好的治愈物语", "9.5"),
-            ("老江湖", "笑泪交织的市井侠义风云", "8.9"),
-            ("星际迷航：新纪元", "探索未知星域的史诗航程", "9.4"),
-            ("记忆碎片", "反转不断的烧脑悬疑经典", "9.3"),
-            ("功夫女足", "热血沸腾的绿茵逆袭传奇", "8.8"),
-            ("玩具总动员5", "童年伙伴的全新奇妙冒险", "9.0"),
-            ("长安三万里", "盛唐诗意画卷与知己豪情", "9.7"),
-            ("白蛇：浮生", "千年一遇的浪漫东方神话", "9.2"),
-            ("抓娃娃", "笑点密集的家庭成长喜剧", "8.7"),
+            ("欢迎来龙餐馆", "烟火人间里的暖心喜剧故事", "9.2", "/static/portals/movie_hero.jpg", "BV1Mr1ezGEva"),
+            ("流浪地球3 特别篇", "太阳危机下的星际远征", "9.6", "/static/portals/guochuang_hero.jpg", "BV1Y11kzrEMd"),
+            ("深海奇缘：启航", "跨越海洋与星空的奇幻漂流", "9.1", "/static/portals/anime_hero.jpg", "BV15e1BzeEoj"),
+            ("去你的岛", "我们总会和好的治愈物语", "9.5", "/static/portals/anime_poster_alt.jpg", "BV1Mr1ezGEva"),
+            ("长安三万里", "盛唐诗意画卷与知己豪情", "9.7", "/static/covers/BV12CyUzVEBP.jpg", "BV12CyUzVEBP"),
+            ("星际迷航：新纪元", "探索未知星域的史诗航程", "9.4", "/static/covers/BV1Y11kzrEMd.jpg", "BV1Y11kzrEMd"),
+            ("记忆碎片", "反转不断的烧脑悬疑经典", "9.3", "/static/covers/BV1xc1CzhE62.jpg", "BV1xc1CzhE62"),
+            ("纽约漫游记", "不打卡景点的城市人文实录", "8.9", "/static/covers/BV19g1vzHEMb.jpg", "BV19g1vzHEMb"),
+            ("赛博音浪夜", "霓虹都市里的青春乐队传奇", "9.0", "/static/portals/mall_hero.jpg", "BV1zJ1ez4Egt"),
+            ("白蛇：浮生", "千年一遇的浪漫东方神话", "9.2", "/static/covers/BV1tBkezYELo.jpg", "BV1tBkezYELo"),
+            ("老江湖", "笑泪交织的市井侠义风云", "8.8", "/static/covers/BV1tM1BznECX.jpg", "BV1tM1BznECX"),
+            ("追梦少年团", "温暖治愈的成长喜剧物语", "8.7", "/static/covers/BV1XP1kzzE8q.jpg", "BV1XP1kzzE8q"),
         ]
+        by_bvid = {v["bvid"]: v for v in vids}
         movies = []
-        for idx, (t, sub, sc) in enumerate(movies_meta):
-            v = vids[(idx + 3) % len(vids)]
+        for idx, (t, sub, sc, cover_url, bvid) in enumerate(movies_meta):
+            v = by_bvid.get(bvid, vids[idx % len(vids)])
             movies.append({
                 "title": t,
                 "subtitle": sub,
                 "score": sc,
-                "cover": v["cover"],
+                "cover": cover_url,
                 "bvid": v["bvid"],
                 "views": v["views"],
             })
@@ -1367,7 +1369,9 @@ def live_portal():
     conn = get_conn()
     try:
         vids = _portal_videos(conn, 20)
-        area_cycle = ["自习室", "虚拟主播", "绝区零", "手工绘画", "科技直播", "英雄联盟", "电台助眠", "户外生活", "知识科普", "音乐现场"]
+        # Put gaming/ACG/music/tech streams ahead of food videos for authentic Bilibili Live hero
+        vids.sort(key=lambda x: (0 if x["channel"] in ("游戏", "动画", "音乐", "科技") else 1, -int(x["views"])))
+        area_cycle = ["绝区零", "虚拟主播", "自习室", "手工绘画", "科技直播", "英雄联盟", "电台助眠", "户外生活", "知识科普", "音乐现场"]
         all_rooms = []
         for idx, v in enumerate(vids[:15]):
             area = area_cycle[idx % len(area_cycle)]
@@ -1408,14 +1412,14 @@ def mall_portal():
     try:
         vids = _portal_videos(conn, 12)
         all_events = [
-            {"title": "上海 · BilibiliWorld 2026 冬季嘉年华", "city": "上海", "kind": "展览", "date_range": "2026-12-19 - 2026-12-21", "venue": "国家会展中心（上海）", "price": 128, "exclusive": True, "cover": vids[0]["cover"]},
-            {"title": "杭州 · 二次元同人ONLY展 · 空海逢音", "city": "杭州", "kind": "only同人展", "date_range": "2026-12-19", "venue": "杭州国际博览中心 zpark街区", "price": 78, "exclusive": True, "cover": vids[1]["cover"]},
-            {"title": "北京 · 交响动漫视听音乐会 2026巡演", "city": "北京", "kind": "演出", "date_range": "2026-12-20 19:30", "venue": "北京展览馆剧场", "price": 180, "exclusive": True, "cover": vids[2]["cover"]},
-            {"title": "广州 · 萤火虫动漫游戏嘉年华 跨年专场", "city": "广州", "kind": "展览", "date_range": "2026-12-30 - 2027-01-01", "venue": "琶洲保利世贸博览馆", "price": 85, "exclusive": True, "cover": vids[3]["cover"]},
-            {"title": "成都 · 2026 国际电竞大师邀请赛总决赛", "city": "成都", "kind": "赛事", "date_range": "2026-12-26 - 2026-12-27", "venue": "成都金融城演艺中心", "price": 220, "exclusive": True, "cover": vids[4]["cover"]},
-            {"title": "深圳 · 国风主题沉浸艺术展 · 山海万象", "city": "深圳", "kind": "本地生活", "date_range": "2026-12-12 - 2027-02-15", "venue": "海上世界文化艺术中心", "price": 68, "exclusive": False, "cover": vids[5]["cover"]},
-            {"title": "武汉 · 光谷ACG冬季动漫盛典", "city": "武汉", "kind": "展览", "date_range": "2026-12-20 - 2026-12-21", "venue": "中国光谷科技会展中心", "price": 65, "exclusive": True, "cover": vids[6]["cover"]},
-            {"title": "上海 · 热门IP限定主题餐厅冬日企划", "city": "上海", "kind": "本地生活", "date_range": "2026-12-01 - 2027-01-20", "venue": "静安大悦城北座", "price": 39, "exclusive": True, "cover": vids[7]["cover"]},
+            {"title": "上海 · BilibiliWorld 2026 冬季嘉年华", "city": "上海", "kind": "展览", "date_range": "2026-12-19 - 2026-12-21", "venue": "国家会展中心（上海）", "price": 128, "exclusive": True, "cover": "/static/portals/mall_hero.jpg"},
+            {"title": "杭州 · 二次元同人ONLY展 · 空海逢音", "city": "杭州", "kind": "only同人展", "date_range": "2026-12-19", "venue": "杭州国际博览中心 zpark街区", "price": 78, "exclusive": True, "cover": "/static/portals/anime_hero.jpg"},
+            {"title": "北京 · 交响动漫视听音乐会 2026巡演", "city": "北京", "kind": "演出", "date_range": "2026-12-20 19:30", "venue": "北京展览馆剧场", "price": 180, "exclusive": True, "cover": "/static/portals/anime_poster_alt.jpg"},
+            {"title": "广州 · 萤火虫动漫游戏嘉年华 跨年专场", "city": "广州", "kind": "展览", "date_range": "2026-12-30 - 2027-01-01", "venue": "琶洲保利世贸博览馆", "price": 85, "exclusive": True, "cover": "/static/covers/BV1Y11kzrEMd.jpg"},
+            {"title": "成都 · 2026 国际电竞大师邀请赛总决赛", "city": "成都", "kind": "赛事", "date_range": "2026-12-26 - 2026-12-27", "venue": "成都金融城演艺中心", "price": 220, "exclusive": True, "cover": "/static/covers/BV1tBkezYELo.jpg"},
+            {"title": "深圳 · 国风主题沉浸艺术展 · 山海万象", "city": "深圳", "kind": "本地生活", "date_range": "2026-12-12 - 2027-02-15", "venue": "海上世界文化艺术中心", "price": 68, "exclusive": False, "cover": "/static/portals/guochuang_hero.jpg"},
+            {"title": "武汉 · 光谷ACG冬季动漫盛典", "city": "武汉", "kind": "展览", "date_range": "2026-12-20 - 2026-12-21", "venue": "中国光谷科技会展中心", "price": 65, "exclusive": True, "cover": "/static/covers/BV1MZkvzzESB.jpg"},
+            {"title": "上海 · 热门IP限定主题餐厅冬日企划", "city": "上海", "kind": "本地生活", "date_range": "2026-12-01 - 2027-01-20", "venue": "静安大悦城北座", "price": 39, "exclusive": True, "cover": "/static/portals/movie_hero.jpg"},
         ]
         filtered = [
             e for e in all_events
@@ -1489,20 +1493,21 @@ def cheese_portal():
     try:
         vids = _portal_videos(conn, 16)
         course_specs = [
-            ("【上新5折】Python + AI 智能体从零到实战全栈课", "零基础构建多模态应用与自动化工作流", 36, "券后 199 元起", "398 元", "AI·互联网"),
-            ("【限时特惠】氛围感人像与电影级剪辑实战指南", "从构图布光到达芬奇调色一站精通", 22, "券后 99 元起", "198 元", "影视·创作"),
-            ("【0元抢学】2027 考研英语阅读与写作冲刺早鸟班", "真题逻辑拆解与高分模板精讲", 128, "免费", "99 元", "考研"),
-            ("【名师通识】中国哲学与历史思想十讲", "用现代视角重新理解经典与人生选择", 24, "券后 90 元起", "180 元", "通识科普"),
-            ("【高效提升】结构化面试与大厂架构表达系统课", "项目复盘与高频技术难题深度剖析", 44, "券后 232 元起", "388 元", "职业职场"),
-            ("【零基础直达】日语 N5-N2 动漫沉浸式全程班", "高频日常表达与听力精练配套题库", 88, "券后 499 元起", "999 元", "语言学习"),
-            ("【进阶实战】深度学习与大模型微调工程课", "PyTorch 源码级实践与推理加速", 40, "券后 269 元起", "499 元", "AI·互联网"),
-            ("【生活美学】家庭料理与咖啡手冲入门课", "20道零失败家常硬菜与风味萃取", 18, "券后 69 元起", "129 元", "兴趣生活"),
-            ("【个人成长】科学笔记法与高效精力管理", "构建个人知识库与长期复利习惯", 16, "券后 59 元起", "118 元", "个人成长"),
-            ("【设计实战】UI/UX 交互规范与动效系统课", "从组件库到商业级视觉落地全流程", 30, "券后 149 元起", "298 元", "影视·创作"),
+            ("【上新5折】Python + AI 智能体从零到实战全栈课", "零基础构建多模态应用与自动化工作流", 36, "券后 199 元起", "398 元", "AI·互联网", "/static/portals/cheese_hero.jpg", "BV15c1QzYE3t"),
+            ("【限时特惠】氛围感人像与电影级剪辑实战指南", "从构图布光到达芬奇调色一站精通", 22, "券后 99 元起", "198 元", "影视·创作", "/static/portals/movie_hero.jpg", "BV19g1vzHEMb"),
+            ("【0元抢学】2027 考研英语与理工科实验方法论", "真题逻辑拆解与科研效率提升精讲", 128, "免费", "99 元", "考研", "/static/covers/BV1es1RzCEHr.jpg", "BV1es1RzCEHr"),
+            ("【名师通识】中国诗词文化与历史思想十讲", "用现代视角重新理解李白与经典人生选择", 24, "券后 90 元起", "180 元", "通识科普", "/static/covers/BV12CyUzVEBP.jpg", "BV12CyUzVEBP"),
+            ("【高效提升】硬核计算机底层与硬件架构实战课", "操作系统、显存调度与高性能优化精讲", 44, "券后 232 元起", "388 元", "职业职场", "/static/covers/BV15c1QzYE3t.jpg", "BV15c1QzYE3t"),
+            ("【零基础直达】日语 N5-N2 动漫沉浸式全程班", "高频日常表达与听力精练配套题库", 88, "券后 499 元起", "999 元", "语言学习", "/static/portals/anime_poster_alt.jpg", "BV15e1BzeEoj"),
+            ("【进阶实战】深度学习与大模型微调工程课", "PyTorch 源码级实践与推理加速", 40, "券后 269 元起", "499 元", "AI·互联网", "/static/portals/cheese_hero.jpg", "BV1771CzSEso"),
+            ("【生活美学】家庭料理与创意炒饭入门课", "20道零失败家常硬菜与摆盘美学", 18, "券后 69 元起", "129 元", "兴趣生活", "/static/covers/BV1ZZ1azQEkJ.jpg", "BV1ZZ1azQEkJ"),
+            ("【个人成长】宏观经济与社会观察分析方法", "构建独立思考框架与高质量表达能力", 16, "券后 59 元起", "118 元", "个人成长", "/static/covers/BV1KF1CzwE1x.jpg", "BV1KF1CzwE1x"),
+            ("【设计实战】二次元原画构图与光影氛围系统课", "从线条透视到商业级插画落地全流程", 30, "券后 149 元起", "298 元", "影视·创作", "/static/portals/anime_hero.jpg", "BV1Y11kzrEMd"),
         ]
+        by_bvid = {v["bvid"]: v for v in vids}
         all_courses = []
-        for idx, (t, sub, lessons, p, orig, cat) in enumerate(course_specs):
-            v = vids[idx % len(vids)]
+        for idx, (t, sub, lessons, p, orig, cat, cover_url, bvid) in enumerate(course_specs):
+            v = by_bvid.get(bvid, vids[idx % len(vids)])
             all_courses.append({
                 "title": t,
                 "subtitle": sub,
@@ -1511,7 +1516,7 @@ def cheese_portal():
                 "orig_price": orig,
                 "category": cat,
                 "views": v["views"],
-                "cover": v["cover"],
+                "cover": cover_url,
                 "bvid": v["bvid"],
             })
         filtered = [
@@ -1541,28 +1546,29 @@ def vip_page():
     try:
         vids = _portal_videos(conn, 16)
         vip_meta = [
-            ("欢迎来龙餐馆", "院线独播 · 4K臻彩视听", "全片 118分钟", "9.2"),
-            ("凡人修仙传：星海飞驰", "大会员抢先看1集", "更新至132话", "9.7"),
-            ("葬送的芙莉莲", "高分殿堂级奇幻番剧", "全28话", "9.9"),
-            ("孤独摇滚！", "4K超清杜比音质专享", "全12话", "9.9"),
-            ("牧神记", "每周日11:00抢先更新", "更新至18话", "9.8"),
-            ("中国奇谭", "B站出品国风动画精选", "全8话", "9.8"),
-            ("长安三万里", "院线高分国漫免费看", "全片 168分钟", "9.7"),
-            ("迷宫饭", "全集畅看 · 会员专享", "全24话", "9.8"),
-            ("时光代理人", "悬疑治愈口碑佳作", "全24话", "9.8"),
-            ("罗小黑战记", "4K修复版独家放送", "全40话", "9.9"),
-            ("间谍过家家", "轻松搞笑全家欢必看", "全37话", "9.7"),
-            ("人生一串 第4季", "B站出品深夜美食纪录片", "全6集", "9.6"),
+            ("欢迎来龙餐馆", "院线独播 · 4K臻彩视听", "全片 118分钟", "9.2", "/static/portals/movie_hero.jpg", "BV1Mr1ezGEva"),
+            ("凡人修仙传：星海飞驰", "大会员抢先看1集", "更新至132话", "9.7", "/static/portals/guochuang_hero.jpg", "BV1Y11kzrEMd"),
+            ("葬送的芙莉莲", "高分殿堂级奇幻番剧", "全28话", "9.9", "/static/portals/anime_hero.jpg", "BV15e1BzeEoj"),
+            ("孤独摇滚！", "4K超清杜比音质专享", "全12话", "9.9", "/static/portals/anime_poster_alt.jpg", "BV1zJ1ez4Egt"),
+            ("牧神记", "每周日11:00抢先更新", "更新至18话", "9.8", "/static/covers/BV1Y11kzrEMd.jpg", "BV1Y11kzrEMd"),
+            ("中国奇谭", "B站出品国风动画精选", "全8话", "9.8", "/static/covers/BV1tBkezYELo.jpg", "BV1tBkezYELo"),
+            ("长安三万里", "院线高分国漫免费看", "全片 168分钟", "9.7", "/static/covers/BV12CyUzVEBP.jpg", "BV12CyUzVEBP"),
+            ("迷宫饭", "全集畅看 · 会员专享", "全24话", "9.8", "/static/covers/BV1KB1rztE4P.jpg", "BV1KB1rztE4P"),
+            ("时光代理人", "悬疑治愈口碑佳作", "全24话", "9.8", "/static/covers/BV1u91kzKEBj.jpg", "BV1u91kzKEBj"),
+            ("罗小黑战记", "4K修复版独家放送", "全40话", "9.9", "/static/covers/BV15e1BzeEoj.jpg", "BV15e1BzeEoj"),
+            ("赛博音浪嘉年华", "Live现场4K杜比全景声", "全片 96分钟", "9.6", "/static/portals/mall_hero.jpg", "BV1zJ1ez4Egt"),
+            ("人生一串 第4季", "B站出品深夜美食纪录片", "全6集", "9.6", "/static/covers/BV1ZZ1azQEkJ.jpg", "BV1ZZ1azQEkJ"),
         ]
+        by_bvid = {v["bvid"]: v for v in vids}
         vip_shows = []
-        for idx, (t, sub, ep, sc) in enumerate(vip_meta):
-            v = vids[idx % len(vids)]
+        for idx, (t, sub, ep, sc, cover_url, bvid) in enumerate(vip_meta):
+            v = by_bvid.get(bvid, vids[idx % len(vids)])
             vip_shows.append({
                 "title": t,
                 "subtitle": sub,
                 "ep_label": ep,
                 "score": sc,
-                "cover": v["cover"],
+                "cover": cover_url,
                 "bvid": v["bvid"],
             })
         return render_template("vip.html", vip_shows=vip_shows, query="")
