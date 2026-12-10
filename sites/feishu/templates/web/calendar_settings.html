@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日历设置 - 飞书日历</title>
+  <link rel="stylesheet" href="/static/feishu.css">
+  <style>
+    body { margin: 0; background: #fff; color: #1f2329; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
+    .fcs-top { height: 56px; border-bottom: 1px solid #eceef2; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+    .fcs-back { text-decoration: none; color: #1f2329; font-size: 18px; padding: 4px 8px; border-radius: 6px; }
+    .fcs-back:hover { background: #f2f3f5; }
+    .fcs-top h1 { margin: 0; font-size: 17px; font-weight: 600; }
+    .fcs-main { max-width: 720px; padding: 28px 48px 60px; }
+    .fcs-main h2 { margin: 0 0 22px; font-size: 18px; font-weight: 600; }
+    .fcs-field { margin-bottom: 22px; }
+    .fcs-label { display: block; font-size: 13.5px; font-weight: 500; color: #1f2329; margin-bottom: 8px; }
+    .fcs-link { color: #3370ff; text-decoration: none; font-size: 13px; }
+    .fcs-select { width: 300px; height: 36px; border: 1px solid #dee0e3; border-radius: 6px; padding: 0 10px; font-size: 13.5px; background: #fff; color: #1f2329; }
+    .fcs-theme-row { display: flex; gap: 16px; }
+    .fcs-theme-card { width: 230px; border: 1px solid #dee0e3; border-radius: 8px; overflow: hidden; cursor: pointer; }
+    .fcs-theme-card.active { border-color: #3370ff; }
+    .fcs-theme-preview { padding: 14px; background: #fff; }
+    .fcs-theme-box { border-radius: 6px; padding: 10px 12px; font-size: 12px; }
+    .fcs-theme-box.light { background: #e8f0ff; color: #3370ff; }
+    .fcs-theme-box.dark { background: #3370ff; color: #fff; }
+    .fcs-theme-foot { padding: 10px 14px; border-top: 1px solid #f0f1f4; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+    .fcs-check { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; font-size: 13.5px; color: #1f2329; cursor: pointer; }
+    .fcs-check input { width: 16px; height: 16px; accent-color: #3370ff; margin-top: 2px; }
+    .fcs-hint { font-size: 12px; color: #8f959e; margin-top: 3px; }
+    .fcs-toast { display: none; position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #1f2329; color: #fff; padding: 8px 18px; border-radius: 8px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header class="fcs-top">
+    <a class="fcs-back" href="/calendar" title="返回日历">‹</a>
+    <h1>设置</h1>
+  </header>
+
+  <main class="fcs-main">
+    <h2>日历设置</h2>
+
+    <div class="fcs-field">
+      <span class="fcs-label">第三方日历管理</span>
+      <a class="fcs-link" href="/calendar">进入设置</a>
+    </div>
+
+    <div class="fcs-field">
+      <label class="fcs-label" for="sel-remind">非全天日程默认提醒时间</label>
+      <select class="fcs-select" id="sel-remind">
+        <option selected>提前5分钟</option>
+        <option>提前15分钟</option>
+        <option>提前30分钟</option>
+        <option>日程开始时</option>
+      </select>
+    </div>
+
+    <div class="fcs-field">
+      <label class="fcs-label" for="sel-allday">全天日程默认提醒时间</label>
+      <select class="fcs-select" id="sel-allday">
+        <option selected>当天08:00</option>
+        <option>当天09:00</option>
+        <option>提前1天 18:00</option>
+      </select>
+    </div>
+
+    <div class="fcs-field">
+      <label class="fcs-label" for="sel-dur">默认时长</label>
+      <select class="fcs-select" id="sel-dur">
+        <option selected>30 分钟</option>
+        <option>45 分钟</option>
+        <option>60 分钟</option>
+      </select>
+    </div>
+
+    <div class="fcs-field">
+      <span class="fcs-label">日程颜色</span>
+      <div class="fcs-theme-row">
+        <label class="fcs-theme-card active">
+          <div class="fcs-theme-preview"><div class="fcs-theme-box light"><strong>会议</strong><div>10:00-12:00</div></div></div>
+          <div class="fcs-theme-foot"><input type="radio" name="cal-color" checked> 浅色模式</div>
+        </label>
+        <label class="fcs-theme-card">
+          <div class="fcs-theme-preview"><div class="fcs-theme-box dark"><strong>会议</strong><div>10:00-12:00</div></div></div>
+          <div class="fcs-theme-foot"><input type="radio" name="cal-color"> 深色模式</div>
+        </label>
+      </div>
+    </div>
+
+    <div class="fcs-field">
+      <label class="fcs-label" for="sel-week">每周的第一天</label>
+      <select class="fcs-select" id="sel-week">
+        <option selected>周日</option>
+        <option>周一</option>
+      </select>
+    </div>
+
+    <label class="fcs-check">
+      <input type="checkbox">
+      <div>
+        <div>启用我的工作时间</div>
+        <div class="fcs-hint">启用后，其他人在非工作时间邀请你加入日程时，将收到相应提示。</div>
+      </div>
+    </label>
+    <label class="fcs-check"><input type="checkbox" checked><span>降低已结束日程的亮度</span></label>
+    <label class="fcs-check"><input type="checkbox" checked><span>显示我已拒绝的日程</span></label>
+    <label class="fcs-check"><input type="checkbox" checked><span>已拒绝的日程不提醒我</span></label>
+  </main>
+
+  <div class="fcs-toast" id="fcs-toast">日历设置已自动保存</div>
+  <script>
+    const toast = document.getElementById('fcs-toast');
+    const flash = () => { toast.style.display = 'block'; setTimeout(() => { toast.style.display = 'none'; }, 1600); };
+    document.querySelectorAll('select, input').forEach(el => el.addEventListener('change', flash));
+  </script>
+</body>
+</html>

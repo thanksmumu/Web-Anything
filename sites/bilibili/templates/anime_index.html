@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% set compact_header = False %}
+{% block title %}番剧索引 - 哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}
+
+{% block body %}
+<main class="bili-container bili-idx-page">
+  <!-- Channel Strip matching real /anime/index -->
+  <div class="bidx-channel-strip">
+    <a class="bidx-circle" href="/dynamic"><span class="bidx-dot-blue">动</span><span>动态</span></a>
+    <a class="bidx-circle" href="/popular"><span class="bidx-dot-pink">热</span><span>热门</span></a>
+    <div class="bidx-ch-pills">
+      {% for ch in ['番剧','国创','综艺','动画','鬼畜','舞蹈','娱乐','科技数码','美食','汽车','体育运动','电影','电视剧','纪录片','游戏','音乐','影视','知识','资讯','时尚美妆'] %}
+      <a class="bidx-ch-pill {% if ch == '番剧' %}on{% endif %}" href="{% if ch == '番剧' %}/anime{% elif ch == '国创' %}/guochuang{% elif ch == '电影' %}/movie{% else %}/channel/{{ ch | urlencode }}{% endif %}">{{ ch }}</a>
+      {% endfor %}
+    </div>
+    <div class="bidx-ch-links">
+      <a href="/read">专栏</a><a href="/live">直播</a><a href="/cheese">课堂</a><a href="/mall">会员购</a>
+    </div>
+  </div>
+
+  <!-- Sub-tabs -->
+  <nav class="bidx-subnav">
+    <a href="/anime">全部</a>
+    <a href="/anime#b-timeline-grid">新番时间表</a>
+    <a href="/anime/index" class="active">番剧索引</a>
+  </nav>
+
+  <div class="bidx-layout">
+    <!-- Left: Sort bar + 5-col portrait poster grid -->
+    <section class="bidx-left">
+      <div class="bidx-sortbar">
+        {% for key, lbl in [('chase','追番人数'),('update','更新时间'),('score','最高评分'),('views','播放数量'),('year','开播时间')] %}
+        <a class="bidx-sort-btn {% if active_sort == key %}active{% endif %}" href="/anime/index?sort={{ key }}&style={{ active_style | urlencode }}&year={{ active_year | urlencode }}&pay={{ active_pay | urlencode }}">{{ lbl }} ↕</a>
+        {% endfor %}
+      </div>
+
+      <div class="bidx-grid">
+        {% for item in items %}
+        <a class="bidx-card" href="/bangumi/play/{{ item.ep_id }}">
+          <div class="bidx-poster">
+            <img src="{{ item.cover }}" alt="{{ item.title }}">
+            <span class="bidx-badge {{ item.badge_cls }}">{{ item.badge }}</span>
+            <span class="bidx-chase">{{ item.chase_label }}</span>
+          </div>
+          <div class="bidx-title">{{ item.title }}</div>
+          <div class="bidx-sub">{{ item.ep_label }}</div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- Right: Multi-dimensional filter panel matching real /anime/index -->
+    <aside class="bidx-right">
+      <h2 class="bidx-filter-head">筛选</h2>
+      {% for grp_name, param, opts, cur in filter_groups %}
+      <div class="bidx-fgrp">
+        <span class="bidx-flbl">{{ grp_name }}</span>
+        <div class="bidx-fopts">
+          {% for opt in opts %}
+          <a class="bidx-fopt {% if cur == opt or (not cur and opt == '全部') %}on{% endif %}"
+             href="/anime/index?sort={{ active_sort }}&{{ param }}={{ '' if opt == '全部' else (opt | urlencode) }}">{{ opt }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </aside>
+  </div>
+</main>
+
+<style>
+.bili-idx-page { padding-top: 14px; padding-bottom: 48px; }
+.bidx-channel-strip { display: flex; align-items: center; gap: 16px; padding: 8px 0 14px; border-bottom: 1px solid #f1f2f3; }
+.bidx-circle { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: #18191c; text-decoration: none; min-width: 44px; }
+.bidx-dot-blue, .bidx-dot-pink { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 15px; }
+.bidx-dot-blue { background: #2d55a8; }
+.bidx-dot-pink { background: #f07775; }
+.bidx-ch-pills { flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.bidx-ch-pill { height: 28px; display: grid; place-items: center; background: #f6f7f8; border: 1px solid #f1f2f3; border-radius: 6px; font-size: 12px; color: #61666d; text-decoration: none; }
+.bidx-ch-pill:hover, .bidx-ch-pill.on { background: #e3e5e7; color: #18191c; font-weight: 600; }
+.bidx-ch-links { display: grid; grid-template-columns: repeat(2, auto); gap: 8px 16px; font-size: 13px; }
+.bidx-ch-links a { color: #61666d; text-decoration: none; }
+.bidx-ch-links a:hover { color: #00aeec; }
+.bidx-subnav { display: flex; gap: 28px; padding: 14px 0; font-size: 14px; border-bottom: 1px solid #f1f2f3; margin-bottom: 18px; }
+.bidx-subnav a { color: #61666d; text-decoration: none; padding-bottom: 4px; }
+.bidx-subnav a.active { color: #00aeec; font-weight: 600; border-bottom: 2px solid #00aeec; }
+.bidx-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: start; }
+.bidx-sortbar { display: flex; gap: 24px; margin-bottom: 18px; font-size: 14px; }
+.bidx-sort-btn { color: #18191c; text-decoration: none; }
+.bidx-sort-btn.active { color: #00aeec; font-weight: 600; }
+.bidx-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.bidx-card { text-decoration: none; color: inherit; display: block; }
+.bidx-poster { position: relative; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: #eef1f4; }
+.bidx-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .2s; }
+.bidx-card:hover .bidx-poster img { transform: scale(1.03); }
+.bidx-badge { position: absolute; top: 6px; right: 6px; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; color: #fff; }
+.bidx-badge.vip { background: #fb7299; }
+.bidx-badge.excl { background: #00aeec; }
+.bidx-chase { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 8px 6px; font-size: 12px; color: #fff; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.72)); }
+.bidx-title { margin-top: 8px; font-size: 14px; font-weight: 500; color: #18191c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bidx-sub { margin-top: 3px; font-size: 12px; color: #9499a0; }
+.bidx-right { padding-top: 2px; }
+.bidx-filter-head { font-size: 18px; font-weight: 600; color: #18191c; margin: 0 0 16px; }
+.bidx-fgrp { display: grid; grid-template-columns: 42px 1fr; gap: 8px; margin-bottom: 14px; font-size: 13px; align-items: start; }
+.bidx-flbl { color: #9499a0; line-height: 24px; }
+.bidx-fopts { display: flex; flex-wrap: wrap; gap: 4px 12px; line-height: 24px; }
+.bidx-fopt { color: #18191c; text-decoration: none; }
+.bidx-fopt.on, .bidx-fopt:hover { color: #00aeec; font-weight: 600; }
+</style>
+{% endblock %}

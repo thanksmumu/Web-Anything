@@ -227,6 +227,12 @@ def _channel_for_url(url: str) -> str:
             return "搜索"
         if "show.bilibili.com" in low or "mall.bilibili.com" in low:
             return "会员购"
+        if "manga.bilibili.com" in low:
+            return "漫画"
+        if "game.bilibili.com" in low:
+            return "游戏中心"
+        if "/match" in low or "/v/game/match" in low:
+            return "赛事"
         if "t.bilibili.com" in low:
             return "动态"
         if "space.bilibili.com" in low:
@@ -251,11 +257,15 @@ def _channel_for_url(url: str) -> str:
             return "专栏"
         if "/cheese" in low:
             return "课堂"
-        if "/v/" in low or "/channel/" in low:
+        if "/v/" in low or "/c/" in low or "/channel/" in low:
             return "分区"
         return "首页"
     if "feishu.cn" in low or "larksuite.com" in low:
-        if "/drive" in low or "/docs" in low or "/wiki" in low:
+        if "/minutes" in low:
+            return "妙记"
+        if "/okr" in low:
+            return "OKR"
+        if "/drive" in low or "/docs" in low or "/docx" in low or "/wiki" in low:
             return "云文档"
         if "/calendar" in low:
             return "日历"
@@ -330,6 +340,19 @@ def map_real_url_to_local_path(
             if low_path.startswith("/v/popular/"):
                 tab = low_path.split("/v/popular/", 1)[1].strip("/").split("/")[0] or "all"
                 return (f"/v/popular/{tab}" if tab != "all" else "/popular"), "exact_popular"
+            if low_path.startswith("/v/game/match/singledata/"):
+                mid = re.sub(r"\D+", "", low_path.split("/singledata/", 1)[1]) or "37893"
+                return f"/match/detail/{mid}", "exact_match_detail"
+            if low_path.startswith("/v/game/match/competition"):
+                return "/match/competition", "exact_match_comp"
+            if low_path.startswith("/v/game/match") or low_path.startswith("/match"):
+                return "/match", "exact_match"
+            if low_path.startswith("/anime/index"):
+                return "/anime/index", "exact_anime_index"
+            if low_path.startswith("/bangumi/play/"):
+                return "/bangumi/play/ep8468422", "exact_bangumi_play"
+            if low_path.startswith("/bangumi/media/"):
+                return "/bangumi/media/md28228775", "exact_bangumi_media"
             if low_path.startswith("/anime") or low_path.startswith("/bangumi"):
                 return "/anime", "exact_anime"
             if low_path.startswith("/guochuang"):
@@ -337,19 +360,20 @@ def map_real_url_to_local_path(
             if low_path.startswith("/movie"):
                 return "/movie", "exact_movie"
             if low_path.startswith("/tv"):
-                return "/channel/%E7%94%B5%E8%A7%86%E5%89%A7", "exact_tv"
+                return "/tv", "exact_tv"
             if low_path.startswith("/documentary"):
-                return "/channel/%E7%BA%AA%E5%BD%95%E7%89%87", "exact_documentary"
+                return "/documentary", "exact_documentary"
             if low_path.startswith("/variety"):
-                return "/channel/%E7%BB%BC%E8%89%BA", "exact_variety"
+                return "/variety", "exact_variety"
             if low_path.startswith("/video/"):
                 return "/video/BV1Y11kzrEMd", "mapped_video"
             if low_path.startswith("/read"):
                 return "/read", "exact_read"
             if low_path.startswith("/cheese"):
                 return "/cheese", "exact_cheese"
-            if low_path.startswith("/v/"):
-                seg = low_path.split("/v/", 1)[1].strip("/").split("/")[0]
+            if low_path.startswith("/v/") or low_path.startswith("/c/"):
+                prefix = "/v/" if low_path.startswith("/v/") else "/c/"
+                seg = low_path.split(prefix, 1)[1].strip("/").split("/")[0]
                 v_map = {
                     "douga": "动画", "music": "音乐", "dance": "舞蹈", "game": "游戏",
                     "knowledge": "知识", "tech": "科技数码", "sports": "体育运动", "car": "汽车",
@@ -358,8 +382,26 @@ def map_real_url_to_local_path(
                 }
                 ch = v_map.get(seg, "动画")
                 return f"/channel/{quote(ch)}", "mapped_channel"
-            if low_path.startswith("/account/history"):
+            if low_path.startswith("/account/history") or low_path == "/history" or low_path.startswith("/history/"):
                 return "/history", "exact_history"
+        if host == "manga.bilibili.com":
+            if "/detail/" in low_path:
+                return "/manga/detail/mc26444", "exact_manga_detail"
+            if "/classify" in low_path:
+                return "/manga?tab=cat", "exact_manga_cat"
+            if "/ranking" in low_path:
+                return "/manga?tab=rank", "exact_manga_rank"
+            if "/updates" in low_path:
+                return "/manga?tab=update", "exact_manga_update"
+            return "/manga", "exact_manga"
+        if host == "game.bilibili.com":
+            if "/ranks" in low_path:
+                return "/game/ranks", "exact_game_ranks"
+            if "/discover" in low_path or "/topic" in low_path:
+                return "/game/discover", "exact_game_discover"
+            if "/mine" in low_path:
+                return "/game/mine", "exact_game_mine"
+            return "/game", "exact_game"
         if host == "search.bilibili.com":
             kw = (qs.get("keyword") or qs.get("q") or [""])[0]
             return (f"/search?keyword={quote(kw)}" if kw else "/search"), "exact_search"
@@ -381,12 +423,42 @@ def map_real_url_to_local_path(
 
     is_feishu = (site_id == "feishu") or host.endswith(".feishu.cn") or host == "feishu.cn" or host.endswith(".larksuite.com")
     if is_feishu:
+        if low_path.startswith("/minutes/me"):
+            return "/minutes/me", "exact_minutes_me"
+        if low_path.startswith("/minutes/shared"):
+            return "/minutes/shared", "exact_minutes_shared"
+        if low_path.startswith("/minutes/trash"):
+            return "/minutes/trash", "exact_minutes_trash"
+        if low_path in ("/minutes", "/minutes/home"):
+            return "/minutes/home", "exact_minutes_home"
+        if low_path.startswith("/minutes/"):
+            return "/minutes/min_starlab_guide", "exact_minutes_detail"
+        if low_path.startswith("/okr"):
+            return "/okr", "exact_okr"
+        if low_path.startswith("/docx/"):
+            return "/docx/doc_starlab_arch", "exact_docx"
+        if low_path.startswith("/drive/me"):
+            return "/drive/me", "exact_drive_me"
+        if low_path.startswith("/drive/shared"):
+            return "/drive/shared", "exact_drive_shared"
+        if low_path.startswith("/drive/favorites"):
+            return "/drive/favorites", "exact_drive_fav"
+        if low_path.startswith("/drive/trash"):
+            return "/drive/trash", "exact_drive_trash"
         if "/drive" in low_path or "/docs" in low_path:
             return "/docs", "exact_docs"
+        if low_path.startswith("/wiki/spaces"):
+            return "/wiki/spaces", "exact_wiki_spaces"
+        if "/wiki/" in low_path:
+            return "/wiki/starlab_node", "exact_wiki_node"
         if "/wiki" in low_path:
             return "/wiki", "exact_wiki"
         if "/base" in low_path:
             return "/base", "exact_base"
+        if low_path.startswith("/calendar/settings"):
+            return "/calendar/settings", "exact_calendar_settings"
+        if low_path.startswith("/calendar/month"):
+            return "/calendar/month", "exact_calendar_month"
         if "/calendar" in low_path:
             return "/calendar", "exact_calendar"
         if "/workplace" in low_path:
@@ -669,6 +741,14 @@ NON_C_END_B2B_HOSTS = (
     "ebooking.ctrip.com",
     "dst.ctrip.com",
     "rulecenter.ctrip.com",
+    "cm.bilibili.com",
+    "ir.bilibili.com",
+    "jobs.bilibili.com",
+    "app.bilibili.com",
+    "pay.bilibili.com",
+    "open.feishu.cn",
+    "accounts.feishu.cn",
+    "passport.feishu.cn",
 )
 
 
@@ -687,6 +767,47 @@ def _is_b2b_out_of_scope_url(url: str) -> bool:
     if h == "you.ctrip.com" and path.startswith("/intelligence"):
         return True
     if h == "we.ctrip.com":
+        return True
+    if h in ("www.bilibili.com", "bilibili.com") and any(
+        path.startswith(pre)
+        for pre in (
+            "/blackboard/privacy",
+            "/blackboard/help",
+            "/blackboard/activity-",
+            "/blackboard/aboutus",
+            "/blackboard/contact",
+            "/blackboard/join",
+            "/protocal",
+            "/client",
+            "/correspond",
+        )
+    ):
+        return True
+    if h == "www.feishu.cn" and any(
+        path == pre or path.startswith(pre + "/")
+        for pre in (
+            "/hc",
+            "/product",
+            "/customers",
+            "/pricing",
+            "/download",
+            "/about",
+            "/security",
+            "/service",
+            "/privacy",
+            "/contact",
+            "/community",
+            "/blog",
+            "/content",
+            "/solutions",
+            "/events",
+            "/partners",
+            "/jobs",
+            "/legal",
+            "/trust",
+            "/ssl",
+        )
+    ):
         return True
     return False
 
@@ -1708,11 +1829,32 @@ class DiffWorkbenchState:
             return False
         self.explorer_stop.clear()
 
-        B2B_LOW_PRIO_HOSTS = ("ct.ctrip.com", "careers.ctrip.com", "u.ctrip.com", "sec.ctrip.com", "ebooking.ctrip.com", "dst.ctrip.com", "rulecenter.ctrip.com", "zc.ctrip.com")
-        CORE_C_END_SEED_IDS = (
-            "hotels_list_sh", "hotels_home", "vacations_group", "vacations_home",
-            "you_travels", "you_asks", "guides_shanghai", "gifts_home", "my_home", "my_favorites", "help_home",
-        )
+        B2B_LOW_PRIO_HOSTS = NON_C_END_B2B_HOSTS + ("ct.ctrip.com", "link.bilibili.com")
+        SITE_HARVEST_SEEDS: dict[str, tuple[str, ...]] = {
+            "ctrip": (
+                "hotels_list_sh", "hotels_home", "vacations_group", "vacations_home",
+                "you_travels", "you_asks", "guides_shanghai", "gifts_home", "my_home", "my_favorites", "help_home",
+            ),
+            "bilibili": (
+                "home", "anime_home", "guochuang_home", "movie_home", "live_home",
+                "mall_home", "read_home", "cheese_home", "popular_all", "popular_rank",
+                "video_detail", "search_python", "channel_game", "channel_tech", "vip_home",
+            ),
+            "feishu": (
+                "docs", "wiki", "workplace", "tasks", "contacts", "calendar", "base", "messenger", "mail",
+            ),
+        }
+
+        def _normalize_fam_path(host: str, raw_path: str) -> str:
+            p_norm = (raw_path or "/").rstrip("/") or "/"
+            p_norm = re.sub(r"BV[0-9A-Za-z]{6,}", "{bvid}", p_norm)
+            p_norm = re.sub(r"/(?:ep|ss|md|cv|av)\d+", "/{item}", p_norm)
+            p_norm = re.sub(r"/\d+", "/{id}", p_norm)
+            if "feishu.cn" in host or "larksuite.com" in host:
+                p_norm = re.sub(r"/[A-Za-z0-9_-]{14,}", "/{token}", p_norm)
+            else:
+                p_norm = re.sub(r"\d+", "{id}", p_norm)
+            return p_norm
 
         def _worker() -> None:
             from playwright.sync_api import sync_playwright
@@ -1751,11 +1893,13 @@ class DiffWorkbenchState:
                     return
                 pu = urlparse(u)
                 h = (pu.hostname or "").lower()
+                if _is_b2b_out_of_scope_url(u) and d >= 2:
+                    return
                 is_b2b = any(h == bh or h.endswith("." + bh) for bh in B2B_LOW_PRIO_HOSTS)
-                max_hd = 2 if is_b2b else 5
+                max_hd = 2 if is_b2b else 8
                 if d >= 1 and host_depth_counts.get((h, d), 0) >= max_hd:
                     return
-                fam_path = re.sub(r"\d+", "{id}", (pu.path or "/").rstrip("/") or "/")
+                fam_path = _normalize_fam_path(h, pu.path or "/")
                 fam_key = f"{h}{fam_path}"
                 if seen_families.get(fam_key, 0) >= 2:
                     return
@@ -1764,9 +1908,12 @@ class DiffWorkbenchState:
                 seen_urls.add(u)
                 pool.append(task)
 
-            # 1. Enqueue saved frontier items first
+            # 1. Enqueue saved frontier items first (re-resolve local_path in case new routes were added)
             for ft in saved_frontier:
                 if isinstance(ft, dict) and ft.get("real_url"):
+                    if not ft.get("local_path"):
+                        ft = dict(ft)
+                        ft["local_path"], _ = map_real_url_to_local_path(ft["real_url"], self.real_origin, site_id=self.site_id)
                     _enqueue(ft)
 
             # 2. Enqueue pending/auth_required items (or all seeds if fresh run)
@@ -1784,14 +1931,62 @@ class DiffWorkbenchState:
                         }
                     )
 
-            # 3. If deep_drill & we have few/no L2+ tasks in pool, seed link-harvest pass from core C-end L1 pages
+            # 3. If deep_drill & we have few/no L2+ tasks in pool, seed link-harvest pass from site-specific L0/L1 pages
             has_deep = any(int(x.get("depth") or 0) >= 2 for x in pool)
             harvest_seeds: list[dict[str, Any]] = []
             if deep_drill and not include_seeds_only and not has_deep:
                 by_id = {it["id"]: it for it in existing_items}
-                for sid in CORE_C_END_SEED_IDS:
+                seed_ids = SITE_HARVEST_SEEDS.get(self.site_id, ())
+                for sid in seed_ids:
                     if sid in by_id:
                         harvest_seeds.append(by_id[sid])
+                if not harvest_seeds:
+                    # Generic fallback for any site (including Feishu tenant-rewritten IDs or new sites)
+                    harvest_seeds = sorted(
+                        [it for it in existing_items if it.get("status") not in ("auth_required", "b2b_out_of_scope")],
+                        key=lambda x: (int(x.get("depth") or 0), x.get("id", "")),
+                    )[:12]
+                # Feishu renders most navigation as React click handlers (0 static <a> tags), so inject
+                # authenticated tenant SPA L2-L5 sub-routes directly under self.real_origin for deep drill.
+                if self.site_id == "feishu" and self.real_origin:
+                    feishu_spa_deep = [
+                        (2, "云盘-我的空间", "/drive/me/"),
+                        (2, "云盘-共享空间", "/drive/shared/"),
+                        (2, "云盘-收藏", "/drive/favorites/"),
+                        (2, "云盘-回收站", "/drive/trash/"),
+                        (2, "飞书妙记主页", "/minutes/home"),
+                        (2, "飞书OKR", "/okr"),
+                        (2, "知识库空间目录", "/wiki/spaces/"),
+                        (2, "日历月视图", "/calendar/month"),
+                        (2, "日历设置", "/calendar/settings"),
+                        (3, "妙记-我的内容", "/minutes/me"),
+                        (3, "妙记-共享给我", "/minutes/shared"),
+                        (3, "妙记-回收站", "/minutes/trash"),
+                        (3, "云盘-最近文档", "/drive/home/"),
+                        (3, "日历日程视图", "/calendar/week"),
+                        (4, "云盘-星标文档", "/drive/favorites/?tab=star"),
+                        (4, "云盘-我创建的", "/drive/me/?tab=owned"),
+                        (4, "知识库-全部空间", "/wiki/spaces/?tab=all"),
+                        (4, "妙记-最近转写", "/minutes/home?tab=recent"),
+                        (5, "妙记-AI纪要视图", "/minutes/me?view=summary"),
+                        (5, "OKR-对齐视图", "/okr?tab=align"),
+                        (5, "日历-会议室管理", "/calendar/settings?tab=room"),
+                        (5, "云盘-回收站筛选", "/drive/trash/?filter=doc"),
+                    ]
+                    for dp, lbl, subpath in feishu_spa_deep:
+                        u = self.real_origin.rstrip("/") + subpath
+                        lp, _ = map_real_url_to_local_path(u, self.real_origin, site_id=self.site_id)
+                        _enqueue(
+                            {
+                                "id": _slug_for_url(u),
+                                "label": lbl,
+                                "channel": _channel_for_url(u),
+                                "depth": dp,
+                                "local_path": lp,
+                                "real_url": u,
+                                "from": "feishu_spa_deep",
+                            }
+                        )
 
             def _pop_next_task() -> dict[str, Any]:
                 # Depth-stratified priority: strongly favor under-explored deeper levels (L2 -> L3 -> L4 -> L5) and C-end hosts!
@@ -1824,7 +2019,18 @@ class DiffWorkbenchState:
                             break
                         try:
                             pr.goto(hs["real_url"], wait_until="domcontentloaded", timeout=18000)
-                            pr.wait_for_timeout(1400)
+                            if self.site_id == "feishu":
+                                for _ in range(8):
+                                    pr.wait_for_timeout(700)
+                                    try:
+                                        tlen = pr.evaluate("() => (document.body ? document.body.innerText.trim().length : 0)")
+                                        if int(tlen or 0) >= 140:
+                                            break
+                                    except Exception:
+                                        break
+                                pr.wait_for_timeout(600)
+                            else:
+                                pr.wait_for_timeout(1400)
                             rt = pr.evaluate(TELEMETRY_JS)
                             base_d = int(hs.get("depth") or 1)
                             added_here = 0
@@ -1833,7 +2039,7 @@ class DiffWorkbenchState:
                                 lbl = str(lk.get("label") or "")
                                 if not u or not _same_brand_domain(u, self.real_origin):
                                     continue
-                                if is_low_value_seo_url(u, lbl) or DANGEROUS_TEXT_RE.search(lbl):
+                                if is_low_value_seo_url(u, lbl) or DANGEROUS_TEXT_RE.search(lbl) or _is_b2b_out_of_scope_url(u):
                                     continue
                                 lp, _ = map_real_url_to_local_path(u, self.real_origin, site_id=self.site_id)
                                 before_len = len(pool)

@@ -1316,7 +1316,362 @@ def bangumi_portal():
         conn.close()
 
 
+def _bangumi_catalog_data() -> list[dict[str, Any]]:
+    return [
+        {
+            "ep_id": "ep8468422", "md_id": "md28228775", "title": "葬送的芙莉莲", "ep_label": "全28话",
+            "score": "9.9", "chase_label": "1770万追番", "chase_short": "1770万", "views_label": "15.3亿播放",
+            "views_short": "15.3亿", "dm_label": "3.1亿弹幕", "dm_short": "3.1亿", "raters": "184920人评",
+            "badge": "大会员", "badge_cls": "vip", "cover": "/static/portals/anime_hero.jpg",
+            "poster": "/static/portals/anime_hero.jpg", "bvid": "BV15e1BzeEoj", "year": "2024",
+            "air_date": "2023年9月29日开播", "update_note": "全28话 已完结",
+            "tags": ["奇幻", "治愈", "冒险", "漫画改"],
+            "cast": "芙莉莲：种崎敦美 · 菲伦：市之濑加那 · 修塔尔克：小林千晃 · 辛美尔：冈本信彦",
+            "cast_list": ["芙莉莲：种崎敦美", "菲伦：市之濑加那", "修塔尔克：小林千晃", "辛美尔：冈本信彦", "海塔：东地宏树", "艾泽：上田耀司"],
+            "staff_list": ["原作：山田钟人 / 阿部司", "导演：斋藤圭一郎", "系列构成：铃木智寻", "音乐：Evan Call", "动画制作：MADHOUSE"],
+            "synopsis": "打倒魔王之后，勇者小队凯旋归来。作为寿命悠长的精灵魔法使，芙莉莲在送别昔日伙伴后，踏上了重新理解人类与时间意义的温柔旅途。",
+            "long_reviews": 418, "short_reviews": 38920,
+        },
+        {
+            "ep_id": "ep8468423", "md_id": "md539346884", "title": "孤独摇滚！", "ep_label": "全12话",
+            "score": "9.9", "chase_label": "1668万追番", "chase_short": "1668万", "views_label": "9.8亿播放",
+            "views_short": "9.8亿", "dm_label": "1.9亿弹幕", "dm_short": "1.9亿", "raters": "142310人评",
+            "badge": "独家", "badge_cls": "excl", "cover": "/static/portals/anime_poster_alt.jpg",
+            "poster": "/static/portals/anime_poster_alt.jpg", "bvid": "BV1zJ1ez4Egt", "year": "2023",
+            "air_date": "2022年10月9日开播", "update_note": "全12话 已完结",
+            "tags": ["音乐", "日常", "校园", "漫画改"],
+            "cast": "后藤一里：青山吉能 · 伊地知虹夏：铃代纱弓 · 山田凉：水野朔 · 喜多郁代：长谷川育美",
+            "cast_list": ["后藤一里：青山吉能", "伊地知虹夏：铃代纱弓", "山田凉：水野朔", "喜多郁代：长谷川育美"],
+            "staff_list": ["原作：滨路晶", "导演：斋藤圭一郎", "系列构成：吉田惠里香", "动画制作：CloverWorks"],
+            "synopsis": "极度怕生的吉他少女后藤一里梦想组建乐队，却一直只能独自在壁橱里录弹奏视频。某天被急缺吉他手的伊地知虹夏拉入「结束乐队」，青春摇滚物语就此展开。",
+            "long_reviews": 312, "short_reviews": 29410,
+        },
+        {
+            "ep_id": "ep8468424", "md_id": "md28228776", "title": "牧神记", "ep_label": "更新至第18话",
+            "score": "9.8", "chase_label": "1510.6万追番", "chase_short": "1510万", "views_label": "8.4亿播放",
+            "views_short": "8.4亿", "dm_label": "1.2亿弹幕", "dm_short": "1.2亿", "raters": "96500人评",
+            "badge": "独家", "badge_cls": "excl", "cover": "/static/portals/guochuang_hero.jpg",
+            "poster": "/static/portals/guochuang_hero.jpg", "bvid": "BV1Y11kzrEMd", "year": "2026",
+            "air_date": "2025年10月27日开播", "update_note": "每周日11:00更新",
+            "tags": ["国创", "玄幻", "热血", "小说改"],
+            "cast": "秦牧：张若瑜 · 司婆婆：李欣 · 村长：程玉珠",
+            "cast_list": ["秦牧：张若瑜", "司婆婆：李欣", "残老村村长：程玉珠", "灵毓秀：陈婷婷"],
+            "staff_list": ["原作：宅猪", "出品：哔哩哔哩", "制作：玄机科技"],
+            "synopsis": "大墟祖训说天黑别出门。残老村里身世神秘的少年秦牧，在九位身怀绝技的奇人抚养下长大，走出大墟踏上波澜壮阔的修行之路。",
+            "long_reviews": 225, "short_reviews": 21800,
+        },
+        {
+            "ep_id": "ep8468425", "md_id": "md28228777", "title": "鬼灭之刃 柱训练篇", "ep_label": "全8话",
+            "score": "9.7", "chase_label": "1464.4万追番", "chase_short": "1464万", "views_label": "12.1亿播放",
+            "views_short": "12.1亿", "dm_label": "2.4亿弹幕", "dm_short": "2.4亿", "raters": "158200人评",
+            "badge": "大会员", "badge_cls": "vip", "cover": "/static/covers/BV15e1BzeEoj.jpg",
+            "poster": "/static/covers/BV15e1BzeEoj.jpg", "bvid": "BV15e1BzeEoj", "year": "2025",
+            "air_date": "2024年5月12日开播", "update_note": "全8话 已完结",
+            "tags": ["热血", "战斗", "奇幻", "漫画改"],
+            "cast": "灶门炭治郎：花江夏树 · 灶门祢豆子：鬼头明里",
+            "cast_list": ["灶门炭治郎：花江夏树", "灶门祢豆子：鬼头明里", "我妻善逸：下野纮", "嘴平伊之助：松冈祯丞"],
+            "staff_list": ["原作：吾峠呼世晴", "导演：外崎春雄", "动画制作：ufotable"],
+            "synopsis": "为了迎接最终决战，鬼杀队全体剑士与柱级强者集结开展严酷的联合特训，羁绊与信念再次燃烧。",
+            "long_reviews": 284, "short_reviews": 27650,
+        },
+        {
+            "ep_id": "ep8468426", "md_id": "md28228778", "title": "间谍过家家 第三季", "ep_label": "全13话",
+            "score": "9.7", "chase_label": "1362.9万追番", "chase_short": "1362万", "views_label": "10.6亿播放",
+            "views_short": "10.6亿", "dm_label": "2.0亿弹幕", "dm_short": "2.0亿", "raters": "131040人评",
+            "badge": "大会员", "badge_cls": "vip", "cover": "/static/covers/BV1MZkvzzESB.jpg",
+            "poster": "/static/covers/BV1MZkvzzESB.jpg", "bvid": "BV1MZkvzzESB", "year": "2026",
+            "air_date": "2025年10月4日开播", "update_note": "全13话 已完结",
+            "tags": ["喜剧", "日常", "动作", "漫画改"],
+            "cast": "劳埃德：江口拓也 · 阿尼亚：种崎敦美 · 约尔：早见沙织",
+            "cast_list": ["劳埃德·福杰：江口拓也", "阿尼亚·福杰：种崎敦美", "约尔·福杰：早见沙织"],
+            "staff_list": ["原作：远藤达哉", "动画制作：WIT STUDIO × CloverWorks"],
+            "synopsis": "间谍父亲、杀手母亲与读心术女儿组成的临时家庭，在维护世界和平的秘密任务中继续上演温馨爆笑的日常。",
+            "long_reviews": 198, "short_reviews": 24110,
+        },
+        {
+            "ep_id": "ep8468427", "md_id": "md28228779", "title": "咒术回战 涩谷事变", "ep_label": "全23话",
+            "score": "9.6", "chase_label": "1353.1万追番", "chase_short": "1353万", "views_label": "11.4亿播放",
+            "views_short": "11.4亿", "dm_label": "2.3亿弹幕", "dm_short": "2.3亿", "raters": "124800人评",
+            "badge": "大会员", "badge_cls": "vip", "cover": "/static/covers/BV1u91kzKEBj.jpg",
+            "poster": "/static/covers/BV1u91kzKEBj.jpg", "bvid": "BV1u91kzKEBj", "year": "2024",
+            "air_date": "2023年7月6日开播", "update_note": "全23话 已完结",
+            "tags": ["热血", "战斗", "奇幻", "漫画改"],
+            "cast": "虎杖悠仁：榎木淳弥 · 五条悟：中村悠一",
+            "cast_list": ["虎杖悠仁：榎木淳弥", "伏黑惠：内田雄马", "五条悟：中村悠一"],
+            "staff_list": ["原作：芥见下下", "动画制作：MAPPA"],
+            "synopsis": "万圣节之夜的涩谷被神秘帐幕笼罩，咒术师们与特级咒灵展开空前激烈的全面对决。",
+            "long_reviews": 266, "short_reviews": 25900,
+        },
+        {
+            "ep_id": "ep8468428", "md_id": "md28228780", "title": "迷宫饭", "ep_label": "全24话",
+            "score": "9.8", "chase_label": "1298.1万追番", "chase_short": "1298万", "views_label": "6.5亿播放",
+            "views_short": "6.5亿", "dm_label": "1.1亿弹幕", "dm_short": "1.1亿", "raters": "89200人评",
+            "badge": "独家", "badge_cls": "excl", "cover": "/static/covers/BV1KB1rztE4P.jpg",
+            "poster": "/static/covers/BV1KB1rztE4P.jpg", "bvid": "BV1KB1rztE4P", "year": "2024",
+            "air_date": "2024年1月4日开播", "update_note": "全24话 已完结",
+            "tags": ["奇幻", "美食", "冒险", "喜剧"],
+            "cast": "莱欧斯：熊谷健太郎 · 玛露西尔：千本木彩花",
+            "cast_list": ["莱欧斯：熊谷健太郎", "玛露西尔：千本木彩花", "齐尔查克：泊明日菜", "先西：中博史"],
+            "staff_list": ["原作：九井谅子", "动画制作：TRIGGER"],
+            "synopsis": "冒险小队在地下城深处失去补给，为营救同伴毅然决定就地取材——将魔物烹饪成令人垂涎的美味料理！",
+            "long_reviews": 182, "short_reviews": 19540,
+        },
+        {
+            "ep_id": "ep8468429", "md_id": "md28228781", "title": "凡人修仙传 星海飞驰", "ep_label": "更新至第132话",
+            "score": "9.7", "chase_label": "1120.5万追番", "chase_short": "1120万", "views_label": "14.2亿播放",
+            "views_short": "14.2亿", "dm_label": "2.6亿弹幕", "dm_short": "2.6亿", "raters": "112400人评",
+            "badge": "独家", "badge_cls": "excl", "cover": "/static/covers/BV1Y11kzrEMd.jpg",
+            "poster": "/static/covers/BV1Y11kzrEMd.jpg", "bvid": "BV1Y11kzrEMd", "year": "2026",
+            "air_date": "2020年7月25日开播", "update_note": "每周六11:00更新",
+            "tags": ["国创", "修仙", "热血", "小说改"],
+            "cast": "韩立：钱文青 · 南宫婉：李诗萌",
+            "cast_list": ["韩立：钱文青", "南宫婉：李诗萌", "紫灵：乔诗语"],
+            "staff_list": ["原作：忘语", "制作：原力数字 × 万维猫动画"],
+            "synopsis": "普通山村穷小子韩立偶然踏入江湖小门派，凭借沉稳心智与不懈坚持，在弱肉强食的修仙界一步步成就大道。",
+            "long_reviews": 340, "short_reviews": 31200,
+        },
+        {
+            "ep_id": "ep8468430", "md_id": "md28228782", "title": "灵笼：落子无悔", "ep_label": "全16话",
+            "score": "9.6", "chase_label": "948.2万追番", "chase_short": "948万", "views_label": "7.9亿播放",
+            "views_short": "7.9亿", "dm_label": "1.6亿弹幕", "dm_short": "1.6亿", "raters": "104500人评",
+            "badge": "独家", "badge_cls": "excl", "cover": "/static/covers/BV1tBkezYELo.jpg",
+            "poster": "/static/covers/BV1tBkezYELo.jpg", "bvid": "BV1tBkezYELo", "year": "2025",
+            "air_date": "2025年5月23日开播", "update_note": "全16话 已完结",
+            "tags": ["科幻", "末日", "悬疑", "原创"],
+            "cast": "马克：李元韬 · 冉冰：陶典 · 白月魁：夏一可",
+            "cast_list": ["马克：李元韬", "冉冰：陶典", "白月魁：夏一可"],
+            "staff_list": ["制作：艺画开天", "出品：哔哩哔哩"],
+            "synopsis": "末日废土之上，灯塔与地面幸存者的命运交汇，关于玛娜生态终极秘密的棋局正式落子。",
+            "long_reviews": 215, "short_reviews": 22300,
+        },
+        {
+            "ep_id": "ep8468431", "md_id": "md28228783", "title": "雾山五行", "ep_label": "全7话",
+            "score": "9.9", "chase_label": "895.3万追番", "chase_short": "895万", "views_label": "5.4亿播放",
+            "views_short": "5.4亿", "dm_label": "9800万弹幕", "dm_short": "9800万", "raters": "98600人评",
+            "badge": "独家", "badge_cls": "excl", "cover": "/static/covers/BV12CyUzVEBP.jpg",
+            "poster": "/static/covers/BV12CyUzVEBP.jpg", "bvid": "BV12CyUzVEBP", "year": "2023",
+            "air_date": "2020年7月26日开播", "update_note": "全7话 已完结",
+            "tags": ["国风", "动作", "奇幻", "原创"],
+            "cast": "闻人翊悬：郭盛 · 苏小安：郝祥海",
+            "cast_list": ["闻人翊悬：郭盛", "苏小安：郝祥海"],
+            "staff_list": ["导演：林魂", "制作：六道无鱼动画工作室"],
+            "synopsis": "上古时期妖兽纵横，一位神秘道人授予阴阳五行使者特殊能力，火行闻人翊悬为救母私开巨阙神盾，卷入惊天纷争。",
+            "long_reviews": 195, "short_reviews": 18400,
+        },
+    ]
+
+
+@app.route("/anime/index")
+def anime_index_page():
+    active_sort = request.args.get("sort", "chase").strip() or "chase"
+    active_style = request.args.get("style", "").strip()
+    active_year = request.args.get("year", "").strip()
+    active_pay = request.args.get("pay", "").strip()
+    active_region = request.args.get("region", "").strip()
+    items = _bangumi_catalog_data()
+    if active_year:
+        items = [x for x in items if x["year"] == active_year] or items
+    if active_pay == "大会员":
+        items = [x for x in items if x["badge"] == "大会员"] or items
+    elif active_pay == "独家":
+        items = [x for x in items if x["badge"] == "独家"] or items
+    if active_sort == "score":
+        items = sorted(items, key=lambda x: float(x["score"]), reverse=True)
+    elif active_sort == "year":
+        items = sorted(items, key=lambda x: int(x["year"]), reverse=True)
+    filter_groups = [
+        ("类型", "style", ["全部", "正片", "电影", "其他"], active_style),
+        ("配音", "dub", ["全部", "原声", "中文配音"], ""),
+        ("地区", "region", ["全部", "日本", "中国大陆", "美国", "其他"], active_region),
+        ("状态", "status", ["全部", "完结", "连载"], ""),
+        ("版权", "copy", ["全部", "独家", "其他"], ""),
+        ("付费", "pay", ["全部", "免费", "大会员", "独家"], active_pay),
+        ("季度", "season", ["全部", "1月", "4月", "7月", "10月"], ""),
+        ("年份", "year", ["全部", "2026", "2025", "2024", "2023", "2022", "2021", "2020"], active_year),
+    ]
+    return render_template(
+        "anime_index.html",
+        items=items,
+        filter_groups=filter_groups,
+        active_sort=active_sort,
+        active_style=active_style,
+        active_year=active_year,
+        active_pay=active_pay,
+        query="",
+    )
+
+
+@app.route("/bangumi/play/<ep_id>")
+def bangumi_play_page(ep_id: str):
+    catalog = _bangumi_catalog_data()
+    bangumi = next((x for x in catalog if x["ep_id"] == ep_id or x["md_id"] == ep_id), catalog[0])
+    episodes = [
+        {"ep_id": f"{bangumi['ep_id']}_{i}" if i > 1 else bangumi["ep_id"], "num": i, "short_label": f"第{i}话", "title": f"第{i}话 启程之章", "vip": i >= 3}
+        for i in range(1, 21)
+    ]
+    bangumi_ctx = {**bangumi, "episodes": episodes}
+    current_ep = next((e for e in episodes if e["ep_id"] == ep_id), episodes[0])
+    comments = [
+        {"author": "星辰追番菌", "avatar": "/static/portals/anime_hero.jpg", "time": "2小时前", "text": "这一话的分镜和配乐衔接太神了，二刷依然鸡皮疙瘩起一身！"},
+        {"author": "弹幕礼仪观察员", "avatar": "/static/portals/anime_poster_alt.jpg", "time": "5小时前", "text": "ED响起的那一刻直接泪目，年度必看神作预定。"},
+        {"author": "深夜补番人", "avatar": "/static/portals/guochuang_hero.jpg", "time": "昨天", "text": "连刷十集停不下来，B站1080P60高码率画质真的顶！"},
+    ]
+    return render_template(
+        "bangumi_play.html",
+        bangumi=bangumi_ctx,
+        current_ep=current_ep,
+        comments=comments,
+        related_bangumi=[x for x in catalog if x["ep_id"] != bangumi["ep_id"]][:5],
+        query="",
+    )
+
+
+@app.route("/bangumi/media/<md_id>")
+def bangumi_media_page(md_id: str):
+    catalog = _bangumi_catalog_data()
+    bangumi = next((x for x in catalog if x["md_id"] == md_id or x["ep_id"] == md_id), catalog[0])
+    episodes = [
+        {"ep_id": f"{bangumi['ep_id']}_{i}" if i > 1 else bangumi["ep_id"], "num": i, "title": f"第{i}话 精彩剧情", "vip": i >= 3}
+        for i in range(1, 13)
+    ]
+    reviews = [
+        {"author": "漫评老饕", "time": "3天前", "text": "叙事节奏极为克制而动人，配乐与光影氛围把原作精髓放大了十倍，值得反复回味。"},
+        {"author": "周末追番派", "time": "1周前", "text": "人物塑造立体饱满，哪怕是配角也有完整的情感弧光，强烈推荐给所有动画爱好者！"},
+    ]
+    return render_template(
+        "bangumi_media.html",
+        bangumi={**bangumi, "episodes": episodes, "reviews": reviews},
+        query="",
+    )
+
+
+def _manga_catalog_data() -> list[dict[str, Any]]:
+    return [
+        {"mc_id": "mc26444", "title": "星穹旅人与白银之塔", "author": "青羽工作室", "genre": "奇幻", "status": "更新至142话", "cover": "/static/portals/anime_hero.jpg", "desc": "穿越星海的年轻绘师与沉睡千年的魔法少女携手解开白银之塔的古老预言。"},
+        {"mc_id": "mc26445", "title": "盛夏乐队日记", "author": "橘子汽水", "genre": "校园", "status": "更新至88话", "cover": "/static/portals/anime_poster_alt.jpg", "desc": "四位性格迥异的高中生在天台组建轻音社，用吉他与鼓点奏响属于夏天的旋律。"},
+        {"mc_id": "mc26446", "title": "山海御剑录", "author": "墨染九州", "genre": "古风", "status": "更新至210话", "cover": "/static/portals/guochuang_hero.jpg", "desc": "水墨仙侠世界里，落魄剑修偶得山海残卷，踏上斩妖除魔与寻道问心的传奇征程。"},
+        {"mc_id": "mc26447", "title": "霓虹侦探社", "author": "零点咖啡", "genre": "悬疑", "status": "更新至116话", "cover": "/static/portals/movie_hero.jpg", "desc": "赛博都市的雨夜里，只接奇案的私家侦探逐步揭开记忆交易背后的惊天阴谋。"},
+        {"mc_id": "mc26448", "title": "次元漫展风云", "author": "可乐加冰", "genre": "都市", "status": "更新至64话", "cover": "/static/portals/mall_hero.jpg", "desc": "同人画师与策展团队从零筹办大型ACG嘉年华的热血幕后喜剧故事。"},
+        {"mc_id": "mc26449", "title": "量子代码骑士", "author": "极客猫", "genre": "科幻", "status": "更新至95话", "cover": "/static/portals/cheese_hero.jpg", "desc": "当虚拟引擎与现实世界边界消融，天才程序员化身架构骑士守护数字文明。"},
+    ]
+
+
+@app.route("/manga")
+@app.route("/manga/detail/<mc_id>")
+def manga_portal(mc_id: str | None = None):
+    active_tab = request.args.get("tab", "home").strip() or "home"
+    active_genre = request.args.get("genre", "").strip()
+    catalog = _manga_catalog_data()
+    filtered = [m for m in catalog if not active_genre or m["genre"] == active_genre] or catalog
+    detail_manga = None
+    if mc_id:
+        m = next((x for x in catalog if x["mc_id"] == mc_id), catalog[0])
+        detail_manga = {
+            **m,
+            "chapters": [{"num": i, "title": f"第{i:03d}话 冒险启程"} for i in range(1, 25)],
+        }
+    return render_template(
+        "manga_portal.html",
+        active_tab=active_tab,
+        active_genre=active_genre,
+        manga_list=filtered,
+        detail_manga=detail_manga,
+        query="",
+    )
+
+
+@app.route("/game")
+@app.route("/game/ranks")
+@app.route("/game/discover")
+@app.route("/game/mine")
+def game_portal():
+    path = request.path
+    if path.startswith("/game/ranks"):
+        active_tab, page_title = "ranks", "游戏排行榜"
+    elif path.startswith("/game/discover"):
+        active_tab = "topic" if request.args.get("tab") == "topic" else "discover"
+        page_title = "发现好游戏"
+    elif path.startswith("/game/mine"):
+        active_tab, page_title = "mine", "我的游戏"
+    else:
+        active_tab, page_title = "home", "游戏中心"
+    active_cat = request.args.get("cat", "").strip()
+    games = [
+        {"name": "星穹远征：终末纪元", "subtitle": "次时代开放世界战术RPG · 公测福利全服开启", "score": "9.4", "genre": "二次元 · 角色扮演", "badge": "官方推荐", "cta": "下载", "cover": "/static/covers/BV1tBkezYELo.jpg"},
+        {"name": "山海剑匣（PC端游版）", "subtitle": "国风开放大世界动作冒险，支持跨端互通", "score": "9.2", "genre": "动作 · 国风", "badge": "PC端游", "cta": "下载", "cover": "/static/portals/guochuang_hero.jpg"},
+        {"name": "蔚蓝战线：星海计划", "subtitle": "经典二次元策略养成与实时海战", "score": "8.9", "genre": "策略 · 养成", "badge": "热游榜第1", "cta": "下载", "cover": "/static/portals/anime_hero.jpg"},
+        {"name": "像素工坊物语", "subtitle": "自由建造与多人联机沙盒生存佳作", "score": "9.1", "genre": "沙盒 · 独立游戏", "badge": "口碑精选", "cta": "下载", "cover": "/static/covers/BV1Y11kzrEMd.jpg"},
+        {"name": "节奏霓虹 Live", "subtitle": "收录百首人气ACG原声的高帧率音游", "score": "9.5", "genre": "音乐 · 休闲", "badge": "新游榜第2", "cta": "预约", "cover": "/static/portals/anime_poster_alt.jpg"},
+        {"name": "苍穹机甲联赛", "subtitle": "硬核3V3机甲竞技对抗，赛季冲分开启", "score": "8.7", "genre": "竞技 · 射击", "badge": "赛事联动", "cta": "下载", "cover": "/static/covers/BV1u91kzKEBj.jpg"},
+        {"name": "幻境卡牌大师", "subtitle": "深度构筑与快节奏策略对决", "score": "8.8", "genre": "卡牌 · 策略", "badge": "新游预约", "cta": "预约", "cover": "/static/portals/mall_hero.jpg"},
+        {"name": "荒野星途", "subtitle": "轻科幻合作探索与基地建设", "score": "9.0", "genre": "生存 · 冒险", "badge": "预约热榜", "cta": "预约", "cover": "/static/portals/movie_hero.jpg"},
+        {"name": "长安百妖录", "subtitle": "盛唐志怪国风回合制RPG", "score": "8.6", "genre": "回合 · 国风", "badge": "新游榜第5", "cta": "下载", "cover": "/static/covers/BV12CyUzVEBP.jpg"},
+        {"name": "代码世界：架构师", "subtitle": "硬核逻辑解谜与自动化产线建造", "score": "9.3", "genre": "独立 · 模拟", "badge": "编辑推荐", "cta": "下载", "cover": "/static/portals/cheese_hero.jpg"},
+    ]
+    rank_columns = [
+        ("热门游戏榜", games[:5]),
+        ("PC端游榜", games[1:6]),
+        ("游戏预约榜", games[4:9]),
+    ]
+    return render_template(
+        "game_portal.html",
+        active_tab=active_tab,
+        active_cat=active_cat,
+        page_title=page_title,
+        games=games,
+        rank_columns=rank_columns,
+        query="",
+    )
+
+
+@app.route("/match")
+@app.route("/match/competition")
+@app.route("/match/detail/<match_id>")
+def match_portal(match_id: str | None = None):
+    tournaments = [
+        {"slug": "pgl-major", "name": "2026 PGL 新加坡 Major", "period": "12.05 - 12.18", "status": "淘汰赛直播中"},
+        {"slug": "vct-inv", "name": "2026 无畏契约源能国际邀请赛", "period": "12.08 - 12.22", "status": "半决赛"},
+        {"slug": "ivl-autumn", "name": "第五人格 2026 IVL 秋季赛", "period": "10.01 - 01.04", "status": "常规赛"},
+        {"slug": "sh-masters", "name": "2026 上海电竞大师赛", "period": "12.14 - 12.20", "status": "即将开赛"},
+    ]
+    matches = [
+        {
+            "id": "37893", "tournament": "2026 英雄联盟冬季邀请赛", "stage": "循环赛", "time": "12-09 17:00",
+            "team_a": "BLG", "region_a": "LPL", "team_b": "T1", "region_b": "LCK", "score": "2 : 1", "bvid": "BV1tBkezYELo",
+            "stats": [("总击杀", "38", "29"), ("经济领先", "+6.4k", "-6.4k"), ("控龙数", "7", "4"), ("推塔数", "19", "11"), ("场均时长", "31:42", "31:42")],
+        },
+        {
+            "id": "37894", "tournament": "PGL 新加坡 Major", "stage": "淘汰赛 BO3", "time": "12-10 17:00",
+            "team_a": "G2", "region_a": "EU", "team_b": "NAVI", "region_b": "EU", "score": "2 : 0", "bvid": "BV1u91kzKEBj",
+            "stats": [("总回合胜场", "26", "17"), ("ADR 场均伤害", "86.4", "74.1"), ("首杀成功率", "61%", "39%"), ("残局胜率", "58%", "42%")],
+        },
+        {
+            "id": "37895", "tournament": "无畏契约源能邀请赛", "stage": "半决赛", "time": "12-10 19:00",
+            "team_a": "EDG", "region_a": "CN", "team_b": "PRX", "region_b": "APAC", "score": "VS", "bvid": "BV1Y11kzrEMd",
+            "stats": [("近期胜率", "78%", "71%"), ("图池胜率", "69%", "65%"), ("战队积分", "1840", "1795")],
+        },
+        {
+            "id": "37896", "tournament": "第五人格 2026 IVL 秋季赛", "stage": "常规赛", "time": "12-11 16:00",
+            "team_a": "Wolves", "region_a": "IVL", "team_b": "GG", "region_b": "IVL", "score": "VS", "bvid": "BV15e1BzeEoj",
+            "stats": [("监管者四抓率", "32%", "27%"), ("求生者三跑率", "41%", "38%"), ("积分榜排名", "#1", "#2")],
+        },
+    ]
+    active_match = next((m for m in matches if m["id"] == match_id), None) if match_id else None
+    if match_id and not active_match:
+        active_match = matches[0]
+    return render_template(
+        "match_portal.html",
+        tournaments=tournaments,
+        matches=matches,
+        active_match=active_match,
+        query="",
+    )
+
+
 @app.route("/movie")
+@app.route("/tv")
+@app.route("/documentary")
+@app.route("/variety")
 def movie_portal():
     active_genre = request.args.get("genre", "").strip()
     active_region = request.args.get("region", "").strip()

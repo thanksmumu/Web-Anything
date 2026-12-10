@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block title %}{{ page_title }} - 哔哩哔哩游戏中心{% endblock %}
+
+{% block body %}
+<!-- Dedicated Bilibili Game Center sub-header matching real game.bilibili.com/platform -->
+<div class="bgame-topbar">
+  <div class="bili-container bgame-topbar-inner">
+    <div class="bgame-brand">
+      <a href="/game" class="bgame-logo">bilibili 游戏</a>
+      <a href="/" class="bgame-nav">主站</a>
+      <a href="/game" class="bgame-nav {% if active_tab == 'home' %}on{% endif %}">首页</a>
+      <a href="/game/ranks" class="bgame-nav {% if active_tab == 'ranks' %}on{% endif %}">排行榜</a>
+      <a href="/game/discover" class="bgame-nav {% if active_tab == 'discover' %}on{% endif %}">发现</a>
+      <a href="/game/discover?tab=topic" class="bgame-nav {% if active_tab == 'topic' %}on{% endif %}">专题 WIKI</a>
+      <a href="/vip" class="bgame-nav">大会员礼包</a>
+      <a href="/game/mine" class="bgame-nav {% if active_tab == 'mine' %}on{% endif %}">我的</a>
+    </div>
+    <div class="bgame-right-nav">
+      <a href="/game/mine">已玩游戏</a>
+      <a href="/game/mine?type=reserve">预约游戏</a>
+      <a href="/history">浏览历史</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Banner + Recently Played Panel -->
+<section class="bgame-hero-band">
+  <div class="bili-container bgame-hero-grid">
+    <div class="bgame-hero-main" style="background-image: linear-gradient(90deg, rgba(16,22,34,0.88) 0%, rgba(16,22,34,0.35) 60%, rgba(16,22,34,0.65) 100%), url('{{ games[0].cover }}');">
+      <div class="bgame-hero-content">
+        <span class="bgame-hero-tag">{{ games[0].badge }}</span>
+        <h1>{{ games[0].name }}</h1>
+        <p>{{ games[0].subtitle }}</p>
+        <div class="bgame-hero-actions">
+          <button type="button" class="bgame-dl-btn">立即下载</button>
+          <a href="/game/ranks" class="bgame-more-btn">查看热游榜 ›</a>
+        </div>
+      </div>
+    </div>
+    <aside class="bgame-recent-card">
+      <div class="bgame-recent-head"><strong>最近在玩</strong> <a href="/game/mine">管理 ›</a></div>
+      {% for rg in games[:3] %}
+      <a class="bgame-recent-row" href="/game/mine?game={{ loop.index }}">
+        <img src="{{ rg.cover }}" alt="{{ rg.name }}">
+        <div>
+          <div class="bgame-recent-name">{{ rg.name }}</div>
+          <div class="bgame-recent-meta">★ {{ rg.score }} · {{ rg.genre }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </aside>
+  </div>
+</section>
+
+<main class="bili-container bgame-main">
+  {% if active_tab in ('discover', 'topic') %}
+  <div class="bgame-cat-strip">
+    {% for cat in ['全部','二次元','角色扮演','卡牌','策略','动作','沙盒','独立游戏','PC端游','新游预约'] %}
+    <a class="bgame-cat-pill {% if active_cat == cat or (not active_cat and cat == '全部') %}on{% endif %}" href="/game/discover?cat={{ cat | urlencode }}">{{ cat }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- Recommended Games 5-col grid -->
+  <div class="bgame-sec-head">
+    <h2>{% if active_tab == 'ranks' %}全站游戏热榜{% elif active_tab == 'discover' %}游戏发现与合集{% elif active_tab == 'mine' %}我的游戏库与预约{% else %}推荐游戏{% endif %}</h2>
+    <a href="/game/discover">换一换 ↻</a>
+  </div>
+  <div class="bgame-grid">
+    {% for g in games %}
+    <div class="bgame-card">
+      <div class="bgame-cover">
+        <img src="{{ g.cover }}" alt="{{ g.name }}">
+        <span class="bgame-tag">{{ g.badge }}</span>
+      </div>
+      <div class="bgame-info">
+        <div class="bgame-name">{{ g.name }}</div>
+        <div class="bgame-meta">★ {{ g.score }} · {{ g.genre }}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- 3-Column Game Ranking Strip matching real game.bilibili.com/platform -->
+  <section class="bgame-rank-cols">
+    {% for col_title, col_items in rank_columns %}
+    <div class="bgame-rank-box">
+      <div class="bgame-rank-head">
+        <h3>{{ col_title }}</h3>
+        <a href="/game/ranks">查看更多 ›</a>
+      </div>
+      {% for item in col_items %}
+      <div class="bgame-rank-row">
+        <span class="bgame-rank-num {% if loop.index <= 3 %}top{% endif %}">{{ loop.index }}</span>
+        <img src="{{ item.cover }}" alt="{{ item.name }}">
+        <div class="bgame-rank-meta">
+          <div class="bgame-rank-name">{{ item.name }}</div>
+          <div class="bgame-rank-sub">★ {{ item.score }} · {{ item.genre }}</div>
+        </div>
+        <button type="button" class="bgame-pill-btn">{{ item.cta }}</button>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </section>
+</main>
+
+<style>
+.bgame-topbar { background: #fff; border-bottom: 1px solid #e3e5e7; }
+.bgame-topbar-inner { height: 50px; display: flex; justify-content: space-between; align-items: center; }
+.bgame-brand { display: flex; align-items: center; gap: 22px; }
+.bgame-logo { font-size: 17px; font-weight: 700; color: #00aeec; text-decoration: none; }
+.bgame-nav { font-size: 14px; color: #18191c; text-decoration: none; }
+.bgame-nav.on, .bgame-nav:hover { color: #00aeec; font-weight: 600; }
+.bgame-right-nav { display: flex; gap: 18px; font-size: 13px; }
+.bgame-right-nav a { color: #61666d; text-decoration: none; }
+.bgame-hero-band { background: #1c222e; padding: 20px 0; }
+.bgame-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; }
+.bgame-hero-main { border-radius: 12px; min-height: 230px; background-size: cover; background-position: center; padding: 28px 32px; color: #fff; display: flex; align-items: center; }
+.bgame-hero-tag { display: inline-block; background: #fb7299; padding: 2px 9px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+.bgame-hero-content h1 { margin: 0 0 8px; font-size: 28px; }
+.bgame-hero-content p { margin: 0 0 18px; color: #d8dee9; font-size: 14px; }
+.bgame-hero-actions { display: flex; gap: 12px; align-items: center; }
+.bgame-dl-btn { background: #fb7299; color: #fff; border: 0; border-radius: 8px; padding: 9px 24px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.bgame-more-btn { color: #fff; text-decoration: none; font-size: 13px; opacity: 0.9; }
+.bgame-recent-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 16px; color: #fff; }
+.bgame-recent-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 12px; }
+.bgame-recent-head a { color: #8ad3f8; font-size: 12px; text-decoration: none; }
+.bgame-recent-row { display: flex; gap: 10px; align-items: center; text-decoration: none; color: #fff; margin-bottom: 10px; }
+.bgame-recent-row img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.bgame-recent-name { font-size: 13px; font-weight: 600; }
+.bgame-recent-meta { font-size: 11px; color: #b8c2d0; margin-top: 3px; }
+.bgame-main { padding-top: 24px; padding-bottom: 48px; }
+.bgame-cat-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.bgame-cat-pill { padding: 6px 14px; border-radius: 18px; background: #f6f7f8; color: #61666d; text-decoration: none; font-size: 13px; }
+.bgame-cat-pill.on, .bgame-cat-pill:hover { background: #00aeec; color: #fff; }
+.bgame-sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.bgame-sec-head h2 { margin: 0; font-size: 20px; color: #18191c; }
+.bgame-sec-head a { font-size: 13px; color: #61666d; text-decoration: none; }
+.bgame-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin-bottom: 30px; }
+.bgame-card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #eceef0; }
+.bgame-cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+.bgame-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bgame-tag { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.65); color: #fff; font-size: 11px; padding: 2px 7px; border-radius: 4px; }
+.bgame-info { padding: 10px 12px; }
+.bgame-name { font-size: 14px; font-weight: 600; color: #18191c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bgame-meta { font-size: 12px; color: #9499a0; margin-top: 4px; }
+.bgame-rank-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bgame-rank-box { background: #f6f7f8; border-radius: 12px; padding: 18px; }
+.bgame-rank-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.bgame-rank-head h3 { margin: 0; font-size: 17px; color: #18191c; }
+.bgame-rank-head a { font-size: 12px; color: #9499a0; text-decoration: none; }
+.bgame-rank-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e9ebee; }
+.bgame-rank-row:last-child { border-bottom: 0; }
+.bgame-rank-num { width: 22px; text-align: center; font-weight: 700; color: #9499a0; font-size: 14px; }
+.bgame-rank-num.top { color: #fb7299; }
+.bgame-rank-row img { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.bgame-rank-meta { flex: 1; min-width: 0; }
+.bgame-rank-name { font-size: 14px; font-weight: 600; color: #18191c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bgame-rank-sub { font-size: 12px; color: #9499a0; margin-top: 2px; }
+.bgame-pill-btn { background: #fff0f4; color: #fb7299; border: 1px solid #ffc9d8; border-radius: 16px; padding: 5px 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+</style>
+{% endblock %}

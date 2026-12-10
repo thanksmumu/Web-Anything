@@ -350,8 +350,26 @@ def web_messenger():
 @app.route("/docs")
 @app.route("/drive/home")
 @app.route("/drive/home/")
+@app.route("/drive/me")
+@app.route("/drive/me/")
+@app.route("/drive/shared")
+@app.route("/drive/shared/")
+@app.route("/drive/favorites")
+@app.route("/drive/favorites/")
+@app.route("/drive/trash")
+@app.route("/drive/trash/")
 def web_docs():
-    tab = request.args.get("tab", "recent").strip()
+    p = request.path.rstrip("/")
+    default_tab = "recent"
+    if p == "/drive/me":
+        default_tab = "mine"
+    elif p == "/drive/shared":
+        default_tab = "shared"
+    elif p == "/drive/favorites":
+        default_tab = "starred"
+    elif p == "/drive/trash":
+        default_tab = "trash"
+    tab = request.args.get("tab", default_tab).strip() or default_tab
     folder = request.args.get("folder", "").strip()
     conn = get_conn()
     try:
@@ -390,6 +408,7 @@ def web_docs():
 
 
 @app.route("/docs/<doc_id>")
+@app.route("/docx/<doc_id>")
 def web_doc_editor(doc_id: str):
     conn = get_conn()
     try:
@@ -398,9 +417,15 @@ def web_doc_editor(doc_id: str):
                FROM docs d JOIN users u ON u.uid = d.owner_uid WHERE d.id = ?""",
             (doc_id,),
         ).fetchone()
+        if not row and request.path.startswith("/docx/"):
+            row = conn.execute(
+                """SELECT d.*, u.name AS owner_name, u.avatar_bg, u.avatar_text, u.avatar_url
+                   FROM docs d JOIN users u ON u.uid = d.owner_uid ORDER BY d.is_pinned DESC, d.updated_at DESC LIMIT 1"""
+            ).fetchone()
         if not row:
             abort(404)
         doc = dict(row)
+        doc_id = doc["id"]
         comments = [
             dict(r)
             for r in conn.execute(
@@ -427,8 +452,11 @@ def web_doc_editor(doc_id: str):
 
 @app.route("/calendar")
 @app.route("/calendar/week")
+@app.route("/calendar/month")
+@app.route("/calendar/day")
 def web_calendar():
-    view = request.args.get("view", "week").strip()
+    default_view = "month" if request.path.rstrip("/") == "/calendar/month" else ("day" if request.path.rstrip("/") == "/calendar/day" else "week")
+    view = request.args.get("view", default_view).strip() or default_view
     if view not in ("day", "week", "month"):
         view = "week"
     conn = get_conn()
@@ -569,8 +597,129 @@ def web_base():
     return redirect("/docs/doc_okrs_q4")
 
 
+@app.route("/calendar/settings")
+def web_calendar_settings():
+    return render_template("web/calendar_settings.html", nav_active="calendar")
+
+
+def _starlab_minutes_catalog() -> list[dict[str, Any]]:
+    return [
+        {
+            "id": "min_starlab_weekly", "title": "智能纪要：星辰多模态模型周例会", "badge": "团队",
+            "duration": "42 分 18 秒", "clock_total": "42:18", "owner": "林知行",
+            "created_str": "2026年12月09日 下午3:30", "scope": "home",
+            "thumb_bg": "linear-gradient(135deg, #2563eb, #38bdf8)", "thumb_label": "多模态周例会",
+            "speakers": [{"name": "林知行", "pct": 48}, {"name": "陈思远", "pct": 32}, {"name": "苏婉清", "pct": 20}],
+            "summary_intro": "会议同步了星辰研究院 Q4 多模态评测基准与长上下文推理优化进展，明确了本周发版前验收清单。",
+            "summary_bullets": [
+                "评测指标：视觉理解与多步工具调用准确率较上周提升 4.2%，端到端延迟下降 18%。",
+                "上线节奏：周五前完成灰度集群压测与回滚预案演练，下周一全量切换。",
+                "跨组协作：文档组与算力平台组同步更新实验追踪多维表格。",
+            ],
+            "todos": ["林知行：周四晚前提交最终评测报告至星辰知识库", "陈思远：完成推理网关 P99 延迟压测并同步群内"],
+            "chapters": [
+                {"ts": "00:05", "title": "Q4 多模态基准最新评测结论", "desc": "回顾核心指标变化及典型错例归因分析。"},
+                {"ts": "18:40", "title": "推理链路延迟优化方案讨论", "desc": "确定 KV-Cache 复用与批处理参数配置。"},
+                {"ts": "33:15", "title": "下周发版排期与行动项确认", "desc": "明确各模块负责人与验收时间节点。"},
+            ],
+            "transcript": [
+                {"speaker": "林知行", "ts": "00:08", "text": "大家好，我们今天主要对齐一下 Q4 多模态评测集和推理延迟优化的最新结果。"},
+                {"speaker": "陈思远", "ts": "04:22", "text": "开启连续批处理和前缀缓存后，P95 响应时间从 1.9 秒降到了 1.45 秒。"},
+                {"speaker": "苏婉清", "ts": "19:10", "text": "我会把这批评测对比图表同步到星辰云文档和 OKR 看板里，方便大家复盘。"},
+            ],
+        },
+        {
+            "id": "min_starlab_arch", "title": "星辰协同平台架构评审会", "badge": "研发",
+            "duration": "28 分 45 秒", "clock_total": "28:45", "owner": "陈思远",
+            "created_str": "2026年12月07日 上午10:30", "scope": "shared",
+            "thumb_bg": "linear-gradient(135deg, #4f46e5, #818cf8)", "thumb_label": "架构评审会",
+            "speakers": [{"name": "陈思远", "pct": 55}, {"name": "林知行", "pct": 45}],
+            "summary_intro": "围绕文档协同编辑一致性与消息实时推送通道开展技术方案评审。",
+            "summary_bullets": [
+                "协同编辑：统一采用增量操作日志 + 定时快照落盘，保障断网重连零丢失。",
+                "权限校验：细化知识库节点级只读/可编辑权限继承规则。",
+            ],
+            "todos": ["陈思远：输出协同状态机接口文档 v1.2"],
+            "chapters": [
+                {"ts": "00:12", "title": "实时协同引擎选型对比", "desc": "分析操作转换与无冲突复制数据类型的工程成本。"},
+                {"ts": "15:00", "title": "权限继承与审计日志设计", "desc": "明确企业空间与外部协作者边界策略。"},
+            ],
+            "transcript": [
+                {"speaker": "陈思远", "ts": "00:15", "text": "这次评审重点看文档并发编辑冲突消解与知识库权限校验链路。"},
+                {"speaker": "林知行", "ts": "11:40", "text": "建议把审批流状态变更也接入统一事件总线，减少前端轮询。"},
+            ],
+        },
+        {
+            "id": "min_starlab_guide", "title": "快速上手飞书妙记", "badge": "示例",
+            "duration": "3 分 27 秒", "clock_total": "03:27", "owner": "林知行",
+            "created_str": "2026年12月01日 下午2:08", "scope": "me",
+            "thumb_bg": "linear-gradient(135deg, #0ea5e9, #14b8a6)", "thumb_label": "快速上手妙记",
+            "speakers": [{"name": "飞书妙记助手", "pct": 90}, {"name": "林知行", "pct": 10}],
+            "summary_intro": "介绍飞书妙记的音视频转文字、智能纪要生成、章节提炼与评论协作能力。",
+            "summary_bullets": [
+                "生成方式：视频会议开启录制后自动生成妙记，也支持直接录音或上传本地音视频。",
+                "展示与操作：左侧播放音视频并按发言人分段，右侧自动生成智能纪要与逐字稿。",
+                "搜索与协作：支持关键词检索定位、划词高亮评论及一键分享给群成员。",
+            ],
+            "todos": ["体验在视频会议结束后自动生成智能会议纪要"],
+            "chapters": [
+                {"ts": "00:03", "title": "飞书妙记核心使用方法介绍", "desc": "了解会议录制、音频上传及自动转文字流程。"},
+                {"ts": "01:43", "title": "智能纪要与 AI 辅助协作技巧", "desc": "掌握章节纪要、待办提取、跳过空白与字幕翻译功能。"},
+            ],
+            "transcript": [
+                {"speaker": "飞书妙记助手", "ts": "00:05", "text": "欢迎使用飞书妙记，只需一键录制会议即可自动生成精准的文字记录与 AI 会议纪要。"},
+                {"speaker": "飞书妙记助手", "ts": "01:45", "text": "点击右侧任意一句文字即可瞬间跳转到对应音视频时间点，大幅提升复盘效率。"},
+            ],
+        },
+    ]
+
+
+@app.route("/minutes")
+@app.route("/minutes/home")
+@app.route("/minutes/me")
+@app.route("/minutes/shared")
+@app.route("/minutes/trash")
+def web_minutes_list():
+    p = request.path.rstrip("/")
+    tab_map = {
+        "/minutes": ("home", "主页"),
+        "/minutes/home": ("home", "主页"),
+        "/minutes/me": ("me", "我的内容"),
+        "/minutes/shared": ("shared", "共享内容"),
+        "/minutes/trash": ("trash", "回收站"),
+    }
+    active_tab, page_title = tab_map.get(p, ("home", "主页"))
+    q = request.args.get("q", "").strip()
+    catalog = _starlab_minutes_catalog()
+    if active_tab == "me":
+        items = [m for m in catalog if m["owner"] == "林知行"]
+    elif active_tab == "shared":
+        items = [m for m in catalog if m["scope"] == "shared"] or catalog[:2]
+    elif active_tab == "trash":
+        items = catalog[-1:]
+    else:
+        items = catalog
+    return render_template(
+        "web/minutes.html",
+        active_tab=active_tab,
+        page_title=page_title,
+        minutes_list=items,
+        q=q,
+    )
+
+
+@app.route("/minutes/<min_id>")
+def web_minutes_detail(min_id: str):
+    catalog = _starlab_minutes_catalog()
+    minute = next((m for m in catalog if m["id"] == min_id), catalog[0])
+    return render_template("web/minutes_detail.html", minute=minute)
+
+
 @app.route("/wiki")
-def web_wiki():
+@app.route("/wiki/spaces")
+@app.route("/wiki/spaces/")
+@app.route("/wiki/<node_id>")
+def web_wiki(node_id: str | None = None):
     conn = get_conn()
     try:
         rows = [

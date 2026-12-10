@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ minute.title }} - 飞书妙记</title>
+  <link rel="stylesheet" href="/static/feishu.css">
+  <style>
+    body { margin: 0; background: #fff; color: #1f2329; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; }
+    .fmd-topbar { height: 56px; border-bottom: 1px solid #eceef2; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .fmd-left-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .fmd-back { text-decoration: none; color: #646a73; font-size: 18px; padding: 4px 8px; border-radius: 6px; }
+    .fmd-back:hover { background: #f2f3f5; }
+    .fmd-logo { width: 26px; height: 26px; border-radius: 6px; background: linear-gradient(135deg, #4b6bfb, #7c5dfa); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0; }
+    .fmd-title-wrap h1 { margin: 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .fmd-badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; background: #e8f0ff; color: #3370ff; font-weight: 500; }
+    .fmd-meta { font-size: 12px; color: #8f959e; margin-top: 2px; }
+    .fmd-right-head { display: flex; align-items: center; gap: 10px; }
+    .fmd-btn { background: #fff; border: 1px solid #dee0e3; border-radius: 6px; padding: 6px 12px; font-size: 13px; color: #1f2329; cursor: pointer; }
+    .fmd-share { background: #3370ff; border: 0; border-radius: 6px; padding: 7px 14px; font-size: 13px; color: #fff; font-weight: 500; cursor: pointer; }
+    .fmd-split { display: grid; grid-template-columns: 1.35fr 1fr; min-height: calc(100vh - 57px); }
+    .fmd-media-col { border-right: 1px solid #eceef2; padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
+    .fmd-video { aspect-ratio: 16 / 9; border-radius: 10px; background: {{ minute.thumb_bg }}; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 24px; color: #fff; overflow: hidden; }
+    .fmd-play-center { margin: auto; width: 64px; height: 64px; border-radius: 50%; background: rgba(15,23,42,0.55); border: 2px solid rgba(255,255,255,0.85); color: #fff; font-size: 24px; display: grid; place-items: center; cursor: pointer; }
+    .fmd-controls { background: rgba(15,23,42,0.52); border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .fmd-subtabs { display: flex; gap: 24px; border-bottom: 1px solid #eceef2; font-size: 14px; }
+    .fmd-subtabs button { background: transparent; border: 0; padding: 10px 0; color: #646a73; cursor: pointer; border-bottom: 2px solid transparent; }
+    .fmd-subtabs button.active { color: #3370ff; font-weight: 600; border-bottom-color: #3370ff; }
+    .fmd-speaker-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: center; padding: 10px 0; font-size: 13px; }
+    .fmd-spk-bar { height: 6px; background: #eef0f4; border-radius: 4px; overflow: hidden; }
+    .fmd-spk-fill { height: 100%; background: #3370ff; border-radius: 4px; }
+    .fmd-ai-col { display: flex; flex-direction: column; padding: 0 22px 28px; }
+    .fmd-ai-tabs { display: flex; gap: 24px; border-bottom: 1px solid #eceef2; }
+    .fmd-ai-tabs button { background: transparent; border: 0; padding: 14px 0; font-size: 14px; color: #646a73; cursor: pointer; border-bottom: 2px solid transparent; }
+    .fmd-ai-tabs button.active { color: #3370ff; font-weight: 600; border-bottom-color: #3370ff; }
+    .fmd-card { background: #fafbfc; border: 1px solid #eceef2; border-radius: 10px; padding: 16px 18px; margin-top: 16px; }
+    .fmd-card h2 { margin: 0 0 10px; font-size: 14px; color: #6b4eff; display: flex; align-items: center; gap: 6px; }
+    .fmd-bullets { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; color: #1f2329; line-height: 1.75; }
+    .fmd-chap { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0f1f4; font-size: 13px; }
+    .fmd-chap:last-child { border-bottom: 0; }
+    .fmd-ts { color: #3370ff; font-family: ui-monospace, monospace; font-size: 12px; white-space: nowrap; padding-top: 2px; }
+    .fmd-trans-item { padding: 12px 0; border-bottom: 1px solid #f0f1f4; font-size: 13.5px; line-height: 1.65; }
+    .fmd-trans-head { font-size: 12.5px; color: #646a73; margin-bottom: 4px; display: flex; gap: 10px; }
+    .fmd-trans-head strong { color: #1f2329; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header class="fmd-topbar">
+    <div class="fmd-left-head">
+      <a class="fmd-back" href="/minutes/home" title="返回妙记主页">‹</a>
+      <span class="fmd-logo">M</span>
+      <div class="fmd-title-wrap">
+        <h1>{{ minute.title }} <span class="fmd-badge">{{ minute.badge }}</span></h1>
+        <div class="fmd-meta">{{ minute.created_str }} · {{ minute.duration }} · 归属：{{ minute.owner }}</div>
+      </div>
+    </div>
+    <div class="fmd-right-head">
+      <button type="button" class="fmd-btn">个人热词</button>
+      <button type="button" class="fmd-btn">🌐 源语言 ⌄</button>
+      <button type="button" class="fmd-share" id="fmd-share-btn">👥 分享</button>
+    </div>
+  </header>
+
+  <div class="fmd-split">
+    <section class="fmd-media-col">
+      <div class="fmd-video">
+        <div style="font-size:24px;font-weight:700;">{{ minute.title }}</div>
+        <button type="button" class="fmd-play-center" id="fmd-play-btn">▶</button>
+        <div class="fmd-controls">
+          <span>▶ &nbsp; ↺15 &nbsp; ↻15 &nbsp; 🔊 &nbsp; <span id="fmd-clock">00:00</span> / {{ minute.clock_total }}</span>
+          <span>1x &nbsp; CC &nbsp; ⛶</span>
+        </div>
+      </div>
+
+      <div class="fmd-subtabs">
+        <button type="button" class="active">发言人 ({{ minute.speakers | length }})</button>
+        <button type="button">会议信息</button>
+        <button type="button">会议片段</button>
+      </div>
+
+      <div>
+        {% for spk in minute.speakers %}
+        <div class="fmd-speaker-row">
+          <span><strong>{{ spk.name }}</strong> <small style="color:#8f959e;">{{ spk.pct }}%</small></span>
+          <div class="fmd-spk-bar"><div class="fmd-spk-fill" style="width:{{ spk.pct }}%;"></div></div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <aside class="fmd-ai-col">
+      <div class="fmd-ai-tabs">
+        <button type="button" class="active" data-pane="summary">智能纪要</button>
+        <button type="button" data-pane="transcript">文字记录</button>
+      </div>
+
+      <div id="pane-summary">
+        <div class="fmd-card">
+          <h2>✦ 会议纪要</h2>
+          <div style="font-size:13.5px;color:#373c43;">{{ minute.summary_intro }}</div>
+          <ul class="fmd-bullets">
+            {% for b in minute.summary_bullets %}
+            <li>{{ b }}</li>
+            {% endfor %}
+          </ul>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid #eceef2;font-size:13px;">
+            <strong>待办事项</strong>
+            <ul class="fmd-bullets" style="margin-top:6px;">
+              {% for td in minute.todos %}<li>{{ td }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+
+        <div class="fmd-card">
+          <h2>✦ 章节纪要</h2>
+          {% for ch in minute.chapters %}
+          <div class="fmd-chap">
+            <span class="fmd-ts">{{ ch.ts }}</span>
+            <div>
+              <strong style="display:block;margin-bottom:4px;">{{ ch.title }}</strong>
+              <span style="color:#646a73;line-height:1.6;">{{ ch.desc }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div id="pane-transcript" class="hidden">
+        {% for seg in minute.transcript %}
+        <div class="fmd-trans-item">
+          <div class="fmd-trans-head"><strong>{{ seg.speaker }}</strong><span>{{ seg.ts }}</span></div>
+          <div>{{ seg.text }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    document.querySelectorAll('.fmd-ai-tabs button').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.fmd-ai-tabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const p = btn.dataset.pane;
+        document.getElementById('pane-summary').classList.toggle('hidden', p !== 'summary');
+        document.getElementById('pane-transcript').classList.toggle('hidden', p !== 'transcript');
+      };
+    });
+    const pb = document.getElementById('fmd-play-btn');
+    if (pb) pb.onclick = () => { pb.textContent = pb.textContent === '▶' ? '❚❚' : '▶'; };
+    const sb = document.getElementById('fmd-share-btn');
+    if (sb) sb.onclick = () => { sb.textContent = '✓ 已复制妙记链接'; };
+  </script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block title %}{{ bangumi.title }} - 番剧详情 - 哔哩哔哩{% endblock %}
+
+{% block body %}
+<!-- Blurred dark media hero matching real /bangumi/media/md* -->
+<section class="bm-hero" style="background-image: linear-gradient(110deg, rgba(24,30,44,0.86) 0%, rgba(36,46,66,0.78) 55%, rgba(20,24,36,0.92) 100%), url('{{ bangumi.cover }}');">
+  <div class="bili-container bm-hero-inner">
+    <div class="bm-poster-box">
+      <img src="{{ bangumi.poster }}" alt="{{ bangumi.title }}">
+    </div>
+    <div class="bm-hero-info">
+      <div class="bm-title-row">
+        <h1>{{ bangumi.title }}</h1>
+        <div class="bm-tag-list">
+          {% for tg in bangumi.tags %}<span class="bm-tag">{{ tg }}</span>{% endfor %}
+        </div>
+      </div>
+      <div class="bm-metrics-row">
+        <div class="bm-metric"><span>总播放</span><strong>{{ bangumi.views_short }}</strong></div>
+        <div class="bm-metric"><span>系列追番人数</span><strong>{{ bangumi.chase_short }}</strong></div>
+        <div class="bm-metric"><span>弹幕总数</span><strong>{{ bangumi.dm_short }}</strong></div>
+      </div>
+      <div class="bm-air-line">{{ bangumi.air_date }} · {{ bangumi.update_note }}</div>
+      <p class="bm-synopsis">简介：{{ bangumi.synopsis }}</p>
+      <div class="bm-cta-row">
+        <a class="bm-watch-btn" href="/bangumi/play/{{ bangumi.ep_id }}">▶ 立即观看正片</a>
+        <button type="button" class="bm-chase-btn" id="bm-chase-btn">♡ 追番</button>
+      </div>
+    </div>
+    <div class="bm-rating-box">
+      <div class="bm-score">{{ bangumi.score }}</div>
+      <div class="bm-stars">★★★★★</div>
+      <div class="bm-raters">{{ bangumi.raters }}</div>
+    </div>
+  </div>
+</section>
+
+<!-- Sub-tabs -->
+<div class="bm-tab-bar">
+  <div class="bili-container bm-tabs">
+    <a class="active" href="#detail">作品详情</a>
+    <a href="#reviews">长评 ({{ bangumi.long_reviews }})</a>
+    <a href="#reviews">短评 ({{ bangumi.short_reviews }})</a>
+    <a href="/search?keyword={{ bangumi.title | urlencode }}">相关视频</a>
+  </div>
+</div>
+
+<main class="bili-container bm-body" id="detail">
+  <section class="bm-left">
+    <div class="bm-card">
+      <div class="bm-season-row">
+        <span class="bm-season-pill active">TV版</span>
+        <span class="bm-season-pill">中配版</span>
+        <span class="bm-season-pill">特别篇</span>
+        <span class="bm-season-pill">剧场版</span>
+      </div>
+      <div class="bm-ep-head"><strong>正片</strong> <span>第1话-第{{ bangumi.episodes | length }}话</span></div>
+      <div class="bm-ep-cards">
+        {% for ep in bangumi.episodes[:12] %}
+        <a class="bm-ep-card" href="/bangumi/play/{{ ep.ep_id }}">
+          <img src="{{ bangumi.cover }}" alt="{{ ep.title }}">
+          <div>
+            <div class="bm-ep-num">第{{ ep.num }}话 {% if ep.vip %}<span class="bm-vip-tag">会员</span>{% endif %}</div>
+            <div class="bm-ep-name">{{ ep.title }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="bm-card" id="reviews">
+      <h3 class="bm-sec-h">精选点评</h3>
+      {% for r in bangumi.reviews %}
+      <div class="bm-review-item">
+        <div class="bm-rev-head"><strong>{{ r.author }}</strong> <span class="bm-rev-stars">★★★★★</span> <span class="bm-rev-time">{{ r.time }}</span></div>
+        <p class="bm-rev-text">{{ r.text }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <aside class="bm-right">
+    <div class="bm-card">
+      <h3 class="bm-sec-h">角色配音</h3>
+      <ul class="bm-kv-list">
+        {% for item in bangumi.cast_list %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="bm-card">
+      <h3 class="bm-sec-h">STAFF</h3>
+      <ul class="bm-kv-list">
+        {% for item in bangumi.staff_list %}
+        <li>{{ item }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+</main>
+
+<style>
+.bm-hero { background-size: cover; background-position: center; color: #fff; padding: 32px 0 36px; }
+.bm-hero-inner { display: grid; grid-template-columns: 220px minmax(0, 1fr) 150px; gap: 28px; align-items: start; }
+.bm-poster-box { aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; border: 3px solid rgba(255,255,255,0.85); box-shadow: 0 10px 28px rgba(0,0,0,0.35); }
+.bm-poster-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bm-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bm-title-row h1 { margin: 0; font-size: 26px; font-weight: 700; }
+.bm-tag-list { display: flex; gap: 6px; }
+.bm-tag { font-size: 12px; padding: 2px 8px; border: 1px solid rgba(255,255,255,0.6); border-radius: 4px; }
+.bm-metrics-row { display: flex; gap: 36px; margin: 16px 0 12px; }
+.bm-metric span { display: block; font-size: 12px; color: rgba(255,255,255,0.75); }
+.bm-metric strong { font-size: 16px; font-weight: 700; }
+.bm-air-line { font-size: 13px; color: rgba(255,255,255,0.82); margin-bottom: 10px; }
+.bm-synopsis { margin: 0 0 20px; font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.88); }
+.bm-cta-row { display: flex; gap: 14px; }
+.bm-watch-btn { background: #00aeec; color: #fff; text-decoration: none; padding: 11px 26px; border-radius: 8px; font-size: 15px; font-weight: 600; }
+.bm-chase-btn { background: #fb7299; color: #fff; border: 0; padding: 11px 28px; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.bm-rating-box { text-align: right; padding-top: 24px; }
+.bm-score { font-size: 38px; font-weight: 700; color: #ffa726; line-height: 1; }
+.bm-stars { color: #ffa726; font-size: 14px; margin-top: 6px; }
+.bm-raters { font-size: 12px; color: rgba(255,255,255,0.78); margin-top: 4px; }
+.bm-tab-bar { background: #fff; border-bottom: 1px solid #e3e5e7; }
+.bm-tabs { display: flex; gap: 34px; height: 52px; align-items: center; font-size: 15px; }
+.bm-tabs a { color: #61666d; text-decoration: none; height: 100%; display: flex; align-items: center; border-bottom: 3px solid transparent; }
+.bm-tabs a.active { color: #00aeec; font-weight: 600; border-bottom-color: #00aeec; }
+.bm-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; padding-top: 20px; padding-bottom: 48px; }
+.bm-card { background: #fff; border: 1px solid #eceef0; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+.bm-season-row { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.bm-season-pill { padding: 6px 14px; border-radius: 6px; background: #f6f7f8; font-size: 13px; color: #18191c; }
+.bm-season-pill.active { background: #00aeec; color: #fff; font-weight: 600; }
+.bm-ep-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; font-size: 15px; }
+.bm-ep-head span { font-size: 13px; color: #9499a0; }
+.bm-ep-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bm-ep-card { display: flex; gap: 10px; padding: 8px; border-radius: 8px; background: #f6f7f8; text-decoration: none; color: inherit; align-items: center; }
+.bm-ep-card:hover { background: #eaf7fd; }
+.bm-ep-card img { width: 88px; height: 54px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.bm-ep-num { font-size: 13px; font-weight: 600; color: #18191c; display: flex; align-items: center; gap: 6px; }
+.bm-vip-tag { background: #fb7299; color: #fff; font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+.bm-ep-name { font-size: 12px; color: #61666d; margin-top: 3px; }
+.bm-sec-h { margin: 0 0 12px; font-size: 16px; color: #18191c; }
+.bm-review-item { padding: 12px 0; border-bottom: 1px solid #f1f2f3; }
+.bm-review-item:last-child { border-bottom: 0; }
+.bm-rev-head { font-size: 13px; display: flex; gap: 10px; align-items: center; }
+.bm-rev-stars { color: #ffa726; }
+.bm-rev-time { color: #9499a0; font-size: 12px; }
+.bm-rev-text { margin: 6px 0 0; font-size: 13px; color: #61666d; line-height: 1.6; }
+.bm-kv-list { list-style: none; padding: 0; margin: 0; font-size: 13px; color: #61666d; line-height: 1.9; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const b = document.getElementById('bm-chase-btn');
+  if (b) b.onclick = () => { b.textContent = b.textContent.includes('已') ? '♡ 追番' : '✓ 已追番'; };
+});
+</script>
+{% endblock %}

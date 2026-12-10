@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block title %}{{ bangumi.title }}：{{ current_ep.title }} - 番剧 - 哔哩哔哩{% endblock %}
+
+{% block body %}
+<main class="bili-container bp-layout">
+  <!-- Left column: 16:9 Player + Danmaku Bar + Actions + Bangumi Info + Comments -->
+  <section class="bp-left">
+    <div class="bp-player-wrap" id="bp-player">
+      <img class="bp-player-frame" src="{{ bangumi.cover }}" alt="{{ bangumi.title }}">
+      <div class="bp-danmaku-layer" id="bp-dm-layer">
+        <span class="bp-dm" style="top:12%;left:26%;">经典三选一 来了来了！</span>
+        <span class="bp-dm" style="top:22%;left:54%;">这作画和配乐直接封神</span>
+        <span class="bp-dm" style="top:34%;left:18%;">前方高能预警！！</span>
+      </div>
+      <div class="bp-player-overlay">
+        <span class="bp-ep-badge">{{ bangumi.title }} · {{ current_ep.short_label }}</span>
+        <button type="button" class="bp-play-toggle" id="bp-play-toggle">▶ 播放正片</button>
+      </div>
+      <div class="bp-vip-banner">
+        <div>
+          <strong>本片为高码率 1080P60 正版番剧</strong>
+          <span>已开启大会员杜比视界与无损音质</span>
+        </div>
+        <a class="bp-vip-cta" href="/vip">大会员权益</a>
+      </div>
+    </div>
+
+    <!-- Danmaku input strip -->
+    <div class="bp-dm-bar">
+      <span class="bp-watching"><strong id="bp-online-cnt">65</strong> 人正在看，已装填 <strong id="bp-dm-cnt">330</strong> 条弹幕</span>
+      <div class="bp-dm-input-wrap">
+        <input type="text" id="bp-dm-input" placeholder="发个友善的弹幕见证当下">
+        <span class="bp-dm-etiquette">弹幕礼仪 ›</span>
+        <button type="button" id="bp-dm-send" class="bp-dm-send">发送</button>
+      </div>
+    </div>
+
+    <!-- Action row -->
+    <div class="bp-actions">
+      <button type="button" class="bp-act-btn" id="bp-like-btn">👍 <span id="bp-like-num">3095</span></button>
+      <button type="button" class="bp-act-btn" id="bp-coin-btn">🪙 <span id="bp-coin-num">164</span></button>
+      <button type="button" class="bp-act-btn" id="bp-fav-btn">⭐ <span id="bp-fav-num">295</span></button>
+      <button type="button" class="bp-act-btn">↗ 30</button>
+      <button type="button" class="bp-act-btn">👥 一起看</button>
+    </div>
+
+    <!-- Bangumi Media Summary Card -->
+    <div class="bp-media-card">
+      <a class="bp-media-poster" href="/bangumi/media/{{ bangumi.md_id }}">
+        <img src="{{ bangumi.poster }}" alt="{{ bangumi.title }}">
+      </a>
+      <div class="bp-media-info">
+        <div class="bp-media-top">
+          <div>
+            <a class="bp-media-title" href="/bangumi/media/{{ bangumi.md_id }}">{{ bangumi.title }}</a>
+            <div class="bp-media-stats">{{ bangumi.views_label }} · {{ bangumi.dm_label }} · {{ bangumi.chase_label }}</div>
+          </div>
+          <div class="bp-media-btns">
+            <a class="bp-ch-btn" href="/anime">番剧频道</a>
+            <button type="button" class="bp-chase-btn" id="bp-chase-btn">♡ 追番</button>
+          </div>
+        </div>
+        <div class="bp-media-tags">{{ bangumi.tags | join(' / ') }} · {{ bangumi.year }} · {{ bangumi.update_note }} · {{ bangumi.bvid }}</div>
+        <div class="bp-media-cv">声优：{{ bangumi.cast }}</div>
+        <p class="bp-media-desc">简介：{{ bangumi.synopsis }}</p>
+      </div>
+    </div>
+
+    <!-- Comments section -->
+    <div class="bp-comments">
+      <h3>评论 <span class="bp-c-count">{{ comments | length }}</span></h3>
+      <div class="bp-c-compose">
+        <input type="text" id="bp-c-input" placeholder="发表你对本话的精彩讨论…">
+        <button type="button" id="bp-c-submit">发布</button>
+      </div>
+      <div id="bp-c-list">
+        {% for c in comments %}
+        <div class="bp-c-item">
+          <img src="{{ c.avatar }}" alt="{{ c.author }}" class="bp-c-ava">
+          <div class="bp-c-body">
+            <div class="bp-c-name">{{ c.author }} <span class="bp-c-time">{{ c.time }}</span></div>
+            <p class="bp-c-text">{{ c.text }}</p>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Right column: Danmaku list + Episode selector grid + OP + Related -->
+  <aside class="bp-right">
+    <div class="bp-box bp-dm-collapse">
+      <span>弹幕列表 ⋮</span>
+      <span>⌄</span>
+    </div>
+
+    <div class="bp-box bp-ep-box">
+      <div class="bp-ep-head">
+        <strong>正片 <small>({{ bangumi.episodes | length }}/{{ bangumi.episodes | length }})</small></strong>
+        <a class="bp-media-link" href="/bangumi/media/{{ bangumi.md_id }}">详情页 ›</a>
+      </div>
+      <div class="bp-season-tabs">
+        <button type="button" class="bp-stab active">TV版</button>
+        <button type="button" class="bp-stab">中配版</button>
+        <button type="button" class="bp-stab">特别篇</button>
+      </div>
+      <div class="bp-ep-grid">
+        {% for ep in bangumi.episodes %}
+        <a class="bp-ep-tile {% if ep.ep_id == current_ep.ep_id %}active{% endif %}" href="/bangumi/play/{{ ep.ep_id }}">
+          {% if ep.vip %}<span class="bp-ep-vip">会员</span>{% endif %}
+          <span>{{ ep.num }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="bp-box">
+      <div class="bp-ep-head"><strong>OP / 预告</strong></div>
+      <a class="bp-rel-row" href="/video/{{ bangumi.bvid }}">
+        <img src="{{ bangumi.cover }}" alt="OP">
+        <div>
+          <div class="bp-rel-title">{{ bangumi.title }} OP 主题曲</div>
+          <div class="bp-rel-sub">1080P 高码率 · 音乐</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="bp-box">
+      <div class="bp-ep-head"><strong>相关推荐</strong></div>
+      {% for rel in related_bangumi %}
+      <a class="bp-rel-row" href="/bangumi/play/{{ rel.ep_id }}">
+        <img src="{{ rel.cover }}" alt="{{ rel.title }}">
+        <div>
+          <div class="bp-rel-title">{{ rel.title }}</div>
+          <div class="bp-rel-sub">{{ rel.ep_label }} · {{ rel.chase_label }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </aside>
+</main>
+
+<style>
+.bp-layout { display: grid; grid-template-columns: minmax(0, 1fr) 350px; gap: 24px; padding-top: 16px; padding-bottom: 48px; align-items: start; }
+.bp-player-wrap { position: relative; aspect-ratio: 16 / 9; background: #0f1116; border-radius: 8px 8px 0 0; overflow: hidden; }
+.bp-player-frame { width: 100%; height: 100%; object-fit: cover; opacity: 0.78; display: block; }
+.bp-danmaku-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bp-dm { position: absolute; color: #fff; font-size: 17px; font-weight: 600; text-shadow: 0 1px 3px rgba(0,0,0,0.85); white-space: nowrap; }
+.bp-player-overlay { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: center; }
+.bp-ep-badge { background: rgba(0,0,0,0.62); color: #fff; padding: 5px 12px; border-radius: 6px; font-size: 13px; }
+.bp-play-toggle { background: rgba(0,174,236,0.92); color: #fff; border: 0; border-radius: 6px; padding: 6px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bp-vip-banner { position: absolute; left: 16px; bottom: 16px; background: rgba(15,17,22,0.84); color: #fff; padding: 10px 14px; border-radius: 8px; display: flex; align-items: center; gap: 14px; font-size: 12px; }
+.bp-vip-banner strong { display: block; font-size: 13px; margin-bottom: 2px; }
+.bp-vip-banner span { color: #b8bec7; }
+.bp-vip-cta { background: #fb7299; color: #fff; text-decoration: none; padding: 6px 14px; border-radius: 18px; font-weight: 600; }
+.bp-dm-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 14px; background: #fff; border: 1px solid #e3e5e7; border-top: 0; border-radius: 0 0 8px 8px; font-size: 13px; color: #61666d; }
+.bp-dm-input-wrap { flex: 1; max-width: 520px; display: flex; align-items: center; background: #f1f2f3; border-radius: 8px; overflow: hidden; }
+.bp-dm-input-wrap input { flex: 1; border: 0; background: transparent; padding: 8px 12px; font-size: 13px; outline: none; }
+.bp-dm-etiquette { font-size: 12px; color: #9499a0; padding-right: 10px; white-space: nowrap; }
+.bp-dm-send { background: #00aeec; color: #fff; border: 0; padding: 8px 18px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bp-actions { display: flex; gap: 18px; padding: 14px 4px; border-bottom: 1px solid #e3e5e7; }
+.bp-act-btn { background: transparent; border: 0; color: #61666d; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.bp-act-btn.on, .bp-act-btn:hover { color: #00aeec; }
+.bp-media-card { display: flex; gap: 18px; padding: 20px 0; border-bottom: 1px solid #e3e5e7; }
+.bp-media-poster { width: 128px; flex-shrink: 0; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; }
+.bp-media-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bp-media-info { flex: 1; min-width: 0; }
+.bp-media-top { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.bp-media-title { font-size: 20px; font-weight: 600; color: #18191c; text-decoration: none; }
+.bp-media-stats { margin-top: 6px; font-size: 13px; color: #61666d; }
+.bp-media-btns { display: flex; gap: 10px; flex-shrink: 0; }
+.bp-ch-btn { background: #eaf7fd; color: #00aeec; text-decoration: none; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+.bp-chase-btn { background: #00aeec; color: #fff; border: 0; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.bp-chase-btn.chased { background: #e3e5e7; color: #61666d; }
+.bp-media-tags { margin-top: 10px; font-size: 12px; color: #61666d; }
+.bp-media-cv, .bp-media-desc { margin: 8px 0 0; font-size: 13px; color: #61666d; line-height: 1.6; }
+.bp-comments { padding-top: 20px; }
+.bp-comments h3 { margin: 0 0 14px; font-size: 18px; color: #18191c; }
+.bp-c-count { font-size: 13px; color: #9499a0; font-weight: 400; }
+.bp-c-compose { display: flex; gap: 10px; margin-bottom: 18px; }
+.bp-c-compose input { flex: 1; border: 1px solid #e3e5e7; border-radius: 8px; padding: 10px 14px; font-size: 13px; background: #f6f7f8; }
+.bp-c-compose button { background: #00aeec; color: #fff; border: 0; border-radius: 8px; padding: 0 20px; font-weight: 600; cursor: pointer; }
+.bp-c-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid #f1f2f3; }
+.bp-c-ava { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.bp-c-name { font-size: 13px; font-weight: 600; color: #61666d; }
+.bp-c-time { font-weight: 400; color: #9499a0; margin-left: 8px; font-size: 12px; }
+.bp-c-text { margin: 6px 0 0; font-size: 14px; color: #18191c; line-height: 1.6; }
+.bp-right { display: flex; flex-direction: column; gap: 14px; }
+.bp-box { background: #f6f7f8; border-radius: 8px; padding: 14px; }
+.bp-dm-collapse { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; color: #18191c; }
+.bp-ep-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 15px; color: #18191c; }
+.bp-ep-head small { color: #9499a0; font-weight: 400; }
+.bp-media-link { font-size: 12px; color: #00aeec; text-decoration: none; }
+.bp-season-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+.bp-stab { border: 0; background: #fff; color: #61666d; padding: 5px 12px; border-radius: 6px; font-size: 12px; cursor: pointer; }
+.bp-stab.active { background: #dff4fc; color: #00aeec; font-weight: 600; }
+.bp-ep-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.bp-ep-tile { position: relative; height: 48px; background: #fff; border: 1px solid #e3e5e7; border-radius: 6px; display: grid; place-items: center; text-decoration: none; color: #18191c; font-size: 14px; font-weight: 500; }
+.bp-ep-tile:hover { border-color: #00aeec; color: #00aeec; }
+.bp-ep-tile.active { background: #00aeec; border-color: #00aeec; color: #fff; font-weight: 700; }
+.bp-ep-vip { position: absolute; top: 0; right: 0; background: #fb7299; color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 0 5px 0 4px; line-height: 1.2; }
+.bp-rel-row { display: flex; gap: 10px; text-decoration: none; color: inherit; margin-bottom: 10px; }
+.bp-rel-row:last-child { margin-bottom: 0; }
+.bp-rel-row img { width: 112px; height: 64px; border-radius: 6px; object-fit: cover; flex-shrink: 0; }
+.bp-rel-title { font-size: 13px; font-weight: 500; color: #18191c; line-height: 1.35; }
+.bp-rel-sub { margin-top: 4px; font-size: 12px; color: #9499a0; }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sendBtn = document.getElementById('bp-dm-send');
+  const dmInput = document.getElementById('bp-dm-input');
+  const dmLayer = document.getElementById('bp-dm-layer');
+  const dmCnt = document.getElementById('bp-dm-cnt');
+  if (sendBtn && dmInput) {
+    sendBtn.onclick = () => {
+      const txt = dmInput.value.trim();
+      if (!txt) return;
+      const el = document.createElement('span');
+      el.className = 'bp-dm';
+      el.style.top = (14 + Math.floor(Math.random() * 55)) + '%';
+      el.style.left = (12 + Math.floor(Math.random() * 48)) + '%';
+      el.textContent = txt;
+      dmLayer.appendChild(el);
+      dmInput.value = '';
+      if (dmCnt) dmCnt.textContent = String(parseInt(dmCnt.textContent || '330', 10) + 1);
+    };
+  }
+  const chaseBtn = document.getElementById('bp-chase-btn');
+  if (chaseBtn) {
+    chaseBtn.onclick = () => {
+      const on = chaseBtn.classList.toggle('chased');
+      chaseBtn.textContent = on ? '✓ 已追番' : '♡ 追番';
+    };
+  }
+  const cBtn = document.getElementById('bp-c-submit');
+  const cInp = document.getElementById('bp-c-input');
+  const cList = document.getElementById('bp-c-list');
+  if (cBtn && cInp && cList) {
+    cBtn.onclick = () => {
+      const t = cInp.value.trim();
+      if (!t) return;
+      const div = document.createElement('div');
+      div.className = 'bp-c-item';
+      div.innerHTML = '<div class="bp-c-body"><div class="bp-c-name">我 <span class="bp-c-time">刚刚</span></div><p class="bp-c-text"></p></div>';
+      div.querySelector('.bp-c-text').textContent = t;
+      cList.prepend(div);
+      cInp.value = '';
+    };
+  }
+});
+</script>
+{% endblock %}
