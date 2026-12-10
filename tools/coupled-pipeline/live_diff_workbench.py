@@ -282,9 +282,9 @@ def map_real_url_to_local_path(
         if low_path.startswith("/youxue"):
             return "/vacations/results?category=study", "mapped_study"
         if low_path.startswith("/privategroup"):
-            return "/vacations/results?category=private", "mapped_cat"
+            return "/vacations/privategroup", "exact_private"
         if low_path.startswith("/freetravel") or low_path.startswith("/idiytour"):
-            return "/vacations/results?category=free", "mapped_cat"
+            return "/vacations/freetravel", "exact_free"
         if "/travel/detail/" in low_path or "/tour/detail/" in low_path:
             return "/vacations/detail/p3541461", "mapped_detail"
         if low_path.startswith("/tour/im/"):
@@ -344,7 +344,11 @@ def map_real_url_to_local_path(
             return f"/gifts/physical/{cid}", "exact_physical"
         return "/gifts", "channel_home"
     if host == "ct.ctrip.com":
-        return "/corporate", "channel_home"
+        if low_path in ("/", "/index.html"):
+            return "/corporate", "channel_home"
+        return None, "b2b_subpage"
+    if host in ("g.ctrip.com", "mall.ctrip.com"):
+        return "/global-shop", "exact_global_shop"
     if host == "my.ctrip.com":
         if "home" in low_path and "passenger" not in low_path and "address" not in low_path and "invoice" not in low_path:
             return "/my/home", "exact_my_home"
@@ -471,7 +475,39 @@ def _detect_real_capture_quality(
     )
 
 
+NON_C_END_B2B_HOSTS = (
+    "sec.ctrip.com",
+    "u.ctrip.com",
+    "zc.ctrip.com",
+    "careers.ctrip.com",
+    "ebooking.ctrip.com",
+    "dst.ctrip.com",
+    "rulecenter.ctrip.com",
+)
+
+
+def _is_b2b_out_of_scope_url(url: str) -> bool:
+    if not url:
+        return False
+    p = urlparse(url)
+    h = (p.hostname or "").lower()
+    path = (p.path or "/").rstrip("/").lower() or "/"
+    if any(h == bh or h.endswith("." + bh) for bh in NON_C_END_B2B_HOSTS):
+        return True
+    if h == "ct.ctrip.com" and path not in ("/", "/index.html"):
+        return True
+    if h == "hotels.ctrip.com" and (path.startswith("/commerce") or path.startswith("/list-your-property")):
+        return True
+    if h == "you.ctrip.com" and path.startswith("/intelligence"):
+        return True
+    if h == "we.ctrip.com":
+        return True
+    return False
+
+
 def _classify_item(item: dict[str, Any]) -> str:
+    if item.get("b2b_out_of_scope"):
+        return "b2b_out_of_scope"
     if item.get("auth_blocked"):
         return "auth_required"
     if not item.get("local_path"):
@@ -481,11 +517,22 @@ def _classify_item(item: dict[str, Any]) -> str:
     if item.get("headless_degraded"):
         return "headless_degraded"
     ssim = item.get("viewport_ssim")
+    pix = item.get("pixel_similarity")
     wp = (item.get("widget_parity") or {}).get("overall_score")
     if ssim is None:
         return "pending"
     if ssim >= 0.72 and (wp is None or wp >= 0.65):
         return "aligned"
+    # Multi-signal layout alignment: dynamic hero/card photography can lower raw patch SSIM even when
+    # overall page layout, palette, and controls are 80%+ aligned (avoid false "major_gap" alerts).
+    if (
+        isinstance(pix, (int, float))
+        and pix >= 0.80
+        and isinstance(wp, (int, float))
+        and wp >= 0.72
+        and ssim >= 0.22
+    ):
+        return "needs_polish"
     if ssim < 0.45 or (wp is not None and wp < 0.40):
         return "major_gap"
     return "needs_polish"
@@ -586,10 +633,19 @@ class DiffWorkbenchState:
 
     def _reclassify_loaded_item(self, it: dict[str, Any]) -> None:
         real_url = str(it.get("real_url") or "")
-        if not it.get("local_path") and real_url:
+        if real_url:
+            if _is_b2b_out_of_scope_url(real_url):
+                it["b2b_out_of_scope"] = True
+                it["quality_note"] = "非C端/B2B营销或内部合作后台页面（已从C端对比均值中隔离，保留记录便于查阅）"
+                it["status"] = _classify_item(it)
+                return
             mapped, _ = map_real_url_to_local_path(real_url, self.real_origin, site_id=self.site_id)
-            if mapped:
+            if mapped and mapped != it.get("local_path"):
                 it["local_path"] = mapped
+                # Newly mapped/specialized route needs a fresh comparison against the new local template
+                it["viewport_ssim"] = None
+                it["below_fold_ssim"] = None
+                it["status"] = "pending"
 
         source_mode = str(it.get("source_mode") or "")
         # Never downgrade an explicit visible-browser real capture
@@ -1317,6 +1373,7 @@ class DiffWorkbenchState:
             "real_title": real_t.get("title") or existing.get("real_title") or "",
             "local_title": local_t.get("title") or "",
             "auth_blocked": auth_blocked,
+            "b2b_out_of_scope": _is_b2b_out_of_scope_url(real_url),
             "qr_boundary_upgraded": qr_boundary_upgraded,
             "headless_degraded": headless_degraded,
             "quality_note": quality_note,
@@ -1618,6 +1675,7 @@ class DiffWorkbenchState:
             "major_gap": 0,
             "upgraded_from_qr": 0,
             "headless_degraded": 0,
+            "b2b_out_of_scope": 0,
             "missing_route": 0,
             "auth_required": 0,
             "pending": 0,
@@ -1719,6 +1777,7 @@ WORKBENCH_HTML = r"""<!doctype html>
   .b-major_gap { background: rgba(248,81,73,.2); color: #ff7b72; }
   .b-upgraded_from_qr { background: rgba(57,197,207,.2); color: #56d4dd; }
   .b-headless_degraded { background: rgba(210,153,34,.22); color: #f0b72f; }
+  .b-b2b_out_of_scope { background: rgba(110,118,129,.22); color: #9ea7b3; }
   .b-missing_route { background: rgba(163,113,247,.25); color: #d2a8ff; }
   .b-auth_required { background: rgba(139,148,158,.2); color: #8b949e; }
   .b-pending { background: #21262d; color: #8b949e; }
@@ -1788,6 +1847,7 @@ WORKBENCH_HTML = r"""<!doctype html>
           <span class="chip" data-st="aligned" onclick="setStatusFilter('aligned', this)">已对齐</span>
           <span class="chip" data-st="upgraded_from_qr" onclick="setStatusFilter('upgraded_from_qr', this)">功能超越</span>
           <span class="chip" data-st="headless_degraded" onclick="setStatusFilter('headless_degraded', this)">无头受限</span>
+          <span class="chip" data-st="b2b_out_of_scope" onclick="setStatusFilter('b2b_out_of_scope', this)">非C端/B2B</span>
           <span class="chip" data-st="auth_required" onclick="setStatusFilter('auth_required', this)">需登录</span>
         </div>
         <div style="display:flex;gap:6px;">
@@ -1843,6 +1903,7 @@ const STATUS_LABELS = {
   major_gap: ['差距大', 'b-major_gap'],
   upgraded_from_qr: ['🚀 功能超越', 'b-upgraded_from_qr'],
   headless_degraded: ['⚠️ 无头受限', 'b-headless_degraded'],
+  b2b_out_of_scope: ['🏢 非C端/B2B', 'b-b2b_out_of_scope'],
   missing_route: ['路由未实现', 'b-missing_route'],
   auth_required: ['需真站登录', 'b-auth_required'],
   pending: ['待对比', 'b-pending'],

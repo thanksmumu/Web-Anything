@@ -1,243 +1,293 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page_title }}</title>
-  <link rel="icon" href="/assets/official/f0a4f00a25edf29fe7176214.ico" type="image/x-icon">
-  <link rel="stylesheet" href="/assets/mirror.css">
-  <link rel="stylesheet" href="/assets/vacation-book.css">
-</head>
-<body class="ct-vac-body" data-capture="vacation-results">
-  <header class="vb-header">
-    <div class="vb-header-inner">
-      <div class="vb-brand">
-        <a href="/" class="vb-logo" id="brand-home" title="携程旅行网">
-          <img src="/assets/official/8e2712826cfdee9cd83a859e.png" alt="携程旅行网">
-        </a>
-        <nav class="vb-nav-links" aria-label="主导航">
-          <a href="/">首页</a>
-          <a href="/hotels">酒店</a>
-          <a href="/flights">机票</a>
-          <a href="/trains">火车票</a>
-          <a href="/vacations" class="active">旅游度假</a>
-          <a href="/gifts">礼品卡</a>
-        </nav>
-      </div>
-      <div class="vb-header-right">
-        <a href="/my/home">我的携程</a>
-        <a href="/orders">我的订单</a>
-        <a href="/my/messages">通知{% if unread_count %}<span class="vb-unread-dot">{{ unread_count }}</span>{% endif %}</a>
-        <a href="/customer-service">联系客服 95010</a>
+{% extends "ctrip_pc_shell.html" %}
+{% set active_nav = 'vacations' %}
+{% set compact_sidebar = true %}
+{% block extra_head %}
+<link rel="stylesheet" href="/assets/vacation-book.css">
+<style>
+  .vr-shell-wrap { max-width: 1240px; margin: 0 auto; padding: 10px 24px 40px; }
+  .vr-top-strip { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .vr-dep-pill { height: 40px; padding: 0 14px; border: 1px solid #dce3ec; border-radius: 4px; background: #fff; color: #0086f6; font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .vr-hot-pill { height: 40px; padding: 0 14px; border: 1px solid #dce3ec; border-radius: 4px; background: #fff; color: #333; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .vr-orange-form { flex: 1; min-width: 340px; display: flex; height: 40px; border: 2px solid #ff9900; border-radius: 4px; overflow: hidden; background: #fff; }
+  .vr-orange-form select { border: none; border-right: 1px solid #f0d7b0; background: #fff8ec; color: #7a4b00; font-size: 13px; padding: 0 12px; outline: none; }
+  .vr-orange-form input { flex: 1; min-width: 0; border: none; outline: none; padding: 0 14px; font-size: 14px; color: #222; }
+  .vr-orange-form button { background: linear-gradient(90deg, #ff9900, #ff7700); color: #fff; border: none; padding: 0 28px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+  .vr-crumb { font-size: 12px; color: #8c96a4; margin-bottom: 10px; }
+  .vr-crumb a { color: #0086f6; }
+
+  .vr-boxed-tabs { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid #0086f6; margin-bottom: 0; flex-wrap: wrap; gap: 8px; }
+  .vr-boxed-tabs-l { display: flex; align-items: center; flex-wrap: wrap; }
+  .vr-btab { padding: 9px 15px; font-size: 14px; color: #333; font-weight: 500; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; }
+  .vr-btab:hover { color: #0086f6; }
+  .vr-btab.active { background: #0086f6; color: #fff; font-weight: 600; }
+
+  .vr-table-filter { background: #fff; border: 1px solid #e4e9f0; border-top: none; margin-bottom: 14px; }
+  .vr-trow { display: grid; grid-template-columns: 108px 1fr; border-bottom: 1px solid #f0f3f7; font-size: 12px; align-items: center; }
+  .vr-trow:last-child { border-bottom: none; }
+  .vr-tlabel { background: #f8fafd; color: #666; padding: 9px 14px; align-self: stretch; display: flex; align-items: center; }
+  .vr-topts { padding: 7px 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
+  .vr-topt { color: #333; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }
+  .vr-topt:hover { color: #0086f6; background: #f0f7ff; }
+  .vr-topt.active { background: #e8f3ff; color: #0086f6; font-weight: 600; }
+  .vr-topt.pill { background: #f4f6f9; color: #455873; padding: 3px 10px; border-radius: 3px; }
+  .vr-topt.pill.active { background: #0086f6; color: #fff; }
+
+  .vr-sort-strip { background: #f7f9fc; border: 1px solid #e4e9f0; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+  .vr-sort-tabs { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .vr-sort-tab { font-size: 13px; color: #333; padding: 3px 6px; }
+  .vr-sort-tab.active, .vr-sort-tab:hover { color: #0086f6; font-weight: 600; }
+  .vr-price-range-form { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #666; }
+  .vr-price-input { width: 72px; height: 26px; border: 1px solid #d5dce6; border-radius: 3px; padding: 0 6px; font-size: 12px; }
+  .vr-price-apply { height: 26px; padding: 0 10px; border: 1px solid #0086f6; background: #fff; color: #0086f6; border-radius: 3px; font-size: 12px; cursor: pointer; }
+  .vr-result-count { font-size: 12px; color: #66758c; }
+
+  .vr-layout { display: grid; grid-template-columns: 1fr 248px; gap: 16px; align-items: start; }
+  .vr-product-card { display: grid; grid-template-columns: 230px 1fr 164px; gap: 16px; padding: 14px; border: 1px solid #e6ebf2; border-radius: 4px; background: #fff; margin-bottom: 12px; }
+  .vr-product-card:hover { border-color: #9acefb; box-shadow: 0 4px 16px rgba(0,134,246,.08); }
+  .vr-card-media { position: relative; height: 156px; border-radius: 4px; overflow: hidden; display: block; background: #eef3f9; }
+  .vr-card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vr-media-pill { position: absolute; left: 0; top: 0; background: rgba(15,41,77,.78); color: #fff; font-size: 11px; padding: 2px 8px; border-radius: 0 0 6px 0; }
+  .vr-card-body { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+  .vr-card-title { font-size: 16px; font-weight: 600; color: #0f294d; line-height: 1.4; }
+  .vr-card-title:hover { color: #0086f6; }
+  .vr-diamonds { color: #ff9900; margin-left: 6px; vertical-align: middle; }
+  .vr-card-sub { margin: 6px 0 8px; font-size: 12px; color: #5c6b7e; line-height: 1.5; }
+  .vr-card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .vr-tag { font-size: 11px; color: #0086f6; background: #eef6ff; border: 1px solid #d5e9ff; padding: 1px 6px; border-radius: 2px; }
+  .vr-tag-warm { color: #c46200; background: #fff4e5; border-color: #ffd9a8; }
+  .vr-card-meta { display: flex; gap: 12px; align-items: center; font-size: 12px; color: #8c96a4; flex-wrap: wrap; }
+  .vr-score-pill { background: #003b95; color: #fff; font-weight: 700; padding: 1px 6px; border-radius: 3px; font-size: 12px; }
+  .vr-card-price-col { border-left: 1px dashed #e8edf4; padding-left: 14px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; text-align: right; }
+  .vr-orig-price { font-size: 12px; color: #99a3b1; text-decoration: line-through; }
+  .vr-price-now { font-size: 24px; font-weight: 700; color: #ff6600; line-height: 1.2; }
+  .vr-price-now small { font-size: 12px; font-weight: 400; color: #8c96a4; margin-left: 2px; }
+  .vr-save-badge { display: inline-block; margin-top: 4px; font-size: 11px; color: #ff5500; background: #fff1eb; border: 1px solid #ffd1bd; padding: 1px 6px; border-radius: 2px; }
+  .vr-detail-cta { display: inline-block; width: 100%; text-align: center; background: #ff9900; color: #fff; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 4px; }
+  .vr-detail-cta:hover { background: #e68600; }
+
+  .vr-side-card { background: #fff; border: 1px solid #e6ebf2; border-radius: 4px; padding: 14px 16px; margin-bottom: 14px; }
+  .vr-side-card h3 { margin: 0 0 10px; font-size: 14px; color: #0f294d; }
+  .vr-guarantee-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 12px; color: #555; line-height: 1.5; }
+  .vr-guarantee-list li { display: flex; gap: 8px; align-items: flex-start; }
+  .vr-check-icon { color: #0086f6; flex-shrink: 0; margin-top: 2px; }
+  .vr-city-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .vr-city-link { font-size: 12px; color: #455873; padding: 5px 8px; background: #f6f8fb; border-radius: 3px; text-align: center; }
+  .vr-city-link:hover { background: #e8f3ff; color: #0086f6; }
+
+  @media (max-width: 1024px) {
+    .vr-layout { grid-template-columns: 1fr; }
+    .vr-product-card { grid-template-columns: 1fr; }
+    .vr-card-price-col { border-left: none; border-top: 1px dashed #e8edf4; padding: 10px 0 0; align-items: flex-start; text-align: left; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="vr-shell-wrap" data-capture="vacation-results">
+  <div class="vr-top-strip">
+    <a href="/vacations/results" class="vr-dep-pill">📍 上海 站 ▾</a>
+    <a href="/vacations" class="vr-hot-pill">热门目的地 ▾</a>
+    <form id="vr-search-form" class="vr-orange-form" method="get" action="/vacations/results">
+      <select id="vr-catalog-select" name="category" aria-label="产品品类">
+        <option value="" {% if not filters.category %}selected{% endif %}>全部产品</option>
+        <option value="64" {% if filters.category == '64' %}selected{% endif %}>出发地参团</option>
+        <option value="1048576" {% if filters.category == '1048576' %}selected{% endif %}>出发地私家团</option>
+        <option value="2" {% if filters.category == '2' %}selected{% endif %}>出发地自由行</option>
+        <option value="1024" {% if filters.category == '1024' %}selected{% endif %}>一日游</option>
+        <option value="4" {% if filters.category == '4' %}selected{% endif %}>邮轮</option>
+        <option value="128" {% if filters.category == '128' %}selected{% endif %}>周边游</option>
+        <option value="-16" {% if filters.category == '-16' %}selected{% endif %}>定制旅游</option>
+        <option value="8192" {% if filters.category == '8192' %}selected{% endif %}>亲子·游学</option>
+      </select>
+      <input id="online-search-input-box" name="destination" type="text" value="{{ filters.destination }}" placeholder="请输入目的地、景点或主题（如：广东、杭州、哈尔滨、三亚、马尔代夫）" autocomplete="off">
+      <button type="submit" class="main_search_btn">🔍 搜索</button>
+    </form>
+  </div>
+
+  <div class="vr-crumb">
+    <a href="/vacations">旅游</a> &gt; <span>{{ filters.destination or '全部目的地' }}{{ active_category_label or '度假线路' }}</span>
+  </div>
+
+  <!-- Official Boxed Category Tabs -->
+  <div class="vr-boxed-tabs" role="tablist" aria-label="旅游品类筛选">
+    <div class="vr-boxed-tabs-l">
+      {% for tab in category_tabs[:10] %}
+      <a href="{{ build_url(category=tab.code) }}" role="tab" aria-selected="{{ 'true' if filters.category == tab.code else 'false' }}" class="vr-btab {% if filters.category == tab.code %}active{% endif %}" data-tab="{{ tab.code }}">{{ tab.label }}</a>
+      {% endfor %}
+    </div>
+    <a href="/attractions" style="font-size:12px;color:#66758c;padding-bottom:6px;">景点门票</a>
+  </div>
+
+  <!-- Official Multi-Row Filter Table matching vacations.ctrip.com/list/* -->
+  <section class="vr-table-filter" id="filter_box_point" aria-label="筛选条件">
+    <div class="vr-trow">
+      <div class="vr-tlabel">为您推荐</div>
+      <div class="vr-topts">
+        {% for rec in ['携程自营', '0购物', '成团保障', '私家小团', '含接送机/站'] %}
+        <a href="{{ build_url(tag=rec) }}" class="vr-topt pill {% if filters.tag == rec %}active{% endif %}">{{ rec }}</a>
+        {% endfor %}
       </div>
     </div>
-  </header>
-
-  <section class="vr-search-strip">
-    <div class="vr-wrap">
-      <div class="vr-search-row">
-        <form id="vr-search-form" class="vr-search-box" method="get" action="/vacations/results">
-          <select id="vr-catalog-select" name="category" class="vr-catalog-select" aria-label="产品品类">
-            <option value="" {% if not filters.category %}selected{% endif %}>全部产品</option>
-            <option value="64" {% if filters.category == '64' %}selected{% endif %}>出发地参团</option>
-            <option value="1048576" {% if filters.category == '1048576' %}selected{% endif %}>私家团</option>
-            <option value="2" {% if filters.category == '2' %}selected{% endif %}>自由行</option>
-            <option value="1024" {% if filters.category == '1024' %}selected{% endif %}>一日游</option>
-            <option value="4" {% if filters.category == '4' %}selected{% endif %}>邮轮</option>
-            <option value="128" {% if filters.category == '128' %}selected{% endif %}>周边游</option>
-            <option value="-16" {% if filters.category == '-16' %}selected{% endif %}>定制旅游</option>
-            <option value="8192" {% if filters.category == '8192' %}selected{% endif %}>亲子·游学</option>
-          </select>
-          <input id="online-search-input-box" name="destination" type="text" class="vr-search-input" value="{{ filters.destination }}" placeholder="搜索目的地、景点或主题（如：三亚、北京、云南、桂林、杭州、成都、日本邮轮）" autocomplete="off">
-          <button type="submit" class="vr-search-btn main_search_btn">搜索</button>
-        </form>
-        <div class="vr-hot-cities" aria-label="热门目的地">
-          <span>热门：</span>
-          {% for city in hot_cities %}
-          <a href="{{ build_url(destination=city) }}" class="{% if filters.destination == city %}active{% endif %}">{{ city }}</a>
-          {% endfor %}
-          <a href="{{ build_url(destination='') }}" class="{% if not filters.destination %}active{% endif %}">全部城市</a>
-        </div>
+    <div class="vr-trow">
+      <div class="vr-tlabel">游玩天数</div>
+      <div class="vr-topts">
+        {% for opt in days_options %}
+        <a href="{{ build_url(days=opt.value) }}" class="vr-topt {% if filters.days == opt.value %}active{% endif %}">{{ opt.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="vr-trow">
+      <div class="vr-tlabel">出发日期</div>
+      <div class="vr-topts">
+        <span style="border:1px solid #dce3ec;border-radius:3px;padding:2px 10px;color:#8c96a4;background:#fafcff;">最早出发日期</span>
+        <span style="color:#8c96a4;">至</span>
+        <span style="border:1px solid #dce3ec;border-radius:3px;padding:2px 10px;color:#8c96a4;background:#fafcff;">最晚出发日期</span>
+      </div>
+    </div>
+    <div class="vr-trow">
+      <div class="vr-tlabel">线路玩法</div>
+      <div class="vr-topts">
+        <a href="{{ build_url(destination='') }}" class="vr-topt {% if not filters.destination %}active{% endif %}">不限</a>
+        {% for city in hot_cities %}
+        <a href="{{ build_url(destination=city) }}" class="vr-topt {% if filters.destination == city %}active{% endif %}">{{ city }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="vr-trow">
+      <div class="vr-tlabel">旅游方式</div>
+      <div class="vr-topts">
+        <a href="/vacations/grouptravel" class="vr-topt">出发地参团</a>
+        <a href="/vacations/privategroup" class="vr-topt">私家团</a>
+        <a href="/vacations/freetravel" class="vr-topt">自由行</a>
+        <a href="/cruise" class="vr-topt">邮轮</a>
+      </div>
+    </div>
+    <div class="vr-trow">
+      <div class="vr-tlabel">出发城市</div>
+      <div class="vr-topts">
+        {% for dep in ['上海','杭州','南京','无锡','北京','广州','成都','深圳'] %}
+        <a href="{{ build_url(destination=dep if filters.destination == '' else filters.destination) }}" class="vr-topt">{{ dep }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="vr-trow">
+      <div class="vr-tlabel">价格区间</div>
+      <div class="vr-topts">
+        {% for opt in price_options %}
+        <a href="{{ build_url(price=opt.value, min_price='', max_price='') }}" class="vr-topt {% if filters.price == opt.value and not filters.min_price and not filters.max_price %}active{% endif %}">{{ opt.label }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="vr-trow">
+      <div class="vr-tlabel">服务保障</div>
+      <div class="vr-topts">
+        <a href="{{ build_url(tag='') }}" class="vr-topt {% if not filters.tag %}active{% endif %}">不限</a>
+        {% for t in tag_options %}
+        <a href="{{ build_url(tag=t) }}" class="vr-topt {% if filters.tag == t %}active{% endif %}">{{ t }}</a>
+        {% endfor %}
+        {% if has_active_filters %}
+        <a href="/vacations/results" style="margin-left:auto;color:#0086f6;">清空全部筛选</a>
+        {% endif %}
       </div>
     </div>
   </section>
 
-  <main class="vr-wrap">
-    <!-- 12 Category Tabs -->
-    <div class="vr-cat-tabs" role="tablist" aria-label="旅游品类筛选">
-      {% for tab in category_tabs %}
-      <a href="{{ build_url(category=tab.code) }}" role="tab" aria-selected="{{ 'true' if filters.category == tab.code else 'false' }}" class="vr-cat-tab {% if filters.category == tab.code %}active{% endif %}" data-tab="{{ tab.code }}">{{ tab.label }}</a>
+  <!-- Sort Bar -->
+  <section class="vr-sort-strip" aria-label="排序与价格筛选">
+    <div class="vr-sort-tabs">
+      {% for s in sort_options %}
+      <a href="{{ build_url(sort=s.value) }}" class="vr-sort-tab {% if filters.sort == s.value %}active{% endif %}">{{ s.label }}</a>
       {% endfor %}
     </div>
+    <form class="vr-price-range-form" method="get" action="/vacations/results">
+      {% if filters.destination %}<input type="hidden" name="destination" value="{{ filters.destination }}">{% endif %}
+      {% if filters.category %}<input type="hidden" name="category" value="{{ filters.category }}">{% endif %}
+      {% if filters.days %}<input type="hidden" name="days" value="{{ filters.days }}">{% endif %}
+      {% if filters.tag %}<input type="hidden" name="tag" value="{{ filters.tag }}">{% endif %}
+      {% if filters.sort %}<input type="hidden" name="sort" value="{{ filters.sort }}">{% endif %}
+      <span>预算</span>
+      <input id="search-input-min-price" name="min_price" type="number" min="0" step="50" class="vr-price-input" placeholder="最低价" value="{{ filters.min_price }}">
+      <span>~</span>
+      <input id="search-input-max-price" name="max_price" type="number" min="0" step="50" class="vr-price-input" placeholder="最高价" value="{{ filters.max_price }}">
+      <button type="submit" class="vr-price-apply">确定</button>
+    </form>
+    <div class="vr-result-count">共找到 <strong id="vr-count-num">{{ packages|length }}</strong> 条精选线路</div>
+  </section>
 
-    <!-- Multi-Row Filters -->
-    <section class="vr-filter-card" id="filter_box_point" aria-label="筛选条件">
-      <div class="vr-filter-row">
-        <div class="vr-filter-label">目的地</div>
-        <div class="vr-filter-options">
-          <a href="{{ build_url(destination='') }}" class="vr-chip {% if not filters.destination %}active{% endif %}">不限</a>
-          {% for city in hot_cities %}
-          <a href="{{ build_url(destination=city) }}" class="vr-chip {% if filters.destination == city %}active{% endif %}">{{ city }}</a>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="vr-filter-row">
-        <div class="vr-filter-label">游玩天数</div>
-        <div class="vr-filter-options">
-          {% for opt in days_options %}
-          <a href="{{ build_url(days=opt.value) }}" class="vr-chip {% if filters.days == opt.value %}active{% endif %}">{{ opt.label }}</a>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="vr-filter-row">
-        <div class="vr-filter-label">价格区间</div>
-        <div class="vr-filter-options">
-          {% for opt in price_options %}
-          <a href="{{ build_url(price=opt.value, min_price='', max_price='') }}" class="vr-chip {% if filters.price == opt.value and not filters.min_price and not filters.max_price %}active{% endif %}">{{ opt.label }}</a>
-          {% endfor %}
-        </div>
-      </div>
-      <div class="vr-filter-row">
-        <div class="vr-filter-label">服务保障</div>
-        <div class="vr-filter-options">
-          <a href="{{ build_url(tag='') }}" class="vr-chip {% if not filters.tag %}active{% endif %}">不限</a>
-          {% for t in tag_options %}
-          <a href="{{ build_url(tag=t) }}" class="vr-chip {% if filters.tag == t %}active{% endif %}">{{ t }}</a>
-          {% endfor %}
-        </div>
-      </div>
-      {% if has_active_filters %}
-      <div class="vr-active-bar">
-        <div class="vr-active-tags">
-          <span style="color:#5c6b7e;">已选条件：</span>
-          {% if filters.destination %}<span class="vr-active-tag">目的地：{{ filters.destination }}</span>{% endif %}
-          {% if active_category_label %}<span class="vr-active-tag">品类：{{ active_category_label }}</span>{% endif %}
-          {% if filters.days %}<span class="vr-active-tag">天数：{{ filters.days }}日</span>{% endif %}
-          {% if filters.price %}<span class="vr-active-tag">价格：{{ filters.price }}</span>{% endif %}
-          {% if filters.min_price or filters.max_price %}<span class="vr-active-tag">自定义价：¥{{ filters.min_price or '0' }} - ¥{{ filters.max_price or '不限' }}</span>{% endif %}
-          {% if filters.tag %}<span class="vr-active-tag">保障：{{ filters.tag }}</span>{% endif %}
-        </div>
-        <a href="/vacations/results" class="vr-clear-btn">清空全部筛选</a>
-      </div>
-      {% endif %}
-    </section>
-
-    <!-- Sort Bar -->
-    <section class="vr-sort-bar" aria-label="排序与价格筛选">
-      <div class="vr-sort-tabs">
-        {% for s in sort_options %}
-        <a href="{{ build_url(sort=s.value) }}" class="vr-sort-tab {% if filters.sort == s.value %}active{% endif %}">{{ s.label }}</a>
+  <div class="vr-layout">
+    <div class="main_col" id="vr-package-list">
+      {% if packages %}
+        {% for pkg in packages %}
+        <article class="vr-product-card list_product_box" data-pkg-id="{{ pkg.id }}" data-destination="{{ pkg.destination }}" data-category="{{ pkg.category }}" data-price="{{ pkg.adult_price }}">
+          <a href="/vacations/detail/{{ pkg.id }}" class="vr-card-media">
+            <img src="{{ pkg.image }}" alt="{{ pkg.title }}" loading="eager">
+            <span class="vr-media-pill">{{ pkg.category }} · {{ pkg.departure }}出发</span>
+          </a>
+          <div class="vr-card-body">
+            <div>
+              <div class="vr-card-title-row">
+                <a href="/vacations/detail/{{ pkg.id }}" class="vr-card-title">{{ pkg.title }}</a>
+                <span class="vr-diamonds" aria-label="{{ pkg.diamond }}钻" title="携程{{ pkg.diamond }}钻品质">
+                  {% for _ in range(pkg.diamond) %}♦{% endfor %}
+                </span>
+              </div>
+              <p class="vr-card-sub">{{ pkg.subtitle }}</p>
+              <div class="vr-card-tags">
+                <span class="vr-tag vr-tag-warm">{{ pkg.days }}日{{ pkg.nights }}晚</span>
+                {% for tag in pkg.tags[:5] %}
+                <span class="vr-tag">{{ tag }}</span>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="vr-card-meta">
+              <span class="vr-score-pill">{{ '%.1f'|format(pkg.score) }}分</span>
+              <span>已售 {{ pkg.sales }} 份</span>
+              <span>{{ pkg.review_count }} 条点评</span>
+              <span>供应商：{{ pkg.supplier }}</span>
+            </div>
+          </div>
+          <div class="vr-card-price-col">
+            <div>
+              <div class="vr-orig-price">¥{{ pkg.original_price }}</div>
+              <div class="vr-price-now">¥{{ pkg.adult_price }}<small>起/人</small></div>
+              {% if pkg.original_price > pkg.adult_price %}
+              <span class="vr-save-badge">立减 ¥{{ pkg.original_price - pkg.adult_price }}</span>
+              {% endif %}
+            </div>
+            <a href="/vacations/detail/{{ pkg.id }}" class="vr-detail-cta">查看详情</a>
+          </div>
+        </article>
         {% endfor %}
-      </div>
-      <form class="vr-price-range-form" method="get" action="/vacations/results">
-        {% if filters.destination %}<input type="hidden" name="destination" value="{{ filters.destination }}">{% endif %}
-        {% if filters.category %}<input type="hidden" name="category" value="{{ filters.category }}">{% endif %}
-        {% if filters.days %}<input type="hidden" name="days" value="{{ filters.days }}">{% endif %}
-        {% if filters.tag %}<input type="hidden" name="tag" value="{{ filters.tag }}">{% endif %}
-        {% if filters.sort %}<input type="hidden" name="sort" value="{{ filters.sort }}">{% endif %}
-        <span>预算</span>
-        <input id="search-input-min-price" name="min_price" type="number" min="0" step="50" class="vr-price-input" placeholder="最低价" value="{{ filters.min_price }}">
-        <span>-</span>
-        <input id="search-input-max-price" name="max_price" type="number" min="0" step="50" class="vr-price-input" placeholder="最高价" value="{{ filters.max_price }}">
-        <button type="submit" class="vr-price-apply">确定</button>
-      </form>
-      <div class="vr-result-count">共找到 <strong id="vr-count-num">{{ packages|length }}</strong> 条精选线路</div>
-    </section>
-
-    <!-- Main List + Right Sidebar -->
-    <div class="vr-layout">
-      <div class="main_col" id="vr-package-list">
-        {% if packages %}
-          {% for pkg in packages %}
-          <article class="vr-product-card list_product_box" data-pkg-id="{{ pkg.id }}" data-destination="{{ pkg.destination }}" data-category="{{ pkg.category }}" data-price="{{ pkg.adult_price }}">
-            <a href="/vacations/detail/{{ pkg.id }}" class="vr-card-media">
-              <img src="{{ pkg.image }}" alt="{{ pkg.title }}" loading="eager">
-              <span class="vr-media-pill">{{ pkg.category }} · {{ pkg.departure }}出发</span>
-            </a>
-            <div class="vr-card-body">
-              <div>
-                <div class="vr-card-title-row">
-                  <a href="/vacations/detail/{{ pkg.id }}" class="vr-card-title">{{ pkg.title }}</a>
-                  <span class="vr-diamonds" aria-label="{{ pkg.diamond }}钻" title="携程{{ pkg.diamond }}钻品质">
-                    {% for _ in range(pkg.diamond) %}
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 22 9 12 22 2 9"/></svg>
-                    {% endfor %}
-                  </span>
-                </div>
-                <p class="vr-card-sub">{{ pkg.subtitle }}</p>
-                <div class="vr-card-tags">
-                  <span class="vr-tag vr-tag-warm">{{ pkg.days }}日{{ pkg.nights }}晚</span>
-                  {% for tag in pkg.tags[:5] %}
-                  <span class="vr-tag">{{ tag }}</span>
-                  {% endfor %}
-                </div>
-              </div>
-              <div class="vr-card-meta">
-                <span class="vr-score-pill">{{ '%.1f'|format(pkg.score) }}分</span>
-                <span>已售 {{ pkg.sales }} 份</span>
-                <span>{{ pkg.review_count }} 条点评</span>
-                <span>供应商：{{ pkg.supplier }}</span>
-              </div>
-            </div>
-            <div class="vr-card-price-col">
-              <div>
-                <div class="vr-orig-price">¥{{ pkg.original_price }}</div>
-                <div class="vr-price-now">¥{{ pkg.adult_price }}<small>起/人</small></div>
-                {% if pkg.original_price > pkg.adult_price %}
-                <span class="vr-save-badge">立减 ¥{{ pkg.original_price - pkg.adult_price }}</span>
-                {% endif %}
-              </div>
-              <a href="/vacations/detail/{{ pkg.id }}" class="vr-detail-cta">查看详情</a>
-            </div>
-          </article>
-          {% endfor %}
-        {% else %}
-          <div class="vrw-card" id="vr-empty-state" style="text-align:center;padding:48px 24px;">
-            <h3 style="margin:0 0 10px;color:#0f294d;">暂未找到完全符合当前条件的旅游线路</h3>
-            <p style="margin:0 0 18px;color:#66758c;">建议放宽天数或预算范围，或直接浏览上海、三亚、北京、云南、桂林、杭州、成都及日本海岛邮轮全部精选线路。</p>
-            <a href="/vacations/results" class="vr-detail-cta" style="width:auto;padding:10px 24px;">查看全部热门线路</a>
-          </div>
-        {% endif %}
-      </div>
-
-      <aside aria-label="携程旅游服务保障">
-        <div class="vr-side-card">
-          <h3>携程旅游 · 安心保障</h3>
-          <ul class="vr-guarantee-list">
-            <li>
-              <svg class="vr-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>透明行程</strong>：景点、住宿钻级、购物与自费项行前如实披露</span>
-            </li>
-            <li>
-              <svg class="vr-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>成团保障</strong>：订单确认后保障发团，违约先行赔付</span>
-            </li>
-            <li>
-              <svg class="vr-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>7×24h 管家</strong>：全球应急支援与行中微管家随时响应（95010）</span>
-            </li>
-            <li>
-              <svg class="vr-check-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              <span><strong>灵活退改</strong>：大部分自营小团支持出发前 2–3 天无损退订</span>
-            </li>
-          </ul>
+      {% else %}
+        <div class="vrw-card" id="vr-empty-state" style="text-align:center;padding:48px 24px;border:1px solid #e6ebf2;border-radius:4px;">
+          <h3 style="margin:0 0 10px;color:#0f294d;">暂未找到完全符合当前条件的旅游线路</h3>
+          <p style="margin:0 0 18px;color:#66758c;">建议放宽天数或预算范围，或直接浏览全部精选线路。</p>
+          <a href="/vacations/results" class="vr-detail-cta" style="width:auto;padding:10px 24px;">查看全部热门线路</a>
         </div>
-        <div class="vr-side-card">
-          <h3>热门目的地直达</h3>
-          <div class="vr-city-grid">
-            {% for city in hot_cities %}
-            <a href="/vacations/results?destination={{ city | urlencode }}" class="vr-city-link">{{ city }}</a>
-            {% endfor %}
-          </div>
-        </div>
-      </aside>
+      {% endif %}
     </div>
-  </main>
 
-  <footer class="vb-footer">
-    Copyright &copy; 1999-2026, ctrip.com. All rights reserved. | 携程旅游度假 | 客服热线：95010
-  </footer>
-  <script src="/assets/mirror.js"></script>
-  <script src="/assets/vacations.js"></script>
-</body>
-</html>
+    <aside aria-label="携程旅游服务保障">
+      <div class="vr-side-card">
+        <h3>携程旅游 · 安心保障</h3>
+        <ul class="vr-guarantee-list">
+          <li><span class="vr-check-icon">✓</span><span><strong>透明行程</strong>：景点、住宿钻级、购物与自费项行前如实披露</span></li>
+          <li><span class="vr-check-icon">✓</span><span><strong>成团保障</strong>：订单确认后保障发团，违约先行赔付</span></li>
+          <li><span class="vr-check-icon">✓</span><span><strong>7×24h 管家</strong>：全球应急支援与行中微管家随时响应（95010）</span></li>
+          <li><span class="vr-check-icon">✓</span><span><strong>灵活退改</strong>：大部分自营小团支持出发前 2–3 天无损退订</span></li>
+        </ul>
+      </div>
+      <div class="vr-side-card">
+        <h3>热门目的地直达</h3>
+        <div class="vr-city-grid">
+          {% for city in hot_cities %}
+          <a href="/vacations/results?destination={{ city | urlencode }}" class="vr-city-link">{{ city }}</a>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script src="/assets/vacations.js"></script>
+{% endblock %}

@@ -968,7 +968,19 @@ def install(app, connect):
     # 4. 垂直业务页 (/vacations/grouptravel, /flights/actualtime/search, /hotels/jiudian, /gifts/enterprise, /passport/fast-order, /you/members, /you/dianping)
     # ------------------------------------------------------------------
     @app.get("/vacations/grouptravel")
+    @app.get("/vacations/freetravel")
+    @app.get("/vacations/privategroup")
     def v4_vacations_grouptravel():
+        path_l = request.path.lower()
+        if path_l.endswith("/freetravel"):
+            sub_kind = "freetravel"
+            page_title = "携程自由行 - 机酒自由搭配"
+        elif path_l.endswith("/privategroup"):
+            sub_kind = "privategroup"
+            page_title = "携程私家团 - 一单一团专属导游"
+        else:
+            sub_kind = "grouptravel"
+            page_title = "携程跟团游 - 品质小团"
         city = (request.args.get("city") or "").strip()
         q = (request.args.get("q") or "").strip()
         conn = connect()
@@ -987,7 +999,8 @@ def install(app, connect):
         return render_template(
             "v4_vertical.html",
             mode="grouptravel",
-            page_title="携程跟团游 - 品质小团",
+            vac_sub_kind=sub_kind,
+            page_title=page_title,
             session_state=get_session_state(connect),
             packages=filtered[:12],
             cities=["上海", "杭州", "北京", "三亚", "成都", "西安", "厦门"],
@@ -1159,14 +1172,14 @@ def install(app, connect):
             return redirect("/vacations/visa?msg=" + quote(f"已提交「{vt[:24]}」办签预约，签证顾问将尽快联系您！"))
         q = (request.args.get("q") or "").strip()
         visas = [
-            {"title": "日本个人旅游签证单次/三年多次 · 上海领区极简材料免资产", "price": 299, "note": "5-8个工作日出签", "image": "/assets/vacations/46aa8c2790aa5801781d7fd5.jpg"},
-            {"title": "意大利个人旅游签证官方特加急 · 上海送签+拒签保障", "price": 988, "note": "VIP优先录指纹", "image": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
-            {"title": "法国申根旅游签证官方陪签 · 含行程单与酒店预订单", "price": 888, "note": "1对1预审材料", "image": "/assets/vacations/c9a018caf59ab360f81b6a70.jpg"},
-            {"title": "美国十年个人旅游签证(B1/B2) · 含DS160填表+面签辅导", "price": 1699, "note": "资深美签顾问", "image": "/assets/vacations/128185c3e550ae98bf22ec7e.jpg"},
-            {"title": "英国两年多次旅游签证 · 线上预审+翻译公证一站办理", "price": 1480, "note": "高过签率保障", "image": "/assets/guides/7423a63a4da727a711001f11.jpg"},
-            {"title": "新加坡电子旅游签证 · 全国受理极速出签免寄护照", "price": 268, "note": "3-5个工作日", "image": "/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg"},
-            {"title": "澳大利亚一年多次电子签 · 线上提交免面试", "price": 1280, "note": "家庭同行立减", "image": "/assets/vacations/a93890ddd46416f85271621c.jpg"},
-            {"title": "韩国五年多次个人旅游签证 · 在职/本科/北上广简化", "price": 698, "note": "拒签全退服务", "image": "/assets/guides/6f758da52be4a76a858dd781.jpg"},
+            {"title": "意大利个人旅游签证官方特加急 · 上海送签+特急快速通道+拒签保障", "price": 988, "note": "VIP优先录指纹", "flag": "it"},
+            {"title": "意大利个人旅游签证官方特加急 · 含行程单与酒店预订单", "price": 888, "note": "1对1预审材料", "flag": "it"},
+            {"title": "美国个人旅游签证加急办理上海送签 · 专家1v1出签指导", "price": 3699, "note": "资深美签顾问", "flag": "us"},
+            {"title": "加拿大个人旅游签证常规签证上海送签 · 采集指纹免预约免排队", "price": 1299, "note": "VIP加急通道", "flag": "ca"},
+            {"title": "日本个人旅游签证单次/三年多次 · 上海领区极简材料免资产", "price": 299, "note": "5-8个工作日出签", "flag": "jp"},
+            {"title": "法国申根旅游签证官方陪签 · 含行程单与酒店预订单", "price": 888, "note": "1对1预审材料", "flag": "fr"},
+            {"title": "新加坡电子旅游签证 · 全国受理极速出签免寄护照", "price": 268, "note": "3-5个工作日", "flag": "sg"},
+            {"title": "澳大利亚一年多次电子签 · 线上提交免面试", "price": 1280, "note": "家庭同行立减", "flag": "au"},
         ]
         if q:
             filtered = [v for v in visas if q.lower() in v["title"].lower()]
@@ -1179,6 +1192,49 @@ def install(app, connect):
             session_state=get_session_state(connect),
             visas=visas,
             q=q,
+            flash_msg=request.args.get("msg", ""),
+        )
+
+    @app.route("/global-shop", methods=["GET", "POST"])
+    def v4_global_shop():
+        if request.method == "POST":
+            shop_name = (request.form.get("shop_name") or "全球名店购优惠券").strip()
+            offer = (request.form.get("offer") or "最高立减15%").strip()
+            conn = connect()
+            try:
+                conn.execute(
+                    """INSERT INTO notifications(category, title, content, sent_at, is_read, deleted)
+                       VALUES('promotion', ?, ?, ?, 0, 0)""",
+                    (
+                        f"全球购优惠券已领取：{shop_name[:28]}",
+                        f"专属权益：{offer}。结账时出示携程全球购返现码即可自动享返现与免税优惠。",
+                        f"{TODAY_STR} 11:00",
+                    ),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+            return redirect("/global-shop?msg=" + quote(f"已领取「{shop_name[:20]}」专属返现优惠券！"))
+        city = (request.args.get("city") or "").strip()
+        shops = [
+            {"name": "东京银座三越百货 · 携程专享返现", "city": "东京", "offer": "最高返现 10% + 免税 10%", "tag": "日本热门", "image": "/assets/vacations/46aa8c2790aa5801781d7fd5.jpg"},
+            {"name": "巴黎老佛爷奥斯曼旗舰店 VIP 礼遇", "city": "巴黎", "offer": "满 €300 赠礼 + 12% 退税", "tag": "欧洲名店", "image": "/assets/vacations/c9a018caf59ab360f81b6a70.jpg"},
+            {"name": "首尔新罗免税店 · 金卡立享折扣", "city": "首尔", "offer": "最高 85 折 + 返现 8%", "tag": "韩国免税", "image": "/assets/guides/6f758da52be4a76a858dd781.jpg"},
+            {"name": "香港海港城 · 名品美妆满减券", "city": "香港", "offer": "满 HK$3000 减 HK$300", "tag": "港澳精选", "image": "/assets/vacations/6172c8e8c76e839f8c231992.jpg"},
+            {"name": "新加坡樟宜机场免税店预购自提", "city": "新加坡", "offer": "线上预订立减 12%", "tag": "机场必逛", "image": "/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg"},
+            {"name": "三亚国际免税城 · 离岛免税专享", "city": "三亚", "offer": "多件多折 + 积分双倍", "tag": "离岛免税", "image": "/assets/vacations/128185c3e550ae98bf22ec7e.jpg"},
+        ]
+        if city:
+            filtered = [s for s in shops if city in s["city"]]
+            if filtered:
+                shops = filtered
+        return render_template(
+            "l5_channels.html",
+            l5_mode="global_shop",
+            page_title="携程全球购 · 名店购免税返现",
+            session_state=get_session_state(connect),
+            shops=shops,
+            city=city,
             flash_msg=request.args.get("msg", ""),
         )
 

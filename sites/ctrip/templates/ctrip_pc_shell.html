@@ -135,8 +135,8 @@
         <div class="lsn_son_nav_wrap_TJFu2">
           <a href="/vacations" class="lsn_son_nav_LbhRN">旅游首页</a>
           <a href="/vacations/grouptravel" class="lsn_son_nav_LbhRN {% if active_subnav == 'grouptravel' %}active{% endif %}">跟团游</a>
-          <a href="/vacations/results?category=private" class="lsn_son_nav_LbhRN">私家团</a>
-          <a href="/vacations/results?category=free" class="lsn_son_nav_LbhRN">自由行</a>
+          <a href="/vacations/privategroup" class="lsn_son_nav_LbhRN {% if active_subnav == 'privategroup' %}active{% endif %}">私家团</a>
+          <a href="/vacations/freetravel" class="lsn_son_nav_LbhRN {% if active_subnav == 'freetravel' %}active{% endif %}">自由行</a>
           <a href="/cruise" class="lsn_son_nav_LbhRN {% if active_subnav == 'cruise' %}active{% endif %}">邮轮</a>
           <a href="/vacations/results?category=daytrip" class="lsn_son_nav_LbhRN">一日游</a>
           <a href="/vacations/results?category=custom" class="lsn_son_nav_LbhRN">定制旅游</a>
@@ -182,10 +182,10 @@
       <div class="lsn_left_nav_border_ItHt7"></div>
 
       <div class="lsn_first_nav_wrap_LZamG {% if active_nav == 'global' %}lsn_first_nav_active_v6VGn{% endif %}">
-        <a href="/forex" class="lsn_top_nav_qdgwe"><span class="pc_home-chujing lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">全球购</span></a>
+        <a href="/global-shop" class="lsn_top_nav_qdgwe"><span class="pc_home-chujing lsn_top_nav_icon_ijnym"></span><span class="lsn_top_nav_font_4h1KU">全球购</span></a>
         {% if active_nav == 'global' %}
         <div class="lsn_son_nav_wrap_TJFu2">
-          <a href="/gifts" class="lsn_son_nav_LbhRN">名店购</a>
+          <a href="/global-shop" class="lsn_son_nav_LbhRN {% if active_subnav == 'global_shop' %}active{% endif %}">名店购</a>
           <a href="/forex" class="lsn_son_nav_LbhRN {% if active_subnav == 'forex' %}active{% endif %}">外币兑换</a>
         </div>
         {% endif %}

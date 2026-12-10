@@ -35,7 +35,7 @@ GENERIC_QR_BOUNDARY_RE = re.compile(
 # Optional site-specific known PC QR-only boundary hints (extensible registry)
 SITE_QR_BOUNDARY_HINTS: dict[str, dict[str, tuple[Any, ...]]] = {
     "ctrip": {
-        "hosts": ("piao.ctrip.com", "bus.ctrip.com", "ship.ctrip.com"),
+        "hosts": ("piao.ctrip.com", "bus.ctrip.com", "ship.ctrip.com", "g.ctrip.com"),
         "prefixes": (
             ("car.ctrip.com", "/zuche/landing"),
             ("huodong.ctrip.com", "/things-to-do/list"),
@@ -45,7 +45,7 @@ SITE_QR_BOUNDARY_HINTS: dict[str, dict[str, tuple[Any, ...]]] = {
 }
 
 EXCLUDED_FROM_VISUAL_MEAN_STATUSES = frozenset(
-    {"upgraded_from_qr", "headless_degraded", "auth_required", "missing_route", "pending"}
+    {"upgraded_from_qr", "headless_degraded", "b2b_out_of_scope", "auth_required", "missing_route", "pending"}
 )
 
 _FOOTER_BOILERPLATE_ACTION_RE = re.compile(

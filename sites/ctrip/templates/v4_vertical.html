@@ -1,10 +1,10 @@
 {% extends "ctrip_pc_shell.html" %}
 {% set active_nav = 'flights' if mode == 'flight_status' else ('hotels' if mode == 'hotels_dir' else ('vacations' if mode == 'grouptravel' else ('gifts' if mode == 'gifts_enterprise' else 'guides'))) %}
-{% set active_subnav = 'actualtime' if mode == 'flight_status' else ('jiudian' if mode == 'hotels_dir' else ('grouptravel' if mode == 'grouptravel' else ('enterprise' if mode == 'gifts_enterprise' else ('members' if mode == 'members' else ('dianping' if mode == 'dianping' else ''))))) %}
+{% set active_subnav = 'actualtime' if mode == 'flight_status' else ('jiudian' if mode == 'hotels_dir' else ((vac_sub_kind or 'grouptravel') if mode == 'grouptravel' else ('enterprise' if mode == 'gifts_enterprise' else ('members' if mode == 'members' else ('dianping' if mode == 'dianping' else ''))))) %}
 {% set compact_sidebar = (mode == 'hotels_dir') %}
 {% block extra_head %}
 <style>
-  .v-wrap { max-width: 1120px; margin: 0 auto; padding: 18px 24px 36px; }
+  .v-wrap { max-width: 1228px; margin: 0 auto; padding: 12px 24px 36px; }
   .v-flash { background: #edf7ed; border: 1px solid #b7e1ba; color: #1f6e2d; padding: 10px 14px; border-radius: 4px; margin-bottom: 14px; font-size: 13px; }
 
   /* 1. Flights Actualtime (matches flights_actualtime_search.source-visible.png) */
@@ -49,12 +49,12 @@
   .gt-search-form input { flex: 1; min-width: 0; border: none; outline: none; padding: 0 12px; font-size: 13px; }
   .gt-search-form button { background: #ff9900; color: #fff; border: none; padding: 0 26px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
   .gt-hero-grid { display: grid; grid-template-columns: 230px 1fr; gap: 16px; margin-bottom: 24px; }
-  .gt-dir { border: 1px solid #e6ebf2; border-radius: 4px; padding: 10px 14px; background: #fff; }
-  .gt-dir-sec { padding: 8px 0; border-bottom: 1px solid #f2f4f8; }
+  .gt-dir { border: 1px solid #e6ebf2; border-radius: 4px; padding: 6px 12px; background: #fff; }
+  .gt-dir-sec { padding: 4px 0; border-bottom: 1px solid #f2f4f8; }
   .gt-dir-sec:last-child { border-bottom: none; }
-  .gt-dir-title { font-size: 13px; font-weight: 600; color: #222; margin-bottom: 4px; }
+  .gt-dir-title { font-size: 13px; font-weight: 600; color: #222; margin-bottom: 2px; line-height: 1.35; }
   .gt-dir-title::before { content: "▪ "; color: #0086f6; }
-  .gt-dir-links { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: #666; }
+  .gt-dir-links { display: flex; flex-wrap: wrap; gap: 2px 8px; font-size: 12px; color: #666; line-height: 1.4; }
   .gt-dir-links a:hover { color: #0086f6; }
   .gt-right-col { display: flex; flex-direction: column; gap: 12px; }
   .gt-banner { position: relative; height: 260px; border-radius: 6px; overflow: hidden; }
@@ -265,17 +265,20 @@
   </div>
 
 {% elif mode == 'grouptravel' %}
+  {% set vk = vac_sub_kind or 'grouptravel' %}
+  {% set vk_tag = '出发地自由行 ▾' if vk == 'freetravel' else ('出发地私家团 ▾' if vk == 'privategroup' else '出发地参团 ▾') %}
+  {% set vk_sec = '境内自由行' if vk == 'freetravel' else ('热门私家团' if vk == 'privategroup' else '出境跟团游') %}
   <div class="v-wrap">
     <div class="gt-top-search">
-      <a href="/vacations/grouptravel" class="gt-station">📍 {{ city or '杭州' }} 站 ▾</a>
-      <form class="gt-search-form" method="get" action="/vacations/grouptravel">
-        <span class="gt-search-tag">出发地参团 ▾</span>
+      <a href="/vacations/{{ vk }}" class="gt-station">📍 {{ city or ('上海' if vk == 'freetravel' else '杭州') }} 站 ▾</a>
+      <form class="gt-search-form" method="get" action="/vacations/{{ vk }}">
+        <span class="gt-search-tag">{{ vk_tag }}</span>
         <input type="text" name="q" value="{{ q }}" placeholder="请输入目的地、主题或关键字">
         <button type="submit">🔍 搜索</button>
       </form>
     </div>
 
-    <div class="gt-hero-grid">
+    <div class="gt-hero-grid" style="grid-template-columns:236px 1fr;">
       <div class="gt-dir">
         {% for gtitle, gcities in [
           ('热门推荐', ['哈尔滨','杭州','土耳其','三亚','丽江','长白山']),
@@ -291,35 +294,41 @@
           <div class="gt-dir-title">{{ gtitle }}</div>
           <div class="gt-dir-links">
             {% for gc in gcities %}
-            <a href="/vacations/grouptravel?city={{ gc }}">{{ gc }}</a>
+            <a href="/vacations/{{ vk }}?city={{ gc }}">{{ gc }}</a>
             {% endfor %}
           </div>
         </div>
         {% endfor %}
       </div>
       <div class="gt-right-col">
-        <a href="/vacations/detail/{{ packages[0].id if packages else 'p3541461' }}" class="gt-banner" style="height:290px;background:linear-gradient(135deg,#2a7de1 0%,#5aa5f5 52%,#7cc0ff 100%);">
-          <img src="/assets/vacations/6172c8e8c76e839f8c231992.jpg" alt="出境早鸟跟团游" style="opacity:.48;">
-          <div class="gt-banner-cap" style="left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);background:rgba(15,41,77,.58);text-align:center;min-width:340px;padding:18px 28px;">
-            <div style="display:inline-block;background:#ffce2c;color:#7a3e00;font-size:13px;font-weight:700;padding:3px 12px;border-radius:12px;margin-bottom:8px;">早订早优惠 · 0购物纯玩保障</div>
-            <div style="font-size:34px;font-weight:800;letter-spacing:2px;">出境早鸟</div>
-            <div style="font-size:14px;opacity:.96;margin-top:6px;">最高立减 1500 元/人 · 金牌导游透明行程</div>
+        <a href="/vacations/detail/{{ packages[0].id if packages else 'p3541461' }}" class="gt-banner" style="height:316px;background:linear-gradient(180deg,#2c86e8 0%,#4fa2f7 56%,#78bdfd 100%);">
+          <img src="/assets/vacations/128185c3e550ae98bf22ec7e.jpg" alt="出境早鸟优惠" style="opacity:.42;">
+          <div class="gt-banner-cap" style="left:50%;top:48%;bottom:auto;transform:translate(-50%,-50%);background:transparent;text-align:center;min-width:420px;padding:12px 24px;text-shadow:0 3px 16px rgba(10,55,130,.45);">
+            <div style="display:inline-block;background:#ffd82a;color:#6b3400;font-size:15px;font-weight:800;padding:4px 16px;border-radius:16px;margin-bottom:8px;box-shadow:0 3px 10px rgba(0,0,0,.15);">早订早优惠</div>
+            <div style="font-size:52px;font-weight:900;letter-spacing:3px;line-height:1.1;color:#fff;">出境早鸟</div>
+            <div style="font-size:18px;font-weight:700;color:#ffe664;margin-top:8px;">最高立减 1500 元/人</div>
           </div>
         </a>
         <div class="gt-sub-banners">
-          <a href="/vacations/grouptravel?city=杭州" class="gt-sub-card c1"><strong style="font-size:20px;">安心游</strong><span style="font-size:12px;opacity:.92;">安心畅玩 · 透明退改</span></a>
-          <a href="/vacations/grouptravel?city=云南" class="gt-sub-card c2"><strong style="font-size:20px;">当地参团</strong><span style="font-size:12px;opacity:.92;">深度玩当地 · 灵活出发</span></a>
-          <a href="/vacations/grouptravel?city=三亚" class="gt-sub-card c3"><strong style="font-size:20px;">私家团</strong><span style="font-size:12px;opacity:.92;">品质出游 · 一单一团</span></a>
+          {% if vk == 'freetravel' %}
+          <a href="/vacations/results?category=2&destination=三亚" class="gt-sub-card" style="height:112px;background:linear-gradient(105deg,rgba(208,132,38,.92) 0%,rgba(220,160,72,.55) 60%,rgba(220,160,72,.2) 100%),url('/assets/vacations/128185c3e550ae98bf22ec7e.jpg') center/cover;"><strong style="font-size:20px;">海岛游</strong><span style="font-size:12px;opacity:.95;">私享假期 · 机酒自由搭</span></a>
+          <a href="/vacations/results?category=2&destination=上海" class="gt-sub-card" style="height:112px;background:linear-gradient(105deg,rgba(19,154,196,.92) 0%,rgba(54,178,214,.55) 60%,rgba(54,178,214,.2) 100%),url('/assets/vacations/46aa8c2790aa5801781d7fd5.jpg') center/cover;"><strong style="font-size:20px;">亲子乐园</strong><span style="font-size:12px;opacity:.95;">遛娃必去 · 含热门门票</span></a>
+          <a href="/cars/charter" class="gt-sub-card" style="height:112px;background:linear-gradient(105deg,rgba(36,116,196,.92) 0%,rgba(68,148,224,.55) 60%,rgba(68,148,224,.2) 100%),url('/assets/vacations/a93890ddd46416f85271621c.jpg') center/cover;"><strong style="font-size:20px;">包车游</strong><span style="font-size:12px;opacity:.95;">自由随心 · 专车司导</span></a>
+          {% else %}
+          <a href="/vacations/grouptravel?city=杭州" class="gt-sub-card" style="height:112px;background:linear-gradient(105deg,rgba(18,136,214,.92) 0%,rgba(58,168,236,.55) 60%,rgba(58,168,236,.2) 100%),url('/assets/vacations/cfd6e8226a278ea0e70cf27d.jpg') center/cover;"><strong style="font-size:20px;">安心游</strong><span style="font-size:12px;opacity:.95;">安心畅玩 · 透明退改</span></a>
+          <a href="/vacations/grouptravel?city=云南" class="gt-sub-card" style="height:112px;background:linear-gradient(105deg,rgba(54,104,204,.92) 0%,rgba(96,144,234,.55) 60%,rgba(96,144,234,.2) 100%),url('/assets/vacations/46aa8c2790aa5801781d7fd5.jpg') center/cover;"><strong style="font-size:20px;">当地参团</strong><span style="font-size:12px;opacity:.95;">深度玩当地 · 灵活出发</span></a>
+          <a href="/vacations/privategroup" class="gt-sub-card" style="height:112px;background:linear-gradient(105deg,rgba(218,154,28,.92) 0%,rgba(234,186,74,.55) 60%,rgba(234,186,74,.2) 100%),url('/assets/vacations/c9a018caf59ab360f81b6a70.jpg') center/cover;"><strong style="font-size:20px;">私家团</strong><span style="font-size:12px;opacity:.95;">品质出游 · 一单一团</span></a>
+          {% endif %}
         </div>
       </div>
     </div>
 
     <div class="gt-sec-head">
-      <div class="gt-sec-badge">出境跟团游</div>
+      <div class="gt-sec-badge">{{ vk_sec }}</div>
       <div class="gt-sec-tabs">
-        <a href="/vacations/grouptravel" class="{% if not city %}active{% endif %}">精选</a>
-        {% for c in ['巴厘岛','新加坡','首尔','普吉岛','曼谷','日本','东京','迪拜'] %}
-        <a href="/vacations/grouptravel?city={{ c }}" class="{% if city == c %}active{% endif %}">{{ c }}</a>
+        <a href="/vacations/{{ vk }}" class="{% if not city %}active{% endif %}">精选</a>
+        {% for c in ['三亚','哈尔滨','香港','北京','西双版纳','丽江','成都','重庆'] %}
+        <a href="/vacations/{{ vk }}?city={{ c }}" class="{% if city == c %}active{% endif %}">{{ c }}</a>
         {% endfor %}
       </div>
     </div>

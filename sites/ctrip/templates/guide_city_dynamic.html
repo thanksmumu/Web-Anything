@@ -1,11 +1,11 @@
 {% extends "ctrip_pc_shell.html" %}
-{% set active_nav = 'guides' %}
+{% set active_nav = '' %}
 {% set active_subnav = '' %}
 {% block extra_head %}
 <link rel="stylesheet" href="/assets/guides-extra.css">
 <style>
-  .gp-wrap { max-width: 1120px; margin: 0 auto; padding: 14px 24px 40px; }
-  .gp-search-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .gp-wrap { max-width: 1228px; margin: 0 auto; padding: 10px 24px 40px; }
+  .gp-search-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
   .gp-search-box { flex: 1; display: flex; border: 1.5px solid #0086f6; border-radius: 6px; overflow: hidden; height: 42px; background: #fff; }
   .gp-search-box input { flex: 1; border: none; outline: none; padding: 0 14px; font-size: 14px; }
   .gp-search-box button { background: #0086f6; color: #fff; border: none; padding: 0 28px; font-size: 15px; font-weight: 600; cursor: pointer; }
@@ -16,27 +16,20 @@
   .gp-city-title h1 { margin: 0; font-size: 26px; font-weight: 600; color: #222; }
   .gp-city-en { font-size: 18px; color: #99a3b1; font-weight: 400; letter-spacing: .5px; }
 
-  .gp-icon-nav { display: flex; align-items: center; gap: 26px; margin-bottom: 16px; flex-wrap: wrap; font-size: 14px; color: #333; }
+  .gp-icon-nav { display: flex; align-items: center; gap: 26px; margin-bottom: 14px; flex-wrap: wrap; font-size: 14px; color: #333; }
   .gp-icon-nav a { display: inline-flex; align-items: center; gap: 5px; padding-bottom: 4px; border-bottom: 2px solid transparent; }
   .gp-icon-nav a:hover, .gp-icon-nav a.active { color: #0086f6; border-bottom-color: #0086f6; font-weight: 600; }
 
-  .gp-hero-banner { position: relative; height: 356px; border-radius: 10px; overflow: hidden; margin-bottom: 24px; background: #eef3f9; }
+  .gp-hero-banner { position: relative; height: 404px; border-radius: 10px; overflow: hidden; margin-bottom: 22px; background: #eef3f9; }
   .gp-hero-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .gp-hero-overlay {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    padding: 24px 26px 18px;
-    background: linear-gradient(180deg, transparent 0%, rgba(10, 22, 42, .72) 100%);
-    color: #fff;
-    display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap;
-  }
   .gp-must-tabs { display: flex; gap: 24px; border-bottom: 1px solid #eef1f6; margin-bottom: 16px; }
   .gp-must-tab { padding: 6px 2px 10px; font-size: 16px; color: #666; border: none; background: transparent; cursor: pointer; border-bottom: 2px solid transparent; }
   .gp-must-tab.active { color: #222; font-weight: 700; border-bottom-color: #0086f6; }
 
-  .gp-sights-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .gp-sights-4 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 28px; }
   .gp-sight-card { border-radius: 8px; overflow: hidden; border: 1px solid #edf0f5; background: #fff; display: flex; flex-direction: column; }
   .gp-sight-card:hover { box-shadow: 0 6px 18px rgba(15, 41, 77, .1); }
-  .gp-sight-card img { width: 100%; height: 158px; object-fit: cover; display: block; }
+  .gp-sight-card img { width: 100%; height: 196px; object-fit: cover; display: block; }
   .gp-sight-bd { padding: 10px 12px 12px; }
   .gp-sight-bd h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #222; }
   .gp-sight-bd p { margin: 4px 0 0; font-size: 12px; color: #66758c; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -72,20 +65,9 @@
     <a href="/vacations/results?destination={{ guide.city|urlencode }}">🌴 旅游度假</a>
   </nav>
 
-  <!-- Full-width scenic hero matching you.ctrip.com/place/beijing1.html -->
+  <!-- Pure clean full-width scenic hero matching you.ctrip.com/place/beijing1.html -->
   <section class="gp-hero-banner">
     <img src="{{ guide.hero_image }}" alt="{{ guide.city }}风光">
-    <div class="gp-hero-overlay">
-      <div>
-        <div style="font-size:18px;font-weight:700;margin-bottom:4px;">{{ guide.tagline }}</div>
-        <div style="font-size:13px;opacity:.92;max-width:720px;">{{ guide.summary }}</div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="/hotels/results?destination={{ guide.city|urlencode }}" style="padding:7px 16px;background:#0086f6;color:#fff;border-radius:18px;font-size:13px;font-weight:600;">订{{ guide.city }}酒店</a>
-        <a href="/vacations/results?destination={{ guide.city|urlencode }}" style="padding:7px 16px;background:#ff7a00;color:#fff;border-radius:18px;font-size:13px;font-weight:600;">查{{ guide.city }}度假</a>
-        <a href="/ai-planner?destination={{ guide.city|urlencode }}" style="padding:7px 16px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.65);color:#fff;border-radius:18px;font-size:13px;">AI定制行程</a>
-      </div>
-    </div>
   </section>
 
   <!-- 必玩 / 必吃 / 必逛 tabs -->

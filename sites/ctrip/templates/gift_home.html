@@ -4,18 +4,18 @@
 {% block extra_head %}
 <link rel="stylesheet" href="/assets/gift-extra.css">
 <style>
-  .lp-wrap { max-width: 1120px; margin: 0 auto; padding: 18px 24px 42px; }
+  .lp-wrap { max-width: 1228px; margin: 0 auto; padding: 14px 20px 42px; }
   .lp-top-grid { display: grid; grid-template-columns: 1fr 276px; gap: 16px; margin-bottom: 14px; }
   .lp-promo {
     background: linear-gradient(125deg, #a7cdf5 0%, #7bb4f0 48%, #5b9de8 100%);
     border-radius: 12px;
-    padding: 28px 34px;
+    padding: 26px 36px;
     color: #fff;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    min-height: 176px;
+    min-height: 170px;
     position: relative;
     overflow: hidden;
   }
@@ -142,16 +142,16 @@
     gap: 16px;
   }
   .lp-card {
-    border: 1px solid #edf0f5;
+    border: none;
     border-radius: 10px;
     overflow: hidden;
     background: #fff;
     display: flex;
     flex-direction: column;
-    transition: box-shadow .16s ease, transform .16s ease;
+    transition: transform .16s ease;
   }
-  .lp-card:hover { box-shadow: 0 8px 22px rgba(15,41,77,.1); transform: translateY(-2px); }
-  .lp-card-img { position: relative; height: 152px; overflow: hidden; background: #f6f8fb; }
+  .lp-card:hover { transform: translateY(-2px); }
+  .lp-card-img { position: relative; height: 174px; border-radius: 10px; overflow: hidden; background: #f6f8fb; box-shadow: 0 4px 14px rgba(15,41,77,.08); }
   .lp-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .lp-rank-num {
     position: absolute;
@@ -164,8 +164,8 @@
     padding: 3px 9px;
     border-radius: 0 0 8px 0;
   }
-  .lp-card-bd { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .lp-card-title { font-size: 14px; font-weight: 600; color: #222; margin: 0 0 4px; }
+  .lp-card-bd { padding: 8px 2px 2px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .lp-card-title { font-size: 13px; font-weight: 500; color: #333; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lp-card-sub { font-size: 12px; color: #8c96a4; margin: 0 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lp-card-foot { display: flex; justify-content: space-between; align-items: center; }
   .lp-price { color: #ff5a00; font-size: 16px; font-weight: 700; }
@@ -252,22 +252,18 @@
     <a href="/orders?type=gift">查看我的礼品卡订单 ›</a>
   </div>
 
-  <!-- Category Tabs (matching official lipin.ctrip.com) -->
+  <!-- Category Tabs (exact 7 official lipin.ctrip.com tabs) -->
   <nav class="lp-tabs-bar" role="tablist" id="gift-category-tabs" aria-label="礼品卡分类">
-    {% for tab in category_tabs %}
-    <a href="/gifts{% if tab.value %}?category={{ tab.value | urlencode }}{% endif %}"
-       role="tab"
-       aria-selected="{{ 'true' if active_category == tab.value else 'false' }}"
-       data-gift-cat="{{ tab.value }}"
-       class="lp-tab {% if active_category == tab.value %}active{% endif %}">
-      {% if loop.first %}<span class="lp-hot-tag">HOT</span>热销榜{% else %}{{ tab.label }}{% endif %}
-    </a>
-    {% endfor %}
+    <a href="/gifts" role="tab" aria-selected="{{ 'true' if not active_category else 'false' }}" data-gift-cat="" class="lp-tab {% if not active_category %}active{% endif %}"><span class="lp-hot-tag">HOT</span>热销榜</a>
+    <a href="/gifts?category={{ '实体卡' | urlencode }}" role="tab" aria-selected="{{ 'true' if active_category == '实体卡' else 'false' }}" data-gift-cat="实体卡" class="lp-tab {% if active_category == '实体卡' %}active{% endif %}">实体经典</a>
+    <a href="/gifts?category={{ '电子卡' | urlencode }}" role="tab" aria-selected="{{ 'true' if active_category == '电子卡' else 'false' }}" data-gift-cat="电子卡" class="lp-tab {% if active_category == '电子卡' %}active{% endif %}">联名主题</a>
     <a href="/gifts/enterprise" class="lp-tab">商务答谢</a>
+    <a href="/gifts/wechat" class="lp-tab">生日庆贺</a>
+    <a href="/gifts/xcb" class="lp-tab">感恩答谢</a>
     <a href="/gifts?category={{ '电子卡' | urlencode }}" class="lp-tab">邮件赠礼</a>
   </nav>
 
-  <!-- HOT Ranking Showcase + Cards Grid -->
+  <!-- HOT Ranking Showcase + Cards Grid (clean borderless card art matching lipin.ctrip.com) -->
   <section class="lp-rank-layout" aria-label="热销榜礼品卡">
     <div class="lp-rank-badge">
       <div>
@@ -287,14 +283,7 @@
           <span class="lp-rank-num">{{ '%02d'|format(card.sales_rank) }}</span>
         </a>
         <div class="lp-card-bd">
-          <div>
-            <h3 class="lp-card-title"><a href="/gifts/virtual/{{ card.id }}">{{ card.title }}</a></h3>
-            <p class="lp-card-sub">{{ card.subtitle }}</p>
-          </div>
-          <div class="lp-card-foot">
-            <span class="lp-price">¥{{ card.default_amount }}<small style="font-size:11px;font-weight:400;color:#8c96a4;">起</small></span>
-            <a href="/gifts/virtual/{{ card.id }}" class="lp-buy">立即选购</a>
-          </div>
+          <h3 class="lp-card-title"><a href="/gifts/virtual/{{ card.id }}">{{ card.title }}</a></h3>
         </div>
       </article>
       {% endfor %}
