@@ -45,31 +45,31 @@
           {
             "table": "videos",
             "column": "title",
-            "offset": 606,
-            "title": "华强买瓜，但死神来了"
+            "offset": 564,
+            "title": "奚志农：追寻野生动物40载，每个人都是大自然的学生"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 757,
-            "title": "【苏司VLOG#39】即将步入30岁！关于人生如何做选择"
+            "offset": 705,
+            "title": "拍摄秋景的五种基础构图，你学fei了吗"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 909,
-            "title": "逝世第10年：他定义了前卫摇滚的开端，却被吉他和键盘抢尽风头｜Greg Lake"
+            "offset": 846,
+            "title": "探索女coser的家 作弊道具到底能有多离谱！"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 1060,
-            "title": "“是球员教会了我怎么当教练”"
+            "offset": 987,
+            "title": "这个是真得学！"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 1212,
+            "offset": 1128,
             "title": "（开源）耗时半年，我实现了高中时的梦想，手搓了一台全站最“不用写代码”的多功能口袋硬件【B站AI创造公开赛】"
           }
         ]
@@ -77,9 +77,9 @@
       "no_empty_detail_engagement": {
         "status": "passed",
         "passed": true,
-        "checked": 1213,
+        "checked": 1129,
         "findings": [],
-        "total_videos": 1213,
+        "total_videos": 1129,
         "engagement": {
           "comments": {
             "empty_videos": 0,
@@ -91,6 +91,28 @@
           }
         },
         "max_empty_ratio": 0.1
+      },
+      "no_placeholder_metadata": {
+        "status": "passed",
+        "passed": true,
+        "checked": 1129,
+        "findings": [],
+        "total_videos": 1129,
+        "metadata": {
+          "placeholder_owner": {
+            "count": 0,
+            "ratio": 0.0
+          },
+          "nonpositive_views": {
+            "count": 0,
+            "ratio": 0.0
+          },
+          "dominant_duration": {
+            "duration": 83,
+            "count": 8,
+            "ratio": 0.0070859167404783
+          }
+        }
       }
     },
     "fetch_errors": [],
@@ -259,12 +281,12 @@
     "manga_reading_history": true,
     "logged_out_mutation_guards": true
   },
-  "paginated_videos": 1213,
+  "paginated_videos": 1129,
   "captured_detail_routes": 851,
-  "seed_sha256": "c5b1ccc9e084250f3b3bc17354cfb3d443514646e0e666d5dddb7bc3fdcdca3f",
+  "seed_sha256": "4d65005a568ecb8984b68edc58b77a85ea1c8e587e07d9664c1c27f17552f7a8",
   "reset_byte_identical": true,
   "browser_visual_gate": {
-    "status": "blocked",
-    "reason": "Sandbox denies local socket bind and Chromium launch; HTTP checks are not browser visual acceptance."
+    "status": "not_run",
+    "reason": "This verifier checks HTTP/SQLite only; run the separate Chromium visual hygiene gate."
   }
 }

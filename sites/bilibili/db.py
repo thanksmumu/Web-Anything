@@ -303,23 +303,10 @@ def _ensure_user_avatars() -> None:
 
 # Synthetic fixture engagement: captured text is retained; missing rows use
 # SHA-256 of BVID + field label. No process RNG, hash(), or wall-clock seed.
-CHANNEL_DISCUSSIONS = {
-    '动画': ('作画|分镜|角色表情', ('这帧可以当壁纸', '动作衔接好流畅', '这个表情太传神了', '背景也有好多细节', '再看一遍分镜'), ('角色动作和情绪是连起来的，暂停看才发现这么多细节。', '喜欢这种用画面交代信息的方式，不用把台词说满。', '想看一期分镜拆解，尤其是镜头之间怎么衔接。')),
-    '游戏': ('操作|路线|节奏', ('这波操作学到了', '走位有东西', '原来还能这样处理', '细节决定成败', '这一段值得慢放'), ('我自己打的时候总在这里着急，看完想换个思路试试。', '路线选择比单纯拼操作更关键，前面的准备很有用。', '想问问不同配置下，这个打法需要怎么调整？')),
-    '鬼畜': ('卡点|音轨|素材', ('节奏刻进DNA了', '这个卡点离谱', '居然接得上', '脑子里开始循环了', '音轨剪得真细'), ('素材之间的衔接太自然了，听第二遍才发现转场。', '最好笑的是停顿，节奏再快一点反而没这个效果。', '戴耳机能听出好多小音效，建议再听一遍。')),
-    '音乐': ('编曲|音色|旋律', ('耳机党集合', '这个音色好舒服', '旋律留在脑子里了', '和声进来那下好听', '忍不住跟着打拍子'), ('人声和伴奏的层次很清楚，耳机听感比外放更好。', '喜欢这里的留白，情绪不用一直推到最高。', '希望有机会聊聊编曲思路，尤其是音色的选择。')),
-    '舞蹈': ('动作|重心|卡点', ('卡点好准', '这个重心控制', '动作干净利落', '表情管理也在线', '已经开始跟着比划了'), ('看起来轻松，自己跟着做才知道重心有多难控制。', '镜头和动作配合得挺好，能看清整个动作路线。', '希望出个慢速拆解，手脚一起动就跟不上了。')),
-    '影视': ('镜头|人物动机|叙事', ('这个镜头有意思', '人物眼神有戏', '前后呼应了', '台词值得琢磨', '配乐刚刚好'), ('第一遍跟着情节走，第二遍才注意到人物的选择。', '这里的镜头和台词提供了不同的信息，值得回看。', '我对人物动机有点不同理解，可能得结合前后的情境。')),
-    '娱乐': ('剪辑|互动|节奏', ('这个反应太真实', '笑着看完了', '剪辑节奏很舒服', '突然被戳中了', '这段可以反复看'), ('最喜欢自然的互动，不用刻意强调也能让人笑出来。', '有些小细节第一遍没注意，评论区提醒后又回去看了。', '这个节奏适合下班后看，轻轻松松看完一整条。')),
-    '知识': ('例子|推理|背景', ('这个例子好懂', '原来是这样串起来的', '先记下来', '思路逐渐清晰', '这里值得暂停想想'), ('例子把抽象的部分串起来了，不过适用条件也要一起记。', '我试着用自己的话复述了一遍，才知道哪里没理解透。', '想继续读相关资料，能补一份参考书或出处吗？')),
-    '科技数码': ('测试|使用场景|体验', ('这个对比很直观', '日常体验更重要', '参数之外还有细节', '等一个长期体验', '这个场景我也常用'), ('对我来说日常场景比单项参数更有参考价值，感谢把过程展示出来。', '如果环境换一下，结果会不会有变化？想看更多条件下的对比。', '希望后续再聊聊长期使用，刚上手和用久了感受可能不一样。')),
-    '资讯': ('时间线|信息来源|背景', ('时间线理清了', '还要继续关注后续', '背景补充很有用', '先把信息看完整', '等进一步消息'), ('把背景和时间线放在一起看，比只看一个片段清楚多了。', '希望后续有更新也能补上，现阶段还是结合来源看。', '评论区讨论时最好带上出处，方便大家核对上下文。')),
-    '美食': ('火候|调味|做法', ('隔着屏幕都饿了', '这个火候记住了', '下次买菜安排上', '调味顺序有讲究', '端着碗来看了'), ('步骤讲得清楚，准备按家里两个人的量试一下。', '家用灶火力不一样，我做的时候可能得多观察状态。', '想问某种材料买不到时，有没有口味接近的替代方案？')),
-    '小剧场': ('伏笔|人物|反转', ('前面原来有伏笔', '表情已经说明一切', '没想到会这么接', '代入感来了', '回头再看开头'), ('回看开头才发现早就埋了线索，第一次完全没注意。', '人物的反应比直接解释更有意思，留点空间挺好的。', '想看后续怎么接，希望人物的选择能和前面呼应。')),
-    '汽车': ('驾驶感受|路况|空间', ('这个视角很直观', '路况也得一起看', '空间展示很实用', '日常通勤参考了', '想看长途表现'), ('这种实际使用场景比较有参考价值，参数表看不出全部体验。', '不同路况的感受应该差不少，想再看看日常通勤的表现。', '希望补充一下乘坐视角，家里人更关心舒适度和空间。')),
-    '时尚美妆': ('配色|质感|搭配', ('配色好舒服', '细节一下不一样了', '这个思路可以试试', '自然光下更直观', '整体搭配有层次'), ('喜欢这种解释思路的方式，可以按自己的条件调整。', '不同光线下看起来会有区别，想看自然光下的效果。', '准备先用手头已有的东西试试，不一定要买完全同款。')),
-    '体育运动': ('动作|发力|节奏', ('动作好稳', '这个发力看明白了', '节奏控制真好', '基础还是得练', '慢放再看一遍'), ('慢下来观察动作顺序，比直接照着速度模仿有帮助。', '我会先从自己能稳定完成的强度开始，动作质量更重要。', '想看常见错误的对比，知道哪里容易做错就更清楚了。')),
-}
+# Each channel contains 33 hand-authored parent/reply pairs and 35 danmaku.
+# These are local synthetic conversations, never represented as captured activity.
+CHANNEL_DISCUSSIONS = json.loads((ROOT / "engagement_pools.json").read_text(encoding="utf-8"))["channels"]
+
 VIEWER_NAMES = ('路过的团子', '橘子汽水', '今天也想摸鱼', '小熊不熬夜', '云边的猫', '认真看完再说', '一只咸鱼', '半糖乌龙', '星河慢慢走', '周末观察员', '青柠气泡', '山间有风', '晚饭吃什么', '纸飞机同学', '豆沙包', '空想收藏家')
 
 
@@ -330,19 +317,16 @@ def _seed_number(bvid: str, label: str) -> int:
 def _seed_engagement(conn, video, avatars, now):
     bvid = video['bvid']
     number = lambda label: _seed_number(bvid, label)
-    topics, channel_dm, channel_comments = CHANNEL_DISCUSSIONS.get(video['channel'], CHANNEL_DISCUSSIONS['娱乐'])
-    topics = topics.split('|')
-    topic = topics[number('topic') % len(topics)]
-    title = video['title'].strip()
-    title = title if len(title) <= 24 else title[:23] + '…'
-    owner = video['owner_name']
+    discussion = CHANNEL_DISCUSSIONS.get(video['channel'], CHANNEL_DISCUSSIONS['娱乐'])
+    # Hash-sort sampling without replacement avoids repeated phrases in a video.
+    threads = sorted(discussion['threads'], key=lambda pair: number('thread:' + pair[0]))
+    dm_pool = sorted(discussion['danmaku'], key=lambda text: number('danmaku:' + text))
     dm_count = 16 + number('danmaku-count') % 9
     top_count = 6 + number('comment-count') % 5
     reply_count = 2 + number('reply-count') % 3
-    end = max(20, int(video.get('duration', 180)) - 3)
+    end = max(2, int(video.get('duration', 180)) - 3)
     views = max(1, int(video.get('views') or 0))
-    conn.execute('''UPDATE videos SET danmaku_count=?, likes=?, coins=?, favorites=? WHERE bvid=?''', (
-        max(int(video.get('danmaku') or 0), dm_count, views // (80 + number('dm-ratio') % 120)),
+    conn.execute('''UPDATE videos SET likes=?, coins=?, favorites=? WHERE bvid=?''', (
         max(int(video.get('likes') or 0), 12 + views // (18 + number('like-ratio') % 22)),
         max(int(video.get('coins') or 0), 3 + views // (90 + number('coin-ratio') % 120)),
         max(int(video.get('favorites') or 0), 5 + views // (45 + number('fav-ratio') % 100)), bvid))
@@ -357,59 +341,52 @@ def _seed_engagement(conn, video, avatars, now):
                            src=video['cover']))
     conn.executemany('INSERT INTO video_frames(bvid, seq, time_sec, src) VALUES (?, ?, ?, ?)',
                      [(bvid, fr['seq'], fr['time_sec'], fr['src']) for fr in frames])
-    dm_pool = (*channel_dm, '前排坐好', '刚刚这里倒回去看了', '细节好多', '看完再来一遍',
-               '这段我喜欢', '来了来了', '不知不觉看完了', '收藏慢慢看', '同感',
-               f'{topic}这一段有意思', f'冲着《{title}》点进来的', f'{owner}这期用心了')
     captured_dm = video.get('danmaku_rows', [])
     colors = ('#ffffff', '#00aeec', '#fb7299', '#ffe135', '#66ff99')
     for i in range(dm_count):
         # Stratified timestamps retain a natural spread even on short clips.
         span = max(1, (end - 2) // dm_count)
         at = min(end, 2 + (end - 2) * i // dm_count + number(f'dm-time-{i}') % span)
-        text = captured_dm[i]['text'] if i < len(captured_dm) else dm_pool[(i + number('dm-text')) % len(dm_pool)]
-        if i >= dm_count - 2:
-            text = dm_pool[-2 + (i - (dm_count - 2))]
+        text = captured_dm[i]['text'] if i < len(captured_dm) else dm_pool[i]
         conn.execute('''INSERT INTO danmaku(bvid,time_sec,text,color,mode,author_uid,author,created_at)
                         VALUES (?,?,?,?,?,0,?,?)''',
                      (bvid, at, text, colors[(i + number('color')) % len(colors)],
                       ('top' if i % 9 == 0 else 'bottom' if i % 9 == 5 else 'scroll'),
-                      VIEWER_NAMES[(i + number('dm-author')) % len(VIEWER_NAMES)], now - 7200 + i * 71))
+                      VIEWER_NAMES[(i + number('dm-author')) % len(VIEWER_NAMES)], now - 180 - number(f'dm-created-{i}') % 86400))
 
-    comment_pool = (*channel_comments,
-        f'本来是被《{title}》这个标题吸引进来的，没想到{topic}的部分也值得细看。',
-        f'{owner}这期的{topic}讲得挺清楚，想看这个方向的后续。',
-        f'关于{topic}，我和前面几位的感受不太一样，准备回看一下再讨论。',
-        f'把{topic}这部分收藏了，下次遇到类似内容可以拿来对照。',
-        f'看到《{title}》想起之前看过的相关内容，放在一起对照很有意思。',
-        f'先把这一期看完了，{topic}那里还想听听大家怎么理解。',
-        f'给{owner}留个脚印，这个选题正好是最近在关注的。')
     captured_comments = video.get('comment_rows', [])
     parent_ids = []
+    comment_times = {}
+    first_comment_at = min(now - 120, int(video.get('pubdate') or now - 172800))
+    available = max(1, now - first_comment_at - 120)
     author_offset = number('comment-author')
     def insert_comment(i, content, likes, parent=None, captured=None):
         cm = captured or {}
-        return conn.execute('''INSERT INTO comments(bvid,parent_id,author_uid,author,author_avatar,content,likes,created_at)
+        created = (first_comment_at + number(f'comment-time-{i}') % available if parent is None
+                   else min(now - 30, comment_times[parent] + 61 + number(f'reply-delay-{i}') % 7000))
+        created = int(cm.get('created_at', created))
+        row_id = conn.execute('''INSERT INTO comments(bvid,parent_id,author_uid,author,author_avatar,content,likes,created_at)
                                VALUES (?,?,?,?,?,?,?,?)''',
                             (bvid, parent, int(cm.get('author_uid', 0)),
                              cm.get('author') or VIEWER_NAMES[(author_offset + i) % len(VIEWER_NAMES)],
                              avatars[(author_offset + i) % len(avatars)], content, likes,
-                             int(cm.get('created_at', now - 3600 + i * 113)))).lastrowid
+                             created)).lastrowid
+        comment_times[row_id] = created
+        return row_id
     for i in range(top_count):
         cm = captured_comments[i] if i < len(captured_comments) else {}
-        content = cm.get('content') or comment_pool[(i + number('comment-text')) % len(comment_pool)]
+        content = cm.get('content') or threads[i][0]
         likes = max(int(cm.get('likes', 0)), (top_count - i) ** 2 * (2 + number('hot-scale') % 9) + number(f'likes-{i}') % 8)
         parent_ids.append(insert_comment(i, content, likes, captured=cm))
-    replies = (f'回复 @{VIEWER_NAMES[author_offset % len(VIEWER_NAMES)]}：我也是回看后才注意到{topic}的。',
-               f'{topic}这一点可以结合前后一起看，单看一段感受不太一样。',
-               f'同意先看完整段，我刚又把《{title}》翻回去看了一遍。',
-               '谢谢补充，顺着这个思路再看就清楚多了。')
+    # Replies are paired with their actual parent, including wording and tone.
+    # Captured parent text is kept; neutral replies do not assert invented context.
+    neutral_replies = ('搬个小板凳一起等', '哈哈哈原来不止我一个', '我也来留个脚印', '看到你这条我又点回去了')
     for i in range(reply_count):
-        # Keep first reply's mention correct even when the parent was captured.
-        content = replies[i]
-        parent = parent_ids[i % min(2, top_count)]
-        if i == 0:
+        parent = parent_ids[i]
+        content = neutral_replies[number(f'captured-reply-{i}') % len(neutral_replies)] if i < len(captured_comments) else threads[i][1]
+        if number(f'reply-mention-{i}') % 3 == 0:
             author = conn.execute('SELECT author FROM comments WHERE id=?', (parent,)).fetchone()[0]
-            content = f'回复 @{author}：我也是回看后才注意到{topic}的。'
+            content = f'回复 @{author}：{content}'
         insert_comment(top_count + i, content, 1 + number(f'reply-likes-{i}') % 65, parent)
 
 
@@ -437,7 +414,7 @@ def build_seed_db(force: bool = False) -> Path:
         if captured_avatars and not is_real_existing:
             v["owner_avatar"] = captured_avatars[int(v["owner_mid"]) % len(captured_avatars)]
     hot_searches = manifest.get("hot_searches", [])
-    now = int(manifest.get("captured_at") or 1796860800)
+    now = int(manifest.get("catalog_captured_at") or manifest.get("captured_at") or 1796860800)
     engagement_avatars = ["/static/avatars/" + p.name for p in sorted((ROOT / "static/avatars").glob("up_*.jpg"))]
     if not engagement_avatars:
         raise ValueError("Seed engagement requires captured static/avatars/up_*.jpg assets")

@@ -167,8 +167,8 @@ def test_clean_interactive_entries_and_query_destinations():
 def stateful_site(tmp_path):
     db = tmp_path / 'catalog.db'
     with sqlite3.connect(db) as c:
-        c.execute('create table videos(id integer primary key, title text)')
-        c.executemany('insert into videos values (?, ?)', [(i, f'Record number {i}') for i in range(1, 21)])
+        c.execute('create table videos(id integer primary key, title text, owner_name text, views integer, duration integer)')
+        c.executemany('insert into videos values (?, ?, ?, ?, ?)', [(i, f'Record number {i}', '真实作者', i * 100, 30 + i) for i in range(1, 21)])
         c.execute('create table state(value text)')
         c.execute("insert into state values ('before')")
     app = Flask(__name__)
@@ -402,3 +402,76 @@ def test_no_meta_leak_gate_flags_boundary_disclaimers_and_allows_dev_workbench()
         "/love": "<main><p>公益助力说明：每次支持消耗 1 枚站内硬币。</p></main>",
     })
     assert clean["passed"]
+
+
+def metadata_fixture(tmp_path):
+    db = tmp_path / 'metadata.db'
+    with sqlite3.connect(db) as conn:
+        conn.execute('CREATE TABLE videos(id INTEGER PRIMARY KEY, owner_name TEXT, views INTEGER, duration INTEGER)')
+        conn.executemany('INSERT INTO videos VALUES (?,?,?,?)',
+                         [(i, '真实UP', 1000 + i, 300 + i) for i in range(100)])
+        conn.execute('CREATE TABLE comments(content TEXT)')
+    return db
+
+
+@pytest.mark.parametrize('owner', ['创作者', 'UP主', '', '动画精选UP', '  创作者  ', None])
+def test_placeholder_metadata_owner_boundary(tmp_path, owner):
+    db = metadata_fixture(tmp_path)
+    with sqlite3.connect(db) as conn:
+        conn.execute('UPDATE videos SET owner_name=? WHERE id<2', (owner,))
+    assert gate.check_no_placeholder_metadata(db)['passed']
+    with sqlite3.connect(db) as conn:
+        conn.execute('UPDATE videos SET owner_name=? WHERE id=2', (owner,))
+    report = gate.check_no_placeholder_metadata(db)
+    assert not report['passed']
+    assert report['findings'][0]['code'] == 'placeholder_owner'
+    assert report['metadata']['placeholder_owner']['count'] == 3
+
+
+@pytest.mark.parametrize('views', [0, -1, None])
+def test_placeholder_metadata_view_boundary(tmp_path, views):
+    db = metadata_fixture(tmp_path)
+    with sqlite3.connect(db) as conn:
+        conn.execute('UPDATE videos SET views=? WHERE id<2', (views,))
+    assert gate.check_no_placeholder_metadata(db)['passed']
+    with sqlite3.connect(db) as conn:
+        conn.execute('UPDATE videos SET views=? WHERE id=2', (views,))
+    assert gate.check_no_placeholder_metadata(db)['findings'][0]['code'] == 'nonpositive_views'
+
+
+@pytest.mark.parametrize('duration', [180, 60, 0])
+def test_placeholder_metadata_any_dominant_duration(tmp_path, duration):
+    db = metadata_fixture(tmp_path)
+    with sqlite3.connect(db) as conn:
+        conn.execute('UPDATE videos SET duration=? WHERE id<25', (duration,))
+    assert gate.check_no_placeholder_metadata(db)['passed']
+    with sqlite3.connect(db) as conn:
+        conn.execute('UPDATE videos SET duration=? WHERE id=25', (duration,))
+    assert gate.check_no_placeholder_metadata(db)['findings'][0]['code'] == 'dominant_default_duration'
+
+
+@pytest.mark.parametrize('phrase', gate.ROBOTIC_COMMENT_PHRASES)
+def test_robotic_comment_rejected_even_once(tmp_path, phrase):
+    db = metadata_fixture(tmp_path)
+    with sqlite3.connect(db) as conn:
+        conn.execute('INSERT INTO comments VALUES (?)', ('回复 @某人：' + phrase,))
+    report = gate.check_no_placeholder_metadata(db)
+    assert not report['passed']
+    assert report['findings'] == [{'code': 'robotic_comment', 'phrase': phrase, 'count': 1}]
+
+
+def test_metadata_gate_read_only_scan_wiring_and_errors(tmp_path):
+    db = metadata_fixture(tmp_path)
+    before = db.read_bytes()
+    report = gate.scan_site(tmp_path, db_path=db)
+    assert report['gates']['no_placeholder_metadata']['passed']
+    assert db.read_bytes() == before
+    missing = tmp_path / 'missing.db'
+    assert gate.check_no_placeholder_metadata(missing)['passed'] is False
+    assert not missing.exists()
+    with sqlite3.connect(db) as conn:
+        conn.execute('DELETE FROM videos')
+    assert gate.check_no_placeholder_metadata(db)['findings'][0]['code'] == 'empty_video_catalog'
+    with sqlite3.connect(db) as conn:
+        conn.execute('DROP TABLE videos')
+    assert gate.check_no_placeholder_metadata(db)['status'] == 'skipped'

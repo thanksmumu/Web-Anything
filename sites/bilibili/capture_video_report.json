@@ -2,37 +2,462 @@
   "dom_routes_scanned": 461,
   "xhr_routes_scanned": 461,
   "discovered_bvids": 2231,
-  "decodable_candidates": 1205,
+  "decodable_candidates": 1105,
   "rejected_images": [],
-  "preserved_videos": 144,
-  "appended_videos": 1084,
+  "preserved_videos": 24,
+  "appended_videos": 1105,
   "added_this_run": 0,
-  "total_videos": 1228,
+  "removed_this_run": 0,
+  "total_videos": 1129,
   "up_avatars": 160,
   "channels": {
-    "知识": 86,
-    "科技数码": 110,
-    "音乐": 89,
-    "娱乐": 172,
+    "知识": 49,
+    "科技数码": 106,
+    "音乐": 69,
+    "娱乐": 163,
     "美食": 27,
-    "游戏": 118,
-    "动画": 44,
-    "鬼畜": 36,
-    "舞蹈": 122,
-    "影视": 113,
-    "资讯": 79,
+    "游戏": 115,
+    "动画": 39,
+    "鬼畜": 30,
+    "舞蹈": 121,
+    "影视": 111,
+    "资讯": 78,
     "小剧场": 31,
     "汽车": 120,
-    "时尚美妆": 46,
-    "体育运动": 35
+    "时尚美妆": 36,
+    "体育运动": 34
   },
   "channel_evidence": {
     "existing_seed": 23,
-    "title_metadata_inference": 332,
-    "source_channel_route": 470,
-    "creator_route_inference": 312,
-    "general_entertainment_inference": 81,
-    "source_vertical_route": 8,
+    "title_metadata_inference": 282,
+    "source_channel_route": 452,
+    "creator_route_inference": 291,
+    "general_entertainment_inference": 75,
+    "source_vertical_route": 4,
     "metadata_tid": 2
+  },
+  "dropped_videos": [
+    {
+      "bvid": "BV11Qa76VExL",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV11XLv6mEGR",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV12d17zoELg",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV12hkrzHEzB",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1324y1G7CP",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV138s162E99",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV13T1JzuEeJ",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV14Jh46AEvT",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV14QCqzLE9R",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV15AaqzZEfc",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV15MYC6YEbE",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV15Q1WzRENh",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV15RCizWEHe",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV15h1izoEyd",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV15r1kz5Eod",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV16NTCzWE1T",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV16UknzEEHA",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV16mXnBxEDJ",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV16nkSzcELe",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV16seRzWETt",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV17G866HE94",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV17PC3zHE8n",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV18H8s6FET8",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV18ZCFz1ErP",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV18m8z6BEet",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV18sSRBbEdr",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV19KCEzAEcv",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV19MsNzUEZR",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV19iZQYpESG",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1AarHBKELF",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1AwkaznEeh",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1B6kWzHEuq",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1BgCBzwEwU",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1BnBwBcEsh",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1BsgKzdEDr",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1Bz421b7wG",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1C1bL6ZESo",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1CE421A7av",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1CH4y1c7H9",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1CW41197Dh",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1Ctvcz1Es3",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1DAgS6SEqa",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1Du7g6ZEt9",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1EEkfzWE4R",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1ESfZB3Ezk",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1EUCiztEHt",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1Eu1zzzETU",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1GjaEzTEY5",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1GsC7zwEjh",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV1JyhZz4Eru",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1LfDMBkE72",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1NhCFzNEKG",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1PZCvzYEM1",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1PupqzHERD",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1RfCLzFEP3",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1RgkDzdExq",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1S48b6GE42",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1S9Wi6LEH5",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1SthA6zEqs",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1TAMc6zEfc",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1TCAwzkEen",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1TcdwBdEbR",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1UrbMztE7y",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1WLFQzPEzy",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1Xf1xzoEiG",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV1XiCvz2E4R",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1Yv41177xn",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1ZakkzzESQ",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1aH7E6QENL",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1dQ1AzPE8k",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV1dSsN66E7M",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1dhsrecEi8",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1eFAMzKEQW",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1fQ8669EGu",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1fokszbEe7",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1gEatzoETm",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1ionx6QEw8",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1iu8s6MEFj",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1jrkjBmEm2",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1kUUEBGENg",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1keLo6gE7H",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1mW421X7G3",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1oCkqzdEiN",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1p1uA6rEdw",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1pB15zkET9",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV1px1kzsE93",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1qQykzCEwK",
+      "reason": "missing_captured_uid"
+    },
+    {
+      "bvid": "BV1rX8c6DEzC",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1rpCAzTECz",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1s1421b7rw",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1sP411U7o2",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1sa3C68EBC",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1tmXbBtEGq",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1tztu61EG3",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1uMw1zaEZF",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1uT8t6TEiX",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1xPxQ6QEjJ",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1xxCezvE9q",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1y9o9BNEb1",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1ycn8zdE8V",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1ykQbYtE2W",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1yqtq6SEcv",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1z1u96CExJ",
+      "reason": "missing_captured_owner"
+    },
+    {
+      "bvid": "BV1zUknzEEY4",
+      "reason": "missing_captured_uid"
+    }
+  ],
+  "fixture_fields": {
+    "pubdate": 173,
+    "duration": 31,
+    "views": 34,
+    "danmaku": 34
   }
 }

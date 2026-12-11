@@ -127,7 +127,7 @@ def verify():
             authorized_guard_exemptions=exemptions,real_mega_stub_findings=real_mega,sqlite_persistence=sql_state,
             workflows={'creator_publish_delete':True,'creator_ownership_guard':True,'opus_new_client_reload':True,'charity_no_overdraft':True,'live_room_update':True,'manga_reading_history':True,'logged_out_mutation_guards':True},
             paginated_videos=len(seen),captured_detail_routes=sum(map(len,cat['verticals'].values())),seed_sha256=seed_hash,reset_byte_identical=True,
-            browser_visual_gate={'status':'blocked','reason':'Sandbox denies local socket bind and Chromium launch; HTTP checks are not browser visual acceptance.'})
+            browser_visual_gate={'status':'not_run','reason':'This verifier checks HTTP/SQLite only; run the separate Chromium visual hygiene gate.'})
         db.RUNTIME_DB=original_runtime
         return result
 

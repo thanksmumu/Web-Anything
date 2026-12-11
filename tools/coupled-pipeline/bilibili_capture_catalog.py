@@ -1,6 +1,6 @@
-"""Lossless BVID discovery over every captured route; no upstream requests.
+"""Evidence-based BVID discovery over every captured route; no upstream requests.
 
-Append-only video ingestion preserves existing fixture records. Provenance records
+Real baseline records are immutable; incomplete synthetic owners are removed. Provenance records
 route and channel evidence; avatars are captured identities when matched and a
 stable captured illustration otherwise (never claim an unmatched face is verified).
 """
@@ -10,6 +10,8 @@ import html
 import json
 import re
 from collections import Counter
+from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from lxml import html as dom
 from PIL import Image, ImageOps
@@ -24,6 +26,155 @@ UI_TITLES = frozenset({
     '详情', '展开', '收起', '关注', '分享', '收藏', '下载', '观看', '进入',
     '查看更多', '点击查看', '立即播放', '观看视频', '返回', '下一页', '上一页',
 })
+
+CAPTURE_TZ = timezone(timedelta(hours=8))
+
+
+def real_owner(value):
+    name = str(value or '').strip()
+    return bool(name and name not in {'创作者', 'UP主'} and not name.endswith('精选UP')
+                and 'redacted' not in name.casefold())
+
+
+def parse_count(value):
+    text = str(value if value is not None else '').strip().replace(',', '')
+    match = re.fullmatch(r'(\d+(?:\.\d+)?)\s*([万亿]?)', text)
+    return int(float(match[1]) * {'': 1, '万': 10000, '亿': 100000000}[match[2]]) if match else None
+
+
+def parse_duration(value):
+    text = str(value or '').strip()
+    if re.fullmatch(r'\d+(?::\d{2}){1,2}', text):
+        total = 0
+        for part in text.split(':'):
+            total = total * 60 + int(part)
+        return total
+    return int(text) if text.isdigit() else None
+
+
+def parse_pubdate(value, captured_at):
+    """Resolve relative labels against the route's frozen clock, in China time."""
+    text = str(value or '').strip().lstrip('·').strip()
+    if text.isdigit() and len(text) >= 9:
+        return int(text)
+    now = datetime.fromtimestamp(captured_at, CAPTURE_TZ)
+    relative = re.fullmatch(r'(\d+)\s*(分钟|小时|天)前', text)
+    if relative:
+        return int(captured_at - int(relative[1]) * {'分钟': 60, '小时': 3600, '天': 86400}[relative[2]])
+    relative = re.fullmatch(r'(今天|昨天|前天)(?:\s+(\d{1,2}):(\d{2}))?', text)
+    if relative:
+        day = now - timedelta(days={'今天': 0, '昨天': 1, '前天': 2}[relative[1]])
+        return int(day.replace(hour=int(relative[2] or 0), minute=int(relative[3] or 0), second=0, microsecond=0).timestamp())
+    match = re.fullmatch(r'(?:(\d{4})[年/-])?(\d{1,2})[月/-](\d{1,2})日?(?:\s+(\d{1,2}):(\d{2})(?::\d{2})?)?', text)
+    if match:
+        try:
+            day = datetime(int(match[1] or now.year), int(match[2]), int(match[3]),
+                           int(match[4] or 0), int(match[5] or 0), tzinfo=CAPTURE_TZ)
+            if not match[1] and day > now:
+                day = day.replace(year=day.year - 1)
+            return int(day.timestamp())
+        except ValueError:
+            pass
+    return None
+
+
+def _class_nodes(node, token):
+    return node.xpath('.//*[contains(concat(" ", normalize-space(@class), " "), $token)]', token=f' {token} ')
+
+
+def _card_for(anchor, bvid):
+    card = anchor
+    for parent in list(anchor.iterancestors())[:6]:
+        if parent.tag in {'body', 'html'}:
+            break
+        if set(BV.findall(' '.join(parent.xpath('.//a/@href')))) != {bvid}:
+            break
+        card = parent
+    return card
+
+
+def dom_card_metadata(card, captured_at):
+    """Parse the home, channel, popular, search and creator card variants."""
+    fields = {}
+    def text(token):
+        nodes = _class_nodes(card, token)
+        return nodes[0].text_content().strip() if nodes else ''
+    author_nodes = (_class_nodes(card, 'bili-video-card__author') or
+                    _class_nodes(card, 'bili-video-card__info--author') or
+                    _class_nodes(card, 'up-name__text') or _class_nodes(card, 'up-name'))
+    date = text('bili-video-card__info--date')
+    if author_nodes:
+        author = author_nodes[0]
+        name = author.text_content().strip()
+        if ' · ' in name:
+            name, date = name.rsplit(' · ', 1)
+        if real_owner(name):
+            fields['owner_name'] = name
+        for node in [author, *author.iterancestors()]:
+            uid = re.search(r'(?:space\.bilibili\.com/|/space/)(\d+)', node.get('href', ''))
+            if uid:
+                fields['owner_mid'] = int(uid[1]); break
+            if node is card:
+                break
+    # Some home cards put the UID on an enclosing anchor rather than the name.
+    if fields.get('owner_name') and 'owner_mid' not in fields:
+        for a in card.xpath('.//a[contains(@href,"space.bilibili.com/")]'):
+            uid = re.search(r'space\.bilibili\.com/(\d+)', a.get('href', ''))
+            if uid and fields['owner_name'] in a.text_content():
+                fields['owner_mid'] = int(uid[1]); break
+    stats = [n.text_content().strip() for n in _class_nodes(card, 'bili-cover-card__stat')]
+    if not stats:
+        stats = [n.text_content().strip() for n in _class_nodes(card, 'bili-video-card__stats--text')]
+    if not stats:
+        stats = [n.text_content().strip() for n in _class_nodes(card, 'bili-video-card__stats--item')]
+    if not stats:
+        state = _class_nodes(card, 'detail-state')
+        if state:
+            stats = [n.text_content().strip() for n in _class_nodes(state[0], 'data-box')]
+    if len(stats) == 1 and re.fullmatch(r'(?:\d+:){1,2}\d{2}/(?:\d+:){1,2}\d{2}', stats[0]):
+        fields['duration'] = parse_duration(stats[0].split('/')[1])
+        stats = []  # History progress is neither views nor publication time.
+    for key, value in zip(('views', 'danmaku', 'duration'), stats):
+        parsed = parse_duration(value) if key == 'duration' else parse_count(value)
+        if parsed is not None:
+            fields[key] = parsed
+    for key, tokens in [('views', ('play-text',)), ('danmaku', ('like-text',)),
+                        ('duration', ('bili-video-card__stats__duration', 'duration', 'length'))]:
+        for token in tokens:
+            parsed = (parse_duration if key == 'duration' else parse_count)(text(token))
+            if parsed is not None:
+                fields[key] = parsed; break
+    if not date:
+        date = text('bili-video-card__subtitle') or text('pubdate') or text('time')
+    parsed = parse_pubdate(date, captured_at)
+    if parsed is not None:
+        fields['pubdate'] = parsed
+    return fields
+
+
+def xhr_video_metadata(row, captured_at):
+    owner, stat = row.get('owner') or {}, row.get('stat') or {}
+    result = {}
+    name = next((x for x in (owner.get('name'), row.get('author'), row.get('uname')) if real_owner(x)), None)
+    if name:
+        result['owner_name'] = name
+    mid = parse_count(owner.get('mid') or row.get('mid'))
+    if mid:
+        result['owner_mid'] = mid
+    if owner.get('face') and 'redacted' not in owner['face']:
+        result['owner_face'] = owner['face']
+    for key, candidates in {
+        'views': (stat.get('view'), row.get('view'), row.get('play')),
+        'danmaku': (stat.get('danmaku'), row.get('danmaku'), row.get('video_review')),
+        'duration': (row.get('duration'), row.get('length')),
+        'pubdate': (row.get('pubdate'), row.get('created'), row.get('created_at')),
+    }.items():
+        for value in candidates:
+            parsed = (parse_pubdate(value, captured_at) if key == 'pubdate' else
+                      parse_duration(value) if key == 'duration' else parse_count(value))
+            if parsed is not None:
+                result[key] = parsed; break
+    return result
 
 def walk(obj):
     if isinstance(obj, dict):
@@ -108,6 +259,35 @@ def compile_videos(capture_dir, site_dir, max_width=480, quality=80, avatar_limi
     from capture_ingestor import normalize_asset_url, resolve_asset_entry
     routes = Path(capture_dir) / 'authorized-browser-export/routes'
     site = Path(site_dir)
+    manifest_path = site / 'seed_manifest.json'
+    manifest = json.loads(manifest_path.read_text())
+    before = {v['bvid']: v.copy() for v in manifest['videos']}
+    # Earlier ingestion incorrectly protected 120 fabricated channel owners too.
+    preserved = {b for b in manifest.get('preserved_seed_bvids', before)
+                 if b in before and real_owner(before[b].get('owner_name'))}
+    manifest['preserved_seed_bvids'] = [v['bvid'] for v in manifest['videos'] if v['bvid'] in preserved]
+    evidence, evidence_sources, evidence_rank = {}, {}, {}
+    identities = {}
+    def remember(fields):
+        if fields.get('owner_mid') and real_owner(fields.get('owner_name')):
+            identities.setdefault(fields['owner_name'], set()).add(fields['owner_mid'])
+    def merge(bvid, fields, source, rank):
+        remember(fields)
+        for key, value in fields.items():
+            if value is None or value == '' or (key == 'owner_name' and not real_owner(value)):
+                continue
+            if rank > evidence_rank.setdefault(bvid, {}).get(key, -1):
+                evidence.setdefault(bvid, {})[key] = value
+                evidence_sources.setdefault(bvid, {})[key] = source
+                evidence_rank[bvid][key] = rank
+    @lru_cache(maxsize=None)
+    def route_clock(slug):
+        path = routes / f'{slug}.json'
+        if path.is_file():
+            return int(json.loads(path.read_text()).get('captured_at_epoch') or manifest['captured_at'])
+        return int(manifest['captured_at'])
+    for bvid in preserved:
+        remember(before[bvid])
     # Preserve decodable CDN variants even when the largest captured response is corrupt.
     index = {}; decoded_assets = {}
     for asset_file in sorted(routes.glob('*.assets.json')):
@@ -156,19 +336,61 @@ def compile_videos(capture_dir, site_dir, max_width=480, quality=80, avatar_limi
                 if not bvid:
                     m = BV.search(str(row.get('uri') or row.get('arcurl') or row.get('url') or ''))
                     bvid = m[0] if m else None
+                if bvid and BV.fullmatch(str(bvid)):
+                    merge(bvid, xhr_video_metadata(row, route_clock(slug)), slug + '.xhr.json', 30)
                 if bvid and (row.get('tid') or row.get('pid_name_v2') or row.get('owner')):
                     metadata[bvid] = row
                 add(bvid, row.get('title') or row.get('name'), row.get('pic') or row.get('cover') or row.get('cover_url'), slug, row)
     dom_files = sorted(routes.glob('*.dom.html'))
+    space_owners, space_faces = {}, {}
+    for path in dom_files:
+        match = re.match(r'space_(\d+)', path.name)
+        if not match:
+            continue
+        tree = dom.fromstring(path.read_text())
+        name = re.match(r'(.+?)的个人空间', ''.join(tree.xpath('//title/text()')))
+        if name and real_owner(name[1]):
+            space_owners[int(match[1])] = name[1]
+            remember({'owner_name': name[1], 'owner_mid': int(match[1])})
+            # Only the profile header, never the logged-in navbar avatar.
+            headers = _class_nodes(tree, 'upinfo-avatar') or _class_nodes(tree, 'space-avatar')
+            if headers:
+                faces = headers[0].xpath('.//img[contains(@src,"/bfs/face/")]/@src')
+                if faces:
+                    space_faces[int(match[1])] = faces[0]
     for path in dom_files:
         slug = path.name.removesuffix('.dom.html')
         tree = dom.fromstring(path.read_text())
+        captured_at = route_clock(slug)
+        # Global identity lookup helps popular cards whose UP label is not a link.
+        for author in tree.xpath('//a[contains(@href,"space.bilibili.com/")]'):
+            uid = re.search(r'space\.bilibili\.com/(\d+)', author.get('href', ''))
+            labels = _class_nodes(author, 'bili-video-card__info--author')
+            name = labels[0].text_content().strip() if labels else author.text_content().strip().split(' · ')[0]
+            if uid and real_owner(name) and len(name) < 60:
+                remember({'owner_name': name, 'owner_mid': int(uid[1])})
         titles = {}
+        parsed_cards = set()
         for a in tree.xpath('//a[contains(@href,"BV")]'):
             m = BV.search(a.get('href',''))
             if not m: continue
             seen_bvids.add(m[0])
+            card = _card_for(a, m[0])
+            if card not in parsed_cards:
+                parsed_cards.add(card)
+                fields = dom_card_metadata(card, captured_at)
+                merge(m[0], fields, path.name, 20)
+                # Favorites/dynamic feeds may contain other creators; only an
+                # owner's home/upload/collection feed establishes authorship.
+                space = re.fullmatch(r'space_(\d+)(?:_upload(?:_video)?|_lists(?:_\d+)?|_channel_collectiond)?', slug)
+                if space and int(space[1]) in space_owners and not fields.get('owner_name'):
+                    merge(m[0], {'owner_mid': int(space[1]), 'owner_name': space_owners[int(space[1])]}, path.name + ':space_title', 10)
             title = a.get('title') or ''.join(a.xpath('.//h3//text()')) or ''.join(a.xpath('.//*[@title]/@title'))
+            if not clean_title(title):
+                title_nodes = (_class_nodes(card, 'video-name') or _class_nodes(card, 'bili-video-card__title') or
+                               _class_nodes(card, 'bili-video-card__info--tit'))
+                if title_nodes:
+                    title = title_nodes[0].get('title') or title_nodes[0].text_content().strip()
             if not title and not a.xpath('.//img'):
                 title = a.text_content().strip()
             if clean_title(title): titles[m[0]] = title
@@ -191,14 +413,27 @@ def compile_videos(capture_dir, site_dir, max_width=480, quality=80, avatar_limi
                 if '/face/' in src: continue
                 title = next((x for x in [im.get('alt'), titles.get(m[0]), a.get('title')] if clean_title(x)), '')
                 add(m[0], title, src, slug)
-    manifest_path = site / 'seed_manifest.json'
-    manifest = json.loads(manifest_path.read_text())
-    preserved = set(manifest.setdefault('preserved_seed_bvids', [v['bvid'] for v in manifest['videos']]))
     prune_dirty_videos(manifest, site)
     existing = {v['bvid'] for v in manifest['videos']}
+    # Metadata is merged separately from title/cover/channel scoring: a better
+    # channel guess must never erase a real author or captured metric.
+    for bvid, fields in evidence.items():
+        if not fields.get('owner_mid') and len(identities.get(fields.get('owner_name'), ())) == 1:
+            fields['owner_mid'] = next(iter(identities[fields['owner_name']]))
+            evidence_sources[bvid]['owner_mid'] = 'captured_unique_author_identity'
+        if not fields.get('owner_face') and fields.get('owner_mid') in space_faces:
+            fields['owner_face'] = space_faces[fields['owner_mid']]
+            evidence_sources[bvid]['owner_face'] = 'captured_space_header'
     covers = site / 'static/covers'; covers.mkdir(parents=True, exist_ok=True)
-    decoded = {}; rejected = []
+    decoded = {}; rejected = []; dropped = []
+    output = {v['bvid']: v for v in manifest['videos'] if v['bvid'] in preserved}
     for bvid, cand in sorted(candidates.items()):
+        if bvid in preserved:
+            continue
+        fields = evidence.get(bvid, {})
+        if not real_owner(fields.get('owner_name')) or not fields.get('owner_mid'):
+            dropped.append({'bvid': bvid, 'reason': 'missing_captured_owner' if not real_owner(fields.get('owner_name')) else 'missing_captured_uid'})
+            continue
         try:
             with Image.open(cand['entry']['path']) as im:
                 im.load()
@@ -209,12 +444,38 @@ def compile_videos(capture_dir, site_dir, max_width=480, quality=80, avatar_limi
         except (OSError, ValueError):
             rejected.append(bvid); continue
         decoded[bvid] = cand
-        if bvid in existing: continue
         row = cand['row']; owner = row.get('owner') or {}; stat = row.get('stat') or {}
-        owner_name = owner.get('name') or row.get('author') or row.get('uname') or '创作者'
-        if '<redacted' in str(owner_name): owner_name = '创作者'
-        mid = owner.get('mid') or row.get('mid') or (800000000000 + int(hashlib.sha1((str(owner_name) if owner_name != '创作者' else bvid).encode()).hexdigest()[:10],16))
-        manifest['videos'].append(dict(bvid=bvid, title=cand['title'], channel=cand['channel'], tname=row.get('tname') or cand['channel'], desc=row.get('desc') or '', cover=f'/static/covers/{bvid}.jpg', owner_mid=int(mid), owner_name=str(owner_name), owner_face=owner.get('face') or '', owner_avatar='/static/avatars/user_default.jpg', pubdate=int(row.get('pubdate') or manifest['captured_at']), duration=int(row.get('duration') or 180) if str(row.get('duration') or 180).isdigit() else 180, **{k:int(stat.get(src) or row.get(src) or 0) if str(stat.get(src) or row.get(src) or 0).isdigit() else 0 for k,src in [('views','view'),('likes','like'),('coins','coin'),('favorites','favorite'),('shares','share'),('danmaku','danmaku')]}, provenance={k:cand[k] for k in ['source_route','channel_basis']}))
+        sources = dict(evidence_sources[bvid])
+        number = lambda label: int.from_bytes(hashlib.sha256(f'{bvid}:{label}'.encode()).digest()[:8], 'big')
+        values = dict(fields)
+        for key, fallback in [('views', 1200 + number('views') % 180000),
+                              ('duration', 31 + number('duration') % 1439),
+                              ('pubdate', route_clock(cand['source_route']) - (1 + number('date') % 730) * 86400),
+                              ('danmaku', 3 + number('danmaku') % 400)]:
+            if key not in values or (key != 'danmaku' and values[key] <= 0):
+                values[key] = fallback
+                sources[key] = 'deterministic_fixture_missing_capture'
+        record = dict(before.get(bvid, {}))
+        record.update(bvid=bvid, title=cand['title'], channel=cand['channel'],
+                      tname=row.get('tname') or cand['channel'], desc=row.get('desc') or record.get('desc', ''),
+                      cover=record.get('cover') or f'/static/covers/{bvid}.jpg',
+                      owner_avatar='/static/avatars/user_default.jpg', **values,
+                      provenance={**{k:cand[k] for k in ['source_route','channel_basis']}, 'fields': sources})
+        for key, src in [('likes','like'), ('coins','coin'), ('favorites','favorite'), ('shares','share')]:
+            record[key] = parse_count(stat.get(src) or row.get(src)) or record.get(key, 0)
+        output[bvid] = record
+    # Stable order preserves the original feed without protecting fake records.
+    order = list(before) + sorted(set(output) - set(before))
+    manifest['videos'] = [output[b] for b in order if b in output]
+    references = json.dumps(manifest, ensure_ascii=False)
+    for bvid, video in before.items():
+        if bvid not in output:
+            if bvid not in {d['bvid'] for d in dropped}:
+                dropped.append({'bvid': bvid, 'reason': 'no_complete_captured_card'})
+            for cover in {video.get('cover', ''), f'/static/covers/{bvid}.jpg'}:
+                target = (site / cover.lstrip('/')).resolve()
+                if cover and cover not in references and target.parent == covers.resolve() and target.is_file():
+                    target.unlink()
     # Prefer faces associated with an actual owner, then fill remaining unique captures.
     faces = [resolve_asset_entry(v.get('owner_face',''), index) for v in manifest['videos']]
     faces += [e for key,e in sorted(index.items()) if '/bfs/face/' in key]
@@ -235,20 +496,28 @@ def compile_videos(capture_dir, site_dir, max_width=480, quality=80, avatar_limi
         except OSError: continue
         seen.add(digest); avatars.append(url); face_map[entry['path']] = url
     for v in manifest['videos']:
-        if '<redacted' in v['owner_name']: v['owner_name'] = '创作者'
+        if v['bvid'] in preserved:
+            continue
         face = resolve_asset_entry(v.get('owner_face',''),index)
         matched = face_map.get(face['path']) if face else None
-        if avatars:
+        uid_avatar = f"/static/avatars/{v['owner_mid']}.jpg"
+        if (site / uid_avatar.lstrip('/')).is_file():
+            v['owner_avatar'] = uid_avatar
+            v['avatar_provenance'] = 'preserved_uid_avatar'
+        elif avatars:
             v['owner_avatar'] = matched or avatars[int(v['owner_mid']) % len(avatars)]
             v['avatar_provenance'] = 'matched_capture' if matched else 'captured_standin'
         cand = decoded.get(v['bvid'])
         if cand:
             v['channel'] = cand['channel']
-            v['provenance'] = {k:cand[k] for k in ['source_route','channel_basis']}
+            v['provenance'].update({k:cand[k] for k in ['source_route','channel_basis']})
         elif v['channel'] in {'科技','生活'}: v['channel'] = {'科技':'科技数码','生活':'娱乐'}[v['channel']]
     manifest['captured_up_avatars'] = avatars
+    manifest['catalog_captured_at'] = max(route_clock(p.name.removesuffix('.dom.html')) for p in dom_files) if dom_files else manifest['captured_at']
     manifest_path.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-    report = dict(dom_routes_scanned=len(dom_files), xhr_routes_scanned=len(xhr_files), discovered_bvids=len(seen_bvids), decodable_candidates=len(decoded), rejected_images=rejected, preserved_videos=len(preserved), appended_videos=len(manifest['videos'])-len(preserved), added_this_run=len(manifest['videos'])-len(existing), total_videos=len(manifest['videos']), up_avatars=len(avatars), channels=dict(Counter(v['channel'] for v in manifest['videos'])), channel_evidence=dict(Counter(v.get('provenance',{}).get('channel_basis','existing_seed') for v in manifest['videos'])))
+    report = dict(dom_routes_scanned=len(dom_files), xhr_routes_scanned=len(xhr_files), discovered_bvids=len(seen_bvids), decodable_candidates=len(decoded), rejected_images=rejected, preserved_videos=len(preserved), appended_videos=len(manifest['videos'])-len(preserved), added_this_run=len(set(output)-existing), removed_this_run=len(existing-set(output)), total_videos=len(manifest['videos']), up_avatars=len(avatars), channels=dict(Counter(v['channel'] for v in manifest['videos'])), channel_evidence=dict(Counter(v.get('provenance',{}).get('channel_basis','existing_seed') for v in manifest['videos'])))
+    report['dropped_videos'] = list({v['bvid']: v for v in dropped}.values())
+    report['fixture_fields'] = dict(Counter(k for v in manifest['videos'] for k, src in v.get('provenance', {}).get('fields', {}).items() if src == 'deterministic_fixture_missing_capture'))
     (site / 'capture_video_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     return report
 

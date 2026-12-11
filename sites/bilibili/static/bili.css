@@ -29,7 +29,7 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font-family: inherit; }
 
 /* Inline SVG Helpers */
-.stat-item { display: inline-flex; align-items: center; gap: 3px; }
+.stat-item { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .bili-up-svg { display: inline-flex; align-items: center; color: var(--bili-sub); flex-shrink: 0; }
 .bili-svg-logo { display: block; }
 
@@ -1655,6 +1655,8 @@ button, input, select, textarea { font-family: inherit; }
 .space-outline-btn:hover { background: #f6f7f8; border-color: #c9ccd0; }
 .space-featured-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .space-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 16px; }
+.space-grid-5 .bili-thumb-stats { gap: 6px; padding-inline: 6px; font-size: 12px; }
+.space-grid-5 .bili-thumb-stats svg { width: 14px; height: 14px; }
 .space-side-col { display: flex; flex-direction: column; gap: 16px; }
 .space-side-box {
   background: #f6f7f8;

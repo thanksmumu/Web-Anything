@@ -52,13 +52,13 @@
         {% for v in videos %}
         <article class="btopic-card">
           <div class="btopic-card-head">
-            <a class="btopic-up" href="/space/{{ v.owner_mid }}">
-              <img src="{{ v.owner_avatar }}" alt="{{ v.owner_name }}">
+            <div class="btopic-up">
+              <a href="/space/{{ v.owner_mid }}"><img src="{{ v.owner_avatar }}" alt="{{ v.owner_name }}"></a>
               <div>
-                <strong>{{ v.owner_name }}</strong>
+                <a href="/space/{{ v.owner_mid }}"><strong>{{ v.owner_name }}</strong></a>
                 <span>{{ v.pubdate | fmt_date }} · 投稿了视频</span>
               </div>
-            </a>
+            </div>
             <button type="button" class="btopic-follow-btn">+ 关注</button>
           </div>
           <a class="btopic-video-embed" href="/video/{{ v.bvid }}">

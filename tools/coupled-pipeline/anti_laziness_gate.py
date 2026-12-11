@@ -21,7 +21,7 @@ from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPCookieProcessor, HTTPRedirectHandler
 
 
-GATE_NAMES = ("no_mega_stub", "no_dead_or_collapsed_entry", "mutation_reload_persistence", "no_hardcoded_catalog", "no_empty_detail_engagement")
+GATE_NAMES = ("no_mega_stub", "no_dead_or_collapsed_entry", "mutation_reload_persistence", "no_hardcoded_catalog", "no_empty_detail_engagement", "no_placeholder_metadata")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 IGNORED = {"script", "style", "template", "noscript", "head", "svg"}
 SUBSTANTIVE = {"a", "button", "input", "select", "textarea", "img", "p", "li", "td", "th", "label", "h1", "h2", "h3", "h4", "video", "audio", "summary"}
@@ -432,6 +432,57 @@ def check_no_empty_detail_engagement(db_path, max_empty_ratio=0.10):
             'max_empty_ratio': max_empty_ratio}
 
 
+ROBOTIC_COMMENT_PHRASES = (
+    '这期的体验讲得挺清楚', '我也是回看后才注意到', '同意先看完整段，我刚又把',
+    '关于体验，我和前面几位的感受不太一样', '把体验这部分收藏了', '想看这个方向的后续',
+)
+
+
+def check_no_placeholder_metadata(db_path):
+    """Reject bulk fake owners, missing views, default durations and canned replies."""
+    findings, counts, total = [], {}, 0
+    try:
+        with sqlite3.connect(Path(db_path).resolve().as_uri() + '?mode=ro', uri=True) as conn:
+            tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if 'videos' not in tables:
+                return _report([], 0, skipped='no videos table')
+            total = conn.execute('SELECT COUNT(*) FROM videos').fetchone()[0]
+            if not total:
+                return _report([{'code': 'empty_video_catalog'}], 0)
+            cols = {r[1] for r in conn.execute('PRAGMA table_info(videos)')}
+            missing = {'owner_name', 'views', 'duration'} - cols
+            if missing:
+                findings.append({'code': 'missing_video_metadata_columns', 'columns': sorted(missing)})
+            for key, column, condition in [
+                ('placeholder_owner', 'owner_name', "TRIM(COALESCE(owner_name,'')) IN ('','创作者','UP主') OR TRIM(owner_name) LIKE '%精选UP'"),
+                ('nonpositive_views', 'views', 'COALESCE(views,0)<=0'),
+            ]:
+                if column not in cols:
+                    continue
+                count = conn.execute(f'SELECT COUNT(*) FROM videos WHERE {condition}').fetchone()[0]
+                counts[key] = {'count': count, 'ratio': count / total}
+                if count / total > 0.02:
+                    findings.append({'code': key, **counts[key]})
+            if 'duration' in cols:
+                duration, count = conn.execute('SELECT duration, COUNT(*) n FROM videos GROUP BY duration ORDER BY n DESC, duration LIMIT 1').fetchone()
+                counts['dominant_duration'] = {'duration': duration, 'count': count, 'ratio': count / total}
+                if count / total > 0.25:
+                    findings.append({'code': 'dominant_default_duration', **counts['dominant_duration']})
+            if 'comments' in tables:
+                cols = {r[1] for r in conn.execute('PRAGMA table_info(comments)')}
+                column = next((x for x in ('content', 'text', 'body') if x in cols), None)
+                if column is None:
+                    findings.append({'code': 'missing_comment_text_column'})
+                else:
+                    for phrase in ROBOTIC_COMMENT_PHRASES:
+                        count = conn.execute(f'SELECT COUNT(*) FROM comments WHERE instr({column},?)>0', (phrase,)).fetchone()[0]
+                        if count:
+                            findings.append({'code': 'robotic_comment', 'phrase': phrase, 'count': count})
+    except (sqlite3.Error, OSError, TypeError) as exc:
+        findings.append({'code': 'placeholder_metadata_check_error', 'detail': str(exc)})
+    return {**_report(findings, total), 'total_videos': total, 'metadata': counts}
+
+
 META_LEAK_PATTERNS = (
     re.compile(r"本地演示账号|本地公益体验|本地体验的|不向公益机构转账"),
     re.compile(r"本次采集|按采集的|浏览采集作品|SQLite\s*实时保存"),
@@ -513,8 +564,11 @@ def scan_site(site_dir, base_url=None, routes=("/",), *, client=None, probes=Non
                 tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
             if 'videos' in tables and tables.intersection({'comments', 'danmaku'}):
                 gates['no_empty_detail_engagement'] = check_no_empty_detail_engagement(db_path)
+            if 'videos' in tables:
+                gates['no_placeholder_metadata'] = check_no_placeholder_metadata(db_path)
         except (sqlite3.Error, OSError):
             gates['no_empty_detail_engagement'] = check_no_empty_detail_engagement(db_path)
+            gates['no_placeholder_metadata'] = check_no_placeholder_metadata(db_path)
     return {"schema_version": 1, "site_dir": str(site_dir), "base_url": base_url,
             "transport": "flask_test_client" if client is not None else "urllib_static_html",
             "passed": not errors and all(g["passed"] is True for g in gates.values()),

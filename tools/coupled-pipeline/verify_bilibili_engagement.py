@@ -38,8 +38,13 @@ def verify(rebuild=False):
         assert max(b['seconds'] for b in builds) < 5
     digest = hashlib.sha256(db.SEED_DB.read_bytes()).hexdigest()
     manifest = json.loads((SITE / 'seed_manifest.json').read_text())
-    assert len(manifest['preserved_seed_bvids']) == 144
+    assert len(manifest['preserved_seed_bvids']) == 24
     assert set(manifest['preserved_seed_bvids']) <= {v['bvid'] for v in manifest['videos']}
+    expected = {v['bvid']: v for v in manifest['videos']}
+    for bvid in manifest['preserved_seed_bvids']:
+        v = expected[bvid]
+        assert v['owner_avatar'] == f"/static/avatars/{v['owner_mid']}.jpg"
+        assert (SITE / v['owner_avatar'].lstrip('/')).is_file()
     assert all(clean_title(v['title']) for v in manifest['videos'] if v['bvid'] not in manifest['preserved_seed_bvids'])
     with sqlite3.connect(db.SEED_DB) as conn:
         conn.row_factory = sqlite3.Row
@@ -51,12 +56,12 @@ def verify(rebuild=False):
             FROM videos v ORDER BY bvid''')]
         assert len(videos) == len(manifest['videos'])
         assert all(16 <= v['dm'] <= 24 and 6 <= v['tops'] <= 10 and 2 <= v['replies'] <= 4
-                   and v['frames'] >= 4 and v['danmaku_count'] >= v['dm']
+                   and v['frames'] >= 4 and v['danmaku_count'] == expected[v['bvid']]['danmaku']
                    and min(v['likes'], v['coins'], v['favorites']) > 0 for v in videos)
         assert not conn.execute('''SELECT c.id FROM comments c LEFT JOIN comments p ON p.id=c.parent_id
             WHERE c.parent_id IS NOT NULL AND (p.id IS NULL OR p.parent_id IS NOT NULL OR p.bvid!=c.bvid)''').fetchall()
         assert not conn.execute('''SELECT d.id FROM danmaku d JOIN videos v ON v.bvid=d.bvid
-            WHERE d.time_sec<2 OR d.time_sec>MAX(20,v.duration-3)''').fetchall()
+            WHERE d.time_sec<2 OR d.time_sec>MAX(2,v.duration-3)''').fetchall()
         assert not conn.execute("SELECT bvid FROM videos WHERE title IN ('视频回顾','亲证')").fetchall()
         assert {r[0] for r in conn.execute('SELECT DISTINCT channel FROM videos')} == set(db.CHANNEL_DISCUSSIONS)
         avatars = [r[0] for r in conn.execute('SELECT DISTINCT author_avatar FROM comments')]
