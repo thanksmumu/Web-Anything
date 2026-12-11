@@ -20,17 +20,17 @@
     <a href="/vip#points">🎁 会员积分</a>
     <a href="/account/setting" class="{% if active_sub == 'setting' %}active{% endif %}">👤 我的信息</a>
     <a href="/account/setting#avatar">🖼 我的头像</a>
-    <a href="/space/{{ current_user.uid }}">🏅 粉丝勋章</a>
-    <a href="/space/{{ current_user.uid }}">🏆 成就勋章</a>
+    <a href="/space/{{ current_user.uid }}?tab=following">关注的创作者</a>
+    <a href="/account/answer">社区答题</a>
     <a href="/passport" class="{% if active_sub == 'security' %}active{% endif %}">🛡 账号安全</a>
     <a href="/blackroom">🚫 黑名单管理</a>
     <a href="/account/coin">🪙 我的硬币</a>
     <a href="/history">🕒 我的记录</a>
     <a href="/account/realname" class="{% if active_sub == 'realname' %}active{% endif %}">📄 实名认证</a>
     <a href="/account/answer" class="{% if active_sub == 'answer' %}active{% endif %}">📝 答题转正</a>
-    <a href="/message">🔔 通知设置</a>
+    <a href="/message?category=system">系统通知</a>
     <div class="bacc-side-sep"></div>
-    <a href="/space/{{ current_user.uid }}">个人空间 ›</a>
+    <a href="/account/home">个人中心 ›</a>
     <a href="/pay">我的钱包 ›</a>
   </aside>
 

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}我的书架 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><h1>我的书架与阅读记录</h1><nav class="s2-tabs"><a href="/manga">漫画首页</a><a href="/manga/classify">分类</a><a href="/manga/ranking">排行榜</a><a href="/manga/updates">更新日历</a><a href="/manga/account-center">我的书架</a></nav>{% if manga_list %}<div class="s2-grid">{% for m in manga_list %}<a class="s2-tile" href="/manga/detail/{{ m.mc_id }}?chapter={{ m.chapter }}"><img src="{{ m.cover }}" alt="{{ m.title }}"><h3>{{ m.title }}</h3><p>继续阅读 · 第 {{ m.chapter }} 话</p></a>{% endfor %}</div>{% else %}<p>书架还是空的，收藏作品后可在这里接续阅读。</p>{% endif %}<h2>发现值得读的作品</h2><div class="s2-grid">{% for m in recommendations %}<article class="s2-tile"><img src="{{ m.cover }}" alt="{{ m.title }}"><h3>{{ m.title }}</h3><p><button data-s2-action="/api/manga/shelf/{{ m.mc_id }}">加入书架</button></p></article>{% endfor %}</div></main>{% endblock %}

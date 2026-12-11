@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}哔哩哔哩 (゜-゜)つロ 干杯~-bilibili{% endblock %}</title>
   <link rel="stylesheet" href="/static/bili.css">
+  <link rel="stylesheet" href="/static/stage2.css">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <header class="bili-header {% block header_class %}{% endblock %}">
@@ -92,8 +93,8 @@
               <a href="/space/{{ current_user.uid }}?tab=dynamic"><span class="num">{{ user_stats.dynamics }}</span><span class="lbl">动态</span></a>
             </div>
             <div class="pop-menu">
-              <a href="/space/{{ current_user.uid }}"><span>个人中心</span><span>›</span></a>
-              <a href="/creator"><span>投稿管理</span><span>›</span></a>
+              <a href="/account/home"><span>个人中心</span><span>›</span></a>
+              <a href="/creator/upload-manager"><span>投稿管理</span><span>›</span></a>
               <a href="/favorites"><span>收藏与稍后再看</span><span>›</span></a>
               <a href="/message"><span>消息中心</span><span>›</span></a>
               <div class="pop-divider"></div>
@@ -125,7 +126,7 @@
         <a class="bili-entry" href="/favorites"><span class="ico">{{ ic.fav() }}</span><span>收藏</span></a>
         <a class="bili-entry" href="/history"><span class="ico">{{ ic.history() }}</span><span>历史</span></a>
         <a class="bili-entry" href="/creator"><span class="ico">{{ ic.creator() }}</span><span>创作中心</span></a>
-        <a class="bili-upload-btn" href="/creator">{{ ic.upload() }}<span>投稿</span></a>
+        <a class="bili-upload-btn" href="/creator/upload">{{ ic.upload() }}<span>投稿</span></a>
       </div>
     </div>
 
@@ -140,6 +141,7 @@
   </header>
 
   {% block body %}{% endblock %}
+  {% if catalog_total %}{% include "_catalog_explorer.html" %}{% endif %}
 
   <!-- Authentic Bilibili Login / Register Modal -->
   <div class="modal-backdrop" id="login-modal-backdrop" role="dialog" aria-modal="true" aria-label="登录哔哩哔哩">
@@ -224,5 +226,6 @@
   </footer>
   <script src="/static/bili_motion.js"></script>
   <script src="/static/app.js"></script>
+  <script src="/static/stage2.js"></script>
 </body>
 </html>

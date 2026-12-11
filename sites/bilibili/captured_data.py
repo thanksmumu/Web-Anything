@@ -23,7 +23,7 @@ def load_captured_catalog() -> dict[str, Any]:
 def get_captured_vertical(name: str, limit: int = 20) -> list[dict[str, Any]]:
     cat = load_captured_catalog()
     items = (cat.get("verticals") or {}).get(name) or []
-    return list(items[:limit])
+    return list(items if limit == 0 else items[:limit])
 
 
 def get_in_page_triggers(route_prefix: str) -> list[dict[str, Any]]:

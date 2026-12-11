@@ -81,7 +81,7 @@
       {% endfor %}
     </div>
 
-    <a class="bili-float-refresh" href="/?offset={{ next_offset }}" title="换一换">{{ ic.refresh() }}<span>换<br>一<br>换</span></a>
+    <a class="bili-float-refresh" href="{{ request.path }}?offset={{ next_offset }}" title="换一换">{{ ic.refresh() }}<span>换<br>一<br>换</span></a>
   </section>
   {% else %}
   <div class="channel-page-head">
@@ -168,5 +168,6 @@
     </article>
     {% endfor %}
   </section>
+{% include "_pagination.html" %}
 </main>
 {% endblock %}

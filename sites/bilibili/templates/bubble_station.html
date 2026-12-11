@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}兴趣小站 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><div class="s2-hero"><p>{{ '次元干杯舞乐会' if is_festival else '同好相遇，兴趣相连' }}</p><h1>{{ station_channel }}兴趣小站</h1><p>发现作品、交流灵感，找到与你共享热爱的创作者。</p></div><nav class="s2-tabs">{% for name in station_channels %}<a class="{{ 'active' if name==station_channel }}" href="{{ request.path }}?channel={{ name|urlencode }}">{{ name }}</a>{% endfor %}</nav>
+<h2>圈内动态</h2>{% for post in station_posts %}<article class="s2-panel"><h3>{{ post.uname }}</h3><p>{{ post.content }}</p><a href="/dynamic#dynamic-{{ post.id }}">参与动态讨论</a></article>{% else %}<p class="s2-muted">本频道暂无新动态。观看下方作品，在评论区与 UP 主交流。</p>{% endfor %}
+<h2>频道作品</h2><div class="s2-grid">{% for video in station_videos %}<a class="s2-tile" href="/video/{{ video.bvid }}"><img src="{{ video.cover }}" alt="{{ video.title }}"><h3>{{ video.title }}</h3><p>{{ video.owner_name }} · {{ video.views|fmt_count }}播放</p></a>{% endfor %}</div></main>{% endblock %}

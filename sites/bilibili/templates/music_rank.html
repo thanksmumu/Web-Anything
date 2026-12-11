@@ -1,30 +1,5 @@
-{% extends "base.html" %}
-{% set compact_header = True %}
+{% extends "base.html" %}{% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
-{% block title %}全站音乐榜 - 哔哩哔哩{% endblock %}
-{% block body %}
-<main class="bili-container" style="padding-top:20px;max-width:1240px">
-  <section style="background:linear-gradient(120deg,#1d2236 0%,#2d3759 60%,#4b2b52 100%);border-radius:12px;padding:24px 28px;color:#fff;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-    <div>
-      <span style="background:#fb7299;color:#fff;font-size:11px;padding:2px 8px;border-radius:4px;font-weight:700">每周更新</span>
-      <h1 style="margin:8px 0 6px;font-size:24px;font-weight:800">哔哩哔哩全站音乐榜</h1>
-      <p style="margin:0;font-size:13.5px;opacity:0.86">汇总全站原创音乐、热门翻唱、演奏与游戏影视原声，基于播放、收藏与点赞综合热度排行。</p>
-    </div>
-    <a href="/channel/%E9%9F%B3%E4%B9%90" style="padding:10px 18px;border-radius:8px;background:#fff;color:#18191c;font-weight:700;font-size:13.5px">前往音乐分区 ›</a>
-  </section>
-
-  <section style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
-    {% for m in tracks %}
-    <a href="/video/{{ m.bvid }}" style="background:#fff;border:1px solid #e3e5e7;border-radius:10px;padding:12px;display:flex;align-items:center;gap:14px">
-      <div style="width:32px;text-align:center;font-size:20px;font-weight:800;color:{% if loop.index <= 3 %}#fb7299{% else %}#9499a0{% endif %}">{{ loop.index }}</div>
-      <img src="{{ m.cover }}" alt="{{ m.title }}" style="width:128px;height:72px;object-fit:cover;border-radius:6px;flex-shrink:0">
-      <div style="flex:1;min-width:0">
-        <div style="font-size:14.5px;font-weight:700;color:#18191c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ m.title }}</div>
-        <div style="font-size:12px;color:#61666d;margin-top:6px">{{ m.subtitle }} · 综合热度 {{ m.heat }}</div>
-      </div>
-      <span style="padding:6px 12px;border-radius:6px;background:#f1f2f3;color:#18191c;font-size:12px;font-weight:600;flex-shrink:0">▶ 播放</span>
-    </a>
-    {% endfor %}
-  </section>
-</main>
-{% endblock %}
+{% block title %}音乐中心 - 哔哩哔哩{% endblock %}{% block body %}<main class="s2-shell"><div class="s2-hero"><h1>音乐中心</h1><p>发现原创音乐、演奏与翻唱，聆听创作者的声音。</p></div><nav class="s2-tabs"><a href="/music">音乐推荐</a><a href="/music/rank">音乐排行</a></nav>
+<form method="get" class="s2-tabs"><input name="catalog_q" value="{{ request.args.get('catalog_q','') }}" placeholder="搜索本栏目作品" aria-label="搜索本栏目作品"><button>筛选</button></form>
+{% if catalog_total %}<p class="s2-muted">共 {{ catalog_total }} 部作品 · 按目录顺序浏览，或输入作品名筛选。</p>{% else %}<p>没有找到匹配作品，请调整关键词。</p>{% endif %}</main>{% endblock %}

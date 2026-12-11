@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}漫画客户端 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><h1>随时随地阅读漫画</h1><nav class="s2-tabs"><a href="/manga">漫画首页</a><a href="/manga/classify">分类</a><a href="/manga/ranking">排行榜</a><a href="/manga/updates">更新日历</a><a href="/manga/account-center">我的书架</a></nav><div class="s2-hero"><h2>把书架带在身边</h2><p>使用移动界面浏览作品，返回书架接续上次阅读的章节。</p><a class="s2-btn primary" href="/m">打开移动界面</a></div><h2>阅读体验</h2><ul><li>分类发现漫画题材</li><li>每周更新日历</li><li>个人收藏与章节记录</li></ul><p><a href="/app?platform=Android">查看平台选择</a></p></main>{% endblock %}

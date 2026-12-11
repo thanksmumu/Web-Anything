@@ -40,7 +40,7 @@
         <div class="fav-hero-meta">创建者：{{ current_user.uname }} · 共 {{ videos | length }} 个内容 · 公开</div>
         <div class="fav-hero-btns">
           {% if videos %}
-          <a class="primary-btn" href="/video/{{ videos[0].bvid }}">播放全部</a>
+          <a class="primary-btn" href="/list/favorites">播放收藏合集</a>
           {% endif %}
           <a class="secondary-btn" href="/space/{{ current_user.uid }}">返回个人空间</a>
         </div>

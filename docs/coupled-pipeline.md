@@ -265,3 +265,120 @@ python tools/coupled-pipeline/live_diff_workbench.py \
   --storage-state <storage_state.json> --evidence-dir <evidence_dir> \
   --work-dir <work_dir> --port 5201
 ```
+
+### Bounded micro-waves and deterministic two-phase hydration
+
+`wave_planner.py plan` still uses three LPT shards by default (or fewer when
+there are fewer shardable families). `--micro-shards` instead defaults to at
+most three families and complexity weight 90 per shard. Either explicit bound
+also enables dynamic packing; `--max-shards` remains the legacy-mode option.
+Packing is deterministic, retries with more bins when needed, and checks file,
+family, route and risk-gate ownership across Wave 1 and Wave 2.
+
+```bash
+python tools/coupled-pipeline/wave_planner.py plan \
+  --graph-dir <capture_dir>/web_graph --micro-shards \
+  --out <run_dir>/micro-wave-plan.json
+# Optional overrides:
+# --max-families-per-shard 2 --max-weight-per-shard 60 --no-exclude-b2b
+```
+
+Consumer scope is enabled by default. The planner and capture auditor share
+`capture_scope.py`'s path-boundary and hostname rules, including `ir`, `e`,
+`huahuo`, `mcn`, `trends`, `cool`, `bdata`, `basc`, `cc`, `protocal`, and `event`.
+Excluded enriched families are recorded in `excluded_non_c_end_families` and
+are absent from the build and verifier partitions. `--no-exclude-b2b` (Python:
+`exclude_non_c_end=False`) restores them for sites where they are in scope.
+
+An overweight coarse family is refined only when the capture retains complete
+route-associated template, risk-gate and in-page-state evidence. Refined
+families retain `parent_family_id`; query variants and shared template/risk
+owners stay together. If an indivisible family still exceeds the limit, it is
+isolated, recorded in `oversized_families`, and causes `capacity_check.passed`
+to be false and the plan CLI to exit 2. No states are dropped or divided by an
+invented weight. Refine that source family before dispatch.
+
+The generated `wave1_5_ingest` is a zero-LLM, serial **planning contract**:
+
+1. After Wave 1, compile a thin catalog with `--max-per-vertical 3` so Wave 2
+   can craft real layouts, navigation, search and persistent state. Wave 4
+   verifies those behaviors against this thin sample.
+2. Only after Wave 4 passes, compile with `--max-per-vertical 0` for unbounded
+   hydration. Zero removes entity and automatic DOM-route sample caps while
+   preserving deduplication, valid-title/image checks and explicit vertical
+   mappings. The compiler emits JSON and local images; the site's deterministic
+   seed importer must load that catalog into SQLite. Rebuild the immutable seed
+   and runtime DB, then rerun catalog, persistence and reset gates on the full
+   dataset. The compiler does not write arbitrary site-specific SQL schemas.
+
+Each Wave 2 shard lists `anti_laziness_exit_gates`: `no_mega_stub`,
+`no_dead_or_collapsed_entry`, `mutation_reload_persistence`, and
+`no_hardcoded_catalog`. Plan generation does not execute these gates or launch
+parallel coding agents; the dispatcher must run them before accepting shards.
+
+### Automated anti-laziness gate
+
+```bash
+python tools/coupled-pipeline/anti_laziness_gate.py \
+  --site-dir sites/<site> --base-url http://127.0.0.1:5189 \
+  --routes /,/m/my --db-path sites/<site>/instance.db \
+  --probes <run_dir>/mutation-probes.json --json-out <run_dir>/anti-laziness.json
+```
+
+The module uses the standard library for HTML, AST, HTTP and read-only SQLite.
+Only browser mutation probes require Playwright plus an installed Chromium.
+No external internet is required. Redirects are recorded without following them.
+Without `--base-url`, static HTML can be checked; unrendered Jinja is never
+counted as evidence of rendered-page sparsity. API callers can pass rendered
+HTML or a Flask test client without opening a loopback socket.
+
+- `check_no_mega_stub(site_dir, route_to_template_map=None, html_by_route=...)`
+  discovers constant Flask route/render calls, local render helpers and
+  Blueprint constructor prefixes without importing the app. It flags a shared
+  template serving at least five distinct non-parameterized paths and rendered
+  pages below 25 words **or** 15 substantive elements. CJK lexical units are
+  counted without requiring spaces. Redirects and hidden/script content are
+  excluded. Supply a mapping for dynamically registered routes/templates.
+- `check_no_dead_or_collapsed_entry(html_by_route)` finds unlinked card/entry
+  elements and chevrons, while recognizing interactive ancestors, descendants,
+  and handler attributes. It reports at least three different normalized labels
+  targeting the exact same unparameterized URL. These are review heuristics:
+  aliases, legitimate shared auth layouts and semantic synonyms can require
+  human adjudication; reports retain labels/routes/templates as evidence.
+- `check_mutation_reload_persistence(base_url, probes)` requires the expected
+  state to be absent before mutation, present immediately after it, and still
+  present after `page.reload()`. Probes support click, fill, check, uncheck,
+  select_option, press and form submit. Missing probes or an unavailable browser
+  are `skipped`, never passing evidence.
+- `check_no_hardcoded_catalog(base_url, db_path, ...)` deterministically samples
+  middle/tail records beyond the first three rows and checks exact title/name
+  fields in search results. Query echoes in forms/headings/JSON metadata do not
+  count. Use `--search-path`, `--query-param`, `--table`, `--title-column` for
+  the site's real endpoint/schema. The Python API also takes `sample_count`.
+  Sampling detects truncated/hardcoded catalogs; it does not prove SQL lineage
+  against an identical full in-memory copy. Empty/tiny catalogs cannot pass.
+
+Browser probe example (run against isolated local state):
+
+```json
+[
+  {
+    "name": "like survives reload",
+    "route": "/article/42",
+    "actions": [{"action": "click", "selector": "#like"}],
+    "expect": {"selector": "#like-count", "text": "11"}
+  }
+]
+```
+
+For Flask-only verification, call the same mutation function with
+`client=app.test_client()` and a probe such as
+`{"route":"/article/42","request":{"method":"POST","path":"/api/like","json":{"id":42}},"expect":{"text_contains":"11 likes"}}`.
+It sends the mutation and performs two independent GETs to check server
+persistence; it does not execute frontend JavaScript. Use a temporary site/DB
+copy when imports initialize state or searches log history.
+
+The CLI writes a report even when local endpoints fail. Exit codes: **0** all
+four gates passed; **2** findings/fetch errors; **3** incomplete checks only.
+Inspect each gate's `checked`, `status`, `findings` and sampled records; an
+HTTP 200 or a static-only scan is not full acceptance.

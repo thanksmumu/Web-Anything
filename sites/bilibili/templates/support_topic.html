@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}帮助说明 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><h1>{{ topic[0] }}</h1><nav class="s2-tabs"><a href="/customer-service">帮助首页</a><a href="/account/home">个人中心</a></nav><section class="s2-panel"><h2>办理说明</h2><p>{{ topic[1] }}</p><p>请在可信的官方渠道办理账号操作，不向陌生人提供密码或验证码。</p><a class="s2-btn" href="{{ topic[2] }}">{{ topic[3] }}</a></section></main>{% endblock %}

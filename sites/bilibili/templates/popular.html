@@ -61,7 +61,7 @@
           {% endif %}
           <a class="pop-up-row" href="/space/{{ v.owner_mid }}">
             <span class="bili-up-svg">{{ ic.up_badge() }}</span>
-            <span>{{ v.owner_name }}</span>
+            <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
           </a>
           <div class="pop-stat-row">
             <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
@@ -72,5 +72,5 @@
     </article>
     {% endfor %}
   </section>
-</main>
+{% include "_pagination.html" %}</main>
 {% endblock %}

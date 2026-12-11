@@ -35,32 +35,10 @@ except Exception:
     pass
 
 
-DEFAULT_NON_C_END_PREFIXES = (
-    "/ir",
-    "/huahuo",
-    "/mcn",
-    "/e",
-    "/bdata",
-    "/basc",
-    "/cc",
-    "/trends",
-    "/cool",
-    "/b",
-    "/protocal",
-    "/event",
-)
+if str(pathlib.Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from capture_scope import DEFAULT_NON_C_END_PREFIXES, DEFAULT_NON_C_END_HOSTS, is_non_c_end_family
 
-DEFAULT_NON_C_END_HOSTS = (
-    "ir.",
-    "huahuo.",
-    "mcn.",
-    "e.",
-    "bdata.",
-    "cc.",
-    "trends.",
-    "cool.",
-    "cm.",
-)
 
 IMAGE_FIELD_CANDIDATES = (
     "cover",
@@ -115,7 +93,7 @@ SUBTITLE_FIELD_CANDIDATES = (
 )
 
 NOISE_TEXT_PATTERNS = re.compile(
-    r"^(登录|注册|下载客户端|下载APP|大会员|消息|动态|收藏|历史|创作中心|投稿|首页|番剧|直播|游戏中心|会员购|漫画|赛事|更多|查看全部|换一换|展开|收起|立即开通|返回顶部|客服|关于我们|联系我们|加入我们|友情链接|隐私政策|用户协议|帮助中心|头像|B站\s*b站|\[[a-zA-Z0-9_\u4e00-\u9fff]+\]|\d+:\d+|\d+(?:\.\d+)?[万亿分]?|\s*)$"
+    r"^(登录|注册|下载客户端|下载APP|营业执照|公益|新浪微博|官方微博|官方微信|大会员|消息|动态|收藏|历史|创作中心|投稿|首页|番剧|直播|游戏中心|会员购|漫画|赛事|更多|查看全部|换一换|展开|收起|立即开通|返回顶部|客服|关于我们|联系我们|加入我们|友情链接|隐私政策|用户协议|帮助中心|头像|B站\s*b站|\[[a-zA-Z0-9_\u4e00-\u9fff]+\]|\d+:\d+|\d+(?:\.\d+)?[万亿分]?|\s*)$"
 )
 
 SCORE_ONLY_RE = re.compile(r"^(?:\d+(?:\.\d+)?[分万亿]?|\d+(?:\.\d+)?万?播放.*)$")
@@ -235,8 +213,9 @@ def materialize_image(
             digest = hashlib.sha256(raw).hexdigest()[:14]
             out_dir.mkdir(parents=True, exist_ok=True)
             out_file = out_dir / f"{digest}.jpg"
-            if not out_file.exists():
-                rgb.save(out_file, format="JPEG", quality=quality, optimize=True)
+            # Recompile from the original when bounds/quality change; content hashes alone
+            # do not identify the encoding parameters. Video covers have a separate skip policy.
+            rgb.save(out_file, format="JPEG", quality=quality, optimize=True)
             return out_file.name, (rgb.width, rgb.height)
     except Exception:
         return None, (0, 0)
@@ -258,17 +237,6 @@ def route_family_from_url(url: str) -> str:
             return f"/{parts[0]}/<id>"
         return f"/{parts[0]}/{seg2}"
     return f"/{parts[0]}"
-
-
-def is_non_c_end_family(family: str, url: str = "") -> bool:
-    pu = urlparse(url or "")
-    host = (pu.netloc or "").lower()
-    if any(host.startswith(h) for h in DEFAULT_NON_C_END_HOSTS):
-        return True
-    for pref in DEFAULT_NON_C_END_PREFIXES:
-        if family == pref or family.startswith(pref + "/"):
-            return True
-    return False
 
 
 def discover_site_routes(site_dir: pathlib.Path) -> set[str]:
@@ -660,8 +628,6 @@ def _extract_dom_cards(
 
 def _walk_xhr_entities(obj: Any, found: list[dict[str, Any]], depth: int = 0) -> None:
     """Recursively locate content-entity lists inside an XHR JSON payload."""
-    if depth > 7:
-        return
     if isinstance(obj, list):
         if len(obj) >= 2 and isinstance(obj[0], dict):
             sample_keys = set(obj[0].keys())
@@ -672,7 +638,7 @@ def _walk_xhr_entities(obj: Any, found: list[dict[str, Any]], depth: int = 0) ->
                     if isinstance(row, dict):
                         found.append(row)
                 return
-        for item in obj[:40]:
+        for item in obj:
             _walk_xhr_entities(item, found, depth + 1)
     elif isinstance(obj, dict):
         for v in obj.values():
@@ -834,6 +800,8 @@ def compile_catalog(
     vertical_map: dict[str, list[str]] | None = None,
 ) -> dict[str, Any]:
     """Compile deduplicated XHR + DOM entities and HD local images into site_dir."""
+    if max_per_vertical < 0:
+        raise ValueError("max_per_vertical must be non-negative (0 means unbounded)")
     routes_dir = capture_dir / "authorized-browser-export" / "routes"
     if not routes_dir.exists():
         raise FileNotFoundError(f"Missing routes dir: {routes_dir}")
@@ -852,7 +820,7 @@ def compile_catalog(
         for df in sorted(routes_dir.glob("*.dom.html")):
             slug = df.name.removesuffix(".dom.html")
             bucket = slug.split("_", 1)[0] or "home"
-            if len(auto_map[bucket]) < 3:
+            if max_per_vertical == 0 or len(auto_map[bucket]) < 3:
                 auto_map[bucket].append(slug)
         vmap = dict(auto_map)
 
@@ -882,8 +850,14 @@ def compile_catalog(
             if (routes_dir / f"{s}.dom.html").exists():
                 existing_slugs.append(s)
         if not existing_slugs:
-            for p in sorted(routes_dir.glob(f"*{vname}*.dom.html"))[:3]:
+            for p in sorted(routes_dir.glob(f"*{vname}*.dom.html"))[:None if max_per_vertical == 0 else 3]:
                 existing_slugs.append(p.name.removesuffix(".dom.html"))
+
+        if max_per_vertical == 0:
+            for path in sorted(routes_dir.glob("*.dom.html")):
+                slug = path.name.removesuffix(".dom.html")
+                if any(slug == prefix or slug.startswith(prefix + "_") for prefix in slugs) and slug not in existing_slugs:
+                    existing_slugs.append(slug)
 
         for slug in existing_slugs:
             dom_path = routes_dir / f"{slug}.dom.html"
@@ -899,7 +873,7 @@ def compile_catalog(
         v_dir = out_static_root / vname
 
         for cand in candidates:
-            if len(items_out) >= max_per_vertical:
+            if max_per_vertical and len(items_out) >= max_per_vertical:
                 break
             title_norm = re.sub(r"\s+", "", cand["title"]).lower()
             if not title_norm or title_norm in seen_titles:
@@ -973,6 +947,10 @@ def compile_catalog(
         "in_page_triggers": dict(in_page_triggers),
     }
 
+    if detected_site == "bilibili":
+        from bilibili_capture_catalog import enrich_manga_catalog
+        enrich_manga_catalog(routes_dir, catalog["verticals"].get("manga", []))
+
     out_json = site_dir / "captured_catalog.json"
     out_json.write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return catalog
@@ -992,11 +970,19 @@ def main(argv: list[str] | None = None) -> int:
     p_comp.add_argument("--capture-dir", required=True, type=pathlib.Path)
     p_comp.add_argument("--site-dir", required=True, type=pathlib.Path)
     p_comp.add_argument("--site-id", default="")
-    p_comp.add_argument("--max-per-vertical", type=int, default=24)
+    p_comp.add_argument("--max-per-vertical", type=int, default=24, help="Entity limit per vertical; 0 includes all candidates")
     p_comp.add_argument("--max-width", type=int, default=672)
     p_comp.add_argument("--quality", type=int, default=84)
 
+    p_video = sub.add_parser("compile-videos", help="Append all captured Bilibili BVIDs and real UP avatars")
+    p_video.add_argument("--capture-dir", required=True, type=pathlib.Path)
+    p_video.add_argument("--site-dir", required=True, type=pathlib.Path)
+
     args = parser.parse_args(argv)
+    if args.cmd == "compile-videos":
+        from bilibili_capture_catalog import compile_videos
+        print(json.dumps(compile_videos(args.capture_dir, args.site_dir), ensure_ascii=False, indent=2))
+        return 0
     if args.cmd == "audit":
         report = audit_capture_utilization(args.capture_dir, args.site_dir, site_id=args.site_id)
         if args.json_out:

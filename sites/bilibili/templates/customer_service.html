@@ -19,7 +19,7 @@
     <div class="bcs-grid">
       {% for ico, lbl, bg, href in services %}
       <a class="bcs-tile" href="{{ href }}">
-        <span class="bcs-circle" style="background:{{ bg }};">{{ ico }}</span>
+        <span class="bcs-circle" style="background:{{ bg }};">{% if href != "/message" %}{{ ico }}{% endif %}</span>
         <span>{{ lbl }}</span>
       </a>
       {% endfor %}
@@ -30,7 +30,7 @@
   <section class="bcs-sec">
     <div class="bcs-faq-head">
       <h2>猜你想问</h2>
-      <a href="/blackroom">社区公约 ›</a>
+      <a href="/html/community.html">社区公约 ›</a>
     </div>
     <div class="bcs-tabs" id="bcs-tabs">
       <button type="button" class="bcs-tab active" data-cat="all">猜你想问</button>

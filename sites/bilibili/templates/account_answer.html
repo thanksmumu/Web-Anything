@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}社区答题 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><h1>社区规范答题</h1><nav class="s2-tabs"><a href="/account/home">个人中心</a><a href="/html/community.html">阅读社区公约</a></nav><p>尊重创作，友善交流，保护每一位用户的隐私。</p>{% if quiz_result %}<p class="s2-notice">上次成绩：{{ quiz_result.score }} / 3</p>{% endif %}<form class="s2-panel s2-form" data-s2-post="/api/account/answer">{% for key,label in [('respect','应当尊重不同意见吗？'),('source','引用作品时应注明来源吗？'),('privacy','可以公开他人的私人联系方式吗？')] %}<label>{{ label }}<select name="{{ key }}"><option value="yes">是</option><option value="no">否</option></select></label>{% endfor %}<button class="primary">提交答案</button><p role="status"></p></form></main>{% endblock %}

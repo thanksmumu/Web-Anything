@@ -28,9 +28,10 @@
       </div>
 
       <div style="display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:16px;border-top:1px solid #f1f2f3">
-        <button type="button" id="opus-like-btn" style="padding:8px 18px;border-radius:8px;border:1px solid #00aeec;background:#eaf7fd;color:#00aeec;font-weight:600;cursor:pointer">👍 点赞 (<span id="opus-like-cnt">{{ opus.likes }}</span>)</button>
+        <button type="button" id="opus-like-btn" data-url="/api/opus/{{ opus.id }}/like" aria-pressed="{{ 'true' if opus.liked else 'false' }}" style="padding:8px 18px;border-radius:8px;border:1px solid #00aeec;background:#eaf7fd;color:#00aeec;font-weight:600;cursor:pointer">点赞 (<span id="opus-like-cnt">{{ opus.likes }}</span>)</button>
         <a href="/video/{{ opus.bvid }}" style="padding:8px 18px;border-radius:8px;background:#fb7299;color:#fff;font-weight:600">查看关联视频 ›</a>
       </div>
+      <section class="s2-shell"><h2>评论 · {{ opus_comments|length }}</h2><form class="s2-form" data-s2-post="/api/opus/{{ opus.id }}/comment"><label>友善交流<textarea name="content" required maxlength="2000"></textarea></label><button>发布评论</button><p role="status"></p></form>{% for comment in opus_comments %}<article class="s2-panel"><strong>{{ comment.uname }}</strong><p>{{ comment.content }}</p><small>{{ comment.created_at|fmt_datetime }}</small></article>{% endfor %}</section>
     </article>
 
     <aside style="background:#fff;border:1px solid #e3e5e7;border-radius:10px;padding:18px">
@@ -49,19 +50,5 @@
     </aside>
   </div>
 </main>
-<script>
-(function(){
-  const btn = document.getElementById('opus-like-btn');
-  const cnt = document.getElementById('opus-like-cnt');
-  if (btn && cnt) {
-    let liked = false;
-    btn.addEventListener('click', () => {
-      liked = !liked;
-      cnt.textContent = String(parseInt(cnt.textContent, 10) + (liked ? 1 : -1));
-      btn.style.background = liked ? '#00aeec' : '#eaf7fd';
-      btn.style.color = liked ? '#fff' : '#00aeec';
-    });
-  }
-})();
-</script>
+
 {% endblock %}

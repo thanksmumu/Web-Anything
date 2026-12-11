@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}哔哩哔哩公益 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><div class="s2-hero"><p>让善意被看见</p><h1>哔哩哔哩公益</h1><p>从一首诗、一间小屋、一个鸡蛋开始，陪伴孩子成长。</p></div><p class="s2-notice">本地公益体验：每次支持消耗 1 枚站内硬币，记录保存在本地，不向公益机构转账。</p>
+<div class="s2-grid three">{% for project in projects %}<article class="s2-tile"><h2>{{ project.title }}</h2><p>{{ project.organization }}</p><p>{{ project.description }}</p><p>累计支持 <strong id="donations-{{ project.id }}">{{ counts.get(project.id,0) }}</strong> 次</p><p><button data-s2-action="/api/love/donate" data-payload='{{ {"project_id":project.id}|tojson }}'>捐赠 1 硬币</button></p></article>{% endfor %}</div>
+<h2>我的爱心记录</h2><p>当前硬币余额：{{ current_user.coins if current_user else '请登录' }}</p><ul>{% for row in donation_history %}<li>{{ row.project_id }} · 支持 {{ row.coins }} 硬币 · {{ row.created_at|fmt_datetime }}</li>{% else %}<li>尚无捐赠记录，选择一个项目开始支持。</li>{% endfor %}</ul></main>{% endblock %}

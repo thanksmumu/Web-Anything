@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}直播控制中心 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><div class="s2-hero"><p>bilibili link</p><h1>直播控制中心</h1><p>管理房间资料，查看弹幕互动，关注你的直播社区。</p></div>
+{% if current_user %}<section class="s2-panel"><h2>我的直播间</h2><p>房间号：{{ host_room.room_id if host_room else '尚未创建' }}</p><p>收到弹幕：{{ danmaku_total }} 条</p><form class="s2-form" data-s2-post="/api/link/room"><label>房间标题<input name="title" maxlength="80" required value="{{ host_room.title if host_room else '' }}"></label><label>分区<select name="area">{% for name in ['娱乐','游戏','知识','音乐'] %}<option {{ 'selected' if host_room and host_room.area==name }}>{{ name }}</option>{% endfor %}</select></label><button class="primary">保存房间资料</button><p role="status"></p></form>{% if host_room %}<p><a class="s2-btn" href="/live/{{ host_room.room_id }}">进入我的直播间</a></p>{% endif %}</section>{% else %}<p>请先登录后管理直播间。</p>{% endif %}
+<nav class="s2-tabs"><a href="/live">直播广场</a><a href="/pay">收益钱包</a><a href="/creator/data">创作数据</a></nav></main>{% endblock %}

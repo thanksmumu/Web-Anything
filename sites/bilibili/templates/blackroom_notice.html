@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}社区公告 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><h1>社区公告</h1><nav class="s2-tabs"><a href="/blackroom">处理公示</a><a href="/judgement">社区众裁</a></nav>{% if selected %}<article class="s2-panel"><h2>{{ selected[0] }}</h2><p>{{ selected[1] }}</p><p>在观看、创作与讨论中共同维护社区秩序。</p><a href="/blackroom/notice">返回公告目录</a></article>{% else %}{% for key,value in notices.items() %}<a class="s2-tile" href="/blackroom/notice/{{ key }}"><h2>{{ value[0] }}</h2><p>{{ value[1] }}</p></a>{% endfor %}{% endif %}</main>{% endblock %}

@@ -1,7 +1,7 @@
 {% extends "desktop/base.html" %}
 {% block top_tabs %}
 <nav class="d-top-tabs">
-  <a class="d-top-tab active" href="/desktop/dynamic">综合</a>
+  <span class="d-top-tab active">全部动态</span>
   <a class="d-top-tab" href="/desktop/popular">视频投稿</a>
 </nav>
 {% endblock %}
@@ -62,6 +62,6 @@
 </div>
 
 <div class="d-float-btns">
-  <a class="d-float-btn" href="/desktop/dynamic" title="刷新动态">↻</a>
+  <button class="d-float-btn" onclick="location.reload()" title="刷新动态">↻</button>
 </div>
 {% endblock %}

@@ -28,7 +28,7 @@
       </a>
       <a class="d-card-title" href="/desktop/video/{{ v.bvid }}">{{ v.title }}</a>
       <div class="d-card-meta">
-        <span class="d-up-tag">UP</span><span>{{ v.owner_name }}</span><span>· {{ v.pubdate | fmt_date }}</span>
+        <span class="d-up-tag">UP</span><a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a><span>· {{ v.pubdate | fmt_date }}</span>
       </div>
     </article>
     {% else %}

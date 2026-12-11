@@ -242,6 +242,31 @@ CREATE TABLE IF NOT EXISTS judgement_votes (
     created_at INTEGER NOT NULL,
     PRIMARY KEY (case_id, uid)
 );
+CREATE TABLE IF NOT EXISTS charity_donations (
+ id INTEGER PRIMARY KEY, uid INTEGER NOT NULL, project_id TEXT NOT NULL, coins INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS live_host_rooms (
+ uid INTEGER PRIMARY KEY, room_id TEXT UNIQUE NOT NULL, title TEXT NOT NULL, area TEXT NOT NULL DEFAULT '娱乐'
+);
+CREATE TABLE IF NOT EXISTS opus_posts (
+ id TEXT PRIMARY KEY, title TEXT NOT NULL, author TEXT NOT NULL, avatar TEXT NOT NULL,
+ date TEXT NOT NULL, cover TEXT NOT NULL, bvid TEXT NOT NULL, paragraphs TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS opus_likes (
+ opus_id TEXT NOT NULL REFERENCES opus_posts(id), uid INTEGER NOT NULL, PRIMARY KEY(opus_id,uid)
+);
+CREATE TABLE IF NOT EXISTS opus_comments (
+ id INTEGER PRIMARY KEY, opus_id TEXT NOT NULL REFERENCES opus_posts(id), uid INTEGER NOT NULL,
+ content TEXT NOT NULL, created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS manga_shelf (
+ uid INTEGER NOT NULL, mc_id TEXT NOT NULL, chapter INTEGER NOT NULL DEFAULT 1,
+ updated_at INTEGER NOT NULL, PRIMARY KEY(uid,mc_id)
+);
+CREATE TABLE IF NOT EXISTS account_quiz (
+ uid INTEGER PRIMARY KEY, score INTEGER NOT NULL, completed_at INTEGER NOT NULL
+);
+
 """
 
 
@@ -285,6 +310,10 @@ def build_seed_db(force: bool = False) -> Path:
     _ensure_user_avatars()
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     videos = manifest.get("videos", [])
+    captured_avatars = manifest.get("captured_up_avatars", [])
+    for v in videos:
+        if captured_avatars and not v.get("owner_avatar", "").startswith("/static/avatars/up_"):
+            v["owner_avatar"] = captured_avatars[int(v["owner_mid"]) % len(captured_avatars)]
     hot_searches = manifest.get("hot_searches", [])
     now = int(manifest.get("captured_at") or time.time())
 
@@ -337,6 +366,12 @@ def build_seed_db(force: bool = False) -> Path:
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         seed_users,
     )
+
+    conn.execute("INSERT INTO live_host_rooms VALUES (?, ?, ?, ?)", (DEFAULT_ACTIVE_UID, "local354672109", "青空旅人的直播间", "娱乐"))
+    for idx, v in enumerate(videos[:5]):
+        conn.execute("INSERT INTO opus_posts VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (str(1131342502318571528 + idx), v["title"], v["owner_name"], v["owner_avatar"], "2026-12-09",
+             v["cover"], v["bvid"], json.dumps([v.get("desc") or v["title"], "欢迎在评论区交流观看感受。"], ensure_ascii=False)))
 
     # 2. Seed all video UP主 accounts into users table so /space/<uid> works for every creator
     seen_creators: set[int] = {DEFAULT_ACTIVE_UID, ALT_USER_UID}

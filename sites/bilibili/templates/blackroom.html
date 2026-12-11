@@ -27,16 +27,16 @@
         <a href="/blackroom/notice">更多 ›</a>
       </div>
       <ul class="bbr-nlist">
-        <li><a href="/blackroom/notice"><em class="pin">置顶</em> 新版社区公约上线了！共同维护友善弹幕环境</a><span>2026-10-26</span></li>
-        <li><a href="/blackroom/notice">2026年十一月第四周风纪委员周报</a><span>2026-12-04</span></li>
-        <li><a href="/blackroom/notice">2026年十一月第三周风纪委员周报</a><span>2026-11-26</span></li>
-        <li><a href="/blackroom/notice">关于持续治理评论区刷屏与引战行为的公告</a><span>2026-11-18</span></li>
+        <li><a href="/blackroom/notice/rules"><em class="pin">置顶</em> 新版社区公约上线了！共同维护友善弹幕环境</a><span>2026-10-26</span></li>
+        <li><a href="/blackroom/notice/week4">2026年十一月第四周风纪委员周报</a><span>2026-12-04</span></li>
+        <li><a href="/blackroom/notice/week3">2026年十一月第三周风纪委员周报</a><span>2026-11-26</span></li>
+        <li><a href="/blackroom/notice/comments">关于持续治理评论区刷屏与引战行为的公告</a><span>2026-11-18</span></li>
       </ul>
     </div>
 
     <div class="bbr-rules-box">
-      <a class="bbr-rule-link" href="/blackroom/notice">社区规范 ›</a>
-      <a class="bbr-rule-link" href="/blackroom/notice">处罚条例 v2.0 ›</a>
+      <a class="bbr-rule-link" href="/html/community.html">社区规范 ›</a>
+      <a class="bbr-rule-link" href="/blackroom/notice/penalties">处罚条例 v2.0 ›</a>
       <a class="bbr-join-btn" href="/customer-service">加入风纪委员会</a>
     </div>
   </div>
@@ -48,28 +48,25 @@
       <a href="/blackroom" class="{% if active_tab == 'ban' %}active{% endif %}">公示动态</a>
       <a href="/blackroom/notice" class="{% if active_tab == 'notice' %}active{% endif %}">社区公告板</a>
     </div>
-    <div class="bbr-filters">
-      <select aria-label="来源筛选"><option>全部来源</option><option>评论区</option><option>私信</option><option>弹幕</option></select>
-      <select aria-label="类型筛选"><option>全部类型</option><option>发布违规信息</option><option>人身攻击</option><option>垃圾广告</option></select>
-    </div>
+    <form class="bbr-filters" method="get"><select name="source" aria-label="来源筛选"><option value="">全部来源</option>{% for source in ['评论区','私信','弹幕','版权','动态','资讯'] %}<option {{ 'selected' if request.args.get('source')==source }}>{{ source }}</option>{% endfor %}</select><button>筛选</button></form>
   </div>
 
   <div class="bbr-cards">
     {% for item in cases %}
     <article class="bbr-card">
       <span class="bbr-skull">⚖</span>
-      <div class="bbr-card-head">
+      <details><summary class="bbr-card-head">
         <div class="bbr-uico">TV</div>
         <div>
           <div class="bbr-uname">{{ item.user }}</div>
           <div class="bbr-reason">{{ item.reason }} <strong class="bbr-punish">{{ item.punishment }}</strong></div>
         </div>
-      </div>
+      </summary>
       <div class="bbr-case-body">
         <div class="bbr-case-lbl">案情：</div>
         <p>{{ item.detail }}</p>
         <div class="bbr-case-meta">公示时间：{{ item.date }} · 来源：{{ item.source }}</div>
-      </div>
+      </div></details>
     </article>
     {% endfor %}
   </div>

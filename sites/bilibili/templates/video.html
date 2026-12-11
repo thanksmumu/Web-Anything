@@ -87,12 +87,12 @@
           <input type="hidden" name="color" id="dm-color-input" value="#ffffff">
           {% if current_user %}
           <input name="text" type="text" placeholder="发个友善的弹幕见证当下" autocomplete="off">
-          <span class="dm-etiquette">弹幕礼仪 &gt;</span>
+          <a class="dm-etiquette" href="/html/community.html">弹幕礼仪 &gt;</a>
           <button type="submit">发送</button>
           {% else %}
           <div class="dm-guest-hint">请先 <button type="button" class="link-btn" data-open-login="password">登录</button> 或 <button type="button" class="link-btn" data-open-login="register">注册</button></div>
           <input name="text" type="hidden" value="">
-          <span class="dm-etiquette">弹幕礼仪 &gt;</span>
+          <a class="dm-etiquette" href="/html/community.html">弹幕礼仪 &gt;</a>
           <button type="button" class="dm-send-disabled" data-open-login="password">发送</button>
           {% endif %}
         </form>

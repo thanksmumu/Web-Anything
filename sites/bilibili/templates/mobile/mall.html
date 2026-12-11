@@ -29,7 +29,7 @@
       </a>
       <div class="m-card-body">
         <a class="m-card-title" href="/m/video/{{ v.bvid }}">{{ v.title }}</a>
-        <div class="m-card-meta"><span class="m-tag-orange">精选</span><span class="m-card-up-name">{{ v.owner_name }}</span></div>
+        <div class="m-card-meta"><span class="m-tag-orange">精选</span><a class="m-card-up-name" href="/m/search?q={{ v.owner_name | urlencode }}">{{ v.owner_name }}</a></div>
       </div>
     </article>
     {% endfor %}

@@ -23,7 +23,7 @@
         {% else %}
         <span class="m-up-badge">UP</span>
         {% endif %}
-        <span class="m-card-up-name">{{ v.owner_name }}</span>
+        <a class="m-card-up-name" href="/m/search?q={{ v.owner_name | urlencode }}">{{ v.owner_name }}</a>
         <button type="button" class="m-card-more"
                 data-open-card-sheet="{{ v.bvid }}"
                 data-card-title="{{ v.title }}"

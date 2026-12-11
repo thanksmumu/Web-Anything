@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}下载中心 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><div class="s2-hero"><p>bilibili · 全平台体验</p><h1>喜欢的内容，随时随地看</h1><p>同一账号的收藏、历史、动态与播放进度，在桌面与手机之间接续。</p></div>
+<nav class="s2-tabs">{% for name in platforms %}<a class="{{ 'active' if platform==name }}" href="/app?platform={{ name }}">{{ name }}</a>{% endfor %}</nav>
+<section class="s2-panel"><h2>{{ platform }} · {{ selected[0] }}</h2><p>{{ selected[2] }}</p><p class="s2-muted">选择下方入口体验对应界面。当前提供本地客户端界面预览。</p><p class="s2-muted">在下方选择 {{ selected[0] }} 入口继续。</p></section>
+<div class="s2-grid three"><a class="s2-tile" href="/desktop"><h3>桌面工作台</h3><p>多窗口浏览、缓存管理、键盘播放控制</p></a><a class="s2-tile" href="/m"><h3>移动随身看</h3><p>推荐流、个人空间与消息互动</p></a><a class="s2-tile" href="/triple"><h3>三端同步体验</h3><p>查看跨端收藏、历史与实时状态</p></a></div></main>{% endblock %}

@@ -55,9 +55,9 @@
         <span class="d-cache-pill">{{ v.quality }} · {{ v.size_mb }}MB</span>
         <button type="button" data-d-cache="{{ v.bvid }}" style="margin-left:auto;border:0;background:transparent;color:var(--d-pink);cursor:pointer;font-size:11px">移除</button>
         {% elif mine_tab == 'history' %}
-        <span class="d-up-tag">UP</span><span>{{ v.owner_name }}</span><span>· 看到 {{ v.last_sec | fmt_duration }}</span>
+        <span class="d-up-tag">UP</span><a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a><span>· 看到 {{ v.last_sec | fmt_duration }}</span>
         {% else %}
-        <span class="d-up-tag">UP</span><span>{{ v.owner_name }}</span><span>· {{ v.pubdate | fmt_date }}</span>
+        <span class="d-up-tag">UP</span><a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a><span>· {{ v.pubdate | fmt_date }}</span>
         {% endif %}
       </div>
     </article>

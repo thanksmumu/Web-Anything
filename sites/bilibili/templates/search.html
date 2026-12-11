@@ -15,7 +15,7 @@
 
   <nav class="search-tabs" aria-label="搜索分类">
     <a class="s-tab {% if active_tab == 'all' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=all&order={{ active_order }}&channel={{ active_channel }}">综合</a>
-    <a class="s-tab {% if active_tab == 'video' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=video&order={{ active_order }}&channel={{ active_channel }}">视频 <span class="s-cnt">{{ videos | length }}</span></a>
+    <a class="s-tab {% if active_tab == 'video' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=video&order={{ active_order }}&channel={{ active_channel }}">视频 <span class="s-cnt">{{ total }}</span></a>
     <a class="s-tab {% if active_tab == 'bangumi' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=bangumi&channel=动画">番剧 <span class="s-cnt">2</span></a>
     <a class="s-tab {% if active_tab == 'movie' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=movie&channel=影视">影视 <span class="s-cnt">3</span></a>
     <a class="s-tab {% if active_tab == 'live' %}active{% endif %}" href="/search?q={{ query | urlencode }}&tab=live">直播 <span class="s-cnt">6</span></a>
@@ -113,5 +113,6 @@
     {% endfor %}
   </div>
   {% endif %}
+{% include "_pagination.html" %}
 </main>
 {% endblock %}

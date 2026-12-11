@@ -1,45 +1,5 @@
-{% extends "base.html" %}
-{% set compact_header = True %}
+{% extends "base.html" %}{% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
-{% block title %}专题列表 - 活动中心 - 哔哩哔哩{% endblock %}
-
-{% block body %}
-<main class="bili-container bact-page">
-  <div class="bact-head">
-    <h1>📋 专题列表</h1>
-  </div>
-  <nav class="bact-cats">
-    {% for cat in ['全部','动画','音乐','游戏','娱乐','番剧','影视','科技','鬼畜','舞蹈','时尚','生活','国创'] %}
-    <a class="{% if active_cat == cat or (not active_cat and cat == '全部') %}active{% endif %}" href="/activity?cat={{ '' if cat == '全部' else (cat | urlencode) }}">{{ cat }}</a>
-    {% endfor %}
-  </nav>
-
-  <div class="bact-list">
-    {% for ev in events %}
-    <a class="bact-row" href="{{ ev.href }}">
-      <img src="{{ ev.cover }}" alt="{{ ev.title }}" class="bact-thumb">
-      <div class="bact-info">
-        <h2>{{ ev.title }}</h2>
-        <p>{{ ev.desc }}</p>
-        <div class="bact-meta"><span>{{ ev.cat }}</span> · <span>{{ ev.date }}</span></div>
-      </div>
-    </a>
-    {% endfor %}
-  </div>
-</main>
-
-<style>
-.bact-page { max-width: 1020px; padding-top: 22px; padding-bottom: 52px; }
-.bact-head h1 { margin: 0 0 14px; font-size: 18px; color: #18191c; }
-.bact-cats { display: flex; flex-wrap: wrap; gap: 22px; padding-bottom: 14px; border-bottom: 1px solid #e3e5e7; font-size: 13.5px; }
-.bact-cats a { color: #61666d; text-decoration: none; }
-.bact-cats a.active, .bact-cats a:hover { color: #00aeec; font-weight: 600; }
-.bact-list { display: flex; flex-direction: column; }
-.bact-row { display: flex; gap: 22px; padding: 20px 0; border-bottom: 1px solid #f1f2f3; text-decoration: none; color: inherit; align-items: center; }
-.bact-row:hover h2 { color: #00aeec; }
-.bact-thumb { width: 148px; height: 148px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-.bact-info h2 { margin: 0 0 10px; font-size: 17px; font-weight: 600; color: #18191c; }
-.bact-info p { margin: 0 0 14px; font-size: 13.5px; color: #61666d; line-height: 1.6; }
-.bact-meta { font-size: 12.5px; color: #9499a0; }
-</style>
-{% endblock %}
+{% block title %}活动中心 - 哔哩哔哩{% endblock %}{% block body %}<main class="s2-shell"><div class="s2-hero"><h1>活动中心</h1><p>参与创作、观影与交流，发现社区活动。</p></div><nav class="s2-tabs"><a href="/activity">全部活动</a><a href="/creator/upload">参与投稿</a></nav>
+<form method="get" class="s2-tabs"><input name="catalog_q" value="{{ request.args.get('catalog_q','') }}" placeholder="搜索本栏目作品" aria-label="搜索本栏目作品"><button>筛选</button></form>
+{% if catalog_total %}<p class="s2-muted">共 {{ catalog_total }} 部作品 · 按目录顺序浏览，或输入作品名筛选。</p>{% else %}<p>没有找到匹配作品，请调整关键词。</p>{% endif %}</main>{% endblock %}

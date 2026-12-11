@@ -32,7 +32,7 @@
         {% else %}
         <span class="d-up-tag">UP</span>
         {% endif %}
-        <span>{{ v.owner_name }}</span>
+        <a href="/space/{{ v.owner_mid }}">{{ v.owner_name }}</a>
         <span>· {{ v.pubdate | fmt_date }}</span>
       </div>
     </article>

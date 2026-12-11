@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}关于我们 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><div class="s2-hero"><h1>{{ '社区公约' if guidelines else '关于哔哩哔哩' }}</h1><p>哔哩哔哩 (゜-゜)つロ 干杯~</p></div><nav class="s2-tabs"><a href="/html/aboutUs.html">了解社区</a><a href="/html/community.html">社区公约</a><a href="/customer-service">帮助与反馈</a></nav>
+{% if guidelines %}<h2>共同维护友善的讨论空间</h2><ol><li>尊重不同观点，理性讨论作品与事实，避免人身攻击。</li><li>尊重原创，注明资料来源，不冒用他人的创作身份。</li><li>保护隐私，不发布他人的联系方式或个人敏感信息。</li><li>发现违规内容时使用举报与众裁渠道，避免扩散伤害。</li></ol><p><a class="s2-btn" href="/judgement">参与社区众裁</a></p>{% else %}<section class="s2-panel"><h2>多元的内容与创作者社区</h2><p>哔哩哔哩汇集动画、游戏、音乐、知识、科技等内容。用户通过视频、弹幕、评论与动态分享兴趣。</p><p>创作者用作品表达观点，观众用交流与支持共同参与内容创作。</p><h2>连接创作与善意</h2><p>在这里发现热爱、学习新知，也通过公益项目关注更多人的成长。</p><nav class="s2-tabs"><a href="/creator">创作中心</a><a href="/love">公益项目</a><a href="/blackroom">社区治理</a></nav></section>{% endif %}</main>{% endblock %}

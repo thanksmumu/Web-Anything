@@ -25,11 +25,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 import re
 import sys
 from typing import Any
+from urllib.parse import urlsplit
 
+
+# Keep the capture auditor and planner aligned without importing Pillow at plan time.
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from capture_scope import is_non_c_end_family
+
+ANTI_LAZINESS_EXIT_GATES = (
+    "no_mega_stub", "no_dead_or_collapsed_entry",
+    "mutation_reload_persistence", "no_hardcoded_catalog",
+)
 
 VALID_DEPTH_TIERS = ("boundary_shell", "interactive_read", "stateful_closed_loop")
 VALID_BOUNDARY_ARCHETYPES = {"qr_only_boundary", "auth_wall", "external_boundary"}
@@ -135,8 +147,10 @@ def _families_from_prescan(graph_dir: Path) -> tuple[str, list[dict[str, Any]]]:
     grouped: dict[str, dict[str, Any]] = {}
     for tpl in graph.get("templates") or []:
         route = str(tpl.get("activity") or tpl.get("canonical_family_name") or "/")
-        path_only = route.split("?", 1)[0].strip("/")
+        path_only = urlsplit(route).path.strip("/")
         seg = path_only.split("/", 1)[0] if path_only else "home"
+        if is_non_c_end_family("", route) and urlsplit(route).hostname:
+            seg = urlsplit(route).hostname.split(".", 1)[0]
         fam_id = _slug(seg, fallback="home")
         archetype = str(tpl.get("page_archetype") or ("auth_wall" if tpl.get("auth_redirect_detected") else "interactive_app"))
         entry = grouped.setdefault(
@@ -152,8 +166,18 @@ def _families_from_prescan(graph_dir: Path) -> tuple[str, list[dict[str, Any]]]:
                 "in_page_states_count": 0,
                 "title_hints": [],
                 "seo_noise_detected": False,
+                "route_units": [],
             },
         )
+        # Preserve source association so an overweight coarse family can be
+        # refined without inventing a distribution of states or risk gates.
+        entry["route_units"].append({
+            "routes": [route],
+            "template_ids": [str(tpl["template_id"])] if tpl.get("template_id") else [],
+            "risk_gates": list(risk_ids_by_route.get(route, [])),
+            "risk_gate_count": risk_by_route.get(route, 0),
+            "in_page_states_count": len(tpl.get("in_page_states") or []),
+        })
         if route not in entry["routes"]:
             entry["routes"].append(route)
             entry["risk_gate_count"] += risk_by_route.get(route, 0)
@@ -187,6 +211,86 @@ def _families_from_prescan(graph_dir: Path) -> tuple[str, list[dict[str, Any]]]:
     return site_id, families
 
 
+def _family_weight(family: dict[str, Any]) -> int:
+    tier_weight = {"stateful_closed_loop": 3, "interactive_read": 2, "boundary_shell": 1}
+    return (tier_weight[infer_required_depth_tier(family)] * 3
+            + max(1, len(set(family.get("routes") or [])))
+            + max(len(family.get("in_page_states") or []), int(family.get("in_page_states_count") or 0))
+            + 2 * max(len(set(family.get("risk_gates") or [])), int(family.get("risk_gate_count") or 0)))
+
+
+def _refine_overweight_family(family: dict[str, Any], limit: int | None) -> list[dict[str, Any]]:
+    """Split only when capture supplies route-associated evidence; preserve lineage.
+
+    Query variants and units sharing a template or risk gate remain inseparable.
+    An indivisible unit exceeding the budget is explicitly reported by the plan.
+    """
+    units = family.get("route_units") or []
+    if not limit or _family_weight(family) <= limit or len(units) < 2:
+        return [family]
+
+    def combine(group):
+        merged = {k: v for k, v in family.items() if k not in {"route_units", "in_page_states"}}
+        for key in ("routes", "template_ids", "risk_gates"):
+            merged[key] = list(dict.fromkeys(v for unit in group for v in unit.get(key, [])))
+        merged["in_page_states_count"] = sum(int(u.get("in_page_states_count") or 0) for u in group)
+        # Risk counts are per route; repeated templates for a route do not add gates.
+        per_route = {}
+        for unit in group:
+            for route in unit.get("routes", []):
+                per_route[route] = max(per_route.get(route, 0), int(unit.get("risk_gate_count") or 0))
+        merged["risk_gate_count"] = max(len(merged["risk_gates"]), sum(per_route.values()))
+        merged["depth_tier"] = infer_required_depth_tier(family)
+        return merged
+
+    # Fail closed if a caller supplied partial route evidence.
+    complete = combine(units)
+    if (set(complete["routes"]) != set(family.get("routes") or [])
+            or set(complete["template_ids"]) != set(family.get("template_ids") or [])
+            or set(complete["risk_gates"]) != set(family.get("risk_gates") or [])
+            or complete["in_page_states_count"] != int(family.get("in_page_states_count") or 0)
+            or complete["risk_gate_count"] != int(family.get("risk_gate_count") or 0)):
+        return [family]
+    groups = []
+    for unit in units:
+        keys = ({("path", urlsplit(r).path) for r in unit.get("routes", [])}
+                | {("template", t) for t in unit.get("template_ids", [])}
+                | {("risk", g) for g in unit.get("risk_gates", [])})
+        merged_units = [unit]
+        remaining = []
+        for old_keys, old_units in groups:
+            if keys & old_keys:
+                keys |= old_keys
+                merged_units.extend(old_units)
+            else:
+                remaining.append((old_keys, old_units))
+        # A newly merged component may bridge earlier components.
+        while any(keys & k for k, _ in remaining):
+            rest = []
+            for old_keys, old_units in remaining:
+                if keys & old_keys:
+                    keys |= old_keys
+                    merged_units.extend(old_units)
+                else:
+                    rest.append((old_keys, old_units))
+            remaining = rest
+        groups = remaining + [(keys, merged_units)]
+    components = [u for _, u in groups]
+    components.sort(key=lambda u: (-_family_weight(combine(u)), tuple(combine(u)["routes"])))
+    bins = []
+    for component in components:
+        eligible = [i for i, bucket in enumerate(bins) if _family_weight(combine(bucket + component)) <= limit]
+        if eligible:
+            idx = min(eligible, key=lambda i: _family_weight(combine(bins[i])))
+            bins[idx].extend(component)
+        else:
+            bins.append(list(component))
+    if len(bins) == 1:
+        return [family]
+    return [{**combine(bucket), "id": f"{family['id']}__part_{i + 1}",
+             "parent_family_id": family["id"]} for i, bucket in enumerate(bins)]
+
+
 def plan_waves_from_families(
     site_id: str,
     families: list[dict[str, Any]],
@@ -194,8 +298,15 @@ def plan_waves_from_families(
     max_shards: int = 3,
     readonly_verifier_batches: int = 2,
     exploration_gate: dict[str, Any] | None = None,
+    exclude_non_c_end: bool = True,
+    max_families_per_shard: int | None = None,
+    max_weight_per_shard: int | None = None,
 ) -> dict[str, Any]:
     """Generate a deterministic Fork-Join Wave Plan with 4-way disjoint subgraph ownership."""
+    for name, limit in (("max_families_per_shard", max_families_per_shard),
+                        ("max_weight_per_shard", max_weight_per_shard)):
+        if limit is not None and (isinstance(limit, bool) or not isinstance(limit, int) or limit < 1):
+            raise ValueError(f"{name} must be a positive integer")
     max_shards = max(1, min(6, int(max_shards)))
     readonly_verifier_batches = max(1, min(4, int(readonly_verifier_batches)))
     tier_weight = {"stateful_closed_loop": 3, "interactive_read": 2, "boundary_shell": 1}
@@ -203,6 +314,9 @@ def plan_waves_from_families(
     wave1_families: list[dict[str, Any]] = []
     shardable_families: list[dict[str, Any]] = []
 
+    excluded_families: list[dict[str, Any]] = []
+    families = [part for family in families
+                for part in _refine_overweight_family(family, max_weight_per_shard)]
     for fam in families:
         fid = str(fam.get("id") or fam.get("name") or "family")
         routes = list(dict.fromkeys(str(r) for r in (fam.get("routes") or []) if str(r)))
@@ -229,6 +343,15 @@ def plan_waves_from_families(
             "complexity_weight": complexity_weight,
             "seo_noise_detected": bool(fam.get("seo_noise_detected")),
         }
+        if exclude_non_c_end and (
+            enriched["source_archetype"] == "b2b_out_of_scope"
+            or is_non_c_end_family("/" + fid.strip("/"))
+            or (routes and all(is_non_c_end_family(urlsplit(r).path, r) for r in routes))
+        ):
+            excluded_families.append(enriched)
+            continue
+        if fam.get("parent_family_id"):
+            enriched["parent_family_id"] = fam["parent_family_id"]
         is_base = (
             "/" in routes
             or bool(BASE_FAMILY_RE.search(fid))
@@ -245,17 +368,41 @@ def plan_waves_from_families(
         key=lambda f: (-int(f["complexity_weight"]), -tier_weight.get(f["target_depth_tier"], 1), f["id"])
     )
 
-    num_shards = min(max_shards, len(shardable_families)) if shardable_families else 0
-    buckets: list[list[dict[str, Any]]] = [[] for _ in range(num_shards)]
-    bucket_loads = [0 for _ in range(num_shards)]
-    for fam in shardable_families:
-        target_idx = min(range(num_shards), key=lambda i: (bucket_loads[i], i))
-        buckets[target_idx].append(fam)
-        bucket_loads[target_idx] += int(fam["complexity_weight"])
+    dynamic = max_families_per_shard is not None or max_weight_per_shard is not None
+    if dynamic:
+        num_shards = max(
+            math.ceil(len(shardable_families) / max_families_per_shard) if max_families_per_shard else 0,
+            math.ceil(sum(f["complexity_weight"] for f in shardable_families) / max_weight_per_shard)
+            if max_weight_per_shard else 0,
+        )
+        num_shards = min(num_shards, len(shardable_families))
+    else:
+        num_shards = min(max_shards, len(shardable_families))
+    # Retry from scratch with one more bucket if cardinality/weight constraints
+    # make the lower bound infeasible; otherwise the final shard can be a tiny tail.
+    while True:
+        buckets: list[list[dict[str, Any]]] = [[] for _ in range(num_shards)]
+        bucket_loads = [0 for _ in range(num_shards)]
+        for fam in shardable_families:
+            weight = int(fam["complexity_weight"])
+            eligible = [i for i in range(num_shards) if not dynamic or (
+                (max_families_per_shard is None or len(buckets[i]) < max_families_per_shard)
+                and (max_weight_per_shard is None or bucket_loads[i] + weight <= max_weight_per_shard
+                     or not buckets[i])
+            )]
+            if not eligible:
+                break
+            target_idx = min(eligible, key=lambda i: (bucket_loads[i], len(buckets[i]), i))
+            buckets[target_idx].append(fam)
+            bucket_loads[target_idx] += weight
+        else:
+            break
+        num_shards += 1
+    buckets = [bucket for bucket in buckets if bucket]
 
     wave2_shards: list[dict[str, Any]] = []
     for idx, fams in enumerate(buckets):
-        letter = chr(ord("a") + idx)
+        letter = chr(ord("a") + idx) if idx < 26 else f"s{idx + 1:03d}"
         shard_id = f"wave2_{letter}"
         seed_prefix = f"{10 + idx * 10:02d}"
         owned_files: list[str] = [
@@ -284,6 +431,8 @@ def plan_waves_from_families(
         wave2_shards.append(
             {
                 "shard_id": shard_id,
+                "anti_laziness_exit_gates": list(ANTI_LAZINESS_EXIT_GATES),
+                "weight_limit_exceeded": bool(max_weight_per_shard and shard_weight > max_weight_per_shard),
                 "families": fams,
                 "owned_families": owned_families,
                 "owned_routes": owned_routes,
@@ -343,6 +492,25 @@ def plan_waves_from_families(
         "schema_version": 2,
         "site_id": site_id,
         "architecture": "fork_join_wave_v2_disjoint_subgraph",
+        "excluded_non_c_end_families": excluded_families,
+        "wave1_5_ingest": {
+            "execution": "serial_deterministic_zero_llm",
+            "llm_calls": 0,
+            "contract": "two_phase_hydration",
+            "phase1": {
+                "after": "wave1_base", "before": "wave2_parallel",
+                "purpose": "thin sample for Phase 1 craft verification",
+                "command": "python tools/coupled-pipeline/capture_ingestor.py compile-catalog --capture-dir <capture_dir> --site-dir <site_dir> --max-per-vertical 3",
+                "max_per_vertical": 3,
+            },
+            "phase2": {
+                "after": "wave4_verifier", "requires": "wave4_verifier_passed",
+                "purpose": "full unbounded hydration of all captured candidates; import catalog into SQLite",
+                "command": "python tools/coupled-pipeline/capture_ingestor.py compile-catalog --capture-dir <capture_dir> --site-dir <site_dir> --max-per-vertical 0",
+                "max_per_vertical": 0,
+                "exit_gates": ["no_hardcoded_catalog", "mutation_reload_persistence", "preflight_reset.py"],
+            },
+        },
         "wave1_base": {
             "execution": "serial",
             "families": wave1_families,
@@ -357,6 +525,15 @@ def plan_waves_from_families(
         "wave2_parallel": {
             "execution": "parallel_disjoint" if len(wave2_shards) > 1 else "serial",
             "shard_count": len(wave2_shards),
+            "packing_mode": "complexity_bounded" if dynamic else "legacy_lpt",
+            "max_families_per_shard": max_families_per_shard,
+            "max_weight_per_shard": max_weight_per_shard,
+            "capacity_check": {
+                "passed": not any(s["weight_limit_exceeded"] for s in wave2_shards),
+                "on_failure": "refine indivisible source families before dispatch; do not treat the plan as within budget",
+            },
+            "oversized_families": [f["id"] for f in shardable_families
+                                   if max_weight_per_shard and f["complexity_weight"] > max_weight_per_shard],
             "shards": wave2_shards,
         },
         "wave3_integrate": {
@@ -381,6 +558,9 @@ def plan_waves_from_prescan(
     *,
     max_shards: int = 3,
     readonly_verifier_batches: int = 2,
+    exclude_non_c_end: bool = True,
+    max_families_per_shard: int | None = None,
+    max_weight_per_shard: int | None = None,
 ) -> dict[str, Any]:
     site_id, families = _families_from_prescan(graph_dir)
     gate = _load_exploration_gate(graph_dir)
@@ -390,6 +570,9 @@ def plan_waves_from_prescan(
         max_shards=max_shards,
         readonly_verifier_batches=readonly_verifier_batches,
         exploration_gate=gate,
+        exclude_non_c_end=exclude_non_c_end,
+        max_families_per_shard=max_families_per_shard,
+        max_weight_per_shard=max_weight_per_shard,
     )
 
 
@@ -647,6 +830,10 @@ def _build_parser() -> argparse.ArgumentParser:
     p_plan.add_argument("--manifest", type=Path, default=None, help="Path to coverage-manifest.json")
     p_plan.add_argument("--out", type=Path, required=True, help="Output wave-plan.json path")
     p_plan.add_argument("--max-shards", type=int, default=3)
+    p_plan.add_argument("--max-families-per-shard", type=int)
+    p_plan.add_argument("--max-weight-per-shard", type=int)
+    p_plan.add_argument("--micro-shards", action="store_true", help="Default bounds: 3 families / weight 90")
+    p_plan.add_argument("--no-exclude-b2b", action="store_true")
     p_plan.add_argument("--readonly-batches", type=int, default=2)
     p_plan.add_argument(
         "--require-complete",
@@ -672,11 +859,20 @@ def _build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = _build_parser().parse_args(argv)
     if args.cmd == "plan":
+        packing = {
+            "exclude_non_c_end": not args.no_exclude_b2b,
+            "max_families_per_shard": args.max_families_per_shard if args.max_families_per_shard is not None else (3 if args.micro_shards else None),
+            "max_weight_per_shard": args.max_weight_per_shard if args.max_weight_per_shard is not None else (90 if args.micro_shards else None),
+        }
+        if any(packing[k] is not None and packing[k] < 1 for k in ("max_families_per_shard", "max_weight_per_shard")):
+            print("error: shard limits must be positive", file=sys.stderr)
+            return 2
         if args.graph_dir is not None and (args.graph_dir / "graph.json").is_file():
             plan = plan_waves_from_prescan(
                 args.graph_dir.resolve(),
                 max_shards=args.max_shards,
                 readonly_verifier_batches=args.readonly_batches,
+                **packing,
             )
         elif args.manifest is not None and args.manifest.is_file():
             data = json.loads(args.manifest.read_text(encoding="utf-8"))
@@ -685,6 +881,7 @@ def main(argv: list[str] | None = None) -> int:
                 list(data.get("families") or []),
                 max_shards=args.max_shards,
                 readonly_verifier_batches=args.readonly_batches,
+                **packing,
             )
         else:
             print("error: provide --graph-dir (with graph.json) or --manifest", file=sys.stderr)
@@ -692,13 +889,14 @@ def main(argv: list[str] | None = None) -> int:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(plan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         gate = plan.get("exploration_gate")
+        capacity_ok = plan["wave2_parallel"]["capacity_check"]["passed"]
         gate_ok = True
         if args.require_complete and isinstance(gate, dict) and not gate.get("is_exploration_complete"):
             gate_ok = False
         print(
             json.dumps(
                 {
-                    "status": "ok" if (plan["disjoint_check"]["passed"] and gate_ok) else "gated",
+                    "status": "ok" if (plan["disjoint_check"]["passed"] and capacity_ok and gate_ok) else "gated",
                     "out": str(args.out),
                     "shards": plan["wave2_parallel"]["shard_count"],
                     "disjoint": plan["disjoint_check"]["passed"],
@@ -708,7 +906,7 @@ def main(argv: list[str] | None = None) -> int:
                 ensure_ascii=False,
             )
         )
-        if not plan["disjoint_check"]["passed"]:
+        if not plan["disjoint_check"]["passed"] or not capacity_ok:
             return 2
         if not gate_ok:
             return 3

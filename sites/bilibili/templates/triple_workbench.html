@@ -154,6 +154,11 @@
       </div>
     </header>
 
+    <nav class="wb-ticker" aria-label="跨端快捷导航">
+      <a class="wb-ev web" target="frame-web" href="/favorites">网页收藏</a><a class="wb-ev web" target="frame-web" href="/history">网页历史</a>
+      <a class="wb-ev desktop" target="frame-desktop" href="/desktop/search">桌面搜索</a><a class="wb-ev desktop" target="frame-desktop" href="/desktop/mine">桌面个人中心</a>
+      <a class="wb-ev mobile" target="frame-mobile" href="/m/search">手机搜索</a><a class="wb-ev mobile" target="frame-mobile" href="/m/mine">手机个人中心</a>
+    </nav>
     <div class="wb-ticker" id="wb-ticker">
       <span style="font-weight:600;color:var(--text)">跨端零刷新协同总线：</span>
       <span id="wb-events-list">三端同开同一视频后，在任意一端发彩色弹幕、点一键三连、离线缓存或发评论，其余两端零刷新即时同飞与联动！</span>
@@ -172,7 +177,7 @@
         </div>
         <div class="pane-body">
           <div class="scale-frame-wrap" data-target-width="1440">
-            <iframe id="frame-web" src="/"></iframe>
+            <iframe name="frame-web" id="frame-web" src="/"></iframe>
           </div>
         </div>
       </section>
@@ -189,7 +194,7 @@
         </div>
         <div class="pane-body">
           <div class="scale-frame-wrap" data-target-width="1180">
-            <iframe id="frame-desktop" src="/desktop"></iframe>
+            <iframe name="frame-desktop" id="frame-desktop" src="/desktop"></iframe>
           </div>
         </div>
       </section>
@@ -202,7 +207,7 @@
           <a class="pane-open" href="/m" target="_blank">单独打开 ↗</a>
         </div>
         <div class="pane-body">
-          <iframe id="frame-mobile" src="/m"></iframe>
+          <iframe name="frame-mobile" id="frame-mobile" src="/m"></iframe>
         </div>
       </section>
     </main>

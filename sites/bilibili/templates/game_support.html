@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}游戏帮助 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><h1>游戏中心 · 帮助</h1><nav class="s2-tabs"><a href="/game">游戏首页</a><a href="/game/jiazhang">家长监护</a></nav><section class="s2-panel"><h2>常见问题</h2><details><summary>如何找到游戏？</summary><p>通过发现页浏览游戏介绍，或在排行榜中寻找热门内容。</p><a href="/game/discover">浏览游戏</a></details><details><summary>如何查看账号资料？</summary><p>在个人中心管理本地资料和社区信息。</p><a href="/account/setting">资料设置</a></details><details><summary>在哪里查看充值记录？</summary><p>钱包提供本地体验的余额和流水。</p><a href="/pay">查看钱包</a></details></section></main>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}
+{% block title %}账号安全 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell"><h1>账号安全中心</h1><nav class="s2-tabs"><a href="/account/home">个人中心</a><a href="/account/setting">资料设置</a><a href="/account/realname">实名认证说明</a></nav><section class="s2-panel"><h2>当前登录状态</h2><p>用户：{{ current_user.uname if current_user else '未登录' }}</p><p>已建立会话：{{ session_count }}</p><p>这里管理本地演示账号的会话；退出登录后，个人操作需要重新登录。</p><button data-s2-action="/api/auth/logout">退出当前账号</button></section><h2>账号保护建议</h2><ul><li>不要向陌生人透露登录信息。</li><li>在共享设备上使用后及时退出。</li><li>谨慎识别冒充客服的联系。</li></ul></main>{% endblock %}

@@ -147,8 +147,8 @@ def desktop_home():
             rotated = all_videos[shift:] + all_videos[:shift]
         else:
             rotated = []
-        videos = _attach_card_meta(conn, rotated, uid)
-        next_offset = (offset + 4) % max(1, n)
+        videos = _attach_card_meta(conn, rotated[:30], uid)
+        next_offset = (offset + 30) % max(1, n)
         ctx = _desktop_ctx(conn, user, rail="home", top_tab="recommends")
         return render_template(
             "desktop/home.html",
@@ -177,7 +177,7 @@ def desktop_popular():
             "rank": "(views + likes * 20 + danmaku_count * 40) DESC",
         }[sub]
         videos = [dict(r) for r in conn.execute(f"SELECT * FROM videos ORDER BY {order}").fetchall()]
-        videos = _attach_card_meta(conn, videos, uid)
+        videos = _attach_card_meta(conn, videos[(max(1, request.args.get("page",1,type=int) or 1)-1)*30:max(1, request.args.get("page",1,type=int) or 1)*30], uid)
         ctx = _desktop_ctx(conn, user, rail="home", top_tab="popular")
         return render_template(
             "desktop/home.html",
@@ -212,7 +212,7 @@ def desktop_channel(tab_id: str):
             extra = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY likes DESC LIMIT 12").fetchall()]
             seen = {v["bvid"] for v in videos}
             videos.extend([v for v in extra if v["bvid"] not in seen])
-        videos = _attach_card_meta(conn, videos, uid)
+        videos = _attach_card_meta(conn, videos[(max(1, request.args.get("page",1,type=int) or 1)-1)*30:max(1, request.args.get("page",1,type=int) or 1)*30], uid)
         ctx = _desktop_ctx(conn, user, rail="home", top_tab=tab_id)
         return render_template(
             "desktop/home.html",
@@ -534,7 +534,7 @@ def desktop_search():
             ]
         else:
             videos = [dict(r) for r in conn.execute(f"SELECT * FROM videos ORDER BY {order}").fetchall()]
-        videos = _attach_card_meta(conn, videos, uid)
+        videos = _attach_card_meta(conn, videos[(max(1, request.args.get("page",1,type=int) or 1)-1)*30:max(1, request.args.get("page",1,type=int) or 1)*30], uid)
         search_hist = []
         if uid is not None:
             search_hist = [

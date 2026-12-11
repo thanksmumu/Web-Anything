@@ -10,7 +10,7 @@
     <div class="bmatch-brand">
       <a href="/match" class="bmatch-logo">bilibili <span class="bmatch-badge">赛事</span></a>
       <a href="/" class="bmatch-link">主站</a>
-      <a href="/match" class="bmatch-link {% if not active_match %}on{% endif %}">赛事中心</a>
+      <a href="/match/competition" class="bmatch-link {% if not active_match %}on{% endif %}">全部赛程</a>
       <a href="/match?game=LOL" class="bmatch-link">英雄联盟</a>
       <a href="/match?game=KPL" class="bmatch-link">王者荣耀</a>
       <a href="/match?game=CSGO" class="bmatch-link">CSGO</a>
@@ -44,7 +44,7 @@
 
 <main class="bili-container bmatch-main">
   <div class="bmatch-stats-card">
-    <h2>对局核心数据对比</h2>
+    <h2>对局核心数据对比</h2><p><a href="/video/{{ active_match.bvid }}">查看比赛回放</a></p>
     {% for metric, va, vb in active_match.stats %}
     <div class="bmatch-stat-row">
       <span class="bmatch-stat-val">{{ va }}</span>
@@ -85,7 +85,7 @@
     </div>
     <div class="bmatch-shortcuts">
       <a href="/match/competition">全部赛程</a>
-      <a href="/match/detail/{{ matches[0].id }}">赛事预测</a>
+      <a href="/match/detail/{{ matches[0].id }}">查看赛事</a>
       <a href="/match/detail/{{ matches[1].id }}">选手评分</a>
       <a href="/mall">赛事购票</a>
     </div>
@@ -108,7 +108,7 @@
       </div>
       <div class="bmatch-cal-btns">
         <a href="/video/{{ m.bvid }}">回放</a>
-        <a href="/match/detail/{{ m.id }}">数据</a>
+        <a href="/match/detail/{{ m.id }}">查看赛事</a>
       </div>
     </div>
     {% endfor %}

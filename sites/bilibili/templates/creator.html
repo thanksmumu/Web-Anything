@@ -1,101 +1,9 @@
-{% extends "base.html" %}
-{% import "_icons.html" as ic %}
-{% set compact_header = True %}
-{% block header_class %}compact{% endblock %}
-{% block body_class %}creator-page-body{% endblock %}
-{% block title %}创作中心-哔哩哔哩{% endblock %}
-
-{% block body %}
-<main class="creator-studio">
-  <!-- Full 8-section Creator Studio Sidebar matching real member.bilibili.com -->
-  <aside class="creator-sidebar">
-    <a class="creator-big-upload" href="#publish-panel">{{ ic.upload() }}<span>投稿</span></a>
-    <nav class="creator-nav">
-      <a class="active" href="/creator">首页</a>
-      <a href="#my-videos-panel">内容管理 ({{ my_videos | length }})</a>
-      <a href="#data-panel">数据中心</a>
-      <a href="/space/{{ current_user.uid }}?tab=following">粉丝管理</a>
-      <a href="#comment-panel">互动管理</a>
-      <a href="/account/coin">收益管理</a>
-      <a href="#publish-panel">创作成长 · 任务中心</a>
-      <a href="/vip">创作权益</a>
-      <a href="/message">消息中心</a>
-    </nav>
-  </aside>
-
-  <section class="creator-canvas">
-    <!-- Top Row: Promo Banner + Hot Creator Activities matching real member.bilibili.com -->
-    <div class="cr-top-grid">
-      <div class="cr-banner-card" style="background-image: linear-gradient(95deg, rgba(16,42,88,0.88), rgba(0,174,236,0.58)), url('/static/portals/cheese_hero.jpg');">
-        <span class="cr-banner-tag">创作激励计划 · 冬季征稿</span>
-        <h2>2026 年度创作盛典：表达观点，赢百万流量与创作奖金</h2>
-        <p>覆盖知识、科技、动画、游戏、Vlog 全品类 · 优质稿件最高享 5 倍流量助推</p>
-        <a class="cr-banner-cta" href="#publish-panel">立即参与投稿 ›</a>
-      </div>
-      <div class="creator-panel cr-hot-card">
-        <div class="creator-panel-head">
-          <h2>热门活动</h2>
-          <a href="#publish-panel" style="font-size:12px;color:#9499a0;text-decoration:none">更多 ›</a>
-        </div>
-        <ul class="cr-act-list">
-          <li><a href="#publish-panel"><span>2026 音乐年度盘点征稿</span><em class="hot">HOT</em></a></li>
-          <li><a href="#publish-panel"><span>bilibili 未来科技大会</span><em class="hot">HOT</em></a></li>
-          <li><a href="#publish-panel"><span>冬季硬核评测激励活动</span><em class="new">NEW</em></a></li>
-          <li><a href="#publish-panel"><span>国创动画二创激励计划</span><em class="new">NEW</em></a></li>
-          <li><a href="#publish-panel"><span>极客开箱与效率工具分享</span><em class="new">NEW</em></a></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Middle Row: Video/Article Data KPIs + Fan Overview matching real member.bilibili.com -->
-    <div class="cr-mid-grid" id="data-panel">
-      <div class="creator-panel">
-        <div class="creator-panel-head">
-          <div class="cr-data-tabs">
-            <button type="button" class="cr-dtab active">视频数据</button>
-            <button type="button" class="cr-dtab">专栏数据</button>
-            <span style="font-size:12px;color:#9499a0;margin-left:8px">统计截至：今日 15:00</span>
-          </div>
-          <span class="creator-account-pill">{{ current_user.uname }} · LV{{ current_user.level }}</span>
-        </div>
-        <div class="creator-kpi-grid">
-          <div class="kpi-box"><div class="kpi-lbl">播放量</div><div class="kpi-val">{{ creator_metrics.views | fmt_count }}</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">点赞</div><div class="kpi-val">{{ creator_metrics.likes | fmt_count }}</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">投币</div><div class="kpi-val">{{ creator_metrics.coins | fmt_count }}</div></div>
-          <div class="kpi-box"><div class="kpi-lbl">净增粉丝</div><div class="kpi-val">+{{ (creator_metrics.followers // 12) + 6 }}</div></div>
-        </div>
-      </div>
-
-      <div class="creator-panel cr-fan-card">
-        <div class="creator-panel-head">
-          <h2>粉丝概览</h2>
-          <a href="/space/{{ current_user.uid }}" style="font-size:12px;color:#9499a0;text-decoration:none">详情 ›</a>
-        </div>
-        <div class="cr-fan-stat"><span>粉丝总数</span><strong>{{ creator_metrics.followers }}</strong></div>
-        <div class="cr-fan-stat"><span>今日粉丝数变化</span><strong style="color:#00aeec">+3</strong></div>
-        <div class="cr-fan-stat"><span>视频素材库</span><strong>9999+</strong></div>
-      </div>
-    </div>
-
-    <!-- Recent Comments Row -->
-    <div class="creator-panel" id="comment-panel">
-      <div class="creator-panel-head">
-        <h2>评论互动</h2>
-        <a href="/message" style="font-size:12px;color:#9499a0;text-decoration:none">全部评论 ›</a>
-      </div>
-      <div class="cr-cmt-grid">
-        <div class="cr-cmt-item"><strong>星海观察员</strong> <span>2小时前</span><p>这期讲得太透彻了，已一键三连收藏！</p></div>
-        <div class="cr-cmt-item"><strong>代码咖啡馆</strong> <span>昨天</span><p>求更新下一期实战演练，思路非常清晰～</p></div>
-        <div class="cr-cmt-item"><strong>清风漫步</strong> <span>2天前</span><p>干货满满，UP主剪辑节奏越来越稳了！</p></div>
-      </div>
-    </div>
-
-    <!-- Publish Video Form -->
-    <div class="creator-panel" id="publish-panel">
-      <div class="creator-panel-head">
-        <h2>发布视频稿件</h2>
-      </div>
-      <form id="creator-publish-form" class="creator-form">
+{% extends "base.html" %}{% set compact_header = True %}
+{% block header_class %}compact{% endblock %}{% block title %}创作中心 - 哔哩哔哩{% endblock %}
+{% block body %}<main class="s2-shell">
+<div class="s2-hero"><p>创作中心 · {{ current_user.uname }}</p><h1>{{ {'home':'创作概览','upload':'发布视频','upload-manager':'稿件管理','data':'数据中心','comment':'评论互动','income':'收益管理'}.get(active_creator_tab,'创作概览') }}</h1><p>用作品记录热爱，与观众交流每一个灵感。</p></div>
+<nav class="s2-tabs">{% for key,label in [('home','首页'),('upload','投稿'),('upload-manager','投稿管理'),('data','数据中心'),('comment','评论管理'),('income','收益管理')] %}<a class="{{ 'active' if active_creator_tab==key }}" href="/creator{{ '/' + key if key!='home' else '' }}">{{ label }}</a>{% endfor %}</nav>
+{% if active_creator_tab=='upload' %}<section class="s2-panel"><h2>发布视频稿件</h2>      <form id="creator-publish-form" class="creator-form">
         <label class="cf-field">
           <span>稿件标题</span>
           <input name="title" type="text" placeholder="请输入稿件标题" required>
@@ -119,61 +27,10 @@
           <textarea name="description" placeholder="填写更全面的相关信息，让更多的人能找到你的视频吧"></textarea>
         </label>
         <div><button type="submit" class="primary-btn">立即投稿</button></div>
-      </form>
-    </div>
-
-    <!-- My Videos Panel -->
-    <div class="creator-panel" id="my-videos-panel">
-      <div class="creator-panel-head">
-        <h2>我的稿件 ({{ my_videos | length }})</h2>
-      </div>
-      {% if my_videos %}
-      <div class="pop-two-col-grid">
-        {% for v in my_videos %}
-        <article class="pop-card">
-          <a class="pop-thumb" href="/video/{{ v.bvid }}"><img src="{{ v.cover }}" alt="{{ v.title }}"></a>
-          <div class="pop-card-body">
-            <a class="pop-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
-            <div class="pop-card-bottom">
-              <div class="pop-stat-row">
-                <span>{{ v.channel }}</span>
-                <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
-                <span>{{ v.pubdate | fmt_date }}</span>
-              </div>
-            </div>
-          </div>
-        </article>
-        {% endfor %}
-      </div>
-      {% else %}
-      <div style="color:#9499a0;padding:24px 0;text-align:center">你还没有发布过视频稿件，填写上方表单即可立即投稿~</div>
-      {% endif %}
-    </div>
-  </section>
-</main>
-
-<style>
-.cr-top-grid, .cr-mid-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 16px; }
-.cr-banner-card { border-radius: 10px; background-size: cover; background-position: center; color: #fff; padding: 24px 28px; display: flex; flex-direction: column; justify-content: center; gap: 10px; min-height: 185px; }
-.cr-banner-tag { width: fit-content; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 4px; font-size: 12px; }
-.cr-banner-card h2 { margin: 0; font-size: 21px; }
-.cr-banner-card p { margin: 0; font-size: 13px; color: rgba(255,255,255,0.88); }
-.cr-banner-cta { width: fit-content; background: #fff; color: #00aeec; text-decoration: none; padding: 7px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; margin-top: 4px; }
-.cr-act-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-.cr-act-list a { display: flex; justify-content: space-between; align-items: center; text-decoration: none; color: #18191c; font-size: 13px; }
-.cr-act-list a:hover { color: #00aeec; }
-.cr-act-list em { font-style: normal; font-size: 10px; padding: 1px 5px; border-radius: 3px; font-weight: 700; }
-.cr-act-list em.hot { background: #fff0f0; color: #f54a45; }
-.cr-act-list em.new { background: #eaf7fd; color: #00aeec; }
-.cr-data-tabs { display: flex; align-items: center; gap: 16px; }
-.cr-dtab { background: transparent; border: 0; font-size: 15px; font-weight: 500; color: #61666d; cursor: pointer; padding: 0 0 4px; border-bottom: 2px solid transparent; }
-.cr-dtab.active { color: #00aeec; font-weight: 700; border-bottom-color: #00aeec; }
-.cr-fan-stat { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f2f3; font-size: 13.5px; color: #61666d; }
-.cr-fan-stat:last-child { border-bottom: 0; }
-.cr-fan-stat strong { font-size: 18px; color: #18191c; }
-.cr-cmt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.cr-cmt-item { background: #f6f7f8; border-radius: 8px; padding: 12px 14px; font-size: 13px; }
-.cr-cmt-item span { font-size: 11px; color: #9499a0; margin-left: 6px; }
-.cr-cmt-item p { margin: 6px 0 0; color: #61666d; line-height: 1.5; }
-</style>
-{% endblock %}
+      </form></section>
+{% elif active_creator_tab=='upload-manager' %}<section class="s2-panel"><h2>我的稿件 · {{ my_videos|length }} 部</h2><table class="s2-table"><thead><tr><th>视频</th><th>分区</th><th>播放</th><th>管理</th></tr></thead><tbody>{% for v in my_videos %}<tr><td><a href="/video/{{ v.bvid }}">{{ v.title }}</a></td><td>{{ v.channel }}</td><td>{{ v.views }}</td><td><button data-s2-action="/api/creator/delete/{{ v.bvid }}">删除稿件</button></td></tr>{% else %}<tr><td colspan="4">还没有稿件，前往投稿页发布第一部作品。</td></tr>{% endfor %}</tbody></table></section>
+{% elif active_creator_tab=='comment' %}<section class="s2-panel"><h2>收到的评论</h2>{% for row in creator_comments %}<article><h3>{{ row.author }} · {{ row.title }}</h3><p>{{ row.content }}</p><p>{{ row.created_at|fmt_datetime }}</p><button data-s2-action="/api/comments/{{ row.id }}/like">点赞评论</button></article>{% else %}<p>暂未收到评论。发布稿件后，观众的留言将在此显示。</p>{% endfor %}</section>
+{% elif active_creator_tab=='income' %}<section class="s2-panel"><h2>收益与钱包</h2><p>当前硬币：{{ current_user.coins }} · B币：{{ current_user.b_coins }}</p><p>作品获投硬币：{{ creator_metrics.coins }}</p><table class="s2-table"><tr><th>时间</th><th>类型</th><th>金额</th></tr>{% for row in creator_income %}<tr><td>{{ row.created_at|fmt_datetime }}</td><td>{{ row.kind }}</td><td>{{ row.amount }}</td></tr>{% else %}<tr><td colspan="3">暂无钱包流水</td></tr>{% endfor %}</table><p><a href="/pay">查看钱包明细</a></p></section>
+{% elif active_creator_tab=='data' %}<section class="s2-panel"><h2>作品数据明细</h2><p>播放 {{ creator_metrics.views }} · 点赞 {{ creator_metrics.likes }} · 投币 {{ creator_metrics.coins }}</p><table class="s2-table"><tr><th>作品</th><th>播放量</th><th>点赞</th><th>收藏</th></tr>{% for v in my_videos %}<tr><td>{{ v.title }}</td><td>{{ v.views }}</td><td>{{ v.likes }}</td><td>{{ v.favorites }}</td></tr>{% else %}<tr><td colspan="4">发布作品后可查看播放、互动和收藏数据。</td></tr>{% endfor %}</table></section>
+{% else %}<div class="s2-grid three"><section class="s2-panel"><h2>作品总数</h2><strong class="s2-number">{{ my_videos|length }}</strong><p>已发布的视频稿件</p></section><section class="s2-panel"><h2>累计播放</h2><strong class="s2-number">{{ creator_metrics.views }}</strong><p>全部作品的观看次数</p></section><section class="s2-panel"><h2>粉丝总数</h2><strong class="s2-number">{{ creator_metrics.followers }}</strong><p>关注创作者的观众</p></section></div><section class="s2-panel"><h2>开始你的下一次创作</h2><p>准备标题、选择分区和封面，发布后在稿件管理中查看作品。</p><p>数据中心汇总作品的播放与互动；评论管理展示观众的最新留言。</p></section>{% endif %}
+</main>{% endblock %}

@@ -1,0 +1,38 @@
+{
+  "dom_routes_scanned": 461,
+  "xhr_routes_scanned": 461,
+  "discovered_bvids": 2231,
+  "decodable_candidates": 1205,
+  "rejected_images": [],
+  "preserved_videos": 144,
+  "appended_videos": 1084,
+  "added_this_run": 0,
+  "total_videos": 1228,
+  "up_avatars": 160,
+  "channels": {
+    "知识": 86,
+    "科技数码": 110,
+    "音乐": 89,
+    "娱乐": 172,
+    "美食": 27,
+    "游戏": 118,
+    "动画": 44,
+    "鬼畜": 36,
+    "舞蹈": 122,
+    "影视": 113,
+    "资讯": 79,
+    "小剧场": 31,
+    "汽车": 120,
+    "时尚美妆": 46,
+    "体育运动": 35
+  },
+  "channel_evidence": {
+    "existing_seed": 23,
+    "title_metadata_inference": 332,
+    "source_channel_route": 470,
+    "creator_route_inference": 312,
+    "general_entertainment_inference": 81,
+    "source_vertical_route": 8,
+    "metadata_tid": 2
+  }
+}

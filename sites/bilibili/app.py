@@ -22,7 +22,8 @@ from db import (
     reset_runtime_db,
     verify_password,
 )
-from captured_data import get_captured_vertical, get_in_page_triggers
+from captured_data import get_captured_vertical, get_in_page_triggers, load_captured_catalog
+from urllib.parse import urlencode
 from desktop_surface import desktop_bp
 from mobile_surface import mobile_bp
 from triple_workbench import triple_bp
@@ -38,26 +39,20 @@ CHANNEL_ROWS = [
 ALL_CHANNELS = [c for row in CHANNEL_ROWS for c in row]
 
 # Map finer Bilibili partitions onto our seeded macro channels so every partition pill renders real videos
-CHANNEL_ALIAS = {
-    "番剧": "动画",
-    "国创": "动画",
-    "综艺": "影视",
-    "鬼畜": "音乐",
-    "舞蹈": "音乐",
-    "娱乐": "生活",
-    "科技数码": "科技",
-    "汽车": "科技",
-    "体育运动": "生活",
-    "运动": "生活",
-    "电影": "影视",
-    "电视剧": "影视",
-    "纪录片": "知识",
-    "资讯": "知识",
-    "小剧场": "影视",
-    "时尚美妆": "生活",
-    "时尚": "生活",
-    "VLOG": "生活",
-}
+CHANNEL_ALIAS = {"番剧": "动画", "国创": "动画", "综艺": "影视", "电影": "影视",
+                 "电视剧": "影视", "纪录片": "知识", "运动": "体育运动", "时尚": "时尚美妆",
+                 "VLOG": "娱乐", "生活": "娱乐", "科技": "科技数码"}
+
+
+def page_number():
+    return max(1, request.args.get("page", 1, type=int) or 1)
+
+
+def page_link(number, **changes):
+    args = request.args.to_dict()
+    args.update(changes, page=number)
+    return request.path + "?" + urlencode(args)
+
 
 app = Flask(
     __name__,
@@ -229,6 +224,25 @@ def _attach_preview_frames(conn: Any, videos: list[dict[str, Any]], uid: int | N
         v["preview_frames"] = by_bvid.get(v["bvid"], [v["cover"]])[:6]
         v["is_watch_later"] = v["bvid"] in wl_set
     return videos
+
+
+@app.context_processor
+def stage2_context():
+    vertical = request.path.strip("/")
+    if vertical == "bangumi": vertical = "anime"
+    if vertical.startswith("game/"): vertical = "game"
+    if vertical == "music/rank": vertical = "music"
+    if vertical.startswith("blackboard/x/act_list"): vertical = "activity"
+    catalog = load_captured_catalog().get("verticals", {})
+    items = list(catalog.get(vertical, []))
+    query = request.args.get("catalog_q", "").strip().casefold()
+    if query: items = [x for x in items if query in (x['title']+' '+x.get('subtitle','')).casefold()]
+    if request.path in {"/game/ranks", "/music/rank"}:
+        items.sort(key=lambda x: float(re.match(r'[0-9.]+', str(x.get('extra',{}).get('score',0)))[0]) if re.match(r'[0-9.]+', str(x.get('extra',{}).get('score',0))) else 0, reverse=True)
+    page = min(page_number(), max(1, (len(items)+23)//24))
+    return dict(page_link=page_link, catalog_vertical=vertical, catalog_page=page,
+                catalog_pages=max(1,(len(items)+23)//24), catalog_total=len(items),
+                catalog_slice=items[(page-1)*24:page*24])
 
 
 @app.context_processor
@@ -452,50 +466,30 @@ def api_update_profile():
 def home(channel_name: str = ""):
     active_channel = channel_name.strip()
     mapped_channel = CHANNEL_ALIAS.get(active_channel, active_channel)
-    offset = max(0, int(request.args.get("offset", "0") or 0))
+    offset = max(0, request.args.get("offset", 0, type=int) or 0)
+    page = page_number()
     conn = get_conn()
     try:
         user = get_current_user(conn)
         uid = user["uid"] if user else None
-        if not active_channel or active_channel == "全部":
-            rows = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY pubdate DESC").fetchall()]
-        else:
-            primary = [
-                dict(r)
-                for r in conn.execute(
-                    "SELECT * FROM videos WHERE channel = ? OR tname LIKE ? ORDER BY views DESC",
-                    (mapped_channel, f"%{active_channel}%"),
-                ).fetchall()
-            ]
-            seen_bv = {r["bvid"] for r in primary}
-            extra = [
-                dict(r)
-                for r in conn.execute("SELECT * FROM videos ORDER BY views DESC").fetchall()
-                if r["bvid"] not in seen_bv
-            ]
-            rows = (primary + extra)[:18]
+        where, params = ("", []) if not active_channel or active_channel == "全部" else (" WHERE channel = ?", [mapped_channel])
+        total = conn.execute("SELECT count(*) FROM videos" + where, params).fetchone()[0]
+        pages = max(1, (total + 29) // 30)
+        page = min(page, pages)
+        start = ((page - 1) * 30 + offset) % max(total, 1)
+        rows = [dict(r) for r in conn.execute("SELECT * FROM videos" + where + " ORDER BY pubdate DESC, bvid LIMIT 30 OFFSET ?", [*params, start])]
         _attach_preview_frames(conn, rows, uid=uid)
-        n = len(rows)
-        rotated = rows[offset % n:] + rows[: offset % n] if n else []
-        carousel_items = rows[:5]
+        carousel_items, hero_grid, feed_videos = rows[:5], rows[5:11], rows[11:]
         for item in carousel_items:
             item["slide_rgb"] = _cover_bottom_rgb(item.get("cover") or "")
-        if n >= 12 and not active_channel:
-            # Avoid duplicating the first carousel cover right next to it in the hero grid
-            pool = rows[5:] + rows[:5]
-            rot_pool = pool[offset % len(pool):] + pool[: offset % len(pool)]
-            hero_grid = rot_pool[:6]
-            feed_videos = rot_pool[6:]
-        else:
-            hero_grid = rotated[:3]
-            feed_videos = rotated[3:18] if len(rotated) > 3 else rotated
         return render_template(
             "home.html",
             active_channel=active_channel,
             carousel_items=carousel_items,
             hero_grid=hero_grid,
             feed_videos=feed_videos,
-            next_offset=(offset + 6) % max(1, n),
+            next_offset=(offset + 30) % max(1, total),
+            page=page, pages=pages, total=total,
             query="",
         )
     finally:
@@ -541,9 +535,9 @@ def popular(tab_name: str = "all", channel_name: str = ""):
         else:
             sql += " ORDER BY views DESC, likes DESC"
 
-        videos = [dict(r) for r in conn.execute(sql, params).fetchall()]
-        if not videos:
-            videos = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC").fetchall()]
+        total = conn.execute("SELECT count(*) FROM ("+sql+")",params).fetchone()[0]
+        pages=max(1,(total+29)//30); page=min(page_number(),pages)
+        videos = [dict(r) for r in conn.execute(sql+" LIMIT 30 OFFSET ?", [*params,(page-1)*30])]
         _attach_preview_frames(conn, videos, uid=user["uid"] if user else None)
         for v in videos:
             if v["views"] >= 1_000_000:
@@ -556,6 +550,7 @@ def popular(tab_name: str = "all", channel_name: str = ""):
                 v["pop_reason"] = ""
         return render_template(
             "popular.html",
+            page=page, pages=pages, total=total,
             videos=videos,
             active_tab=active_tab,
             active_partition=active_partition,
@@ -613,33 +608,13 @@ def search():
             sql += " AND duration >= 1800 AND duration < 3600"
         elif duration_filter == "4":
             sql += " AND duration >= 3600"
-        sql += f" ORDER BY {order_sql}"
-        videos = [dict(r) for r in conn.execute(sql, params).fetchall()]
-        # Smart semantic fallback so common queries (Python, AI, 编程, 动漫, etc.) always return a rich Bilibili result grid
-        if q and len(videos) < 6 and channel == "全部" and duration_filter == "0":
-            q_low = q.lower()
-            fallback_channels: list[str] = []
-            if any(k in q_low for k in ("python", "ai", "llm", "代码", "编程", "算法", "科技", "电脑", "数码", "linux")):
-                fallback_channels = ["科技", "知识"]
-            elif any(k in q_low for k in ("游戏", "原神", "gta", "cs", "明日方舟", "电竞", "王者")):
-                fallback_channels = ["游戏"]
-            elif any(k in q_low for k in ("番剧", "动漫", "动画", "二次元", "国创", "漫画")):
-                fallback_channels = ["动画", "游戏"]
-            elif any(k in q_low for k in ("美食", "做饭", "炒饭", "吃")):
-                fallback_channels = ["美食", "生活"]
-            elif any(k in q_low for k in ("音乐", "歌", "mv", "翻唱")):
-                fallback_channels = ["音乐", "科技"]
-            seen_bvid = {v["bvid"] for v in videos}
-            all_pool = [dict(r) for r in conn.execute(f"SELECT * FROM videos ORDER BY {order_sql}").fetchall()]
-            if fallback_channels:
-                preferred = [v for v in all_pool if v["channel"] in fallback_channels and v["bvid"] not in seen_bvid]
-                rest = [v for v in all_pool if v["channel"] not in fallback_channels and v["bvid"] not in seen_bvid]
-                videos.extend((preferred + rest)[: max(0, 12 - len(videos))])
-            else:
-                videos.extend([v for v in all_pool if v["bvid"] not in seen_bvid][: max(0, 10 - len(videos))])
-
+        total = conn.execute("SELECT count(*) FROM (" + sql + ")", params).fetchone()[0]
+        pages = max(1, (total + 29) // 30)
+        page = min(page_number(), pages)
+        sql += f" ORDER BY {order_sql}, bvid LIMIT 30 OFFSET ?"
+        videos = [dict(r) for r in conn.execute(sql, [*params, (page-1)*30]).fetchall()]
         _attach_preview_frames(conn, videos, uid=uid)
-        featured_card = videos[0] if (q and videos and tab in ("all", "video")) else None
+        featured_card = None
 
         # Matching UP主
         if q:
@@ -667,7 +642,7 @@ def search():
 
         return render_template(
             "search.html",
-            query=q,
+            query=q, page=page, pages=pages, total=total,
             active_tab=tab,
             active_order=order,
             active_channel=channel,
@@ -879,6 +854,7 @@ def user_space(uid: int, subtab: str = ""):
                 (primary_ch,),
             ).fetchall()
         ]
+        collection_videos = [v for v in collection_videos if v["bvid"] not in {x["bvid"] for x in uploaded}]
         _attach_preview_frames(conn, collection_videos, uid=viewer["uid"] if viewer else None)
         fav_videos = [
             dict(r)
@@ -1207,13 +1183,15 @@ def creator_page(subpage: str = "", subpath: str = ""):
             for r in conn.execute("SELECT cover FROM videos ORDER BY pubdate DESC LIMIT 6").fetchall()
         ]
         creator_metrics = {
-            "views": sum(int(v.get("views") or 0) for v in my_videos) + 3420,
-            "likes": sum(int(v.get("likes") or 0) for v in my_videos) + 218,
-            "coins": sum(int(v.get("coins") or 0) for v in my_videos) + 64,
+            "views": sum(int(v.get("views") or 0) for v in my_videos),
+            "likes": sum(int(v.get("likes") or 0) for v in my_videos),
+            "coins": sum(int(v.get("coins") or 0) for v in my_videos),
             "followers": int(user.get("follower_count") or 0),
         }
         return render_template(
             "creator.html",
+            creator_comments=[dict(r) for r in conn.execute("SELECT c.*,v.title FROM comments c JOIN videos v ON v.bvid=c.bvid WHERE v.owner_mid=? ORDER BY c.id DESC", (user["uid"],))],
+            creator_income=[dict(r) for r in conn.execute("SELECT * FROM wallet_transactions WHERE uid=? ORDER BY id DESC",(user["uid"],))],
             my_videos=my_videos,
             sample_covers=sample_covers,
             creator_metrics=creator_metrics,
@@ -1233,86 +1211,7 @@ def _portal_videos(conn: Any, limit: int = 24) -> list[dict[str, Any]]:
 @app.route("/bangumi")
 @app.route("/guochuang")
 def bangumi_portal():
-    is_gc = request.path.startswith("/guochuang")
-    portal_slug = "guochuang" if is_gc else "anime"
-    portal_title = "国创" if is_gc else "番剧"
-    portal_badge = "国创独播 · 1080P高码率" if is_gc else "正版新番 · 独家放送"
-    active_sort = request.args.get("sort", "chase").strip()
-    active_style = request.args.get("style", "").strip()
-    active_year = request.args.get("year", "").strip()
-    conn = get_conn()
-    try:
-        vids = _portal_videos(conn, 24)
-        weekdays = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
-        times = ["周一 11:00", "周二 18:00", "周三 19:00", "周四 11:00", "周五 18:00", "周六 10:00", "周日 11:00"]
-        captured_rows = get_captured_vertical("guochuang" if is_gc else "anime", limit=16)
-        if is_gc:
-            style_tags = ["原创", "小说改", "动态漫", "漫画改", "游戏改", "布袋戏"]
-            ep_cycle = ["更新至第18话", "更新至第132话", "全16话", "全40话", "更新至第26话", "全24话", "全12话", "全15话"]
-            fallback_titles = [
-                ("牧神记", "残老村少年的奇幻冒险之旅", "更新至第18话", "9.8", "682.4万追番", "/static/portals/guochuang_hero.jpg"),
-                ("凡人修仙传", "韩立星海飞驰新篇章开启", "更新至第132话", "9.7", "1120.5万追番", "/static/covers/BV1Y11kzrEMd.jpg"),
-            ]
-        else:
-            style_tags = ["原创", "小说改", "特摄", "漫画改", "游戏改", "布袋戏"]
-            ep_cycle = ["全28话", "全12话", "更新至第24话", "全24话", "全16话", "更新至第13话", "全26话", "全12话"]
-            fallback_titles = [
-                ("葬送的芙莉莲", "魔王讨伐后的温柔旅途", "全28话", "9.9", "912.6万追番", "/static/portals/anime_hero.jpg"),
-                ("孤独摇滚！", "社恐吉他少女的乐队日常", "全12话", "9.9", "876.4万追番", "/static/portals/anime_poster_alt.jpg"),
-            ]
-
-        items: list[dict[str, Any]] = []
-        if captured_rows:
-            for idx, row in enumerate(captured_rows[:14]):
-                v = vids[idx % len(vids)]
-                sc = str((row.get("extra") or {}).get("score") or f"{9.9 - (idx % 6) * 0.1:.1f}").rstrip("分")
-                ch = f"{max(120, 980 - idx * 52)}.{(idx * 3 + 4) % 10}万追番"
-                items.append({
-                    "title": row["title"],
-                    "subtitle": row.get("subtitle") or f"{portal_title}高分必看佳作",
-                    "ep_label": ep_cycle[idx % len(ep_cycle)],
-                    "score": sc,
-                    "chase_label": ch,
-                    "cover": row["cover"],
-                    "bvid": v["bvid"],
-                    "ep_id": f"ep84684{22 + (idx % 10)}",
-                    "md_id": f"md282287{75 + (idx % 10)}",
-                    "weekday": weekdays[idx % len(weekdays)],
-                    "time_badge": times[idx % len(times)],
-                    "views": v["views"],
-                })
-        else:
-            for idx, (t, sub, ep, sc, ch, cover_url) in enumerate(fallback_titles):
-                v = vids[idx % len(vids)]
-                items.append({
-                    "title": t, "subtitle": sub, "ep_label": ep, "score": sc,
-                    "chase_label": ch, "cover": cover_url, "bvid": v["bvid"],
-                    "weekday": weekdays[idx % len(weekdays)], "time_badge": times[idx % len(times)], "views": v["views"],
-                })
-        hot_titles = [it["title"] for it in items[:4]]
-        if active_sort == "score":
-            rank_items = sorted(items, key=lambda x: float(x["score"]), reverse=True)
-        elif active_sort == "views":
-            rank_items = sorted(items, key=lambda x: int(x["views"]), reverse=True)
-        else:
-            rank_items = items
-        return render_template(
-            "bangumi_portal.html",
-            portal_slug=portal_slug,
-            portal_title=portal_title,
-            portal_badge=portal_badge,
-            hero_items=items[:7],
-            timeline_items=items[:6],
-            rank_items=rank_items[:12],
-            style_tags=style_tags,
-            hot_titles=hot_titles,
-            active_sort=active_sort,
-            active_style=active_style,
-            active_year=active_year,
-            query="",
-        )
-    finally:
-        conn.close()
+    return render_template("bangumi_portal.html", query="")
 
 
 def _bangumi_catalog_data() -> list[dict[str, Any]]:
@@ -1545,24 +1444,27 @@ def bangumi_media_page(md_id: str):
 
 
 def _manga_catalog_data() -> list[dict[str, Any]]:
-    cap_manga = get_captured_vertical("manga", limit=18)
+    cap_manga = get_captured_vertical("manga", limit=0)
     genres = ["奇幻", "校园", "古风", "悬疑", "都市", "科幻", "热血", "日常"]
     if cap_manga:
         out = []
         for idx, row in enumerate(cap_manga):
-            g = row.get("subtitle") if row.get("subtitle") in genres else genres[idx % len(genres)]
+            ex = row.get("extra") or {}
+            g = ex.get("genre") or (row.get("subtitle") if row.get("subtitle") in genres + ["西幻", "现代", "架空"] else "未标注")
             mc_match = re.search(r"(mc\d+)", row.get("href") or "", flags=re.I)
-            mc_id = mc_match.group(1).lower() if mc_match else f"mc{26444 + idx}"
+            mc_id = f"mc{row['id']}"
             out.append({
                 "mc_id": mc_id,
                 "title": row["title"],
-                "author": f"哔哩哔哩漫画签约作者",
+                "author": ex.get("author") or "作者未标注",
                 "genre": g,
-                "status": f"更新至{48 + idx * 14}话",
+                "status": ex.get("status") or "章节信息未标注",
                 "cover": row["cover"],
                 "desc": row.get("subtitle") or f"正版高人气{g}漫画《{row['title']}》，每日持续更新中。",
-                "score": f"{9.8 - (idx % 5) * 0.1:.1f}",
-                "weekday": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"][idx % 7],
+                "score": ex.get("score") or "0",
+                "captured_rank": ex.get("captured_rank"),
+                "schedule_source": ex.get("schedule_source"),
+                "weekday": ex.get("weekday") or "未标注",
             })
         return out
     return [
@@ -1571,11 +1473,6 @@ def _manga_catalog_data() -> list[dict[str, Any]]:
 
 
 @app.route("/manga")
-@app.route("/manga/classify")
-@app.route("/manga/ranking")
-@app.route("/manga/updates")
-@app.route("/manga/account-center")
-@app.route("/manga/app-download")
 @app.route("/manga/eden")
 @app.route("/manga/blackboard")
 @app.route("/manga/detail/<mc_id>")
@@ -1618,78 +1515,26 @@ def manga_portal(mc_id: str | None = None):
 @app.route("/game/ranks")
 @app.route("/game/discover")
 @app.route("/game/mine")
-@app.route("/game/jiazhang")
-@app.route("/game/kf")
 def game_portal():
-    path = request.path
-    if path.startswith("/game/ranks"):
-        active_tab, page_title = "ranks", "游戏排行榜"
-    elif path.startswith("/game/discover"):
-        active_tab = "topic" if request.args.get("tab") == "topic" else "discover"
-        page_title = "发现好游戏"
-    elif path.startswith("/game/mine"):
-        active_tab, page_title = "mine", "我的游戏"
-    elif path.startswith("/game/jiazhang"):
-        active_tab, page_title = "mine", "游戏中心家长监护"
-    elif path.startswith("/game/kf"):
-        active_tab, page_title = "mine", "游戏中心客服"
-    else:
-        active_tab, page_title = "home", "游戏中心"
-    active_cat = request.args.get("cat", "").strip()
-    active_rank = request.args.get("board", "hot").strip() or "hot"
-    cap_games = get_captured_vertical("game", limit=16)
-    genres = ["二次元 · 角色扮演", "动作 · 开放世界", "策略 · 养成", "沙盒 · 独立游戏", "竞技 · 射击", "卡牌 · 策略"]
-    badges = ["官方推荐", "PC端游", "热游榜第1", "口碑精选", "新游预约", "赛事联动"]
-    if cap_games:
-        games = []
-        for idx, g in enumerate(cap_games[:12]):
-            ex = g.get("extra") or {}
-            games.append({
-                "name": g["title"],
-                "publisher": ex.get("developer_name") or "哔哩哔哩游戏发行",
-                "heat": f"{max(24000, 88600 - idx * 4850)}万",
-                "subtitle": g.get("subtitle") or "哔哩哔哩正版热门游戏，支持 PC 与移动端数据互通。",
-                "score": f"{9.5 - (idx % 6) * 0.1:.1f}",
-                "genre": genres[idx % len(genres)],
-                "badge": badges[idx % len(badges)],
-                "cta": "预约" if idx % 3 == 2 else "下载",
-                "cover": g["cover"],
-                "promo": g["cover"],
-            })
-    else:
-        games = [
-            {"name": "星布谷地（PC版）", "publisher": "哔哩哔哩游戏", "heat": "86608万", "subtitle": "次时代开放世界佳作。", "score": "9.4", "genre": "二次元 · 角色扮演", "badge": "官方推荐", "cta": "下载", "cover": "/static/covers/BV1tBkezYELo.jpg", "promo": "/static/portals/anime_hero.jpg"},
-        ]
-    rank_columns = [
-        ("热门游戏榜", games[:5]),
-        ("PC端游榜", games[1:6] if len(games) >= 6 else games[:5]),
-        ("游戏预约榜", games[4:9] if len(games) >= 9 else games[:5]),
-    ]
-    return render_template(
-        "game_portal.html",
-        active_tab=active_tab,
-        active_cat=active_cat,
-        active_rank=active_rank,
-        page_title=page_title,
-        games=games,
-        rank_columns=rank_columns,
-        query="",
-    )
+    return render_template("game_portal.html", query="")
 
 
 @app.route("/account/coin")
 def account_coin_page():
-    return render_template("coin.html", query="")
+    conn=get_conn()
+    try:
+        user=get_current_user(conn)
+        uid=user['uid'] if user else 0
+        rows=[dict(r) for r in conn.execute("SELECT created_at,coins AS amount,'公益支持' AS reason FROM charity_donations WHERE uid=? UNION ALL SELECT updated_at,coin_count,'为视频投币' FROM user_video_actions WHERE uid=? AND coin_count>0 ORDER BY created_at DESC",(uid,uid))]
+        return render_template("coin.html",coin_rows=rows,query="")
+    finally:
+        conn.close()
 
 
 @app.route("/account/home")
 @app.route("/account/setting")
-@app.route("/account/realname")
-@app.route("/account/answer")
 @app.route("/account/official")
 @app.route("/account/dynamic")
-@app.route("/passport")
-@app.route("/passport/account/security")
 def account_setting_page():
     p = request.path.rstrip("/")
     if p == "/account/home":
@@ -1760,6 +1605,10 @@ def live_room_page(room_id: str):
     try:
         all_rooms = _live_rooms_catalog(conn)
         room = next((r for r in all_rooms if str(r["room_id"]) == str(room_id)), all_rooms[0])
+        host = conn.execute("SELECT r.*,u.uname,u.avatar FROM live_host_rooms r JOIN users u ON u.uid=r.uid WHERE room_id=?",(room_id,)).fetchone()
+        if host:
+            room = dict(room, room_id=room_id, title=host['title'], host=host['uname'], avatar=host['avatar'], area=host['area'])
+
         dm_rows = [
             dict(r)
             for r in conn.execute(
@@ -1807,27 +1656,7 @@ def api_live_danmaku(room_id: str):
 @app.route("/music")
 @app.route("/music/rank")
 def music_rank_page():
-    conn = get_conn()
-    try:
-        vids = _portal_videos(conn, 24)
-        cap_music = get_captured_vertical("music", limit=20)
-        tracks = []
-        if cap_music:
-            for idx, m in enumerate(cap_music):
-                v = vids[idx % len(vids)]
-                tracks.append({
-                    "title": m["title"],
-                    "subtitle": m.get("subtitle") or v["owner_name"],
-                    "cover": m["cover"],
-                    "bvid": v["bvid"],
-                    "heat": f"{max(12.4, 98.6 - idx * 3.9):.1f}万",
-                })
-        else:
-            for idx, v in enumerate(vids[:12]):
-                tracks.append({"title": v["title"], "subtitle": v["owner_name"], "cover": v["cover"], "bvid": v["bvid"], "heat": fmt_count(v["views"])})
-        return render_template("music_rank.html", tracks=tracks, query="")
-    finally:
-        conn.close()
+    return render_template("music_rank.html", query="")
 
 
 @app.route("/opus")
@@ -1835,44 +1664,17 @@ def music_rank_page():
 def opus_detail_page(opus_id: str | None = None):
     conn = get_conn()
     try:
-        vids = _portal_videos(conn, 8)
-        cap_acts = get_captured_vertical("activity", limit=6)
-        opus_pool = [
-            {
-                "id": "1131342502318571528",
-                "title": "2026年冬季社区风纪周报与优质创作观察",
-                "author": "哔哩哔哩社区小助手",
-                "avatar": "/static/avatars/user_default.jpg",
-                "date": "2026-12-09 18:00",
-                "cover": cap_acts[0]["cover"] if cap_acts else vids[0]["cover"],
-                "bvid": vids[0]["bvid"],
-                "likes": 1842,
-                "paragraphs": [
-                    "本周社区整体讨论氛围持续向好，知识、科技数码与影视解说分区涌现出大量高密度优质评论与长评笔记。",
-                    "风纪委员会累计完成 4,210 起争议评论与弹幕众裁，恶意引流与人身攻击类举报平均响应时效进一步缩短。",
-                    "欢迎大家在观看喜爱的视频时积极使用一键三连与友善弹幕，共同建设更有温度的交流空间。",
-                ],
-            },
-            {
-                "id": "1131342502318571529",
-                "title": "冬季新番与国创高燃名场面幕后解析合集",
-                "author": "追番观测站",
-                "avatar": "/static/avatars/user_alt.jpg",
-                "date": "2026-12-08 14:20",
-                "cover": cap_acts[1]["cover"] if len(cap_acts) > 1 else vids[1]["cover"],
-                "bvid": vids[1]["bvid"],
-                "likes": 2910,
-                "paragraphs": [
-                    "本季多部高口碑番剧与国创动画在作画张数、配乐编排与分镜叙事上实现了新的突破。",
-                    "我们整理了观众讨论度最高的 10 场名场面制作幕后访谈与原画解析，点击下方关联视频即可进入高清连播。",
-                ],
-            },
-        ]
-        selected = next((x for x in opus_pool if x["id"] == (opus_id or "")), opus_pool[0])
-        more = [x for x in opus_pool if x["id"] != selected["id"]]
-        for idx, v in enumerate(vids[:3]):
-            more.append({"id": f"113134250231857153{idx}", "title": v["title"], "author": v["owner_name"], "cover": v["cover"]})
-        return render_template("opus_detail.html", opus=selected, more_opus=more, query="")
+        import json
+        selected = conn.execute("SELECT * FROM opus_posts WHERE id=?", (opus_id or "1131342502318571528",)).fetchone()
+        if selected is None: abort(404)
+        selected = dict(selected)
+        selected["paragraphs"] = json.loads(selected["paragraphs"])
+        selected["likes"] = conn.execute("SELECT count(*) FROM opus_likes WHERE opus_id=?", (selected["id"],)).fetchone()[0]
+        user = get_current_user(conn)
+        selected["liked"] = bool(user and conn.execute("SELECT 1 FROM opus_likes WHERE opus_id=? AND uid=?", (selected["id"],user["uid"])).fetchone())
+        comments = [dict(r) for r in conn.execute("SELECT c.*, u.uname FROM opus_comments c JOIN users u ON u.uid=c.uid WHERE opus_id=? ORDER BY c.id DESC", (selected["id"],))]
+        more = [dict(r) for r in conn.execute("SELECT * FROM opus_posts WHERE id != ?", (selected["id"],))]
+        return render_template("opus_detail.html", opus=selected, more_opus=more, opus_comments=comments, query="")
     finally:
         conn.close()
 
@@ -1885,6 +1687,10 @@ def playlist_view_page(list_id: str | None = None):
     conn = get_conn()
     try:
         vids = _portal_videos(conn, 16)
+        if lid == 'favorites':
+            user=get_current_user(conn)
+            vids=[dict(r) for r in conn.execute("SELECT DISTINCT v.* FROM favorite_items f JOIN videos v ON v.bvid=f.bvid WHERE f.uid=? ORDER BY v.pubdate DESC",(user['uid'] if user else 0,))]
+            if not vids: return render_template("auth_required.html",page_title="收藏播单",prompt="收藏视频后可在这里连续浏览",query="")
         current_v = next((v for v in vids if v["bvid"] == bvid_q), vids[0])
         playlist = {"id": lid, "title": "高能精选合集 · 热门连播单"}
         return render_template("playlist_view.html", playlist=playlist, current_video=current_v, videos=vids, query="")
@@ -1955,140 +1761,6 @@ def api_judgement_vote():
         conn.close()
 
 
-@app.route("/app")
-@app.route("/love")
-@app.route("/h")
-@app.route("/bubble")
-@app.route("/bubble/home/<bubble_id>")
-@app.route("/festival")
-@app.route("/html/aboutUs.html")
-@app.route("/html/<path:html_page>")
-@app.route("/link")
-@app.route("/link/p/center/index")
-def community_hub_page(bubble_id: str | None = None, html_page: str | None = None):
-    p = request.path.rstrip("/")
-    conn = get_conn()
-    try:
-        vids = _portal_videos(conn, 12)
-        anime_caps = get_captured_vertical("anime", limit=8)
-        act_caps = get_captured_vertical("activity", limit=8)
-        if p == "/app":
-            hub = {
-                "page_title": "哔哩哔哩下载中心",
-                "badge": "全平台客户端 · 跨端实时同步",
-                "heading": "哔哩哔哩多端客户端下载",
-                "subtitle": "覆盖 macOS / Windows 桌面客户端、iOS / Android 手机 App 与大屏端，所有账号状态、收藏、历史与弹幕共享实时同步。",
-                "banner_bg": "linear-gradient(120deg,#00aeec 0%,#007bb8 100%)",
-                "cta_href": "/triple",
-                "cta_label": "进入三端同屏联动台 ›",
-                "cols": 3,
-                "cards": [
-                    {"title": "哔哩哔哩 PC 桌面客户端", "desc": "高帧率 4K 硬解播放、离线缓存、无边框沉浸小窗体验。", "href": "/desktop", "cover": vids[0]["cover"]},
-                    {"title": "哔哩哔哩 手机 App（iOS / Android）", "desc": "随时随地刷推荐、发动态、看竖屏直播与离线追番。", "href": "/m", "cover": vids[1]["cover"]},
-                    {"title": "哔哩哔哩 网页端（当前版本）", "desc": "免安装即开即用，完整 15 分区、番剧、漫画、直播与创作中心。", "href": "/", "cover": vids[2]["cover"]},
-                ],
-            }
-        elif p == "/love":
-            hub = {
-                "page_title": "哔哩哔哩公益",
-                "badge": "B站公益 · 让善意被看见",
-                "heading": "哔哩哔哩公益平台",
-                "subtitle": "聚焦乡村教育、生态保护与青少年科普，与千万 UP 主和观众一起传递温暖力量。",
-                "banner_bg": "linear-gradient(120deg,#ff6b8b 0%,#fb7299 100%)",
-                "cta_href": "/activity",
-                "cta_label": "查看公益专题活动 ›",
-                "cols": 3,
-                "cards": [
-                    {"title": "哔哩哔哩美丽小学计划", "desc": "为偏远地区学校援建多媒体教室与科普图书角，点亮求知梦想。", "href": f"/video/{vids[0]['bvid']}", "cover": vids[0]["cover"]},
-                    {"title": "守护湿地与珍稀野生动物", "desc": "联合纪录片团队与环保组织记录生态修复进展，支持自然教育。", "href": "/documentary", "cover": (act_caps[0]["cover"] if act_caps else vids[1]["cover"])},
-                    {"title": "青春心理健康守护专线", "desc": "联合专业公益机构提供免费青少年科普与情绪关怀支持。", "href": "/customer-service", "cover": vids[2]["cover"]},
-                ],
-            }
-        elif p == "/h":
-            cards = [
-                {"title": it["title"], "desc": it.get("subtitle") or "精选插画 / 摄影相簿作品", "href": f"/video/{vids[idx % len(vids)]['bvid']}", "cover": it["cover"]}
-                for idx, it in enumerate((anime_caps or vids)[:8])
-            ]
-            hub = {
-                "page_title": "哔哩哔哩相簿",
-                "badge": "绘你所想 · 拍你所爱",
-                "heading": "哔哩哔哩相簿精选画廊",
-                "subtitle": "汇聚站内人气画师原创插画、同人设定图与摄影视觉作品集。",
-                "banner_bg": "linear-gradient(120deg,#6c5ce7 0%,#a29bfe 100%)",
-                "cta_href": "/manga",
-                "cta_label": "逛哔哩哔哩漫画 ›",
-                "cols": 4,
-                "cards": cards,
-            }
-        elif p.startswith("/bubble"):
-            cards = [
-                {"title": v["title"], "desc": f"UP {v['owner_name']} · {v['channel']}兴趣圈热帖", "href": f"/video/{v['bvid']}", "cover": v["cover"]}
-                for v in vids[:8]
-            ]
-            hub = {
-                "page_title": "虚拟歌姬小站 - 哔哩哔哩小站",
-                "badge": "兴趣小站 · 虚拟歌姬 & 同好圈",
-                "heading": "哔哩哔哩兴趣小站",
-                "subtitle": "发现虚拟歌姬、VOCALOID 原创调校、二次元音乐与高能同好讨论。",
-                "banner_bg": "linear-gradient(120deg,#00b894 0%,#00aeec 100%)",
-                "cta_href": "/music",
-                "cta_label": "查看全站音乐榜 ›",
-                "cols": 4,
-                "cards": cards,
-            }
-        elif p == "/festival":
-            cards = [
-                {"title": a["title"], "desc": a.get("subtitle") or "次元干杯舞乐会热门企划", "href": f"/video/{vids[idx % len(vids)]['bvid']}", "cover": a["cover"]}
-                for idx, a in enumerate((act_caps or vids)[:8])
-            ]
-            hub = {
-                "page_title": "次元干杯舞乐会 - 哔哩哔哩",
-                "badge": "年度盛典专题",
-                "heading": "次元干杯舞乐会 · 冬季狂欢专场",
-                "subtitle": "宅舞、演奏、原创国风与虚拟舞台跨界联动，重温高燃现场瞬间！",
-                "banner_bg": "linear-gradient(120deg,#ff5e92 0%,#ff9a5a 100%)",
-                "cta_href": "/channel/%E8%88%9E%E8%B9%88",
-                "cta_label": "进入舞蹈分区 ›",
-                "cols": 4,
-                "cards": cards,
-            }
-        elif p.startswith("/link"):
-            hub = {
-                "page_title": "个人中心 - bilibili link",
-                "badge": "bilibili link · 直播与开播管理",
-                "heading": "直播个人中心（bilibili link）",
-                "subtitle": "管理你的开播间信息、场控权限、礼物收益与直播互动数据。",
-                "banner_bg": "linear-gradient(120deg,#2d3759 0%,#00aeec 100%)",
-                "cta_href": "/live",
-                "cta_label": "返回哔哩哔哩直播 ›",
-                "cols": 3,
-                "cards": [
-                    {"title": "我的直播间管理", "desc": "设置房间标题、分区标签与开播封面。", "href": "/live", "cover": vids[0]["cover"]},
-                    {"title": "B币与收益钱包", "desc": "查看 B币余额、充值记录与创作者激励。", "href": "/pay", "cover": vids[1]["cover"]},
-                    {"title": "创作中心数据台", "desc": "查看近期稿件播放、点赞与粉丝增长趋势。", "href": "/creator", "cover": vids[2]["cover"]},
-                ],
-            }
-        else:
-            hub = {
-                "page_title": "关于我们 - 哔哩哔哩",
-                "badge": "哔哩哔哩 (゜-゜)つロ 干杯~",
-                "heading": "关于哔哩哔哩",
-                "subtitle": "哔哩哔哩是中国年轻世代高度聚集的文化社区和视频平台，致力于构建多元、开放、友善的内容生态。",
-                "banner_bg": "linear-gradient(120deg,#00aeec 0%,#fb7299 100%)",
-                "cta_href": "/customer-service",
-                "cta_label": "联系客服与帮助中心 ›",
-                "cols": 3,
-                "cards": [
-                    {"title": "社区规则与小黑屋", "desc": "公开透明的社区治理与风纪委员会众裁机制。", "href": "/blackroom", "cover": vids[0]["cover"]},
-                    {"title": "UP 主创作生态", "desc": "全方位创作工具、流量激励与商业合作支持。", "href": "/creator", "cover": vids[1]["cover"]},
-                    {"title": "哔哩哔哩公益", "desc": "以内容连接善意，长期投入教育与自然环保公益。", "href": "/love", "cover": vids[2]["cover"]},
-                ],
-            }
-        return render_template("community_hub.html", hub=hub, query="")
-    finally:
-        conn.close()
-
-
 @app.route("/api/account/profile", methods=["POST"])
 def api_account_profile():
     data = request.get_json(silent=True) or {}
@@ -2154,8 +1826,6 @@ def topic_detail_page(topic_id: str | None = None):
 
 @app.route("/blackroom")
 @app.route("/blackroom/ban")
-@app.route("/blackroom/notice")
-@app.route("/blackroom/notice/<subkind>")
 def blackroom_page(subkind: str | None = None):
     active_tab = "notice" if "/notice" in request.path else "ban"
     cases = [
@@ -2190,6 +1860,8 @@ def blackroom_page(subkind: str | None = None):
             "detail": "在资讯分区多次拼接旧闻并编造夸大标题误导社区讨论，提醒后仍未整改，现按社区规范予以 7 天封禁公示。",
         },
     ]
+    source=request.args.get('source','')
+    if source: cases=[x for x in cases if source in x['source']]
     return render_template("blackroom.html", active_tab=active_tab, cases=cases, query="")
 
 
@@ -2197,28 +1869,7 @@ def blackroom_page(subkind: str | None = None):
 @app.route("/blackboard/x/act_list")
 @app.route("/blackboard/x/act_list/")
 def activity_list_page():
-    active_cat = request.args.get("cat", "").strip()
-    cap_acts = get_captured_vertical("activity", limit=18)
-    cats = ["番剧", "科技", "国创", "影视", "游戏", "音乐"]
-    hrefs = ["/anime", "/channel/%E7%A7%91%E6%8A%80%E6%95%B0%E7%A0%81", "/guochuang", "/movie", "/game", "/music"]
-    if cap_acts:
-        events = []
-        for idx, a in enumerate(cap_acts):
-            cat = cats[idx % len(cats)]
-            events.append({
-                "title": a["title"],
-                "cat": cat,
-                "date": a.get("subtitle") or "2026-12-08 15:00:00",
-                "cover": a["cover"],
-                "href": hrefs[idx % len(hrefs)],
-                "desc": f"哔哩哔哩「{cat}」官方专题企划 · 参与投稿与互动瓜分创作激励池。",
-            })
-    else:
-        events = [
-            {"title": "2026 冬季新番资讯站 · 追番日历全公开", "cat": "番剧", "date": "2026-12-08 15:06:07", "cover": "/static/portals/anime_hero.jpg", "href": "/anime", "desc": "涵盖本季 30+ 独家与高口碑新番，一键追番领取专属装扮与大会员福利。"},
-        ]
-    filtered = [e for e in events if not active_cat or e["cat"] == active_cat] or events
-    return render_template("activity_list.html", active_cat=active_cat, events=filtered, query="")
+    return render_template("activity_list.html", query="")
 
 
 @app.route("/customer-service")
@@ -2226,16 +1877,16 @@ def activity_list_page():
 @app.route("/v/customer-service/")
 def customer_service_page():
     services = [
-        ("🕒", "历史留言", "#fff5e6", "/message"),
-        ("🔁", "账号找回申诉", "#ffedf2", "/account/setting"),
-        ("💬", "社区违规申诉", "#ffedf2", "/blackroom"),
+        ("🕒", "消息中心", "#fff5e6", "/message"),
+        ("🔁", "账号找回申诉", "#ffedf2", "/customer-service/recover"),
+        ("💬", "社区违规申诉", "#ffedf2", "/customer-service/community"),
         ("📄", "稿件申诉", "#fff5e6", "/creator"),
-        ("📱", "手机换绑", "#ffedf2", "/account/setting"),
+        ("📱", "手机换绑", "#ffedf2", "/customer-service/phone"),
         ("🎮", "游戏常见问题", "#eaf7fd", "/game"),
         ("⭐", "大会员续费", "#ffedf2", "/vip"),
-        ("👤", "账号安全管理", "#fff5e6", "/account/setting"),
+        ("👤", "账号安全管理", "#fff5e6", "/passport"),
         ("❓", "帮助中心", "#fff5e6", "/blackroom/notice"),
-        ("🔒", "账号封禁申诉", "#ffedf2", "/blackroom"),
+        ("🔒", "账号封禁申诉", "#ffedf2", "/customer-service/appeal"),
     ]
     faqs = [
         {"cat": "account", "q": "我要如何投稿视频或专栏稿件？", "a": "点击页面右上角粉色「投稿」按钮进入创作中心，填写稿件标题、选择分区与封面，点击「立即投稿」即可发布并自动同步至个人空间与动态。"},
@@ -2297,52 +1948,7 @@ def match_portal(match_id: str | None = None):
 @app.route("/documentary")
 @app.route("/variety")
 def movie_portal():
-    active_genre = request.args.get("genre", "").strip()
-    active_region = request.args.get("region", "").strip()
-    path = request.path.rstrip("/")
-    portal_map = {
-        "/tv": ("tv", "电视剧", "热播剧集"),
-        "/documentary": ("documentary", "纪录片", "高分纪录"),
-        "/variety": ("variety", "综艺", "爆笑综艺"),
-    }
-    vertical_key, portal_title, portal_badge = portal_map.get(path, ("movie", "电影", "院线热播"))
-    conn = get_conn()
-    try:
-        vids = _portal_videos(conn, 24)
-        cap_items = get_captured_vertical(vertical_key, limit=16)
-        movies = []
-        if cap_items:
-            for idx, item in enumerate(cap_items[:14]):
-                v = vids[idx % len(vids)]
-                sc = str((item.get("extra") or {}).get("score") or f"{9.6 - (idx % 7) * 0.1:.1f}").rstrip("分")
-                movies.append({
-                    "title": item["title"],
-                    "subtitle": item.get("subtitle") or f"B站{portal_title}精选高口碑片单",
-                    "score": sc,
-                    "cover": item["cover"],
-                    "bvid": v["bvid"],
-                    "views": v["views"],
-                })
-        else:
-            for idx, v in enumerate(vids[:12]):
-                movies.append({
-                    "title": v["title"], "subtitle": v["channel"], "score": "9.2",
-                    "cover": v["cover"], "bvid": v["bvid"], "views": v["views"],
-                })
-        return render_template(
-            "movie_portal.html",
-            portal_title=portal_title,
-            portal_badge=portal_badge,
-            portal_path=path or "/movie",
-            featured_movies=movies[:6],
-            rated_movies=movies[2:10] if len(movies) >= 10 else movies[:8],
-            top_movies=movies[:7],
-            active_genre=active_genre,
-            active_region=active_region,
-            query="",
-        )
-    finally:
-        conn.close()
+    return render_template("movie_portal.html", query="")
 
 
 def _live_rooms_catalog(conn: Any) -> list[dict[str, Any]]:
@@ -2406,52 +2012,7 @@ def live_portal():
 
 @app.route("/mall")
 def mall_portal():
-    active_tab = request.args.get("tab", "ticket").strip()
-    active_city = request.args.get("city", "全国").strip() or "全国"
-    active_kind = request.args.get("kind", "全部").strip() or "全部"
-    active_when = request.args.get("when", "全部时间").strip() or "全部时间"
-    cities = ["全国", "北京", "上海", "广州", "成都", "杭州", "深圳", "武汉", "重庆", "沈阳"]
-    kinds = ["全部", "展览", "演出", "赛事", "本地生活", "only同人展", "手办周边"]
-    conn = get_conn()
-    try:
-        cap_mall = get_captured_vertical("mall", limit=12)
-        all_events = [
-            {"title": "上海 · BilibiliWorld 2026 冬季嘉年华", "city": "上海", "kind": "展览", "date_range": "2026-12-19 - 2026-12-21", "venue": "国家会展中心（上海）", "price": 128, "exclusive": True, "cover": "/static/portals/mall_hero.jpg"},
-            {"title": "杭州 · 二次元同人ONLY展 · 空海逢音", "city": "杭州", "kind": "only同人展", "date_range": "2026-12-19", "venue": "杭州国际博览中心 zpark街区", "price": 78, "exclusive": True, "cover": "/static/portals/anime_hero.jpg"},
-            {"title": "北京 · 交响动漫视听音乐会 2026巡演", "city": "北京", "kind": "演出", "date_range": "2026-12-20 19:30", "venue": "北京展览馆剧场", "price": 180, "exclusive": True, "cover": "/static/portals/anime_poster_alt.jpg"},
-            {"title": "广州 · 萤火虫动漫游戏嘉年华 跨年专场", "city": "广州", "kind": "展览", "date_range": "2026-12-30 - 2027-01-01", "venue": "琶洲保利世贸博览馆", "price": 85, "exclusive": True, "cover": "/static/covers/BV1Y11kzrEMd.jpg"},
-        ]
-        # Append real captured bilibiliGoods / BEMOE merchandise with native HD product photos
-        prices = [59, 89, 129, 199, 299, 49, 168, 79, 249, 118, 95]
-        for idx, g in enumerate(cap_mall):
-            all_events.append({
-                "title": g["title"],
-                "city": cities[(idx % (len(cities) - 1)) + 1],
-                "kind": "手办周边",
-                "date_range": "现货发售 · 会员购直邮",
-                "venue": "bilibiliGoods 官方旗舰仓",
-                "price": prices[idx % len(prices)],
-                "exclusive": True,
-                "cover": g["cover"],
-            })
-        filtered = [
-            e for e in all_events
-            if (active_city == "全国" or e["city"] == active_city)
-            and (active_kind == "全部" or e["kind"] == active_kind)
-        ] or all_events
-        return render_template(
-            "mall_portal.html",
-            active_tab=active_tab,
-            active_city=active_city,
-            active_kind=active_kind,
-            active_when=active_when,
-            cities=cities,
-            kinds=kinds,
-            events=filtered,
-            query="",
-        )
-    finally:
-        conn.close()
+    return render_template("mall_portal.html", query="")
 
 
 @app.route("/read")
@@ -2499,56 +2060,7 @@ def read_portal():
 
 @app.route("/cheese")
 def cheese_portal():
-    active_cat = request.args.get("cat", "全部分类").strip() or "全部分类"
-    q = request.args.get("q", "").strip()
-    categories = ["全部分类", "通识科普", "兴趣生活", "语言学习", "考研", "考试·考证", "影视·创作", "AI·互联网", "职业职场", "个人成长"]
-    conn = get_conn()
-    try:
-        vids = _portal_videos(conn, 16)
-        cap_cheese = get_captured_vertical("cheese", limit=16)
-        price_cycle = [("券后 199 元起", "398 元"), ("券后 99 元起", "198 元"), ("券后 299 元起", "598 元"), ("免费", "99 元"), ("券后 149 元起", "298 元"), ("券后 499 元起", "999 元")]
-        all_courses = []
-        if cap_cheese:
-            for idx, c in enumerate(cap_cheese[:12]):
-                v = vids[idx % len(vids)]
-                p, orig = price_cycle[idx % len(price_cycle)]
-                cat = categories[(idx % (len(categories) - 1)) + 1]
-                all_courses.append({
-                    "title": c["title"],
-                    "subtitle": f"bilibili 课堂官方精品课 · {c.get('subtitle') or '高口碑系统学习'}",
-                    "lessons": 16 + (idx % 6) * 12,
-                    "price_label": p,
-                    "orig_price": orig,
-                    "category": cat,
-                    "views": v["views"],
-                    "cover": c["cover"],
-                    "bvid": v["bvid"],
-                })
-        else:
-            for idx, v in enumerate(vids[:8]):
-                all_courses.append({
-                    "title": v["title"], "subtitle": v["channel"], "lessons": 24,
-                    "price_label": "券后 99 元起", "orig_price": "198 元",
-                    "category": "通识科普", "views": v["views"], "cover": v["cover"], "bvid": v["bvid"],
-                })
-        filtered = [
-            c for c in all_courses
-            if (active_cat == "全部分类" or c["category"] == active_cat)
-            and (not q or q.lower() in c["title"].lower() or q.lower() in c["subtitle"].lower())
-        ] or all_courses
-        return render_template(
-            "cheese_portal.html",
-            categories=categories,
-            active_cat=active_cat,
-            q=q,
-            hero_courses=all_courses[:6],
-            courses=filtered[:8],
-            new_courses=all_courses[4:8],
-            rank_courses=all_courses[:5],
-            query="",
-        )
-    finally:
-        conn.close()
+    return render_template("cheese_portal.html", query="")
 
 
 @app.route("/vip")
@@ -3088,7 +2600,7 @@ def api_creator_publish():
         user = get_current_user(conn)
         if not user:
             return jsonify({"ok": False, "auth_required": True, "error": "请先登录后投稿"}), 401
-        if not cover.startswith("/static/"):
+        if not cover.startswith("/static/") or not (ROOT / cover.lstrip("/")).is_file() or not (ROOT / cover.lstrip("/")).resolve().is_relative_to(ROOT / "static"):
             row = conn.execute("SELECT cover FROM videos ORDER BY pubdate DESC LIMIT 1").fetchone()
             cover = row["cover"] if row else "/static/banners/header_banner.jpg"
         now = int(time.time())
@@ -3148,6 +2660,9 @@ app.register_blueprint(desktop_bp)
 app.register_blueprint(mobile_bp)
 app.register_blueprint(triple_bp)
 
+
+from stage2_surfaces import register_stage2
+register_stage2(app, get_current_user, _manga_catalog_data)
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.environ.get("PORT", "5188")), debug=False)

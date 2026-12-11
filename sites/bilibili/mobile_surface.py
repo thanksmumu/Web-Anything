@@ -105,9 +105,9 @@ def mobile_home():
         all_videos = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY views DESC, pubdate DESC").fetchall()]
         n = len(all_videos)
         rotated = (all_videos[offset % n:] + all_videos[: offset % n]) if n else []
-        videos = _attach_mobile_flags(conn, rotated, uid)
+        videos = _attach_mobile_flags(conn, rotated[:30], uid)
         ctx = _mobile_ctx(conn, user, bottom_tab="home", top_tab="recommends")
-        return render_template("mobile/home.html", videos=videos, next_offset=(offset + 4) % max(1, n), **ctx)
+        return render_template("mobile/home.html", videos=videos, next_offset=(offset + 30) % max(1, n), **ctx)
     finally:
         conn.close()
 
@@ -127,7 +127,7 @@ def mobile_channel(tab_id: str):
             extra = [dict(r) for r in conn.execute("SELECT * FROM videos ORDER BY likes DESC LIMIT 10").fetchall()]
             seen = {v["bvid"] for v in videos}
             videos.extend([v for v in extra if v["bvid"] not in seen])
-        videos = _attach_mobile_flags(conn, videos, uid)
+        videos = _attach_mobile_flags(conn, videos[(max(1, request.args.get("page",1,type=int) or 1)-1)*30:max(1, request.args.get("page",1,type=int) or 1)*30], uid)
         ctx = _mobile_ctx(conn, user, bottom_tab="home", top_tab=tab_id if tab_id in ("live", "anime", "cinema") else "recommends")
         return render_template("mobile/home.html", videos=videos, next_offset=0, **ctx)
     finally:
@@ -150,7 +150,7 @@ def mobile_popular():
             "must": "(likes + coins * 3 + favorites * 2) DESC",
         }[sub]
         videos = [dict(r) for r in conn.execute(f"SELECT * FROM videos ORDER BY {order}").fetchall()]
-        videos = _attach_mobile_flags(conn, videos, uid)
+        videos = _attach_mobile_flags(conn, videos[(max(1, request.args.get("page",1,type=int) or 1)-1)*30:max(1, request.args.get("page",1,type=int) or 1)*30], uid)
         ctx = _mobile_ctx(conn, user, bottom_tab="home", top_tab="popular")
         return render_template("mobile/popular.html", videos=videos, pop_sub=sub, **ctx)
     finally:
