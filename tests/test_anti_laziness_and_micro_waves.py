@@ -325,3 +325,80 @@ def test_query_echo_json_and_hidden_dom_excluded():
     html = '<h1>needle</h1><form><span>needle</span></form><div hidden>needle</div><p>Result <em>title</em></p>'
     values = gate._result_values(html)
     assert 'needle' not in values and 'Result title' in values
+
+
+@pytest.mark.parametrize('empty_comments,empty_danmaku,passed', [(9, 9, False), (0, 0, True), (1, 1, True), (2, 0, False), (0, 2, False)])
+def test_no_empty_detail_engagement(tmp_path, empty_comments, empty_danmaku, passed):
+    db = tmp_path / 'engagement.db'
+    with sqlite3.connect(db) as conn:
+        conn.execute('CREATE TABLE videos(bvid TEXT PRIMARY KEY)')
+        conn.executemany('INSERT INTO videos VALUES (?)', [(f'BV{i}',) for i in range(10)])
+        for table, missing in [('comments', empty_comments), ('danmaku', empty_danmaku)]:
+            conn.execute(f'CREATE TABLE {table}(bvid TEXT)')
+            conn.executemany(f'INSERT INTO {table} VALUES (?)', [(f'BV{i}',) for i in range(missing, 10)])
+            # Orphans must not inflate coverage.
+            conn.execute(f'INSERT INTO {table} VALUES (?)', ('unknown',))
+    result = gate.check_no_empty_detail_engagement(db)
+    assert result['passed'] is passed
+    assert result['checked'] == 10
+    assert result['engagement']['comments']['empty_videos'] == empty_comments
+    assert result['engagement']['danmaku']['empty_videos'] == empty_danmaku
+    report = gate.run_anti_laziness_gate(tmp_path, db_path=db)
+    assert report['gates']['no_empty_detail_engagement'] == result
+
+
+def test_engagement_missing_table_empty_catalog_and_readonly(tmp_path):
+    missing = tmp_path / 'missing.db'
+    assert gate.check_no_empty_detail_engagement(missing)['passed'] is False
+    assert not missing.exists()
+    db = tmp_path / 'empty.db'
+    with sqlite3.connect(db) as conn:
+        conn.execute('CREATE TABLE videos(id INTEGER PRIMARY KEY)')
+        conn.execute('CREATE TABLE comments(video_id INTEGER)')
+    assert gate.check_no_empty_detail_engagement(db)['passed'] is False
+    with sqlite3.connect(db) as conn:
+        conn.execute('INSERT INTO videos VALUES (1)')
+        conn.execute('INSERT INTO comments VALUES (1)')
+    assert gate.check_no_empty_detail_engagement(db)['findings'] == [{'code': 'missing_engagement_table', 'table': 'danmaku'}]
+    with pytest.raises(ValueError):
+        gate.check_no_empty_detail_engagement(db, max_empty_ratio=-0.1)
+
+
+def test_runtime_template_evidence_resolves_conditional_fallback(tmp_path):
+    from flask import render_template
+    from jinja2 import DictLoader
+    (tmp_path / 'app.py').write_text('''
+from flask import render_template
+''' + '\n'.join(f'''
+@app.get('/page{i}')
+def page{i}():
+    if logged_out:
+        return render_template('guard.html')
+    return render_template('page{i}.html')
+''' for i in range(5)))
+    app = Flask(__name__)
+    app.jinja_loader = DictLoader({name: rich_html() for name in ['guard.html'] + [f'page{i}.html' for i in range(5)]})
+    use_guard = [False]
+    for i in range(5):
+        app.add_url_rule(f'/page{i}', f'page{i}', lambda i=i: render_template('guard.html' if use_guard[0] else f'page{i}.html'))
+    routes = [f'/page{i}' for i in range(5)]
+    report = gate.scan_site(tmp_path, client=app.test_client(), routes=routes)
+    assert report['gates']['no_mega_stub']['passed'] is True
+    use_guard[0] = True
+    report = gate.scan_site(tmp_path, client=app.test_client(), routes=routes)
+    assert report['gates']['no_mega_stub']['passed'] is False
+    assert gate.check_no_mega_stub(tmp_path)['passed'] is False
+
+
+def test_no_meta_leak_gate_flags_boundary_disclaimers_and_allows_dev_workbench() -> None:
+    bad = gate.check_no_meta_leak({
+        "/love": "<main><p>本地公益体验：记录保存在本地，不向公益机构转账。</p></main>",
+        "/triple": "<main><p>SQLite 实时保存</p></main>",
+    })
+    assert not bad["passed"]
+    assert len(bad["findings"]) == 1
+    assert bad["findings"][0]["route"] == "/love"
+    clean = gate.check_no_meta_leak({
+        "/love": "<main><p>公益助力说明：每次支持消耗 1 枚站内硬币。</p></main>",
+    })
+    assert clean["passed"]

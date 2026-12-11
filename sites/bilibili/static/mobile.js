@@ -403,12 +403,22 @@
       let curSec = Number(mStage.dataset.resume || 0);
 
       let dmLane = 0;
-      function spawnDm(text, color = '#ffffff') {
+      function spawnDm(text, color = '#ffffff', mode = 'scroll') {
         if (!dmOn || !dmLayer || !text) return;
         const el = document.createElement('div');
         el.className = 'm-dm-fly';
         el.textContent = text;
         el.style.color = color || '#ffffff';
+        if (mode === 'top' || mode === 'bottom') {
+          el.style.animation = 'none';
+          el.style.left = '50%';
+          el.style.transform = 'translateX(-50%)';
+          if (mode === 'bottom') el.style.bottom = '16px';
+          else el.style.top = '12px';
+          dmLayer.appendChild(el);
+          setTimeout(() => el.remove(), 4000);
+          return;
+        }
         const lane = dmLane % 4;
         dmLane += 1;
         el.style.top = `${8 + lane * 28}px`;
@@ -425,7 +435,7 @@
         bvid,
         receiveDanmaku(dm, totalCount) {
           dmList.push(dm);
-          spawnDm(dm.text, dm.color);
+          spawnDm(dm.text, dm.color, dm.mode);
           const c = document.getElementById('m-dm-cnt');
           if (c && totalCount !== undefined) c.textContent = fmtCount(totalCount);
         },
@@ -441,7 +451,17 @@
         },
       };
 
-      dmList.slice(0, 3).forEach((d, idx) => setTimeout(() => spawnDm(d.text, d.color), 250 + idx * 700));
+      let previousDmSec = curSec;
+      function dispatchDanmaku(sec) {
+        const wrapped = sec < previousDmSec;
+        for (const dm of dmList) {
+          const at = Number(dm.time_sec || 0);
+          if (wrapped ? (at > previousDmSec || at <= sec) : (at > previousDmSec && at <= sec)) {
+            spawnDm(dm.text, dm.color, dm.mode);
+          }
+        }
+        previousDmSec = sec;
+      }
 
       function render() {
         if (fill) fill.style.width = `${Math.min(100, (curSec / duration) * 100)}%`;
@@ -462,6 +482,7 @@
         if (playing) {
           curSec = (curSec + dt * mSpeeds[mSpeedIdx]) % duration;
           render();
+          dispatchDanmaku(curSec);
         }
         if (mMotion) mMotion.draw(curSec);
         requestAnimationFrame(mRaf);
@@ -615,7 +636,7 @@
           if (data.ok) {
             inp.value = '';
             const dm = data.danmaku || { text, time_sec: Math.floor(curSec), color, author: '我' };
-            spawnDm(dm.text, dm.color);
+            spawnDm(dm.text, dm.color, dm.mode);
             const c = document.getElementById('m-dm-cnt');
             if (c && data.danmaku_count !== undefined) c.textContent = fmtCount(data.danmaku_count);
             showToast('弹幕已发送（三端实时同飞）');

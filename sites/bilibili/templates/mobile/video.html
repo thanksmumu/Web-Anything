@@ -98,6 +98,18 @@
     </div>
   </section>
 
+  <details class="m-vinfo-card">
+    <summary>弹幕列表 · {{ danmaku_rows | length }} 条</summary>
+    <div class="m-danmaku-list" style="max-height:240px;overflow-y:auto">
+      {% for dm in danmaku_rows %}
+      <div data-danmaku-id="{{ dm.id }}" style="display:flex;gap:10px;padding:6px 0;font-size:12px">
+        <time style="color:#9499a0">{{ dm.time_sec | fmt_duration }}</time>
+        <span>{{ dm.text }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+
   <!-- Related Videos -->
   <section class="m-hlist">
     {% for rv in related %}

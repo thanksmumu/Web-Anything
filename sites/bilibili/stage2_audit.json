@@ -9,34 +9,24 @@
     "site_dir": "/Users/xietianci/.gemini/antigravity/scratch/Web-Anything/sites/bilibili",
     "base_url": null,
     "transport": "flask_test_client",
-    "passed": false,
+    "passed": true,
     "gates": {
       "no_mega_stub": {
-        "status": "failed",
-        "passed": false,
+        "status": "passed",
+        "passed": true,
         "checked": 299,
-        "findings": [
-          {
-            "code": "mega_stub",
-            "template": "auth_required.html",
-            "routes": [
-              "/account/history",
-              "/creator",
-              "/favlist",
-              "/favorites",
-              "/history",
-              "/list",
-              "/member/platform/home",
-              "/message"
-            ],
-            "family_count": 8
-          }
-        ]
+        "findings": []
       },
       "no_dead_or_collapsed_entry": {
         "status": "passed",
         "passed": true,
         "checked": 142,
+        "findings": []
+      },
+      "no_meta_leak": {
+        "status": "passed",
+        "passed": true,
+        "checked": 141,
         "findings": []
       },
       "mutation_reload_persistence": {
@@ -55,34 +45,52 @@
           {
             "table": "videos",
             "column": "title",
-            "offset": 614,
-            "title": "【真实解说】依旧大胜，巴萨4比1塞尔塔！戈登一条龙破门，拉菲替补梅开二度！阿德耶米燃尽了，憾未进球！"
+            "offset": 606,
+            "title": "华强买瓜，但死神来了"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 767,
+            "offset": 757,
             "title": "【苏司VLOG#39】即将步入30岁！关于人生如何做选择"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 920,
-            "title": "【全面揭秘】各大up主都在吹的眠同学枕头啥水平？！真好睡还是智商税？真人试睡60天，我们扒出了网红枕头的秘密！枕头选对，快速入睡！2026枕头推荐/枕头深度测评"
+            "offset": 909,
+            "title": "逝世第10年：他定义了前卫摇滚的开端，却被吉他和键盘抢尽风头｜Greg Lake"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 1073,
-            "title": "真实事件！人渣医生的行为令人震惊！让近百名女子怀孕并生下他的孩子！"
+            "offset": 1060,
+            "title": "“是球员教会了我怎么当教练”"
           },
           {
             "table": "videos",
             "column": "title",
-            "offset": 1227,
+            "offset": 1212,
             "title": "（开源）耗时半年，我实现了高中时的梦想，手搓了一台全站最“不用写代码”的多功能口袋硬件【B站AI创造公开赛】"
           }
         ]
+      },
+      "no_empty_detail_engagement": {
+        "status": "passed",
+        "passed": true,
+        "checked": 1213,
+        "findings": [],
+        "total_videos": 1213,
+        "engagement": {
+          "comments": {
+            "empty_videos": 0,
+            "empty_ratio": 0.0
+          },
+          "danmaku": {
+            "empty_videos": 0,
+            "empty_ratio": 0.0
+          }
+        },
+        "max_empty_ratio": 0.1
       }
     },
     "fetch_errors": [],
@@ -232,23 +240,7 @@
       "/vip"
     ]
   },
-  "authorized_guard_exemptions": [
-    {
-      "code": "mega_stub",
-      "template": "auth_required.html",
-      "routes": [
-        "/account/history",
-        "/creator",
-        "/favlist",
-        "/favorites",
-        "/history",
-        "/list",
-        "/member/platform/home",
-        "/message"
-      ],
-      "family_count": 8
-    }
-  ],
+  "authorized_guard_exemptions": [],
   "real_mega_stub_findings": [],
   "sqlite_persistence": {
     "opus_likes": 1,
@@ -267,9 +259,9 @@
     "manga_reading_history": true,
     "logged_out_mutation_guards": true
   },
-  "paginated_videos": 1228,
+  "paginated_videos": 1213,
   "captured_detail_routes": 851,
-  "seed_sha256": "57b1de71eafad505d1d61f2b3ec743fed38c3f7e0ea230ab6a0c180bf70b4a84",
+  "seed_sha256": "c5b1ccc9e084250f3b3bc17354cfb3d443514646e0e666d5dddb7bc3fdcdca3f",
   "reset_byte_identical": true,
   "browser_visual_gate": {
     "status": "blocked",

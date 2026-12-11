@@ -40,7 +40,7 @@ from capture_scope import is_non_c_end_family
 
 ANTI_LAZINESS_EXIT_GATES = (
     "no_mega_stub", "no_dead_or_collapsed_entry",
-    "mutation_reload_persistence", "no_hardcoded_catalog",
+    "mutation_reload_persistence", "no_hardcoded_catalog", "no_empty_detail_engagement",
 )
 
 VALID_DEPTH_TIERS = ("boundary_shell", "interactive_read", "stateful_closed_loop")

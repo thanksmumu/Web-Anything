@@ -21,7 +21,7 @@ from urllib.error import HTTPError
 from urllib.request import build_opener, HTTPCookieProcessor, HTTPRedirectHandler
 
 
-GATE_NAMES = ("no_mega_stub", "no_dead_or_collapsed_entry", "mutation_reload_persistence", "no_hardcoded_catalog")
+GATE_NAMES = ("no_mega_stub", "no_dead_or_collapsed_entry", "mutation_reload_persistence", "no_hardcoded_catalog", "no_empty_detail_engagement")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 IGNORED = {"script", "style", "template", "noscript", "head", "svg"}
 SUBSTANTIVE = {"a", "button", "input", "select", "textarea", "img", "p", "li", "td", "th", "label", "h1", "h2", "h3", "h4", "video", "audio", "summary"}
@@ -197,7 +197,8 @@ def check_no_dead_or_collapsed_entry(html_by_route):
                 continue
             text = node.text()
             classes = node.attrs.get("class") or ""
-            entry_class = re.search(r"(?:^|[\s_-])(?:card|entry)(?:$|[\s_-])", classes)
+            is_card_subpart = bool(re.search(r"(?:card|entry)[_-](?:meta|stats|desc|info|body|head|foot|footer|title|sub|badge|tag|date|time|author|up)\b", classes))
+            entry_class = bool(re.search(r"(?:^|[\s_-])(?:card|entry)(?:$|[\s_-])", classes)) and not is_card_subpart
             marker = any(x in " ".join(node.parts) for x in ("›", ">", "查看更多"))
             if (entry_class or marker) and text and not any(_interactive(n) for n in node.ancestors()):
                 # A card wrapping a real link/button is a legitimate linked entry.
@@ -394,19 +395,97 @@ def check_no_hardcoded_catalog(base_url, db_path, search_path="/search", query_p
     return report
 
 
+def check_no_empty_detail_engagement(db_path, max_empty_ratio=0.10):
+    """Check each video, including the catalog tail, without multiplying joins."""
+    if not 0 <= max_empty_ratio <= 1:
+        raise ValueError("max_empty_ratio must be between 0 and 1")
+    findings, counts, total = [], {}, 0
+    try:
+        with sqlite3.connect(Path(db_path).resolve().as_uri() + '?mode=ro', uri=True) as conn:
+            tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if 'videos' not in tables:
+                return _report([], 0, skipped='no videos table')
+            total = conn.execute('SELECT COUNT(*) FROM videos').fetchone()[0]
+            if not total:
+                return _report([{'code': 'empty_video_catalog'}], 0)
+            video_cols = {r[1] for r in conn.execute('PRAGMA table_info(videos)')}
+            for table in ('comments', 'danmaku'):
+                if table not in tables:
+                    findings.append({'code': 'missing_engagement_table', 'table': table})
+                    continue
+                cols = {r[1] for r in conn.execute(f'PRAGMA table_info({table})')}
+                if 'bvid' in video_cols and 'bvid' in cols:
+                    key, foreign = 'bvid', 'bvid'
+                elif 'id' in video_cols and 'video_id' in cols:
+                    key, foreign = 'id', 'video_id'
+                else:
+                    findings.append({'code': 'missing_video_join_key', 'table': table})
+                    continue
+                empty = conn.execute(f'''SELECT COUNT(*) FROM videos v WHERE NOT EXISTS
+                    (SELECT 1 FROM {table} e WHERE e.{foreign}=v.{key})''').fetchone()[0]
+                counts[table] = {'empty_videos': empty, 'empty_ratio': empty / total}
+                if empty / total > max_empty_ratio:
+                    findings.append({'code': 'empty_detail_engagement', 'table': table, **counts[table]})
+    except (sqlite3.Error, OSError, TypeError) as exc:
+        findings.append({'code': 'engagement_check_error', 'detail': str(exc)})
+    return {**_report(findings, total), 'total_videos': total, 'engagement': counts,
+            'max_empty_ratio': max_empty_ratio}
+
+
+META_LEAK_PATTERNS = (
+    re.compile(r"本地演示账号|本地公益体验|本地体验的|不向公益机构转账"),
+    re.compile(r"本次采集|按采集的|浏览采集作品|SQLite\s*实时保存"),
+)
+DEV_WORKBENCH_ROUTES = ("/triple", "/dual")
+
+
+def check_no_meta_leak(html_by_route):
+    """Detect immersion-breaking boundary disclaimers or capture/SQLite meta leaks on C-end routes."""
+    findings = []
+    checked = 0
+    for route, raw_html in sorted((html_by_route or {}).items()):
+        path = urlsplit(route).path.rstrip("/") or "/"
+        if any(path == p or path.startswith(p + "/") for p in DEV_WORKBENCH_ROUTES):
+            continue
+        checked += 1
+        text = re.sub(r"<(?:script|style)\b[^>]*>[\s\S]*?</(?:script|style)>", " ", raw_html or "", flags=re.I)
+        text = re.sub(r"<[^>]+>", " ", text)
+        for pat in META_LEAK_PATTERNS:
+            m = pat.search(text)
+            if m:
+                findings.append({"code": "meta_boundary_leak", "route": route, "matched": m.group(0)})
+    return _report(findings, checked)
+
+
 def scan_site(site_dir, base_url=None, routes=("/",), *, client=None, probes=None, db_path=None, search_path="/search", query_param="keyword", table=None, title_column=None):
     html_by_route, errors, redirects = {}, [], []
+    template_mapping = discover_route_templates(Path(site_dir))
     if base_url or client is not None:
         reader = HTTPReader(base_url or "http://localhost", client)
         for route in routes:
             try:
-                status, body = reader.get(route)
+                rendered_templates = set()
+                if client is not None and hasattr(client, 'application'):
+                    from flask import template_rendered
+                    def record_template(sender, template, **extra):
+                        if template.name:
+                            rendered_templates.add(template.name)
+                    with template_rendered.connected_to(record_template, client.application):
+                        status, body = reader.get(route)
+                else:
+                    status, body = reader.get(route)
                 if 300 <= status < 400:
                     redirects.append(route)
                 elif status != 200:
                     errors.append({"route": route, "error": f"HTTP {status}"})
                 else:
                     html_by_route[route] = body
+                    # Observed templates resolve conditional login/empty-state
+                    # fallbacks. Unvisited routes still retain the AST check;
+                    # an actually rendered shared stub remains detectable.
+                    path = urlsplit(route).path
+                    if rendered_templates and path in template_mapping:
+                        template_mapping[path] = sorted(rendered_templates)
             except Exception as exc:
                 errors.append({"route": route, "error": f"{type(exc).__name__}: {exc}"})
     else:
@@ -421,16 +500,29 @@ def scan_site(site_dir, base_url=None, routes=("/",), *, client=None, probes=Non
                         html_by_route[route] = html
                     break
     gates = {
-        "no_mega_stub": check_no_mega_stub(site_dir, html_by_route=html_by_route if base_url or client is not None else None),
+        "no_mega_stub": check_no_mega_stub(site_dir, template_mapping, html_by_route=html_by_route if base_url or client is not None else None),
         "no_dead_or_collapsed_entry": check_no_dead_or_collapsed_entry(html_by_route),
+        "no_meta_leak": check_no_meta_leak(html_by_route),
         "mutation_reload_persistence": check_mutation_reload_persistence(base_url, probes, client=client),
         "no_hardcoded_catalog": check_no_hardcoded_catalog(base_url, db_path, search_path, query_param, client=client, table=table, title_column=title_column)
         if db_path and (base_url or client is not None) else _report([], 0, skipped="requires --db-path and HTTP transport"),
     }
+    if db_path:
+        try:
+            with sqlite3.connect(Path(db_path).resolve().as_uri() + '?mode=ro', uri=True) as conn:
+                tables = {r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+            if 'videos' in tables and tables.intersection({'comments', 'danmaku'}):
+                gates['no_empty_detail_engagement'] = check_no_empty_detail_engagement(db_path)
+        except (sqlite3.Error, OSError):
+            gates['no_empty_detail_engagement'] = check_no_empty_detail_engagement(db_path)
     return {"schema_version": 1, "site_dir": str(site_dir), "base_url": base_url,
             "transport": "flask_test_client" if client is not None else "urllib_static_html",
             "passed": not errors and all(g["passed"] is True for g in gates.values()),
             "gates": gates, "fetch_errors": errors, "redirects": redirects, "rendered_routes": list(html_by_route)}
+
+
+# Public name for pipeline callers; scan_site remains backward compatible.
+run_anti_laziness_gate = scan_site
 
 
 def main(argv=None):

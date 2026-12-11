@@ -140,7 +140,7 @@
           </div>
         </a>
         <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
-        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span><a href="/video/{{ v.bvid }}#comment-list">评论交流</a></div>
+        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span></div>
       </article>
       {% else %}
       <div style="color:#9499a0;padding:24px 0">暂无公开收藏视频</div>
@@ -163,7 +163,7 @@
           </div>
         </a>
         <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
-        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span><a href="/video/{{ v.bvid }}#comment-list">评论交流</a></div>
+        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span></div>
       </article>
       {% endfor %}
     </section>
@@ -171,10 +171,10 @@
 
     {% if active_tab == 'home' and collection_videos %}
     <div class="space-section-head" style="margin-top:30px">
-      <h2 class="space-section-title">合集·{{ primary_channel }}精选 <span class="sp-sec-cnt">· {{ collection_videos | length }}</span></h2>
+      <h2 class="space-section-title">合集·{{ primary_channel }}作品 <span class="sp-sec-cnt">· {{ collection_videos | length }}</span></h2>
       <div class="space-sec-btns">
-        <a class="space-outline-btn" href="/channel/{{ primary_channel }}">浏览分区合集</a>
-        <a class="space-outline-btn" href="/channel/{{ primary_channel }}">查看更多 ›</a>
+        <a class="space-outline-btn" href="/list/up-{{ profile.uid }}">▶ 播放全部</a>
+        <a class="space-outline-btn" href="/space/{{ profile.uid }}?tab=videos">查看更多 ›</a>
       </div>
     </div>
     <section class="space-grid-5">
@@ -189,7 +189,7 @@
           </div>
         </a>
         <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
-        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span><a href="/video/{{ v.bvid }}#comment-list">评论交流</a></div>
+        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span></div>
       </article>
       {% endfor %}
     </section>

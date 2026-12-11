@@ -329,6 +329,14 @@ def desktop_video(bvid: str):
             }
         for c in comments:
             c["is_liked"] = c["id"] in liked_comment_ids
+        total_comments = len(comments)
+        replies_by_parent = {}
+        for c in reversed(comments):
+            if c["parent_id"] is not None:
+                replies_by_parent.setdefault(c["parent_id"], []).append(c)
+        comments = [c for c in comments if c["parent_id"] is None]
+        for c in comments:
+            c["replies"] = replies_by_parent.get(c["id"], [])
 
         owner_row = conn.execute("SELECT * FROM users WHERE uid = ?", (video["owner_mid"],)).fetchone()
         owner = dict(owner_row) if owner_row else {"uid": video["owner_mid"], "uname": video["owner_name"], "avatar": video["owner_avatar"], "follower_count": 32000}
@@ -360,6 +368,7 @@ def desktop_video(bvid: str):
         ctx = _desktop_ctx(conn, user, rail="home", top_tab="")
         return render_template(
             "desktop/player.html",
+            total_comments=total_comments,
             video=video,
             owner=owner,
             frames=frames,

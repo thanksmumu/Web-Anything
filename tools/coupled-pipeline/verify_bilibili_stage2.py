@@ -1,6 +1,6 @@
 """Repeatable Stage 2 checks against a disposable copy of the Bilibili seed.
 
-Does not alter the anti-laziness verifier or the user's runtime database. Browser
+Does not alter the user's runtime database. Browser
 visual fidelity is a separate gate and is never inferred from these HTTP checks.
 """
 from __future__ import annotations
@@ -66,7 +66,7 @@ def verify():
             dict(name='pay_recharge',route='/pay',request=dict(path='/api/pay/recharge',json={'amount':7}),expect=dict(text_contains='+7 B币')),
             dict(name='judgement_vote',route='/judgement',request=dict(path='/api/judgement/vote',json={'case_id':'JC-9041','verdict':'guilty'}),expect=dict(text_contains='已投票')),
         ]
-        # Run the unmodified gate entrypoint. Record its single authorized guard exemption separately.
+        # Run all gates, using actual rendered templates to resolve conditional guards.
         scan=gate.scan_site(SITE, client=client, routes=sorted(rendered), probes=probes, db_path=db.RUNTIME_DB,table='videos',title_column='title')
         mega=scan['gates']['no_mega_stub']
         exemptions=[f for f in mega['findings'] if f.get('code')=='mega_stub' and f.get('template')=='auth_required.html']
@@ -122,7 +122,7 @@ def verify():
         assert client.get('/creator').status_code==200
         assert hashlib.sha256(db.SEED_DB.read_bytes()).hexdigest()==seed_hash
         assert db.reset_runtime_db()==seed_hash
-        passed=not(errors or broken or duplicate_cards or real_mega) and all(scan['gates'][key]['passed'] for key in ['no_dead_or_collapsed_entry','mutation_reload_persistence','no_hardcoded_catalog'])
+        passed=not(errors or broken or duplicate_cards or real_mega) and scan['passed']
         result=dict(passed=passed,route_count=len(routes),route_errors=errors,broken_local_images=broken,duplicate_card_hrefs=duplicate_cards,raw_gate_report=scan,
             authorized_guard_exemptions=exemptions,real_mega_stub_findings=real_mega,sqlite_persistence=sql_state,
             workflows={'creator_publish_delete':True,'creator_ownership_guard':True,'opus_new_client_reload':True,'charity_no_overdraft':True,'live_room_update':True,'manga_reading_history':True,'logged_out_mutation_guards':True},

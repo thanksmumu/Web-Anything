@@ -17,6 +17,13 @@ from PIL import Image, ImageOps
 CHANNELS = dict(douga='动画', game='游戏', kichiku='鬼畜', music='音乐', dance='舞蹈', cinephile='影视', ent='娱乐', knowledge='知识', tech='科技数码', information='资讯', food='美食', shortplay='小剧场', car='汽车', fashion='时尚美妆', sports='体育运动')
 ALIASES = {'动画':'动画','番剧':'动画','国创':'动画','游戏':'游戏','鬼畜':'鬼畜','音乐':'音乐','舞蹈':'舞蹈','影视':'影视','电影':'影视','娱乐':'娱乐','生活':'娱乐','知识':'知识','科技':'科技数码','数码':'科技数码','资讯':'资讯','美食':'美食','小剧场':'小剧场','汽车':'汽车','时尚':'时尚美妆','运动':'体育运动'}
 BV = re.compile(r'BV[0-9A-Za-z]{10}(?![0-9A-Za-z])')
+UI_TITLES = frozenset({
+    '首页', '登录', '注册', '立即下载', '稍后再看', '播放', '弹幕', '打开app',
+    '相关推荐', 'play', '已失效视频', '视频已失效', '视频封面', '视频回顾', '亲证',
+    '查看详情', '立即观看', '点击播放', '看mv', '播放mv', '观看mv', '更多',
+    '详情', '展开', '收起', '关注', '分享', '收藏', '下载', '观看', '进入',
+    '查看更多', '点击查看', '立即播放', '观看视频', '返回', '下一页', '上一页',
+})
 
 def walk(obj):
     if isinstance(obj, dict):
@@ -31,9 +38,30 @@ def clean_title(value):
     value = html.unescape(re.sub('<[^>]*>', '', str(value or ''))).strip()
     if not 2 <= len(value) <= 200 or re.fullmatch(r'[\d\W]+', value):
         return ''
-    if re.match(r'^(首页|登录|注册|立即下载|稍后再看|播放|弹幕|打开APP|相关推荐|play|已失效视频|视频已失效|视频封面)$', value):
+    # Compare normalized button text, but retain genuine short titles (e.g. 初见).
+    label = re.sub(r'[\s\W_]+', '', value).casefold()
+    if label in UI_TITLES:
         return ''
     return value
+
+
+def prune_dirty_videos(manifest, site):
+    """Preserve baseline records verbatim; remove only rejected appended records.
+
+    Delete only the removed records' covers, and only when no remaining manifest
+    reference uses them. Never sweep unrelated static assets.
+    """
+    preserved = set(manifest.setdefault('preserved_seed_bvids', [v['bvid'] for v in manifest['videos']]))
+    removed = [v for v in manifest['videos'] if v['bvid'] not in preserved and not clean_title(v['title'])]
+    manifest['videos'] = [v for v in manifest['videos'] if v not in removed]
+    references = json.dumps(manifest, ensure_ascii=False)
+    covers = (Path(site) / 'static/covers').resolve()
+    for video in removed:
+        cover = video.get('cover', '')
+        target = (Path(site) / cover.lstrip('/')).resolve()
+        if cover and cover not in references and target.parent == covers and target.is_file():
+            target.unlink()
+    return removed
 
 def channel_for(slug, row):
     name = str(row.get('pid_name_v2') or row.get('tname') or row.get('channel') or row.get('tag_name') or '')
@@ -166,7 +194,7 @@ def compile_videos(capture_dir, site_dir, max_width=480, quality=80, avatar_limi
     manifest_path = site / 'seed_manifest.json'
     manifest = json.loads(manifest_path.read_text())
     preserved = set(manifest.setdefault('preserved_seed_bvids', [v['bvid'] for v in manifest['videos']]))
-    manifest['videos'] = [v for v in manifest['videos'] if v['bvid'] in preserved or clean_title(v['title'])]
+    prune_dirty_videos(manifest, site)
     existing = {v['bvid'] for v in manifest['videos']}
     covers = site / 'static/covers'; covers.mkdir(parents=True, exist_ok=True)
     decoded = {}; rejected = []

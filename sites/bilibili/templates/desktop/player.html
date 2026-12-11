@@ -98,7 +98,7 @@
         <div class="d-side-tabs">
           <button type="button" class="d-side-tab {% if active_tab == 'intro' %}active{% endif %}" data-side-tab="intro">简介</button>
           <button type="button" class="d-side-tab {% if active_tab == 'comments' %}active{% endif %}" data-side-tab="comments">
-            评论 <span class="cnt" id="d-cmt-tab-cnt">{{ comments | length }}</span>
+            评论 <span class="cnt" id="d-cmt-tab-cnt">{{ total_comments }}</span>
           </button>
           <button type="button" class="d-side-tab {% if active_tab == 'danmaku' %}active{% endif %}" data-side-tab="danmaku">
             弹幕 <span class="cnt" id="d-dm-tab-cnt">{{ danmaku_rows | length }}</span>
@@ -195,6 +195,23 @@
                     <span>{{ c.created_at | fmt_datetime }}</span>
                     <button type="button" class="{% if c.is_liked %}active{% endif %}" data-d-cmt-like="{{ c.id }}">👍 <span>{{ c.likes }}</span></button>
                   </div>
+                  {% if c.replies %}
+                  <div class="d-cmt-replies" data-parent-id="{{ c.id }}">
+                    {% for rep in c.replies %}
+                    <div class="d-cmt-item" data-reply-id="{{ rep.id }}">
+                      <img src="{{ rep.author_avatar }}" alt="{{ rep.author }}">
+                      <div class="d-cmt-body">
+                        <div class="d-cmt-author">{{ rep.author }}</div>
+                        <div class="d-cmt-text">{{ rep.content }}</div>
+                        <div class="d-cmt-foot">
+                          <span>{{ rep.created_at | fmt_datetime }}</span>
+                          <button type="button" class="{% if rep.is_liked %}active{% endif %}" data-d-cmt-like="{{ rep.id }}">👍 <span>{{ rep.likes }}</span></button>
+                        </div>
+                      </div>
+                    </div>
+                    {% endfor %}
+                  </div>
+                  {% endif %}
                 </div>
               </div>
               {% endfor %}

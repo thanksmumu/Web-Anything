@@ -308,6 +308,15 @@
       el.className = 'dm-item';
       el.textContent = item.text;
       el.style.color = item.color || '#ffffff';
+      if (item.mode === 'top' || item.mode === 'bottom') {
+        el.style.left = '50%';
+        el.style.transform = 'translateX(-50%)';
+        if (item.mode === 'bottom') el.style.bottom = '16px';
+        else el.style.top = '14px';
+        dmLayer.appendChild(el);
+        setTimeout(() => el.remove(), 4000 / speed);
+        return;
+      }
       const lane = Math.floor(Math.random() * 6);
       el.style.top = `${14 + lane * 30}px`;
       el.style.left = '100%';

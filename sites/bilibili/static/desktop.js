@@ -363,12 +363,22 @@
       let speedIdx = 0;
 
       let dmLane = 0;
-      function spawnDanmaku(text, color = '#ffffff') {
+      function spawnDanmaku(text, color = '#ffffff', mode = 'scroll') {
         if (!dmEnabled || !dmLayer || !text) return;
         const el = document.createElement('div');
         el.className = 'd-dm-item';
         el.textContent = text;
         el.style.color = color || '#ffffff';
+        if (mode === 'top' || mode === 'bottom') {
+          el.style.animation = 'none';
+          el.style.left = '50%';
+          el.style.transform = 'translateX(-50%)';
+          if (mode === 'bottom') el.style.bottom = '16px';
+          else el.style.top = '12px';
+          dmLayer.appendChild(el);
+          setTimeout(() => el.remove(), 4000);
+          return;
+        }
         const lane = dmLane % 5;
         dmLane += 1;
         el.style.top = `${10 + lane * 34}px`;
@@ -427,7 +437,7 @@
         bvid,
         receiveDanmaku(dm, totalCount) {
           dmList.push(dm);
-          spawnDanmaku(dm.text, dm.color);
+          spawnDanmaku(dm.text, dm.color, dm.mode);
           prependDanmakuRow(dm);
           const cnt = document.getElementById('d-dm-count');
           if (cnt && totalCount !== undefined) cnt.textContent = fmtCount(totalCount);
@@ -444,23 +454,27 @@
         },
       };
 
-      dmList.slice(0, 3).forEach((d, idx) => setTimeout(() => spawnDanmaku(d.text, d.color), 300 + idx * 750));
+      let previousDmSec = curSec;
+      function dispatchDanmaku(sec) {
+        const wrapped = sec < previousDmSec;
+        for (const dm of dmList) {
+          const at = Number(dm.time_sec || 0);
+          if (wrapped ? (at > previousDmSec || at <= sec) : (at > previousDmSec && at <= sec)) {
+            spawnDanmaku(dm.text, dm.color, dm.mode);
+          }
+        }
+        previousDmSec = sec;
+      }
 
       renderFrame();
       let lastRaf = performance.now();
-      let lastDmInt = -1;
       function rafLoop(now) {
         const dt = Math.max(0, Math.min(0.1, (now - lastRaf) / 1000));
         lastRaf = now;
         if (playing) {
           curSec = (curSec + dt * speeds[speedIdx]) % duration;
           renderFrame();
-          const secInt = Math.floor(curSec);
-          if (secInt !== lastDmInt) {
-            lastDmInt = secInt;
-            const hit = dmList.find((d) => Math.abs((d.time_sec || 0) - secInt) <= 1);
-            if (hit && Math.random() < 0.35) spawnDanmaku(hit.text, hit.color);
-          }
+          dispatchDanmaku(curSec);
         }
         if (motionEngine) motionEngine.draw(curSec);
         requestAnimationFrame(rafLoop);
@@ -572,7 +586,7 @@
             inp.value = '';
             const dm = data.danmaku || { text, time_sec: Math.floor(curSec), color, author: '我' };
             dmList.push(dm);
-            spawnDanmaku(dm.text, dm.color);
+            spawnDanmaku(dm.text, dm.color, dm.mode);
             prependDanmakuRow(dm);
             const cnt = document.getElementById('d-dm-count');
             if (cnt && data.danmaku_count !== undefined) cnt.textContent = fmtCount(data.danmaku_count);

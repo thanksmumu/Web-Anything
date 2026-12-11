@@ -66,3 +66,35 @@ def test_stage2_real_seed_routes_persistence_and_complete_pagination():
     assert report['paginated_videos']>=1000
     assert report['raw_gate_report']['gates']['mutation_reload_persistence']['checked']==5
     assert report['raw_gate_report']['gates']['no_hardcoded_catalog']['checked']==5
+
+
+def test_title_filter_and_prune_preserves_baseline_and_shared_covers(tmp_path):
+    from bilibili_capture_catalog import clean_title, prune_dirty_videos
+    for title in ['视频回顾', '亲证', '查看详情', '立即观看', '点击播放', ' 看 MV › ', '<b>更多</b>', '收藏', '123', '！！']:
+        assert not clean_title(title), title
+    for title in ['初见', '实验', '正视', '如何查看详情页的源代码', '视频回顾：我的十年']:
+        assert clean_title(title) == title
+    covers = tmp_path / 'static/covers'
+    covers.mkdir(parents=True)
+    for name in ['baseline', 'orphan', 'shared', 'unrelated']:
+        (covers / f'{name}.jpg').write_bytes(b'cover')
+    baseline = dict(bvid='base', title='视频回顾', cover='/static/covers/baseline.jpg')
+    keep = dict(bvid='keep', title='初见', cover='/static/covers/shared.jpg')
+    manifest = dict(preserved_seed_bvids=['base'], videos=[baseline.copy(), keep,
+        dict(bvid='bad1', title='亲证', cover='/static/covers/orphan.jpg'),
+        dict(bvid='bad2', title='看MV', cover='/static/covers/shared.jpg')])
+    assert len(prune_dirty_videos(manifest, tmp_path)) == 2
+    assert manifest['videos'] == [baseline, keep]
+    assert not (covers / 'orphan.jpg').exists()
+    assert all((covers / f'{n}.jpg').exists() for n in ['baseline', 'shared', 'unrelated'])
+
+
+def test_full_catalog_engagement_and_three_detail_surfaces():
+    code = 'import sys,json; sys.path.insert(0, "tools/coupled-pipeline"); import verify_bilibili_engagement as v; print(json.dumps(v.verify()))'
+    result = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + '\n' + result.stderr
+    report = json.loads(result.stdout)
+    assert report['passed'] and report['coverage_percent'] == 100
+    assert len(report['detail_checks']) == 15
+    assert report['reset_byte_identical']
+    assert report['engagement_gate']['passed']

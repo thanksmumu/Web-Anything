@@ -2,6 +2,6 @@
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
 {% block title %}相簿画廊 - 哔哩哔哩{% endblock %}
-{% block body %}<main class="s2-shell"><div class="s2-hero"><h1>绘你所想，拍你所爱</h1><p>浏览采集作品与影像，点击图片放大欣赏。</p></div><nav class="s2-tabs">{% for key,label in [('all','全部'),('artwork','插画与漫画'),('photography','纪实影像')] %}<a class="{{ 'active' if kind==key }}" href="/h?kind={{ key }}">{{ label }}</a>{% endfor %}</nav>
+{% block body %}<main class="s2-shell"><div class="s2-hero"><h1>绘你所想，拍你所爱</h1><p>浏览精选插画与摄影作品，点击图片放大欣赏。</p></div><nav class="s2-tabs">{% for key,label in [('all','全部'),('artwork','插画与漫画'),('photography','纪实影像')] %}<a class="{{ 'active' if kind==key }}" href="/h?kind={{ key }}">{{ label }}</a>{% endfor %}</nav>
 <div class="s2-grid">{% for item in artworks %}<button class="s2-tile" data-lightbox="{{ item.cover }}" data-title="{{ item.title }}"><img src="{{ item.cover }}" alt="{{ item.title }}"><h3>{{ item.title }}</h3></button>{% endfor %}</div>{% include '_pagination.html' %}
 {% if artworks %}<dialog class="s2-dialog" id="art-lightbox"><form method="dialog"><button>关闭</button></form><h2>{{ artworks[0].title }}</h2><img src="{{ artworks[0].cover }}" alt="{{ artworks[0].title }}"></dialog>{% endif %}</main>{% endblock %}

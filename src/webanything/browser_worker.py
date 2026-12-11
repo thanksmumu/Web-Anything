@@ -1472,6 +1472,37 @@ class BrowserWorker:
         except Exception:
             pass
 
+    def scroll_for_lazy_comments(self, session: BrowserSession, *, max_steps: int = 3) -> None:
+        """Hydrate detail comments before DOM/XHR export, then restore viewport.
+
+        Runs even on deep routes with scroll_lazy=False. Bounded bottom sweeps
+        accommodate a growing comment section without chasing an infinite feed.
+        No clicks, submissions, or changes to source request restrictions.
+        """
+        if not re.search(r'/(?:video|opus|detail)(?:/|$)', urllib.parse.urlsplit(session.page.url).path):
+            return
+        original = None
+        try:
+            original = session.page.evaluate('() => ({x: window.scrollX, y: window.scrollY})')
+            for _ in range(max_steps):
+                session.page.evaluate('''() => {
+                    const comment = document.querySelector('#comment, #comments, #commentapp, .comment-container, bili-comments');
+                    if (comment) comment.scrollIntoView({block: 'start', behavior: 'instant'});
+                    else window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'});
+                }''')
+                session.page.wait_for_timeout(350)
+                session.page.evaluate("() => window.scrollTo({top: document.documentElement.scrollHeight, behavior: 'instant'})")
+                session.page.wait_for_timeout(350)
+        except Exception:
+            # Comment hydration is best effort, never a new route failure.
+            pass
+        finally:
+            if original is not None:
+                try:
+                    session.page.evaluate("(p) => window.scrollTo({left: p.x, top: p.y, behavior: 'instant'})", original)
+                except Exception:
+                    pass
+
     def _write_asset_record(
         self,
         *,
@@ -1700,6 +1731,7 @@ class BrowserWorker:
         shared_pool_dir.mkdir(parents=True, exist_ok=True)
         if scroll_lazy:
             self._scroll_for_lazy_assets(session)
+        self.scroll_for_lazy_comments(session)
         self._settle_page(session.page, networkidle_ms=1_200, post_ms=150)
         snapshot = session.page.evaluate(
             SNAPSHOT_SCRIPT,

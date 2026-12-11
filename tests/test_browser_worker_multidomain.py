@@ -168,3 +168,34 @@ def test_browser_worker_follows_target_blank_and_manages_tabs(tmp_path: Path) ->
     finally:
         worker.close()
         srv.shutdown()
+
+
+@pytest.mark.parametrize('path', ['/video/BV123', '/opus/123', '/manga/detail/123'])
+@pytest.mark.parametrize('fail', [False, True])
+def test_detail_comment_scroll_restores_viewport(path, fail):
+    from types import SimpleNamespace
+    class Page:
+        url = 'https://www.bilibili.com' + path
+        def __init__(self):
+            self.calls = []
+            self.waits = []
+        def evaluate(self, script, arg=None):
+            self.calls.append((script, arg))
+            if 'scrollX' in script:
+                return {'x': 7, 'y': 42}
+            if fail and 'querySelector' in script:
+                raise RuntimeError('navigation during scroll')
+        def wait_for_timeout(self, delay):
+            self.waits.append(delay)
+    page = Page()
+    BrowserWorker.scroll_for_lazy_comments(None, SimpleNamespace(page=page))
+    assert page.calls[-1][1] == {'x': 7, 'y': 42}
+    assert len(page.waits) <= 6
+    if not fail:
+        assert sum('document.documentElement.scrollHeight' in call[0] for call in page.calls) == 6
+
+
+def test_comment_scroll_skips_listing_routes():
+    from types import SimpleNamespace
+    page = SimpleNamespace(url='https://www.bilibili.com/?next=/video/BV123')
+    BrowserWorker.scroll_for_lazy_comments(None, SimpleNamespace(page=page))

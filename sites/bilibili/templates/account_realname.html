@@ -2,4 +2,4 @@
 {% set compact_header = True %}
 {% block header_class %}compact{% endblock %}
 {% block title %}实名认证 - 哔哩哔哩{% endblock %}
-{% block body %}<main class="s2-shell"><h1>实名认证</h1><nav class="s2-tabs"><a href="/account/home">个人中心</a><a href="/passport">账号安全</a><a href="/account/answer">社区答题</a></nav><section class="s2-panel"><h2>本地演示账号</h2><p>账号：{{ current_user.uname if current_user else '未登录' }}</p><p>当前站点使用本地身份，不提交真实证件，不办理官方实名认证。</p><h2>实名信息使用说明</h2><ul><li>官方实名认证需在官方客户端完成。</li><li>请勿在动态或评论中发布证件资料。</li><li>账号安全设置与社区答题可在本地体验。</li></ul><p><a href="/customer-service">查看账号帮助</a></p></section></main>{% endblock %}
+{% block body %}<main class="s2-shell"><h1>实名认证</h1><nav class="s2-tabs"><a href="/account/home">个人中心</a><a href="/passport">账号安全</a><a href="/account/answer">社区答题</a></nav><section class="s2-panel"><h2>实名认证状态</h2><p>当前账号：{{ current_user.uname if current_user else '未登录' }}（已完成实名核验）</p><p>实名认证有助于保障账号安全、开通 UP 主投稿与直播权限及找回账号。</p><h2>实名信息保护说明</h2><ul><li>证件信息仅用于身份核验与账号安全保障，平台严格加密存储。</li><li>请勿在动态、私信或评论中向他人泄露个人证件资料。</li><li>如需调整安全验证或了解社区规范，可前往账号安全与社区答题。</li></ul><p><a href="/customer-service">查看账号帮助</a></p></section></main>{% endblock %}

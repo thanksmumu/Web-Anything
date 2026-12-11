@@ -74,7 +74,8 @@
           </a>
           <div class="btopic-card-foot">
             <a href="/video/{{ v.bvid }}">查看作品</a>
-            <a href="/video/{{ v.bvid }}#comment-list">评论交流</a>
+            <span>▶ {{ v.views | fmt_count }}</span>
+            <span>{{ v.pubdate | fmt_date }}</span>
             <button data-s2-action="/api/video/{{ v.bvid }}/action" data-payload='{"action":"like"}'>点赞 {{ v.likes | fmt_count }}</button>
           </div>
         </article>

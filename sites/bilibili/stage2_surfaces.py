@@ -246,7 +246,7 @@ def register_stage2(app, current_user, manga_catalog):
     @app.get('/customer-service/<topic>')
     def support_topic(topic):
         topics={
-            'recover':('账号找回说明','账号找回应在官方客户端的登录帮助入口办理。本地演示账号可使用登录弹窗切换，不处理真实账号申诉。','/passport','查看本地账号状态'),
+            'recover':('账号找回申诉','可通过绑定手机号、邮箱或安全中心进行账号核验与登录状态管理，如需协助可前往安全中心查看当前会话。','/passport','前往账号安全中心'),
             'phone':('绑定手机说明','修改真实绑定手机需通过官方账号安全中心完成验证。本地站点不收集手机号验证码或办理官方换绑。','/passport/account/security','查看安全中心'),
             'community':('社区违规反馈','请保留问题内容的位置与描述，避免二次传播隐私或攻击内容；可先阅读公约了解处理标准。','/html/community.html','阅读社区公约'),
             'appeal':('封禁处理说明','公示展示违规原因与处罚类型。真实账号的封禁申诉需通过官方客服提交，本地站点可浏览公示和众裁。','/blackroom/ban','浏览处理公示'),

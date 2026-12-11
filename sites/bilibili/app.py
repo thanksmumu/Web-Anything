@@ -847,14 +847,8 @@ def user_space(uid: int, subtab: str = ""):
         _attach_preview_frames(conn, uploaded, uid=viewer["uid"] if viewer else None)
         # Channel collection so creator space always shows a rich "合集推荐" row like real space.bilibili.com
         primary_ch = uploaded[0]["channel"] if uploaded else "知识"
-        collection_videos = [
-            dict(r)
-            for r in conn.execute(
-                "SELECT * FROM videos ORDER BY (channel = ?) DESC, views DESC LIMIT 5",
-                (primary_ch,),
-            ).fetchall()
-        ]
-        collection_videos = [v for v in collection_videos if v["bvid"] not in {x["bvid"] for x in uploaded}]
+        # Real Bilibili space: only show collections composed of this creator's OWN videos (never inject other creators' videos!)
+        collection_videos = uploaded[3:8] if len(uploaded) >= 4 else []
         _attach_preview_frames(conn, collection_videos, uid=viewer["uid"] if viewer else None)
         fav_videos = [
             dict(r)
@@ -1691,8 +1685,19 @@ def playlist_view_page(list_id: str | None = None):
             user=get_current_user(conn)
             vids=[dict(r) for r in conn.execute("SELECT DISTINCT v.* FROM favorite_items f JOIN videos v ON v.bvid=f.bvid WHERE f.uid=? ORDER BY v.pubdate DESC",(user['uid'] if user else 0,))]
             if not vids: return render_template("auth_required.html",page_title="收藏播单",prompt="收藏视频后可在这里连续浏览",query="")
+            playlist_title = "我的收藏播单"
+        elif lid.startswith("up-") and lid[3:].isdigit():
+            up_uid = int(lid[3:])
+            up_vids = [dict(r) for r in conn.execute("SELECT * FROM videos WHERE owner_mid = ? ORDER BY pubdate DESC", (up_uid,)).fetchall()]
+            if up_vids:
+                vids = up_vids
+                playlist_title = f"{up_vids[0]['owner_name']} 的投稿合集"
+            else:
+                playlist_title = "高能精选合集 · 热门连播单"
+        else:
+            playlist_title = "高能精选合集 · 热门连播单"
         current_v = next((v for v in vids if v["bvid"] == bvid_q), vids[0])
-        playlist = {"id": lid, "title": "高能精选合集 · 热门连播单"}
+        playlist = {"id": lid, "title": playlist_title}
         return render_template("playlist_view.html", playlist=playlist, current_video=current_v, videos=vids, query="")
     finally:
         conn.close()
