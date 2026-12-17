@@ -62,6 +62,8 @@ SAAS_MARKETING_HOSTS: tuple[str, ...] = (
     "trust.",
     "status.",
     "security.",
+    "shop.",
+    "merch.",
 )
 
 SAAS_LEGAL_HELP_HOSTS: tuple[str, ...] = (
@@ -71,6 +73,10 @@ SAAS_LEGAL_HELP_HOSTS: tuple[str, ...] = (
     "privacy.",
     "terms.",
     "policies.",
+    "developers.",
+    "developer.",
+    "docs.",
+    "changelog.",
 )
 
 SAAS_MARKETING_PREFIXES: tuple[str, ...] = (
@@ -114,6 +120,13 @@ SAAS_MARKETING_PREFIXES: tuple[str, ...] = (
     "/for-teams",
     "/for-enterprise",
     "/why-",
+    "/shophappy",
+    "/opc/buy",
+    "/checkout/upgrade",
+    "/billing/upgrade",
+    "/merch",
+    "/swag",
+    "/certification/badges",
 )
 
 SAAS_LEGAL_HELP_PREFIXES: tuple[str, ...] = (
@@ -134,6 +147,15 @@ SAAS_LEGAL_HELP_PREFIXES: tuple[str, ...] = (
     "/help",
     "/support",
     "/faq",
+    "/developers",
+    "/widget-docs",
+    "/changelog",
+    "/blueprints",
+    "/docs/api",
+    "/docs/sdk",
+    "/docs/meeting-sdk",
+    "/docs/mcp",
+    "/docs/ai-services",
     "/docs/getting-started",
     "/docs/writing-and-editing",
     "/docs/policies",

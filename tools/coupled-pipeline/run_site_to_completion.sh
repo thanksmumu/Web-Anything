@@ -26,6 +26,8 @@ parallel_waves=${WEBANYTHING_PARALLEL_WAVES:-1}
 parallel_verify=${WEBANYTHING_PARALLEL_VERIFY:-0}
 wave_concurrency=${WEBANYTHING_WAVE_CONCURRENCY:-3}
 allow_auto_recapture=${WEBANYTHING_AUTO_RECAPTURE:-1}
+max_recapture_cycles=${WEBANYTHING_MAX_RECAPTURE_CYCLES:-1}
+recapture_cycles_used=0
 browser_backend=${WEBANYTHING_BROWSER_BACKEND:-direct}
 browser_worker_pid=""
 browser_worker_ready="$run_root/.session/browser-worker.json"
@@ -1124,6 +1126,11 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
     "$ledger_py" -B "${ledger_args[@]}" >"$run_root/fidelity-ledger-c${cycle}.json" 2>"$run_root/fidelity-ledger-c${cycle}.log" || true
 
     if [[ "$allow_auto_recapture" == "1" && -f "$ledger_out/web_recapture_requests.json" && -f "$script_dir/web_prescan.py" ]]; then
+      if [[ "$max_recapture_cycles" -gt 0 && "$recapture_cycles_used" -ge "$max_recapture_cycles" ]]; then
+        log "Auto-Recapture Gate: reached WEBANYTHING_MAX_RECAPTURE_CYCLES=$max_recapture_cycles; freezing source scope for clean convergence"
+        export WEBANYTHING_AUTO_RECAPTURE=0
+        allow_auto_recapture=0
+      else
       recap_needed=$("$ledger_py" - "$ledger_out/web_recapture_requests.json" <<'PY'
 import json, sys
 try:
@@ -1134,7 +1141,7 @@ except Exception:
 PY
       )
       if [[ "${recap_needed:-0}" -gt 0 ]]; then
-        log "Auto-Recapture Gate: capturing $recap_needed missing Web URL/action_path target(s) via headless browser before repair Builder"
+        log "Auto-Recapture Gate: capturing $recap_needed missing Web URL/action_path target(s) via headless browser before repair Builder (round $((recapture_cycles_used + 1))/$max_recapture_cycles)"
         WEBANYTHING_FORCE_HEADLESS=1 "$ledger_py" -B "$script_dir/web_prescan.py" recapture \
           --site-id "$site_id" \
           --url "$source_url" \
@@ -1142,12 +1149,14 @@ PY
           --storage-state "$storage_state" \
           --requests "$ledger_out/web_recapture_requests.json" \
           >"$run_root/auto-recapture-c${cycle}.json" 2>"$run_root/auto-recapture-c${cycle}.log" || log "warning: auto-recapture exited non-zero; continuing to Builder"
+        recapture_cycles_used=$((recapture_cycles_used + 1))
         if [[ -f "$script_dir/verifier_shards.py" ]]; then
           "$ledger_py" -B "$script_dir/verifier_shards.py" record-recapture \
             --requests "$ledger_out/web_recapture_requests.json" \
             --attempts "$ledger_out/recapture-attempts.json" >/dev/null 2>&1 || true
         fi
         "$ledger_py" -B "${ledger_args[@]}" >"$run_root/fidelity-ledger-c${cycle}-post.json" 2>>"$run_root/fidelity-ledger-c${cycle}.log" || true
+      fi
       fi
     fi
     if [[ -f "$ledger_out/affected_shards.json" && -f "$script_dir/wave_planner.py" ]]; then

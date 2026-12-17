@@ -347,3 +347,92 @@ elif script == "run_independent_verifier.mjs":
     assert max(w2[0]["t_start"], w2[1]["t_start"]) < min(w2[0]["t_end"], w2[1]["t_end"]), (
         f"Expected Wave 2 shards to execute concurrently, got {w2}"
     )
+
+
+def test_route_scope_blocks_dev_docs_merch_and_checkout_boundaries() -> None:
+    for url in (
+        "https://developers.zoom.us/docs/meeting-sdk/auth/jwt/",
+        "https://developers.reddit.com/docs",
+        "https://www.tradingview.com/widget-docs/widgets/charts/advanced-chart",
+        "https://us05web.zoom.us/shophappy",
+        "https://us05web.zoom.us/opc/buy/config?plan=pro",
+        "https://www.kaggle.com/certification/badges/user1/101",
+    ):
+        info = classify_route_scope(url, url)
+        assert info["tier"] == "boundary", (url, info)
+        assert info["gate_priority"] == "P1"
+
+    for core_url in (
+        "https://www.tradingview.com/crypto-screener/",
+        "https://www.tradingview.com/markets/stocks-usa/",
+        "https://www.reddit.com/r/LocalLLaMA/",
+        "https://www.kaggle.com/competitions",
+        "https://us05web.zoom.us/myhome",
+    ):
+        info = classify_route_scope(core_url, core_url)
+        assert info["tier"] == "core", (core_url, info)
+
+
+def test_fidelity_ledger_caps_converged_entity_families_and_filters_boundary_recapture(tmp_path: Path) -> None:
+    import fidelity_ledger as fl
+
+    cand = tmp_path / "sites" / "demo"
+    cand.mkdir(parents=True)
+    ev = tmp_path / "evidence"
+    routes_dir = ev / "authorized-browser-export" / "routes"
+    graph_dir = ev / "web_graph"
+    routes_dir.mkdir(parents=True)
+    graph_dir.mkdir(parents=True)
+
+    # Seed 2 already-captured clean samples for /r/{entity} and 1 dev-doc boundary page with missing state shot
+    for idx, sub in enumerate(("LocalLLaMA", "MachineLearning")):
+        stem = f"sub_{idx}"
+        (routes_dir / f"{stem}.source-visible.png").write_bytes(b"png")
+        (routes_dir / f"{stem}.json").write_text(
+            json.dumps(
+                {
+                    "source_url": f"https://www.reddit.com/r/{sub}/",
+                    "canonical_local_route": f"/r/{sub}",
+                    "title": f"r/{sub}",
+                    "visible_text": f"Welcome to r/{sub} community feed with posts and comments",
+                }
+            ),
+            encoding="utf-8",
+        )
+    (routes_dir / "devdoc.source-visible.png").write_bytes(b"png")
+    (routes_dir / "devdoc.json").write_text(
+        json.dumps(
+            {
+                "source_url": "https://developers.reddit.com/docs",
+                "canonical_local_route": "/developers/docs",
+                "title": "Dev Docs",
+                "visible_text": "Developer documentation",
+                "in_page_states": [{"state_id": "s_doc", "trigger_label": "Menu"}],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    # coverage_report suggests unbounded sibling subreddits, boundary dev docs, AND 1 genuine missing core route!
+    (graph_dir / "coverage_report.json").write_text(
+        json.dumps(
+            {
+                "suggested_recapture": [
+                    {"url": "https://www.reddit.com/r/sexandthecity/", "route_family": "/r/sexandthecity", "action": "Continue incremental capture"},
+                    {"url": "https://www.reddit.com/r/GossipGirl/", "route_family": "/r/GossipGirl", "action": "Continue incremental capture"},
+                    {"url": "https://developers.zoom.us/docs/api/meetings/", "route_family": "/docs/api/meetings", "action": "Continue incremental capture"},
+                    {"url": "https://www.reddit.com/explore/", "route_family": "/explore", "action": "Continue incremental capture"},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    out = fl.build_fidelity_ledger(candidate_root=cand, evidence_dir=ev)
+    bundle = out["recapture_bundle"]
+    urls = [r["url"] for r in bundle["requests"]]
+    assert urls == ["https://www.reddit.com/explore/"], f"Expected only genuinely missing core route, got {urls}"
+    assert bundle["action_paths"] == [], f"Boundary dev-doc action_path must be skipped, got {bundle['action_paths']}"
+    assert bundle["filter_stats"]["family_converged_skipped"] == 2
+    assert bundle["filter_stats"]["boundary_skipped"] == 1
+    assert bundle["filter_stats"]["action_boundary_skipped"] == 1

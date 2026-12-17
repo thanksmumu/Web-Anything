@@ -112,6 +112,156 @@ def _family_bucket(route: str) -> str:
     return re.sub(r"[^a-zA-Z0-9]+", "_", seg).strip("_").lower() or "home"
 
 
+_DYNAMIC_ENTITY_PREFIXES: frozenset[str] = frozenset(
+    {
+        "r",
+        "u",
+        "user",
+        "users",
+        "profile",
+        "profiles",
+        "member",
+        "members",
+        "chart",
+        "charts",
+        "script",
+        "scripts",
+        "symbol",
+        "symbols",
+        "broker",
+        "brokers",
+        "code",
+        "notebook",
+        "notebooks",
+        "dataset",
+        "datasets",
+        "model",
+        "models",
+        "competition",
+        "competitions",
+        "organization",
+        "organizations",
+        "c",
+        "store",
+        "stores",
+        "restaurant",
+        "restaurants",
+        "item",
+        "items",
+        "product",
+        "products",
+        "explore",
+        "topic",
+        "topics",
+        "category",
+        "categories",
+        "tag",
+        "tags",
+        "idea",
+        "ideas",
+        "discussion",
+        "discussions",
+        "post",
+        "posts",
+        "thread",
+        "threads",
+        "video",
+        "videos",
+        "channel",
+        "channels",
+        "space",
+        "spaces",
+    }
+)
+
+_STRUCTURAL_SUBTABS: frozenset[str] = frozenset(
+    {
+        "comments",
+        "wiki",
+        "about",
+        "settings",
+        "competitions",
+        "datasets",
+        "models",
+        "code",
+        "discussion",
+        "discussions",
+        "leaderboard",
+        "rules",
+        "overview",
+        "data",
+        "edit",
+        "saved",
+        "upvoted",
+        "downvoted",
+        "hidden",
+        "following",
+        "followers",
+        "publications-scripts",
+        "reviews",
+        "ideas",
+    }
+)
+
+_ROOT_SECTIONS: frozenset[str] = frozenset(
+    {
+        "home",
+        "search",
+        "settings",
+        "account",
+        "accounts",
+        "profile",
+        "markets",
+        "screener",
+        "crypto-screener",
+        "trading",
+        "news",
+        "learn",
+        "benchmarks",
+        "meeting",
+        "meetings",
+        "wc",
+        "recordings",
+        "chat",
+        "contacts",
+        "scheduler",
+        "checkout",
+        "orders",
+        "favorites",
+        "pickup",
+        "feed",
+        "notifications",
+        "submit",
+        "login",
+        "signin",
+        "signup",
+    }
+)
+
+
+def _template_family_key(route_or_path: str) -> str:
+    """Collapse unbounded entity URLs into canonical template families for recapture convergence."""
+    norm = normalize_route_family(route_or_path).split("?", 1)[0].rstrip("/") or "/"
+    parts = [p for p in norm.split("/") if p]
+    if not parts:
+        return "/"
+    p0 = parts[0].lower()
+    if p0 in _DYNAMIC_ENTITY_PREFIXES:
+        if len(parts) == 1:
+            return f"/{p0}"
+        if len(parts) == 2:
+            return f"/{p0}/{{entity}}"
+        p2 = parts[2].lower()
+        sub = p2 if p2 in _STRUCTURAL_SUBTABS else "{item}"
+        return f"/{p0}/{{entity}}/{sub}"
+    # Root-level /<username>/<profile_tab> (e.g. Kaggle /kishor1123/datasets, /deeplumiere/following)
+    if len(parts) == 2 and p0 not in _ROOT_SECTIONS and parts[1].lower() in _STRUCTURAL_SUBTABS:
+        return f"/{{entity}}/{parts[1].lower()}"
+    if len(parts) >= 3:
+        return "/" + "/".join(parts[:2])
+    return norm
+
+
 def _read_json(path: Path | None) -> dict[str, Any]:
     if path is None or not path.is_file():
         return {}
@@ -135,8 +285,10 @@ def build_fidelity_ledger(
     text_f1_threshold: float = 0.35,
     require_full_page_evidence: bool = False,
     recapture_attempts_path: Path | None = None,
-    max_recapture_per_family: int = 3,
-    max_recapture_total: int = 24,
+    max_recapture_per_family: int = 2,
+    max_captured_samples_per_family: int = 2,
+    max_recapture_total: int = 16,
+    max_action_paths_total: int = 12,
 ) -> dict[str, Any]:
     """Build the unified Web 1:1 Fidelity Ledger, Recapture Queue, and Affected-Shard Repair Plan."""
     candidate_root = candidate_root.resolve()
@@ -237,7 +389,17 @@ def build_fidelity_ledger(
     recapture_requests: list[dict[str, Any]] = []
     action_path_requests: list[dict[str, Any]] = []
     seen_recap_urls: set[str] = set()
+    seen_action_keys: set[str] = set()
     recap_family_counts: dict[str, int] = {}
+    action_family_counts: dict[str, int] = {}
+    captured_family_counts: dict[str, int] = {}
+    recap_filter_stats: dict[str, int] = {
+        "boundary_skipped": 0,
+        "family_converged_skipped": 0,
+        "attempted_skipped": 0,
+        "action_boundary_skipped": 0,
+        "action_cap_skipped": 0,
+    }
     matched_local_routes: set[str] = set()
 
     # Load previously attempted recapture URLs/paths so we never recapture the same target twice
@@ -264,7 +426,13 @@ def build_fidelity_ledger(
         _classify_scope = None
 
     def _enqueue_url(
-        url: str, *, kind: str, route_family: str, reason: str, requires_headed: bool = False
+        url: str,
+        *,
+        kind: str,
+        route_family: str,
+        reason: str,
+        requires_headed: bool = False,
+        is_existing_broken_snapshot: bool = False,
     ) -> None:
         u = str(url or "").strip()
         if not u or u in seen_recap_urls or is_low_value_seo_url(u):
@@ -275,22 +443,33 @@ def build_fidelity_ledger(
         u_path = (pu.path or "/").rstrip("/") or "/"
         u_pq = f"{pu.path or '/'}?{pu.query}" if pu.query else u_path
         if u in attempted_recap_keys or u_path in attempted_recap_keys or u_pq in attempted_recap_keys:
+            recap_filter_stats["attempted_skipped"] += 1
             return
         if _classify_scope is not None and _classify_scope(u_path, u).get("tier") == "boundary":
+            recap_filter_stats["boundary_skipped"] += 1
             return
-        parts_seg = [seg for seg in u_path.split("/") if seg]
-        if len(parts_seg) >= 3:
-            fam_key = "/" + "/".join(parts_seg[:2])
-        else:
-            fam_key = _family_bucket(u_path) or "/"
-        if max_recapture_per_family > 0 and recap_family_counts.get(fam_key, 0) >= max_recapture_per_family:
+        fam_key = _template_family_key(u_path)
+        already_captured = captured_family_counts.get(fam_key, 0)
+        enqueued_here = recap_family_counts.get(fam_key, 0)
+        # Template-family convergence cap: if this dynamic template family already has >= N
+        # clean captured samples, do NOT keep pulling in unbounded sibling entity URLs!
+        if (
+            not is_existing_broken_snapshot
+            and max_captured_samples_per_family > 0
+            and already_captured >= max_captured_samples_per_family
+            and ("{entity}" in fam_key or "{item}" in fam_key or "{id}" in fam_key or "{slug}" in fam_key)
+        ):
+            recap_filter_stats["family_converged_skipped"] += 1
+            return
+        if max_recapture_per_family > 0 and enqueued_here >= max_recapture_per_family:
+            recap_filter_stats["family_converged_skipped"] += 1
             return
         seen_recap_urls.add(u)
-        recap_family_counts[fam_key] = recap_family_counts.get(fam_key, 0) + 1
+        recap_family_counts[fam_key] = enqueued_here + 1
         item = {
             "kind": kind,
             "url": u,
-            "route_family": route_family,
+            "route_family": fam_key,
             "reason": reason,
         }
         if requires_headed:
@@ -310,6 +489,20 @@ def build_fidelity_ledger(
         if routes_dir.is_dir()
         else []
     )
+    # Pre-count already-captured clean samples per canonical template family so dynamic entity
+    # families (e.g. /r/{entity}, /code/{entity}/{item}, /chart/{entity}/{item}) converge cleanly.
+    for _rpath in route_jsons:
+        try:
+            _snap = json.loads(_rpath.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        _rt = str(_snap.get("canonical_local_route") or "/").split("?", 1)[0] or "/"
+        _u = str(_snap.get("source_url") or _snap.get("url") or "")
+        if _classify_scope is not None and _classify_scope(_rt, _u).get("tier") == "boundary":
+            continue
+        if (routes_dir / f"{_rpath.stem}.source-visible.png").is_file() and not _snap.get("auth_redirect_detected"):
+            _fk = _template_family_key(_rt)
+            captured_family_counts[_fk] = captured_family_counts.get(_fk, 0) + 1
     seen_source_routes: set[str] = set()
     for rpath in route_jsons:
         stem = rpath.stem
@@ -383,6 +576,7 @@ def build_fidelity_ledger(
                 route_family=normalize_route_family(src_route),
                 reason=cq["reason"] or "Source hit anti-bot/CAPTCHA/412 risk control; require human-visible verification & recapture, DO NOT fabricate.",
                 requires_headed=True,
+                is_existing_broken_snapshot=True,
             )
         elif is_headless_degraded:
             status = "headless_degraded"
@@ -395,6 +589,7 @@ def build_fidelity_ledger(
                 route_family=normalize_route_family(src_route),
                 reason=cq["reason"] or "Headless source capture degraded; recapture with `web_prescan.py recapture --headed`",
                 requires_headed=True,
+                is_existing_broken_snapshot=True,
             )
         elif auth_wall or is_blank or not has_vis_png or ev_gaps or (require_full_page_evidence and (not has_full_png or not has_dom_html)):
             status = "missing_evidence"
@@ -410,7 +605,13 @@ def build_fidelity_ledger(
                 reasons.append("missing_source_dom_html")
             if ev_gaps:
                 reasons.append(f"verifier_evidence_gap:{len(ev_gaps)}")
-            _enqueue_url(src_url, kind="evidence_gap", route_family=normalize_route_family(src_route), reason="; ".join(reasons))
+            _enqueue_url(
+                src_url,
+                kind="evidence_gap",
+                route_family=normalize_route_family(src_route),
+                reason="; ".join(reasons),
+                is_existing_broken_snapshot=bool(auth_wall or is_blank or not has_vis_png),
+            )
         elif not local_exists or vis_http >= 400:
             status = "missing_impl"
             reasons.append(f"candidate_route_missing_or_http_{vis_http}")
@@ -452,6 +653,21 @@ def build_fidelity_ledger(
                 }
             )
             if not has_shot and src_url and st.get("transition_kind") != "js_navigation":
+                if _classify_scope is not None and _classify_scope(src_route, src_url).get("tier") == "boundary":
+                    recap_filter_stats["action_boundary_skipped"] += 1
+                    continue
+                act_fam = _template_family_key(src_route)
+                act_key = f"{src_route}::{sid or stem}"
+                if act_key in seen_action_keys or src_url in attempted_recap_keys or src_route in attempted_recap_keys:
+                    recap_filter_stats["attempted_skipped"] += 1
+                    continue
+                if (max_action_paths_total > 0 and len(action_path_requests) >= max_action_paths_total) or (
+                    action_family_counts.get(act_fam, 0) >= 2
+                ):
+                    recap_filter_stats["action_cap_skipped"] += 1
+                    continue
+                seen_action_keys.add(act_key)
+                action_family_counts[act_fam] = action_family_counts.get(act_fam, 0) + 1
                 steps = st.get("action_path") or [
                     {
                         "action": "click",
@@ -655,6 +871,7 @@ def build_fidelity_ledger(
         "requests": recapture_requests,
         "visible_recapture_requests": visible_recapture_requests,
         "action_paths": action_path_requests,
+        "filter_stats": recap_filter_stats,
     }
     affected_shards = {
         "schema_version": 1,
