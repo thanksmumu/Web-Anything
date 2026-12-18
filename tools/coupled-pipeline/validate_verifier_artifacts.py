@@ -260,7 +260,8 @@ def _load_attempted_recapture_routes(path: Path | None) -> set[str]:
 
 
 _UNRECOVERABLE_SOURCE_RE = re.compile(
-    r"source shows .{0,40}\b(?:404|403|410)\b|no loaded in-origin source|no in-origin (?:preview|source) reference|authorized inventory reports 0",
+    r"source shows .{0,40}\b(?:404|403|410)\b|no loaded in-origin source|no in-origin (?:preview|source) reference|authorized inventory reports 0|"
+    r"separate\s+recapture\s+required|source\s+capture\s+contains.{0,80}not\s+the\s+rendered|recapture\s+the\s+public\s+version",
     re.IGNORECASE,
 )
 
@@ -319,6 +320,14 @@ def normalize_failure(
         if scope_info["tier"] == "boundary" and gate_low == "cross_route_integrity" and not local_broken:
             priority = "P1"
             policy_reason = "boundary_non_broken_cross_route"
+        elif (
+            frozen_source_evidence
+            and gate_low == "cross_route_integrity"
+            and not local_broken
+            and _UNRECOVERABLE_SOURCE_RE.search(f"{observed} {expected}")
+        ):
+            priority = "P1"
+            policy_reason = "frozen_source_payload_unrecoverable_local_ok"
         else:
             priority = "P0"
     elif priority == "P0":

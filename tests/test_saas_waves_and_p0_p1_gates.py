@@ -737,3 +737,58 @@ def test_validator_dedups_visual_diff_and_surfaces_low_ssim_drags(tmp_path: Path
     assert vd[0]["routing_action"] == "local_repair"
     assert "theme inversion" in vd[0]["observed"]
     assert "preflight-diff-deals.png" in vd[0]["evidence_paths"]
+
+
+def test_frozen_unrecoverable_source_payload_on_working_cross_route_demotes_p1(tmp_path: Path) -> None:
+    """When Verifier confirms local behavior/persistence works and explicitly states the frozen source
+    capture lacks the rendered payload (separate recapture required), Policy Engine must not deadlock."""
+    vdir = tmp_path / "v_kag_like"
+    vdir.mkdir()
+    (vdir / "verifier-result.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "site_id": "demo",
+                "status": "failed",
+                "gates": {
+                    "candidate_integrity": {"status": "passed"},
+                    "runtime_hygiene": {"status": "passed"},
+                    "sqlite_persistence_reset": {"status": "passed"},
+                    "account_isolation": {"status": "passed"},
+                    "core_visual_fidelity": {"status": "passed"},
+                    "cross_route_integrity": {"status": "failed"},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    (vdir / "preflight-diff.json").write_text(
+        json.dumps({"mean_ssim": 0.8682, "routes": [{"route": "/", "ssim": 0.8682}]}),
+        encoding="utf-8",
+    )
+    (vdir / "repair-package.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "site_id": "demo",
+                "failures": [
+                    {
+                        "id": "W2A-NOTEBOOK-BODIES",
+                        "gate": "cross_route_integrity",
+                        "priority": "P0",
+                        "severity": "critical",
+                        "routing_action": "local_repair",
+                        "route": "/code/demo/study",
+                        "expected": "Match exact original 1251-line public notebook payload",
+                        "observed": "25 cells, Copy & Edit and Save Version persist cleanly. The source capture contains the shell and run metadata, not the rendered cell payload. Separate recapture required for the exact cell payload.",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    summary = vva.validate_and_normalize(vdir, frozen_source_evidence=True, write_files=True)
+    assert summary["p0_p1_summary"]["p0_blockers"] == 0
+    assert summary["p0_p1_summary"]["p1_warnings"] == 1
+    assert summary["promoted_by_policy_engine"] is True
+    assert summary["verifier_status"] == "passed"
