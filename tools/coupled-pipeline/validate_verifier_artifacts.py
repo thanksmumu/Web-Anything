@@ -270,8 +270,13 @@ def normalize_failure(
             priority = "P0"
     elif priority == "P0":
         base_rt = route.split("?", 1)[0] or "/"
+        # 1b) Deterministic boundary scope overrides LLM self-assigned P0 on non-hard-gate checks
+        #     (e.g. visual fidelity on /developers/docs/*, /developers/blog, /pricing) when locally healthy.
+        if scope_info["tier"] == "boundary" and not local_broken:
+            priority = "P1"
+            policy_reason = "boundary_route_non_hard_gate"
         # 2) `severity == minor` outside non-waivable hard gates never blocks convergence.
-        if severity == "minor":
+        elif severity == "minor":
             priority = "P1"
             policy_reason = "minor_non_blocking"
         # 3) High-SSIM (>=0.95) minor geometry/1280 compact nitpicks never block convergence.

@@ -623,3 +623,67 @@ console.log(prompt);
     assert "FROZEN SOURCE SCOPE ACTIVE" in res.stdout
     assert "source_link_404_audit.json" in res.stdout
     assert "browser_worker_client.py" in res.stdout
+
+
+def test_boundary_scope_overrides_llm_explicit_p0_on_non_hard_gate(tmp_path: Path) -> None:
+    """Deterministic boundary classification must demote LLM-assigned P0 visual findings on /developers/docs/*."""
+    vdir = tmp_path / "v_zoom_like"
+    vdir.mkdir()
+    (vdir / "verifier-result.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "site_id": "demo",
+                "status": "failed",
+                "gates": {
+                    "candidate_integrity": {"status": "passed"},
+                    "runtime_hygiene": {"status": "passed"},
+                    "sqlite_persistence_reset": {"status": "passed"},
+                    "account_isolation": {"status": "passed"},
+                    "cross_route_integrity": {"status": "failed"},
+                    "core_visual_fidelity": {"status": "failed"},
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    (vdir / "preflight-diff.json").write_text(
+        json.dumps({"mean_ssim": 0.9062, "routes": [{"route": "/", "ssim": 0.9062}]}),
+        encoding="utf-8",
+    )
+    (vdir / "repair-package.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "site_id": "demo",
+                "failures": [
+                    {
+                        "id": "DEV-DOC-VIS",
+                        "gate": "core_visual_fidelity",
+                        "priority": "P0",
+                        "severity": "major",
+                        "routing_action": "local_repair",
+                        "route": "/developers/docs/rtms",
+                        "expected": "Rich docs table",
+                        "observed": "Shorter rail and dense text; SSIM 0.54",
+                    },
+                    {
+                        "id": "OPC-BUY",
+                        "gate": "cross_route_integrity",
+                        "priority": "P0",
+                        "severity": "major",
+                        "routing_action": "local_repair",
+                        "route": "/opc/buy/config?plan=pro",
+                        "expected": "Checkout stepper",
+                        "observed": "HTTP 200 portal without seats stepper",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    summary = vva.validate_and_normalize(vdir, frozen_source_evidence=True, write_files=True)
+    assert summary["p0_p1_summary"]["p0_blockers"] == 0
+    assert summary["p0_p1_summary"]["p1_warnings"] == 2
+    assert summary["promoted_by_policy_engine"] is True
+    assert summary["verifier_status"] == "passed"
