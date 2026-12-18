@@ -61,11 +61,11 @@ def _load_visual_diff_helpers() -> tuple[Any, Any]:
     return mod.load_route_map, mod.resolve_candidate_route
 
 
-def _discover_registered_flask_get_routes(candidate_root: Path) -> set[str]:
-    """Introspect Flask url_map safely without mutating the candidate."""
+def _load_candidate_flask_app(candidate_root: Path) -> tuple[Any | None, set[str]]:
+    """Introspect Flask app & GET url_map safely without mutating runtime state."""
     app_py = candidate_root / "app.py"
     if not app_py.is_file():
-        return set()
+        return None, set()
     prev_cwd = Path.cwd()
     inserted = False
     try:
@@ -75,6 +75,9 @@ def _discover_registered_flask_get_routes(candidate_root: Path) -> set[str]:
         if str(candidate_root) not in sys.path:
             sys.path.insert(0, str(candidate_root))
             inserted = True
+        for mod_name in list(sys.modules):
+            if mod_name in {"modules", "seeds", "db", "models"} or mod_name.startswith(("modules.", "seeds.")):
+                sys.modules.pop(mod_name, None)
         for pyf in candidate_root.glob("*.py"):
             if pyf.stem not in {"app", "__init__"}:
                 sys.modules.pop(pyf.stem, None)
@@ -85,21 +88,279 @@ def _discover_registered_flask_get_routes(candidate_root: Path) -> set[str]:
         spec.loader.exec_module(mod)
         app = getattr(mod, "app", None)
         if app is None or not hasattr(app, "url_map"):
-            return set()
-        return {
+            return None, set()
+        routes = {
             r.rule
             for r in app.url_map.iter_rules()
             if "GET" in (r.methods or set())
             and not r.rule.startswith(("/static/", "/assets/", "/api/", "/_"))
         }
+        return app, routes
     except Exception:
-        return set()
+        return None, set()
     finally:
         import os
 
         os.chdir(prev_cwd)
         if inserted and str(candidate_root) in sys.path:
             sys.path.remove(str(candidate_root))
+
+
+def _discover_registered_flask_get_routes(candidate_root: Path) -> set[str]:
+    """Introspect Flask url_map safely without mutating the candidate."""
+    _app, routes = _load_candidate_flask_app(candidate_root)
+    return routes
+
+
+_LOCALE_SEGMENT_CODES: frozenset[str] = frozenset(
+    {
+        "ar", "bg", "cs", "da", "de", "el", "en", "es", "et", "fi", "fr", "he",
+        "hi", "hr", "hu", "id", "it", "ja", "ko", "lt", "lv", "ms", "nb", "nl",
+        "no", "pl", "pt", "ro", "ru", "sk", "sl", "sr", "sv", "th", "tr", "uk",
+        "vi", "zh", "zh-cn", "zh-tw", "zh-hk", "pt-br", "en-us", "en-gb", "es-es", "fr-ca",
+    }
+)
+_ASSET_EXT_SKIP_RE = re.compile(
+    r"\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|mjs|cjs|map|woff2?|ttf|otf|eot|"
+    r"mp4|webm|mp3|wav|pdf|zip|gz|tar|dmg|exe|msi|apk|ipa|xml|rss|atom|json|txt)$",
+    re.IGNORECASE,
+)
+_HREF_ATTR_RE = re.compile(r"""href\s*=\s*["']([^"'<>]+)["']""", re.IGNORECASE)
+_ID_SEG_RE = re.compile(r"^(?:\d+|[0-9a-f]{8}-[0-9a-f-]{27}|[0-9a-f]{12,})$", re.IGNORECASE)
+
+
+def _audit_404_family_pattern(path: str) -> str:
+    """Cluster unrouted 404 paths into actionable Flask parameterized route patterns."""
+    clean = (path or "/").split("?", 1)[0].rstrip("/") or "/"
+    parts = [p for p in clean.split("/") if p]
+    if not parts:
+        return "/"
+    if len(parts) >= 2 and parts[0].lower() in _LOCALE_SEGMENT_CODES:
+        tail = ["<id>" if _ID_SEG_RE.match(seg) else seg for seg in parts[1:]]
+        return "/<lang>/" + "/".join(tail)
+    p0 = parts[0].lower()
+    if p0 in _DYNAMIC_ENTITY_PREFIXES:
+        if len(parts) == 2:
+            return f"/{p0}/<slug>"
+        if len(parts) == 3:
+            p2 = parts[2].lower()
+            return f"/{p0}/<slug>/{p2}" if p2 in _STRUCTURAL_SUBTABS else f"/{p0}/<slug>/<item>"
+        if len(parts) >= 4:
+            p2 = parts[2].lower()
+            if p2 in _STRUCTURAL_SUBTABS:
+                return f"/{p0}/<slug>/{p2}/<id>"
+            return f"/{p0}/<slug>/<item>/<subitem>"
+    if any(_ID_SEG_RE.match(seg) for seg in parts):
+        return "/" + "/".join("<id>" if _ID_SEG_RE.match(seg) else seg for seg in parts)
+    return _template_family_key(clean)
+
+
+def _extract_same_origin_target(raw_href: str, seed_hosts: set[str], apex_suffix: str, seed_url: str = "") -> tuple[str, str] | None:
+    href = (raw_href or "").strip()
+    if not href or href.startswith(("#", "javascript:", "mailto:", "tel:", "data:", "blob:")):
+        return None
+    if href.startswith("//"):
+        href = "https:" + href
+    full_url = ""
+    if href.startswith(("http://", "https://")):
+        pu = urllib.parse.urlsplit(href)
+        host = (pu.netloc or "").lower().split(":", 1)[0]
+        if not host:
+            return None
+        same_site = host in seed_hosts or (apex_suffix and (host == apex_suffix or host.endswith("." + apex_suffix)))
+        if not same_site:
+            return None
+        path = pu.path or "/"
+        full_url = href
+    elif href.startswith("/"):
+        path = urllib.parse.urlsplit(href).path or "/"
+        full_url = urllib.parse.urljoin(seed_url, path) if seed_url else path
+    else:
+        return None
+    path = urllib.parse.unquote(path)
+    if not path.startswith("/"):
+        return None
+    if path.startswith(("/static/", "/assets/", "/api/", "/_", "/cdn-cgi/")):
+        return None
+    if _ASSET_EXT_SKIP_RE.search(path):
+        return None
+    if len(path) > 180 or any(ch in path for ch in ("\n", "\r", "\t", " ")):
+        return None
+    return path, full_url
+
+
+def _audit_source_linked_404s(
+    app: Any | None,
+    routes_dir: Path,
+    graph: dict[str, Any],
+    seed_url: str,
+    classify_scope: Any | None,
+    *,
+    max_unique_paths: int = 1000,
+) -> dict[str, Any]:
+    """0-LLM deterministic sweep of same-origin links in captured source pages against Flask url_map.
+
+    Uses `app.url_map.bind(...).match(...)` (read-only, zero DB mutation, <15ms for 1000 links) so
+    clustered missing dynamic routes (e.g. `/<lang>/test`, `/competitions/<slug>/discussion/<id>`)
+    are reported upfront to Builder instead of discovered piece-by-piece by Verifier.
+    """
+    if app is None or not hasattr(app, "url_map"):
+        return {
+            "schema_version": 1,
+            "probed_paths_count": 0,
+            "core_404_count": 0,
+            "boundary_404_count": 0,
+            "core_404_families": [],
+            "boundary_404_families": [],
+        }
+
+    seed_hosts: set[str] = set()
+    apex_suffix = ""
+    if seed_url:
+        sh = (urllib.parse.urlsplit(seed_url).netloc or "").lower().split(":", 1)[0]
+        if sh:
+            seed_hosts.add(sh)
+            parts = sh.split(".")
+            if len(parts) >= 2:
+                apex_suffix = ".".join(parts[-2:])
+
+    # Collect unique paths, prioritizing homepage / primary snapshots first.
+    ordered_paths: list[str] = []
+    seen_paths: set[str] = set()
+    path_sources: dict[str, str] = {}
+    path_full_urls: dict[str, str] = {}
+
+    def _add(raw: str, source_tag: str, page_url: str = "") -> None:
+        if len(ordered_paths) >= max_unique_paths:
+            return
+        extracted = _extract_same_origin_target(raw, seed_hosts, apex_suffix, page_url or seed_url)
+        if not extracted:
+            return
+        p, full_u = extracted
+        norm_p = p.rstrip("/") or "/"
+        if norm_p in seen_paths:
+            return
+        if is_low_value_seo_url(norm_p, ""):
+            return
+        seen_paths.add(norm_p)
+        ordered_paths.append(norm_p)
+        path_sources[norm_p] = source_tag
+        path_full_urls[norm_p] = full_u
+
+    if routes_dir.is_dir():
+        loaded_snaps: list[tuple[int, Path, dict[str, Any]]] = []
+        for jf in sorted(routes_dir.glob("*.json")):
+            snap = _read_json(jf)
+            c_rt = str(snap.get("canonical_local_route") or "").rstrip("/") or "/"
+            prio = 0 if (c_rt == "/" or jf.stem in {"home", "index", "root", "myhome"}) else 1
+            loaded_snaps.append((prio, jf, snap))
+        loaded_snaps.sort(key=lambda x: (x[0], x[1].name))
+        for _prio, jf, snap in loaded_snaps:
+            src_u = str(snap.get("source_url") or "")
+            if src_u:
+                su_host = (urllib.parse.urlsplit(src_u).netloc or "").lower().split(":", 1)[0]
+                if su_host:
+                    seed_hosts.add(su_host)
+            if snap.get("canonical_local_route"):
+                _add(str(snap["canonical_local_route"]), f"snapshot:{jf.stem}", src_u)
+            for lk in snap.get("links") or []:
+                href = lk.get("href") if isinstance(lk, dict) else (lk if isinstance(lk, str) else "")
+                if href:
+                    _add(str(href), f"links:{jf.stem}", src_u)
+            dom_f = routes_dir / f"{jf.stem}.dom.html"
+            if dom_f.is_file() and len(ordered_paths) < max_unique_paths:
+                try:
+                    dom_txt = dom_f.read_text(encoding="utf-8", errors="ignore")[:300_000]
+                except Exception:
+                    dom_txt = ""
+                for m in _HREF_ATTR_RE.finditer(dom_txt):
+                    _add(m.group(1), f"dom:{jf.stem}", src_u)
+
+    for node in graph.get("nodes") or []:
+        if isinstance(node, dict):
+            rt = node.get("canonical_local_route") or node.get("url") or ""
+            if rt:
+                _add(str(rt), "graph:node", str(node.get("url") or seed_url))
+    for edge in graph.get("edges") or []:
+        if isinstance(edge, dict):
+            rt = edge.get("to") or edge.get("target") or edge.get("url") or ""
+            if rt:
+                _add(str(rt), "graph:edge", str(edge.get("url") or seed_url))
+
+    adapter = app.url_map.bind("localhost")
+    try:
+        from werkzeug.exceptions import HTTPException
+        from werkzeug.routing import RequestRedirect
+    except Exception:
+        HTTPException = Exception  # type: ignore[misc,assignment]
+        RequestRedirect = None  # type: ignore[misc,assignment]
+
+    core_groups: dict[str, list[dict[str, str]]] = {}
+    boundary_groups: dict[str, list[dict[str, str]]] = {}
+    core_total = 0
+    boundary_total = 0
+
+    for p in ordered_paths:
+        matched = False
+        for candidate_p in (p, p + "/" if not p.endswith("/") else p.rstrip("/") or "/"):
+            try:
+                adapter.match(candidate_p, method="GET")
+                matched = True
+                break
+            except Exception as exc:
+                if RequestRedirect is not None and isinstance(exc, RequestRedirect):
+                    matched = True
+                    break
+                if HTTPException is not Exception and isinstance(exc, HTTPException):
+                    continue
+        if matched:
+            continue
+        pattern = _audit_404_family_pattern(p)
+        tier = "core"
+        if classify_scope is not None:
+            full_u = path_full_urls.get(p) or (urllib.parse.urljoin(seed_url, p) if seed_url else "")
+            tier = str(classify_scope(p, full_u).get("tier") or "core")
+            # Also check locale-stripped tail for boundary prefixes (e.g. /zh-cn/contactsales, /de/acceptable-use-guidelines)
+            if tier == "core":
+                p_parts = [seg for seg in p.split("/") if seg]
+                if len(p_parts) >= 2 and p_parts[0].lower() in _LOCALE_SEGMENT_CODES:
+                    tail_p = "/" + "/".join(p_parts[1:])
+                    tier = str(classify_scope(tail_p, "").get("tier") or "core")
+        rec = {"path": p, "referenced_in": path_sources.get(p, "")}
+        if tier == "boundary":
+            boundary_total += 1
+            boundary_groups.setdefault(pattern, []).append(rec)
+        else:
+            core_total += 1
+            core_groups.setdefault(pattern, []).append(rec)
+
+    def _pack(groups: dict[str, list[dict[str, str]]]) -> list[dict[str, Any]]:
+        out: list[dict[str, Any]] = []
+        for pat, items in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0])):
+            out.append(
+                {
+                    "pattern": pat,
+                    "count": len(items),
+                    "examples": [x["path"] for x in items[:8]],
+                    "referenced_in": sorted({x["referenced_in"] for x in items if x["referenced_in"]})[:5],
+                    "suggested_fix": (
+                        f"Register one parameterized Flask GET route matching '{pat}' "
+                        f"(resolves {len(items)} unrouted source link(s) at once)."
+                        if ("<" in pat or "{" in pat)
+                        else f"Register a clean Flask GET handler for '{pat}'."
+                    ),
+                }
+            )
+        return out
+
+    return {
+        "schema_version": 1,
+        "probed_paths_count": len(ordered_paths),
+        "core_404_count": core_total,
+        "boundary_404_count": boundary_total,
+        "core_404_families": _pack(core_groups)[:40],
+        "boundary_404_families": _pack(boundary_groups)[:25],
+    }
 
 
 def _family_bucket(route: str) -> str:
@@ -296,7 +557,7 @@ def build_fidelity_ledger(
     load_route_map, resolve_candidate_route = _load_visual_diff_helpers()
 
     route_map = load_route_map(candidate_root, route_map_path)
-    registered_routes = _discover_registered_flask_get_routes(candidate_root)
+    flask_app, registered_routes = _load_candidate_flask_app(candidate_root)
     static_registered = {r for r in registered_routes if "<" not in r}
 
     graph_dir = evidence_dir / "web_graph"
@@ -846,6 +1107,14 @@ def build_fidelity_ledger(
 
     visible_recapture_requests = [r for r in recapture_requests if r.get("requires_headed")]
 
+    source_link_404_audit = _audit_source_linked_404s(
+        flask_app,
+        routes_dir,
+        graph,
+        seed_url,
+        _classify_scope,
+    )
+
     ledger = {
         "schema_version": 1,
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -862,6 +1131,9 @@ def build_fidelity_ledger(
         "recapture_url_count": len(recapture_requests),
         "visible_recapture_url_count": len(visible_recapture_requests),
         "recapture_action_path_count": len(action_path_requests),
+        "source_link_404_core_count": source_link_404_audit["core_404_count"],
+        "source_link_404_core_families_count": len(source_link_404_audit["core_404_families"]),
+        "source_link_404_core_families": source_link_404_audit["core_404_families"][:15],
         "affected_shards_count": len(shards_map),
         "entries": route_entries,
     }
@@ -884,6 +1156,7 @@ def build_fidelity_ledger(
         "ledger": ledger,
         "recapture_bundle": recapture_bundle,
         "affected_shards": affected_shards,
+        "source_link_404_audit": source_link_404_audit,
     }
 
 
@@ -926,6 +1199,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     (out_dir / "affected_shards.json").write_text(
         json.dumps(result["affected_shards"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+    (out_dir / "source_link_404_audit.json").write_text(
+        json.dumps(result["source_link_404_audit"], indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     summary = {k: v for k, v in result["ledger"].items() if k != "entries"}
     print(json.dumps(summary, indent=2, ensure_ascii=False))

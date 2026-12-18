@@ -64,10 +64,12 @@ COMPACT_GEOMETRY_NITPICK_RE = re.compile(
     re.IGNORECASE,
 )
 SEVERE_LOCAL_DEFECT_RE = re.compile(
-    r"(?:\b404\b|\b500\b|\b502\b|\b503\b|crash|exception|traceback|blank\s+page|empty\s+shell|"
+    r"(?:\b404\b|\b500\b|\b502\b|\b503\b|flask\s+not\s+found|http\s+404|http\s+5\d\d|"
+    r"crash|exception|traceback|blank\s+page|empty\s+shell|"
     r"broken\s+img|broken\s+image|naturalwidth|overflow|text\s+overlap|dead\s+(?:button|cta|link)|"
     r"failed\s+to\s+(?:save|persist|load|open)|reverted\s+on\s+reload|does\s+not\s+persist|"
-    r"hijack|bleed|unauthorized|cross-route)",
+    r"hijack|bleed|unauthorized|cross-route|csp\s+violation|inline[- ]script|"
+    r"zero\s+cards|no\s+items\s+found|left\s+the\s+dialog\s+open|no\s+logout|byte-identical)",
     re.IGNORECASE,
 )
 P1_EXTERNAL_AUTH_RE = re.compile(
@@ -235,6 +237,14 @@ def normalize_failure(
     scope_info = classify_route_scope(route, route if "://" in route else "")
     gate_low = gate.lower()
     is_non_waivable = gate_low in NON_WAIVABLE_P0_GATES
+    observed_for_local = _UNRECOVERABLE_SOURCE_RE.sub("", observed)
+    local_broken = bool(SEVERE_LOCAL_DEFECT_RE.search(observed_for_local))
+    routing_override_reason = ""
+    # Concrete local runtime/HTTP/functional defects (404/5xx/CSP/empty shelf/broken dialog/auth)
+    # are ALWAYS locally repairable code defects — never stall Builder by tagging them evidence_gap.
+    if local_broken and routing == "evidence_gap":
+        routing = "local_repair"
+        routing_override_reason = "local_runtime_or_functional_defect"
     explicit_prio = str(item.get("priority") or "").strip().upper()
     policy_reason = ""
     if explicit_prio in VALID_PRIORITIES:
@@ -250,13 +260,16 @@ def normalize_failure(
             priority = "P0"
 
     # Policy Engine Decoupling (Discovery vs Verdict):
-    # 1) Non-waivable P0 hard gates NEVER get downgraded.
+    # 1) Non-waivable P0 hard gates NEVER get downgraded, EXCEPT non-broken boundary
+    #    cross_route_integrity advisories (e.g. HTTP 200 portal page for /opc/buy/config).
     if is_non_waivable:
-        priority = "P0"
+        if scope_info["tier"] == "boundary" and gate_low == "cross_route_integrity" and not local_broken:
+            priority = "P1"
+            policy_reason = "boundary_non_broken_cross_route"
+        else:
+            priority = "P0"
     elif priority == "P0":
         base_rt = route.split("?", 1)[0] or "/"
-        observed_for_local = _UNRECOVERABLE_SOURCE_RE.sub("", observed)
-        local_broken = bool(SEVERE_LOCAL_DEFECT_RE.search(observed_for_local))
         # 2) `severity == minor` outside non-waivable hard gates never blocks convergence.
         if severity == "minor":
             priority = "P1"
@@ -296,6 +309,12 @@ def normalize_failure(
                     else ("source_unrecoverable_local_ok" if source_absent else "frozen_evidence_gap_local_ok")
                 )
 
+    # 5) Frozen-scope deadlock-freedom invariant: when source evidence is frozen (no recapture allowed),
+    #    a blocking P0 MUST NEVER keep `routing_action == "evidence_gap"` (which causes Builder to skip it).
+    if frozen_source_evidence and priority == "P0" and routing == "evidence_gap":
+        routing = "local_repair"
+        routing_override_reason = routing_override_reason or "frozen_scope_p0_must_be_local_repair"
+
     evidence_paths = _normalize_evidence_paths(
         item.get("evidence_paths") or item.get("evidence"), verifier_dir, extra_roots
     )
@@ -323,6 +342,8 @@ def normalize_failure(
     )
     if policy_reason:
         normalized["policy_reason"] = policy_reason
+    if routing_override_reason:
+        normalized["routing_override_reason"] = routing_override_reason
     return normalized
 
 
@@ -538,7 +559,11 @@ def validate_and_normalize(
                 repair_consumed["unresolved_repeated"].append(
                     {"id": cur["id"], "previous_id": prev_id, "signature": sig, "consecutive_cycles": cur_streak}
                 )
-                if cur["routing_action"] == "local_repair" and cur_streak >= escalate_after_cycles:
+                if (
+                    not frozen_source_evidence
+                    and cur["routing_action"] == "local_repair"
+                    and cur_streak >= escalate_after_cycles
+                ):
                     cur["routing_action"] = "evidence_gap"
                     cur["escalated_from_local_repair"] = True
                     cur["escalation_note"] = (

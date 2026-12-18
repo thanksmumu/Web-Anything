@@ -28,7 +28,15 @@ wave_concurrency=${WEBANYTHING_WAVE_CONCURRENCY:-3}
 allow_auto_recapture=${WEBANYTHING_AUTO_RECAPTURE:-1}
 max_recapture_cycles=${WEBANYTHING_MAX_RECAPTURE_CYCLES:-1}
 recapture_cycles_used=0
-browser_backend=${WEBANYTHING_BROWSER_BACKEND:-direct}
+browser_backend=${WEBANYTHING_BROWSER_BACKEND:-}
+if [[ -z "$browser_backend" || "$browser_backend" == "auto" ]]; then
+  if [[ "$(uname -s)" == "Darwin" && "${WEBANYTHING_PROVIDER_PREFLIGHT:-1}" != "0" && "${WEBANYTHING_CODEX_SANDBOX_MODE:-workspace-write}" != "danger-full-access" ]]; then
+    browser_backend="local-worker"
+  else
+    browser_backend="direct"
+  fi
+fi
+export WEBANYTHING_BROWSER_BACKEND="$browser_backend"
 browser_worker_pid=""
 browser_worker_ready="$run_root/.session/browser-worker.json"
 browser_worker_log="$run_root/browser-worker.log"
@@ -198,7 +206,10 @@ if [[ "$browser_backend" == "local-worker" ]]; then
     fi
     worker_args+=(--allow-source-non-read)
   fi
-  "$worker_python" -B -m webanything.browser_worker "${worker_args[@]}" \
+  if [[ $allow_frozen_source_evidence -eq 1 && "$allow_auto_recapture" != "1" ]]; then
+    worker_args+=(--block-source-network)
+  fi
+  WEBANYTHING_FORCE_HEADLESS=1 "$worker_python" -B -m webanything.browser_worker "${worker_args[@]}" \
     >"$browser_worker_log" 2>&1 &
   browser_worker_pid=$!
   for _worker_attempt in $(seq 1 200); do
@@ -224,6 +235,7 @@ print(value["url"], value["token"])
 PY
   )
   export WEBANYTHING_BROWSER_WORKER_URL WEBANYTHING_BROWSER_WORKER_TOKEN
+  log "host headless browser_worker ready at $WEBANYTHING_BROWSER_WORKER_URL (frozen_block_source=$((allow_frozen_source_evidence == 1 && allow_auto_recapture != 1 ? 1 : 0)))"
 elif [[ "$browser_backend" != "direct" ]]; then
   echo "WEBANYTHING_BROWSER_BACKEND must be local-worker or direct" >&2
   exit 64
@@ -879,6 +891,19 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
     candidate_has_files=0
     if [[ -d "$candidate" ]] && find "$candidate" -mindepth 1 -print -quit | grep -q .; then
       candidate_has_files=1
+    fi
+    # Refresh 0-LLM source-link 404 family audit before repair Builder runs so clustered
+    # unrouted links (e.g. /<lang>/test, /competitions/<slug>/discussion/<id>) are fixed upfront.
+    if [[ $candidate_has_files -eq 1 && -f "$candidate/app.py" && ! -f "$run_root/task-request.json" && -f "$script_dir/fidelity_ledger.py" ]]; then
+      _pre_ledger_py=${WEBANYTHING_PYTHON:-python3}
+      _pre_ledger_args=(
+        "$script_dir/fidelity_ledger.py"
+        --candidate "$candidate"
+        --evidence-dir "$workspace/evidence"
+        --out-dir "$workspace/evidence/fidelity_ledger"
+      )
+      [[ -f "$workspace/evidence/independent-repair-package-latest.json" ]] && _pre_ledger_args+=(--repair-package "$workspace/evidence/independent-repair-package-latest.json")
+      "$_pre_ledger_py" -B "${_pre_ledger_args[@]}" >"$run_root/fidelity-ledger-pre-b${cycle}.json" 2>"$run_root/fidelity-ledger-pre-b${cycle}.log" || true
     fi
     wave_plan_file="$workspace/evidence/web_graph/wave-plan.json"
     repair_plan_file="$workspace/evidence/fidelity_ledger/repair-wave-plan.json"

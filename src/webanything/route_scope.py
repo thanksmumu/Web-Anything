@@ -87,6 +87,7 @@ SAAS_MARKETING_PREFIXES: tuple[str, ...] = (
     "/solutions",
     "/contact",
     "/contact-sales",
+    "/contactsales",
     "/sales",
     "/demo",
     "/request-demo",
@@ -131,6 +132,8 @@ SAAS_MARKETING_PREFIXES: tuple[str, ...] = (
 
 SAAS_LEGAL_HELP_PREFIXES: tuple[str, ...] = (
     "/legal",
+    "/acceptable-use",
+    "/hc",
     "/terms",
     "/tos",
     "/terms-of-service",

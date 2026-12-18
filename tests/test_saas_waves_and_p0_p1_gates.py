@@ -436,3 +436,190 @@ def test_fidelity_ledger_caps_converged_entity_families_and_filters_boundary_rec
     assert bundle["filter_stats"]["family_converged_skipped"] == 2
     assert bundle["filter_stats"]["boundary_skipped"] == 1
     assert bundle["filter_stats"]["action_boundary_skipped"] == 1
+
+
+def test_frozen_scope_never_deadlocks_p0_in_evidence_gap(tmp_path: Path) -> None:
+    """Under frozen_source_evidence=True, zero P0s may remain routing_action='evidence_gap'
+    (nor escalate from local_repair -> evidence_gap), preventing Builder paralysis."""
+    prev_dir = tmp_path / "v1"
+    prev_dir.mkdir()
+    prev_repair = prev_dir / "repair-package.json"
+    prev_repair.write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "site_id": "demo",
+                "failures": [
+                    {
+                        "id": "F-404",
+                        "gate": "runtime_hygiene",
+                        "severity": "critical",
+                        "routing_action": "local_repair",
+                        "route": "/de/test",
+                        "expected": "HTTP 200",
+                        "observed": "HTTP 404 Flask Not Found",
+                        "consecutive_cycles": 2,
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    vdir = tmp_path / "v2"
+    vdir.mkdir()
+    (vdir / "verifier-result.json").write_text(
+        json.dumps({"schema_version": 2, "site_id": "demo", "status": "failed", "gates": {}}),
+        encoding="utf-8",
+    )
+    (vdir / "repair-package.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 2,
+                "site_id": "demo",
+                "failures": [
+                    {
+                        "id": "F-404",
+                        "gate": "runtime_hygiene",
+                        "severity": "critical",
+                        "routing_action": "evidence_gap",
+                        "route": "/de/test",
+                        "expected": "HTTP 200 test page",
+                        "observed": "HTTP 404 Flask Not Found; no controls",
+                    },
+                    {
+                        "id": "F-SHELF",
+                        "gate": "cross_route_integrity",
+                        "severity": "major",
+                        "routing_action": "evidence_gap",
+                        "route": "/store/gopuff/deli",
+                        "expected": "Stocked deli items",
+                        "observed": "Deli returned No items found and zero cards",
+                    },
+                    {
+                        "id": "F-AUTH",
+                        "gate": "account_isolation",
+                        "severity": "critical",
+                        "routing_action": "evidence_gap",
+                        "route": "/scheduler/me/welcome",
+                        "expected": "Avatar logout menu",
+                        "observed": "Signed-in header renders avatar anchor; no Logout in response",
+                    },
+                    {
+                        "id": "F-BOUNDARY-200",
+                        "gate": "cross_route_integrity",
+                        "severity": "major",
+                        "routing_action": "evidence_gap",
+                        "route": "/opc/buy/config?plan=pro",
+                        "expected": "Checkout stepper",
+                        "observed": "HTTP 200 Your products portal without seats stepper",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    summary = vva.validate_and_normalize(
+        vdir,
+        previous_repair_path=prev_repair,
+        escalate_after_cycles=2,
+        frozen_source_evidence=True,
+        write_files=True,
+    )
+    assert summary["repair_consumed"]["escalated_to_evidence_gap"] == []
+    rp = json.loads((vdir / "repair-package.json").read_text(encoding="utf-8"))
+    by_id = {f["id"]: f for f in rp["failures"]}
+    # Zero P0s may be deadlocked in evidence_gap!
+    for f in rp["p0_failures"]:
+        assert f["routing_action"] == "local_repair", f"Deadlocked P0 found: {f}"
+    assert by_id["F-404"]["priority"] == "P0" and by_id["F-404"]["routing_action"] == "local_repair"
+    assert by_id["F-SHELF"]["priority"] == "P0" and by_id["F-SHELF"]["routing_action"] == "local_repair"
+    assert by_id["F-AUTH"]["priority"] == "P0" and by_id["F-AUTH"]["routing_action"] == "local_repair"
+    # Non-broken boundary cross_route_integrity demotes cleanly to P1
+    assert by_id["F-BOUNDARY-200"]["priority"] == "P1"
+
+
+def test_fidelity_ledger_audits_and_clusters_source_linked_404_families(tmp_path: Path) -> None:
+    """0-LLM url_map sweep clusters missing locale and parameterized routes upfront without mutating DB."""
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("fl_404_audit", TOOLS_DIR / "fidelity_ledger.py")
+    assert spec and spec.loader
+    fl = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fl)
+
+    cand = tmp_path / "cand"
+    cand.mkdir()
+    (cand / "app.py").write_text(
+        "from flask import Flask\n"
+        "app = Flask(__name__)\n"
+        "@app.get('/')\ndef home(): return 'ok'\n"
+        "@app.get('/chart/')\ndef chart(): return 'ok'\n",
+        encoding="utf-8",
+    )
+    ev = tmp_path / "ev"
+    routes_dir = ev / "authorized-browser-export" / "routes"
+    graph_dir = ev / "web_graph"
+    routes_dir.mkdir(parents=True)
+    graph_dir.mkdir(parents=True)
+    (graph_dir / "static_prior.json").write_text(
+        json.dumps({"seed_url": "https://example.com/"}), encoding="utf-8"
+    )
+    (routes_dir / "home.source-visible.png").write_bytes(b"png")
+    (routes_dir / "home.json").write_text(
+        json.dumps(
+            {
+                "source_url": "https://example.com/",
+                "canonical_local_route": "/",
+                "title": "Home",
+                "visible_text": "Home page content",
+            }
+        ),
+        encoding="utf-8",
+    )
+    (routes_dir / "home.dom.html").write_text(
+        "<a href='/chart'>Chart</a>"
+        "<a href='/de/test'>DE</a><a href='/es/test'>ES</a><a href='/zh-tw/test'>ZHTW</a>"
+        "<a href='/competitions/name-that-llm/discussion/762971'>D1</a>"
+        "<a href='/competitions/santa-2026/discussion/769275'>D2</a>"
+        "<a href='https://example.com/app/wc/87475583050/join'>Join</a>"
+        "<a href='/pricing'>Pricing</a>",
+        encoding="utf-8",
+    )
+
+    out = fl.build_fidelity_ledger(candidate_root=cand, evidence_dir=ev)
+    audit = out["source_link_404_audit"]
+    core_by_pat = {f["pattern"]: f for f in audit["core_404_families"]}
+    assert "/<lang>/test" in core_by_pat and core_by_pat["/<lang>/test"]["count"] == 3
+    assert "/competitions/<slug>/discussion/<id>" in core_by_pat and core_by_pat["/competitions/<slug>/discussion/<id>"]["count"] == 2
+    assert "/app/wc/<id>/join" in core_by_pat and core_by_pat["/app/wc/<id>/join"]["count"] == 1
+    # Trailing-slash /chart -> /chart/ RequestRedirect must NOT be reported as 404!
+    assert all("/chart" not in ex for fam in audit["core_404_families"] for ex in fam["examples"])
+    # /pricing belongs to boundary_404_families, not core_404_families
+    assert any(f["pattern"] == "/pricing" for f in audit["boundary_404_families"])
+
+
+def test_builder_prompt_includes_frozen_scope_and_404_audit_rules(tmp_path: Path) -> None:
+    builder_js = (TOOLS_DIR / "run_coupled_builder.mjs").as_uri()
+    script = f"""
+import {{ buildPrompt }} from {json.dumps(builder_js)};
+const prompt = buildPrompt({{
+  workspace: {json.dumps(str(tmp_path))},
+  output: {json.dumps(str(tmp_path / "out"))},
+  sourceUrl: "https://example.com/",
+  siteId: "demo",
+  storageState: {json.dumps(str(tmp_path / "state.json"))},
+  timeoutMinutes: 35,
+  browserBackend: "local-worker",
+  resume: true,
+}}, "Repair demo");
+console.log(prompt);
+"""
+    env = os.environ.copy()
+    env["WEBANYTHING_ALLOW_FROZEN_SOURCE_EVIDENCE"] = "1"
+    env["WEBANYTHING_AUTO_RECAPTURE"] = "0"
+    res = subprocess.run([_node_bin(), "--input-type=module", "-e", script], env=env, capture_output=True, text=True, check=True)
+    assert "FROZEN SOURCE SCOPE ACTIVE" in res.stdout
+    assert "source_link_404_audit.json" in res.stdout
+    assert "browser_worker_client.py" in res.stdout
