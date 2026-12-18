@@ -1064,6 +1064,19 @@ def _probe_engine_closure(
 
     # 3: Multi-Surface Namespace Shell-Escape Audit (/m/* AND /desktop/* — static + sampled dynamic detail routes!)
     def _audit_surface_prefix(prefix: str, vp: dict[str, int], target_list: list[dict[str, Any]]) -> list[str]:
+        # Only audit as an isolated multi-surface shell when the app actually registers
+        # child sub-routes under prefix/ (e.g. /desktop/video/1, /m/orders). A standalone
+        # marketing/download landing page like /desktop or /desktop/ on a web SaaS site
+        # (e.g. TradingView Desktop download page) is not a multi-surface shell.
+        surface_children = [
+            r.rule
+            for r in app.url_map.iter_rules()
+            if "GET" in (r.methods or set())
+            and r.rule.startswith(prefix + "/")
+            and r.rule.rstrip("/") != prefix
+        ]
+        if not surface_children:
+            return []
         all_static = [
             r.rule
             for r in sorted(app.url_map.iter_rules(), key=lambda x: x.rule)
