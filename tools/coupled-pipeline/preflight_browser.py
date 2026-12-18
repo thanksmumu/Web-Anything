@@ -1643,7 +1643,10 @@ def _probe_structural_destination_collapse(
                     const fixedAnc = findFixedAncestor(a);
                     const isFixed = Boolean(fixedAnc);
                     const inChrome = Boolean(chromeAnc) || isFixed;
-                    const inStickyBottom = isFixed && r.top >= vh * 0.78 && r.height <= 90;
+                    const inSidebar = Boolean(a.closest('aside, [class*="sidebar"], [class*="sidenav"]'));
+                    const ancRect = fixedAnc ? fixedAnc.getBoundingClientRect() : null;
+                    const isVerticalSidebarRail = Boolean(ancRect && ancRect.height > vh * 0.45 && ancRect.width < vw * 0.45);
+                    const inStickyBottom = isFixed && !inSidebar && !isVerticalSidebarRail && r.top >= vh * 0.78 && r.height <= 90;
                     const isTopLeftBack = /^(?:<|‹|←|返回|back)/i.test(label)
                       || (r.top <= 80 && r.left <= 48 && r.width <= 72 && !ariaLbl && meaningfulTxt.length <= 1);
                     const hasImg = Boolean(a.querySelector('img'));
@@ -1744,7 +1747,8 @@ def _probe_structural_destination_collapse(
                                 "href": dest_href,
                                 "collapsed_parent_rule": dest_rule,
                             }
-                            if is_boundary_route:
+                            is_boundary_dest = _classify_route_scope(dest_href).get("tier") == "boundary"
+                            if is_boundary_route or is_boundary_dest:
                                 boundary_parent_fallbacks.append(fb_rec)
                             else:
                                 parent_fallbacks.append(fb_rec)

@@ -261,24 +261,27 @@ def classify_route_scope(route_or_family: str, url: str = "") -> dict[str, Any]:
     """
     pu = urlparse(url or (route_or_family if "://" in str(route_or_family) else ""))
     host = (pu.netloc or "").lower()
+    host_no_port = host.split(":", 1)[0]
+    is_subdomain = host_no_port.count(".") >= 2
     norm = _normalize_path(route_or_family or pu.path)
 
-    # Host-level boundary checks run BEFORE root path short-circuit (e.g. help.example.com/, ir.example.com/)
-    if any(host.startswith(h) for h in DEFAULT_NON_C_END_HOSTS):
+    # Host-level subdomain boundary checks run BEFORE root path short-circuit (e.g. help.example.com/, ir.example.com/)
+    # Require >=2 dots so 2-label apex domains like shop.test are never misclassified as peripheral subdomains.
+    if is_subdomain and any(host_no_port.startswith(h) for h in DEFAULT_NON_C_END_HOSTS):
         return {
             "tier": "boundary",
             "category": "non_c_end",
             "gate_priority": "P1",
             "reason": f"non_c_end_host:{host}",
         }
-    if any(host.startswith(h) for h in SAAS_LEGAL_HELP_HOSTS):
+    if is_subdomain and any(host_no_port.startswith(h) for h in SAAS_LEGAL_HELP_HOSTS):
         return {
             "tier": "boundary",
             "category": "legal_help",
             "gate_priority": "P1",
             "reason": f"legal_help_host:{host}",
         }
-    if any(host.startswith(h) for h in SAAS_MARKETING_HOSTS):
+    if is_subdomain and any(host_no_port.startswith(h) for h in SAAS_MARKETING_HOSTS):
         return {
             "tier": "boundary",
             "category": "marketing_sales",
