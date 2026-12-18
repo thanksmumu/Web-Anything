@@ -687,3 +687,53 @@ def test_boundary_scope_overrides_llm_explicit_p0_on_non_hard_gate(tmp_path: Pat
     assert summary["p0_p1_summary"]["p1_warnings"] == 2
     assert summary["promoted_by_policy_engine"] is True
     assert summary["verifier_status"] == "passed"
+
+
+def test_validator_dedups_visual_diff_and_surfaces_low_ssim_drags(tmp_path: Path) -> None:
+    """Query-dropped modal diffs & compact duplicates must not distort core_p0_mean_ssim,
+    and genuine <0.72 visual drags must be surfaced into p0_failures as VD-SSIM-* local_repair items."""
+    vdir = tmp_path / "v_ssim"
+    vdir.mkdir()
+    (vdir / "verifier-result.json").write_text(
+        json.dumps({"schema_version": 2, "site_id": "demo", "status": "failed", "gates": {}}),
+        encoding="utf-8",
+    )
+    (vdir / "repair-package.json").write_text(
+        json.dumps({"schema_version": 2, "site_id": "demo", "failures": []}),
+        encoding="utf-8",
+    )
+    (vdir / "preflight-diff-deals.png").write_bytes(b"png")
+    (vdir / "preflight-diff.json").write_text(
+        json.dumps(
+            {
+                "routes": [
+                    # Primary desktop store page = 0.90
+                    {"route": "/store/a", "source_route": "/store/a", "stem": "store_a", "visual": {"ssim": 0.90}},
+                    # Query-dropped quickView modal of same store = 0.15 -> MUST be ignored in favor of exact primary!
+                    {"route": "/store/a", "source_route": "/store/a?mod=quickView", "stem": "store_a_2", "visual": {"ssim": 0.15}},
+                    # Duplicate compact stem of /scripts = 0.18 -> MUST be ignored in favor of 0.96 primary!
+                    {"route": "/scripts", "source_route": "/scripts", "stem": "scripts", "visual": {"ssim": 0.96}},
+                    {"route": "/scripts", "source_route": "/scripts", "stem": "scripts-compact", "visual": {"ssim": 0.18}},
+                    # Genuine low-SSIM core drag route -> MUST be auto-surfaced as VD-SSIM-01!
+                    {
+                        "route": "/deals",
+                        "source_route": "/deals",
+                        "stem": "deals",
+                        "visual": {"ssim": 0.22, "active_palette_cosine": 0.12, "annotated_diff_png": "preflight-diff-deals.png"},
+                        "text_f1": {"f1": 0.10, "top_missing_tokens": ["offer", "promo"]},
+                    },
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    summary = vva.validate_and_normalize(vdir, frozen_source_evidence=True, write_files=True)
+    # Deduped mean = (0.90 + 0.96 + 0.22) / 3 = 0.6933 (NOT dragged by 0.15 or 0.18!)
+    assert abs(summary["core_p0_mean_ssim"] - 0.6933) < 0.001
+    rp = json.loads((vdir / "repair-package.json").read_text(encoding="utf-8"))
+    vd = [f for f in rp["p0_failures"] if f["id"].startswith("VD-SSIM-")]
+    assert len(vd) == 1
+    assert vd[0]["route"] == "/deals"
+    assert vd[0]["routing_action"] == "local_repair"
+    assert "theme inversion" in vd[0]["observed"]
+    assert "preflight-diff-deals.png" in vd[0]["evidence_paths"]

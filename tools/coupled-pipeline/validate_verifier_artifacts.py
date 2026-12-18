@@ -154,30 +154,83 @@ def _failure_signature(item: dict[str, Any]) -> str:
     return f"{gate}::{route_base}"
 
 
-def _extract_visual_diff_stats(pf_diff: Any) -> tuple[dict[str, float], float | None]:
-    """Return `(route_ssim_map, core_p0_mean_ssim)` from preflight-diff.json."""
+_DUPLICATE_OR_AUTH_STEM_RE = re.compile(r"(?:^|[-_])(?:login|signin|signup|compact)(?:$|[-_])", re.IGNORECASE)
+
+
+def _collect_clean_core_diff_rows(pf_diff: Any) -> tuple[dict[str, float], list[dict[str, Any]]]:
+    """Deduplicate preflight-diff.json per unique canonical core route.
+
+    Excludes query-stripped modal/state captures (where `source_route` had `?mod=quickView` etc.
+    that was stripped from `route`, causing an open-modal screenshot to be diffed against a closed
+    base page) and secondary auth/compact duplicate stems whenever a clean primary capture exists.
+    """
     route_ssim: dict[str, float] = {}
-    core_vals: list[float] = []
     if not isinstance(pf_diff, dict):
-        return route_ssim, None
+        return route_ssim, []
+    by_core_route: dict[str, list[dict[str, Any]]] = {}
     for r in pf_diff.get("routes") or []:
         if not isinstance(r, dict):
             continue
         if r.get("qr_boundary_upgraded") or r.get("headless_degraded"):
             continue
         rt = str(r.get("route") or r.get("source_route") or "/").strip() or "/"
+        src_rt = str(r.get("source_route") or rt).strip() or "/"
         vis = r.get("visual") if isinstance(r.get("visual"), dict) else {}
         ssim = vis.get("ssim") if isinstance(vis.get("ssim"), (int, float)) else r.get("ssim")
         if not isinstance(ssim, (int, float)):
             continue
         base_rt = rt.split("?", 1)[0] or "/"
-        route_ssim[rt] = float(ssim)
-        route_ssim.setdefault(base_rt, float(ssim))
-        if classify_route_scope(base_rt).get("tier") == "core":
-            core_vals.append(float(ssim))
-    mean_core = round(sum(core_vals) / len(core_vals), 4) if core_vals else (
-        float(pf_diff["mean_ssim"]) if isinstance(pf_diff.get("mean_ssim"), (int, float)) else None
-    )
+        ssim_f = float(ssim)
+        if rt not in route_ssim or ssim_f > route_ssim[rt]:
+            route_ssim[rt] = ssim_f
+        if base_rt not in route_ssim or ssim_f > route_ssim[base_rt]:
+            route_ssim[base_rt] = ssim_f
+        if classify_route_scope(base_rt).get("tier") != "core":
+            continue
+        stem = str(r.get("stem") or "")
+        query_dropped = "?" in src_rt and "?" not in rt
+        is_aux_stem = bool(_DUPLICATE_OR_AUTH_STEM_RE.search(stem))
+        tf1 = r.get("text_f1") if isinstance(r.get("text_f1"), dict) else {}
+        by_core_route.setdefault(rt, []).append(
+            {
+                "route": rt,
+                "source_route": src_rt,
+                "stem": stem,
+                "ssim": ssim_f,
+                "palette_cosine": vis.get("active_palette_cosine"),
+                "annotated_diff_png": vis.get("annotated_diff_png") or "",
+                "text_f1": tf1.get("f1"),
+                "top_missing_tokens": (tf1.get("top_missing_tokens") or [])[:8],
+                "query_dropped": query_dropped,
+                "is_aux_stem": is_aux_stem,
+            }
+        )
+
+    dedup_rows: list[dict[str, Any]] = []
+    for _rt, entries in by_core_route.items():
+        clean = [e for e in entries if not e["query_dropped"] and not e["is_aux_stem"]]
+        if not clean:
+            clean = [e for e in entries if not e["query_dropped"]]
+        if not clean:
+            # Skip pure query-dropped modal mismatches when they are the only entry for a base route
+            # already covered elsewhere, or keep best match if unique.
+            if _rt.split("?", 1)[0] in by_core_route and _rt != _rt.split("?", 1)[0]:
+                continue
+            clean = entries
+        best = max(clean, key=lambda e: e["ssim"])
+        dedup_rows.append(best)
+    return route_ssim, dedup_rows
+
+
+def _extract_visual_diff_stats(pf_diff: Any) -> tuple[dict[str, float], float | None]:
+    """Return `(route_ssim_map, core_p0_mean_ssim)` from preflight-diff.json."""
+    route_ssim, dedup_rows = _collect_clean_core_diff_rows(pf_diff)
+    if dedup_rows:
+        mean_core = round(sum(e["ssim"] for e in dedup_rows) / len(dedup_rows), 4)
+    elif isinstance(pf_diff, dict) and isinstance(pf_diff.get("mean_ssim"), (int, float)):
+        mean_core = float(pf_diff["mean_ssim"])
+    else:
+        mean_core = None
     return route_ssim, mean_core
 
 
@@ -630,6 +683,51 @@ def validate_and_normalize(
                 hard_kernel_blockers.append(f"non_waivable_gate_failed:{gname}")
     if core_p0_mean_ssim is not None and core_p0_mean_ssim < core_ssim_floor:
         hard_kernel_blockers.append(f"core_p0_mean_ssim_below_floor:{core_p0_mean_ssim:.4f}<{core_ssim_floor}")
+        # Surface the top lowest-SSIM core routes directly into `p0_failures` so Builder knows
+        # exactly which pages/templates are pulling `core_p0_mean_ssim` below the 0.85 gate!
+        _, dedup_core_rows = _collect_clean_core_diff_rows(pf_diff)
+        existing_p0_routes = {str(f.get("route") or "").split("?", 1)[0].rstrip("/") or "/" for f in p0_failures}
+        drag_rows = [
+            e for e in sorted(dedup_core_rows, key=lambda x: x["ssim"])
+            if e["ssim"] < 0.72 and (e["route"].split("?", 1)[0].rstrip("/") or "/") not in existing_p0_routes
+        ][:10]
+        for d_idx, dr in enumerate(drag_rows, 1):
+            base_d = dr["route"].split("?", 1)[0].rstrip("/") or "/"
+            existing_p0_routes.add(base_d)
+            theme_hint = (
+                " Possible dark-vs-light theme inversion (active_palette_cosine < 0.25)."
+                if isinstance(dr.get("palette_cosine"), (int, float)) and dr["palette_cosine"] < 0.25
+                else ""
+            )
+            missing_hint = (
+                f" Missing tokens: {dr['top_missing_tokens']}."
+                if dr.get("top_missing_tokens")
+                else ""
+            )
+            ev_list = ["preflight-diff.json"]
+            if dr.get("annotated_diff_png") and (verifier_dir / dr["annotated_diff_png"]).is_file():
+                ev_list.insert(0, dr["annotated_diff_png"])
+            drag_item = {
+                "id": f"VD-SSIM-{d_idx:02d}-{re.sub(r'[^a-zA-Z0-9_-]+', '-', dr['stem'] or base_d).strip('-')[:24] or 'route'}",
+                "gate": "core_visual_fidelity",
+                "priority": "P0",
+                "scope_tier": "core",
+                "scope_category": "core_app",
+                "severity": "major",
+                "routing_action": "local_repair",
+                "route": dr["route"],
+                "expected": f"Lift core visual fidelity toward >= {core_ssim_floor:.2f} (current core mean {core_p0_mean_ssim:.4f})",
+                "observed": (
+                    f"Low-SSIM visual floor drag: SSIM={dr['ssim']:.4f}"
+                    + (f", text_f1={dr['text_f1']:.4f}" if isinstance(dr.get("text_f1"), (int, float)) else "")
+                    + f" on {dr['route']}.{theme_hint}{missing_hint}"
+                ),
+                "evidence_paths": ev_list,
+                "consecutive_cycles": 1,
+                "policy_reason": "core_ssim_floor_drag_auto_surfaced",
+            }
+            normalized_failures.append(drag_item)
+            p0_failures.append(drag_item)
 
     if (
         status == "failed"

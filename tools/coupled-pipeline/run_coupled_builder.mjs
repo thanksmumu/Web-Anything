@@ -320,7 +320,7 @@ outside this run even when they would improve a whole-site replica.
     process.env.WEBANYTHING_ALLOW_FROZEN_SOURCE_EVIDENCE === "1" &&
     process.env.WEBANYTHING_AUTO_RECAPTURE === "0";
   const frozenRepairRule = frozenSourceScope
-    ? `\n  - FROZEN SOURCE SCOPE ACTIVE: Do NOT wait for live source recapture and NEVER skip any item in \`p0_failures\` by labeling it an \`evidence_gap\`. Fix EVERY \`p0_failures\` item locally using existing captured snapshots, sibling templates, and clean parameterized Flask routes (zero 404s, zero empty shelves, zero CSP violations, zero unresponsive dialogs).`
+    ? `\n  - FROZEN SOURCE SCOPE ACTIVE: Do NOT wait for live source recapture and NEVER skip any item in \`p0_failures\` by labeling it an \`evidence_gap\`. Fix EVERY \`p0_failures\` item locally using existing captured snapshots, sibling templates, and clean parameterized Flask routes (zero 404s, zero empty shelves, zero CSP violations, zero unresponsive dialogs).\n  - For uncaptured detail/discussion/category routes (e.g. competition discussion threads or store shelves) in frozen-scope mode, populate realistic domain-grounded synthetic content consistent with the route's title/metadata and SQLite fixtures — NEVER render placeholder stubs like "The full post is unavailable" or "No items found".\n  - When \`p0_failures\` contains \`VD-SSIM-*\` visual-floor drag items, inspect their \`preflight-diff-*.png\` side-by-side diffs and fix shared page templates, layout structure, and dark-vs-light theme polarity first so lifting 1 shared template raises dozens of routes past 0.85 SSIM at once.`
     : "";
   const executionMode = args.resume ? `
 This is a checkpoint continuation after an incomplete build or independent Verifier repair request.
