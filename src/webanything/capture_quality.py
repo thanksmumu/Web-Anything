@@ -39,6 +39,8 @@ GENERIC_RISK_CONTROL_RE = re.compile(
     r"verify\s+you\s+are\s+(?:a\s+)?human|are\s+you\s+(?:a\s+)?robot|human\s+verification|"
     r"captcha|cloudflare\s+turnstile|attention\s+required!\s*\|\s*cloudflare|"
     r"just\s+a\s+moment\.{3}|checking\s+your\s+browser|unusual\s+traffic\s+from|"
+    r"automated\s+security\s+check|complete\s+an?\s+(?:automated\s+)?security\s+check|"
+    r"one\s+more\s+step.{0,60}security\s+check|"
     r"access\s+denied.*(?:security|blocked|firewall)|precondition\s+failed|too\s+many\s+requests)",
     re.I,
 )

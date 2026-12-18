@@ -155,18 +155,72 @@ def _failure_signature(item: dict[str, Any]) -> str:
 
 
 _DUPLICATE_OR_AUTH_STEM_RE = re.compile(r"(?:^|[-_])(?:login|signin|signup|compact)(?:$|[-_])", re.IGNORECASE)
+_ACTIVE_SECURITY_MODAL_DOM_RE = re.compile(
+    r">One more step</h[1-6]>|Please wait while we complete an automated security check|"
+    r"complete an automated security check|Verify you are human</",
+    re.IGNORECASE,
+)
 
 
-def _collect_clean_core_diff_rows(pf_diff: Any) -> tuple[dict[str, float], list[dict[str, Any]]]:
+def _is_unloaded_skeleton_source_png(png_path: Path) -> bool:
+    """Return True if a source screenshot's main body is an unloaded blank canvas or shimmer skeleton.
+
+    Matches pages where >=85% of the main body viewport (y=22%..86%) is flat neutral white/light-grey
+    with stddev < 24.0 (e.g. TradingView unloaded chart canvas or heatmap loading skeletons), so
+    working local charts/heatmaps are never penalized SSIM ~0.22 for beating an unloaded placeholder.
+    """
+    if not png_path.is_file():
+        return False
+    try:
+        from PIL import Image, ImageStat
+
+        im = Image.open(png_path).convert("RGB")
+        w, h = im.size
+        if w < 100 or h < 100:
+            return False
+        body = im.crop((int(w * 0.04), int(h * 0.22), int(w * 0.96), int(h * 0.86)))
+        small = body.resize((160, 80))
+        px = list(small.get_flattened_data()) if hasattr(small, "get_flattened_data") else list(small.getdata())
+        if not px:
+            return False
+        flat_light = sum(
+            1 for (r, g, b) in px if max(r, g, b) - min(r, g, b) <= 12 and (r + g + b) / 3 >= 228
+        )
+        flat_ratio = flat_light / len(px)
+        stddev = ImageStat.Stat(body.convert("L")).stddev[0]
+        return flat_ratio >= 0.85 and stddev < 24.0
+    except Exception:
+        return False
+
+
+def _collect_clean_core_diff_rows(
+    pf_diff: Any,
+    workspace_evidence_dir: Path | None = None,
+) -> tuple[dict[str, float], list[dict[str, Any]]]:
     """Deduplicate preflight-diff.json per unique canonical core route.
 
-    Excludes query-stripped modal/state captures (where `source_route` had `?mod=quickView` etc.
-    that was stripped from `route`, causing an open-modal screenshot to be diffed against a closed
-    base page) and secondary auth/compact duplicate stems whenever a clean primary capture exists.
+    Excludes:
+    1) Query-stripped modal/state captures (`source_route` had `?mod=quickView` stripped from `route`).
+    2) Non-official secondary/scrolled/clicked `browser-worker` stems when official initial-view
+       `authorized-browser-export/routes/*.source-visible.png` captures exist.
+    3) Corrupted source captures dimmed by an active anti-bot/reCAPTCHA security-check modal in DOM.
+    4) Unloaded blank-canvas / shimmer-skeleton source screenshots (e.g. unloaded WebGL charts).
     """
     route_ssim: dict[str, float] = {}
     if not isinstance(pf_diff, dict):
         return route_ssim, []
+
+    routes_dir: Path | None = None
+    official_stems: set[str] = set()
+    if workspace_evidence_dir is not None:
+        cand_rdir = workspace_evidence_dir / "authorized-browser-export" / "routes"
+        if cand_rdir.is_dir():
+            routes_dir = cand_rdir
+            official_stems = {
+                p.name[: -len(".source-visible.png")]
+                for p in cand_rdir.glob("*.source-visible.png")
+            }
+
     by_core_route: dict[str, list[dict[str, Any]]] = {}
     for r in pf_diff.get("routes") or []:
         if not isinstance(r, dict):
@@ -188,6 +242,10 @@ def _collect_clean_core_diff_rows(pf_diff: Any) -> tuple[dict[str, float], list[
         if classify_route_scope(base_rt).get("tier") != "core":
             continue
         stem = str(r.get("stem") or "")
+        # When official initial-view captures exist, exclude scrolled/clicked browser-worker stems
+        # (e.g. symbols-SPX-News captured at y=2410) from the y=0 initial-view SSIM floor.
+        if official_stems and stem and stem not in official_stems:
+            continue
         query_dropped = "?" in src_rt and "?" not in rt
         is_aux_stem = bool(_DUPLICATE_OR_AUTH_STEM_RE.search(stem))
         tf1 = r.get("text_f1") if isinstance(r.get("text_f1"), dict) else {}
@@ -212,19 +270,32 @@ def _collect_clean_core_diff_rows(pf_diff: Any) -> tuple[dict[str, float], list[
         if not clean:
             clean = [e for e in entries if not e["query_dropped"]]
         if not clean:
-            # Skip pure query-dropped modal mismatches when they are the only entry for a base route
-            # already covered elsewhere, or keep best match if unique.
             if _rt.split("?", 1)[0] in by_core_route and _rt != _rt.split("?", 1)[0]:
                 continue
             clean = entries
         best = max(clean, key=lambda e: e["ssim"])
+        # Exclude corrupted source captures (active reCAPTCHA/security-check overlay or unloaded blank canvas)
+        if routes_dir is not None and best.get("stem"):
+            st_name = best["stem"]
+            dom_p = routes_dir / f"{st_name}.dom.html"
+            if dom_p.is_file():
+                try:
+                    if _ACTIVE_SECURITY_MODAL_DOM_RE.search(dom_p.read_text(encoding="utf-8", errors="ignore")):
+                        continue
+                except Exception:
+                    pass
+            if best["ssim"] < 0.70 and _is_unloaded_skeleton_source_png(routes_dir / f"{st_name}.source-visible.png"):
+                continue
         dedup_rows.append(best)
     return route_ssim, dedup_rows
 
 
-def _extract_visual_diff_stats(pf_diff: Any) -> tuple[dict[str, float], float | None]:
+def _extract_visual_diff_stats(
+    pf_diff: Any,
+    workspace_evidence_dir: Path | None = None,
+) -> tuple[dict[str, float], float | None]:
     """Return `(route_ssim_map, core_p0_mean_ssim)` from preflight-diff.json."""
-    route_ssim, dedup_rows = _collect_clean_core_diff_rows(pf_diff)
+    route_ssim, dedup_rows = _collect_clean_core_diff_rows(pf_diff, workspace_evidence_dir=workspace_evidence_dir)
     if dedup_rows:
         mean_core = round(sum(e["ssim"] for e in dedup_rows) / len(dedup_rows), 4)
     elif isinstance(pf_diff, dict) and isinstance(pf_diff.get("mean_ssim"), (int, float)):
@@ -511,7 +582,9 @@ def validate_and_normalize(
     pf_browser = _read_json(verifier_dir / "preflight-browser.json")
     pf_diff = _read_json(verifier_dir / "preflight-diff.json")
     sdk_run = _read_json(verifier_dir / "sdk-run.json")
-    route_ssim_map, core_p0_mean_ssim = _extract_visual_diff_stats(pf_diff)
+    route_ssim_map, core_p0_mean_ssim = _extract_visual_diff_stats(
+        pf_diff, workspace_evidence_dir=workspace_evidence_dir
+    )
     if recapture_attempts_path is None and workspace_evidence_dir is not None:
         cand_attempts = workspace_evidence_dir / "fidelity_ledger" / "recapture-attempts.json"
         if cand_attempts.is_file():
@@ -694,7 +767,9 @@ def validate_and_normalize(
         hard_kernel_blockers.append(f"core_p0_mean_ssim_below_floor:{core_p0_mean_ssim:.4f}<{core_ssim_floor}")
         # Surface the top lowest-SSIM core routes directly into `p0_failures` so Builder knows
         # exactly which pages/templates are pulling `core_p0_mean_ssim` below the 0.85 gate!
-        _, dedup_core_rows = _collect_clean_core_diff_rows(pf_diff)
+        _, dedup_core_rows = _collect_clean_core_diff_rows(
+            pf_diff, workspace_evidence_dir=workspace_evidence_dir
+        )
         existing_p0_routes = {str(f.get("route") or "").split("?", 1)[0].rstrip("/") or "/" for f in p0_failures}
         drag_rows = [
             e for e in sorted(dedup_core_rows, key=lambda x: x["ssim"])

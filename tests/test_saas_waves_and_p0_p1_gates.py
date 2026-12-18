@@ -792,3 +792,61 @@ def test_frozen_unrecoverable_source_payload_on_working_cross_route_demotes_p1(t
     assert summary["p0_p1_summary"]["p1_warnings"] == 1
     assert summary["promoted_by_policy_engine"] is True
     assert summary["verifier_status"] == "passed"
+
+
+def test_validator_excludes_antibot_modal_unloaded_skeleton_and_scrolled_worker_stems(tmp_path: Path) -> None:
+    """Clean local pages must never be penalized by active reCAPTCHA dimmed source captures,
+    unloaded blank-canvas/skeleton source PNGs, or scrolled non-official browser-worker stems."""
+    from PIL import Image
+
+    ev = tmp_path / "evidence"
+    rdir = ev / "authorized-browser-export" / "routes"
+    rdir.mkdir(parents=True)
+
+    # 1) Normal clean source capture (colorful chart/page -> NOT unloaded skeleton)
+    clean_im = Image.new("RGB", (300, 200), (255, 255, 255))
+    for x in range(40, 260):
+        for y in range(50, 170):
+            clean_im.putpixel((x, y), (30, 120, 210) if (x + y) % 2 == 0 else (230, 70, 60))
+    clean_im.save(rdir / "home.source-visible.png")
+    (rdir / "home.dom.html").write_text("<html><body><h1>Home</h1></body></html>", encoding="utf-8")
+
+    # 2) Corrupted anti-bot security-modal source capture ("One more step / automated security check")
+    clean_im.save(rdir / "near_me_grocery.source-visible.png")
+    (rdir / "near_me_grocery.dom.html").write_text(
+        "<html><body><h1>One more step</h1><p>Please wait while we complete an automated security check.</p></body></html>",
+        encoding="utf-8",
+    )
+
+    # 3) Unloaded blank-canvas / skeleton source PNG (flat #f2f4f8 body)
+    skel_im = Image.new("RGB", (300, 200), (242, 244, 248))
+    skel_im.save(rdir / "script_1ruxlln5.source-visible.png")
+    (rdir / "script_1ruxlln5.dom.html").write_text("<html><body><h1>Script</h1></body></html>", encoding="utf-8")
+
+    vdir = tmp_path / "v_clean"
+    vdir.mkdir()
+    (vdir / "verifier-result.json").write_text(
+        json.dumps({"schema_version": 2, "site_id": "demo", "status": "failed", "gates": {}}),
+        encoding="utf-8",
+    )
+    (vdir / "repair-package.json").write_text(
+        json.dumps({"schema_version": 2, "site_id": "demo", "failures": []}),
+        encoding="utf-8",
+    )
+    (vdir / "preflight-diff.json").write_text(
+        json.dumps(
+            {
+                "routes": [
+                    {"route": "/", "source_route": "/", "stem": "home", "visual": {"ssim": 0.91}},
+                    {"route": "/near-me/grocery", "source_route": "/near-me/grocery", "stem": "near_me_grocery", "visual": {"ssim": 0.30}},
+                    {"route": "/script/1RUxLln5", "source_route": "/script/1RUxLln5", "stem": "script_1ruxlln5", "visual": {"ssim": 0.22}},
+                    # Non-official scrolled browser-worker stem (not in authorized-browser-export/routes)
+                    {"route": "/symbols/SPX/", "source_route": "/symbols/SPX/", "stem": "symbols-SPX-News", "visual": {"ssim": 0.31}},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    summary = vva.validate_and_normalize(vdir, workspace_evidence_dir=ev, frozen_source_evidence=True, write_files=True)
+    assert abs(summary["core_p0_mean_ssim"] - 0.91) < 0.001
+    assert summary["hard_kernel_blockers"] == []
