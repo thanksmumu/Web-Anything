@@ -33,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any, Sequence
 
+from .privacy_sanitizer import dismiss_cookie_banners, resolve_capture_locale
 from .synthetic_replay_acquire import SNAPSHOT_SCRIPT
 
 
@@ -785,7 +786,7 @@ class BrowserWorker:
         except OSError:
             pass
 
-    def _settle_page(self, page: Any, *, networkidle_ms: int = 2_000, post_ms: int = 250) -> None:
+    def _settle_page(self, page: Any, *, networkidle_ms: int = 2_000, post_ms: int = 250, dismiss_cookies: bool = False) -> None:
         """Wait briefly for SPA XHR/feed requests to settle without stalling on long-poll sockets.
 
         If the page is still an empty SPA loading shell (visible text < 20 chars), poll up to
@@ -808,6 +809,8 @@ class BrowserWorker:
                 page.wait_for_timeout(400)
         except Exception:
             pass
+        if dismiss_cookies:
+            dismiss_cookie_banners(page)
 
     def open_session(self, *, kind: str, url: str, width: int = 1920, height: int = 992) -> dict[str, Any]:
         if kind == "source" and self.block_source_network:
@@ -830,6 +833,10 @@ class BrowserWorker:
                 "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36"
             ),
         }
+        if kind == "source":
+            resolved_locale = resolve_capture_locale(self.source_url)
+            if resolved_locale:
+                options["locale"] = resolved_locale
         if kind == "source" and self._source_context is None:
             options["storage_state"] = str(self.storage_state)
         # A CDP-backed source page is created inside the user's explicitly
@@ -850,7 +857,7 @@ class BrowserWorker:
             context.on("page", lambda opened_page: self._on_new_page(session, opened_page))
         try:
             page.goto(target, wait_until="domcontentloaded", timeout=60_000)
-            self._settle_page(page)
+            self._settle_page(page, dismiss_cookies=(kind == "source"))
         except Exception:
             if owns_context:
                 context.close()
@@ -962,7 +969,7 @@ class BrowserWorker:
             extra_allowed_hosts=self.extra_allowed_hosts,
         )
         session.page.goto(target, wait_until="domcontentloaded", timeout=60_000)
-        self._settle_page(session.page)
+        self._settle_page(session.page, dismiss_cookies=(session.kind == "source"))
         state = self._page_state(session, requested_url=target)
         self._log_access(method="goto", kind=session.kind, url=state["url"], allowed=True, session_id=session_id)
         return state

@@ -2818,6 +2818,13 @@ def run_browser_preflight(
         all_discovered_links: list[tuple[str, str]] = []
         stale_cache_headers: list[dict[str, Any]] = []
         seen_stale_cache: set[str] = set()
+        passive_get_mutations: list[dict[str, Any]] = []
+        seen_passive_mutations: set[tuple[str, str, str]] = set()
+        in_passive_get_audit = [False]
+        _passive_readonly_post_re = re.compile(
+            r"(?:/_health|/_reset|/api/reset|/api/(?:telemetry|analytics|beacon|ping|search|query|graphql))",
+            re.I,
+        )
         source_corpus_lower = _load_source_corpus(evidence_dir).lower()
         mutation_probe: dict[str, Any] = {"status": "disabled"}
         cta_probe: dict[str, Any] = {"status": "disabled", "probed_count": 0, "dead_ctas": [], "probed": []}
@@ -2837,6 +2844,20 @@ def run_browser_preflight(
 
             def on_response(resp: Any) -> None:
                 parsed = urlsplit(resp.url)
+                if _is_loopback(parsed.hostname) and in_passive_get_audit[0]:
+                    req_method = str(getattr(resp.request, "method", "GET") or "GET").upper()
+                    if req_method in {"POST", "PUT", "PATCH", "DELETE"} and not _passive_readonly_post_re.search(parsed.path):
+                        sig = (current_route[0], req_method, parsed.path)
+                        if sig not in seen_passive_mutations:
+                            seen_passive_mutations.add(sig)
+                            passive_get_mutations.append(
+                                {
+                                    "route": current_route[0],
+                                    "method": req_method,
+                                    "url": parsed.path,
+                                    "status": resp.status,
+                                }
+                            )
                 if _is_loopback(parsed.hostname) and resp.status >= 400 and not parsed.path.endswith("/favicon.ico"):
                     local_http_errors.append(
                         {"route": current_route[0], "url": parsed.path, "status": resp.status}
@@ -2878,12 +2899,16 @@ def run_browser_preflight(
                     page.set_viewport_size({"width": 390, "height": 844})
                 else:
                     page.set_viewport_size({"width": width, "height": height})
-                resp = page.goto(base_url + path, wait_until="domcontentloaded", timeout=15_000)
+                in_passive_get_audit[0] = True
                 try:
-                    page.wait_for_load_state("networkidle", timeout=1_500)
-                except Exception:
-                    pass
-                page.wait_for_timeout(150)
+                    resp = page.goto(base_url + path, wait_until="domcontentloaded", timeout=15_000)
+                    try:
+                        page.wait_for_load_state("networkidle", timeout=1_500)
+                    except Exception:
+                        pass
+                    page.wait_for_timeout(150)
+                finally:
+                    in_passive_get_audit[0] = False
                 metrics = page.evaluate(
                     r"""() => {
                       const brokenImgs = [];
@@ -3520,7 +3545,7 @@ def run_browser_preflight(
                     or auth_isolation_probe.get("status") == "failed"
                     or cross_route_state_bleed.get("status") == "failed"
                 )
-                else ("warning" if (stale_cache_headers or boundary_warnings) else "passed")
+                else ("warning" if (stale_cache_headers or boundary_warnings or passive_get_mutations) else "passed")
             ),
             "cta_probe": cta_probe,
             "dead_ctas": cta_probe.get("dead_ctas") or [],
@@ -3541,6 +3566,7 @@ def run_browser_preflight(
             "dead_link_storms": dead_link_storms[:10],
             "text_overlaps": text_overlap_routes[:10],
             "stale_cache_headers": stale_cache_headers[:10],
+            "passive_get_mutations": passive_get_mutations[:20],
         }
 
         registered_static_total = len(static_flask_gets) + 1
@@ -3568,9 +3594,18 @@ def run_browser_preflight(
             "visual_hygiene": visual_hygiene,
             "interaction_and_layout_audit": interaction_and_layout_audit,
             "mutation_probe": mutation_probe,
+            "passive_get_mutations": passive_get_mutations[:20],
             "failures": failures,
             "critical_failures": critical_failures,
-            "warnings": boundary_warnings,
+            "warnings": [
+                *boundary_warnings,
+                *(
+                    [
+                        f"Passive GET route {m['route']} fired unsolicited {m['method']} {m['url']} (HTTP {m['status']}); avoid state-mutating writes on passive GET page load."
+                        for m in passive_get_mutations[:10]
+                    ]
+                ),
+            ],
         }
         report["repair_candidates"] = _build_repair_candidates(report)
         return report

@@ -111,13 +111,83 @@ def compute_shard_hashes(candidate_root: Path, wave_plan: dict[str, Any]) -> dic
     }
 
 
+import re
+
+_SHARD_ID_PREFIX_HINTS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"^(?:WA|W2A)[-_]", re.I), "wave2_a"),
+    (re.compile(r"^(?:WB|W2B)[-_]", re.I), "wave2_b"),
+    (re.compile(r"^(?:WC|W2C)[-_]", re.I), "wave2_c"),
+    (re.compile(r"^(?:WD|W2D)[-_]", re.I), "wave2_d"),
+)
+
+
+def _extract_p0_items(repair_pkg: Any) -> list[dict[str, Any]]:
+    if not isinstance(repair_pkg, dict):
+        return []
+    p0s = repair_pkg.get("p0_failures")
+    if isinstance(p0s, list) and p0s:
+        return [x for x in p0s if isinstance(x, dict)]
+    fails = repair_pkg.get("failures") or []
+    return [
+        x
+        for x in fails
+        if isinstance(x, dict) and str(x.get("priority") or "P0").upper() == "P0"
+    ]
+
+
+def _map_p0_to_shards(
+    item: dict[str, Any],
+    shards: list[dict[str, Any]],
+) -> set[str]:
+    """Map a previous P0 repair item to the owning shard_id(s), or empty set if global/unmapped."""
+    valid_sids = {str(sh.get("shard_id") or "").strip() for sh in shards if str(sh.get("shard_id") or "").strip()}
+    explicit_sid = str(item.get("shard_id") or "").strip()
+    if explicit_sid and explicit_sid in valid_sids:
+        return {explicit_sid}
+
+    fid = str(item.get("id") or "").strip()
+    for pat, hint_sid in _SHARD_ID_PREFIX_HINTS:
+        if pat.search(fid) and hint_sid in valid_sids:
+            return {hint_sid}
+
+    route = str(item.get("route") or item.get("candidate_route") or item.get("source_route") or "").split("?", 1)[0].rstrip("/") or "/"
+    matched: set[str] = set()
+    for sh in shards:
+        sid = str(sh.get("shard_id") or "").strip()
+        if not sid:
+            continue
+        owned_routes = [str(r).split("?", 1)[0].rstrip("/") or "/" for r in (sh.get("owned_routes") or []) if r]
+        owned_fams = [str(r).split("?", 1)[0].rstrip("/") or "/" for r in (sh.get("owned_families") or []) if r]
+        for candidate_rt in owned_routes + owned_fams:
+            if candidate_rt == "/":
+                if route == "/":
+                    matched.add(sid)
+            elif route == candidate_rt or route.startswith(candidate_rt + "/"):
+                matched.add(sid)
+    return matched
+
+
 def plan_verifier_shards(
     candidate_root: Path,
     wave_plan_path: Path,
     verified_shards_path: Path,
     out_shards_dir: Path,
+    *,
+    previous_repair_path: Path | None = None,
+    targeted_regression: bool = False,
+    max_targeted_p0: int = 8,
 ) -> dict[str, Any]:
-    """Determine which shards can reuse locked-in passes vs which must run now."""
+    """Determine which shards can reuse locked-in passes vs which must run now.
+
+    Supports two safe lock-in tiers:
+    1. Exact hash lock-in: `base_hash` AND `module_hash` both match last passing run.
+    2. Targeted regression lock-in (when `targeted_regression=True` and previous cycle had
+       `1 <= len(prev_p0) <= max_targeted_p0` all cleanly mapped to specific shards):
+       shards that previously PASSED, whose own `module_hash` did NOT change, and that own
+       ZERO previous P0 items remain locked-in even if a shared base template/CSS changed
+       for another shard's small fix (because deterministic `preflight_browser --all-routes`
+       and `preflight_visual_diff` already audited the entire site).
+    """
     wave_plan = _read_json(wave_plan_path)
     if not isinstance(wave_plan, dict):
         return {"shards_to_run": [], "shards_cached": [], "error": "missing_or_invalid_wave_plan"}
@@ -130,8 +200,29 @@ def plan_verifier_shards(
 
     out_shards_dir.mkdir(parents=True, exist_ok=True)
     shards = (wave_plan.get("wave2_parallel") or {}).get("shards") or []
+
+    # Check if Targeted Regression Mode is safely eligible
+    targeted_affected_shards: set[str] | None = None
+    targeted_reason = ""
+    if targeted_regression and previous_repair_path is not None and previous_repair_path.is_file():
+        prev_rp = _read_json(previous_repair_path)
+        prev_p0s = _extract_p0_items(prev_rp)
+        if 1 <= len(prev_p0s) <= max(1, int(max_targeted_p0)):
+            mapped_union: set[str] = set()
+            all_mapped = True
+            for p0 in prev_p0s:
+                owners = _map_p0_to_shards(p0, shards)
+                if not owners:
+                    all_mapped = False
+                    break
+                mapped_union.update(owners)
+            if all_mapped and mapped_union:
+                targeted_affected_shards = mapped_union
+                targeted_reason = f"{len(prev_p0s)} previous P0(s) mapped to {sorted(mapped_union)}"
+
     to_run: list[str] = []
     cached: list[str] = []
+    targeted_cached: list[str] = []
 
     for sh in shards:
         sid = str(sh.get("shard_id") or "").strip()
@@ -140,18 +231,30 @@ def plan_verifier_shards(
         cur_base = hashes["base_hash"]
         cur_mod = hashes["shard_hashes"].get(sid, "empty")
         prev = locked_map.get(sid) if isinstance(locked_map.get(sid), dict) else None
-        if (
+        exact_hit = bool(
             prev
             and prev.get("status") == "passed"
             and prev.get("base_hash") == cur_base
             and prev.get("module_hash") == cur_mod
-        ):
+        )
+        targeted_hit = bool(
+            not exact_hit
+            and targeted_affected_shards is not None
+            and sid not in targeted_affected_shards
+            and prev
+            and prev.get("status") == "passed"
+            and prev.get("module_hash") == cur_mod
+        )
+        if exact_hit or targeted_hit:
             cached.append(sid)
+            if targeted_hit:
+                targeted_cached.append(sid)
             cached_report = {
                 "schema_version": 1,
                 "shard_id": sid,
                 "status": "passed",
                 "cached_lock_in": True,
+                "targeted_regression_cached": targeted_hit,
                 "base_hash": cur_base,
                 "module_hash": cur_mod,
                 "locked_at_epoch": prev.get("verified_at_epoch"),
@@ -173,6 +276,9 @@ def plan_verifier_shards(
         "shard_hashes": hashes["shard_hashes"],
         "shards_to_run": to_run,
         "shards_cached": cached,
+        "targeted_regression_active": bool(targeted_cached),
+        "targeted_regression_cached": targeted_cached,
+        "targeted_regression_reason": targeted_reason,
     }
 
 
@@ -378,6 +484,66 @@ def record_recapture_attempts(requests_path: Path, attempts_path: Path) -> dict[
     return {"total_attempted": len(seen), "newly_recorded": len(added)}
 
 
+_BULKY_IMAGE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".webp", ".avif"})
+
+
+def prune_old_cycle_artifacts(
+    run_root: Path,
+    *,
+    keep_recent: int = 2,
+    active_dirs: set[Path] | None = None,
+) -> dict[str, Any]:
+    """Prune bulky images & temp runtime clones from superseded cycle directories.
+
+    Preserves:
+    - The latest *keep_recent* `verifier-output-auto-*` and `sdk-output-auto-*` directories intact.
+    - Any directory whose `verifier-result.json` recorded `status == "passed"`.
+    - Any directory listed in *active_dirs*.
+    - All lightweight JSON / JSONL / log audit files inside pruned directories (so cost tracking
+      and history inspection never lose data).
+    """
+    run_root = Path(run_root)
+    if not run_root.is_dir() or keep_recent <= 0:
+        return {"pruned_dirs": 0, "files_removed": 0, "bytes_reclaimed": 0}
+
+    protected: set[Path] = {p.resolve() for p in (active_dirs or set())}
+    pruned_dirs = 0
+    files_removed = 0
+    bytes_reclaimed = 0
+
+    for prefix in ("verifier-output-auto-", "sdk-output-auto-"):
+        candidates = [p for p in run_root.iterdir() if p.is_dir() and p.name.startswith(prefix)]
+        # Sort newest-first by mtime, tie-broken by name descending
+        candidates.sort(key=lambda p: (p.stat().st_mtime, p.name), reverse=True)
+        for idx, d in enumerate(candidates):
+            if idx < keep_recent or d.resolve() in protected:
+                continue
+            vr = _read_json(d / "verifier-result.json")
+            if isinstance(vr, dict) and str(vr.get("status") or "").lower() == "passed":
+                continue
+            dir_removed_any = False
+            for f in sorted(d.rglob("*")):
+                if not f.is_file():
+                    continue
+                if f.suffix.lower() in _BULKY_IMAGE_SUFFIXES or f.name.startswith(".tmp-"):
+                    try:
+                        sz = f.stat().st_size
+                        f.unlink()
+                        files_removed += 1
+                        bytes_reclaimed += sz
+                        dir_removed_any = True
+                    except OSError:
+                        pass
+            if dir_removed_any:
+                pruned_dirs += 1
+
+    return {
+        "pruned_dirs": pruned_dirs,
+        "files_removed": files_removed,
+        "bytes_reclaimed": bytes_reclaimed,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Symmetric Fork-Join Verifier shard helper")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -387,6 +553,9 @@ def main() -> int:
     p_plan.add_argument("--wave-plan", type=Path, required=True)
     p_plan.add_argument("--verified-shards", type=Path, required=True)
     p_plan.add_argument("--out-shards-dir", type=Path, required=True)
+    p_plan.add_argument("--previous-repair", type=Path, default=None)
+    p_plan.add_argument("--targeted-regression", action="store_true")
+    p_plan.add_argument("--max-targeted-p0", type=int, default=8)
 
     p_iso = sub.add_parser("isolate")
     p_iso.add_argument("--candidate", type=Path, required=True)
@@ -403,9 +572,22 @@ def main() -> int:
     p_rec.add_argument("--requests", type=Path, required=True)
     p_rec.add_argument("--attempts", type=Path, required=True)
 
+    p_prune = sub.add_parser("prune-cycles")
+    p_prune.add_argument("--run-root", type=Path, required=True)
+    p_prune.add_argument("--keep-recent", type=int, default=2)
+    p_prune.add_argument("--active-dir", type=Path, action="append", default=[])
+
     args = parser.parse_args()
     if args.cmd == "plan":
-        res = plan_verifier_shards(args.candidate, args.wave_plan, args.verified_shards, args.out_shards_dir)
+        res = plan_verifier_shards(
+            args.candidate,
+            args.wave_plan,
+            args.verified_shards,
+            args.out_shards_dir,
+            previous_repair_path=args.previous_repair,
+            targeted_regression=bool(args.targeted_regression),
+            max_targeted_p0=int(args.max_targeted_p0),
+        )
     elif args.cmd == "isolate":
         prepare_isolated_candidate(args.candidate, args.dest)
         res = {"status": "ok", "dest": str(args.dest)}
@@ -413,6 +595,12 @@ def main() -> int:
         res = merge_shard_verifier_reports(args.verifier_dir, args.shards_dir, args.wave_plan, args.verified_shards, args.candidate)
     elif args.cmd == "record-recapture":
         res = record_recapture_attempts(args.requests, args.attempts)
+    elif args.cmd == "prune-cycles":
+        res = prune_old_cycle_artifacts(
+            args.run_root,
+            keep_recent=int(args.keep_recent),
+            active_dirs=set(args.active_dir or []),
+        )
     else:
         raise SystemExit(2)
     print(json.dumps(res, ensure_ascii=False))

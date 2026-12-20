@@ -545,13 +545,19 @@ PY
     WEBANYTHING_FORCE_HEADLESS=1 "$py_bin" -B "$script_dir/preflight_visual_diff.py" "$candidate" "$verifier_output/preflight-diff.json" --evidence-dir "$workspace/evidence" --max-routes "${WEBANYTHING_PREFLIGHT_DIFF_MAX_ROUTES:-0}" >/dev/null 2>&1 || true
   fi
 
-  # 2) Plan Shard Verifiers with Incremental Lock-in (skip unchanged already-passed shards!)
+  # 2) Plan Shard Verifiers with Incremental Lock-in + Targeted Regression (skip unchanged/unaffected shards!)
   local plan_json="$verifier_output/verifier-shard-plan.json"
-  "$py_bin" -B "$script_dir/verifier_shards.py" plan \
-    --candidate "$candidate" \
-    --wave-plan "$plan_file" \
-    --verified-shards "$verified_shards_file" \
-    --out-shards-dir "$shards_dir" >"$plan_json" 2>/dev/null || true
+  local plan_args=(
+    "$script_dir/verifier_shards.py" plan
+    --candidate "$candidate"
+    --wave-plan "$plan_file"
+    --verified-shards "$verified_shards_file"
+    --out-shards-dir "$shards_dir"
+  )
+  if [[ -f "$prev_repair" && "${WEBANYTHING_TARGETED_REGRESSION:-1}" != "0" ]]; then
+    plan_args+=(--previous-repair "$prev_repair" --targeted-regression --max-targeted-p0 "${WEBANYTHING_MAX_TARGETED_P0:-8}")
+  fi
+  "$py_bin" -B "${plan_args[@]}" >"$plan_json" 2>/dev/null || true
 
   local shards_to_run=()
   local shards_cached=()
@@ -1107,6 +1113,12 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
   log "Verifier exited rc=$verifier_rc state=$state"
 
   if [[ "$state" == "passed" ]]; then
+    if [[ "${WEBANYTHING_KEEP_RECENT_CYCLES:-2}" -gt 0 && -f "$script_dir/verifier_shards.py" ]]; then
+      "${WEBANYTHING_PYTHON:-python3}" -B "$script_dir/verifier_shards.py" prune-cycles \
+        --run-root "$run_root" \
+        --keep-recent "${WEBANYTHING_KEEP_RECENT_CYCLES:-2}" \
+        --active-dir "$verifier_output" >/dev/null 2>&1 || true
+    fi
     write_status complete "$verifier_name" "$cycle"
     log "pipeline complete"
     exit 0
@@ -1191,6 +1203,12 @@ PY
         --out "$ledger_out/repair-wave-plan.json" \
         >"$run_root/repair-wave-plan-c${cycle}.json" 2>&1 || true
     fi
+  fi
+  if [[ "${WEBANYTHING_KEEP_RECENT_CYCLES:-2}" -gt 0 && -f "$script_dir/verifier_shards.py" ]]; then
+    "${WEBANYTHING_PYTHON:-python3}" -B "$script_dir/verifier_shards.py" prune-cycles \
+      --run-root "$run_root" \
+      --keep-recent "${WEBANYTHING_KEEP_RECENT_CYCLES:-2}" \
+      --active-dir "$verifier_output" >/dev/null 2>&1 || true
   fi
   force_builder=1
   builder_result=""

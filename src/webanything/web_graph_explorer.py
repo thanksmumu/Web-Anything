@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import time
@@ -2375,6 +2376,19 @@ class WebGraphExplorer:
             "zero_gain_streak_at_stop": zero_gain_streak,
         }
 
+        privacy_summary: dict[str, Any] | None = None
+        if os.environ.get("WEBANYTHING_AUTO_PRIVACY_SANITIZE", "1").strip() != "0":
+            try:
+                from webanything.privacy_sanitizer import sanitize_evidence_dir
+
+                privacy_summary = sanitize_evidence_dir(
+                    self.cfg.evidence_dir,
+                    site_id=self.cfg.site_id,
+                    storage_state_path=self.cfg.storage_state_path,
+                )
+            except Exception as exc:
+                privacy_summary = {"status": "error", "error": str(exc)[:180]}
+
         summary = export_evidence_dir_to_dsw_graph(
             self.cfg.evidence_dir,
             self.graph_dir,
@@ -2399,6 +2413,8 @@ class WebGraphExplorer:
         summary["checkpoint_path"] = str(self.checkpoint_path)
         summary["convergence"] = convergence_meta
         summary["action_path_recaptures"] = locals().get("action_path_results") or []
+        if privacy_summary is not None:
+            summary["privacy_sanitization"] = privacy_summary
         return summary
 
 

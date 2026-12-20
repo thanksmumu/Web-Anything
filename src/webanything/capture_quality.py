@@ -61,6 +61,32 @@ GENERIC_TRANSIENT_LOADING_RE = re.compile(
     re.I,
 )
 
+# Site-agnostic regex matching broken-session / WebSocket-rejected / error-recovery overlays
+# captured from live sites (e.g. TradingView "Chart data is unavailable - The server does not
+# accept the session", Uber Eats "Oops, something went wrong. We're working on it").
+GENERIC_SESSION_ERROR_RE = re.compile(
+    r"(chart\s+data\s+is\s+unavailable|"
+    r"server\s+does\s+not\s+accept\s+the\s+session|"
+    r"unable\s+to\s+load\s+(?:chart|market\s+data|live\s+data|stream|feed)|"
+    r"oops,?\s+something\s+went\s+wrong|"
+    r"something\s+went\s+wrong.{0,50}(?:try\s+again|come\s+back\s+later|working\s+on\s+it)|"
+    r"your\s+session\s+(?:has\s+)?expired.{0,40}(?:sign\s+in|log\s+in|reload)|"
+    r"service\s+(?:is\s+)?temporarily\s+unavailable)",
+    re.I | re.S,
+)
+
+# Site-agnostic regex matching unloaded / empty-filter / empty-table fallback screens captured
+# from live SPAs before data arrives (e.g. TradingView Stock/Bond/Pine Screener UFO empty state).
+# Guarded by short visible-text length so long articles merely mentioning these phrases never trip.
+GENERIC_EMPTY_DATA_STATE_RE = re.compile(
+    r"(no\s+symbols\s+match\s+your\s+(?:filters|criteria)|"
+    r"adjust\s+the\s+filters\s+or\s+reset\s+them\s+to\s+see\s+results|"
+    r"ease\s+up\s+on\s+those\s+filters\s+or\s+reset\s+them|"
+    r"failed\s+to\s+load\s+(?:data|results|items|table)|"
+    r"^\s*no\s+(?:items|results|records|data)\s+(?:found|available|to\s+display)\s*$)",
+    re.I | re.M,
+)
+
 # Optional site-specific known PC QR-only boundary hints (extensible registry)
 SITE_QR_BOUNDARY_HINTS: dict[str, dict[str, tuple[Any, ...]]] = {
     "ctrip": {
@@ -74,7 +100,18 @@ SITE_QR_BOUNDARY_HINTS: dict[str, dict[str, tuple[Any, ...]]] = {
 }
 
 EXCLUDED_FROM_VISUAL_MEAN_STATUSES = frozenset(
-    {"upgraded_from_qr", "headless_degraded", "transient_loading", "risk_blocked", "b2b_out_of_scope", "auth_required", "missing_route", "pending"}
+    {
+        "upgraded_from_qr",
+        "headless_degraded",
+        "transient_loading",
+        "session_error_source",
+        "empty_data_source",
+        "risk_blocked",
+        "b2b_out_of_scope",
+        "auth_required",
+        "missing_route",
+        "pending",
+    }
 )
 
 _FOOTER_BOILERPLATE_ACTION_RE = re.compile(
@@ -106,6 +143,45 @@ def is_known_qr_boundary_url(url: str, *, site_id: str | None = None) -> bool:
             if host == h_pre and path.startswith(p_pre):
                 return True
     return False
+
+
+def _strip_html_for_state_check(raw: str) -> str:
+    if "<" not in raw:
+        return raw.strip()
+    cleaned = re.sub(r"<(script|style|noscript|svg)\b[^>]*>.*?</\1>", " ", raw, flags=re.I | re.S)
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def classify_degraded_source_state_text(raw_text_or_html: str) -> tuple[bool, str, str]:
+    """Detect broken-session error modals or unloaded empty-filter screens in source captures.
+
+    Returns `(is_degraded, quality_label, reason)`.
+    Never triggers on long content pages (>2500 chars for session errors; >1800 chars for empty states)
+    unless an explicit session-disconnect modal copy appears in a compact workspace shell.
+    """
+    text = _strip_html_for_state_check(raw_text_or_html or "")
+    if not text:
+        return False, "", ""
+    if len(text) < 2600:
+        m_err = GENERIC_SESSION_ERROR_RE.search(text)
+        if m_err:
+            return (
+                True,
+                "session_error_source",
+                f"Source capture shows a broken session / error recovery overlay ({m_err.group(0).strip()!r}); "
+                "exempt from pixel SSIM floor and render real seeded local data/UI instead of mimicking the error.",
+            )
+    if len(text) < 2800:
+        m_empty = GENERIC_EMPTY_DATA_STATE_RE.search(text)
+        if m_empty:
+            return (
+                True,
+                "empty_data_source",
+                f"Source capture shows an unloaded empty-filter / empty-table fallback ({m_empty.group(0).strip()!r}); "
+                "exempt from pixel SSIM floor and populate real seeded rows instead of clearing the table to chase SSIM.",
+            )
+    return False, "", ""
 
 
 def _extract_snapshot_text(snap: dict[str, Any]) -> str:
@@ -181,6 +257,25 @@ def classify_source_snapshot_quality(
             "is_risk_blocked": True,
             "is_auth_wall": False,
             "reason": f"Source page hit anti-bot/risk-control challenge ({matched_hint}); stop and recapture via user-visible browser without bypassing controls, and DO NOT fabricate a fake page.",
+        }
+
+    # 0.5) Broken-session error overlay or unloaded empty-table fallback captured on source
+    # (applies to both headless and headed captures so Builders are NEVER rewarded for cloning
+    # "Chart data is unavailable" popups or "No symbols match your filters" empty screens).
+    degraded_hit, degraded_kind, degraded_reason = classify_degraded_source_state_text(text)
+    if not degraded_hit and isinstance(snap.get("html"), str) and snap.get("html"):
+        degraded_hit, degraded_kind, degraded_reason = classify_degraded_source_state_text(snap["html"])
+    if degraded_hit or snap.get("capture_quality") in ("session_error_source", "empty_data_source"):
+        q_lbl = degraded_kind or str(snap.get("capture_quality") or "session_error_source")
+        return {
+            "quality": q_lbl,
+            "is_qr_boundary": False,
+            "is_headless_degraded": True,
+            "is_degraded_source_state": True,
+            "is_transient_loading": False,
+            "is_risk_blocked": False,
+            "is_auth_wall": False,
+            "reason": degraded_reason or f"Source capture is a degraded {q_lbl} state; exempt from SSIM penalty.",
         }
 
     # 1) Explicit or content/structural PC QR-only App boundary detection
@@ -308,6 +403,7 @@ def classify_source_snapshot_quality(
         "quality": "ok",
         "is_qr_boundary": False,
         "is_headless_degraded": False,
+        "is_degraded_source_state": False,
         "is_transient_loading": False,
         "is_risk_blocked": False,
         "is_auth_wall": False,

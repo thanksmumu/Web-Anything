@@ -43,6 +43,7 @@ if str(_SRC_DIR_PATH) not in sys.path:
     sys.path.insert(0, str(_SRC_DIR_PATH))
 
 from webanything.capture_quality import (  # noqa: E402
+    classify_degraded_source_state_text,
     classify_source_snapshot_quality,
     is_local_rich_interactive,
 )
@@ -1056,19 +1057,38 @@ def run_visual_diff_preflight(
                     except Exception:
                         pass
 
+                if not src_text and cap.get("json_path"):
+                    dom_sibling = cap["json_path"].with_suffix(".dom.html")
+                    if dom_sibling.is_file():
+                        try:
+                            src_text = _html_to_text(dom_sibling.read_text(encoding="utf-8", errors="ignore"))
+                        except Exception:
+                            pass
+
                 src_quality = (
                     classify_source_snapshot_quality(
                         jdata,
                         url=str(jdata.get("source_url") or jdata.get("url") or ""),
                     )
                     if jdata
-                    else {"quality": "ok", "is_qr_boundary": False, "is_headless_degraded": False, "is_auth_wall": False, "reason": ""}
+                    else {"quality": "ok", "is_qr_boundary": False, "is_headless_degraded": False, "is_degraded_source_state": False, "is_auth_wall": False, "reason": ""}
                 )
+                if not src_quality.get("is_degraded_source_state") and src_text:
+                    deg_hit, deg_kind, deg_reason = classify_degraded_source_state_text(src_text)
+                    if deg_hit:
+                        src_quality = {
+                            **src_quality,
+                            "quality": deg_kind,
+                            "is_headless_degraded": True,
+                            "is_degraded_source_state": True,
+                            "reason": deg_reason,
+                        }
                 is_qr_upgraded = bool(
                     src_quality["is_qr_boundary"]
                     and status_code == 200
                     and is_local_rich_interactive(cand_dom)
                 )
+                is_degraded_source_state = bool(src_quality.get("is_degraded_source_state") and not is_qr_upgraded)
                 is_headless_degraded = bool(src_quality["is_headless_degraded"] and not is_qr_upgraded)
 
                 text_metrics = compute_text_f1(src_text, cand_dom["text"]) if src_text else None
@@ -1098,6 +1118,8 @@ def run_visual_diff_preflight(
                     "source_capture_quality": src_quality["quality"],
                     "qr_boundary_upgraded": is_qr_upgraded,
                     "headless_degraded": is_headless_degraded,
+                    "degraded_source_state": is_degraded_source_state,
+                    "degraded_source_reason": src_quality.get("reason", "") if is_degraded_source_state else "",
                     "visual": vis,
                     "full_page_visual": full_page_vis,
                     "text_f1": text_metrics,
@@ -1126,6 +1148,10 @@ def run_visual_diff_preflight(
                             "evidence_paths": ["preflight-diff.json"],
                         }
                     )
+                elif is_degraded_source_state:
+                    # Source capture itself is a broken session/error modal or unloaded empty-table state.
+                    # Exempt from pixel SSIM penalty so Builder renders real seeded data/UI instead of mimicking the error.
+                    pass
                 elif is_headless_degraded:
                     repair_candidates.append(
                         {

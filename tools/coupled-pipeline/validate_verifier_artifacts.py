@@ -25,7 +25,11 @@ from urllib.parse import urlsplit
 
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
+_SRC_DIR = Path(__file__).resolve().parents[2] / "src"
+if _SRC_DIR.is_dir() and str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 from capture_scope import classify_route_scope
+from webanything.capture_quality import classify_degraded_source_state_text
 
 
 VALID_SEVERITIES = {"critical", "major", "minor"}
@@ -225,7 +229,7 @@ def _collect_clean_core_diff_rows(
     for r in pf_diff.get("routes") or []:
         if not isinstance(r, dict):
             continue
-        if r.get("qr_boundary_upgraded") or r.get("headless_degraded"):
+        if r.get("qr_boundary_upgraded") or r.get("headless_degraded") or r.get("degraded_source_state"):
             continue
         rt = str(r.get("route") or r.get("source_route") or "/").strip() or "/"
         src_rt = str(r.get("source_route") or rt).strip() or "/"
@@ -274,14 +278,30 @@ def _collect_clean_core_diff_rows(
                 continue
             clean = entries
         best = max(clean, key=lambda e: e["ssim"])
-        # Exclude corrupted source captures (active reCAPTCHA/security-check overlay or unloaded blank canvas)
+        # Exclude corrupted source captures (active reCAPTCHA/security-check overlay,
+        # broken-session error modals, unloaded empty-filter screens, or blank skeleton canvases)
         if routes_dir is not None and best.get("stem"):
             st_name = best["stem"]
             dom_p = routes_dir / f"{st_name}.dom.html"
             if dom_p.is_file():
                 try:
-                    if _ACTIVE_SECURITY_MODAL_DOM_RE.search(dom_p.read_text(encoding="utf-8", errors="ignore")):
+                    dom_txt = dom_p.read_text(encoding="utf-8", errors="ignore")
+                    if _ACTIVE_SECURITY_MODAL_DOM_RE.search(dom_txt):
                         continue
+                    deg_hit, _deg_kind, _deg_reason = classify_degraded_source_state_text(dom_txt)
+                    if deg_hit:
+                        continue
+                except Exception:
+                    pass
+            json_p = routes_dir / f"{st_name}.json"
+            if json_p.is_file():
+                try:
+                    jd = json.loads(json_p.read_text(encoding="utf-8", errors="ignore"))
+                    vtxt = str(jd.get("visible_text") or jd.get("body_text") or "")
+                    if vtxt:
+                        deg_hit, _deg_kind, _deg_reason = classify_degraded_source_state_text(vtxt)
+                        if deg_hit:
+                            continue
                 except Exception:
                     pass
             if best["ssim"] < 0.70 and _is_unloaded_skeleton_source_png(routes_dir / f"{st_name}.source-visible.png"):

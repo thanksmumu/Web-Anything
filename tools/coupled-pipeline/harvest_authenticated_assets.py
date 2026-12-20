@@ -16,7 +16,13 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urlparse
 
+import sys
 from playwright.sync_api import sync_playwright
+
+_SRC_DIR = Path(__file__).resolve().parents[2] / "src"
+if _SRC_DIR.is_dir() and str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
+from webanything.privacy_sanitizer import dismiss_cookie_banners, resolve_capture_locale
 
 
 EXTRACT_JS = r"""() => {
@@ -127,6 +133,10 @@ def harvest(
             "viewport": {"width": 1440, "height": 900},
             "device_scale_factor": 2,
         }
+        if urls:
+            loc = resolve_capture_locale(urls[0])
+            if loc:
+                ctx_kwargs["locale"] = loc
         if storage_state and storage_state.exists():
             ctx_kwargs["storage_state"] = str(storage_state)
         context = browser.new_context(**ctx_kwargs)
@@ -152,6 +162,7 @@ def harvest(
             try:
                 page.goto(target_url, wait_until="domcontentloaded", timeout=40000)
                 page.wait_for_timeout(wait_ms)
+                dismiss_cookie_banners(page)
                 # Scroll both main document and scrollable containers to trigger lazy images
                 for frame in page.frames:
                     try:
