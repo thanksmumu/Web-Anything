@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import symbol %}
+{% block title %}{{ page.name }} | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css">{% if page.handle=='deeplumiere' %}<link rel="stylesheet" href="/static/wave2_c/profile.css">{% endif %}{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_a.js"></script>{% if listing=='writeups' %}<script defer src="/static/wave2_c/writeups.js"></script>{% endif %}{% endblock %}
+{% block content %}
+<div class="ca-public-profile ca-marina ca-member {{ 'ca-novice' if not page.tier }}">
+<div class="ca-cover" style="background-image:url('{{ page.cover }}')">{% if page.tier %}<div><img src="{{ page.tier }}" alt="">Datasets Expert<span>298 of 12,722</span></div>{% endif %}</div>
+<div class="ca-profile-summary"><img src="{{ page.avatar }}" alt="{{ page.name }}"><div><small>{{ page.handle }}</small><h1>{{ page.name }}</h1>{% if page.tagline %}<p>{{ page.tagline }}</p>{% endif %}{% for glyph,fact in page.facts %}<p>{{ symbol(glyph,20) }}{% if glyph=='corporate_fare' %}<a href="/organizations/ieee-cs-nirma">{{ fact }}</a>{% else %}{{ fact }}{% endif %}</p>{% endfor %}</div></div>
+<nav>{% for name,count in page.tabs.items() %}<a href="/{{ page.handle }}{% if not loop.first %}{{ '/'+name|lower if page.handle=='deeplumiere' and name!='Following' else '?tab='+name }}{% endif %}" {% if name==tab %}aria-current="page"{% endif %}>{{ name }}{% if count %} ({{ count+(followed and name=='Followers')|int }}){% endif %}</a>{% endfor %}</nav>
+{% if listing=='writeups' %}{% for entry in directory_rows %}
+<template id="writeup-{{ entry.id }}"><img src="/static/wave2_c/381cbfaafe4d5311b827d723.png" width="110" height="110" alt="{{ entry.title }}"><div><b>Hackathon Writeup</b><strong>{{ entry.title }}</strong><small>{{ entry.meta[0] }}</small><small>{{ entry.meta[1:3]|join(' ') }}</small></div></template>
+{% endfor %}{% endif %}
+{% if listing=='followers' %}<dialog id="ca-profile-dialog"><form method="dialog"><button aria-label="Close">{{ symbol('close',22) }}</button></form><h2></h2><p></p><button data-ca-share>Copy profile link</button></dialog>{% endif %}
+{% if listing %}<div class="directory-layout"><div>{% include '_directory.html' %}</div>
+<aside class="directory-stats">
+{% if listing=='datasets' %}<img class="expert-mark" src="{{ page.tier }}" width="40" height="40" alt=""><h3>Datasets<br>Expert</h3><p>Medals</p><strong><img width="16" src="{{ page.medal }}" alt="Bronze"> 4</strong><hr><h3>Rank</h3><div class="directory-rank"><span>298<small>of 12,722</small></span><span>283<small>highest ever</small></span></div><hr>{% endif %}
+{% if listing=='models' %}<h3>Models contributions</h3>{% endif %}
+{% if listing=='followers' %}
+<div class="ca-profile-actions">{% if g.guest %}<a href="/account/login">Follow</a>{% else %}<form action="/{{ page.handle }}" method="post"><button id="ca-follow">{{ 'Following' if followed else 'Follow' }}</button></form>{% endif %}<button data-ca-more aria-label="More actions for this user">{{ symbol('more_vert',20) }}</button></div>
+{% for social in page.social %}<details class="ca-social"><summary>{{ symbol('language',18) }} {{ social }}</summary>{{ page.name }} · {{ social }}</details>{% endfor %}
+{% else %}<h3>{{ 'Writeup activity' if listing=='writeups' else 'Creation' if listing=='benchmarks' else 'Activity' }}</h3>{% for stat in {'code':['68 upvotes','158 forks'],'competitions':['5 competitions solo','2 competitions in a team','1 competitions hosted'],'datasets':['18 datasets','143 upvotes'],'models':['0 notebooks on their models','0 competitions using their models','11 upvotes','413 views'],'discussion':['14 total posts','4 total topics','10 total comments','16 net votes','1.1 votes / post'],'benchmarks':['1 community benchmarks','1 tasks','4 upvotes']}.get(listing,[]) %}<p>{{ stat }}</p>{% endfor %}{% endif %}</aside></div>
+{% else %}
+<aside><div class="ca-profile-actions">{% if g.guest %}<a href="/account/login">Follow</a>{% else %}<form action="/{{ page.handle }}" method="post"><button id="ca-follow">{{ 'Following' if followed else 'Follow' }}</button></form>{% endif %}<button data-ca-more aria-label="More actions for this user">{{ symbol('more_vert',20) }}</button></div>
+{% for social in page.social %}<details class="ca-social"><summary>{{ symbol('language',18) }} {{ social }}</summary>{{ page.name }} · {{ social }}</details>{% endfor %}</aside>
+<dialog id="ca-profile-dialog"><form method="dialog"><button aria-label="Close">{{ symbol('close',22) }}</button></form><h2></h2><p></p><button data-ca-share>Copy profile link</button></dialog>
+{% if tab!='About' %}<h2>{{ tab }}</h2>{% for entry in items %}<p><a href="{{ entry.href }}">{{ entry.title }}</a></p>{% else %}{% if tab=='Followers' and followed %}<p>Jordan Chen</p>{% elif tab=='Writeups' %}<p>MedOCR - Ai Lab Assistant</p>{% else %}<p>No results found</p>{% endif %}{% endfor %}
+{% elif page.tier %}<h2>Kaggle Achievements</h2><div class="ca-achievements"><button data-history="Datasets" aria-label="View Datasets rankings history for {{ page.name }}"><span><img src="{{ page.tier }}" alt="">Datasets<br>Expert</span><span>Medals</span><strong>{% if page.medal %}<img src="{{ page.medal }}" alt="Bronze">{% endif %}4</strong><span>Rank</span><strong>298 of 12,722</strong><small>283 highest ever</small></button></div><h2>Featured Writeups</h2><a href="?tab=Writeups">View all Writeups</a>
+{% else %}<h2>Bio</h2><p>No bio yet... Quietly working away</p><h2>Badges</h2><details><summary>{% if page.badge %}<img src="{{ page.badge }}" width="80" alt="Kaggle Community Member Badge">{% else %}Kaggle Community Member Badge{% endif %}</summary>Kaggle Community Member</details>{% endif %}
+{% endif %}</div>{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% from 'merchants_icons.html' import graphic, graphics %}
+{% block title %}Food Pickup Near Me | Uber Eats{% endblock %}
+{% from '_pickup_icons.html' import pickup_icon %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_b.css"><link rel="stylesheet" href="/static/pickup.css">{% endblock %}
+{% block body_class %}wb-pickup{% endblock %}
+{% block content %}
+{{graphics()}}
+<dialog id="wb-denied" class="sheet"><h2>Fix location sharing</h2><p>To use this feature, open your browser settings and allow location sharing on Uber Eats.</p><button class="action dark" data-close>Got it</button></dialog>
+<div id="wb-modes"><a href="{{destination('/feed')}}">Delivery</a><button aria-pressed="true" data-open="ue-address">Pickup</button></div>
+<div class="pickup-split"><div class="wb-stores">
+  <h1>Pickup nearby</h1>
+  <div class="wb-filters"><button class="pill" id="best" aria-pressed="false">{{pickup_icon('medal')}}Best overall</button>
+  {% for label,choices in [('Price',['All prices','$','$$','$$$','$$$$']),('Sort',['Recommended','Rating','Pickup time','Distance'])] %}
+  <div class="pickup-choice"><button class="pill" aria-expanded="false" aria-controls="options-{{label}}">{{label}}{{icon('down',16)}}</button><div id="options-{{label}}" hidden>{% for choice in choices %}<button data-choice="{{loop.index0}}" aria-pressed="{{'true' if loop.first else 'false'}}">{{choice}}</button>{% endfor %}</div></div>{% endfor %}</div>
+  <div class="wb-results">{% for store in stores %}
+    <article data-eta="{{store.eta}}" data-rating="{{store.rating or 0}}" data-price="{{store.price}}" data-position="{{loop.index}}">
+      <a href="{{destination(store.href)}}"><img src="/static/wave2_c/{{store.image}}" alt="">
+      {% if store.rating %}<small>{{store.rating}}</small>{% endif %}<strong>{{store.title}}</strong><p>{{store.eta}}</p>
+      {% if store.deal and store.deal.strip()!=store.title.strip() %}<span>{{store.deal}}</span>{% endif %}
+      {% if store.title in ('Starbucks','WAKE AND LATE') %}<em>Great value</em>{% endif %}</a>
+      <button class="pickup-heart" aria-label="Save {{store.title}}" aria-pressed="{{'true' if store.saved else 'false'}}">{{pickup_icon('heart')}}</button>
+    </article>
+  {% endfor %}</div>
+  <p hidden id="wb-empty">No stores found. Try another search or adjust your filters.</p>
+</div><aside class="pickup-map" aria-label="Pickup map">
+  <div class="pickup-world"><div class="pickup-center">{{pickup_icon('pin')}}</div></div>
+  <button class="map-toggle" aria-label="Collapse map" aria-expanded="true">{{pickup_icon('toggle')}}</button>
+  <button class="map-locate" aria-label="Recenter map">{{pickup_icon('locate')}}</button>
+  <div class="map-zoom"><button aria-label="Zoom in">{{pickup_icon('plus')}}</button><button aria-label="Zoom out">{{pickup_icon('minus')}}</button></div>
+</aside></div>
+<dialog id="wb-location"><button class="round" data-close aria-label="Close">{{icon('cross')}}</button><h2>Allow your location</h2>
+<img src="/static/wave2_b/location.svg" alt="" width="112" height="112">
+<p>To show you pickup restaurants nearby, we need to know the address</p>
+<button class="action dark" id="wb-allow">Allow</button><button class="action" id="wb-manual">Use delivery address instead</button></dialog>
+{% endblock %}
+{% block scripts %}<script src="/static/wave2_b.js"></script>{% endblock %}

@@ -1,0 +1,371 @@
+[
+ [
+  [
+   "More than a product",
+   [
+    [
+     "Supercharts",
+     "/chart/"
+    ]
+   ]
+  ],
+  [
+   "Screeners",
+   [
+    [
+     "Stocks",
+     "/screener/"
+    ],
+    [
+     "ETFs",
+     "/etf-screener/"
+    ],
+    [
+     "Bonds",
+     "/bond-screener/"
+    ],
+    [
+     "Crypto coins",
+     "/crypto-coins-screener/"
+    ],
+    [
+     "CEX pairs",
+     "/cex-screener/"
+    ],
+    [
+     "DEX pairs",
+     "/dex-screener/"
+    ],
+    [
+     "Pine",
+     "/pine-screener/"
+    ]
+   ]
+  ],
+  [
+   "Heatmaps",
+   [
+    [
+     "Stocks",
+     "/heatmap/stock/"
+    ],
+    [
+     "ETFs",
+     "/heatmap/etf/"
+    ],
+    [
+     "Crypto coins",
+     "/heatmap/crypto/"
+    ]
+   ]
+  ],
+  [
+   "Calendars",
+   [
+    [
+     "Economic",
+     "/economic-calendar/"
+    ],
+    [
+     "Earnings",
+     "/earnings-calendar/"
+    ],
+    [
+     "Dividends",
+     "/dividend-calendar/"
+    ],
+    [
+     "IPOs",
+     "/ipo-calendar/"
+    ]
+   ]
+  ],
+  [
+   "More products",
+   [
+    [
+     "News Flow",
+     "/news-flow/"
+    ],
+    [
+     "Portfolios",
+     "/portfolios/"
+    ],
+    [
+     "Yield Curves",
+     "/yield-curves/"
+    ],
+    [
+     "Options",
+     "/options/"
+    ],
+    [
+     "Macro Maps",
+     "/macro-maps/"
+    ]
+   ]
+  ],
+  [
+   "Apps",
+   [
+    [
+     "Mobile",
+     "/mobile/"
+    ],
+    [
+     "Desktop",
+     "/desktop/"
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Tools & subscriptions",
+   [
+    [
+     "Features",
+     "/features/"
+    ],
+    [
+     "Pricing",
+     "/pricing/?source=footer&feature=pricing"
+    ],
+    [
+     "Market data",
+     "/data-coverage/"
+    ],
+    [
+     "Gift plans",
+     "/gifts/"
+    ]
+   ]
+  ],
+  [
+   "Trading",
+   [
+    [
+     "Overview",
+     "/trading/"
+    ],
+    [
+     "Brokers",
+     "/brokers/"
+    ],
+    [
+     "Brokers comparison",
+     "/brokers/compare/"
+    ],
+    [
+     "The Leap",
+     "/the-leap/?source=footer"
+    ]
+   ]
+  ],
+  [
+   "Special offers",
+   [
+    [
+     "CME Group futures",
+     "/cme/"
+    ],
+    [
+     "Eurex futures",
+     "/eurex/"
+    ],
+    [
+     "US stocks bundle",
+     "/us-markets-bundle/"
+    ]
+   ]
+  ],
+  [
+   "About company",
+   [
+    [
+     "Who we are",
+     "/about/"
+    ],
+    [
+     "Space mission",
+     "/space-mission/"
+    ],
+    [
+     "Help Center",
+     "/support/"
+    ],
+    [
+     "Careers",
+     "/careers/"
+    ],
+    [
+     "Media kit",
+     "/media-kit/"
+    ]
+   ]
+  ],
+  [
+   "Merch",
+   [
+    [
+     "Tarot cards for traders",
+     "/tarot-reading/"
+    ],
+    [
+     "The C63 TradeTime",
+     "/tradetime/"
+    ]
+   ]
+  ],
+  [
+   "Policies & security",
+   [
+    [
+     "Terms of Use",
+     "/policies/"
+    ],
+    [
+     "Disclaimer",
+     "/disclaimer/"
+    ],
+    [
+     "Privacy Policy",
+     "/privacy-policy/"
+    ],
+    [
+     "Cookies Policy",
+     "/cookies-policy/"
+    ],
+    [
+     "Accessibility Statement",
+     "/accessibility/"
+    ],
+    [
+     "Security tips",
+     "/security/"
+    ],
+    [
+     "Bug Bounty program",
+     "/bounty/"
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Community",
+   [
+    [
+     "Social network",
+     "/social-network/"
+    ],
+    [
+     "Wall of Love",
+     "/wall-of-love/"
+    ],
+    [
+     "Refer a friend",
+     "/share-your-love/?source=footer&feature=refer_friend"
+    ],
+    [
+     "Creator program",
+     "/creator-program/"
+    ],
+    [
+     "House Rules",
+     "/house-rules/"
+    ],
+    [
+     "Moderators",
+     "/moderators/"
+    ]
+   ]
+  ],
+  [
+   "Ideas",
+   [
+    [
+     "Trading",
+     "/ideas/?type=Trading+ideas"
+    ],
+    [
+     "Education",
+     "/ideas/?type=Educational+ideas"
+    ],
+    [
+     "Editors' picks",
+     "/ideas/editors-picks/"
+    ]
+   ]
+  ],
+  [
+   "Pine Script",
+   [
+    [
+     "Indicators and strategies",
+     "/scripts/"
+    ],
+    [
+     "Wizards",
+     "/wizards/"
+    ],
+    [
+     "Freelancers",
+     "/pine-script-freelancers/"
+    ],
+    [
+     "Marketplace",
+     "/scripts/marketplace/"
+    ]
+   ]
+  ]
+ ],
+ [
+  [
+   "Business solutions",
+   [
+    [
+     "Widgets",
+     "/widget/"
+    ],
+    [
+     "Charting libraries",
+     "/free-charting-libraries/"
+    ],
+    [
+     "Lightweight Charts™",
+     "/lightweight-charts/"
+    ],
+    [
+     "Advanced Charts",
+     "/advanced-charts/"
+    ],
+    [
+     "Trading Platform",
+     "/trading-platform/"
+    ]
+   ]
+  ],
+  [
+   "Growth opportunities",
+   [
+    [
+     "Advertising",
+     "/advertising-info/"
+    ],
+    [
+     "Brokerage integration",
+     "/brokerage-integration/"
+    ],
+    [
+     "Partner program",
+     "/partner-program/"
+    ],
+    [
+     "Education program",
+     "/students/"
+    ]
+   ]
+  ]
+ ]
+]

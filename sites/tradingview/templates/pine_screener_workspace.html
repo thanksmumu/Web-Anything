@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Pine Screener — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><link rel="stylesheet" href="/static/wave2_b/b2/pine.css">{% endblock %}
+{% block content %}
+<section class="wb-pine" style="--empty:url('{{ empty_image }}')">
+<div class="wb-pine-title">Pine Screener</div><h1>Untitled screen</h1>
+<div class="wb-pine-row"><button data-panel="universe"><img width="18" height="18" alt="" src="{{ index_logo }}"><span>S&amp;P 500</span></button><div class="wb-pine-group"><button data-panel="indicator" aria-label="Moving average crossover">MA Cross</button><button data-panel="time">1D</button><button data-panel="settings" aria-label="Settings">{{ icons[3]|safe }}</button></div></div>
+<div class="wb-pine-row wb-filters">{% for label in ['Short MA','Long MA','Cross'] %}<button data-panel="{{ label }}">{{ label }} {{ icons[loop.index0+4]|safe }}</button>{% endfor %}
+<button data-panel="add" title="Add new filter" aria-label="Add new filter">{{ icons[7]|safe }}</button><button data-reset title="Reset options" aria-label="Reset options">{{ icons[8]|safe }}</button><button data-scan>{{ icons[9]|safe }} Scan</button></div>
+<div class="wb-pop" hidden></div>
+<table><thead><tr>{% for label in ['Symbol','Short MA','Long MA','Cross'] %}<th><button data-sort="{{ loop.index0 }}">{{ label }}</button></th>{% endfor %}</tr></thead><tbody></tbody></table>
+<div class="wb-empty"><div class="illustration-Y4e0XrWD"></div><h3>No symbols match your filters</h3>Ease up on those filters or <button data-reset>reset them.</button></div>
+<script type="application/json" id="wb-universe">{{ stocks|tojson }}</script></section>
+{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_b/b2/pine.js"></script>{% endblock %}

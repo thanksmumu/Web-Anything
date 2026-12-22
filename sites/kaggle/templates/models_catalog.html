@@ -1,0 +1,10 @@
+{% extends 'competitions_catalog.html' %}
+{% block screen %}
+{{ super() }}
+<template id="model-fields"><fieldset><legend>Source</legend><div class="model-modes">{% for mode in ['File','Code','Link','MCP','Notebook'] %}<label><input type="radio" name="mode" value="{{ mode }}" {% if loop.first %}checked{% endif %}>{{ mode }}</label>{% endfor %}</div>
+<label id="model-upload">Browse Files<input type="file" name="file"></label><label id="model-source" hidden><span></span><textarea name="source"></textarea></label></fieldset></template>
+<template id="model-facets">{{ close() }}<h2>All Filters</h2><form id="model-selection">
+{% for heading,options in [('Task',['Text Generation','Text-To-Text Generation','Image Classification','Text-to-Image','Audio Classification','Text-to-Speech','Image-to-Video']),('Data Type',['Text','Image','Tabular','Audio','Video']),('Framework',['PyTorch','TensorFlow','Keras','API']),('Publisher',['Google','Keras','OpenAI','Hugging Face Models']),('Language',['English','Chinese','Multilingual']),('License',['Apache 2.0','MIT','Other (specified in description)'])] %}
+<fieldset data-facet="{{ heading }}"><legend>{{ heading }}</legend><div class="model-modes">{% for option in options %}<label><input type="checkbox" name="{{ heading }}" value="{{ option }}">{{ option }}</label>{% endfor %}</div></fieldset>{% endfor %}
+<div class="wb-actions"><button class="wb-btn" type="reset">Clear</button><button class="wb-btn dark">Apply</button></div></form></template>
+{% endblock %}

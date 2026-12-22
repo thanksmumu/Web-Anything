@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}{{ '加入会议测试' if testing else '加入会议' }} - Zoom{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_a.css">{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+
+<section class="join-meeting">
+  <h1>{{'Join Meeting' if english else '加入会议'}}</h1>
+  <form id="join-form"><label for="meeting-number">{{'Meeting ID or Personal Link Name' if english else '会议号或个人链接名称'}}</label>
+    <input id="meeting-number" name="confno" type="text" value="{{number}}" maxlength="64" placeholder="{{'Enter Meeting ID or Personal Link Name' if english else '输入会议号或个人链接名称'}}" required autofocus autocomplete="off">
+    <label class="browser-check"><input type="checkbox" name="browser" {% if options.browser=='1' %}checked{% endif %}>{{'Always join from browser' if english else '始终通过浏览器加入'}}</label>
+    <button class="join-submit" disabled>{{'Join' if english else '加入'}}</button>
+  </form>
+  <button data-open="join-sip">{{'Join a meeting from an H.323/SIP room system' if english else '从H.323/SIP会议室系统加入会议'}}</button>
+</section>
+<dialog id="join-sip"><h2>从H.323/SIP会议室系统加入会议</h2><form id="sip-form"><label>会议号<input name="confno" required pattern="[0-9 ]{9,14}"></label><label>配对码<input name="pair" required></label><div class="wa-actions"><button type="button" data-close>取消</button><button class="primary">加入</button></div></form></dialog>
+{% endblock %}
+{% block footer %}
+<footer class="join-footer">© 2026 Zoom Communications, Inc.保留所有权利。<a href="/privacy">隐私权和法律策略</a>
+<select data-pref="language" aria-label="语言">{% for lang in site_config.portal_languages %}<option {% if prefs.language==lang %}selected{% endif %}>{{lang}}</option>{% endfor %}</select></footer>
+{% endblock %}
+{% block scripts %}<script src="/static/wave2_a.js"></script>{% endblock %}

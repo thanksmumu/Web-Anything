@@ -1,0 +1,39 @@
+{% from '_captured_icons.html' import captured_icon %}
+<header>
+  <a href="/developers"><img src="{{ portal.illustrations[0] }}" alt="Reddit for Developers"></a>
+  <button class="wc-version" data-menu="docs-version">0.15 {{ icon('caret-down',14) }}</button>
+  <div class="rd-popup" id="docs-version" hidden><a href="/developers/docs">0.15</a><a href="/developers/docs/blog">Changelog</a></div>
+  <button data-pref="theme" data-value="{{ 'light' if shell_preferences.theme=='dark' else 'dark' }}" aria-label="Toggle theme">{{ captured_icon('theme') }}</button>
+  <label class="wc-doc-search">{{ icon('search',18) }}<input type="search" placeholder="Search" aria-label="Search"><kbd>⌘</kbd><kbd>K</kbd></label>
+</header>
+{% macro render_node(node) -%}
+  {%- if node is string -%}{{ node }}
+  {%- elif node.tag=='span' and not node.body and guide.label=='External Endpoints' -%}{{ icon('info',16) }}
+  {%- elif node.group is defined -%}
+  <div class="guide-gallery">{% for card in gallery[node.group] %}
+    <a class="guide-app" href="{{ card.destination }}"><img src="{{ card.image }}" alt=""><span><strong>{{ card.title }}</strong><small>{{ card.byline }}</small></span><b>{{ card.action }}</b></a>
+  {% endfor %}</div>
+  {%- else -%}
+    <{{ node.tag }}{{ node.attrs|xmlattr }}>{% for child in node.body %}{{ render_node(child) }}{% endfor %}{% if node.tag not in ['img','hr','br'] %}</{{ node.tag }}>{% endif %}
+  {%- endif -%}
+{%- endmacro %}
+<div class="wc-reading guide-layout">
+  <aside>{% set groups={0:'Introduction',3:'Build your app',5:'Launch your app',9:'Capabilities',22:'Resources'} %}
+  {% for label in portal.nav %}
+    {% if loop.index0 in groups %}<h3>{{ groups[loop.index0] }}</h3>{% endif %}
+    {% if loop.index0 in [3,4,9,10,11,14,16,17,18,20,21] %}
+      <details {% if loop.index0==3 and guide.label=='Introduction to Games' %}open{% endif %}><summary>{{ label }}{{ icon('caret-right',18) }}</summary>
+        {% if loop.index0==3 %}<a class="{{ 'selected' if guide.label=='Introduction to Games' }}" href="{{ guide_links['Introduction to Games'] }}">Introduction to Games</a>{% endif %}
+        <a href="{{ '/developers/new/terms?track=games' if loop.index0==3 else '/developers/new/terms?track=moderation' if loop.index0==4 else '/developers/docs?section='~loop.index0 }}">{{ label }}</a>
+      </details>
+    {% else %}
+      <a class="{{ 'selected' if guide.label==label }}" href="{{ guide_links.get(label,'/developers/docs' if loop.first else '/developers/docs/blog' if label=='Changelog' else '/developers/docs?section='~loop.index0) }}">{{ label }}{% if loop.index0==8 %} {{ captured_icon('external') }}{% endif %}</a>
+    {% endif %}
+  {% endfor %}</aside>
+  <article><nav class="wc-crumb"><a href="/developers/docs" aria-label="Home">{{ captured_icon('breadcrumb') }}</a>{{ icon('caret-right',12) }}<span>{{ guide.label }}</span></nav>
+    {% for block in guide.blocks %}{{ render_node(block) }}{% endfor %}
+  </article>
+  <nav class="guide-outline">{% for anchor,label,tag in guide.outline %}<a href="#{{ anchor }}" class="outline-{{ tag }}">{{ label }}</a>{% endfor %}</nav>
+</div>
+<button class="wc-ask" data-dialog="docs-help">{{ icon('snoo',24) }}Ask AI</button>
+<dialog class="rd-dialog" id="docs-help"><button data-dismiss aria-label="Close">{{ icon('close',18) }}</button><h2>Ask AI</h2><form action="/developers/docs"><input type="search" name="q" placeholder="Search" required><button class="rd-primary">Search</button></form></dialog>

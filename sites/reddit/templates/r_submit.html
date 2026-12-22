@@ -1,0 +1,18 @@
+{% include 'chat_symbols.html' %}
+{% set required_post=sub.name in ['LocalLLaMA','buildapc'] %}
+<form id="r-publish" data-required="{{ 'true' if required_post else 'false' }}">
+  <button type="button" class="r-pill r-picker" data-menu="r-choose">{{ ui.avatar(sub.icon) }}r/{{ sub.name }} {{ icon('caret-down',12) }}</button>
+  <div class="rd-popup" id="r-choose" hidden>{% for entry in shell_communities %}<a href="/r/{{ entry.name }}/submit">{{ ui.avatar(entry.icon) }}r/{{ entry.name }}</a>{% endfor %}</div>
+  <input name="title" value="{{ draft.title }}" maxlength="300" placeholder="标题*" required>
+  <input name="flair" type="hidden" value="{{ draft.flair }}"><button type="button" class="r-pill r-tag" data-menu="flair-menu">{{ icon('tag') }}<span>{{ draft.flair or ('添加标识和标记*' if required_post or sub.name=='GamesOnReddit' else '添加标记') }}</span></button>
+  <div class="rd-popup" id="flair-menu" hidden>{% for label in sub.flairs+['剧透','成人内容'] %}<button type="button" data-flair="{{ label }}">{{ label }}</button>{% endfor %}<button type="button" data-flair="">清除标记</button></div>
+  <div class="r-upload">
+    <section id="r-media-picker" {% if draft.link %}hidden{% endif %}><small>媒体和链接（可选）</small><div><label class="r-pill">{{ icon('upload') }}添加图片或视频<input type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" hidden></label><button type="button" class="r-pill" data-add-link>{{ icon('link') }}添加链接</button></div></section>
+    <section id="r-link-panel" {% if not draft.link %}hidden{% endif %}><b>添加链接</b><button type="button" data-add-link aria-label="取消链接表单">{{ icon('close',20) }}</button><input name="link" type="url" placeholder="链接 URL*" aria-label="链接 URL" value="{{ draft.link }}" {% if draft.link %}required{% endif %}></section>
+    <span id="r-preview-slot">{% if draft.image and draft.image.startswith('data:image/') %}<img id="r-preview-image" alt="" src="{{ draft.image }}">{% endif %}</span>
+    <button data-clear-media type="button" {% if not draft.image %}hidden{% endif %}>{{ icon('close') }}移除媒体</button><input type="hidden" name="image" value="{{ draft.image }}">
+  </div>
+  <textarea name="body" maxlength="40000" aria-required="{{ 'true' if required_post else 'false' }}" placeholder="{{ '正文文本*' if required_post else '正文文本（可选）' }}">{{ draft.body }}</textarea>
+  <div class="r-format">{% for symbol,code,label in [('clear','','清除格式'),('bold','**','粗体'),('italic','*','斜体'),('strikethrough','~~','删除线'),('superscript','^','上标'),('text-size','## ','标题'),('link','link','链接'),('image','image','图片'),('video','video','视频'),('list-bulleted','- ','项目符号列表'),('list-numbered','1. ','编号列表'),('caution','>!','剧透'),('quote-start','> ','引用'),('code-inline','`','行内代码'),('code-block','```','代码块'),('table','| 列 1 | 列 2 |\n| --- | --- |\n|  |  | ','表格')] %}<button type="button" aria-label="{{ label }}" title="{{ label }}" data-format="{{ code }}">{{ icon(symbol) }}</button>{% endfor %}<button type="button" data-menu="r-more-tools" aria-label="更多">{{ icon('overflow-horizontal') }}</button><div class="rd-popup" id="r-more-tools" hidden><button type="button" data-markdown>切换到 Markdown</button></div></div>
+  <div class="r-end"><button class="r-pill" name="action" value="draft">保存草稿</button><button class="r-pill r-solid" name="action" value="publish">发帖</button></div>
+</form>

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{'Favorites' if favorites else 'Food delivery'}} | Uber Eats{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/commerce.css">{% endblock %}
+{% block content %}
+<section class="market">
+<nav class="market-nav"><button class="pill" data-open="ue-address">{{prefs.mode}} {{icon('down',16)}}</button>
+<form action="/search"><input type="search" name="q" value="{{query}}" aria-label="Search Uber Eats" placeholder="Search Uber Eats"><button class="pill dark">Search</button></form>
+<a class="pill" href="/favorites">Favorites</a><a class="pill dark" href="/checkout">Cart</a></nav>
+{% if not favorites %}<nav class="categories"><a class="pill {{'dark' if not category}}" href="/search#results">All</a>{% for name in categories %}<a class="pill {{'dark' if category|lower==name|lower}}" href="/category/{{name|lower}}">{{name}}</a>{% endfor %}</nav>
+<a class="one-band" href="/uber-one">{{icon('locate',24)}} $0 Delivery Fee with Uber One {{icon('arrow',16)}}</a>{% endif %}
+<h2 id="results">{{'Favorites' if favorites else ('Food delivery in ' ~ city.name if city else (query or category|title or 'Stores near you'))}}</h2>
+<form class="filters" method="get"><input type="hidden" name="q" value="{{query}}">
+{% for field,label,options in [('cuisine','Cuisine',categories),('price','Price',['$','$$','$$$','$$$$']),('rating','Rating',['4.0','4.5','4.7']),('fee','Max delivery fee',['$1.99','$2.99','$3.99']),('sort','Sort by',['Rating','Time','Fee','Price'])] %}
+<select name="{{field}}" aria-label="{{label}}"><option value="">{{label}}</option>{% for option in options %}{% set value=loop.index|string if field=='price' else (option[1:]|replace('.','') if field=='fee' else option|lower) %}<option value="{{value}}" {{'selected' if (category|lower if field=='cuisine' else request.args.get(field))==value}}>{{option}}</option>{% endfor %}</select>{% endfor %}
+<label class="pill"><input type="checkbox" name="one" {{'checked' if request.args.get('one')}}> Uber One</label><button class="pill dark">Apply</button><a href="{{'/favorites' if favorites else '/search'}}">Reset</a></form>
+<div class="market-grid">{% for store in stores %}<a href="{{store.path}}"><img class="{{'market-logo' if store.category=='Grocery'}}" src="{{store.image}}" alt=""><h3>{{store.name}} {% if store.rating %}<small>{{store.rating}}</small>{% endif %}</h3><p>{{store.category}} · {{'$'*store.price}} · {{store.minutes}}–{{store.minutes+10}} min</p><p>${{'%.2f'|format(store.fee/100)}} Delivery Fee{{' · Uber One' if store.eligible}}</p></a>{% else %}<p>{{'No saved stores yet.' if favorites else 'No matching stores.'}} <a class="pill" href="/search">Browse stores</a></p>{% endfor %}</div>
+{% if products or links %}<h2>More results</h2><div class="categories">{% for product in products %}<a href="{{product.path}}">{{product.name}}</a>{% endfor %}{% for entry in links %}<a class="pill" href="{{destination(entry.href)}}">{{entry.title}}</a>{% endfor %}</div>{% endif %}
+</section>{% endblock %}

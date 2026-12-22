@@ -1,0 +1,1930 @@
+{
+  "records": {
+    "competitions": [
+      {
+        "title": "HackIEEE ML Challenge",
+        "meta": [
+          "HackIEEE ML Challenge Track, Register on: https://hack.ieeenirma.org/register",
+          "Community",
+          "·",
+          "3 Teams",
+          "·",
+          "16 days to go",
+          "$350"
+        ],
+        "href": "/competitions/hack-ieee-ml-challenge",
+        "icon": "emoji_events",
+        "image": "/static/public/directory/1f84e3f9e3b8c882cd962274.png",
+        "votes": null
+      },
+      {
+        "title": "Santa 2025 - Christmas Tree Packing Challenge",
+        "meta": [
+          "How many Christmas trees can fit in a box? Help solve a classic optimization problem with a festive twist.",
+          "Featured",
+          "·",
+          "3357 Teams",
+          "·",
+          "a year ago",
+          "1679/3357"
+        ],
+        "href": "/competitions/santa-2025",
+        "icon": "emoji_events",
+        "image": "/static/public/directory/2e719c7db59d914b15248c2c.png",
+        "votes": null
+      },
+      {
+        "title": "Hull Tactical - Market Prediction",
+        "meta": [
+          "Can you predict market predictability?",
+          "Featured",
+          "·",
+          "Code Competition",
+          "·",
+          "3677 Teams",
+          "·",
+          "6 months ago",
+          "3264/3677"
+        ],
+        "href": "/competitions/hull-tactical-market-prediction",
+        "icon": "emoji_events",
+        "image": "/static/public/directory/632ba2bfdcb6fa6d4cc753a9.png",
+        "votes": null
+      },
+      {
+        "title": "RSNA Knee Abnormality Detection",
+        "meta": [
+          "Create a model that can detect knee abnormalities based on multimodal imaging data",
+          "Research",
+          "·",
+          "Code Competition",
+          "·",
+          "6299 Teams",
+          "·",
+          "2 months ago",
+          "3994/6299"
+        ],
+        "href": "/competitions/rsna-knee-abnormality-detection",
+        "icon": "emoji_events",
+        "image": "/static/public/directory/7b0fd1a53c3229ba36f10b66.png",
+        "votes": null
+      },
+      {
+        "title": "Predicting Loan Payback",
+        "meta": [
+          "Playground Series - Season 5, Episode 11",
+          "Playground",
+          "·",
+          "3724 Teams",
+          "·",
+          "a year ago",
+          "162/3724"
+        ],
+        "href": "/competitions/playground-series-s5e11",
+        "icon": "emoji_events",
+        "image": "/static/public/directory/5a6f30e6b8d7cd5b7acfdb34.png",
+        "votes": null
+      },
+      {
+        "title": "Predicting Airline Satisfaction",
+        "meta": [
+          "Playground Series - Season 6 Episode 10",
+          "Playground",
+          "·",
+          "3734 Teams",
+          "·",
+          "2 months ago",
+          "1690/3734"
+        ],
+        "href": "/competitions/playground-series-s6e10",
+        "icon": "emoji_events",
+        "image": "/static/public/directory/bb8b07864c2e3d91e3732cfc.png",
+        "votes": null
+      }
+    ],
+    "datasets": [
+      {
+        "title": "Automobile Market Analytics Dataset",
+        "meta": [
+          "Updated",
+          "5 months ago",
+          "Usability",
+          "10.0",
+          "· 550 kB"
+        ],
+        "href": "/datasets/ieee-cs-nirma/automobile-market-analytics-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/fa60012a9eed111b842a914c.png",
+        "votes": 45
+      },
+      {
+        "title": "Hyperscale Data Center Dataset",
+        "meta": [
+          "Updated",
+          "5 months ago",
+          "Usability",
+          "10.0",
+          "· 4 Files (CSV, UNSPECIFIED, JSON) · 8 MB"
+        ],
+        "href": "/datasets/deeplumiere/hyperscale-data-center-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/b066e74dce1b37c0aad6c3cf.png",
+        "votes": 29
+      },
+      {
+        "title": "Accident Analysis Dataset",
+        "meta": [
+          "Updated",
+          "2 months ago",
+          "Usability",
+          "10.0",
+          "· 2 Files (CSV, UNSPECIFIED) · 67 MB"
+        ],
+        "href": "/datasets/deeplumiere/accident-analysis-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/68926983e26494016fb40daa.png",
+        "votes": 28
+      },
+      {
+        "title": "Hospital Management Data",
+        "meta": [
+          "Updated",
+          "2 months ago",
+          "Usability",
+          "10.0",
+          "· 6 Files (CSV, UNSPECIFIED) · 10 MB"
+        ],
+        "href": "/datasets/deeplumiere/hospital-management-data",
+        "icon": "table_chart",
+        "image": "/static/public/directory/67d69f08e5890a463c5bac76.png",
+        "votes": 17
+      },
+      {
+        "title": "Super Image Net",
+        "meta": [
+          "Updated",
+          "a year ago",
+          "Usability",
+          "7.5",
+          "· 3 GB"
+        ],
+        "href": "/datasets/ieee-cs-nirma/superimagenet",
+        "icon": "table_chart",
+        "image": "/static/public/directory/a9cebcc2d2c2d7dbe889bd2e.png",
+        "votes": 14
+      },
+      {
+        "title": "Loan Prediction Dataset",
+        "meta": [
+          "Updated",
+          "a year ago",
+          "Usability",
+          "10.0",
+          "· 3 Files (CSV) · 21 MB"
+        ],
+        "href": "/datasets/deeplumiere/load-pred-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/7e276f22880c4d818fb0d499.png",
+        "votes": 13
+      },
+      {
+        "title": "E-Commerce Customer Behavior and Logistics Dataset",
+        "meta": [
+          "Updated",
+          "5 months ago",
+          "Usability",
+          "10.0",
+          "· 4 Files (CSV, UNSPECIFIED, JSON) · 1 MB"
+        ],
+        "href": "/datasets/deeplumiere/e-commerce-customer-behavior-and-logistics-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/db4cd599e15293e17d1f125e.png",
+        "votes": 10
+      },
+      {
+        "title": "SRD Dataset",
+        "meta": [
+          "Updated",
+          "8 months ago",
+          "Usability",
+          "10.0",
+          "· 8 Files (UNSPECIFIED, JSON, CSV) · 8 GB"
+        ],
+        "href": "/datasets/deeplumiere/textocr",
+        "icon": "table_chart",
+        "image": "/static/public/directory/7ca4dd2e1a4fae2a5d15fb8e.png",
+        "votes": 9
+      },
+      {
+        "title": "Santa2025 Start",
+        "meta": [
+          "Updated",
+          "a year ago",
+          "Usability",
+          "1.8",
+          "· 2 Files (CSV) · 197 kB"
+        ],
+        "href": "/datasets/deeplumiere/santa2025-starter",
+        "icon": "table_chart",
+        "image": "/static/public/directory/7ecd201caae2a9045539a8e7.png",
+        "votes": 8
+      },
+      {
+        "title": "ImageBench",
+        "meta": [
+          "Updated",
+          "7 months ago",
+          "Usability",
+          "9.4",
+          "· 6 GB"
+        ],
+        "href": "/datasets/deeplumiere/cifar-100",
+        "icon": "table_chart",
+        "image": "/static/public/directory/a0decd20d968985654056627.png",
+        "votes": 7
+      },
+      {
+        "title": "Green AI Data Center Telemetry Dataset",
+        "meta": [
+          "Updated",
+          "5 months ago",
+          "Usability",
+          "9.4",
+          "· 4 Files (CSV, UNSPECIFIED, JSON) · 323 kB"
+        ],
+        "href": "/datasets/deeplumiere/green-ai-data-center-telemetry-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/6073f0b3f5c4acde87429ef0.png",
+        "votes": 6
+      },
+      {
+        "title": "Patient Clinical Records Readmission Risk Dataset",
+        "meta": [
+          "Updated",
+          "5 months ago",
+          "Usability",
+          "10.0",
+          "· 4 Files (CSV, UNSPECIFIED, JSON) · 231 kB"
+        ],
+        "href": "/datasets/deeplumiere/patient-clinical-records-readmission-risk-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/a0d2d015beae5dd46267380a.png",
+        "votes": 6
+      },
+      {
+        "title": "Image Classification IN-1K",
+        "meta": [
+          "Updated",
+          "7 months ago",
+          "Usability",
+          "6.9",
+          "· 153 GB"
+        ],
+        "href": "/datasets/deeplumiere/image-classification-in-1k",
+        "icon": "table_chart",
+        "image": "/static/public/directory/5869a833b3a854daee3080b7.png",
+        "votes": 5
+      },
+      {
+        "title": "CipherBench",
+        "meta": [
+          "Updated",
+          "7 months ago",
+          "Usability",
+          "10.0",
+          "· 2 Files (UNSPECIFIED) · 66 kB"
+        ],
+        "href": "/datasets/deeplumiere/cipherbench-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/6ae2cc94bb84b66aadca7947.png",
+        "votes": 3
+      },
+      {
+        "title": "Caliper Pediatric Lab Report Normal Range Dataset",
+        "meta": [
+          "Updated",
+          "5 months ago",
+          "Usability",
+          "5.3",
+          "· 120 kB"
+        ],
+        "href": "/datasets/deeplumiere/caliper-pediatric-lab-report-normal-range-dataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/d11180ed8136936ff8571b96.png",
+        "votes": 1
+      },
+      {
+        "title": "dicom-super-wheel",
+        "meta": [
+          "Updated",
+          "2 days ago",
+          "Usability",
+          "9.4",
+          "· 7 Files (UNSPECIFIED, UNSPECIFIED, JSON, UNSPECIFIED)"
+        ],
+        "href": "/datasets/deeplumiere/dicom-super-wheel",
+        "icon": "table_chart",
+        "image": "/static/public/directory/a313ad0bc00f29ad6558e87d.png",
+        "votes": 1
+      },
+      {
+        "title": "GodCodes DocProcessor",
+        "meta": [
+          "Updated",
+          "3 months ago",
+          "Usability",
+          "3.8",
+          "· 2 Files (UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED) · 20 kB"
+        ],
+        "href": "/datasets/deeplumiere/godcodes-docprocessor",
+        "icon": "table_chart",
+        "image": "/static/public/directory/fab055a420ef2373000296bf.png",
+        "votes": 0
+      },
+      {
+        "title": "SUN RGBD ImageDataset",
+        "meta": [
+          "Updated",
+          "10 days ago",
+          "Usability",
+          "9.4",
+          "· 3 Files (UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED, UNSPECIFIED) · 830 MB"
+        ],
+        "href": "/datasets/deeplumiere/sun-rgbd-imagedataset",
+        "icon": "table_chart",
+        "image": "/static/public/directory/f06b831db0db4e7f31779a8d.png",
+        "votes": 0
+      }
+    ],
+    "models": [
+      {
+        "title": "Super Hull",
+        "meta": [
+          "The Transformer LGBM Ensemble Model open for all, please vote!",
+          "deeplumiere · 1 Variation · 0 Notebooks"
+        ],
+        "href": "/models/deeplumiere/super-hull",
+        "icon": "tenancy",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 4
+      },
+      {
+        "title": "NGViT",
+        "meta": [
+          "deeplumiere · 3 Variations · 0 Notebooks"
+        ],
+        "href": "/models/deeplumiere/ngvit",
+        "icon": "tenancy",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 4
+      },
+      {
+        "title": "SpotOCR",
+        "meta": [
+          "Trials for OCR model",
+          "deeplumiere · 1 Variation · 0 Notebooks"
+        ],
+        "href": "/models/deeplumiere/spotocr",
+        "icon": "tenancy",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 3
+      }
+    ],
+    "code": [
+      {
+        "title": "S5E11_Ensemble",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "Score: 0.92323",
+          "·",
+          "2 comments"
+        ],
+        "href": "/code/deeplumiere/s5e11-ensemble",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 21
+      },
+      {
+        "title": "MedOCR - Lab Report Assistant",
+        "meta": [
+          "Notebook copied with edits from",
+          "DeepLumiere",
+          "· Updated",
+          "a year ago",
+          "0 comments"
+        ],
+        "href": "/code/galacticvraj/medocr-lab-report-assistant",
+        "icon": "code",
+        "image": "",
+        "votes": 11
+      },
+      {
+        "title": "Gemma-3n-submission",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/gemma-3n-submission",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 9
+      },
+      {
+        "title": "SuperImageNet Generator",
+        "meta": [
+          "Notebook · Updated",
+          "7 months ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/superimagenet-generator",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 8
+      },
+      {
+        "title": "loan_pred",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/loan-pred",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 6
+      },
+      {
+        "title": "TextOCR Sample Code",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "1 comment"
+        ],
+        "href": "/code/deeplumiere/textocr-sample-code",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 5
+      },
+      {
+        "title": "testing",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "0 comments"
+        ],
+        "href": "/code/ziyanpathan/testing",
+        "icon": "code",
+        "image": "",
+        "votes": 4
+      },
+      {
+        "title": "Deep's CipherBench",
+        "meta": [
+          "Notebook · Updated",
+          "12 days ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/deep-s-cipherbench",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 4
+      },
+      {
+        "title": "tryxray",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "0 comments"
+        ],
+        "href": "/code/ziyankhanpathan/tryxray",
+        "icon": "code",
+        "image": "",
+        "votes": 3
+      },
+      {
+        "title": "S6E10 Solution 2",
+        "meta": [
+          "Notebook · Updated",
+          "2 months ago",
+          "Score: 0.96011",
+          "·",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/s6e10-solution-2",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 3
+      },
+      {
+        "title": "Santa 2025 SA",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/santa-2025-sa",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 3
+      },
+      {
+        "title": "Super Hull",
+        "meta": [
+          "Notebook · Updated",
+          "a year ago",
+          "Score: 9.282",
+          "·",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/super-hull",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 2
+      },
+      {
+        "title": "S6E10 Solution",
+        "meta": [
+          "Notebook · Updated",
+          "2 months ago",
+          "Score: 0.95971",
+          "·",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/s6e10-solution",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 2
+      },
+      {
+        "title": "data_pipeline_sample",
+        "meta": [
+          "Notebook · Updated",
+          "2 months ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/data-pipeline-sample",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 1
+      },
+      {
+        "title": "notebookce161a330f",
+        "meta": [
+          "Notebook · Updated",
+          "5 months ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/patient-readmission-risk-dataset-generator",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 0
+      },
+      {
+        "title": "notebook299ea26d70",
+        "meta": [
+          "Notebook · Updated",
+          "5 months ago",
+          "0 comments"
+        ],
+        "href": "/code/deeplumiere/green-ai-data-center-telemetry-dataset-generator",
+        "icon": "code",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 0
+      }
+    ],
+    "discussion": [
+      {
+        "title": "Comment on Question about eligibility & registration",
+        "meta": [
+          "Posted",
+          "6h ago",
+          "· In",
+          "HackIEEE ML Challenge",
+          "Hello thank you so much for that, we're updating the portal to allow international participants will update you."
+        ],
+        "href": "/competitions/hack-ieee-ml-challenge/discussion/769065#3570994",
+        "icon": "forum",
+        "image": "",
+        "votes": 0
+      },
+      {
+        "title": "Comment on Datacenter Region",
+        "meta": [
+          "Posted",
+          "5mo ago",
+          "· In",
+          "Hyperscale Data Center Dataset",
+          "Thank you for that! I've also updated the description"
+        ],
+        "href": "/datasets/deeplumiere/hyperscale-data-center-dataset/discussion/726758#3499085",
+        "icon": "forum",
+        "image": "",
+        "votes": 2
+      },
+      {
+        "title": "Comment on Datacenter Region",
+        "meta": [
+          "Posted",
+          "5mo ago",
+          "· In",
+          "Hyperscale Data Center Dataset",
+          "Yes it's meant to be North American Region",
+          "EU: European Union",
+          "NA: North Amarica",
+          "APAC: Asia Pacific",
+          "ME: Middle East",
+          "View full post"
+        ],
+        "href": "/datasets/deeplumiere/hyperscale-data-center-dataset/discussion/726758#3499082",
+        "icon": "forum",
+        "image": "",
+        "votes": 1
+      },
+      {
+        "title": "Comment on Suggestion for the next forecasting competition",
+        "meta": [
+          "Posted",
+          "10mo ago",
+          "· In",
+          "Hull Tactical - Market Prediction",
+          "Indeed I would like to test my code and learn where things lagged, I was surprised that I got into bronze medal range with my ensembled approach.",
+          "https://www.kaggle.com/code/deeplumiere/super-hull"
+        ],
+        "href": "/competitions/hull-tactical-market-prediction/discussion/670684#3414247",
+        "icon": "forum",
+        "image": "",
+        "votes": 0
+      },
+      {
+        "title": "Comment on Leaderboard Update",
+        "meta": [
+          "Posted",
+          "10mo ago",
+          "· In",
+          "Hull Tactical - Market Prediction",
+          "Thanks for that",
+          "https://www.kaggle.com/code/deeplumiere/super-hull",
+          "If that continues I'm expecting my first bronze medal!"
+        ],
+        "href": "/competitions/hull-tactical-market-prediction/discussion/674265#3414246",
+        "icon": "forum",
+        "image": "",
+        "votes": 0
+      },
+      {
+        "title": "ImageNet for All",
+        "meta": [
+          "Topic · Posted",
+          "1y ago",
+          "I found while working on computer vision research that ImageNet is the norm of training models but the size of 160GB is quite problematic. To solve this I'm sharing the ImageNet-100 and ImageNet-Tiny to all for reducing workload of finding the dataset online. I'll be using this dataset myself in my future work. Any suggestions please share!",
+          "Dataset on Kaggle",
+          "View full post"
+        ],
+        "href": "/discussions/accomplishments/665899",
+        "icon": "",
+        "image": "",
+        "votes": 4
+      },
+      {
+        "title": "How to recreate or customize dataset",
+        "meta": [
+          "Topic · Posted",
+          "1y ago",
+          "https://www.kaggle.com/code/deeplumiere/superimagenet-generator",
+          "The dataset generation code is given in the above notebook for your reference."
+        ],
+        "href": "/datasets/deeplumiere/superimagenet/discussion/665897",
+        "icon": "",
+        "image": "",
+        "votes": 3
+      },
+      {
+        "title": "Image Captions",
+        "meta": [
+          "Topic · Posted",
+          "1y ago",
+          "I'm glad to share that we're also releasing captions generated for the images in this dataset! Please access the files in the folder, and would be glad to hear your valuable insights!!!"
+        ],
+        "href": "/datasets/deeplumiere/textocr/discussion/665344",
+        "icon": "",
+        "image": "",
+        "votes": 2
+      },
+      {
+        "title": "Comment on Introducing TextOCR dataset to Kaggle",
+        "meta": [
+          "Posted",
+          "1y ago",
+          "· In",
+          "SRD Dataset",
+          "I wasn't able to find any distribution for textOCR dataset available on Kaggle. I'll keep updating with my work and publish dataset I'll modify here. Sharing Object Detection Dataset to help you get further details in dataset."
+        ],
+        "href": "/datasets/deeplumiere/textocr/discussion/663065#3377361",
+        "icon": "forum",
+        "image": "",
+        "votes": 0
+      },
+      {
+        "title": "Introducing TextOCR dataset to Kaggle",
+        "meta": [
+          "Topic · Posted",
+          "1y ago",
+          "I wasn't able to find any distribution for textOCR dataset, I hope you like this one! I'll keep updating with my work and publish dataset I'll modify here."
+        ],
+        "href": "/datasets/deeplumiere/textocr/discussion/663065",
+        "icon": "",
+        "image": "",
+        "votes": 3
+      },
+      {
+        "title": "Comment on For Large N Use Tessellations",
+        "meta": [
+          "Posted",
+          "1y ago",
+          "· In",
+          "Santa 2025 - Christmas Tree Packing Challenge",
+          "https://www.kaggle.com/code/deeplumiere/santa-2025-sa",
+          "I made this, would you please give your inputs!"
+        ],
+        "href": "/competitions/santa-2025/discussion/642347#3351959",
+        "icon": "forum",
+        "image": "",
+        "votes": 1
+      },
+      {
+        "title": "Comment on 70_02 - Multi Level",
+        "meta": [
+          "Posted",
+          "1y ago",
+          "Great work! Try checking out this:",
+          "https://www.kaggle.com/code/deeplumiere/s5e11-ensemble",
+          ".",
+          "Got 9.23, I would love to get your inputs!"
+        ],
+        "href": "/code/younusmohamed/70-02-multi-level/comments#3351300",
+        "icon": "forum",
+        "image": "",
+        "votes": 1
+      },
+      {
+        "title": "Comment on Back to Kaggle LR Predicting Loan Payback",
+        "meta": [
+          "Posted",
+          "1y ago",
+          "Great work! Try checking out this:",
+          "https://www.kaggle.com/code/deeplumiere/s5e11-ensemble",
+          ".",
+          "Got 9.23, if you get improvement in my work I would love to get your inputs!"
+        ],
+        "href": "/code/cv13j0/back-to-kaggle-lr-predicting-loan-payback/comments#3351290",
+        "icon": "forum",
+        "image": "",
+        "votes": 0
+      },
+      {
+        "title": "Comment on A difference between a single model and an ensemble",
+        "meta": [
+          "Posted",
+          "1y ago",
+          "· In",
+          "Predicting Loan Payback",
+          "Thank you so much for that part! I was trying with DL models was getting weird results.",
+          "https://www.kaggle.com/code/deeplumiere/s5e11-ensemble",
+          "Made this and it worked!"
+        ],
+        "href": "/competitions/playground-series-s5e11/discussion/636012#3350236",
+        "icon": "forum",
+        "image": "",
+        "votes": 1
+      }
+    ],
+    "writeups": [
+      {
+        "title": "MedOCR - Ai Lab Assistant",
+        "meta": [
+          "MedOCR: Empowering Mobile Lab Report Analysis with Gemma-3N and Unsloth FastModels Overview MedOCR addresses the critical need for instant, accessible medical lab report interpretation using advanced AI models optimized for mobile and resource-constrained devices. By leveraging the multi-modal Gemma-3N large language model along with Unsloth FastModels optimization, MedOCR extracts and analyzes medical test names from lab report images, enabling users to monitor their health data in real time without delays. Technical Approach Multi-Modal AI: Gemma-3N is utilized for understanding both images and natural language, allowing direct extraction of test names from lab report images. Optimization for Efficiency: Unsloth FastModels accelerates model loading and inference using 4-bit quantization, making it feasible to run on devices with limited GPU resources such as mobile phones or Kaggle notebooks. Intelligent Extraction: The system prompts the model to list all distinct medical test names found in the image, acting as an intelligent OCR with context awareness. Structured Parsing: Raw model outputs are processed to produce clean lists of test names for user selection. Interactive User Experience: Users can select test names for detailed analysis, receiving values, normal range reviews, and potential abnormality explanations. Implementation Details Model Loading &amp; Finetuning: Utilizes a 4-bit quantized Gemma-3N with LoRA finetuning for efficient parameter updates. Inference Workflow: Image URLs plus user prompts are combined and formatted using a specialized tokenizer template to facilitate multi-modal input. Sample Demonstration: The system extracts test names from a lab report image, then allows detailed queries such as reviewing \"MCHC\" test results. Saving Models: Fine-tuned models and tokenizers can be saved locally for future deployment. Results &amp; Impact MedOCR delivers accurate, fast extraction of medical test information from diverse lab report images with minimal resource consumption. This capability reduces reliance on manual interpretation, enhances patient empowerment through real-time data access, and supports health monitoring on commonly available devices. Future Directions Expand support for handwritten and multilingual lab reports. Enhance abnormality detection with integrated medical knowledge bases. Develop a streamlined mobile app interface for wider user adoption. MedOCR demonstrates how cutting-edge AI can democratize health data analysis, fostering proactive, informed healthcare anytime and anywhere.",
+          "Aug 4, 2025 ·",
+          "Google - The Gemma 3n Impact Challenge",
+          "Elite Erudite"
+        ],
+        "href": "/competitions/google-gemma-3n-hackathon/writeups/medocr-ai-lab-assistant#3262856",
+        "icon": "Hackathon Writeup",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": null
+      }
+    ],
+    "benchmarks": [
+      {
+        "title": "Deep's CipherBench",
+        "meta": [
+          "Task · Updated",
+          "6 months ago",
+          "(V3)"
+        ],
+        "href": "/benchmarks/tasks/deeplumiere/decrypt-single-cipher",
+        "icon": "contrast_square",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 3
+      },
+      {
+        "title": "Deepbench",
+        "meta": [
+          "Benchmark · Updated",
+          "12 days ago",
+          "(V1)",
+          "Deep's curated benchmarks"
+        ],
+        "href": "/benchmarks/deeplumiere/deepbench",
+        "icon": "leaderboard",
+        "image": "/static/public/directory/30c208173b9b45088641bb1d.png",
+        "votes": 1
+      }
+    ],
+    "followers": [
+      {
+        "title": "Talha Celik",
+        "meta": [],
+        "href": "/realtalhacelik",
+        "icon": "",
+        "image": "/static/public/directory/96b711665ca5cf8702c14a6e.png",
+        "votes": null
+      },
+      {
+        "title": "Ahir Milan",
+        "meta": [],
+        "href": "/ahirmilan",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": null
+      },
+      {
+        "title": "Het Agrawal",
+        "meta": [],
+        "href": "/hetagrawal",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": null
+      },
+      {
+        "title": "GalacticVraj",
+        "meta": [],
+        "href": "/galacticvraj",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": null
+      },
+      {
+        "title": "Mahi Acharya",
+        "meta": [],
+        "href": "/mahiacharya8",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": null
+      }
+    ],
+    "qwen-code": [
+      {
+        "title": "NTL LB 0.741 Dual Family Prompt Matching Aevion",
+        "meta": [
+          "Updated",
+          "2d ago",
+          "Score: 0.738",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+34"
+        ],
+        "href": "/code/aevionlabs/ntl-lb-0-741-dual-family-prompt-matching-aevion/comments",
+        "icon": "",
+        "image": "/static/public/directory/6574a34894e8f49ab5767226.png",
+        "votes": 2
+      },
+      {
+        "title": "ntl724a-abl5-kimi",
+        "meta": [
+          "Updated",
+          "6d ago",
+          "Score: 0.726",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/zangty/ntl724a-abl5-kimi/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 1
+      },
+      {
+        "title": "Qwen2.5-7B VHE Code Style Short Prompt",
+        "meta": [
+          "Updated",
+          "13d ago",
+          "0 comments",
+          "·",
+          "Qwen2.5 (7b)",
+          "+1"
+        ],
+        "href": "/code/hathanh1801/qwen2-5-7b-vhe-code-style-short-prompt/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 1
+      },
+      {
+        "title": "Open Neural Bus v0.4.0",
+        "meta": [
+          "Updated",
+          "6d ago",
+          "0 comments",
+          "·",
+          "Qwen2.5 (0.5b)",
+          "+1"
+        ],
+        "href": "/code/jrvrc123/open-neural-bus-v0-4-0/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 1
+      },
+      {
+        "title": "Fork of LB:0.915 I qwene ffa76e",
+        "meta": [
+          "Notebook copied with edits from",
+          "Hira Norm",
+          "·",
+          "Updated",
+          "1y ago",
+          "Score: 0.917",
+          "·",
+          "0 comments",
+          "·",
+          "Jigsaw - Agile Community Rules Classification",
+          "+10"
+        ],
+        "href": "/code/hiranorm/offline-install-vllm-0-10-0-i-qwenemdding-llama",
+        "icon": "",
+        "image": "/static/public/directory/c5a62c7e60a3d7306a415fa2.png",
+        "votes": 1
+      },
+      {
+        "title": "ntl fork lv734 glmoff",
+        "meta": [
+          "Updated",
+          "4d ago",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+47"
+        ],
+        "href": "/code/alaricer/ntl-fork-lv734-glmoff/comments",
+        "icon": "",
+        "image": "/static/public/directory/402ce4b1085586b266f586c5.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-pb5seed-reh-a50",
+        "meta": [
+          "Updated",
+          "9d ago",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/jessiemccree/ntl724a-pb5seed-reh-a50/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-sibgate2-reh-a50",
+        "meta": [
+          "Updated",
+          "10d ago",
+          "Score: 0.729",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/zangty/ntl724a-sibgate2-reh-a50/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-sibgate2-reh-a50",
+        "meta": [
+          "Updated",
+          "10d ago",
+          "Score: 0.729",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/jessiemccree/ntl724a-sibgate2-reh-a50/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl fork lv734",
+        "meta": [
+          "Updated",
+          "6d ago",
+          "Score: 0.733",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+47"
+        ],
+        "href": "/code/alaricer/ntl-fork-lv734/comments",
+        "icon": "",
+        "image": "/static/public/directory/402ce4b1085586b266f586c5.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-abl5-glm53",
+        "meta": [
+          "Updated",
+          "6d ago",
+          "Score: 0.686",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/jessiemccree/ntl724a-abl5-glm53/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-pbc020-reh-a50",
+        "meta": [
+          "Updated",
+          "10d ago",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/zangty/ntl724a-pbc020-reh-a50/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-reh300-a50",
+        "meta": [
+          "Updated",
+          "10d ago",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/jessiemccree/ntl724a-reh300-a50/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "LLM_Classification_Finetuning_Comp",
+        "meta": [
+          "Updated",
+          "8mo ago",
+          "Score: 1.16423",
+          "·",
+          "0 comments",
+          "·",
+          "LLM Classification Finetuning",
+          "+6"
+        ],
+        "href": "/code/azizkarray/llm-classification-finetuning-comp/comments",
+        "icon": "",
+        "image": "/static/public/directory/ca3041ff00b3c43797bbfbe0.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl v734 gpt classlm",
+        "meta": [
+          "Updated",
+          "5d ago",
+          "Score: 0.732",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+47"
+        ],
+        "href": "/code/ievafil/ntl-v734-gpt-classlm/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl fork lv734",
+        "meta": [
+          "Updated",
+          "5d ago",
+          "Score: 0.732",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+47"
+        ],
+        "href": "/code/devdoingdev/ntl-fork-lv734/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-pbramp3-reh-a50",
+        "meta": [
+          "Updated",
+          "9d ago",
+          "Score: 0.726",
+          "·",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/zangty/ntl724a-pbramp3-reh-a50/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-reh-base",
+        "meta": [
+          "Updated",
+          "6d ago",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/jessiemccree/ntl724a-reh-base/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-reh-base",
+        "meta": [
+          "Updated",
+          "6d ago",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/zangty/ntl724a-reh-base/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      },
+      {
+        "title": "ntl724a-pb5seed-reh-a50",
+        "meta": [
+          "Updated",
+          "10d ago",
+          "0 comments",
+          "·",
+          "Name That LLM",
+          "+46"
+        ],
+        "href": "/code/zangty/ntl724a-pb5seed-reh-a50/comments",
+        "icon": "",
+        "image": "/static/public/directory/a75e5ca12a9eecbf300298e7.png",
+        "votes": 0
+      }
+    ],
+    "qwen-competitions": [
+      {
+        "title": "Name That LLM",
+        "meta": [
+          "Identify the model behind the text",
+          "Featured · Code Competition · 281 Notebooks · A month to go"
+        ],
+        "href": "/competitions/name-that-llm",
+        "icon": "",
+        "image": "/static/public/directory/b304fdf4fd840983d9fb8d5e.png",
+        "votes": null
+      },
+      {
+        "title": "RSNA Knee Abnormality Detection",
+        "meta": [
+          "Create a model that can detect knee abnormalities based on multimodal imaging data",
+          "Research · Code Competition · 5 Notebooks · 2 months ago"
+        ],
+        "href": "/competitions/rsna-knee-abnormality-detection",
+        "icon": "",
+        "image": "/static/public/directory/7b0fd1a53c3229ba36f10b66.png",
+        "votes": null
+      },
+      {
+        "title": "AI Agent Security - Multi-Step Tool Attacks",
+        "meta": [
+          "Develop attack algorithms to identify reproducible multi-step failures in tool-using AI agents.",
+          "Featured · Code Competition · 1 Notebook · 4 months ago"
+        ],
+        "href": "/competitions/ai-agent-security-multi-step-tool-attacks",
+        "icon": "",
+        "image": "/static/public/directory/29560344a4d59f0e4739b241.png",
+        "votes": null
+      },
+      {
+        "title": "ARC Prize 2026 - ARC-AGI-3",
+        "meta": [
+          "Create an AI capable of fluid intelligence",
+          "Featured · Code Competition · 4 Notebooks · A month ago"
+        ],
+        "href": "/competitions/arc-prize-2026-arc-agi-3",
+        "icon": "",
+        "image": "/static/public/directory/2159513ededa19c8424a2e28.png",
+        "votes": null
+      },
+      {
+        "title": "ARC Prize 2026 - ARC-AGI-2",
+        "meta": [
+          "Create an AI capable of novel reasoning",
+          "Featured · Code Competition · 4 Notebooks · A month ago"
+        ],
+        "href": "/competitions/arc-prize-2026-arc-agi-2",
+        "icon": "",
+        "image": "/static/public/directory/f427cf5f1ac481a9a4d2e9c3.png",
+        "votes": null
+      },
+      {
+        "title": "NVIDIA Nemotron Model Reasoning Challenge",
+        "meta": [
+          "Advance reasoning techniques using NVIDIA Nemotron open models on a novel benchmark",
+          "Featured · 2 Notebooks · 6 months ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/81b256deec8e1b95a161efda.png",
+        "votes": null
+      },
+      {
+        "title": "Deep Past Challenge - Translate Akkadian to English",
+        "meta": [
+          "Bringing Bronze Age Voices Back to Life – Machine Translation of Old Assyrian Cuneiform",
+          "Featured · Code Competition · 1 Notebook · 9 months ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/21597028beff21d59dd0587e.png",
+        "votes": null
+      },
+      {
+        "title": "AI Mathematical Olympiad - Progress Prize 3",
+        "meta": [
+          "Solve international-level math challenges using artificial intelligence models",
+          "Featured · Code Competition · 6 Notebooks · 8 months ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/4d22985b62a29f20a51b3116.png",
+        "votes": null
+      },
+      {
+        "title": "BigQuery AI - Building the Future of Data",
+        "meta": [
+          "Build AI solutions with BigQuery",
+          "Featured · 7 Notebooks · A year ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/3daf5606cd80a7f20d7bd635.png",
+        "votes": null
+      },
+      {
+        "title": "Jigsaw - Agile Community Rules Classification",
+        "meta": [
+          "Using AI models to help moderators uphold community-specific norms.",
+          "Featured · Code Competition · 97 Notebooks · A year ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/3174c562d02744b981ba236b.png",
+        "votes": null
+      },
+      {
+        "title": "MAP - Charting Student Math Misunderstandings",
+        "meta": [
+          "Predict the affinity between misconceptions and student open-ended responses",
+          "Featured · Code Competition · 19 Notebooks · A year ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/17ac095f27e752eb8e4054aa.png",
+        "votes": null
+      },
+      {
+        "title": "Make Data Count - Finding Data References",
+        "meta": [
+          "Identify scientific data use in papers and classify how they are mentioned.",
+          "Research · Code Competition · 66 Notebooks · A year ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/0a9598dc0fab43c3fcf69cfd.png",
+        "votes": null
+      },
+      {
+        "title": "ARC Prize 2025",
+        "meta": [
+          "Create an AI capable of novel reasoning",
+          "Featured · Code Competition · 2 Notebooks · A year ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/f427cf5f1ac481a9a4d2e9c3.png",
+        "votes": null
+      },
+      {
+        "title": "Drawing with LLMs",
+        "meta": [
+          "Build and submit Kaggle Packages capable of generating SVG images of specific concepts",
+          "Featured · Code Competition · 11 Notebooks · 2 years ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/838d2719b6ea451dd176a359.png",
+        "votes": null
+      },
+      {
+        "title": "Konwinski Prize",
+        "meta": [
+          "$1M for the AI that can close 90% of new GitHub issues",
+          "Featured · Code Competition · 9 Notebooks · A year ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/0c2d464ba36fd8c10c7afcfd.png",
+        "votes": null
+      },
+      {
+        "title": "LLMs - You Can't Please Them All",
+        "meta": [
+          "Are LLM-judges robust to adversarial inputs?",
+          "Featured · Code Competition · 16 Notebooks · 2 years ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/bfaf7d436070d40bcc72fa54.png",
+        "votes": null
+      },
+      {
+        "title": "WSDM Cup - Multilingual Chatbot Arena",
+        "meta": [
+          "Predict human preference across multiple languages from real votes in the Chatbot Arena.",
+          "Featured · Code Competition · 12 Notebooks · 2 years ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/e44831277161a447f3143de4.png",
+        "votes": null
+      },
+      {
+        "title": "AI Mathematical Olympiad - Progress Prize 2",
+        "meta": [
+          "Solve national-level math challenges using artificial intelligence models",
+          "Featured · Code Competition · 10 Notebooks · 2 years ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/4d22985b62a29f20a51b3116.png",
+        "votes": null
+      },
+      {
+        "title": "LLM Classification Finetuning",
+        "meta": [
+          "Finetune LLMs to Predict Human Preference using Chatbot Arena conversations",
+          "Getting Started · Code Competition · 1 Notebook · Ongoing"
+        ],
+        "href": "/competitions/llm-classification-finetuning",
+        "icon": "",
+        "image": "/static/public/directory/e44831277161a447f3143de4.png",
+        "votes": null
+      },
+      {
+        "title": "Eedi - Mining Misconceptions in Mathematics",
+        "meta": [
+          "Predict affinity between misconceptions and incorrect answers (distractors) in multiple-choice questions",
+          "Featured · Code Competition · 3 Notebooks · 2 years ago"
+        ],
+        "href": "",
+        "icon": "",
+        "image": "/static/public/directory/5324397aa706768132101eb0.png",
+        "votes": null
+      }
+    ],
+    "qwen-discussion": [],
+    "task": [
+      {
+        "title": "Qwen2.5",
+        "meta": [
+          "Qwen2.5 is the latest series of Qwen large language models. Qwen2.5 has a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters.",
+          "QwenLM · 42 Variations · 636 Notebooks"
+        ],
+        "href": "/models/qwen-lm/qwen2.5",
+        "icon": "",
+        "image": "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg",
+        "votes": 347
+      },
+      {
+        "title": "Gemma 3",
+        "meta": [
+          "Gemma is a family of lightweight, state-of-the-art open models from Google, built from the same research and technology used to create the Gemini models.",
+          "Google · 61 Variations · 151 Notebooks"
+        ],
+        "href": "/models/google/gemma-3",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 850
+      },
+      {
+        "title": "Alpie Seed",
+        "meta": [
+          "9B Multimodal Reasoning Model by 169Pi AI",
+          "169Pi · Vision Transformer · 1 Variation · 1 Notebook"
+        ],
+        "href": "/models/alpie/alpie-seed-9b",
+        "icon": "",
+        "image": "/static/public/directory/f3ad51ddfb41ee5a69fb016f.png",
+        "votes": 10
+      },
+      {
+        "title": "OLMo 2",
+        "meta": [
+          "OLMo is a repository for training and using AI2's state-of-the-art open language models. It is designed by scientists, for scientists.",
+          "Allen Institute for Artificial Intelligence · 17 Variations · 1 Notebook"
+        ],
+        "href": "/models/allenai/olmo-2",
+        "icon": "",
+        "image": "/static/public/directory/af45b4cf02892f37f89f0d28.png",
+        "votes": 6
+      },
+      {
+        "title": "Qwen2.5 Coder",
+        "meta": [
+          "Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models, Qwen2.5-Coder has covered six mainstream model sizes, 0.5, 1.5, 3, 7, 14, 32 billion parameters, to meet the needs of different developers.",
+          "QwenLM · 36 Variations · 62 Notebooks"
+        ],
+        "href": "/models/qwen-lm/qwen2.5-coder",
+        "icon": "",
+        "image": "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg",
+        "votes": 111
+      },
+      {
+        "title": "Gemma 2",
+        "meta": [
+          "Gemma is a family of lightweight, state-of-the-art open models from Google, built from the same research and technology used to create the Gemini models.",
+          "Google · 32 Variations · 334 Notebooks"
+        ],
+        "href": "/models/google/gemma-2",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 920
+      },
+      {
+        "title": "Gemma 3",
+        "meta": [
+          "Keras implementation of the Gemma3 model. Can run on JAX, TensorFlow and PyTorch.",
+          "Keras · 16 Variations · 40 Notebooks"
+        ],
+        "href": "/models/keras/gemma3",
+        "icon": "",
+        "image": "",
+        "votes": 256
+      },
+      {
+        "title": "Llama 3.1",
+        "meta": [
+          "The Meta Llama 3.1 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction tuned generative models in 8B, 70B and 405B sizes (text in/text out).",
+          "Meta · 14 Variations · 129 Notebooks"
+        ],
+        "href": "/models/metaresearch/llama-3.1",
+        "icon": "",
+        "image": "/static/public/directory/e6093e6e8693a50b99f0733a.png",
+        "votes": 809
+      },
+      {
+        "title": "Gemma",
+        "meta": [
+          "Gemma is a family of lightweight, open models built from the research and technology that Google used to create the Gemini models.",
+          "Google · 59 Variations · 420 Notebooks"
+        ],
+        "href": "/models/google/gemma",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 20629
+      },
+      {
+        "title": "DeepSeek R1",
+        "meta": [
+          "We introduce our first-generation reasoning models, DeepSeek-R1-Zero and DeepSeek-R1. DeepSeek-R1-Zero, a model trained via large-scale reinforcement learning (RL) without SFT as a preliminary step, demonstrated remarkable performance on reasoning.",
+          "DeepSeek · 8 Variations · 123 Notebooks"
+        ],
+        "href": "/models/deepseek-ai/deepseek-r1",
+        "icon": "",
+        "image": "/static/public/directory/4e6e0c4d74f66a72a6554357.png",
+        "votes": 1229
+      },
+      {
+        "title": "Gemma",
+        "meta": [
+          "Keras implementation of the Gemma model. This Keras 3 implementation will run on JAX, TensorFlow and PyTorch.",
+          "Keras · 6 Variations · 448 Notebooks"
+        ],
+        "href": "/models/keras/gemma",
+        "icon": "",
+        "image": "",
+        "votes": 3092
+      },
+      {
+        "title": "My Name is Riemann Prerelease",
+        "meta": [
+          "13.1B decoder grown from OpenPeerLLM with NTK gate controllers, no LoRA",
+          "OpenPeer AI · Transformer · 1 Variation · 1 Notebook"
+        ],
+        "href": "/models/openpeer-ai/my-name-is-riemann-prerelease",
+        "icon": "",
+        "image": "/static/public/directory/9abb7185267ea82edd5b8e63.png",
+        "votes": 3
+      }
+    ],
+    "query": [
+      {
+        "title": "Sentence Transformers",
+        "meta": [
+          "Sentence Transformers are BERT-based models that map sentences and paragraphs to dense vector embeddings for semantic similarity, search, and clustering tasks.",
+          "Keras · BERT · 10 Variations · 1 Notebook"
+        ],
+        "href": "/models/keras/sentence-transformers",
+        "icon": "",
+        "image": "",
+        "votes": 3
+      },
+      {
+        "title": "video_swin_transformer",
+        "meta": [
+          "Collection of Video Swin Transformers feature extractor models.",
+          "Kaggle · 6 Variations · 1 Notebook"
+        ],
+        "href": "/models/kaggle/video-swin-transformer",
+        "icon": "",
+        "image": "/static/public/directory/e43b1419d76139fc43737d7c.png",
+        "votes": 27
+      },
+      {
+        "title": "Qwen 3",
+        "meta": [
+          "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+          "QwenLM · 45 Variations · 734 Notebooks"
+        ],
+        "href": "/models/qwen-lm/qwen-3",
+        "icon": "",
+        "image": "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg",
+        "votes": 699
+      },
+      {
+        "title": "Qwen 3.5",
+        "meta": [
+          "Qwen3.5 is a unified vision-language model using a sparse MOE architecture to deliver high-throughput, multimodal reasoning with minimal latency. It features robust reinforcement learning across million-agent environments and supports 201 languages.",
+          "QwenLM · 6 Variations · 8 Notebooks"
+        ],
+        "href": "/models/qwen-lm/qwen-3-5",
+        "icon": "",
+        "image": "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg",
+        "votes": 285
+      },
+      {
+        "title": "bert",
+        "meta": [
+          "Text preprocessing for BERT + SavedModel implementation of the encoder API",
+          "TensorFlow · Transformer · 36 Variations · 120 Notebooks"
+        ],
+        "href": "/models/tensorflow/bert",
+        "icon": "",
+        "image": "/static/public/directory/67cd92ed4bd78d29de96cae2.png",
+        "votes": 379
+      },
+      {
+        "title": "FLUX.1",
+        "meta": [
+          "The FLUX.1 models are 12 billion parameter rectified flow transformers that generate images given a text prompt.",
+          "Black Forest Labs · 2 Variations · 2 Notebooks"
+        ],
+        "href": "/models/black-forest-labs/flux",
+        "icon": "",
+        "image": "/static/public/directory/4c40fe04476e44ce7cbb7ab9.png",
+        "votes": 49
+      },
+      {
+        "title": "BERT",
+        "meta": [
+          "An end-to-end BERT model for classification tasks.",
+          "Keras · BERT · 11 Variations · 92 Notebooks"
+        ],
+        "href": "/models/keras/bert",
+        "icon": "",
+        "image": "",
+        "votes": 125
+      },
+      {
+        "title": "QwQ-32B-Preview",
+        "meta": [
+          "QwQ-32B-Preview is an experimental research model developed by the Qwen Team, focused on advancing AI reasoning capabilities.",
+          "QwenLM · 1 Variation · 12 Notebooks"
+        ],
+        "href": "/models/qwen-lm/qwq-32b-preview",
+        "icon": "",
+        "image": "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg",
+        "votes": 252
+      },
+      {
+        "title": "smaller_LaBSE_15lang",
+        "meta": [
+          "Patched `google/LaBSE/2` model using \"Load What You Need: Smaller Multilingual Transformers\" method to reduce word embedding parameters.",
+          "Kaggle · Transformer · 2 Variations · 0 Notebooks"
+        ],
+        "href": "/models/kaggle/smaller-labse-15lang",
+        "icon": "",
+        "image": "/static/public/directory/e43b1419d76139fc43737d7c.png",
+        "votes": 21
+      },
+      {
+        "title": "OWL-ViT",
+        "meta": [
+          "Given an image and a free-text query, OWL-ViT finds objects matching that query in the image.",
+          "Google · 6 Variations · 7 Notebooks"
+        ],
+        "href": "/models/google/owl-vit",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 36
+      },
+      {
+        "title": "DeepSeek R1",
+        "meta": [
+          "We introduce our first-generation reasoning models, DeepSeek-R1-Zero and DeepSeek-R1. DeepSeek-R1-Zero, a model trained via large-scale reinforcement learning (RL) without SFT as a preliminary step, demonstrated remarkable performance on reasoning.",
+          "DeepSeek · 8 Variations · 123 Notebooks"
+        ],
+        "href": "/models/deepseek-ai/deepseek-r1",
+        "icon": "",
+        "image": "/static/public/directory/4e6e0c4d74f66a72a6554357.png",
+        "votes": 1229
+      },
+      {
+        "title": "vit",
+        "meta": [
+          "Transformer-based model for image recognition, treating images as sequences of patches",
+          "Keras · Vision Transformer · 11 Variations · 18 Notebooks"
+        ],
+        "href": "/models/keras/vit",
+        "icon": "",
+        "image": "",
+        "votes": 5
+      }
+    ],
+    "datatype": [
+      {
+        "title": "Qwen 3",
+        "meta": [
+          "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+          "QwenLM · 45 Variations · 734 Notebooks"
+        ],
+        "href": "/models/qwen-lm/qwen-3",
+        "icon": "",
+        "image": "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg",
+        "votes": 699
+      },
+      {
+        "title": "Gemma 4",
+        "meta": [
+          "Gemma is a family of lightweight, state-of-the-art open models from Google, built from the same research and technology used to create the Gemini models.",
+          "Google · 47 Variations · 597 Notebooks"
+        ],
+        "href": "/models/google/gemma-4",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 1022
+      },
+      {
+        "title": "Gemma 3",
+        "meta": [
+          "Gemma is a family of lightweight, state-of-the-art open models from Google, built from the same research and technology used to create the Gemini models.",
+          "Google · 61 Variations · 151 Notebooks"
+        ],
+        "href": "/models/google/gemma-3",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 850
+      },
+      {
+        "title": "Qwen2.5 Coder",
+        "meta": [
+          "Qwen2.5-Coder is the latest series of Code-Specific Qwen large language models, Qwen2.5-Coder has covered six mainstream model sizes, 0.5, 1.5, 3, 7, 14, 32 billion parameters, to meet the needs of different developers.",
+          "QwenLM · 36 Variations · 62 Notebooks"
+        ],
+        "href": "/models/qwen-lm/qwen2.5-coder",
+        "icon": "",
+        "image": "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg",
+        "votes": 111
+      },
+      {
+        "title": "Llama 3.1",
+        "meta": [
+          "The Meta Llama 3.1 collection of multilingual large language models (LLMs) is a collection of pretrained and instruction tuned generative models in 8B, 70B and 405B sizes (text in/text out).",
+          "Meta · 14 Variations · 129 Notebooks"
+        ],
+        "href": "/models/metaresearch/llama-3.1",
+        "icon": "",
+        "image": "/static/public/directory/e6093e6e8693a50b99f0733a.png",
+        "votes": 809
+      },
+      {
+        "title": "Gemma",
+        "meta": [
+          "Gemma is a family of lightweight, open models built from the research and technology that Google used to create the Gemini models.",
+          "Google · 59 Variations · 420 Notebooks"
+        ],
+        "href": "/models/google/gemma",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 20629
+      },
+      {
+        "title": "Gemma 3n",
+        "meta": [
+          "Gemma 3n is a family of lightweight, state-of-the-art open models from Google, built for running with high efficiency on low-resource devices.",
+          "Google · 10 Variations · 74 Notebooks"
+        ],
+        "href": "/models/google/gemma-3n",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 387
+      },
+      {
+        "title": "Gemma",
+        "meta": [
+          "Keras implementation of the Gemma model. This Keras 3 implementation will run on JAX, TensorFlow and PyTorch.",
+          "Keras · 6 Variations · 448 Notebooks"
+        ],
+        "href": "/models/keras/gemma",
+        "icon": "",
+        "image": "",
+        "votes": 3092
+      },
+      {
+        "title": "bert",
+        "meta": [
+          "Text preprocessing for BERT + SavedModel implementation of the encoder API",
+          "TensorFlow · Transformer · 36 Variations · 120 Notebooks"
+        ],
+        "href": "/models/tensorflow/bert",
+        "icon": "",
+        "image": "/static/public/directory/67cd92ed4bd78d29de96cae2.png",
+        "votes": 379
+      },
+      {
+        "title": "My Name is Riemann Prerelease",
+        "meta": [
+          "13.1B decoder grown from OpenPeerLLM with NTK gate controllers, no LoRA",
+          "OpenPeer AI · Transformer · 1 Variation · 1 Notebook"
+        ],
+        "href": "/models/openpeer-ai/my-name-is-riemann-prerelease",
+        "icon": "",
+        "image": "/static/public/directory/9abb7185267ea82edd5b8e63.png",
+        "votes": 3
+      },
+      {
+        "title": "PaliGemma 2",
+        "meta": [
+          "The PaliGemma family of models is inspired by PaLI-3 and based on open components such as the SigLIP vision model and Gemma 2 language models.",
+          "Google · 40 Variations · 84 Notebooks"
+        ],
+        "href": "/models/google/paligemma-2",
+        "icon": "",
+        "image": "/static/public/directory/e05334269ba62523b4acbcc2.png",
+        "votes": 246
+      },
+      {
+        "title": "Gemma 2",
+        "meta": [
+          "Keras implementation of the Gemma 2 model. This Keras 3 implementation will run on JAX, TensorFlow and PyTorch.",
+          "Keras · 6 Variations · 205 Notebooks"
+        ],
+        "href": "/models/keras/gemma2",
+        "icon": "",
+        "image": "",
+        "votes": 254
+      }
+    ]
+  },
+  "notebooks": {
+    "/code/bigbag1983/ntl-0743-fork": {
+      "version": 1,
+      "runtime": "33s · GPU T4 x2",
+      "scores": [
+        [
+          "Public Score",
+          "0.743"
+        ],
+        [
+          "Best Score",
+          "0.743 V1"
+        ]
+      ],
+      "views": "100",
+      "copies": 6,
+      "related": {
+        "Datasets": [
+          [
+            "GLM-5.3 User-Prefix Likelihood: NTL Train",
+            "/static/public/directory/1b96e25dea8aba7b21a87d57.png"
+          ],
+          [
+            "Name That LLM Artifacts",
+            "/static/public/directory/458fa611d7a674407f5720d3.png"
+          ],
+          [
+            "Name That LLM: pipeline code, configs, OOF",
+            "/static/public/directory/218547459203476d1202b18d.png"
+          ],
+          [
+            "Name That LLM: pipeline reader weights",
+            "/static/public/directory/218547459203476d1202b18d.png"
+          ]
+        ],
+        "Notebooks": [
+          [
+            "ntl-glm-prefix-ab",
+            "/static/public/directory/af0a30bdb917d76e236eda83.png"
+          ]
+        ],
+        "Models": [
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V2",
+            "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+          ]
+        ]
+      },
+      "avatar": "/static/public/directory/f78568933c639de2abd14e9a.jpg",
+      "logo": "/static/public/directory/b304fdf4fd840983d9fb8d5e.png"
+    },
+    "/code/dennis6886/ptcg-action-and-deck-lab": {
+      "version": 71,
+      "runtime": "24s",
+      "scores": [
+        [
+          "Public Score",
+          "812.5"
+        ],
+        [
+          "Best Score",
+          "1083.5 V24"
+        ]
+      ],
+      "views": "484",
+      "copies": 15,
+      "related": {
+        "Notebooks": [
+          [
+            "PTCG Ladder to Arena: Which Top Deck Wins | LB 928",
+            "/static/public/directory/02c240818aed4b612dc89431.jpg"
+          ]
+        ]
+      },
+      "avatar": "/static/public/directory/e6b1e62ce8e3af0d86f81662.png",
+      "logo": "/static/public/directory/e44f190faa5001cd92047a10.png"
+    }
+  }
+}

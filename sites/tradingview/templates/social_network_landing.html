@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ section.title }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a/landing.css">{% endblock %}
+{% block content %}
+<div class="ua-landing ua-{{ section.family }}">
+  <section class="ua-intro">
+    <h1><span>{{ section.first_line }}</span> <span>{{ section.second_line }}</span></h1>
+    <p>{{ section.subtitle }}</p>
+    {% block media %}
+    <div class="ua-panels" aria-hidden="true">
+      {% if section.image %}<img src="{{ section.image }}" alt="">{% endif %}
+      <div class="ua-panel-left"></div><div class="ua-panel-right"></div>
+    </div>
+    {% endblock %}
+  </section>
+  {% block offerings %}
+  <section class="ua-community-links">
+    <h2>Unleash the power<br>of community</h2>
+    {% for item in items %}
+    <article><h3>{{ item.title }}</h3><p>{{ item.description }}</p>
+      <a href="{{ item.target }}">{{ item.label }}</a>
+    </article>
+    {% endfor %}
+  </section>
+  {% endblock %}
+</div>
+{% endblock %}

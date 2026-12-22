@@ -1,0 +1,59 @@
+.topic-browser .wb-heading,.ca-standings .wb-heading{justify-content:flex-start;gap:16px;align-items:center}
+.wc .wc-variation[data-variant="8b"] .wc-description:not(.expanded)>div{height:100px;visibility:visible;mask-image:linear-gradient(#000 15%,transparent 98%);font:400 16px/24px var(--display)}
+.wc .wc-variation[data-variant="8b"] .wc-description{padding:24px 0 32px}
+.wc .wc-variation[data-variant="8b"] .wc-description .wc-btn{display:flex;margin:0 auto}
+.wb-detail[data-item="/datasets/siddhantrajhans/name-that-llm-pipeline-code"] .dataset-article .wb-prose{display:block;line-height:24px;margin:12px 0;padding:0}
+.wb-detail[data-item="/datasets/siddhantrajhans/name-that-llm-pipeline-code"] .dataset-article .wb-table{margin:10px 0;padding:0}
+.wb-detail[data-item="/datasets/siddhantrajhans/name-that-llm-pipeline-code"] .dataset-article .wb-table td{padding:6px 12px;line-height:20px}
+.wb-detail[data-item="/datasets/siddhantrajhans/name-that-llm-pipeline-code"] .dataset-article .wb-explorer{margin-top:18px}
+.topic-browser .wb-heading h2,.ca-standings .wb-heading h2{margin-right:auto}
+.topic-browser .wb-tabs select{margin-left:auto;border:0;background:white;font:inherit}
+.topic-browser .wb-tabs button{padding:16px 12px;color:#555}
+.topic-browser .wb-tabs button[aria-current]{color:#222;border-bottom:4px solid}
+.topic-results article:not([hidden]){display:flex;align-items:center;gap:20px;padding:20px 12px;border-bottom:1px solid #ddd}
+.topic-results article>a{display:flex;align-items:center;gap:10px;font-size:14px}
+.topic-results article>a:first-child{flex:1;font-size:16px;min-width:0}
+.topic-results img{border-radius:50%}.topic-results small{display:block;color:#555;margin-top:6px;font-size:14px}
+.topic-browser #topic-filter label{display:block;margin:18px 0}
+.wc-person:has(.wc-tiers) .wc-person-body{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:32px}
+.wc-person:has(.wc-tiers) .wc-person-body>aside{display:block;min-width:0;width:100%}
+.wc-person:has(.wc-tiers) .wc-person-body summary{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+.wc-person:has(.wc-tiers) .wc-tabs{max-width:100%;overflow-x:auto;white-space:nowrap}
+.wc-person:has(.wc-tiers) .wc-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.wc-person:has(.wc-tiers) .wc-tiers section{min-width:0;overflow-wrap:anywhere}
+.wc-ieee-empty .wc-empty img{width:220px;max-width:100%;height:auto;margin:48px auto 20px}
+.wc .rolling-ship{float:right;width:26%;max-height:145px;object-fit:cover;border-radius:20px;margin:20px 0 16px 24px}
+.wc .rolling-ship~.wc-tabs{clear:both}.wc .wc-byline:has(+.rolling-ship){justify-content:flex-start;gap:12px}.wc .wc-byline:has(+.rolling-ship) a:last-child{margin-left:auto}
+.wc .wc-rolling>p{white-space:pre-line;line-height:1.6}.wc .wc-rolling>div:last-child{justify-content:start;gap:18px}
+body:has(.nb-editor) .wa-shell{padding:0;margin-left:64px}
+body:has(.nb-editor) .wa-shell .wa-main{margin:0;width:100%;max-width:none}
+.nb.nb-editor .nb-tools{gap:3px;flex-wrap:wrap}.nb-editor .nb-tools .kg-round{width:32px;height:32px}
+#session-state{font-size:13px;white-space:nowrap;padding:8px}
+#session-state:before{display:inline-block;content:'';width:8px;height:8px;background:#9da2a5;border-radius:50%;margin-right:7px}
+#editor-inputs:empty:before,#editor-toc:not(:has(button[data-heading])):before{display:block;content:'';height:96px;background:center/contain no-repeat url('/static/public/repairs/no-results-light.svg')}
+#editor-toc:not(:has(button[data-heading])):before{background-image:url('/static/public/repairs/notepad-light.svg')}
+.nb-detail:has(.nb-comment) .nb-columns>section{min-width:0;padding:16px 22px 0 0}
+.thread-options{position:relative;float:right}.thread-options summary{list-style:none;cursor:pointer;padding:6px}
+.thread-options button{position:absolute;right:0;z-index:1;background:white;padding:12px 18px;white-space:nowrap;border-radius:10px;box-shadow:0 2px 10px #0002}
+.wb-detail[data-item^="/datasets/ieee-cs-nirma/"] .dataset-article{grid-template-columns:minmax(0,1fr) 226px;padding-top:20px;gap:24px}
+.wb-detail[data-item^="/datasets/ieee-cs-nirma/"] .dataset-article aside{padding-top:16px}
+.dataset-article .synthesis-note{display:flex;align-items:center;gap:16px;background:#f8f8f8;padding:17px;border-radius:16px;margin:0 16px 34px 0;color:#383838}
+.wb-detail[data-item^="/datasets/ieee-cs-nirma/"] .dataset-article .wb-prose{white-space:normal;max-width:none;display:block}
+.wb-detail[data-item^="/datasets/ieee-cs-nirma/"] .dataset-article .wb-prose h2{font:500 20px/26px var(--display);margin:32px 0 24px}
+.wb-detail[data-item^="/datasets/ieee-cs-nirma/"] .dataset-article .wb-prose h2:not(:first-child){border-top:1px solid #ddd;padding-top:30px}
+.wb-detail[data-item^="/datasets/ieee-cs-nirma/"] .dataset-article .wb-prose p{margin:16px 0;font:400 14px/22px var(--display)}
+.wb-detail[data-item$="/automobile-market-analytics-dataset"] .dataset-article>div>.wb-prose h2:first-child+p{font:500 16px/20px var(--display)}
+.wb-detail[data-item$="/automobile-market-analytics-dataset"] .wb-title p{max-width:585px;white-space:nowrap;overflow:hidden}
+.wb-detail[data-item$="/superimagenet"] .dataset-article{padding-top:32px}
+.wb-detail[data-item$="/superimagenet"] .dataset-article .wb-prose h2.article-title{font:500 24px/32px var(--display);margin:32px 0 20px}
+.wb-detail[data-item$="/superimagenet"] .dataset-article .wb-prose h2:not(:first-child){padding:0;border:0;margin:26px 0 18px}
+.wb-detail[data-item$="/superimagenet"] .dataset-article .wb-table{max-width:100%;overflow-x:auto}
+.nb .nb-columns>section,.nb .nb-columns .nb-viewer,.nb .nb-viewer .nb-cell{min-width:0;max-width:100%}
+.nb .nb-viewer .nb-cell pre{overflow-x:auto;max-width:100%;tab-size:4}
+.nb .nb-viewer .book-prose{overflow-wrap:anywhere;line-height:1.55}
+.nb .nb-viewer .book-prose h3{font:500 21px/28px var(--display);margin:24px 0 12px}
+.wb .wb-content .wb-prose{overflow-wrap:anywhere}
+.wb .wb-content .wb-link p{white-space:pre-line;line-height:22px;margin:8px 0 14px}
+.wc .wc-person-cover:has(.wc-portrait>div) .wc-portrait>img{object-fit:cover}
+.wc .wc-person-cover:has(.wc-portrait>div) h1{font:400 40px/44px var(--display)}
+.wc .wc-person-cover:has(.wc-portrait>div) .wc-portrait>div{font-size:14px;line-height:20px}

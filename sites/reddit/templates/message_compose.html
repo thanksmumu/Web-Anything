@@ -1,0 +1,23 @@
+{% extends 'user_shell.html' %}
+{% block sidebar %}{% endblock %}{% block footer %}{% endblock %}
+{% block title %}发送消息{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><script src="/static/wave2_c.js" defer></script>{% endblock %}
+{% block content %}
+<main class="wc-mail">
+  <h1>发送消息</h1>
+  {% if sent %}
+    <h2 role="status">消息已发送</h2><p>{{ sent.recipient }}</p><h3>{{ sent.title }}</h3><p>{{ sent.body }}</p>
+    <a class="wc-pill" href="{{ url_for('compose_mail', to=recipient) }}">发送新消息</a>
+  {% else %}
+    <form method="post" action="/message/compose">
+      <b>发件人</b>
+      <button class="wc-pill" type="button" data-menu="wc-sender">{{ icon('profile-fill',24) }}u/{{ current_user.username }} {{ icon('caret-down') }}</button>
+      <div id="wc-sender" class="rd-popup" hidden><button type="button" data-sender>{{ icon('profile-fill',24) }}u/{{ current_user.username }} {{ icon('checkmark') }}</button></div>
+      <label><input aria-label="发送至" name="to" value="{{ recipient }}" required pattern="/?(?:[ru]/)?[a-zA-Z0-9_\-]{1,40}" placeholder=" "><span>发送至<em>*</em></span></label>
+      <label><input aria-label="标题" name="subject" maxlength="100" required placeholder=" "><span>标题<em>*</em></span></label><small>0/100</small>
+      <label><textarea aria-label="消息" name="body" maxlength="10000" required placeholder=" "></textarea><span>消息<em>*</em></span></label><small>0/10000</small>
+      <button type="submit" class="wc-pill" disabled>发送</button>
+    </form>
+  {% endif %}
+</main>
+{% endblock %}

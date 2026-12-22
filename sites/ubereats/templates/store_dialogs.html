@@ -1,0 +1,29 @@
+{% from '_address.html' import address with context %}
+{% macro close() %}<button data-close aria-label="Close" class="wa-close">{{icon('cross',20)}}</button>{% endmacro %}
+{% if shop.name in ('Target','Gopuff','7-Eleven') %}
+{% set target = shop.name=='Target' %}
+{% set convenience = shop.name=='7-Eleven' %}
+<dialog id="wa-info" class="wa-dialog wa-profile{{' wa-target-profile' if target}}">{{close()}}
+  <h2>{{'Target (La Central)' if target else shop.name}}</h2>
+  <small>{{'Grocery • Electronics • Baby • Hardware • Beauty Supply • Retail • Personal Care • Pharmacy • Pet Supplies • Apparel' if target else 'Convenience • $'}}</small>
+  {% if target or convenience %}<button id="wa-copy" class="wa-info-row">{{glyph('location',28)}}<span>{{shop.address}}</span>{{glyph('copy',21)}}</button>{% endif %}
+  <details><summary class="wa-info-row">{{glyph('hours',28)}}<span>{{'Open 24 hours' if convenience else 'Open until 8:15 PM' if target else 'Opens 10:00 AM'}}</span>{{glyph('add',21)}}</summary>
+    <p>{{shop.hours}}</p><button data-open="wa-schedule" class="pill">Schedule delivery</button></details>
+  <div class="wa-info-row">{{glyph('star',28)}}<span>{{shop.rating}}</span></div>
+  {% if target or convenience %}<button class="wa-info-row" data-open="wa-address">{{glyph('list',24)}}<span>Earliest arrival time</span>{{glyph('forward',24)}}</button>{% endif %}
+  <button class="wa-info-row" data-open="wa-snap">{{glyph('note',20)}}<span>Health benefits eligible</span>{{glyph('info',16)}}</button>
+  {% if target %}<small>Target is not affiliated with Uber. In-app item prices are higher than in-store item prices because they include a service fee paid to Uber for your platform service.</small>{% endif %}
+</dialog>
+{% else %}<dialog id="wa-info" class="wa-dialog">{{close()}}<h2>{{shop.name}}</h2><p>{{shop.rating}}</p><p>{{shop.address}}</p><p>{{shop.hours}}</p><button data-open="wa-fees" class="action">Other fees apply</button></dialog>{% endif %}
+<dialog id="wa-more" class="wa-dialog">{{close()}}<h2>{{shop.name}}</h2><form action="{{shop.path}}" class="wa-search"><input name="q" type="search" required placeholder="Search {{shop.name}}"><button class="pill dark">Search</button></form><button class="action" data-open="wa-info">Store info</button><button class="action" data-open="wa-cart">View cart</button><button class="action" data-open="wa-address">Delivery address</button></dialog>
+<dialog id="wa-list" class="wa-dialog">{{close()}}<h2>Shop your list</h2><form action="{{shop.path}}"><textarea maxlength="350" name="q" required placeholder="Enter one item per line">{{settings.list}}</textarea><button class="action dark">Find items</button></form></dialog>
+<dialog id="wa-note" class="wa-dialog">{{close()}}<h2>Add note or edit replacement</h2><form method="dialog"><textarea placeholder="Special instructions" maxlength="400"></textarea>
+{% for variant in ['Replace with any similar item','Refund item if unavailable'] %}<label><input type="radio" name="replacement" value="{{variant}}" {{'checked' if loop.first}}> {{variant}}</label>{% endfor %}<button class="action dark">Save</button></form></dialog>
+<dialog id="wa-address" class="wa-dialog">{{close()}}<h3>Addresses</h3>{{address('store','Done')}}<h3>Saved addresses</h3>{% if prefs.address %}<p>{{prefs.address}}</p>{% endif %}<hr><h3>Time preference</h3><div class="wa-row">{{glyph('time',24)}} <span id="wa-time">{{settings.scheduled or 'Deliver now'}}</span><button class="pill" data-open="wa-schedule">Schedule</button></div></dialog>
+<dialog id="wa-schedule" class="wa-dialog">{{close()}}<h2>Schedule delivery</h2>{% for time in ['Deliver now','Today, 12:00 PM – 1:00 PM','Today, 5:00 PM – 6:00 PM','Tomorrow, 9:00 AM – 10:00 AM'] %}<button class="action" data-time>{{time}}</button>{% endfor %}</dialog>
+<dialog id="wa-fees" class="wa-dialog">{{close()}}<img src="{{media}}fees.webp" alt=""><h2>Service Fee Policy</h2><p>The more you spend the less you pay on Service Fee at eligible grocery and retail stores.</p><div class="wa-fees-grid"><div>$0 - $60<br>Order total<h2>$6.55</h2>{{glyph('one',16)}} $5.20*</div><div>Over $60<br>Order total<h2>$4.05</h2>{{glyph('one',16)}} $0</div></div><p>*$35 minimum order for member discount</p><button class="pill dark" data-close>Got it</button></dialog>
+<dialog id="wa-snap" class="wa-dialog">{{close()}}<h2>Add EBT SNAP Card</h2><p>Use your EBT SNAP card to pay for eligible items</p><a class="dark action" href="{{destination('/signin')}}">Sign in</a></dialog>
+<dialog id="wa-offer" class="wa-dialog">{{close()}}<h2></h2><p></p><a class="action dark"></a></dialog>
+<dialog id="wa-preview" class="wa-dialog">{{close()}}<div></div></dialog>
+<dialog id="wa-cart" class="wa-dialog">{{close()}}<h2>{{shop.name}}</h2><p>{{prefs.address}}</p><div id="wa-lines" data-basket='{{basket|tojson}}'></div><button class="action dark" id="wa-checkout">Go to checkout</button><button class="action" data-close>Continue shopping</button></dialog>
+<dialog id="wa-review" class="wa-dialog">{{close()}}<h2>Checkout</h2><button data-open="wa-address">{{prefs.address or 'Enter delivery address'}}</button><p>{{settings.scheduled or 'Deliver now'}}</p><textarea placeholder="Delivery instructions" maxlength="250"></textarea><h3>Tip</h3><div class="wa-tips">{% for tip in [0,10,15,20] %}<button class="pill {{'dark' if not tip}}" data-tip="{{tip}}">{{tip}}%</button>{% endfor %}</div><div id="wa-totals"></div><button class="action dark" id="wa-order">Place order</button></dialog>

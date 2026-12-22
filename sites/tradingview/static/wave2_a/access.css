@@ -1,0 +1,15 @@
+#tv-login .access-art{position:relative;isolation:isolate;overflow:hidden;background:none}
+#tv-login .access-art:before{position:absolute;inset:0;content:'';z-index:-1;background:url(/static/shared/mars.webp) center/cover;animation:ua-orbit 22s ease-in-out alternate infinite}
+@keyframes ua-orbit{to{transform:scale(1.07)}}
+#tv-login .ua-paused:before{animation-play-state:paused}
+#tv-login .ua-pause{position:absolute;bottom:24px;right:24px;border-radius:50%;height:36px;width:36px;background:#1118;display:grid;place-items:center}
+#tv-login .ua-pause:after{content:'';width:18px;height:18px;background:white;mask:url(pause.svg) center/contain no-repeat}
+#tv-login .ua-paused .ua-pause:after{mask-image:url(resume.svg)}
+#tv-login .ua-email label{position:relative}
+#tv-login .ua-email input[name=password]{padding-right:46px}
+#tv-login .ua-visibility{position:absolute;bottom:5px;right:6px;width:36px;height:36px;background:var(--ink);mask:url(eye.svg) center/28px no-repeat}
+#tv-login .ua-visibility[aria-label="Hide password"]{mask-image:url(eye-hide.svg)}
+#tv-login section:has(.ua-recovery) footer{display:none}
+#tv-login section:has(.ua-email:not(.ua-recovery)) footer{display:block;visibility:visible}
+#tv-login .ua-recovery [role=status]{margin-top:12px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){#tv-login .access-art:before{animation:none}}

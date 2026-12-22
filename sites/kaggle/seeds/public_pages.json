@@ -1,0 +1,2019 @@
+[
+  {
+    "path": "/about/team",
+    "title": "Meet Our Team",
+    "content": {
+      "blocks": []
+    },
+    "team": [
+      [
+        "Jeff Moser",
+        "Chief Architect",
+        "Good software is a game of inches where polishing is very important. My main strategy is to invest a lot of blood, sweat, and tears into a product and then multiply its value by the number of its happy users.",
+        "08dfb1ad132f61603a97ec258c9495b653705e04654c24fa639fd1e1e0856bfa.jpeg"
+      ],
+      [
+        "William Cukierski",
+        "Head of Competitions",
+        "Will Cukierski has a bachelor's degree in physics from Cornell University and a Ph.D. in biomedical engineering from Rutgers, where he studied applications of machine learning to cancer research. He is a former competitions grandmaster and has over 15 years of experience running ML/AI challenges.",
+        "266be40cb49e4a7a6dce7167652ffd10058319aaf1bb5fd9e0c148da0893eee0.jpeg"
+      ],
+      [
+        "Jerad Rose",
+        "Developer",
+        "Jerad is a full-stack software engineer with a focus on building highly interactive web applications. Before jumping on board the Kaggle train, he was an architect for Humana. He has a drive for building online communities, founding & running his own web community since 2002.",
+        "cde342ee0f27cad63c96cd9e91382903a0cf5a0d13ffa723d651f11e3e75b434.jpeg"
+      ],
+      [
+        "Meghan O'Connell",
+        "Strategy and Operations",
+        "Meghan graduated from Santa Clara University with a double bachelor's degree in Economics and Marketing. Prior to joining Kaggle, Meghan worked as the Manager of Professional Services for a boutique outsourcing firm, where she was responsible for scaling project management operations.",
+        "e52281c8947e20c3d691875d5b1b99396bc0662e76553605b90f68ffd1e13f83.jpeg"
+      ],
+      [
+        "Myles O'Neill",
+        "Designer",
+        "Myles is passionate about solving complex problems using elegant designs. He holds a bachelor's degree in computer science and genetics from the Australian National University. Myles likes to create things in his spare time. He recently Kickstarted and published his own board game.",
+        "921464f9629b0234914f929ac9550095bf8e2b33bd13e524d580f59199da2b33.jpeg"
+      ],
+      [
+        "Meg Risdal",
+        "Head of Product",
+        "Meg holds Master's degrees in linguistics from UCLA and NC State University where she studied laboratory phonology and sociophonetics. Prior to Kaggle, she was a data scientist in market research and product manager at Stack Overflow. She's passionate about open technical communities.",
+        "49742dd39589855c52209992f58390f3069bb34d6931d6501c4fdc3571dc4db3.jpeg"
+      ],
+      [
+        "Addison Howard",
+        "Competitions Program Manager",
+        "Addison has three bachelor's degrees in Mathematics, Economics and Accounting from Furman University, and a Masters Degree in Accounting from Wake Forest. He spent the early part of his career working at a tech startup and has launched hundreds of machine learning competitions with Kaggle.",
+        "a0addd714555da9aaf0e6bd41401f95a20c80e4c56b174251ba2b3f9d787d001.jpeg"
+      ],
+      [
+        "Walter Reade",
+        "Data Scientist",
+        "Walter Reade is a Data Scientist on the competitions team. After earning a Ph.D. in chemical engineering from the Pennsylvania State University, Walter spent 15 years in industry working on a number of interesting and highly-challenging problems in research, manufacturing, and supply chain.",
+        "55c917829d5b51c735fc2e2a0af1b9988f4a746fc3883e941b0054d2687812ce.jpeg"
+      ],
+      [
+        "Sohier Dane",
+        "Data Scientist",
+        "Sohier is a data scientist on the competitions team. Before entering the tech industry he earned a degree in biology from Northwestern University and spent a decade in renewable energy. When he's not asking \"what's the worst thing that could go wrong with this dataset\" he enjoys traveling, eating new food, and traveling to eat new food.",
+        "9d48f2e071968726a7793070c7de3d9fb497e297a668942273d76220adf2d842.jpeg"
+      ],
+      [
+        "Jim Plotts",
+        "Developer",
+        "Jim is a software engineer with more than a decade of experience building reliable, scalable web applications. Prior to joining Kaggle, he worked at Google and Microsoft. He has a bachelor's degree in computer science and a master's degree in human computer interaction.",
+        "4c347f8217d0360ac2320de343c5e2edda2ea74a17aa1e5129bd9ebecffba370.jpeg"
+      ],
+      [
+        "Camille McMorrow",
+        "Designer",
+        "Camille is an Austin-raised, NYC-based interaction designer. She joined Kaggle from Google's UX team, and holds an MFA in Design from the School of Visual Arts in NYC. She has a multidisciplinary background, and thrives on complex problems and making the digital world better for people.",
+        "c016c56e1c4fdcc836a79d1218ebe78dc9c71a15a027b71f3bb7edb772105b1b.jpeg"
+      ],
+      [
+        "Paul Mooney",
+        "Developer Advocate",
+        "Paul is a part of the Developer Advocacy Team at Kaggle. He has a PhD in Molecular & Cellular Life Sciences and can be found hiking and biking in the mountains of Colorado.",
+        "1f664acb05ff70ff97e38979f8418ec404057c17b6c162062780620cf990a96a.jpeg"
+      ],
+      [
+        "Chelsea Raerek",
+        "Designer",
+        "Chelsea is enamored with art and design, and she strives to create useful, memorable user experiences that are pixel perfect. She carries a BA in Graphic Design and enjoyed eight years of creative experience at San Francisco agencies and the Search Ads team at Google before joining Kaggle. When she is not designing she can be found camping, swimming and playing video games (not usually all at the same time).",
+        "d659224c3baad9afacb625332e3ac629b76a2aa6d3089c233b600003f06ef5a4.jpeg"
+      ],
+      [
+        "DJ Sterling",
+        "Developer",
+        "DJ is a software engineer with a passion for data science. Prior to joining Kaggle, DJ earned Bachelor's degrees in Math and Computer Science and a Master's degree in Computational Neuroscience, and was a software engineer on Google's Payments Team.",
+        "dbfc9af18ded87ed65865b2f06358b5eb4ec11bef8dd0155361d0ad37db6f3c2.jpeg"
+      ],
+      [
+        "Vincent Roseberry",
+        "Developer",
+        "Before joining Kaggle, Vincent spent 3 years as a Software Engineer at Google and a few more at AWS. He worked on various projects from web rendering in the cloud to optimizing Google Data Center supply chain. Outside of work, you’ll likely find him somewhere in the mountains hiking, trail running, skiing or rock climbing.",
+        "eef6431ba926631fd75527653b181f57807609278d9904750162d3b45430b572.jpeg"
+      ],
+      [
+        "Dustin Herbison",
+        "Compute Platform - Staff SWE",
+        "Dustin works on Kaggle's compute and agent infrastructure, scaling the execution environments behind Notebooks and Benchmarks.",
+        "2779264d614784bad762b7b309936703116034ec6ef7b002a44be5b0f600d173.jpeg"
+      ],
+      [
+        "Erdal Sivri",
+        "Developer",
+        "Erdal has a master's degree in computer science. Before joining Kaggle's kernels team, he has worked at Google as a Software Engineer contributing to Google's own version control system for almost 4 years. Erdal enjoys coding, sleeping and biking.",
+        "f4039ad13ee524e07f67e5ce8fccbbdea5e3592f16a0b2d56f6e2a9a0ec059c4.jpeg"
+      ],
+      [
+        "Erica Brick",
+        "User Experience Research",
+        "Erica is passionate about uncovering true user needs to build delightful experiences. Prior to joining Kaggle, Erica built User Experience Research programs and teams at Trulia, Weebly and Google Ads. She received her Master’s degree in Human Computer Interaction from San Jose State University. Outside of work, she enjoys activities in the sun with her family, friends, and 8-year old Australian Shepherd.",
+        "ee5bf89723f3f0e5d6e90df346e6ecc7d88214d4c62aa4c68e3d1101c2fc0dd4.jpeg"
+      ],
+      [
+        "Ryan Holbrook",
+        "Data Scientist",
+        "Before joining Kaggle, Ryan taught math in higher ed for many years. Before that, he studied mathematics and cognitive science at the University of Oklahoma. He has a love of good food and old books, and his favorite thing to do is learn something new.",
+        "f29be3b85fa16b9a9379777e2255ca9b43388f1ac5e1c602143e5c2075bb9abf.jpeg"
+      ],
+      [
+        "Bovard Doerschuk-Tiberi",
+        "Developer",
+        "Bovard is a full stack software engineer on Kaggle's Competitions Team. Bovard studied computer science and mathematics at Montana State University before getting a Masters in Data Science from UC Berkeley. In between he served as a Peace Corps Volunteer in Burkina Faso teaching computer literacy. Before Kaggle Bovard worked at Google Nest. Bovard enjoys AI programming competitions, chess, reading, and getting outside with his family.",
+        "3988bbdeac9cdbf3cc097cc1a1b88c0579b0eb747d8b2aa7291c5a31d2f5196a.jpeg"
+      ],
+      [
+        "Jon Masukawa",
+        "Developer",
+        "Jon is a software engineer with a passion for building web applications that empower online creative communities to thrive. Prior to Kaggle, he worked at YouTube, and holds a Master's degree in Computer Science from the University of California, Irvine. When not writing code, he enjoys a good cup of coffee, board / video games, and cooking.",
+        "adfeb23e07cbefe773e25fb182e73174c66567343c820790601bc290f0a1676a.jpeg"
+      ],
+      [
+        "Michael Aaron",
+        "Developer",
+        "Michael is a front-end software engineer on Kaggle's Competitions Team. Prior to Kaggle, Michael worked on IoT tooling at Google Nest. When not bashing his face against code, Michael escapes to the mountains to hike, highline, and climb. Additionally he is a dedicated silks/rope aerialst in preparation for running away to join the circus.",
+        "6f40ef512de3b777fe552f2eddbec0d2d7d669efa21ed2bb03b334ca8a9eb854.jpeg"
+      ],
+      [
+        "Ryan Sims",
+        "Designer",
+        "Ryan is a designer on the Competitions Team. He's based in the Bay Area and appreciates legos, p5.js, motion design and architecture. He joined Kaggle in 2020 and. Prior to that, he spent 15 years doing design at numerous startups and agencies. He studied Human Computer Interaction at Georgia Tech, and holds a BA in Anthropology from the University of South Carolina. When he's not working, he's probably with his wife or one of his three boys.",
+        "e839b9bd3e2a682f9ebbaa75688d531edcae9e817d7552720d27da0f14d3fd8b.jpeg"
+      ],
+      [
+        "Ronil Modi",
+        "Technical Support Specialist",
+        "Ronil is a Technical Support Specialist at Kaggle. Before joining Kaggle Ronil worked at ADP and at HSBC and he gained experience with both project planning and workflow prioritization. In his free time he likes to study the six sigma problem solving method and also data science.",
+        "e9c6ec7db45ad1d33ab30c0590a5e69a0ca417c8675c0e696b126d72b1db63fb.jpeg"
+      ],
+      [
+        "Jon Lipovetz",
+        "Developer",
+        "Jon is a full-stack software engineer on Kaggle's Competitions team. He holds a B.S. in Computer Science from the University of Minnesota - Twin Cities. Prior to joining Kaggle, Jon worked on Chrome at Google. First he was a backend developer for Loading Experience, and then he was an infrastructure engineer on the Chrome Web Store. In his free time, Jon collects records and goes to many concerts and music festivals.",
+        "2643a2fba6e915e2400a6fe3b5d1518958b4d206872c9d31d505ae3d556885b0.jpeg"
+      ],
+      [
+        "Goeff Thomas",
+        "Developer",
+        "Goeff is a full-stack software engineer based out of Los Angeles. He taught English in Korea for 2.5 years before attending a software development boot camp in 2016. Accordingly, he has developed passions for both teaching and building software that delights users. A gamer from an early age, his favorites include Chrono Trigger, Earthbound, Super Mario RPG, and Final Fantasy's VII, IX, and X.",
+        "0e1995783cc355d0cb0502a13decfce6e4a8109bd8ec872120ae2f78bf42085e.jpeg"
+      ],
+      [
+        "Bob Fraser",
+        "Head of Engineering",
+        "Bob comes to Kaggle from previous stints at Google working on Maps and Stadia. He has a Ph.D. in computational geometry from the University of Waterloo, and his earlier degrees are a B.Sc. in environmental science from Carleton University, a B.Sc. in computational intelligence and design from UBC, and a M.Sc. in bioinformatics from Queen's University. In his free time, Bob enjoys biking, travelling, and good food.",
+        "c0dededfb3a007744d9ecf39bc2f3b7270356b17af0f01df5b67592a65b5ee65.jpeg"
+      ],
+      [
+        "Yuting Han",
+        "Interaction Designer",
+        "Yuting is an Interaction Designer at Kaggle. She holds a bachelor's degree in Computer Science from University of California, Davis, and a master's degree in Human-Computer Interaction and Design from University of Washington. Previously, she worked on Google Workspace HUB (Gmail, Chat, Spaces) 1P/3P integration and Oracle Cloud and AI products. In her free time, she enjoys hanging out with her cats??, going to new restaurants and traveling.",
+        "e964fce3c4ad39f47f8f666e90a93133a27c879220ffa6b4b60412fad33d09a6.jpeg"
+      ],
+      [
+        "Domino Weir",
+        "Developer",
+        "Domino is a front-end software engineer for Kaggle’s Community team. She holds a BSE in Electrical and Computer Engineering from UT Austin and an MS in Computer Science from Georgia Tech. Previously, Domino worked at MongoDB as a UI Engineer for MongoDB University. Her interests are deaf tech, web accessibility, and online education. Domino is originally from Texas and now lives and works in New York City. Outside of work, she loves to dance, roller skate, and make her own clothes.",
+        "8edd27d82be6cb517e42f556bcdd4cf34c4df8041068e3c16a8a2922669cec64.jpeg"
+      ],
+      [
+        "Jun Peng",
+        "Developer Manager",
+        "Jun is an software engineer manager with previous work at Google in Ads, Android, Payment and Cloud. His recent work was around building fleet wide analytical data warehouse for data scientists to find ways to improve resource utilization. He also worked on text classification with ML when he first joined Google. In his free time, Jun enjoys skiing, skating and traveling.",
+        "b1400fde080bce6740d30978080f9bbbd089f12086d16338a3a05d17563aabd3.jpeg"
+      ],
+      [
+        "Brandon Horton",
+        "Developer",
+        "Brandon is a software engineer on the Kaggle Notebooks team. Before joining Kaggle, he worked at Microsoft on Microsoft Teams. He holds a B.S. in Physics and an M.S. in Computer Science from the University of Southern California (Fight On ?). He enjoys non-stop eating and walking through cities. He also loves attending performances, mostly in the form of live theatre and interactive haunted houses.",
+        "92c04dd36ae082a4cc09bcc1a5994c01e02fc68d40a56f937d64a086cf7bb727.jpeg"
+      ],
+      [
+        "Artem Platonov",
+        "Developer",
+        "Artem is a software engineer on the Kaggle's Community team. Before joining Kaggle, he worked on web interfaces for Cloud Run, Cloud Spanner and other GCP products. He holds an M.S. in Computer Science and Information Security from the Saratov State University. In his spare time, he enjoys playing music (piano, guitar, harmonica, darbouka) and learning new skills.",
+        "5f073ea7c035f85842983e5dadd34e7aea5a8f485b0c59881cf1dac25141fec3.jpeg"
+      ],
+      [
+        "Prathamesh Bang",
+        "Developer",
+        "Prathamesh is a software engineer on the Kaggle Kernels team. Prior to joining Kaggle, he worked at Microsoft on Azure SQL DB infrastructure. He completed his undergrad at Cornell University with a major in Computer Science and a minor in Business. In his free time, Prathamesh enjoys skiing, hiking, and exploring New York City, where he currently lives.",
+        "a9c7f238c819ef394413b539856aaf9ed4fb9b8ffccb54f42916713aa579cdc1.jpeg"
+      ],
+      [
+        "Kestin Merritt Moon",
+        "Program Manager",
+        "Kestin is a program manager for Kaggle's moderation & compliance operations. She holds a B.A. in Digital Technology and Culture from Washington State University. Outside of work, Kestin enjoys fitness, eating lots of dessert (it's all about balance, right?), reading thrillers on her Kindle and spending time with her family.",
+        "acbd48aa533517b2bd41c8a8f065794486a884053a73934082e66f139b888205.jpeg"
+      ],
+      [
+        "Kinjal Parekh",
+        "Marketing",
+        "Kinjal Parekh is a Marketing Performance Manager at Kaggle with a strong background in marketing analytics, having completed her MS in the field. Kinjal's professional experience includes working as a Marketing analyst. Outside of work, she indulges in her passion for food by exploring and reviewing the best restaurants as an influencer. She is also an avid shopper, always on the lookout for her next dining destination.",
+        "1e860828e243a72876284f9068fa9a22925f314668e9d31e1b6a123007ffe27b.jpeg"
+      ],
+      [
+        "Jonathan McWilliams",
+        "Data Scientist",
+        "Jonathan is a data scientist on Kaggle's Competitions and Moderations teams. He holds a Bachelor of Science in Finance from the University of Missouri. Prior to joining Kaggle, he worked as a data scientist for a number of companies in Seattle, including Microsoft. Outside of work, he enjoys running, biking, weight lifting, financial markets, British television, baseball, gardening, board games, and trying to cook.",
+        "213562fd563dc2e68107c6b156e96f500f59ad2b01d777230b69457e931b50a2.jpeg"
+      ],
+      [
+        "Andrew Wang",
+        "Developer",
+        "Andrew is a full-stack software engineer based in Waterloo, Canada working on Kaggle's Datasets team. Andrew holds a B.A.Sc. in Software Engineering from the University of Toronto. Before moving to Kaggle, Andrew was a part of the Stadia and Tilt Brush teams at Google. In his free time Andrew enjoys cooking and trying new foods, board games and rock climbing.",
+        "64272bccea068cbe73f11b87b7f8ba795a98788aa2480d458b0704f756b08328.jpeg"
+      ],
+      [
+        "Chiamaka Chukwuka",
+        "Developer",
+        "Chiamaka holds a bachelor's degree in Computer Science from Columbia University where she concentrated in Intelligent Systems. She is passionate about Data Science, especially as it relates to ML. She has sat on various orgs at Google (Assistant, Ads, and Flutter). And in her free time Chiamaka enjoys painting, drawing, and interior design.",
+        "68014143a4debe8cfc9cc83d7f435a39ef38bfb375b9e938e3ee5577922734b1.jpeg"
+      ],
+      [
+        "Tiffany Xiang",
+        "Developer",
+        "Tiffany is a software engineer on the Kaggle Kernels team. She graduated from Rice University with a Bachelor’s degree in Computer Science. Originally from California, Tiffany now lives and works in New York City. In her free time, she enjoys fashion, dancing, music festivals, travel, and reading.",
+        "d08872cb953a6ba34c831e3a24c8703a0b8f0f58a6dfcc18b68d0ea762989074.jpeg"
+      ],
+      [
+        "Nesh Devanathan",
+        "Engineering Manager",
+        "Nesh is a Software Engineer on the Kaggle Kernels team. Prior to joining Kaggle, Nesh worked as an MLE in areas such as NLP, computer vision and Ads attribution modeling. He enjoys learning new technologies and using machine learning to solve interesting problems. In his free time, he enjoys gaming, playing basketball and spending time with his kids.",
+        "92abded54b22f66e018ac9b091bc959c9790fde048448313cff15f8eeaaee759.jpeg"
+      ],
+      [
+        "Tae Hyung Kim",
+        "Developer",
+        "Tae is a Software Engineer on the Kaggle Kernels team. He holds a Bachelor's degree in Computer Science and Mathematics from the University of California, Berkeley. Before joining Kaggle, he was on the Flutter team at Google. In his free time, Tae plays the piano and video games.",
+        "0d1f79fda0edbcb0b44bb364448caf528a796c25d7870f7818992c1dd9e954ed.jpeg"
+      ],
+      [
+        "Steve Messick",
+        "Developer",
+        "Before joining the Kaggle kernels team, Steve had a couple decades of experience working on language-specific extensions for IDEs like Eclipse, IntelliJ, and VS Code. He joined Google as part of an acquisition in 2010, and transferred to Kaggle in 2023.",
+        "9f21dcc0c8d9a5572d43e1cc677e00a50c918b58c4b3890081bceeaf7eaad3cb.jpeg"
+      ],
+      [
+        "Christopher D'Mello",
+        "Developer",
+        "Chris is a software engineer on Kaggle's Competitions team. He studied computer science at the University of Texas at Dallas. Before joining Kaggle, Chris worked on Google Photos. In his free time, Chris likes playing the guitar, hiking, and making stuff on his 3D printer.",
+        "7731fed3d79730a56214e9936ea1580bd1ac098104dbc8af5a6a350b3ea59e2e.jpeg"
+      ],
+      [
+        "Jonathan Ward",
+        "Developer",
+        "Jonathan is a Software Engineer on the Kaggle Kernels team. Jonathan holds a Bachelor's Degree in Computer Engineering from North Carolina A&T. Jonathan has had a few positions at Google before starting full-time (Android, Ads, and Core (TAG)). In Jonathan's free time he enjoys critiquing shows/movies, learning about photography and playing video games.",
+        "9b4ec86896c548a54b1e6fcb34902a7645682f9acb9f73d7f35d60f0fde908fc.jpeg"
+      ],
+      [
+        "Jonathan Calderon Chavez",
+        "Developer",
+        "Jonathan is a Software Engineer on the Kaggle Kernels Team. He holds a bachelor's degree in Computer Science from Sonoma State University. Prior to joining Kaggle, he worked as a Software Engineer in Google Commerce. In his free time, Jonathan is a horror film enthusiast and enjoys event decorating, playing guitar, and watching WWE.",
+        "e4159374a7bdc78f8331f4ac45c3a7bed023947583933e4467f13426f898e009.jpeg"
+      ],
+      [
+        "Hanwen Zhang",
+        "Developer",
+        "Hanwen is a Software Engineer on the Kaggle Competition Team. He holds a Master's degree in Computer Science from the University of Chicago. Before joining Kaggle, he worked as a Software Engineer in Google Photos. In his free time, Hanwen likes playing video games, going for scuba diving and spending time with cats.",
+        "0dc37e5cb4fd10bcd29e8b7a57b300bb959321e5cefa3b047d77f31103249c94.jpeg"
+      ],
+      [
+        "Lucy He",
+        "Developer",
+        "Lucy is a Software Engineer at Kaggle. She lived in NY for a decade, where she studied computer science at Columbia, worked at Google's think tank, Jigsaw, and built ML products in healthcare at Flatiron Health. Now in SF, she cheers for the Toronto Maple Leafs from afar, seeks out modern/contemporary art, and enjoys golfing in California weather.",
+        "19f5c92094376df1c1c86b9fad8917efabd9afe655a767bf98c78cc47c2dc107.jpeg"
+      ],
+      [
+        "Elizabeth Park",
+        "Competitions Program Manager",
+        "Elizabeth is a Program Manager on Kaggle Competitions team. Prior to Kaggle, she gained work experiences from Google's Trust & Safety, Samsung, and Hyundai. Elizabeth has lived in 4 countries but grew up mostly in Southern California. Outside of work, her interests include piano/synthesizer, cooking, traveling, video games, and learning new skills.",
+        "c55c24248f12b0276155c107f6f488bd261497b5fe5cc0ad061232337a0bcd40.jpeg"
+      ],
+      [
+        "Li Ma",
+        "Developer",
+        "Li is a software engineer on the Kaggle Models team. Before joining Kaggle, he worked on Google Project Starline. Outside of work, Li enjoys spending time with family, exploring the outdoors, and pondering life's mysteries.",
+        "c1746f53e0e2abbfa1c8b8507015013dd7b6166ad5cf5666f3c66a074040f737.jpeg"
+      ],
+      [
+        "Ijemma Onwuzulike",
+        "Developer",
+        "Ijemma is a software engineer on the Kaggle Community team. She holds a bachelor's degree in Computer Science from Dartmouth College. Before joining Kaggle, she worked on Databases in GCP. Outside of work, Ijemma enjoys watching anime, going to the gym, and listening to music and attending concerts.",
+        "2853ec11a6c6337e0ccc924d4a03852c64ee70e028734d310980b122e799d276.png"
+      ],
+      [
+        "Jessica Lee",
+        "Developer",
+        "Jessica is a software engineer on Kaggle’s Competitions Team. Before joining Kaggle, she previously worked as a software engineer at Google Search. Outside of work, she enjoys traveling and trying new restaurants.",
+        "007227be5eecbaad33f04b2d53ba61329bb1843308ac5262a588d0f1e90f8551.jpeg"
+      ],
+      [
+        "Yulong Yang",
+        "Developer",
+        "Yulong is a Software Engineer on the Kaggle Datasets team. Before Kaggle, he was on the Enterprise Data Engineering team at Google. He has a Ph.D. in Computer Engineering from Rutgers University. Outside of work, he enjoys reading, exercise, and most recently surfing.",
+        "fecbbaf2b90dbd55b84e80828cbf789e3460d22ddb396d1613908ae19081b640.jpeg"
+      ],
+      [
+        "María Cruz",
+        "Business Development",
+        "María is a program manager on Kaggle's Competitions Team. Before joining Kaggle, she worked in the Google Open Source Programs Office, and before that, she worked at the Wikimedia Foundation. Outside of work, she enjoys road biking, gardening, and sharing meals with friends.",
+        "89e68db1f60bb6352aa2da0a32fc70b62d5ab93c90b3e9a86189ed0e18239d97.jpeg"
+      ],
+      [
+        "Nan Liao",
+        "Developer",
+        "Nan is a Software Engineer on the Kaggle Models Team. She holds a Master's degree in Operations Research from Columbia University. Prior to joining Kaggle, she worked at Epic Systems. Outside of work, Nan enjoys playing tennis, snowboarding, and attending concerts.",
+        "6884e1cff4f5b27ff437d59c575c7fb5fb6e71f4c6588e2894df325b848e27b6.jpeg"
+      ],
+      [
+        "Yao Yan",
+        "Research Scientist",
+        "Yao is a Research Scientist on the Competitions Team. She earned a Ph.D. in health informatics from the University of Washington where she focused on crowdsourced benchmarking of patient outcome prediction models and synthetic patient data generation. Outside of work, Yao loves traveling, skiing, and painting.",
+        "a07c520ea05418634a7706b4ebe324b25ac422f03d1e4940a449976e0fc6e669.jpeg"
+      ],
+      [
+        "Martyna Plomecka",
+        "Research Scientist",
+        "Martyna is a Research Scientist on the Competitions Team. She's now based in NYC, but spent the last few years in Zurich exploring brains (human ones) and machine learning models—sometimes at the same time. Before her PhD in Neuroscience, she earned a master's degree in Applied Mathematics. Outside of work, Martyna loves dancing and spending time with her cat and dog.",
+        "1903abe8865cd9b2bfc6a09221c0b3138e06895ff5398ac58d50aed5c761866d.jpeg"
+      ],
+      [
+        "Marcos Morlaes",
+        "Developer",
+        "Marcos Morales is a Software Engineer on the Kaggle Models Team. He holds a bachelor's degree in computer engineering from the University of Miami. Previously, he was a Software Engineering Intern on the Kaggle Datasets Team. Marcos loves to play racquet sports and video games as well as watch anime and do the occasional skating and bouldering.",
+        "da202d21fa4a37c96769aa2393b7073a6124e8e008f0fe6f39287e51bb89d93d.jpeg"
+      ],
+      [
+        "Ashley Oldacre",
+        "Competitions Program Manager",
+        "Ashley is a program manager on the Kaggle Competitions team. She is the creator and former host of the People of AI podcast and has previously worked with leading AI teams at Google such as Google DeepMind, TensorFlow and Cloud AI. Before Google, Ashley began her career in China building education and community programs. She holds a degree in East Asian studies and Public Policy from Connecticut College. When she isn’t working, she is on skis or in the water with her son.",
+        "a4bd709521a7612241e6892111634359e0f75b20995ae79ba2859a74234b8eb7.jpeg"
+      ],
+      [
+        "Yibin Lin",
+        "Software Engineer",
+        "Yibin is a Software Engineer on the Kaggle Benchmarks team. Before Kaggle, he worked at Medallia, Google, Robinhood, Microsoft, and co-founded a startup building NLP-based travel search. He holds an M.S. in computer science from Carnegie Mellon and a B.S. from SUNY Stony Brook. Outside of work, he enjoys reading and playing retro games.",
+        "00bcb264ef90a49a4bfd574d1040c00216396fe68ebdb4459102b35cc72b5e5e.jpeg"
+      ],
+      [
+        "Matt Reynolds",
+        "Senior User Researcher",
+        "Matt has a masters in Research & Experimental Psychology from San Jose State university and a bachelors from California State University Chico. Before joining Kaggle he worked as a horizontal UX researcher across several Google products. For recreation, he enjoys attending live music events, outdoors events, and traveling; all with his family",
+        "2b933d26c12133ca59cdda9e8ed8457ef76641f41591ef37daaed01f847f76ac.jpeg"
+      ],
+      [
+        "Mohamed Amin",
+        "Software Engineer",
+        "Mohamed is a software engineer of the Kaggle Benchmarks team. Outside of work, Mohamed loves soccer, tennis, math, and reading.",
+        "0117ba7e955a42a62e6608736dde834f6be546fce26659c2d84ac799121834e5.jpeg"
+      ],
+      [
+        "Thilakraj Sripal",
+        "Data Scientist",
+        "Thilakraj is an AI/ML Specialist on the Benchmarks team. He holds a Master's degree in Artificial Intelligence. At Kaggle, he focuses on model handling, benchmark reproducibility and evaluation. Outside of work, he enjoys playing basketball and exploring new places.",
+        "dcea8fb69b99fb60d821e737f580bf71871869466414a22554e17f1b2cc1c175.jpeg"
+      ],
+      [
+        "Janie Gu",
+        "Group Product Manager",
+        "Janie is a PM leading Benchmarks for Kaggle. Before Kaggle, she worked at Scale AI, Discord, Lyft, and various teams at Google. Outside of work, she loves hiking, skiing, scuba diving, and music festivals. She has a bachelors in Operations Research and Computer Science from Princeton.",
+        "d85ae992458d41655198446de7ab6717899fa7208e79870418ee11275944d949.jpeg"
+      ],
+      [
+        "Karla Hernández León",
+        "Program Manager",
+        "Karla is a Community Moderation Lead based in Guadalajara, Jalisco, México. Before Kaggle, she worked as a Lead Moderator across platforms like Discord, Twitch, Youtube and other social media. Outside work, Karla is a potterhead that enjoys to draw, read and hang out with her friends and family.",
+        "b5944d3019d32b6664f806032e4a19702349befe4485cd727f6e722a5a3216b6.jpeg"
+      ]
+    ]
+  },
+  {
+    "path": "/community-guidelines",
+    "title": "Kaggle Community Guidelines",
+    "content": {
+      "blocks": [
+        [
+          "p",
+          "Updated March 4, 2026 | Previous Version"
+        ],
+        [
+          "p",
+          "Kaggle’s community is made up of data scientists and machine learners from all over the world with a variety of skills and backgrounds. We strongly believe that our community and the future of the field are brighter when we embrace differences."
+        ],
+        [
+          "p",
+          "To help ensure that anyone in the world who loves working with data feels equally welcome to participate, we have created the community guidelines below. Our expectation is that all members of the Kaggle community will uphold these guidelines and contribute to their enforcement by reporting inappropriate content."
+        ],
+        [
+          "heading",
+          "General Guidelines"
+        ],
+        [
+          "p",
+          "These guidelines apply to all user communication on kaggle.com, including Discussions, Notebooks, Datasets, etc. whether private or public."
+        ],
+        [
+          "p",
+          "Nuance is easily lost when communicating online especially when many people are not using their first language. Instead of making assumptions, stay calm and ask clarifying questions. If you feel you can’t be patient or friendly, take a step back and respond later.",
+          "Be patient. Be friendly."
+        ],
+        [
+          "table",
+          [
+            [
+              "Instead of ...",
+              "Try ..."
+            ],
+            [
+              "🛑 \"This is bad. Why bother doing it this way?”",
+              "✅ \"Thanks for sharing! Have you considered trying …?”"
+            ],
+            [
+              "🛑 \"Why won’t anyone just tell me how to do well in this competition?”",
+              "✅ \"I’m not sure how to get started here. Can anyone recommend any resources?”"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "We’re all here to learn and share ideas. When you have critical feedback, focus on the ideas that others are sharing, not the person.",
+          "Discuss and respect ideas. Don’t make it personal."
+        ],
+        [
+          "p",
+          "Low-level harassment is still harassment. Even minor or subtle put downs set a negative tone in our community that will alienate others.",
+          "Harassment and threats are unacceptable."
+        ],
+        [
+          "p",
+          "We strive to be a community that welcomes and supports people of all backgrounds and identities. This includes, but is not limited to, members of any race, ethnicity, culture, national origin, color, immigration status, social and economic class, educational level, sex, sexual orientation, gender identity and expression, age, size, family status, political belief, religion, and mental and physical ability.",
+          "Bigotry is not allowed."
+        ],
+        [
+          "p",
+          "Kaggle is a professional community of data scientists and machine learners; NSFW and other inappropriate content does not have a home here and will be removed. This includes spam and deceptive content or practices, misinformation, sensitive and/or sexually explicit content, violent or dangerous content or practices, and content that violates the intellectual property rights of Kaggle or others.",
+          "Keep it professional."
+        ],
+        [
+          "p",
+          "Progression manipulation includes any behaviors that intend to game Kaggle’s reputation system. They harm the fairness and quality of the community and are forbidden on our platform. Off-topic self promotion, upvote collusion, plagiarism, and cheating are some (but not all) examples of progression manipulation.",
+          "Don’t try to manipulate the progression system."
+        ],
+        [
+          "heading",
+          "Self Promotion"
+        ],
+        [
+          "p",
+          "Self promotion on Kaggle refers to linking to your own work (profile, notebooks, datasets, models, etc.) as well as asking users to visit or upvote your work. Self promotion is considered a type of spam and is generally not allowed on Kaggle. Sharing self-promoting posts in forums or in comments may result in the removal of that content and a warning may be issued to the author."
+        ],
+        [
+          "p",
+          "There are a few exceptions where linking to your own content is allowed:"
+        ],
+        [
+          "p",
+          "Posts in the Accomplishments forums\nCompetition Solution Writeups or Guides\nPlaces where the content is clearly on-topic (examples include: a direct response to a user asking a question that your notebook solves, a product feedback post about an issue, etc.)"
+        ],
+        [
+          "p",
+          "Requesting upvotes or suggesting that other users should view or “check out” your work when posted as a comment or off-topic post is not allowed. Comments or posts of this nature may be removed and a warning may be issued to the author."
+        ],
+        [
+          "heading",
+          "Discussion Posts"
+        ],
+        [
+          "p",
+          "It is appropriate to share lists, articles, how-tos, industry advice, etc. in the forums, so long as your post:"
+        ],
+        [
+          "p",
+          "Is on-topic and offers genuine value to other Kagglers (i.e. spam of any kind is not allowed)\nAligns with the purpose of the forum you are posting in\nIs written and assembled by you\nIs not plagiarized and includes citations to any references used\nIs not highly similar to an existing post\nDoes not include job inquiries or resumes (if you’re looking for a data science job, we recommend joining our official Discord community, which features two channels dedicated to job leads)\nFollows the AI-generated content guidelines below:\nAI-generated content"
+        ],
+        [
+          "p",
+          "The discussion forums are primarily a place for our community to connect, learn from each other, and get answers to specific questions. When AI tools are used to create content that is incorrect, off topic or spammy, it harms our community and makes our discussion forums a less useful place for everyone. In order to preserve the purpose of our community, we must insist that generative models and other AI tools only be used for discussion posts and comments in the following capacities:"
+        ],
+        [
+          "p",
+          "Translating original content to another language\nSpelling and grammar checks and/or edits\nModels, Datasets and Notebooks\nGuidelines for on-topic and relevant content"
+        ],
+        [
+          "p",
+          "Kaggle provides a platform for the community to do and share work related to data science, AI, and machine learning. Models, datasets, and notebooks publicly shared on Kaggle should be primarily useful in this context for:"
+        ],
+        [
+          "p",
+          "Building solutions to Competitions using libraries and tools designed for modeling, data processing, and coding tasks respectively\nCreating a public portfolio of one’s own work\nSharing new and innovative works for the community to explore and use\nPublishing assets associated with a research publication\nServing as educational content for data science, AI, and ML learners"
+        ],
+        [
+          "p",
+          "If a model, dataset, or notebook doesn’t meet at least one of these criteria, it may not be on-topic."
+        ],
+        [
+          "sub",
+          "Models, datasets, and notebooks shared on Kaggle should not:"
+        ],
+        [
+          "p",
+          "Be plagiarized\nMisrepresent or violate the license or other terms of use of their source\nContain spam of any kind\nIn any other way violate the Community Guidelines\nSynthetic Dataset Etiquette\nTransparency is essential when sharing artificially generated data. When uploading partially or fully synthetic data to Kaggle, users should apply the “Synthetic” tag. Failure to tag synthetic datasets may result in content removal and a formal warning may be issued to the author.\nUnacceptable Conduct\nUnless they contain significant additions of your own work, notebooks that have been forked or copied from another user should not be shared publicly, as this constitutes plagiarism. Any plagiarized notebooks should be reported.\nUsers who perform unsolicited additions of collaborators to notebooks, datasets, or models may be issued a warning and the content may be removed. If you wish to add another user as a collaborator on your notebook, dataset, or model please only do so with their permission.\nAttaching unused and/or unrelated datasets or models to your notebook is not allowed.\nEnforcement and Reporting"
+        ],
+        [
+          "p",
+          "These Community Guidelines describe our policies around acceptable use of Kaggle, and outline what type of content isn’t allowed on kaggle.com. The Guidelines are designed to ensure a safe and positive experience for our users, and abide by applicable laws.This section provides additional information on how we identify problematic content and enforce these guidelines."
+        ],
+        [
+          "p",
+          "We use a combination of people and machine learning to detect and review problematic content. The Kaggle community also plays an important role in reporting content they think is inappropriate."
+        ],
+        [
+          "p",
+          "If you see something that you feel violates these guidelines please bring it to our attention using the report option on comment and discussion topics, user profiles, datasets, models or notebooks.\nIf you find content that you think violates applicable local law, report it.\nEach user may submit one report per issue. Duplicate or repeat reports will be rejected."
+        ],
+        [
+          "p",
+          "We consider various information when determining whether content violates our Community Guidelines, such as the content itself, information about the author (including past history of policy violations), and other information provided through reporting mechanisms. Machine learning systems also help us identify and remove spam automatically."
+        ],
+        [
+          "p",
+          "We take action on content that violates our policies and is harmful to the Kaggle community. If your account or content are found to be in violation, we may:"
+        ],
+        [
+          "p",
+          "Remove or limit the visibility of the material\nTemporarily or permanently suspend your access to Kaggle.com\nReport illegal materials to appropriate law enforcement authorities"
+        ],
+        [
+          "p",
+          "If content is removed or restricted from Kaggle, it is removed or restricted globally by default. Egregious violations of our policies may result in more significant enforcement repercussions, including but not limited to an immediate ban and escalation to law enforcement authorities."
+        ],
+        [
+          "p",
+          "If your content or account was actioned against, you will receive a notification about the type of enforcement and the reasoning for the enforcement action. The notification will also contain information about steps you can take to appeal our decision if you believe it was a mistake. If you submit an appeal, we’ll ask you to identify what you would like to appeal and why. We encourage you to provide information to support your appeal. Each user may submit one appeal per issue. Duplicate or repeat appeals will be rejected. Once we’ve reviewed your appeal, we’ll communicate the outcome to you. If we agree with your appeal, we’ll take appropriate action to reverse our prior decision."
+        ],
+        [
+          "p",
+          "Appeals may not be available in all circumstances (e.g., certain court ordered removals). You should receive more information about your appeals options in the notification we send to you about your content or account. You can also find information about our appeals process by visiting our contact page."
+        ],
+        [
+          "p",
+          "The Kaggle team determines whether content is appropriate and we will make a decision internally. We take repeat violations of our policies seriously and continue to expand a strike system for repeat offenders. If we’ve found a violation of our community guidelines, repercussions may include (but are not limited to):"
+        ],
+        [
+          "sub",
+          "Warning"
+        ],
+        [
+          "p",
+          "A warning will be issued as a courtesy to any user who violates Kaggle's community guidelines and may be supplemented with the removal of content associated with the violation. Examples of behavior warranting a warning include but are not limited to upvote begging, spam posting, plagiarism and attempts to manipulate Kaggle's progression system."
+        ],
+        [
+          "sub",
+          "Suspension"
+        ],
+        [
+          "p",
+          "If more than one warning is issued for the same behavior, your account may be suspended. A user's access to Kaggle will be revoked for a predetermined period of time, depending on the offense. Please note: we reserve the right to suspend your account without warning in more severe cases."
+        ],
+        [
+          "sub",
+          "Ban"
+        ],
+        [
+          "p",
+          "Bans may be issued in cases where a user continues to participate in a behavior for which they have previously been issued a suspension. For example, if your account is suspended for upvote begging, and you continue to request upvotes from other users once the suspension has been lifted, you may be banned. Additionally, immediate account bans may be issued to those who create duplicate accounts, share NSFW content, have usernames containing offensive language, post excessive spam or abuse kernel resources such as free storage."
+        ],
+        [
+          "p",
+          "If you’re covered by the European Union’s Digital Services Act (“DSA”), the option to refer your complaint to a certified out-of-court dispute settlement body may also be available to you. Learn more about the European Union’s DSA. If you have legal questions or wish to examine other remedies that may be available to you, including the option of referring this matter to a court, you may wish to speak to your own lawyer."
+        ],
+        [
+          "heading",
+          "Recommendations"
+        ],
+        [
+          "p",
+          "We display dataset and model recommendations to help you find quality resources for your next real-world ML project. Kaggle selects these recommendations based on several indicia of popularity (e.g., date of upload, number of downloads). To determine what’s trending, we analyze aggregated signals such as clicks and downloads of a particular dataset or model. These signals do not personally identify our users. Based on these signals we are able to display the general interest in a dataset or model. These recommendations are not personalized to our users."
+        ],
+        [
+          "p",
+          "Recommendations are built on the simple principle of reflecting community interest in a particular dataset or model. In general, we analyze in a certain moment in time primarily the datasets’ and models’ recency and popularity to make recommendations. Recommendations are not a guarantee of quality or suitability to your particular situation–you should always perform your own evaluation of datasets and models for your project."
+        ],
+        [
+          "heading",
+          "Contact Us"
+        ]
+      ]
+    }
+  },
+  {
+    "path": "/privacy",
+    "title": "Privacy Policy",
+    "content": {
+      "blocks": [
+        [
+          "p",
+          "Effective Date: February 5, 2024"
+        ],
+        [
+          "p",
+          "Welcome, and thank you for your interest in Kaggle Inc. (“Kaggle”), and our website(s), products, services and applications (the “Services”). This Privacy Policy is meant to help you understand what information we collect, why we collect it, and how you can update, manage, export, and delete your information. If you have any questions about this Privacy Policy, you can contact us here."
+        ],
+        [
+          "p",
+          "When you clicked “accept” or “agree” in connection with registering your account, we made available to you this Privacy Policy and the information handling practices described in here. This Privacy Policy only covers Kaggle's practices regarding personal information, and not information more generally. We may use aggregated, anonymized data that we derived from your personal information before you deleted it, but not in a manner that incorporates any of your personal information or would identify you personally."
+        ],
+        [
+          "p",
+          "We’ll ask for your consent before using your information for a purpose that isn’t covered in this Privacy Policy. You may, of course, decline to share certain personal information with Kaggle, in which case Kaggle may not be able to provide to you some of the features and functionality found on the Services."
+        ],
+        [
+          "heading",
+          "Information Kaggle Collects"
+        ],
+        [
+          "p",
+          "We collect information to provide better Services to all our users. When you’re not signed into a Kaggle account, we store the information we collect with unique identifiers tied to the browser, application, or device you’re using. When you’re signed in, we collect information that we store with your Kaggle account."
+        ],
+        [
+          "heading",
+          "Things You Create or Provide to Us"
+        ],
+        [
+          "p",
+          "When you create a Kaggle account, submit competition entries or otherwise use the Services, you provide us with personal information that includes your name and a password. You may also provide your mailing address and home/mobile phone number, or other personal information."
+        ],
+        [
+          "p",
+          "Your provision of this personal data is required for you to enter into the Terms of Use, a contract with us, as well as for you to enter competitions hosted on the Services. These entries are also a contract between you and the competition host, and we need your personal information to host the Services offered under that contract (see the Terms of Use for additional information). If you do not provide the minimum amount of personal data required to register an account, including your name and email address, you cannot use the Services, as this information is necessary for contractual reasons. Certain parts of the Services also require you to provide a mobile phone number, which is needed to protect against fraud and abuse. Please see “European Requirements” below for further information on the bases for our processing your personal information."
+        ],
+        [
+          "p",
+          "We also collect the content you create, upload, or receive from others when using our Services. This includes things like messages you write and receive, forum posts, notebooks, datasets, and competition submissions."
+        ],
+        [
+          "p",
+          "Information We Collect as You Use Our Services\nYour apps, browsers & devices"
+        ],
+        [
+          "p",
+          "We collect information about the apps, browsers, and devices you use to access our Services or open one of our HTML emails by using different types of technology, including “clear gifs” or “web beacons.” This “automatically collected” information may include Internet Protocol address (also known as “IP address”) or other device address or ID, web browser or device type, the web pages or sites that you visit just before or just after the Services, the pages you view on the Services, and the dates and times that you visit the Services."
+        ],
+        [
+          "p",
+          "We use various technologies to collect and store information, including cookies, pixel tags, local storage, such as browser web storage or application data caches, databases, and server logs."
+        ],
+        [
+          "heading",
+          "Your activity"
+        ],
+        [
+          "p",
+          "We collect information about your activity in our Services, which may include:"
+        ],
+        [
+          "p",
+          "Views and interactions with content and ads.\nPeople with whom you communicate or share content.\nWhich datasets you view or download.\nCookies and web beacons"
+        ],
+        [
+          "p",
+          "When you use the Services, we send one or more cookies – small text files containing a string of alphanumeric characters – to your computer. For example, we use cookies to ensure proper navigation between pages on the Services. Kaggle may use both session cookies and persistent cookies. A session cookie disappears after you close your browser. A persistent cookie remains after you close your browser and may be used by your browser on subsequent visits to the Services."
+        ],
+        [
+          "p",
+          "Persistent cookies can be removed. Please review your web browser’s “Help” file to learn the proper way to modify your cookie settings. If you delete, or choose not to accept, cookies from the Services, you may not be able to utilize the features of the Services to their fullest potential."
+        ],
+        [
+          "p",
+          "We may also implement on the Services third party content, such as advertising or analytic services, that uses “clear gifs,” “web beacons,” or other similar techniques, which allow the third party content provider to read and write cookies to your browser or implement similar tracking mechanisms. This information is collected directly by the third party, and Kaggle does not participate in that data transmission. Information collected by third parties in this manner is subject to that third party’s own data collection, use, and disclosure policies. We currently implement services provided by Google Analytics and Facebook."
+        ],
+        [
+          "heading",
+          "Linked accounts"
+        ],
+        [
+          "p",
+          "When you link an account you may have on a third party service (such as a third party social networking site or email provider) to your Kaggle account, Kaggle collects certain information stored in connection with that account that you have configured that service to make available, including your email address, provider ID, first and last name, and profile picture. By linking your accounts in this manner, you authorize Kaggle to access and use your account on the third party service in connection with your use of the Services."
+        ],
+        [
+          "heading",
+          "Why Kaggle Collects Information"
+        ],
+        [
+          "p",
+          "Kaggle uses the information we collect for the following purposes:"
+        ],
+        [
+          "heading",
+          "Provide Our Services"
+        ],
+        [
+          "p",
+          "We use your information to deliver our Services, like administering competitions you enter or hosting datasets you upload or access. For example, we use the IP address assigned to your device to send you the data you requested, such as loading a dataset. Another example is that we use unique identifiers stored in cookies on your device to help us authenticate you as the person who should have access to your Kaggle account."
+        ],
+        [
+          "heading",
+          "Maintain & Improve Our Services"
+        ],
+        [
+          "p",
+          "We also use your information to ensure our Services are working as intended, such as tracking outages or troubleshooting issues that you report to us. For example, we continuously monitor our systems to look for problems. And if we find something wrong with a specific feature, reviewing activity information collected before the problem started allows us to fix things more quickly."
+        ],
+        [
+          "p",
+          "And we use your information to make improvements to our Services – for example, to understand and analyze the usage trends and preferences of our Kaggle account members and to improve the way the Services work and look."
+        ],
+        [
+          "p",
+          "For example, we use cookies to analyze how people interact with our Services, which can help us build better products. It may help us discover that it’s taking people too long to complete a certain task or that they have trouble finishing steps at all. We can then redesign that feature and improve the product for everyone."
+        ],
+        [
+          "heading",
+          "Develop New Services"
+        ],
+        [
+          "p",
+          "We use the information we collect in existing Services to help us create new features and functionality."
+        ],
+        [
+          "heading",
+          "Provide Personalized Services"
+        ],
+        [
+          "p",
+          "We use the information we collect to customize our Services for you, including remembering your information so that you will not have to log-in again the next time you visit the Services if you haven’t signed out. We also use data to provide customized third party content and information and to track your status in any Competitions or other activities. In addition, we may use the information we collect to provide personalized and relevant content and advertising, for example showing you events near your location based on your IP address."
+        ],
+        [
+          "heading",
+          "Measure Performance"
+        ],
+        [
+          "p",
+          "We use data for analytics and measurement to understand how our Services are used. For example, we analyze data about your visits to our sites to do things like optimize product design, monitor and analyze the operation and effectiveness of the Services and related activities, and monitor aggregate site usage metrics such as total number of visitors and pages viewed. We use a variety of tools to do this, including Google Analytics. Google Analytics relies on first-party cookies, which means the cookies are set by Kaggle. You can opt-out from Google Analytics by clicking here."
+        ],
+        [
+          "heading",
+          "Communicate with You"
+        ],
+        [
+          "p",
+          "We use information we collect, like your email address, to interact with you directly. For example, we may send you a notification if we detect suspicious activity on your account, or we may let you know about upcoming changes or improvements to our Services. We will also use your email address to contact you with respect to competition entries, prize awards and otherwise in connection with competitions; for administrative and customer service purposes; to address intellectual property infringement, rights of privacy, or defamation issues; or regarding things you post on the Services. And if you contact Kaggle, we’ll keep a record of your request to help solve any issues you might be facing."
+        ],
+        [
+          "p",
+          "Kaggle also uses your email address or other personal information to send you messages about the Services and communications from other Members. We may also send you messages related to the Services and the activities of third parties we work with. These messages may be targeted at you based on your activities on our Services, for example your interaction with a particular dataset or your entry into a specific competition. You will have the ability to opt-out of receiving any such communications, either through links provided in the messages, or by updating your Member Account settings through the Services."
+        ],
+        [
+          "heading",
+          "Protect Kaggle, Our Users, and the Public"
+        ],
+        [
+          "p",
+          "We use information to help improve the safety and reliability of our Services. This includes detecting, preventing, and responding to fraud, abuse, security risks, and technical issues that could harm Kaggle, our users, or the public. For example, we collect and analyze IP addresses and cookie data to protect against automated abuse. This abuse can take many forms, such as sending spam to Kaggle users or launching a Distributed Denial of Service (DDoS) attack."
+        ],
+        [
+          "p",
+          "We also analyze your content to help us detect abuse such as spam, malware, and illegal content. When we detect spam, malware, illegal content, and other forms of abuse on our systems in violation of our policies, we may disable your account or take other appropriate action. In certain circumstances, we may also report the violation to appropriate authorities."
+        ],
+        [
+          "heading",
+          "ReCaptcha"
+        ],
+        [
+          "p",
+          "This site is protected by reCaptcha and the Google Privacy Policy and Terms of Service apply."
+        ],
+        [
+          "p",
+          "Managing and Deleting Your Information\nManaging, Reviewing, and Updating Your Information"
+        ],
+        [
+          "p",
+          "When you’re signed into your Kaggle account, you can always review and update information by visiting your account profile."
+        ],
+        [
+          "heading",
+          "Exporting, Removing & Deleting Your Information"
+        ],
+        [
+          "p",
+          "You can export a copy of content in your Kaggle account if you want to back it up or use it with a service outside of Kaggle by contacting us here. You may update, correct, or delete your profile information and preferences at any time by accessing your account settings page or editing your Kaggle account profile through the Services."
+        ],
+        [
+          "p",
+          "You can also delete your discussion posts, uploaded datasets, and notebooks by using the available tools in our Services. If desired, you can delete your entire Kaggle account by choosing that option in your account settings page."
+        ],
+        [
+          "p",
+          "Please note that while your deletions are reflected promptly in active member databases, in some cases, we retain data for limited periods when it needs to be kept for legitimate business or legal purposes. See “Data Retention” below for more information."
+        ],
+        [
+          "p",
+          "There are other ways to control the information Kaggle collects whether or not you’re signed in to a Kaggle account, including configuring your browser to indicate when Kaggle has set a cookie in your browser. You can also configure your browser to block all cookies from a specific domain or all domains. But remember that our Services rely on cookies to function properly."
+        ],
+        [
+          "sub",
+          "Data Retention\nInformation Retained Until You Remove It"
+        ],
+        [
+          "p",
+          "As we describe above, you can delete your entire Kaggle account or selectively delete your discussion posts, uploaded datasets, and notebooks by using the available tools in our Services. In some cases, rather than provide a way to delete data, we store it for a predetermined period of time. For each type of data, we set retention timeframes based on the reason for its collection."
+        ],
+        [
+          "heading",
+          "Information Retained For Extended Time Periods for Limited Purposes"
+        ],
+        [
+          "p",
+          "Sometimes business and legal requirements require us to retain certain information for specific purposes for an extended period of time. For example, when you submit an entry in a competition, we may retain this information for a longer period of time to guard against cheating, for example, or for legal purposes. Reasons we might retain some data for longer periods of time include:"
+        ],
+        [
+          "p",
+          "Security, fraud & abuse prevention\nFinancial record-keeping\nComplying with legal or regulatory requirements\nEnsuring the continuity of our services\nEnabling Safe and Complete Deletion"
+        ],
+        [
+          "p",
+          "When you delete data in your Kaggle account, we immediately start the process of removing it from the product and our systems. First, we aim to immediately remove it from view. For example, if you delete a post you made, we will immediately remove that from the public-facing Kaggle website."
+        ],
+        [
+          "p",
+          "We then begin a process designed to safely and completely delete the data from our storage systems. Safe deletion is important to protect our users and customers from accidental data loss. Complete deletion of data from our servers is equally important for users’ peace of mind. This process generally takes around 2 months from the time of deletion. This often includes up to a month-long recovery period in case the data was removed unintentionally."
+        ],
+        [
+          "p",
+          "Each of our storage systems from which data gets deleted has its own detailed process for safe and complete deletion. This might involve repeated passes through the system to confirm all data has been deleted, or brief delays to allow for recovery from mistakes. As a result, deletion could sometimes take longer when extra time is needed to safely and completely delete the data."
+        ],
+        [
+          "p",
+          "Our services also use encrypted backup storage as another layer of protection to help recover from potential disasters. Data can remain on these systems for up to 6 months."
+        ],
+        [
+          "p",
+          "As with any deletion process, things like routine maintenance, unexpected outages, bugs, or failures in our protocols may cause delays in the processes and timeframes defined in this article. We maintain systems designed to detect and remediate such issues."
+        ],
+        [
+          "sub",
+          "Sharing Your Information\nWhen You Share Your Information"
+        ],
+        [
+          "p",
+          "Many of our Services let you share information with other people, and you have control over how you share. Any information that you voluntarily choose to include in an area of the Services accessible to other Kaggle members or the public, such as a public profile page or in a forum posting, will be available to other Kaggle members who access that content or the public (as applicable). This also applies to information you choose to make available through features that connect to third party services, if applicable."
+        ],
+        [
+          "p",
+          "Also, if you communicate directly with another Kaggle member, any information that you voluntarily choose to include in such a communication with other Kaggle members will be available to such other members. Once you make your information available in any of these ways, it could be collected and used by the recipients without restriction. We urge Kaggle members to exercise common sense, prudence and good judgment about what information to make available to others through the Services."
+        ],
+        [
+          "heading",
+          "When Kaggle Shares Your Information"
+        ],
+        [
+          "p",
+          "We do not sell your information. We do, however, disclose your personal information in connection with developing and maintaining the Services and operating Competitions. We share your personal information in the following cases:"
+        ],
+        [
+          "heading",
+          "With your consent"
+        ],
+        [
+          "p",
+          "We’ll share personal information outside of Kaggle when we have your consent. For example, if you give us permission to share your information with a third party who may be a prospective employer."
+        ],
+        [
+          "heading",
+          "To operate competitions"
+        ],
+        [
+          "p",
+          "Kaggle may disclose your personal information to the hosts of competitions to enable your participation in the competitions and our operation of the competitions. The terms of that disclosure are covered in the competition rules, which is a contract between you and the competition sponsor."
+        ],
+        [
+          "heading",
+          "For external processing"
+        ],
+        [
+          "p",
+          "We provide personal information to our affiliates and other trusted businesses or persons to process it for us, based on our instructions and in compliance with our Privacy Policy and any other appropriate confidentiality and security measures. For example, we use service providers to help us with customer support. These third parties may have access to or process your personal information as a result of performing the services they were engaged to perform."
+        ],
+        [
+          "heading",
+          "For legal reasons"
+        ],
+        [
+          "p",
+          "We will share personal information outside of Kaggle if we have a good-faith belief that access, use, preservation, or disclosure of the information is reasonably necessary to:"
+        ],
+        [
+          "p",
+          "Meet any applicable law, regulation, legal process, or enforceable governmental request.\nEnforce our Terms of Use, including investigation of potential violations, and take precautions against liability.\nDetect, prevent, or otherwise address fraud, abuse, security, or technical issues.\nProtect against harm to the rights, property or safety of Kaggle or our affiliates, our users, or the public as required or permitted by law.\nProtect the security or integrity of the Services and to protect or enforce third party rights."
+        ],
+        [
+          "p",
+          "We may share non-personally identifiable information publicly and with our partners — like publishers, advertisers, developers, or rights holders. For example, we share information publicly to show trends about the general use of our Services."
+        ],
+        [
+          "p",
+          "If Kaggle is involved in a merger, acquisition, or sale of assets, we’ll continue to ensure the confidentiality of your personal information and give affected users notice before personal information is transferred or becomes subject to a different privacy policy."
+        ],
+        [
+          "heading",
+          "Our Commitment to Data Security"
+        ],
+        [
+          "p",
+          "Kaggle uses a variety of physical, managerial, and technical safeguards designed to improve the security of our systems and your personal information."
+        ],
+        [
+          "p",
+          "If Kaggle learns of a security breach, we will notify you in accordance with applicable law."
+        ],
+        [
+          "heading",
+          "Third Party Websites"
+        ],
+        [
+          "p",
+          "The Services contain links to websites and services provided by third parties. Any personal information you provide on third party sites or services is provided directly to that third party and is subject to that third party’s policies governing privacy and security. We are not responsible for the content or privacy and security practices and policies of third party sites or services to which links are displayed on the Services. We encourage you to learn about third parties’ privacy and security policies before providing them with personal information."
+        ],
+        [
+          "heading",
+          "Our Commitment to Children’s Privacy"
+        ],
+        [
+          "p",
+          "Protecting the privacy of children is especially important. For that reason, Kaggle does not knowingly collect or maintain personal information from persons under 13 years old, and no part of the Services is directed to persons under 13. IF YOU ARE UNDER 13 YEARS OF AGE, PLEASE DO NOT USE OR ACCESS THE SERVICES AT ANY TIME OR IN ANY MANNER."
+        ],
+        [
+          "p",
+          "If Kaggle learns that personal information of children under 13 years old has been collected on the Services without verifiable parental consent, then Kaggle will take the appropriate steps to delete this information. If you are a parent or guardian and discover that your child under the age of 13 has obtained a user account on the Services, then you may alert Kaggle at Kaggle Support and request that Kaggle delete that child’s personal information from its systems."
+        ],
+        [
+          "p",
+          "If you are between the ages of 13 and 16 years old, you may not use the Services until Kaggle has received verifiable parental consent for your use of the Services. If you are between the ages of 13 and 17 years old or under the age of contractual majority in your country, you also may not enter any competitions until Kaggle has received verifiable parental consent for your entry into a specific competition. Please check the eligibility rules for each competition to verify that minors are allowed to participate and ensure that the parental consent form is on file for each competition. More information on the parental consent process can be found at Kaggle Support."
+        ],
+        [
+          "heading",
+          "Compliance & Cooperation with Regulators"
+        ],
+        [
+          "p",
+          "We regularly review this Privacy Policy and make sure that we process your information in ways that comply with it."
+        ],
+        [
+          "heading",
+          "Data Transfers"
+        ],
+        [
+          "p",
+          "Your information may be processed on servers located outside of the country where you live. Data protection laws vary among countries, with some providing more protection than others. Regardless of where your information is processed, we apply the same protections described in this policy. We also comply with certain legal frameworks relating to the transfer of data, such as the Data Privacy Framework described below."
+        ],
+        [
+          "p",
+          "When we receive formal written complaints, we respond by contacting the person who made the complaint. We work with the appropriate regulatory authorities, including local data protection authorities, to resolve any complaints regarding the transfer of your data that we cannot resolve with you directly."
+        ],
+        [
+          "heading",
+          "European Requirements"
+        ],
+        [
+          "p",
+          "If European Union (EU) data protection law applies to the processing of your information, you can exercise your right to request access to, update, remove, and restrict the processing of your information. You also have the right to object to the processing of your information or export your information to another service. Please visit Kaggle Support to exercise these rights."
+        ],
+        [
+          "p",
+          "If you have any questions, you may contact our data protection office at data-protection-office@kaggle.com. If you have concerns regarding your rights under local law, you can contact your local data protection authority. Kaggle has appointed Google Cloud EMEA Ltd. to act as its local representative under Article 27 of the EU General Data Protection Regulation. Google Cloud EMEA Ltd.’s address is Gordon House, Barrow Street, Dublin 4, Ireland (Registered Number: 660412). Kaggle has appointed Google UK Limited to act as its local representative under Article 27 of the UK General Data Protection Regulation. Google UK Limited's address is Belgrave House, 76 Buckingham Palace Road, London, SW1W 9TQ, UK (Registered Number: 03977902)."
+        ],
+        [
+          "p",
+          "We process your information for the purposes described in this policy, based on the following legal grounds:"
+        ],
+        [
+          "heading",
+          "With your consent"
+        ],
+        [
+          "p",
+          "We ask for your agreement to process your information for specific purposes and you have the right to withdraw your consent at any time. You can manage these settings in your Kaggle account."
+        ],
+        [
+          "heading",
+          "When we’re pursuing legitimate interests"
+        ],
+        [
+          "p",
+          "We process your information for our legitimate interests while applying appropriate safeguards that protect your privacy. This means that we process your information for things like:"
+        ],
+        [
+          "p",
+          "Providing, maintaining, and improving our Services to meet the needs of our users\nDeveloping new products and features that are useful for our users\nUnderstanding how people use our Services to ensure and improve the performance of our Services\nCustomizing our Services to provide you with a better user experience\nMarketing to inform users about our Services\nProviding advertising to make many of our Services freely available for users\nDetecting, preventing, or otherwise addressing fraud, abuse, security, or technical issues with our Services\nProtecting against harm to the rights, property or safety of Kaggle, our users, or the public as required or permitted by law\nPerforming research that improves our Services for our users and benefits the public\nFulfilling obligations to our partners like developers and rights holders\nEnforcing legal claims, including investigation of potential violations of our Terms of Use\nWhen we’re providing a service"
+        ],
+        [
+          "p",
+          "We process your data to provide a service you’ve asked for under a contract. For example, we process your information in connection with competitions you enter."
+        ],
+        [
+          "heading",
+          "When we’re complying with legal obligations"
+        ],
+        [
+          "p",
+          "We’ll process your data when we have a legal obligation to do so, for example, if we’re responding to legal process or an enforceable governmental request."
+        ],
+        [
+          "heading",
+          "Data Privacy Framework"
+        ],
+        [
+          "p",
+          "As described in our parent company Google LLC’s Data Privacy Framework certification, we comply with the EU-U.S. Data Privacy Framework (“EU-U.S. DPF”), the UK Extension to the EU-U.S. DPF, and the Swiss-U.S. Data Privacy Framework (“Swiss-U.S. DPF”) (collectively, the \"Data Privacy Framework\" or “DPF”), as set forth by the U.S. Department of Commerce regarding the collection, use, and retention of personal information received in the U.S. from the EU, UK or Switzerland in reliance on the DPF. Kaggle has certified to the Department of Commerce that it adheres to the DPF Principles with respect to such information. If there is any conflict between the terms in this Privacy Policy and the DPF Principles, the DPF Principles shall govern. Kaggle remains responsible for any of your personal information that is shared under the Accountability for Onward Transfer Principle with third parties for external processing performed on our behalf, as described in the “Sharing Your Information” section. To learn more about the DPF certification program, and to view our parent company Google LLC’s certification, please visit the Data Privacy Framework website ."
+        ],
+        [
+          "p",
+          "If you have an inquiry regarding our privacy practices in relation to our DPF certification, we encourage you to contact us. Kaggle is subject to the investigatory and enforcement powers of the US Federal Trade Commission (FTC). You may also refer a complaint to your local data protection authority and we will work with them to resolve your concern. In certain circumstances, the Data Privacy Framework provides the right to invoke binding arbitration to resolve complaints not resolved by other means, as described in Annex I to the Data Privacy Framework."
+        ],
+        [
+          "heading",
+          "Model Contract Clauses"
+        ],
+        [
+          "p",
+          "Model contract clauses are non-modifiable written commitments between parties that can be used as a ground for data transfers from the EU (including the EEA), UK and Switzerland to third countries by providing appropriate data protection safeguards. EU Standard Contractual Clauses (SCCs) have been approved by European Commission. The European Commission (you can see the SCCs adopted by the European Commission here). Such clauses have also been approved for transfers of data to countries outside Switzerland. The UK has approved the International Data Transfer Addendum to the EU SCCs (UK Addendum), which is available here. We rely on SCCs and the UK Addendum these model contract clauses for our data transfers, where required."
+        ],
+        [
+          "heading",
+          "California Requirements"
+        ],
+        [
+          "p",
+          "If the California Consumer Privacy Act (CCPA) applies to your information, we provide these disclosures and the tools and contact information described in this Privacy Policy so you can exercise your rights to receive information about how Kaggle collects, uses, and discloses your personal information, to request access to and deletion of your information, and not to be discriminated against for exercising your privacy rights. You can exercise your rights by using these tools, which allow you to access, review, update and delete your information, and you may contact us to export and download a copy of it. You can also read more about Kaggle’s data retention periods in the “Data Retention” section, and the process we follow to delete your information."
+        ],
+        [
+          "p",
+          "Kaggle does not sell your personal information. We only share your information as described in the “Sharing Your Information” section of this Privacy Policy."
+        ],
+        [
+          "p",
+          "The CCPA requires a description of data practices using specific categories. This table uses these categories to organize the information in this Privacy Policy."
+        ],
+        [
+          "sub",
+          "Categories of personal information we collect"
+        ],
+        [
+          "sub",
+          "Business purposes for which information may be used or disclosed"
+        ],
+        [
+          "sub",
+          "Parties with whom information may be shared"
+        ],
+        [
+          "p",
+          "Identifiers such as your name, phone number, and address, as well as unique identifiers tied to the browser, application, or device you’re using."
+        ],
+        [
+          "p",
+          "Information you create or provide, such as the content you create, upload, or receive from others when using our Services (like messages you write and receive, forum posts, notebooks, datasets, and competition submissions)."
+        ],
+        [
+          "p",
+          "Commercial information such as your payment information."
+        ],
+        [
+          "p",
+          "Internet, network, and other activity information such as views and interaction with content and ads; and information about the interaction of your apps, browsers, and devices with our services (like IP address)."
+        ],
+        [
+          "p",
+          "Geolocation data, such as IP address."
+        ],
+        [
+          "p",
+          "Information stored in third party service accounts that you link to your Kaggle account and that you have configured the third party service to make available."
+        ],
+        [
+          "p",
+          "Protecting against security threats, abuse, and illegal activity. Kaggle uses and may disclose information to detect, prevent and respond to security incidents, and to protect against other malicious, deceptive, fraudulent, or illegal activity. For example, to protect our services, Kaggle may receive or disclose information about IP addresses that malicious actors have compromised."
+        ],
+        [
+          "p",
+          "Auditing and measurement. Kaggle uses information for analytics and measurement to understand how our services are used, as well as to fulfill obligations to our partners like publishers, advertisers, developers, or rights holders. We may disclose non-personally identifiable information publicly and with these partners, including for auditing purposes."
+        ],
+        [
+          "p",
+          "Maintaining our services. Kaggle uses information to ensure our services are working as intended, such as tracking outages or troubleshooting bugs and other issues that you report to us."
+        ],
+        [
+          "p",
+          "Research and development. Kaggle uses information to improve our services and to develop new products, features and technologies that benefit our users and the public."
+        ],
+        [
+          "p",
+          "Use of service providers. Kaggle shares information with service providers to perform services on our behalf, in compliance with our Privacy Policy and other appropriate confidentiality and security measures. For example, we may rely on service providers to help provide customer support."
+        ],
+        [
+          "p",
+          "Advertising. Kaggle processes information, including online identifiers and information about your interactions with advertisements, to provide advertising."
+        ],
+        [
+          "p",
+          "Legal reasons. Kaggle also uses information to satisfy applicable laws or regulations, and discloses information in response to legal process or enforceable government requests, including to law enforcement."
+        ],
+        [
+          "p",
+          "Other people with whom you choose to share your information, like public profile page or a forum posting."
+        ],
+        [
+          "p",
+          "Third parties to whom you consent to sharing your information, such as hosts of competitions to enable your participation in the competitions."
+        ],
+        [
+          "p",
+          "Service providers, trusted businesses or persons that process information on Kaggle’s behalf, based on our instructions and in compliance with our Privacy Policy and any other appropriate confidentiality and security measures."
+        ],
+        [
+          "p",
+          "Law enforcement or other third parties, for the legal reasons described in “When Kaggle Shares Your Information.”"
+        ],
+        [
+          "p",
+          "If you have additional questions or requests related to your rights under the CCPA, you (or your authorized agent) can contact Kaggle."
+        ],
+        [
+          "heading",
+          "Brazil Requirements"
+        ],
+        [
+          "p",
+          "If Brazilian data protection law applies to the processing of your information, we provide the controls described in this policy so you can exercise your right to:"
+        ],
+        [
+          "p",
+          "Obtain confirmation on whether we process your information\nRequest access to, update, review, anonymise, and remove your information\nObject to or restrict the processing of your information\nExport your information to another service"
+        ],
+        [
+          "p",
+          "For users based in Brazil, the data controller responsible for your information is Kaggle Inc., unless otherwise stated in a service-specific privacy notice. In other words, Kaggle Inc. is responsible for processing your information and for complying with applicable privacy laws."
+        ],
+        [
+          "p",
+          "We process your information for the purposes described in this policy, including:"
+        ],
+        [
+          "p",
+          "Providing, maintaining, and improving our services to meet the needs of our users\nDeveloping new products and features that are useful for our users\nUnderstanding how people use our services to ensure and improve the performance of our services\nCustomizing our services to provide you with a better user experience\nMarketing to inform users about our services\nProviding advertising, which keeps many of our services free\nDetecting, preventing, or otherwise addressing fraud, abuse, security, or technical issues with our services\nProtecting against harm to the rights, property or safety of Kaggle, our users, or the public as required or permitted by law, including disclosing information to government authorities\nPerforming research that improves our services for our users and benefits the public\nFulfilling obligations to our partners like developers and rights holders\nEnforcing legal obligations or claims, including investigation of potential violations of applicable Terms of Use\nContact information"
+        ],
+        [
+          "p",
+          "If you have questions, you can contact Kaggle. You can also contact your data protection authority if you have concerns regarding your rights under Brazilian law."
+        ],
+        [
+          "heading",
+          "Changes and Updates to this Privacy Policy"
+        ],
+        [
+          "p",
+          "We change this Privacy Policy from time to time. We will not reduce your rights under this Privacy Policy without your explicit consent. We always indicate the date the last changes were published and if changes are significant, we’ll provide a more prominent notice (including, for certain services, email notification of Privacy Policy changes)."
+        ],
+        [
+          "p",
+          "Our amended Privacy Policy will become effective on a going-forward basis as stated in the Terms, except that (i) unless you agree otherwise, we will use your personal information in the manner described in the Privacy Policy in effect when we received that information and (ii) if you do not agree with any changes to the Privacy Policy, you must terminate your Kaggle membership and cease use of the Services. Your continued use of the Services after a revised Privacy Policy has become effective indicates that you have read, understood and agreed to the current version of the Privacy Policy."
+        ],
+        [
+          "heading",
+          "Kaggle Contact Information"
+        ],
+        [
+          "p",
+          "Please contact Kaggle with any questions or comments about this Privacy Policy, your personal information, our use and disclosure practices, or your consent choices through Kaggle Support."
+        ],
+        [
+          "sub",
+          "Specific Contact Emails:"
+        ],
+        [
+          "p",
+          "General Privacy: privacy@kaggle.com\nData Protection Office: data-protection-office@kaggle.com\nSecurity: security@kaggle.com\nAbuse: abuse@kaggle.com"
+        ]
+      ],
+      "picker": [
+        "Language",
+        "English"
+      ]
+    }
+  },
+  {
+    "path": "/terms",
+    "title": "Terms",
+    "content": {
+      "blocks": [
+        [
+          "p",
+          "PLEASE NOTE THAT YOUR USE OF AND ACCESS TO OUR SERVICES (DEFINED BELOW) ARE SUBJECT TO THE FOLLOWING TERMS. IF YOU DO NOT AGREE TO ALL OF THE FOLLOWING, YOU MAY NOT USE OR ACCESS THE SERVICES IN ANY MANNER."
+        ],
+        [
+          "sub",
+          "Terms of Use"
+        ],
+        [
+          "p",
+          "Effective Date: June 22, 2025"
+        ],
+        [
+          "p",
+          "Welcome to Kaggle. Please read on to learn the rules and restrictions that govern your use of our website(s), products, services and applications (the “Services”). If you have any questions, comments, or concerns regarding these Terms or the Services, please contact us. These Terms of Use (the “Terms”) are a binding contract between you and Kaggle Inc. (“Kaggle,” “we” and “us”). Kaggle is organized under the laws of the State of Delaware, USA, and has offices located at 1600 Amphitheatre Parkway, Mountain View, California 94043 USA. You must agree to and accept all of the Terms, or you don’t have the right to use the Services. Your use of the Services in any way means that you agree to all of these Terms, and these Terms will remain in effect while you use the Services. These Terms include the provisions in this document, as well as those in the Privacy Policy and the Community Guidelines. In these Terms, the words “include” or “including” mean “including but not limited to”, and examples are for illustration purposes and are not limiting."
+        ],
+        [
+          "p",
+          "Will these Terms ever change?"
+        ],
+        [
+          "p",
+          "We are constantly trying to improve our Services, so these Terms may need to change along with the Services. We reserve the right to change the Terms at any time, but if we do, we will bring it to your attention by placing a notice on the www.kaggle.com website, by sending you an email, or by some other means. Changes will not apply retroactively and will become effective no sooner than 14 days after they are posted. However, changes addressing new functions for a Service or changes made for legal reasons will be effective immediately. If you don’t agree with the new Terms, you are free to reject them; unfortunately, that means you will no longer be able to use the Services. If you use the Services in any way after a change to the Terms is effective, that means you agree to all of the changes."
+        ],
+        [
+          "p",
+          "Except for changes by us as described here, no other amendment or modification of these Terms will be effective unless in writing and signed by both you and us."
+        ],
+        [
+          "p",
+          "What about my privacy?"
+        ],
+        [
+          "p",
+          "Kaggle takes the privacy of its users very seriously. For the current Kaggle Privacy Policy, please click here."
+        ],
+        [
+          "p",
+          "What are the basics of using Kaggle?"
+        ],
+        [
+          "p",
+          "You may be required to sign up for an account, and select a password and username (“Kaggle User ID”). You promise to provide us with accurate, complete, and updated registration information about yourself. You may not select as your Kaggle User ID a name that you don’t have the right to use, or another person’s name with the intent to impersonate that person. You may not transfer your account to anyone else without our prior written permission. You also may not have, control, or operate under more than one active Kaggle account or Kaggle User ID. If we determine that you have, control, or are operating under more than one Kaggle account or Kaggle User ID, we may take action without notice, including banning your user account, revoking access to your Kaggle User ID, and disqualifying you from any ongoing Competition(s)."
+        ],
+        [
+          "p",
+          "If you are not of legal age to form a binding contract, please see “Our Commitment to Children’s Privacy” in the Privacy Policy and contact us at Kaggle Support for more information on the parental consent process."
+        ],
+        [
+          "p",
+          "If you’re agreeing to these Terms on behalf of an organization or entity, you represent and warrant that you are authorized to agree to these Terms on that organization or entity’s behalf and bind them to these Terms (in which case, the references to “you” and “your” in these Terms, except for in this sentence, refer to that organization or entity), but you are still required to sign up each individual user from your organization with a Kaggle User ID. You are not allowed to allow multiple individuals to operate under one Kaggle User ID, even if you are an organization or entity."
+        ],
+        [
+          "p",
+          "You will only use the Services for your own internal, personal, non-commercial use, and not on behalf of or for the benefit of any third party, and only in a manner that complies with all laws that apply to you. If your use of the Services is prohibited by applicable laws, then you aren’t authorized to use the Services. We are not responsible if you use the Services in a way that breaks the law."
+        ],
+        [
+          "p",
+          "You will keep all your registration information accurate and current. You will not share your account or password with anyone, and you must protect the security of your account and your password. You’re responsible for any activity associated with your account."
+        ],
+        [
+          "p",
+          "Are there any additional restrictions on my use of the Services?"
+        ],
+        [
+          "p",
+          "Yes. Unless otherwise specified in writing by Kaggle, Kaggle does not intend uses of the Services to create obligations under the Health Insurance Portability and Accountability Act of 1996 as it may be amended from time to time, and any regulations issued under it (“HIPAA”), and makes no representations that the Services satisfy HIPAA requirements. If you are or become a Covered Entity or Business Associate, as defined in HIPAA, you will not use the Services for any purpose or in any manner involving Protected Health Information (as defined in HIPAA) unless you have received prior written consent for such use from Kaggle."
+        ],
+        [
+          "p",
+          "You represent, warrant, and agree that you will not contribute any Content or User Submission or otherwise use the Services or interact with the Services in a manner that:"
+        ],
+        [
+          "p",
+          "Violates the Acceptable Use Policy, available at www.kaggle.com/aup;\nIs harmful, threatening, harassing, defamatory, obscene, or otherwise objectionable;\n“Crawls,” “scrapes,” or “spiders” any page, data, or portion of or relating to the Services or Content (through use of manual or automated means);\nCopies or stores any significant portion of the Content;\nDecompiles, reverse engineers, or otherwise attempts to obtain the source code or underlying ideas or information of or relating to the Services.\nProcesses or stores any data that is subject to the International Traffic in Arms Regulations maintained by the U.S. Department of State.\nEngages in cryptomining or otherwise encourages, requests or allows any form of cryptomining.\nViolates these Terms."
+        ],
+        [
+          "p",
+          "You represent, warrant and agree that for any Content or User Submission uploaded to the Service, you have taken appropriate steps to minimize the risk of the Content or User Submission being used by third parties to generate material used to support or facilitate violent extremism or child sexual exploitation."
+        ],
+        [
+          "p",
+          "Without limitation to any other remedies available to Kaggle, a violation of any of the foregoing is grounds for termination of your right to use or access the Services. We reserve the right to remove any Content or User Submissions from the Services at any time, in particular for the reasons mentioned above (including if someone alleges you contributed that Content in violation of these Terms), and without prior notice."
+        ],
+        [
+          "p",
+          "What are my rights in Kaggle?"
+        ],
+        [
+          "p",
+          "The materials displayed or performed or available on or through the Services, including text, graphics, data, articles, photos, images, illustrations, and User Submissions (collectively, the “Content”), are protected by copyright and other intellectual property laws. You promise to abide by all copyright notices, trademark rules, information, and restrictions contained in any Content you access through the Services, and you won’t use, copy, reproduce, modify, translate, publish, broadcast, transmit, distribute, perform, upload, display, license, sell or otherwise exploit for any purpose any Content not owned by you, (i) without the prior consent of the owner of that Content or (ii) in a way that violates someone else’s (including Kaggle’s) rights."
+        ],
+        [
+          "p",
+          "You understand that Kaggle owns the Services. You won’t modify, publish, transmit, participate in the transfer or sale of, reproduce (except as expressly provided in this Section), create derivative works based on, or otherwise exploit any of the Services."
+        ],
+        [
+          "p",
+          "The Services may allow you to copy or download certain Content; please remember that just because this functionality exists, doesn’t mean that all the restrictions above don’t apply — they do!"
+        ],
+        [
+          "p",
+          "A notice for U.S. Federal Agency Users: The Services were developed solely at private expense and are commercial computer software and related documentation within the meaning of the applicable Federal Acquisition Regulations and their agency supplements."
+        ],
+        [
+          "p",
+          "If you’re an EEA-based consumer of digital content or services and you’ve agreed to these Terms, then EEA consumer laws provide you with a legal guarantee. Under this guarantee, we’re liable for any lack of conformity that you discover:\nwithin two years of the one-time supply of digital content or services; or\nat any time during the “continuous” supply of digital content or services.\nYour national laws may provide an even longer guarantee. Your rights under these legal guarantees aren’t limited by any other commercial guarantees that we provide. If you want to make a guarantee claim, please contact customer support support@kaggle.com."
+        ],
+        [
+          "p",
+          "Who is responsible for what I see and do on the Services?"
+        ],
+        [
+          "p",
+          "Any information or Content publicly posted or privately transmitted through the Services is the sole responsibility of the person from whom such Content originated, and you access all such information and Content at your own risk. We aren’t liable for any errors or omissions in such information, outputs, or Content, or for any damages or loss you might suffer in connection with it. We cannot control and have no duty to take any action regarding how you may interpret and use the Content or what actions you may take as a result of having been exposed to the Content, and you release us from all liability for you having acquired or not acquired Content through the Services. We can’t guarantee the identity of any users with whom you interact in using the Services and are not responsible for which users gain access to the Services."
+        ],
+        [
+          "p",
+          "You are responsible for all Content you contribute to the Services, and you represent and warrant you have all rights necessary to do so."
+        ],
+        [
+          "p",
+          "The Services may contain links, information or connections to third party websites or services that are not owned or controlled by Kaggle. When you access third party websites or engage with third party services, you accept that there are risks in doing so, and that Kaggle is not responsible for such risks. We encourage you to be aware when you leave the Services and to read the terms and privacy policy of each third party website or service that you visit or utilize."
+        ],
+        [
+          "p",
+          "Kaggle has no control over, and assumes no responsibility for, the content, accuracy, privacy policies, or practices of or opinions expressed in any third party websites or by any third party that you interact with through the Services. In addition, Kaggle will not and cannot monitor, verify, censor or edit the content of any third party site or service. By using the Services, you release and hold us harmless from any and all liability arising from your use of any third party website or service."
+        ],
+        [
+          "p",
+          "Your interactions with organizations or individuals found on or through the Services, including payment and delivery of goods or services, and any other terms, conditions, warranties or representations associated with such dealings, are solely between you and such organizations or individuals. You should make whatever investigation you feel necessary or appropriate before proceeding with any online or offline transaction with any of these third parties. You agree that Kaggle will not be responsible or liable for any loss or damage of any sort incurred as the result of any such dealings."
+        ],
+        [
+          "p",
+          "If there is a dispute between participants on this site, or between users and any third party, you agree that Kaggle is under no obligation to become involved. If you have a dispute with one or more other users, you release Kaggle, its officers, employees, agents, and successors from claims, demands, and damages of every kind or nature, known or unknown, suspected or unsuspected, disclosed or undisclosed, arising out of or in any way related to such disputes or our Services. If you are a California resident, you are expressly waiving California Civil Code Section 1542, which says: \"A general release does not extend to claims which the creditor does not know or suspect to exist in his or her favor at the time of executing the release, which, if known by him or her must have materially affected his or her settlement with the debtor.\""
+        ],
+        [
+          "p",
+          "What are the rules for competitions on Kaggle?"
+        ],
+        [
+          "p",
+          "Subject to these Terms and any contract with Kaggle, a user may post (“Host User”) a skills-based competition or challenge on the Services (“Competition”) for other users to participate in such Competition (“Participant User”). Competitions are subject to separate Competition Rules (defined below) that are established by the Host User. Competitions, except as related to Simulations, exclude games of chance. You may not use or attempt to use the Service to host any such game of chance. Competitions are open to residents of the United States and worldwide, except if you are a resident of Crimea, so-called Donetsk People's Republic (DNR) or Luhansk People's Republic (LNR), Cuba, Iran, North Korea, or any other place prohibited by law you may not enter any Competition. Certain Competitions may also have further geographic or age restrictions and be open only to residents of certain countries."
+        ],
+        [
+          "p",
+          "If you would like to host a Competition on Kaggle, go to https://www.kaggle.com/c/about/host. Competitions are run according to rules that describe participation guidelines, the data set(s) to be used by the Participant Users, the criteria used by the Host User to select a winner of the Competition (the “Metric”), the prize awarded to such winner, and when such prize will be awarded. Such rules and selection criteria must comply with all applicable laws and these Terms (collectively, “Competition Rules”). Such Competition Rules will also include how and when a Participant User must submit Competition Entries (defined below) and the rights the Host User will be granted in such Competition Entry upon selecting such Competition Entry as the winner (“Winning Entry”). The Host User will be granted rights in the Competition Entry only if the winner accepts payment of the prize. Certain rights granted in the Competition Entries and Winning Entries are described in Section 9 (Do I have to grant any licenses to Kaggle or to other users?) below. The Competition Rules may impose additional restrictions or requirements for Competitions."
+        ],
+        [
+          "p",
+          "The Host User must conspicuously display the Metric within the Competition Rules. The Host User must select an objective Metric and must apply that Metric impartially to each Team’s (defined below) selected entries. In selecting a winner, the Host User must apply the Metric and select the Participant Users with the best rankings based on the Metric."
+        ],
+        [
+          "p",
+          "The Host User and each Participant User will comply with all Competition Rules. The Host User (including any user from Host User’s organization) may not compete in its hosted Competition nor cancel a Competition without first contacting us and receiving our consent to such cancellation. Any participation by a Host User (or any user from Host User’s organization) in its hosted Competitions is done so on an ineligible basis (e.g. they cannot receive a prize) and will not otherwise affect the selection of the Winning Entry."
+        ],
+        [
+          "p",
+          "Subject to the Competition Rules, Participant Users may collaborate as a team as long as each such Participant User confirms its team membership through the Service and does not participate on more than one team for a specific Competition (“Team”). To be clear, you may not participate on more than one team per Competition. Subject to the Competition Rules, Teams may, however, merge with other Teams, but the merged Team will be responsible for all past entries by the component Teams. If your Team wins a Competition, the prize for winning will be distributed equally amongst the members of the winning Team, unless we receive identical requests for unequal prize splits from every member of the Team."
+        ],
+        [
+          "p",
+          "You may be a Host User or a Participant User for a specific Competition (but not both!). A Competition creates a direct relationship between a Host User and a Participant User, and Kaggle will have no liability for any actions or Content of a Host User or a Participant User. Kaggle may provide a Host User with a template for the Competition Rules, but such template is provided without any warranty whatsoever and the Host User is solely responsible for its Competition Rules. It is the sole responsibility of the Host User to ensure that the Competition Rules comply with applicable law."
+        ],
+        [
+          "p",
+          "You acknowledge and agree that Kaggle may, without any liability but without any obligation to do so, remove or disqualify a Participant User, a Host User or a Competition if Kaggle believes that such Participant User, Competition or Host User are in violation these Terms or otherwise pose a risk to Kaggle, the Service or another user of the Service."
+        ],
+        [
+          "p",
+          "Regardless of anything to the contrary, Participant Users acknowledge and agree that Kaggle and Host Users have no obligation to hold a Competition Entry in confidence or otherwise restrict their activities based on receipt of such Competition Entry. Kaggle has no obligation to become involved in disputes between users (for example, between a Participant User and a Host User) or between users and any third party relating to the use of the Services. Except for Kaggle hosted Competitions, Kaggle does not oversee Competitions (including the selection of Winning Entries) and does not endorse any Content users submit to the Services. When you host or participate in a Competition, you release Kaggle from claims, damages, and demands of every kind — known or unknown, suspected or unsuspected, disclosed or undisclosed — arising out of or in any way related to such disputes and the Services. All Content you access or submit via the Services is at your own risk. You are solely responsible for any resulting damage or loss to any party."
+        ],
+        [
+          "p",
+          "What are Environments?"
+        ],
+        [
+          "p",
+          "Users may upload agents to the Services. An “Environment” will accept the agent’s actions and generate a new state. An episode is an Environment running one or more agents until done. The agent’s activity in an episode may be available for viewing and download."
+        ],
+        [
+          "p",
+          "Each Environment may be subject to additional rules, for example, describing how many agents are needed to participate in an episode, how an agent’s performance is better or worse, and the final outcome needed for an episode to be done. Each episode may be part of a larger grouping of multiple episodes, for example as part of a Competition, but an Environment by itself is not a Competition. Kaggle will use a predetermined ranking and matching algorithm to determine the order and frequency at which a user’s agent participates in an episode, as well as the number of ranking points associated with the result of that episode. The rules for the Environment and Competition will be made accessible to the user."
+        ],
+        [
+          "p",
+          "Do I have to grant any licenses to Kaggle or to other users?"
+        ],
+        [
+          "p",
+          "Anything you post, upload, share, store, or otherwise provide through the Services is your “User Submission.” Some User Submissions are viewable or downloadable by other users. To display your User Submissions on the Services, and to allow other users to enjoy them (where applicable), you grant us certain rights in those User Submissions. Please note that all of the following licenses are subject to our Privacy Policy to the extent they relate to User Submissions that are also your personal information."
+        ],
+        [
+          "p",
+          "For all User Submissions, you grant Kaggle a license to reproduce, translate, modify, use, distribute, publicly display, publicly perform and otherwise act with respect to such User Submissions, in each case to enable us to operate the Services, as described in more detail below. You acknowledge and agree that Kaggle, in performing the required technical steps to provide the Services to our users (including you), may need to make changes to your User Submissions to conform and adapt those User Submissions to the technical requirements of communication networks, devices, services, or media, and the licenses you grant under these Terms include the rights to do so. You also agree that all of the licenses you grant under these Terms are royalty-free, perpetual, irrevocable, and worldwide. These are licenses only — your ownership in User Submissions is not affected."
+        ],
+        [
+          "p",
+          "If you store a User Submission in your own personal Kaggle account, in a manner that is not viewable by any other user except you (a “Personal User Submission”), you grant Kaggle the license stated in the second paragraph of this Section 9, as well as a license to display, perform, and distribute your Personal User Submission for the sole purpose of making that Personal User Submission accessible to you and providing the Services necessary to do so. If you share a User Submission in a manner that only allows certain specified users to view it (for example, a private message to one or more other users) (a “Limited Audience User Submission”), then you grant Kaggle the license stated in the second paragraph of this Section 9, as well as a license to display, perform, and distribute your Limited Audience User Submission for the sole purpose of making that Limited Audience User Submission accessible to such other specified users, and providing the Services necessary to do so. Also, you grant such other specified users a license to access that Limited Audience User Submission, and to use and exercise all rights in it, as permitted by the functionality of the Services."
+        ],
+        [
+          "p",
+          "If you share a User Submission publicly on the Services or in a manner that allows more than just you or certain specified users to view it (such as a Dataset), or if you provide us (in a direct email or otherwise) with any feedback, suggestions, improvements, enhancements, or feature requests relating to the Services (each a “Public User Submission”), then you grant Kaggle the license stated in the second paragraph of this Section 9, as well as a license to display, perform, and distribute your Public User Submission for the purpose of making that Public User Submission accessible to all Kaggle users and providing the Services necessary to do so, as well as all other rights necessary to use and exercise all rights in that Public User Submission in connection with the Services for any purpose. Also, you grant all other users of the Services a license to access that Public User Submission, and to use and exercise all rights in it, as permitted by the functionality of the Services."
+        ],
+        [
+          "p",
+          "If you are a Participant User and submit an entry to a Competition (“Competition Entry”), then you grant Kaggle the license stated in the second paragraph of this Section 9, as well as a license to display, perform, and distribute your Competition Entry for the purpose of making that Competition Entry accessible to the Host User, making that Competition Entry available to other Kaggle users as a Dataset, and providing the Services necessary to do so. Also, you grant such Host User a limited license to access and use the Competition Entry solely for the purposes of evaluating the Competition Entry under the Competition Rules and as otherwise stated in the Competition Rules. If you win a Competition, your Competition Entry for such Competition will be subject to further licensing as stated in the Competition Rules, but other than the limited licenses stated in these Terms, the intellectual property rights in your Competition Entries will not be transferred or licensed to the Competition Sponsor or Host User unless you accept the payment of the applicable prize stated in the applicable Competition Rules."
+        ],
+        [
+          "p",
+          "If you and Kaggle agree (separate from these Terms) that Kaggle will assist you in setting up and managing your Competition, then in addition to the licenses stated above you also grant Kaggle a royalty-free, perpetual, irrevocable, and worldwide license to set up and manage your Competition, including your User Submissions for the Competition. Kaggle will have no liability regarding the applicable Competition, Content or User Submissions and these Terms will apply, except if you and Kaggle have executed a separate written agreement governing competitions or services (\"Existing Agreement\"), in which case the Existing Agreement will govern the Competition."
+        ],
+        [
+          "p",
+          "What if I see something on the Services that infringes my copyright?"
+        ],
+        [
+          "p",
+          "If you think someone is infringing your intellectual property rights, you can send us notice of the infringement and we’ll take appropriate action. For example, we may suspend service for repeat copyright infringers as described in our Copyright Help Center."
+        ],
+        [
+          "p",
+          "Will Kaggle ever change the Services?"
+        ],
+        [
+          "p",
+          "We’re always trying to improve the Services, so they may change over time."
+        ],
+        [
+          "p",
+          "As part of the continual evolution of our Services, we make modifications such as adding or removing features and functionalities, increasing or decreasing usage limits, and offering new digital content or services or discontinuing old ones. We may also change our Service for these other reasons:"
+        ],
+        [
+          "p",
+          "to adapt to new technologies\nto reflect increases or decreases in the number of people who use a particular service\nto respond to key changes in the licenses and partnerships we have with others\nto prevent abuse or harm\nto address legal, regulatory, or security issues"
+        ],
+        [
+          "p",
+          "In particular, we sometimes make legally-required updates, which are modifications that keep digital content or services in conformity with the law. We make these updates to our Services, and goods for safety or security reasons, and to make sure they meet the quality standards that you expect, such as those described in our guarantee. We may automatically install updates that address significant safety or security risks. For other updates, you can choose whether you want them installed."
+        ],
+        [
+          "p",
+          "If a modification negatively affects your ability to access or use our Services, or if we stop offering a service all together, we’ll provide you with reasonable advance notice by email, including a description of the changes, when they’ll take place, and your right to end your contract with us if our modifications create more than a minor negative impact. We maintain a rigorous product research program, so before we change or stop offering a service, we carefully consider your interests as a user, your reasonable expectations, and the potential impact on you and others. We only change or stop offering services for valid reasons. We’ll also give you an opportunity to export your Content from your Account at Kaggle Support, except in urgent situations such as preventing abuse or harm, responding to legal requirements, or addressing security and operability issues."
+        ],
+        [
+          "p",
+          "Does Kaggle cost anything?"
+        ],
+        [
+          "p",
+          "The Kaggle Services may be available at no cost or we may charge a monetary fee for using the Services. If you are using a no-cost version of the Services, we will notify you before any Services you are then using begin carrying a monetary fee, and if you wish to continue using such Services, you must pay all applicable monetary fees for such Services."
+        ],
+        [
+          "p",
+          "Certain of our Services may be subject to monetary payments now or in the future (the “Paid Services”). Please see our Paid Services page for a description of the current Paid Services. Please note that any payment terms presented to you in the process of using or signing up for a Paid Service are deemed part of these Terms."
+        ],
+        [
+          "p",
+          "Any no-cost trial or other promotion that provides access to a Paid Service must be used within the specified time of the trial. You must stop using a Paid Service before the end of the trial period to avoid being charged for that Paid Service. If you cancel before the end of the trial period and are inadvertently charged for a Paid Service, please contact us through Kaggle Support."
+        ],
+        [
+          "p",
+          "What if I want to stop using Kaggle?"
+        ],
+        [
+          "p",
+          "If you do not have any active Competitions that you are hosting, then you’re free to stop using the Service at any time; please refer to our Privacy Policy, as well as the licenses above, to understand how we treat information you provide to us after you have stopped using our Services. If you are hosting active Competitions then you should complete the Competitions, in full, before you stop using the Services."
+        ],
+        [
+          "p",
+          "Kaggle is also free to terminate (or suspend access to) your use of the Services or your account, in particular if your use is in breach of these Terms or any applicable laws. Kaggle has the sole right to decide whether you are in violation of any of the restrictions in these Terms."
+        ],
+        [
+          "p",
+          "Account termination may result in destruction of any Content associated with your account, so keep that in mind before you decide to terminate your account."
+        ],
+        [
+          "p",
+          "Provisions that, by their nature, should survive termination of these Terms will survive termination. By way of example, all of the following will survive termination: any obligation you have to pay us or indemnify us, any limitations on our liability, any terms regarding ownership or intellectual property rights, and terms regarding disputes between us."
+        ],
+        [
+          "sub",
+          "Withdrawal"
+        ],
+        [
+          "p",
+          "Right of Withdrawal. If you’re an EEA-based consumer, then starting on May 28, 2022, you have the right to withdraw from this contract within 14 days without giving any reason."
+        ],
+        [
+          "p",
+          "The withdrawal period will expire after 14 days from the day of the conclusion of the contract."
+        ],
+        [
+          "p",
+          "To exercise the right of withdrawal, you must inform us (Google LLC, Kaggle, 1600 Amphitheatre Parkway, Mountain View, California 94043 USA, withdraw@kaggle.com) of your decision to withdraw from this contract by an unequivocal statement (e.g. a letter sent by post or e-mail). You may use the attached model withdrawal form, but it is not obligatory. You can also electronically fill in and submit the model withdrawal form or any other unequivocal statement on our website. If you use this option, we will communicate to you an acknowledgement of receipt of such a withdrawal on a durable medium (e.g. by e-mail) without delay."
+        ],
+        [
+          "p",
+          "To meet the withdrawal deadline, it is sufficient for you to send your communication concerning your exercise of the right of withdrawal before the withdrawal period has expired."
+        ],
+        [
+          "p",
+          "Effects of withdrawal. If you withdraw from this contract, we shall reimburse to you all payments received from you, including the costs of delivery (with the exception of the supplementary costs resulting from your choice of a type of delivery other than the least expensive type of standard delivery offered by us), without undue delay and in any event not later than 14 days from the day on which we are informed about your decision to withdraw from this contract. We will carry out such reimbursement using the same means of payment as you used for the initial transaction, unless you have expressly agreed otherwise; in any event, you will not incur any fees as a result of such reimbursement."
+        ],
+        [
+          "p",
+          "Model withdrawal form. (complete and return this form only if you wish to withdraw from the contract)"
+        ],
+        [
+          "p",
+          "— To Google LLC, Kaggle, 1600 Amphitheatre Parkway, Mountain View, California 94043 USA, withdraw@kaggle.com:\n— I hereby give notice that I withdraw from my contract of sale for the provision of the following service, _____________\n— Ordered on, _____________\n— Name of consumer, _____________\n— Address of consumer, _____________\n— Signature of consumer (only if this form is notified on paper), _____________\n— Date _____________"
+        ],
+        [
+          "p",
+          "What else do I need to know?"
+        ],
+        [
+          "p",
+          "Warranty Disclaimer. Neither Kaggle nor its licensors or suppliers makes any representations or warranties concerning any Content contained in or accessed through the Services (including Competitions), and we will not be responsible or liable for the accuracy, copyright compliance, legality, or decency of material contained in or accessed through the Services. We (and our licensors and suppliers) make no representations or warranties regarding suggestions or recommendations of services or products offered or purchased through the Services. Products and services purchased or offered (whether or not following such recommendations and suggestions) through the Services are provided “AS IS” and without any warranty of any kind from Kaggle or others (unless, with respect to such others only, provided expressly and unambiguously in writing by a designated third party for a specific product). THE SERVICES AND CONTENT ARE PROVIDED BY KAGGLE (AND ITS LICENSORS AND SUPPLIERS) ON AN “AS-IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT USE OF THE SERVICES WILL BE UNINTERRUPTED OR ERROR-FREE. SOME STATES DO NOT ALLOW LIMITATIONS ON HOW LONG AN IMPLIED WARRANTY LASTS, SO THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU."
+        ],
+        [
+          "p",
+          "Limitation of Liability. TO THE FULLEST EXTENT ALLOWED BY APPLICABLE LAW, UNDER NO CIRCUMSTANCES AND UNDER NO LEGAL THEORY (INCLUDING TORT, CONTRACT, NEGLIGENCE, STRICT LIABILITY, OR OTHERWISE) WILL KAGGLE (OR ITS LICENSORS OR SUPPLIERS) BE LIABLE TO YOU OR TO ANY OTHER PERSON FOR (A) ANY INDIRECT, SPECIAL OR INCIDENTAL DAMAGES OF ANY KIND, INCLUDING DAMAGES FOR LOST PROFITS, LOSS OF GOODWILL, WORK STOPPAGE, ACCURACY OF RESULTS, OR COMPUTER FAILURE OR MALFUNCTION, OR (B) ANY AMOUNT, IN THE AGGREGATE, IN EXCESS OF THE GREATER OF (I) $100 OR (II) THE AMOUNTS PAID BY YOU TO KAGGLE IN CONNECTION WITH THE SERVICES IN THE TWELVE (12) MONTH PERIOD PRECEDING THIS APPLICABLE CLAIM, OR (C) ANY MATTER BEYOND OUR REASONABLE CONTROL. SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF CERTAIN DAMAGES, SO THE ABOVE LIMITATION AND EXCLUSIONS MAY NOT APPLY TO YOU."
+        ],
+        [
+          "p",
+          "Indemnity. To the fullest extent allowed by applicable law, you will defend, indemnify and hold Kaggle, its affiliates, officers, agents, employees, and partners harmless from and against any and all claims, liabilities, damages (actual and consequential), losses and expenses (including attorneys’ fees) arising from or in any way related to any third party claims (including from other users) relating to (a) your submissions to the Services including any Content, User Submissions or Competitions, (b) your use of the Services (including any actions taken by a third party using your account), and (c) your violation of these Terms."
+        ],
+        [
+          "p",
+          "Assignment. You may not assign, delegate or transfer these Terms or your rights or obligations hereunder, or your Services account, in any way (by operation of law or otherwise) without Kaggle’s prior written consent. We may transfer, assign, or delegate these Terms and our rights and obligations without consent."
+        ],
+        [
+          "p",
+          "Compliance. In accordance with Article 13 under the Digital Services Act, Kaggle has appointed Google Ireland Limited, a company incorporated and operating under the laws of Ireland, registered number 368047 and located at Gordon House, Barrow Street, Dublin, Ireland as its legal representative for the services offered to users in the EEA which come in scope of the Digital Services Act. For questions, please contact: dsalegalrepresentative@google.com"
+        ],
+        [
+          "sub",
+          "About These Terms"
+        ],
+        [
+          "p",
+          "These Terms control the relationship between Kaggle and you. They do not create any third party beneficiary rights."
+        ],
+        [
+          "p",
+          "If you do not comply with these Terms, and we don’t take action right away, this doesn’t mean that we are giving up any rights that we may have (such as taking action in the future)."
+        ],
+        [
+          "p",
+          "If it turns out that a particular term is not enforceable, this will not affect any other part of the Terms."
+        ],
+        [
+          "p",
+          "The laws of California, USA, excluding California’s conflict of laws rules, will apply to any disputes arising out of or relating to these Terms or the Services. All claims arising out of or relating to these Terms or the Services will be litigated exclusively in the federal or state courts of Santa Clara County, California, USA, and you and Kaggle consent to personal jurisdiction in those courts."
+        ]
+      ],
+      "picker": [
+        "Version",
+        "June 22, 2025 (active)"
+      ]
+    }
+  },
+  {
+    "path": "/contact",
+    "title": "Contact",
+    "content": {
+      "blocks": [
+        [
+          "p",
+          "Thanks for your interest in Kaggle. A lot of the common inquiries we receive are listed below. Please click on the one that applies to you to learn more."
+        ],
+        [
+          "heading",
+          "Account/Login"
+        ],
+        [
+          "question",
+          "I cannot activate my account"
+        ],
+        [
+          "question",
+          "I'd like to change my..."
+        ],
+        [
+          "question",
+          "I want to appeal an enforcement action taken against my account or content"
+        ],
+        [
+          "question",
+          "I want to appeal Kaggle's decision not to take action on content that I reported"
+        ],
+        [
+          "question",
+          "I am blocked from accessing my account?"
+        ],
+        [
+          "question",
+          "I'd like to delete my account"
+        ],
+        [
+          "question",
+          "I'd like to withdraw my account"
+        ],
+        [
+          "question",
+          "I am having problems changing my login method"
+        ],
+        [
+          "question",
+          "I have a question about identity verification"
+        ],
+        [
+          "question",
+          "Benchmarks"
+        ],
+        [
+          "question",
+          "I'd like to delete my benchmark"
+        ],
+        [
+          "question",
+          "I'd like to delete my task"
+        ],
+        [
+          "question",
+          "Competitions"
+        ],
+        [
+          "question",
+          "Where do I start?"
+        ],
+        [
+          "question",
+          "I have a question about a current competition"
+        ],
+        [
+          "question",
+          "I have a question about an old competition"
+        ],
+        [
+          "question",
+          "I have a question about a Community competition"
+        ],
+        [
+          "question",
+          "I'm interested in hosting a competition"
+        ],
+        [
+          "question",
+          "I'd like to report cheating in a Competition"
+        ],
+        [
+          "question",
+          "Datasets"
+        ],
+        [
+          "question",
+          "Using data for a project/questions about data license"
+        ],
+        [
+          "question",
+          "I’d like to delete my dataset"
+        ],
+        [
+          "question",
+          "Notebooks"
+        ],
+        [
+          "question",
+          "I’m having notebook connection issues"
+        ],
+        [
+          "question",
+          "I'd like to request a package/library"
+        ],
+        [
+          "question",
+          "I need to delete my notebook"
+        ],
+        [
+          "question",
+          "Privacy and Security"
+        ],
+        [
+          "question",
+          "I want you to delete my personal data"
+        ],
+        [
+          "question",
+          "I want to delete content I've created on Kaggle"
+        ],
+        [
+          "question",
+          "I want you to delete content that someone else created"
+        ],
+        [
+          "question",
+          "I want a copy of all my data"
+        ],
+        [
+          "question",
+          "I want to exercise my rights under the EU General Data Protection Regulation"
+        ],
+        [
+          "question",
+          "I am under the age of 18 (or the age of contractual majority in my country) and want to use Kaggle or enter into Kaggle competitions"
+        ],
+        [
+          "question",
+          "I'm a parent or guardian of a child under 13 and found out that my child has been using Kaggle"
+        ],
+        [
+          "question",
+          "I have questions about the Privacy Policy or want to contact your Data Protection Office"
+        ],
+        [
+          "question",
+          "I'd like more Information about Monthly Active Recipients under the Digital Services Act (EU)"
+        ],
+        [
+          "question",
+          "I received an inappropriate message from another user"
+        ],
+        [
+          "question",
+          "Standardized Agent Exams (SAE)"
+        ],
+        [
+          "question",
+          "I'd like to delete my agent"
+        ],
+        [
+          "question",
+          "Organizations"
+        ],
+        [
+          "question",
+          "I want to create a new organization"
+        ],
+        [
+          "question",
+          "I want to delete an organization profile"
+        ],
+        [
+          "question",
+          "Other"
+        ],
+        [
+          "question",
+          "I have a media/press/appearance inquiry"
+        ],
+        [
+          "question",
+          "Kaggle Logos and Brand Guidelines"
+        ],
+        [
+          "question",
+          "Feature Request/Enhancement"
+        ],
+        [
+          "question",
+          "I found an issue with the website"
+        ],
+        [
+          "question",
+          "Where can I find Kaggle's community guidelines?"
+        ],
+        [
+          "question",
+          "Australian Online Safety Act"
+        ]
+      ]
+    }
+  },
+  {
+    "path": "/edu",
+    "title": "Create course content using Kaggle and Colab",
+    "content": {
+      "blocks": [
+        [
+          "p",
+          "Integrate Kaggle's datasets and competitions with Colab's interactive coding environment for data-rich educational experiences."
+        ],
+        [
+          "p",
+          "See example course content\nschool\nWhy create course content on Kaggle?"
+        ],
+        [
+          "p",
+          "Anyone can now create course content leveraging Kaggle resources and Colab's editor."
+        ],
+        [
+          "p",
+          "Easily manage your classroom group on Kaggle and invite students to the platform. Sharing content with your class is seamless."
+        ],
+        [
+          "p",
+          "Select and build your course content using Kaggle's extensive library of public datasets, models, and notebooks, or upload your own materials."
+        ],
+        [
+          "sub",
+          "Kaggle Course Content Features"
+        ],
+        [
+          "sub",
+          "edit_fix_auto"
+        ],
+        [
+          "sub",
+          "Self-Service Setup"
+        ],
+        [
+          "sub",
+          "table_view"
+        ],
+        [
+          "sub",
+          "Dataset Hosting"
+        ],
+        [
+          "sub",
+          "tenancy"
+        ],
+        [
+          "sub",
+          "Model Hosting"
+        ],
+        [
+          "sub",
+          "group"
+        ],
+        [
+          "sub",
+          "Group Management"
+        ],
+        [
+          "sub",
+          "sentiment_satisfied"
+        ],
+        [
+          "sub",
+          "No Cost"
+        ],
+        [
+          "sub",
+          "hangout"
+        ],
+        [
+          "sub",
+          "Discussion Forums"
+        ],
+        [
+          "sub",
+          "colab"
+        ],
+        [
+          "sub",
+          "Colab Notebooks"
+        ],
+        [
+          "sub",
+          "refresh"
+        ],
+        [
+          "sub",
+          "Reproducable Results"
+        ],
+        [
+          "sub",
+          "tv_options_edit_channels"
+        ],
+        [
+          "sub",
+          "Flexible Content Options"
+        ],
+        [
+          "sub",
+          "public"
+        ],
+        [
+          "sub",
+          "Kaggle's Public Resources"
+        ],
+        [
+          "sub",
+          "menu_book\nExample Course Content"
+        ],
+        [
+          "sub",
+          "Stanford CS372 Spring Term Project"
+        ],
+        [
+          "sub",
+          "Community Competition"
+        ],
+        [
+          "sub",
+          "Abnormal Detection for Chest X-Ray Images"
+        ],
+        [
+          "sub",
+          "Harvard CS287 S19 HW1"
+        ],
+        [
+          "sub",
+          "Community Competition"
+        ],
+        [
+          "sub",
+          "Harvard CS287 Spring 2019 HW1: Text Classification"
+        ],
+        [
+          "sub",
+          "UC Berkeley CS189 HW6 (CIFAR)"
+        ],
+        [
+          "sub",
+          "Community Competition"
+        ],
+        [
+          "p",
+          "CS189 HW6 competition for CIFAR-10 image classification with Convolutional Neural Networks. Spring 2024"
+        ],
+        [
+          "sub",
+          "Stanford Stats 202: Fall 2021"
+        ],
+        [
+          "sub",
+          "Community Competition"
+        ],
+        [
+          "sub",
+          "Predicting walking patterns from smartphone data"
+        ],
+        [
+          "sub",
+          "astrophotography_mode\nSimple Course Creation & Sharing"
+        ],
+        [
+          "p",
+          "Learn how to use our self-service platform and explore the options available to you"
+        ],
+        [
+          "sub",
+          "Classroom groups\nnetwork_node"
+        ],
+        [
+          "p",
+          "Control access to your course content and simplify sharing with students on Kaggle."
+        ],
+        [
+          "sub",
+          "Create group\nNotebook assignments\nassignment"
+        ],
+        [
+          "p",
+          "Create flexible, notebook-based assignments for an engaging learning experience."
+        ],
+        [
+          "sub",
+          "Create notebook\nClassroom competitions\ntrophy"
+        ],
+        [
+          "p",
+          "Engage students with assignments leveraging Kaggle's powerful competitions platform."
+        ],
+        [
+          "p",
+          "Create competition\nFAQs\nWhy should educators use Kaggle and Colab?\nkeyboard_arrow_down\nHow can I use Kaggle Notebooks for teaching\nkeyboard_arrow_down\nHow can I use Kaggle Datasets in my curriculum?\nkeyboard_arrow_down\nHow do I create a class competition on Kaggle?\nkeyboard_arrow_down\nHow can I use Colab for interactive lectures?\nkeyboard_arrow_down\nHow do I share Colab notebooks with my students?\nkeyboard_arrow_down\nWhat are some resources for getting started?\nkeyboard_arrow_down"
+        ]
+      ]
+    }
+  },
+  {
+    "path": "/research-grants",
+    "title": "Kaggle Research Grant Program",
+    "content": {
+      "blocks": [
+        [
+          "p",
+          "Kaggle partners with academic institutions, research organizations, and nonprofits to advance state-of-the-art AI research. Our Research Grant program gives research teams essential resources to push the boundaries of what works and what doesn't work in AI. Two programs are available.\nBenchmarks Resource Grant Program\nDesigned for researchers building novel benchmarks who need compute power and infrastructure.\nRequirements\nMust implement using the Kaggle Benchmarks SDK on kaggle.com/benchmarks\nCommit to open-source publication\nBenchmarks Application Form\nWhat you receive\ncloud\nComplimentary compute quota\nbuild\nInfrastructure support\ngroup\nDirect access to Kaggle's product/engineering teams\nCompetitions Research Grant Program\nDesigned for research teams looking to host an AI competition or hackathon on Kaggle who need prize funding support. Apply to a competition grant in one of these formats:\nHackathon\nIf you have:\nA clearly scoped prediction problem\nDomain-specific criteria for what a successful evaluation looks like\nSpecifically for benchmark hackathons:\nClearly scoped definition of the intelligence capability you want to measure\nRaw or partially-curated dataset as the benchmark foundation (Optional)\nParticipants implement benchmarks using the kaggle-benchmarks SDK and document methodology via Kaggle Writeups.\nPrevious examples:\nMeasuring progress toward AGI - Cognitive abilities\nPrediction Competition\nIf you have:\nA clearly scoped prediction problem\nA non-public dataset you are willing to publish\nGround truth labels for evaluating submitted models\nParticipants build models using Kaggle Notebooks (9 hours CPU runtime), scored on accuracy and ranked on a public leaderboard.\nPrevious examples:\nRecod.ai/LUC - Scientific Image Forgery Detection\nStanford RNA 3D Folding\nBirdCLEF+ 2025\nCompetitions Application Form\nEligibility and Selection Criteria\nscience\nBenchmarks"
+        ],
+        [
+          "sub",
+          "For researchers working on novel benchmarks"
+        ],
+        [
+          "sub",
+          "hub\nCompetitions"
+        ],
+        [
+          "sub",
+          "For institutions hosting AI competitions"
+        ],
+        [
+          "p",
+          "What are the eligibility criteria?\nBelong to a research institution, university, lab or non-profit organization.\ncheck\ncheck\nHave a data licensing agreement that allows for open/any use/academic use.\ncheck\ncheck\nHave a clear problem statement.\ncheck\ncheck\nWilling to implement your benchmark with the Kaggle Benchmarks SDK.\ncheck\nHave a competition topic and dataset. (NA for hackathons)\ncheck\nHave the full dataset ready for review.\ncheck\nHave the evaluation metric available.\ncheck\nAllow the winners of your competition to publish their solutions under an open-source license.\ncheck\nWhat are the selection criteria?\nBenefit to the Kaggle community.\ncheck\ncheck\nImpact on the broader machine learning industry.\ncheck\ncheck\nDissemination of machine learning knowledge.\ncheck\ncheck\nNovelty of the topic.\ncheck\ncheck\nComplexity of the competition or benchmark.\ncheck\ncheck\nLicensing of the data and winning model.\ncheck\ncheck\nHow to apply?\nApply here\nApply here\nApplication Timeline\nApplication Round\tApplication Open\tApplication Due Date\tNotification Date\nQ1 2026\tJanuary 28\tMarch 4\tMarch 25\nQ2 2026\tApril 1\tMay 20\tJune 10\nQ3 2026\tJune 15\tAugust 12\tSeptember 2\nQ4 2026\tSeptember 7\tOctober 28\tDecember 2\nBefore applying, confirm you meet all eligibility criteria for the Benchmark Resource Grant Program or the Competition Grant Program.\nApplications submitted after the deadline will be considered in the next round. We'll contact you with selection results and next steps after reviewing your application.\nQuestions?\nWe look forward to hearing from you!\nContact Us"
+        ]
+      ],
+      "image": "e7eb8d934acd705da02fe87613d43a03c0f69e7f4f7daf94edd811610c5f9f4e.svg"
+    }
+  }
+]

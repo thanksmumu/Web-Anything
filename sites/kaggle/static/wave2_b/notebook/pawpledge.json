@@ -1,0 +1,116 @@
+{
+  "cells": [
+    {
+      "kind": "markdown",
+      "text": "## Pawpledge · Adoption triage and fee support\n\nWhich pets are likely to wait more than a month for a home? We use the adoption history to flag longer stays and the Pawpularity photos to study how listings are presented. These are separate cohorts: an engaging photo is not an adoption outcome."
+    },
+    {
+      "kind": "markdown",
+      "text": "## Read the two PetFinder.my cohorts\n\nThe Adoption Prediction training set contains 14,993 labeled profiles. Pawpularity contains 9,912 photos with composition flags. Locate the training files by their parent folders so the notebook works with either a competition mount or an extracted copy."
+    },
+    {
+      "kind": "code",
+      "text": "from pathlib import Path\nimport json\nimport re\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.impute import SimpleImputer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import brier_score_loss, roc_auc_score, average_precision_score\nfrom sklearn.model_selection import GroupShuffleSplit\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.calibration import calibration_curve\n\nroot = Path('/kaggle/input')\nwork = Path('/kaggle/working') if Path('/kaggle/working').is_dir() else Path.cwd()\n\ndef locate(folder):\n    tables = [file for file in root.rglob('train.csv') if folder in file.parts]\n    if not tables:\n        raise FileNotFoundError(f'Attach {folder} before running this study')\n    return sorted(tables, key=lambda file: len(file.parts))[0]\n\nadoption_csv = locate('petfinder-adoption-prediction')\nphoto_csv = locate('petfinder-pawpularity-score')\npets = pd.read_csv(adoption_csv, dtype={'PetID': str, 'RescuerID': str})\nphotos = pd.read_csv(photo_csv, dtype={'Id': str})\nprint(f'{len(pets):,} labeled profiles')\nprint(f'{len(photos):,} photo records')\n",
+      "output": "14,993 labeled profiles\n9,912 photo records"
+    },
+    {
+      "kind": "markdown",
+      "text": "## Define the decision at day 30\n\nAdoptionSpeed classes 0–2 describe adoptions through day 30. Classes 3 and 4 indicate a longer wait. Keep only attributes known when the listing is created and reserve the rescuer identifier for splitting, never as a model input."
+    },
+    {
+      "kind": "code",
+      "text": "assert pets.PetID.is_unique and photos.Id.is_unique\nassert pets.AdoptionSpeed.isin(range(5)).all()\nassert photos.Pawpularity.between(0, 100).all()\npets['long_wait'] = pets.AdoptionSpeed.ge(3).astype(int)\npets['Description'] = pets.Description.fillna('').astype(str)\npets['word_count'] = pets.Description.str.split().str.len()\npets['has_fee'] = pets.Fee.gt(0).astype(int)\npets['fee_per_pet'] = pets.Fee.div(pets.Quantity.clip(lower=1))\npets['photo_count'] = pets['PhotoAmt'].fillna(0).clip(upper=30)\npets.groupby(['Type', 'AdoptionSpeed']).size().unstack(fill_value=0)\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Sentiment and listing text\n\nUse the document-level sentiment attached to each profile, not a count of hand-picked words. A missing analysis is not a neutral review. Retain a missingness indicator and impute from training examples only."
+    },
+    {
+      "kind": "code",
+      "text": "def document_features(filename):\n    data = json.loads(filename.read_text(encoding='utf-8'))\n    sentiment = data.get('documentSentiment', {})\n    return {'PetID': filename.stem,\n            'sentiment': sentiment.get('score', np.nan),\n            'magnitude': sentiment.get('magnitude', np.nan),\n            'sentences': len(data.get('sentences', []))}\n\nbase = next(folder for folder in adoption_csv.parents\n            if folder.name == 'petfinder-adoption-prediction')\nfiles = sorted(base.rglob('train_sentiment/*.json'))\ncolumns = ['PetID', 'sentiment', 'magnitude', 'sentences']\ntext = pd.DataFrame(map(document_features, files), columns=columns)\npets = pets.merge(text, how='left', on='PetID', validate='one_to_one')\npets['no_analysis'] = pets.sentiment.isna().astype(int)\npets[['sentiment', 'magnitude', 'sentences', 'word_count']].describe()\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Keep rescuers together\n\nSeveral listings can share a rescuer, photography style and description. Separate the rescuer groups before selecting model settings. The test partition stays untouched until the final comparison."
+    },
+    {
+      "kind": "code",
+      "text": "def grouped_split(frame, fraction, seed):\n    split = GroupShuffleSplit(n_splits=1, test_size=fraction, random_state=seed)\n    first, second = next(split.split(frame, groups=frame.RescuerID))\n    return frame.iloc[first].copy(), frame.iloc[second].copy()\n\ndevelopment, test = grouped_split(pets, 0.20, 41)\ntrain, valid = grouped_split(development, 0.25, 73)\nfor first, second in [(train, valid), (train, test), (valid, test)]:\n    assert set(first.RescuerID).isdisjoint(second.RescuerID)\nassert len(train) + len(valid) + len(test) == len(pets)\nprint('No shared rescuers between train, validation and test')\n",
+      "output": "No shared rescuers between train, validation and test"
+    },
+    {
+      "kind": "markdown",
+      "text": "## A tabular benchmark and a text model\n\nStandardize numeric attributes, encode categorical codes without implying a rank, and fit a sparse model with optional word and phrase features. Ignore names and profile identifiers. Compare the result with a constant training prevalence baseline."
+    },
+    {
+      "kind": "code",
+      "text": "numeric = ['Age', 'Quantity', 'Fee', 'fee_per_pet', 'has_fee', 'photo_count',\n           'VideoAmt', 'sentiment', 'magnitude', 'sentences', 'word_count', 'no_analysis']\ncategorical = ['Type', 'Breed1', 'Breed2', 'Gender', 'Color1', 'MaturitySize',\n               'FurLength', 'Vaccinated', 'Dewormed', 'Sterilized', 'Health', 'State']\n\ndef build_model(strength, with_text):\n    columns = [\n        ('numeric', make_pipeline(SimpleImputer(strategy='median'), StandardScaler()), numeric),\n        ('category', OneHotEncoder(handle_unknown='ignore'), categorical),\n    ]\n    if with_text:\n        columns.append(('words', TfidfVectorizer(min_df=8, max_features=3500,\n                                               ngram_range=(1, 2), sublinear_tf=True),\n                        'Description'))\n    return make_pipeline(ColumnTransformer(columns),\n                         LogisticRegression(C=strength, solver='liblinear', max_iter=500,\n                                            random_state=41))\n\ndef evaluate(actual, risk):\n    return {'brier': float(brier_score_loss(actual, risk)),\n            'roc_auc': float(roc_auc_score(actual, risk)),\n            'average_precision': float(average_precision_score(actual, risk))}\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Select regularization by validation Brier score\n\nA funding queue needs usable probabilities as well as a ranking. Lower squared probability error wins. Report discrimination separately rather than tuning against the holdout."
+    },
+    {
+      "kind": "code",
+      "text": "runs = []\nfor with_text in (False, True):\n    for strength in (0.05, 0.2, 1.0):\n        candidate = build_model(strength, with_text)\n        candidate.fit(train, train.long_wait)\n        probability = candidate.predict_proba(valid)[:, 1]\n        runs.append(dict(with_text=with_text, strength=strength,\n                         **evaluate(valid.long_wait, probability)))\ncomparison = pd.DataFrame(runs).sort_values('brier')\nbest = comparison.iloc[0]\nmodel = build_model(float(best.strength), bool(best.with_text))\nmodel.fit(development, development.long_wait)\nrisk = model.predict_proba(test)[:, 1]\nconstant = np.full(len(test), development.long_wait.mean())\nmetrics = {'validation': runs, 'test': evaluate(test.long_wait, risk),\n           'constant': evaluate(test.long_wait, constant)}\ncomparison.round(4)\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Adoption triage and calibration\n\nEach point compares the mean estimated long-stay risk with the observed share in a held-out decile. A diagonal line represents perfect agreement. Check both species separately before relying on the pooled rate."
+    },
+    {
+      "kind": "code",
+      "text": "def save_figure(fig, name):\n    fig.tight_layout()\n    fig.savefig(work / name, dpi=150, bbox_inches='tight')\n    plt.show()\n    plt.close(fig)\n\nfig, axes = plt.subplots(1, 2, figsize=(12, 4))\naxes[0].plot([0, 1], [0, 1], '--', color='gray')\nfor species, label in [(1, 'Dogs'), (2, 'Cats')]:\n    mask = test.Type.eq(species)\n    observed, predicted = calibration_curve(test.long_wait[mask], risk[mask],\n                                            n_bins=10, strategy='quantile')\n    axes[0].plot(predicted, observed, 'o-', label=label)\naxes[0].set(xlabel='Predicted probability', ylabel='Observed long stays')\naxes[0].legend()\naxes[1].hist(risk, bins=20, color='teal')\naxes[1].set(xlabel='Risk of waiting over 30 days', ylabel='Profiles')\nsave_figure(fig, 'fig1_adoption_triage_calibration.png')\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Pawpularity canvas diagnostics\n\nDo photographs with a clear face receive more attention? Contrast average scores with each composition flag present and absent. The flags overlap, so the contrasts describe associations rather than independent effects."
+    },
+    {
+      "kind": "code",
+      "text": "flags = ['Subject Focus', 'Eyes', 'Face', 'Near', 'Action', 'Accessory',\n         'Group', 'Collage', 'Human', 'Occlusion', 'Info', 'Blur']\nassert photos[flags].isin([0, 1]).all().all()\ncontrast = pd.DataFrame({flag: photos.groupby(flag).Pawpularity.mean()\n                         for flag in flags}).T\ncontrast.columns = ['Absent', 'Present']\ncontrast['Difference'] = contrast.Present - contrast.Absent\ncontrast.sort_values('Difference', inplace=True)\nfig, axes = plt.subplots(1, 2, figsize=(12, 5))\ncontrast.Difference.plot.barh(ax=axes[0], color='steelblue')\naxes[0].set_xlabel('Mean Pawpularity difference')\nphotos.Pawpularity.hist(ax=axes[1], bins=25, color='teal')\naxes[1].set(xlabel='Pawpularity', ylabel='Photos')\nsave_figure(fig, 'fig2_pawpularity_canvas_diagnostics.png')\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## What changes with listing language?\n\nCompare observed and predicted outcomes by sentiment band. Inspect the strongest positive and negative coefficients in the best text-enabled model, even when the tabular benchmark wins."
+    },
+    {
+      "kind": "code",
+      "text": "choice = comparison[comparison.with_text].iloc[0]\nwords_model = build_model(float(choice.strength), True).fit(development, development.long_wait)\nnames = words_model[0].get_feature_names_out()\nweights = pd.Series(words_model[1].coef_[0], index=names)\nterms = weights[weights.index.str.startswith('words__')].sort_values()\nterms.index = terms.index.str.replace('words__', '', regex=False)\nfig, axes = plt.subplots(1, 2, figsize=(13, 5))\nbands = pd.cut(test.sentiment, [-1.01, -0.3, 0.3, 1], labels=['Negative', 'Mixed', 'Positive'])\ntest.assign(predicted=risk).groupby(bands, observed=True)[['long_wait', 'predicted']].mean().plot.bar(ax=axes[0])\npd.concat([terms.head(7), terms.tail(7)]).plot.barh(ax=axes[1], color='teal')\naxes[1].set_xlabel('Coefficient for long waits')\nsave_figure(fig, 'fig3_sentiment_and_text_drivers.png')\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Prioritize a limited fee-support budget\n\nScore the same test profiles after setting their adoption fee to zero. Rank positive differences per unit of support and avoid spending beyond the cap. This is a sensitivity exercise: historical associations cannot establish that a waiver causes adoption."
+    },
+    {
+      "kind": "code",
+      "text": "waived = test.assign(Fee=0, fee_per_pet=0, has_fee=0)\nrevised = model.predict_proba(waived)[:, 1]\nqueue = test[['PetID', 'Fee', 'Type']].copy()\nqueue['risk'] = risk\nqueue['difference'] = risk - revised\nqueue = queue[(queue.Fee > 0) & (queue.difference > 0)].copy()\nqueue['per_ringgit'] = queue.difference / queue.Fee\nqueue.sort_values(['per_ringgit', 'PetID'], ascending=[False, True], inplace=True)\n\ndef allocate(limit):\n    remaining = limit\n    selected = []\n    for row in queue.itertuples():\n        if row.Fee <= remaining:\n            remaining -= row.Fee\n            selected.append(row.Index)\n    funded = queue.loc[selected]\n    return dict(limit=limit, spent=float(limit - remaining), profiles=len(selected),\n                estimated_difference=float(funded.difference.sum()))\n\nbudgets = [allocate(limit) for limit in (500, 1000, 2500, 5000, 10000)]\nassert all(row['spent'] <= row['limit'] for row in budgets)\nmetrics['budgets'] = budgets\npd.DataFrame(budgets)\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Model benchmarks and economics\n\nRead the error comparison alongside the number of profiles covered at each budget. A low error does not guarantee a useful funding policy, particularly for small rescuer groups."
+    },
+    {
+      "kind": "code",
+      "text": "fig, axes = plt.subplots(1, 2, figsize=(11, 4))\naxes[0].bar(['Constant', 'Selected model'],\n            [metrics['constant']['brier'], metrics['test']['brier']], color=['gray', 'teal'])\naxes[0].set_ylabel('Test Brier score')\naxes[1].plot([row['spent'] for row in budgets], [row['profiles'] for row in budgets], 'o-')\naxes[1].set(xlabel='Support allocated (MYR)', ylabel='Profiles funded')\nsave_figure(fig, 'fig4_model_benchmarks_and_economics.png')\n",
+      "output": ""
+    },
+    {
+      "kind": "markdown",
+      "text": "## Export the model and validation record\n\nKeep the fitted feature order, scaling parameters and vocabulary with the decision weights. Store aggregate validation results separately from profile-level predictions."
+    },
+    {
+      "kind": "code",
+      "text": "transform = model[0]\nscale = transform.named_transformers_['numeric']\nencoder = transform.named_transformers_['category']\nbundle = dict(features=transform.get_feature_names_out().tolist(),\n              intercept=float(model[1].intercept_[0]),\n              coefficients=model[1].coef_[0].tolist(),\n              numeric=numeric, categorical=categorical,\n              imputation=scale[0].statistics_.tolist(),\n              mean=scale[1].mean_.tolist(), scale=scale[1].scale_.tolist(),\n              categories=[values.tolist() for values in encoder.categories_],\n              target='AdoptionSpeed >= 3')\nif 'words' in transform.named_transformers_:\n    words = transform.named_transformers_['words']\n    bundle['vocabulary'] = words.get_feature_names_out().tolist()\n    bundle['idf'] = words.idf_.tolist()\nmetrics['cohorts'] = dict(adoption=len(pets), pawpularity=len(photos))\nfor filename, payload in [('pawpledge_model_bundle.json', bundle),\n                          ('validation_metrics.json', metrics)]:\n    (work / filename).write_text(json.dumps(payload, indent=2), encoding='utf-8')\n    print(filename)\n",
+      "output": "pawpledge_model_bundle.json\nvalidation_metrics.json"
+    }
+  ]
+}

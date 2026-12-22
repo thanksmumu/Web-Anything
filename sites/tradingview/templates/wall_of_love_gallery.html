@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Wall of Love — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c/promo.css"><script defer src="/static/wave2_c/promo.js"></script>{% endblock %}
+{% block content %}
+<section class="wc-promo wc-wall">
+  <h1>Love in every<span>#TradingView</span></h1>
+  <button class="wc-share" data-open-promo="wc-sharing" aria-haspopup="dialog">Share your photo with love{% include 'wall_of_love_icon.html' %}</button>
+  <dialog id="wc-sharing" class="wc-sharing">
+    <form method="dialog"><strong>Share your photo with love</strong><button aria-label="Close">{% include 'features_close.html' %}</button></form>
+    <p>Share your photo on X with the hashtag <strong>#TradingView</strong>.</p>
+    <button data-copy-hashtag>Copy hashtag</button><output aria-live="polite"></output>
+  </dialog>
+  {% if photos %}<div class="wc-wall-gallery">
+    {% for photo in photos %}<button data-open-promo="wc-lightbox" aria-label="{{ photo.credit }}"><img src="{{ photo.image }}" alt="{{ photo.credit }}" {% if loop.index > 5 %}loading="lazy"{% endif %}></button>{% endfor %}
+  </div>
+  <dialog id="wc-lightbox"><form method="dialog"><strong></strong><button aria-label="Close">{% include 'features_close.html' %}</button></form><img src="{{ photos[0].image }}" alt=""></dialog>{% endif %}
+</section>
+{% endblock %}

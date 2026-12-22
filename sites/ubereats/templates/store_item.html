@@ -1,0 +1,22 @@
+<section class="wa-item{{' wa-text-item' if not restaurant and not product.pictures}}" data-item="{{product.id}}" data-cents="{{product.cents}}">
+  <div class="wa-gallery">
+    {% if restaurant and not product.pictures %}<img class="menu-cover" src="{{restaurant.image}}" alt="{{shop.name}}">{% endif %}
+    {% if product.pictures %}<img id="wa-large" src="{{media}}{{product.pictures[0]}}" alt="{{product.name}}">
+    <div>{% for picture in product.pictures %}<button aria-label="Image {{loop.index}}" aria-pressed="{{'true' if loop.first else 'false'}}"><img alt="" src="{{media}}{{picture}}"></button>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="wa-buy">{% if 'Many in stock' in product.stock %}<span class="wa-stock">Many in stock</span>{% endif %}<h1>{{product.name}}</h1>{{price(product)}} {% if product.badge %}<small>{{product.badge}}</small> {{glyph('info',16)}}{% endif %}
+    {% for tag in product.stock.split(' • ') if tag and 'stock' not in tag %}<span class="wa-unit">{{tag}}</span>{% endfor %}
+    {% if product.variants %}<h3>Size: {{product.unit or product.stock.replace('fl oz','Ounces')}}</h3>
+    {% for variant in product.variants %}<button aria-pressed="{{'true' if product.id==variant.product else 'false'}}" class="pill" data-size="{{variant.path}}">{{variant.size}}</button>{% endfor %}{% endif %}
+    {% if prefs.address %}
+    {% if restaurant %}<fieldset class="portion"><legend>Choose a size · Required</legend><label><input type="radio" name="portion" value="Regular" required> Regular</label><label><input type="radio" name="portion" value="Large"> Large</label></fieldset>
+    <label><input type="checkbox" name="utensils" value="Include utensils"> Include utensils</label><textarea class="menu-note" placeholder="Special instructions" maxlength="300"></textarea>{% endif %}
+    <div class="wa-purchase"><div class="wa-qty"><button aria-label="Decrease quantity" data-qty="-1">−</button><output>1</output><button aria-label="Increase quantity" data-qty="1">{{glyph('add')}}</button></div>
+    <button class="action dark" id="wa-add-item">Add to cart • ${{'%.2f'|format(product.cents/100)}}</button></div>
+    {% else %}<button class="action dark" data-open="availability">Enter address for availability</button>{% endif %}
+    {% set description=product.facts.description or product.description %}
+    {% if description %}<h3>Description</h3><p class="wa-description">{{description}}</p>{% if description|length>300 %}<button id="wa-read">Show more</button>{% endif %}{% endif %}
+    {% if not restaurant and (not product.facts or shop.name=='Target') %}<button data-open="wa-note" class="wa-edit">{{glyph('note')}}<span>Add note or edit replacement<br><small id="wa-note-text">Replace with any similar item</small></span>{{icon('chevron',16)}}</button>{% endif %}
+  </div>
+  {% if product.facts %}<div class="wa-information">{% for title,body in product.facts.other %}<section><h3>{{title}}</h3><p>{{body}}</p></section>{% endfor %}<small>{{product.facts.notice}}</small></div>{% endif %}
+</section>

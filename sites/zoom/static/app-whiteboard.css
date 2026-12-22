@@ -1,0 +1,10 @@
+.wc-standalone{overflow-y:auto}
+.wc-standalone .wc-promo{padding-left:calc(29.3vw - 32px)}
+.wc-standalone .wc-promo img[src$="whiteboard.png"]{width:0;height:0}
+.wc-standalone .wc-promo img[src$="promo.png"]{position:absolute;left:calc(29.3vw - 140px)}
+.wc-standalone .wc-promo button[data-promo]{margin-left:min(8.5vw,124px)}
+.wc-standalone .wc-promo+.wc-boards{height:calc(100vh - 56px);min-height:720px}
+.wc-standalone .wc-boards .wc-bottom{display:block}
+.wc-standalone .wc-boards .wc-quota{margin:0 0 14px 4px;padding:16px}
+.wc-standalone .wc-boards footer{position:absolute;bottom:20px;left:0;right:0;margin:0}
+@media(max-width:980px){.wc-standalone .wc-promo{padding-left:24px;gap:12px}.wc-standalone .wc-promo img{display:none}.wc-standalone .wc-promo button[data-promo]{margin:0 40px 0 10px}}

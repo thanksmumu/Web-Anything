@@ -1,0 +1,23 @@
+{% set icons={'Workplace':'zoom-wordmark','Phone':'phone','AI 接线员':'receptionist','Webinars & Events':'webinars-events','ZoomMate':'aic','My Notes':'my-notes','AI Productivity Suite':'ai-productivity-suite','Scheduler':'scheduler','Whiteboard':'whiteboard','Clips':'clips','Workvivo':'workvivo','Rooms':'rooms','标牌':'signage','Workspace Reservation':'workspace-reservation','Visitor Management':'visitor-management','Revenue Accelerator':'revenue-accelerator','BrightHire':'brighthire','Contact Center':'contact-center','Virtual Agent':'virtual-agent','Meetings':'meetings','Chat':'team-chat','AI Companion':'aic','AI 功能':'aic','Webinars':'webinars-events'} %}
+{% set destinations={'Workplace':'/pricing','ZoomMate':'/ai','My Notes':'/notes','Scheduler':'/scheduler/me/welcome','Whiteboard':'/us05whiteboard/wb/dashboard','Clips':'/clips/library','AI Productivity Suite':'/service/AI Productivity Suite','Phone':'/billing/discover_more_products?product=9','Webinars & Events':'/billing/discover_more_products?product=12','Rooms':'/billing/discover_more_products?product=15'} %}
+<div class="plan-nav">{% for side,value in [('left',-1),('right',1)] %}<button data-scroll="{{value}}" data-side="{{side}}" aria-label="{{'上一组' if loop.first else '下一组'}}">{{product_icon('arrow-'+side,40)}}</button>{% endfor %}</div>
+<main class="plans"><aside><b>热门</b>
+{% for name in icons.keys() if name not in ['Meetings','Chat','AI Companion','AI 功能','Webinars'] %}
+{% if name=='Scheduler' %}<a class="explore" href="/billing/discover_more_products">探索更多</a>{% endif %}
+{% set section={'Scheduler':'生产力','Workvivo':'员工参与度','Rooms':'办公空间','Revenue Accelerator':'商业服务'}.get(name) %}
+{% if section %}<h5>{{section}}</h5>{% endif %}
+<a class="{{'blue' if name=='Workplace'}}" href="{{destinations.get(name,'/service/'+name)}}">{{product_icon(icons[name])}}<span>{{name}}{% if name=='Workplace' %}<small>会议、聊天及更多</small>{% elif name=='AI Productivity Suite' %}<small>AI Slides, AI Sheets, AI Paper, Docs</small>{% endif %}</span></a>
+{% endfor %}</aside>
+<section id="workplace-plans"><div class="planhead"><div><h1>Workplace</h1>包括： {% for key,label in [('meetings','Meetings'),('team-chat','Chat'),('mail','Mail'),('calendar','Calendar')] %}{{product_icon(key)}} {{label}} {% endfor %}等更多功能，超值优惠等您解锁。</div>
+<label><input id="annual" type="checkbox" checked> 每年 <span>(最多可节省 16%)</span></label><label class="currency">价格/币种：<select disabled><option>美元 $</option></select></label></div>
+<div class="options">{% for plan in plans %}<article class="{{'popular' if plan.id==2}}">
+{% if plan.id==2 %}<strong>最热门</strong>{% elif plan.id==1 %}<span class="current-tier">当前</span>{% endif %}
+<div class="plan-logo">{{product_icon('zoom-wordmark',26)}}</div><h4>Workplace</h4><h2>{{plan.title}}</h2>
+<div class="audience">{{'适合个人或小型团队。' if plan.id==2 else '适合大型团队。' if plan.id==3 else ''}}</div>
+<h2 data-year="{{plan.annual}}" data-month="{{plan.monthly}}">{{plan.annual}}</h2><small>{{'/用户/月 · 按年计费' if plan.id in [2,3]}}</small>
+<div class="purchase">{% if plan.id!=1 %}<a class="{{'blue' if plan.id==2 else 'light'}}" href="{{'/contact-sales' if plan.id==4 else '/service/升级至'+plan.title}}">{{'联系销售人员' if plan.id==4 else '升级'}}</a>{% endif %}</div>
+<b>{{'亮点：' if plan.id==1 else 'Workplace '+plans[loop.index0-1].title+'的所有功能，以及：'}}</b>
+{% for feature in ['Meetings']+plan.features.split('|') %}
+{% if feature in icons %}<h4 class="feature">{{product_icon(icons[feature])}}{{feature}}</h4>
+{% else %}<p>{{feature}}{% if plan.id in [2,3] and '名参会者' in feature %}<br><a href="/billing/discover_more_products?product=7">通过“大型会议”增加</a>{% endif %}</p>{% endif %}
+{% endfor %}</article>{% endfor %}</div></section></main>

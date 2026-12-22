@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block sidebar %}{% if not session.get('signed_out') %}{{ super() }}{% endif %}{% endblock %}
+{% block header %}
+{% if session.get('signed_out') %}
+<header class="rd-header u-signed-out">
+ <a href="/" class="rd-brand" aria-label="主页">{{ icon('reddit',76) }}</a>
+ <form class="rd-search" action="/search/" role="search">{{ icon('search',16) }}<input type="search" name="q" value="{{ query|default('') }}" placeholder="搜索 Reddit" aria-label="搜索 Reddit"><div class="rd-popup rd-suggestions" hidden><button type="submit"><span>搜索 Reddit</span></button></div></form>
+ <button class="rd-primary" data-dialog="u-signed-out">登录</button>
+</header>
+<dialog class="rd-dialog" id="u-signed-out"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>Welcome to Reddit</h2><a href="/">浏览 Reddit 主页</a></dialog>
+{% else %}{{ super() }}
+{% endif %}
+<script defer src="/static/wave2_b/session.js"></script>
+{% endblock %}

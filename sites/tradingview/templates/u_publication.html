@@ -1,0 +1,14 @@
+{% extends 'u_layout.html' %}
+{% block title %}{{ post.title }} by {{ post.author }} — TradingView{% endblock %}
+{% block surface %}
+<article class="ua-detail">
+  <a href="/u/{{ post.author }}/#{{ 'published-scripts' if post.kind=='Scripts' else 'published-charts' }}">{{ post.author }}</a> · {{ post.stamp }}
+  <h1>{{ post.title }}</h1>{% if post.image %}<img src="{{ post.image }}" alt="{{ post.title }}">{% endif %}
+  <div class="ua-controls"><button class="ua-react" data-id="{{ post.id }}" data-action="boost" aria-label="Boost" aria-pressed="{{ 'true' if post.boosted else 'false' }}">{{ mark('Boost') }}<span>{{ post.boosts+post.boosted }}</span></button>
+    <a href="#comments">{{ mark('comments') }} {{ post.comments+replies|length }}</a>
+    <button class="ua-react" data-id="{{ post.id }}" data-action="save" aria-pressed="{{ 'true' if post.saved else 'false' }}"><span>{{ 'Saved' if post.saved else 'Save' }}</span></button></div>
+  <p>{{ post.description }}</p><h2 id="comments">Comments</h2>
+  <form data-post="{{ post.id }}"><textarea required maxlength="3000" placeholder="Add a comment" name="body"></textarea><button class="ua-primary">Post</button></form>
+  {% for reply in replies %}<section><b>demo_trader</b><p>{{ reply.body }}</p></section>{% endfor %}
+</article>
+{% endblock %}

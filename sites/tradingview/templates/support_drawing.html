@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Drawing tools available on TradingView — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b/markets.css"><script defer src="/static/wave2_b/markets.js"></script>{% endblock %}
+{% block content %}
+<section class="wb-support">
+<input type="search" placeholder="Just start typing..." aria-label="Search drawing tools">
+<nav><a href="/support/knowledge-base/">Knowledge base</a>　 /　 …　 /　 How to use various drawing tools　 /　 Drawing tools available on TradingView</nav>
+<h1>Drawing tools available on TradingView</h1>
+{% for part in article %}
+{% if part.kind in ['h2','h3'] %}<{{ part.kind }} id="tool-{{ loop.index }}">{{ part.body }}</{{ part.kind }}>
+{% elif part.image %}<img loading="lazy" src="{{ part.image }}" alt="{{ part.body }}">
+{% elif part['items'] %}<ul>{% for line in part['items'] %}<li>{{ line }}</li>{% endfor %}</ul>
+{% else %}<p>{{ part.body|e|replace('Supercharts','<a href="/chart/">Supercharts</a>'|safe) }}</p>{% endif %}
+{% endfor %}
+<aside><strong>On this page</strong>{% for part in article %}{% if part.kind in ['h2','h3'] %}<a class="{{ part.kind }}" href="#tool-{{ loop.index }}">{{ part.body }}</a>{% endif %}{% endfor %}<a class="wb-explore" href="/chart/?symbol=AAPL#drawing-tools">Explore tools</a></aside></section>
+{% endblock %}

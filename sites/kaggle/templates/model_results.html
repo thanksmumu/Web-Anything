@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import symbol %}
+{% block title %}Models | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b.css">{% endblock %}
+{% block content %}<div class="wb wb-models">
+<section class="wb-hero"><div><h1>Models</h1><p>Discover and use thousands of machine learning models, including the most popular diffusion models and LLMs. <a href="/docs/models"><u>Learn how</u></a> to share with the community and use the kagglehub library.</p><div class="wb-actions"><a class="wb-btn dark" href="/models/new">{{ symbol('add',18) }} New Model</a><a class="wb-btn" href="/work/models">Your Work</a></div></div><img src="{{ hero }}" alt=""></section>
+{% include '_directory.html' %}</div>{% endblock %}

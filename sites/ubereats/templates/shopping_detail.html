@@ -1,0 +1,39 @@
+{% extends 'near_me_layout.html' %}
+{% block title %}{{category.name}} | Uber Eats{% endblock %}
+{% block content %}
+<div class="wc-list{% if request.path in ('/shopping/1-low-fat-milk-2948','/shopping/flavored-1-low-fat-milk-2949') %} wc-milk-category{% endif %}">
+  {% if catalog %}
+  <nav class="wc-breadcrumb"><a href="/shopping">View all</a>{% for label,path in catalog.crumbs %} {{icon('chevron',14)}} <a href="{{path}}">{{label}}</a>{% endfor %} {{icon('chevron',14)}} {{category.name}}</nav>
+  <h1>{{category.name}}</h1>
+  <div class="wc-shop-layout"><aside><h2>Categories</h2>
+    {% if not catalog.children and catalog.crumbs and departments[0][0][1]!=catalog.crumbs[-1][1] %}<a href="{{catalog.crumbs[-1][1]}}">{{catalog.crumbs[-1][0]}}</a>{% endif %}
+    {% for group in departments if group %}<details><summary>{% if group[0][1]!=request.path %}<a class="wc-parent" href="{{group[0][1]}}">{{group[0][0]}}</a>{% else %}{{group[0][0]}}{% endif %}{{icon('down',16)}}</summary>
+      {% for name,url in group[1:] if url!=request.path %}<a href="{{url}}">{{name}}</a>{% endfor %}</details>{% endfor %}</aside>
+  <section><div class="wc-row"><h2><a href="/feeds/FeaturedStoresSeeAllPlugin">Stores near you</a></h2><a href="/feeds/FeaturedStoresSeeAllPlugin">See all</a><button class="round" aria-label="Previous" data-shift="-1">{{icon('prev',16)}}</button><button class="round" aria-label="Next" data-shift="1">{{icon('next',16)}}</button></div>
+  {% include '_store_logos.html' %}
+  {% if catalog.related %}<h2>Related Categories</h2><nav class="wc-related">{% for name,url in catalog.related %}<a href="{{url}}">{{name}}</a>{% endfor %}</nav>{% endif %}
+  <div class="wc-milk">{% for item in products %}<a href="{{item.path}}">{% if item.image %}<img loading="lazy" src="/static/wave2_c/{{item.image}}" alt="">{% endif %}<span>{{item.name}}</span></a>{% endfor %}</div>
+  {% if products|length==1 %}
+  <nav class="wc-single-page" aria-label="Pagination">
+    <button class="round" aria-label="Previous page" disabled>{{icon('prev',16)}}</button>
+    <span aria-current="page">1</span>
+    <button class="round" aria-label="Next page" disabled>{{icon('next',16)}}</button>
+  </nav>
+  {% endif %}
+  {% if catalog.questions %}{{faq(catalog.questions)}}{% endif %}</section></div>
+  {% else %}<a class="wc-back" href="/shopping">All categories</a>
+  <h1>{{category.name}}</h1>
+  {% if products %}
+  <div class="wc-cards wc-items">
+    {% for product in products %}
+    <a href="{{product.path}}"><img src="/static/wave2_a/{{product.image}}" alt=""><h3>${{'%.2f'|format(product.cents/100)}}</h3>{{product.name}}<p>{{product.store}}</p></a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p>No matching items found.</p>
+  <a class="pill dark" href="/near-me/grocery">Shop groceries</a>
+  <a class="pill" href="/near-me/retail">Retail delivery near me</a>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% from 'docs_icons.html' import artwork %}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{topic}} - Zoom</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/wave2_a.css"></head>
+<body class="wa-room" data-code="{{code}}"><header><a href="/myhome"><img src="/static/Zoom_logo.svg" width="92" alt="Zoom"></a><b>{{topic}}</b><span>会议号：{{code}}</span></header>
+{% if preview %}
+<form class="preview" method="post"><h1>{{'开始会议' if 'host' in request.args else '加入会议'}}</h1>
+<div class="preview-video"><span class="room-avatar">{{current_user.first_name[0]}}{{current_user.last_name[0]}}</span><small>{{current_user.display_name}}</small></div>
+<div class="av-options"><label><input type="checkbox" name="mic" {{'checked' if not settings.mute}}>加入音频</label><label><input type="checkbox" name="camera" {% if request.args.get('video',settings.host_video if 'host' in request.args else settings.guest_video)=='on' %}checked{% endif %}>开启视频</label></div>
+<details><summary>会议信息</summary><p>{{topic}}</p><p>会议号：{{code}}</p><p>{{current_user.display_name}}</p></details>
+{% if 'host' not in request.args %}<label>会议密码<input type="password" autocomplete="off" name="passcode" placeholder="输入会议密码" maxlength="64"></label>{% endif %}
+<p role="alert">{{error}}</p><button class="primary">{{'开始会议' if 'host' in request.args else '加入会议'}}</button><a href="/zh-cn/join">取消</a></form>
+{% else %}
+<div class="wa-stage"><main><div class="room-status"><span id="recording" {% if not room.recording %}hidden{% endif %}>正在录制</span> <span id="sharing" {% if not room.sharing %}hidden{% endif %}>您正在共享屏幕</span></div>
+<span class="room-avatar">{{current_user.first_name[0]}}{{current_user.last_name[0]}}</span><small>{{current_user.display_name}} <span id="raised" {% if not room.raised %}hidden{% endif %}>已举手</span></small></main>
+<aside id="people" hidden><h2>参会者 ({{1+people|length}})</h2><p>{{current_user.display_name}}（我）</p>{% for guest in people %}<p>{{guest.name}}</p>{% endfor %}</aside>
+<aside id="messages" hidden><h2>会议聊天</h2><section>{% for message in messages %}<b>{{message.author}}</b><p>{{message.message}}</p>{% endfor %}</section><form><input name="message" placeholder="输入消息" required maxlength="4000"><button class="primary">发送</button></form></aside>
+<aside id="companion" hidden><h2>AI Companion</h2><h3>会议摘要</h3><p>{{room.summary}}</p><button class="primary" data-act="summary">生成会议摘要</button></aside></div>
+<footer>{% for key,label,active,art in [('mic','解除静音','静音','microphone'),('camera','开启视频','停止视频','developers13'),('people','参会者','','developers41'),('messages','聊天','','developers11'),('sharing','共享屏幕','停止共享','developers23'),('raised','举手','放下手','docs9'),('recording','录制','停止录制','docs12'),('companion','AI Companion','','developers12')] %}
+<button data-act="{{key}}" data-off="{{label}}" data-on="{{active}}" aria-pressed="{{'true' if room[key] else 'false'}}">{{artwork(art,22)}}<span>{{active if room[key] else label}}</span></button>{% endfor %}<button id="leave-room">离开</button></footer>
+<dialog id="leave-choice"><h2>离开会议？</h2><div class="wa-actions"><button onclick="this.closest('dialog').close()">取消</button><button data-act="leave">离开会议</button><button class="primary" data-act="end">结束所有人的会议</button></div></dialog>
+{% endif %}<script src="/static/wave2_a.js"></script></body></html>

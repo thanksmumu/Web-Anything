@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from '_controls.html' import switch %}{% block content %}
+<h1>数据与隐私</h1><div class="tabline"><a class="current" href="#preferences">数据设置</a></div>
+<h2 id="preferences">诊断数据偏好设置</h2><div class="panel privacy-panel">
+<p>诊断数据包括你使用Zoom服务时所有由服务生成的数据。 其中不包括任何客户内容。 <button data-open="diagnostics">了解更多</button></p>
+<h4>必需诊断数据</h4><p>这些数据对于帮助Zoom运营我们的服务、提供支持和故障排除是必要的。 <button data-open="required-data">了解更多</button></p>
+<h4>{{switch('diagnostic','可选诊断数据',prefs.diagnostic)}}可选诊断数据</h4><p>允许收集有助于Zoom改进产品的其他数据，并提供增强的信息以帮助Zoom检测、诊断和修复问题。 <button data-open="optional-data">了解更多</button></p></div>
+{% for key,label,info in [('diagnostics','诊断数据','诊断数据不包括任何客户内容。'),('required-data','必需诊断数据','这些数据用于运营服务、提供支持和故障排除。'),('optional-data','可选诊断数据','您可以随时更改可选诊断数据的共享偏好。')] %}<dialog id="{{key}}"><h2>{{label}}</h2><p>{{info}}</p><button class="primary" data-close>关闭</button></dialog>{% endfor %}{% endblock %}

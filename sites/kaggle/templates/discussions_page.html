@@ -1,0 +1,58 @@
+{% extends 'work_shared.html' %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_b/reading.css">{% endblock %}
+{% block extra_scripts %}{{ super() }}<script defer src="/static/wave2_b/reading.js"></script>{% endblock %}
+{% block panel %}
+{% macro split_vote(entry) %}<div class="read-votes"><button aria-label="Upvote" data-action="upvote/{{ entry.id }}" aria-pressed="{{ 'true' if entry.voted and not reader_guest else 'false' }}">{{ symbol('arrow_drop_up',22) }}</button><button data-total aria-label="{{ entry.votes }} votes">{{ entry.votes }}</button></div>{% endmacro %}
+{% if post %}
+<article class="wc-post{% if post.blocks %} wc-announcement{% endif %}" {% if post.id==697874 %}id="hackathons" data-guest="{{ 1 if reader_guest else 0 }}"{% endif %}>
+  <div class="wc-line"><div class="read-author">{% if post.id==697874 %}<a href="/hanwenzh"><img src="{{ public_data('staff') }}" alt="" width="32" height="32">{{ post.author }}</a> · Posted 7 months ago{% else %}{{ post.author }} · {{ post.meta }}{% endif %} in <a class="wc-link" href="/discussions{% if category %}/{{ category.slug }}{% endif %}">{{ category.title or 'Discussions' }}</a>{% if post.id==697874 %} · <strong>Kaggle Staff</strong>{% endif %}</div><div class="wc-line">{{ split_vote(post) }}<button aria-label="More options" data-share="{{ request.path }}" data-bookmark="{{ post.id }}" data-saved="{{ post.saved if not reader_guest else 0 }}">{{ symbol('more_vert') }}</button></div></div>
+  <h1>{{ title }}</h1>
+  {% if post.blocks %}
+  {% macro fragments(parts) -%}
+    {%- for style, text in parts -%}
+      {%- if style == 'strong' -%}<strong>{{ text }}</strong>
+      {%- elif style == 'em' -%}<em>{{ text }}</em>
+      {%- elif style == 'a' -%}<a class="wc-link" href="/competitions?new=true&amp;type=hackathon">{{ text }}</a>
+      {%- else -%}{{ text }}{%- endif -%}
+    {%- endfor -%}
+  {%- endmacro %}
+  <div class="wc-article-content">
+    {% for kind, lines in post.blocks %}
+      {% if kind == 'img' %}<img src="{{ lines }}" width="878" height="547" alt="Hackathon privacy options">
+      {% elif kind == 'h2' %}<h2>{{ fragments(lines[0]) }}</h2>
+      {% elif kind in ['ul','ol'] %}<{{ kind }}>{% for line in lines %}<li>{{ fragments(line) }}</li>{% endfor %}</{{ kind }}>
+      {% else %}<p>{{ fragments(lines[0]) }}</p>{% endif %}
+    {% endfor %}
+  </div>
+  {% else %}<p>{{ post.body }}</p>{% endif %}
+  <div class="wc-line"><button class="wc-btn" data-open="reaction">{{ symbol('add_reaction',20) }}{{ (reaction if not reader_guest else '') or 'React' }}</button><button aria-label="Bookmark" data-action="bookmark/{{ post.id }}" aria-pressed="{{ 'true' if post.saved and not reader_guest else 'false' }}">{{ symbol('bookmark' if post.saved and not reader_guest else 'bookmark_border') }}</button></div>
+  {% call dialog('reaction','React','/discussions/react/'+post.id|string) %}{% for name in ['Helpful','Insightful','Thanks','Interesting'] %}<button class="wc-option" name="reaction" value="{{ name }}">{{ name }}</button>{% endfor %}{% if reaction %}<button class="wc-option" name="reaction" value="">Remove reaction</button>{% endif %}{% endcall %}
+  {% if post.mine and not reader_guest %}<form method="post"><textarea name="body" placeholder="Add a comment" aria-label="Reply" required></textarea><button class="wc-btn dark">Reply</button></form>{% else %}<p id="verification">Please verify your phone number to reply to this topic.</p>{% endif %}
+  <div class="wc-line"><h2 id="comments">{{ symbol('comment') }} {{ post.comments }} Comments</h2><button class="wc-sort" data-sort="Hotness,Newest,Oldest,Most Votes">Hotness {{ symbol('arrow_drop_down',18) }}</button></div>
+  <div class="wc-results">{% for reply in public_replies %}{% set voted=('vote',reply.id) in read_actions %}<section class="read-post" id="comment-{{ reply.id }}" data-item data-id="{{ 1000000-reply.id }}" data-votes="{{ reply.votes+voted }}"><div class="wc-line"><div class="read-author">{% if reply.photo %}<img width="32" height="32" src="{{ reply.photo }}" alt="">{% endif %}{{ reply.author }} · Posted {{ reply.age }}</div><div class="read-votes"><button data-read="vote" data-target="{{ reply.id }}" aria-label="Upvote" aria-pressed="{{ 'true' if voted else 'false' }}">{{ symbol('arrow_drop_up',20) }}</button><button data-total>{{ reply.votes+voted }}</button></div></div><p>{{ reply.body }}</p><a href="#verification">{{ symbol('reply',18) }} Reply</a> <button data-read="react" data-target="{{ reply.id }}">{{ symbol('add_reaction',18) }} {{ 'Reacted' if ('react',reply.id) in read_actions else 'React' }}</button></section>{% endfor %}{% for reply in replies %}<section data-item data-id="{{ reply.id }}" data-votes="{{ reply.votes }}"><div class="wc-line"><b>{{ reply.author }} · just now</b>{{ vote(reply,'reply') }}</div><p>{{ reply.body }}</p></section>{% endfor %}</div>
+</article>
+{% else %}
+{% if not category %}
+{% call banner('Discussions',art.discussion) %}<p>Discuss the Kaggle platform &amp; machine learning topics – this includes sharing feedback, asking questions, and more.</p><a class="wc-btn" href="/work/discussions">Your Discussions</a>{% endcall %}
+<h2 class="wc-section">{{ symbol('question_answer') }} Forums</h2>
+{% for forum in forums %}<div class="wc-forum"><img src="{{ forum.images[0] }}" alt=""><div><a class="wc-forum-link" href="/discussions/{{ forum.slug }}"><h3>{{ forum.title }}</h3><p>{{ forum.description }}</p></a>{% if forum.latest %}<a class="wc-latest" href="{{ forum.latest }}">{{ forum.recent }}</a>{% endif %}</div><div>{% for src in forum.images[1:] %}<img src="{{ src }}" alt="">{% endfor %}<p>{{ forum.people }}</p></div></div>{% endfor %}
+<div class="wc-line"><h2 class="wc-section">{{ symbol('groups') }}Discussion from across Kaggle</h2><button class="wc-btn dark" data-open="topic">{{ symbol('add',18) }}New Topic</button></div>
+{% else %}
+<div class="wc-line wc-category"><div><a href="/discussions" class="wc-link">All forums</a><h1>{{ title }}</h1><p>{{ category.description }}</p></div><div class="wc-line"><button class="wc-btn" data-action="follow/{{ category.slug }}">{{ symbol('notifications',18) }}{{ 'Following' if category.following else 'Follow' }}</button><button class="wc-btn dark" data-open="topic">{{ symbol('add',18) }}New Topic</button></div></div>
+{% endif %}
+{% if category %}<div class="wc-forum-search">{{ search('Search discussions') }}<button class="wc-btn" data-open="forum-filters">{{ symbol('tune',18) }}Filters</button></div>
+<div class="wc-pills wc-groups"><button data-filter="" aria-pressed="true">All</button><button data-filter="Owned">Owned</button><button data-filter="Bookmarks">Bookmarks</button></div>
+
+<dialog id="forum-filters"><button class="wc-x" data-close>{{ symbol('close') }}</button><h2>Filters</h2>{% for label in ['Your Activity','Pinned','Bookmarks','Owned'] %}<button class="wc-option" data-filter="{{ label }}" data-close>{{ label }}</button>{% endfor %}</dialog>
+<div class="wc-line"><button class="wc-sort" data-sort="Recent Comments,Most Votes,Most Comments,Newest">Recent Comments {{ symbol('arrow_drop_down',18) }}</button></div>
+{% else %}{{ search('Search discussions') }}
+<div class="wc-pills">{% for label in ['Your Activity','Bookmarks','Beginner','Data Visualization','Computer Vision','NLP','Neural Networks'] %}<button data-filter="{{ label }}">{{ label }}</button>{% endfor %}<button data-open="categories">More Filters</button></div>
+<div class="wc-line"><span></span><button class="wc-sort" data-sort="Recent Comments,Most Votes,Most Comments,Newest">Recent Comments {{ symbol('arrow_drop_down',18) }}</button></div>{% endif %}
+{% for group in ([1,0] if category else [-1]) %}<div class="wc-group">{% if category %}<h3>{{ 'Pinned topics' if group else 'All other topics' }}</h3>{% endif %}<div class="wc-results">{% for row in topics if (group==-1 or row.pinned==group) and (not reader_guest or category or row.forum=='across') %}{% if reader_guest %}{% set row=dict(row,mine=0,voted=0,saved=0,replied=0) %}{% endif %}<div class="wc-topic" data-item data-tags="{{ row.forum }} {{ 'Your Activity' if row.mine or row.id in own_replies or row.voted }} {{ 'Bookmarks' if row.saved }} {{ 'Owned' if row.mine }} {{ 'Pinned' if row.pinned }} {{ 'Beginner' if row.forum=='getting-started' }}" data-votes="{{ row.votes }}" data-comments="{{ row.comments }}" data-id="{{ row.id }}">
+{% if row.mine %}<img class="wc-author" src="/static/shared/avatar.svg" alt="">{% elif row.avatar %}<img class="wc-author" src="{{ row.avatar }}" alt="{{ row.author }}">{% endif %}
+<a href="{{ row.href }}"><h3>{% if row.pinned %}{{ symbol('push_pin',16) }}{% endif %}{{ row.title }}</h3><p>{{ row.author }} · {{ row.meta }}</p></a>{{ vote(row) }}<a href="{{ row.href }}#comments">{{ row.comments }} comments</a><button aria-label="More options for {{ row.title }}" data-share="{{ row.href }}" data-bookmark="{{ row.id }}" data-saved="{{ row.saved }}">{{ symbol('more_horiz',20) }}</button></div>{% endfor %}</div></div>{% endfor %}
+{{ empty(art) }}
+<dialog id="categories"><button class="wc-x" data-close>{{ symbol('close') }}</button><h2>Forums</h2>{% for forum in forums %}<a class="wc-option" href="/discussions/{{ forum.slug }}">{{ forum.title }}</a>{% endfor %}</dialog>
+{% call dialog('topic','New Topic','/discussions') %}<label>Forum<select name="forum">{% for forum in forums %}<option value="{{ forum.slug }}" {% if category and category.slug==forum.slug %}selected{% endif %}>{{ forum.title }}</option>{% endfor %}</select></label><input name="title" placeholder="Title" aria-label="Title" required maxlength="240"><textarea name="body" aria-label="Message" placeholder="Write your post" required></textarea><button class="wc-btn dark">Post Topic</button>{% endcall %}
+{% endif %}
+{% endblock %}

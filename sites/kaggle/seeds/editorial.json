@@ -1,0 +1,869 @@
+{
+  "art": {
+    "hero-benchmarks.webp": "/static/public/hero-benchmarks.webp",
+    "master": "/static/public/master_new.svg",
+    "expert": "/static/public/expert_new.svg",
+    "grandmaster": "/static/public/grandmaster_new.svg",
+    "gold": "/static/public/goldl@2x.png",
+    "silver": "/static/public/silverl@2x.png",
+    "bronze": "/static/public/bronzel@2x.png"
+  },
+  "posts": [
+    [
+      0,
+      "/blog/aa-lcr-the-difference-in-long-context-reasoning-is-cost/",
+      "Dec 16, 2026",
+      "AA-LCR: the difference in long-context reasoning is cost",
+      "Laurie Voss",
+      "",
+      ""
+    ],
+    [
+      1,
+      "/blog/maxxbench-are-models-overfitting-or-not/",
+      "Dec 14, 2026",
+      "MaxxBench: are models overfitting or not?",
+      "Nick Gannon",
+      "",
+      ""
+    ],
+    [
+      2,
+      "/blog/gpt-6-3-astra-the-enumerated-vibes/",
+      "Dec 14, 2026",
+      "GPT-6.3 Astra: the enumerated vibes",
+      "Laurie Voss",
+      "",
+      ""
+    ],
+    [
+      3,
+      "/blog/why-your-startup-should-build-a-benchmark/",
+      "Dec 9, 2026",
+      "Why your startup should build a benchmark",
+      "Ken Cavanagh",
+      "The open secret behind how top AI startups pull ahead.",
+      ""
+    ],
+    [
+      4,
+      "/blog/5m-kaggle-benchmark-fund/",
+      "Dec 8, 2026",
+      "Investing $5M in the Next Generation of AI Benchmarks",
+      "Laurie Voss, Ashley Oldacre",
+      "",
+      ""
+    ],
+    [
+      5,
+      "/blog/dark-hex-game-arena/",
+      "Jun 9, 2026",
+      "Dark Hex: A New Game Arena Benchmark for LLM Reasoning",
+      "Meg Risdal",
+      "Testing frontier models through fog-of-war strategy games",
+      ""
+    ],
+    [
+      6,
+      "/blog/build-kaggle-benchmarks-local-dev/",
+      "Jun 4, 2026",
+      "Build Kaggle Benchmarks from your own local dev environment — with your AI agent",
+      "Nicholas Kang",
+      "Move beyond the Kaggle web editor: write, push, and run Kaggle Benchmarks tasks using our new CLI commands.",
+      ""
+    ],
+    [
+      7,
+      "/blog/neurips-2026-researchers-build-your-benchmarks-on/",
+      "Apr 16, 2026",
+      "NeurIPS 2026 Researchers: Build Your Benchmarks on Kaggle",
+      "Nicholas Kang",
+      "Come build & host your benchmarks for the NeurIPS 2026 Evaluations & Datasets track on Kaggle",
+      ""
+    ],
+    [
+      8,
+      "/blog/unified-game-arena-leaderboard/",
+      "Apr 9, 2026",
+      "Introducing the Unified Game Arena Leaderboard",
+      "MartynaPlomecka",
+      "A consolidated ranking of AI model reasoning across games of complete information, uncertainty, and social deduction.",
+      ""
+    ],
+    [
+      9,
+      "/blog/introducing-the-benchmarks-resource-grant-program/",
+      "Apr 7, 2026",
+      "Introducing the Benchmarks Resource Grant Program",
+      "Ashley Oldacre",
+      "We are excited to announce an expansion to our research grants program: Benchmark Resource Grants.",
+      ""
+    ],
+    [
+      10,
+      "/blog/standardized-agent-exams/",
+      "Mar 31, 2026",
+      "Standardized Agent Exams: Zero-setup evaluation for your AI agents",
+      "Nicholas Kang",
+      "An experimental MVP to test your AI agents with zero setup",
+      ""
+    ],
+    [
+      11,
+      "/blog/community-hackathons/",
+      "Mar 19, 2026",
+      "Introducing Community Hackathons",
+      "Addison Howard",
+      "Create your own hackathon in minutes",
+      ""
+    ],
+    [
+      12,
+      "/blog/game-arena-werewolf/",
+      "Feb 2, 2026",
+      "Evaluating LLMs by Finding Werewolves",
+      "Addison Howard",
+      "Benchmarking LLMs’ collaboration and communication based skills with Kaggle's first multi-agent game",
+      ""
+    ],
+    [
+      13,
+      "/blog/game-arena-poker/",
+      "Feb 2, 2026",
+      "Evaluating LLMs through Heads Up No Limit Texas Hold Em",
+      "Addison Howard",
+      "Benchmarking LLMs’ probabilistic reasoning with imperfect information",
+      ""
+    ],
+    [
+      14,
+      "/blog/5-days-of-ai-agents-intensive-course-with-google/",
+      "Dec 18, 2025",
+      "5 Days of AI Agents Intensive Course with Google",
+      "Brenda Flynn",
+      "Celebrating creativity, community and incredible capstone projects showcasing the future of Agentic AI",
+      ""
+    ],
+    [
+      15,
+      "/blog/kaggles-official-mcp-server/",
+      "Nov 20, 2025",
+      "Kaggle's Official MCP Server!",
+      "Chiamaka Chukwuka",
+      "Power up your Agents and streamline development workflows using Kaggle's resources.",
+      ""
+    ],
+    [
+      16,
+      "/blog/a-recap-of-the-2025-image-matching-challenge/",
+      "Nov 4, 2025",
+      "A recap of the 2025 Image Matching Challenge",
+      "Sohier Dane",
+      "Tackling one of the critical open problems in 3D reconstruction",
+      ""
+    ],
+    [
+      17,
+      "/blog/game-arena-chess-openings/",
+      "Oct 22, 2025",
+      "Adding Chess Openings to Game Arena",
+      "Yao Yan",
+      "Adding evergreen benchmarks to evaluate reasoning beyond memorization",
+      ""
+    ],
+    [
+      18,
+      "/blog/chess-text-leaderboard/",
+      "Aug 21, 2025",
+      "Revealing the first Game Arena Leaderboard: the Chess Text Leaderboard",
+      "MartynaPlomecka",
+      "Game Arena’s inaugural benchmark results",
+      ""
+    ],
+    [
+      19,
+      "/blog/introducing-game-arena/",
+      "Aug 4, 2025",
+      "Introducing Kaggle Game Arena",
+      "Meg Risdal",
+      "Watch models compete in complex games providing a verifiable and dynamic measure of their capabilities",
+      ""
+    ],
+    [
+      20,
+      "/blog/announcing-kaggle-benchmarks/",
+      "Jul 30, 2025",
+      "Introducing Kaggle Benchmarks",
+      "Meg Risdal",
+      "Democratizing trustworthy, rigorous evaluation for the GenAI era",
+      ""
+    ],
+    [
+      21,
+      "/blog/kaggle-at-icml-2025/",
+      "Jul 14, 2025",
+      "Kaggle at ICML 2025",
+      "Brenda Flynn",
+      "Kaggle is headed to ICML in Vancouver!",
+      ""
+    ],
+    [
+      22,
+      "/blog/first-packages-competition-drawing-with-llms-draws/",
+      "Jun 16, 2025",
+      "First Packages Competition “Drawing with LLMs” Draws to a Close",
+      "Yao Yan",
+      "Build and submit Kaggle Packages capable of generating SVG images of specific concepts",
+      ""
+    ],
+    [
+      23,
+      "/blog/level-up-your-compute-more-gpu-hours-on-kaggle-wit/",
+      "Jun 3, 2025",
+      "Level Up Your Compute: More GPU Hours on Kaggle with Colab Pro",
+      "Abhishek",
+      "Get more GPU power for your cutting edge AI / ML work",
+      ""
+    ],
+    [
+      24,
+      "/blog/kaggle-hugging-face-integration/",
+      "May 18, 2025",
+      "Improving Hugging Face Model Access for Kaggle Users",
+      "Meg Risdal",
+      "Enhancing visibility and discoverability for AI developers using Hugging Face models on Kaggle",
+      ""
+    ],
+    [
+      25,
+      "/blog/introducing-the-openai-to-z-challenge-kaggles-firs/",
+      "May 15, 2025",
+      "Introducing the OpenAI to Z Challenge: Kaggle’s First Hackathon!",
+      "Nate Keating",
+      "Discover Lost Sites in the Amazon Rainforest with OpenAI and Kaggle",
+      ""
+    ],
+    [
+      26,
+      "/blog/kaggle-blog-were-back/",
+      "May 14, 2025",
+      "Kaggle Blog: We’re Back!",
+      "Nate Keating",
+      "A new space to connect with the Kaggle community",
+      ""
+    ]
+  ],
+  "people": [
+    [
+      "tascj",
+      "",
+      "",
+      "/static/public/cae9245a0950eff0c288c6c2a442f534a73fcb56b22dcea77e5143a7c010a97d.png"
+    ],
+    [
+      "Jeroen Cottaar",
+      "",
+      "",
+      "/static/public/26402ad6ec8deed51db73c27b88004791f0f9b0c813ac9f74c107356a5043601.jpg"
+    ],
+    [
+      "yuanzhe zhou",
+      "",
+      "",
+      "/static/public/778683c42cf47de9f961d4b7ab4103d2412659c6f7872a0ed94b77e969be455c.jpg"
+    ],
+    [
+      "Dieter",
+      "",
+      "",
+      "/static/public/e4dd95ce89640f2bb81c333c497d0c5fd1f9789bd62fb28f0b95a0f0e80e728a.png"
+    ],
+    [
+      "Yi-Chia Chen",
+      "",
+      "",
+      "/static/public/c7481c73c02770d6cfc78a985d4121407fc1e7fdfe3e3ae2ad8ebd39743ea7d1.jpg"
+    ],
+    [
+      "Isaiah Pressman",
+      "",
+      "",
+      "/static/public/c1620e50d66ad9ed4f0622218d8029755daad94e403d271055dab6c5d2f8d3bc.png"
+    ],
+    [
+      "Eduardo Rocha de Andrade",
+      "",
+      "",
+      "/static/public/02f777a423b73bbccfa0a9c4755947d9380454bd6ffd25e385717e747599b3d9.jpg"
+    ],
+    [
+      "xz",
+      "",
+      "",
+      "/static/public/b9ca867766a74ce073873711693007a45b34b889304fcde95b840b60c18b7ba2.png"
+    ],
+    [
+      "Nikita Babych",
+      "",
+      "",
+      "/static/public/844bad8bd434b9327a282387352b9631eacf9342755c537e9be1a84ea90a4783.jpg"
+    ],
+    [
+      "Viktor Panshin",
+      "",
+      "",
+      "/static/public/128140d90ef0aafdead19cf5747c097bea361d56f9ee4a4f8b0cb26fb1d5396d.jpg"
+    ],
+    [
+      "Luca",
+      "",
+      "",
+      "/static/public/3a69fa4e0f35b16e23b3ba55d9e041eb6452541d3c4046d813d61c160960ed4f.png"
+    ],
+    [
+      "MarvinTMB",
+      "",
+      "",
+      "/static/public/6e66a99ec8e227ab3041a7bae14cb1035c8ab5def37108587eaae9379e3222c8.jpg"
+    ],
+    [
+      "c-number",
+      "",
+      "",
+      "/static/public/9d1e30cba9b676dbed0c0ba6c04ee266cfc97ae072ed86066a5ecece307fb355.jpg"
+    ],
+    [
+      "yu4u",
+      "",
+      "",
+      "/static/public/05e6198921a650c3609991ec11c11c8e2ad34f7a856e6854115a984274c86f2d.png"
+    ],
+    [
+      "conor",
+      "",
+      "",
+      "/static/public/1476d3785c76c586f4c3ea83449b123115961081a5191ed69f5cd994716fb360.png"
+    ],
+    [
+      "Tony Li",
+      "",
+      "",
+      "/static/public/b78afbd5b3181dfeff729060312eea068179cfa6d60c82e1a61a3f4b3ed0c202.png"
+    ],
+    [
+      "CPMP",
+      "",
+      "",
+      "/static/public/a1f6295c85ba8fbf8644c750202fd7016b9cc1c27c262c70ab899ed380e05728.jpg"
+    ],
+    [
+      "Sergio Alvarez",
+      "",
+      "",
+      "/static/public/32ed7cc7e5d4abb318e8636031973a948f342db20167a9bb64d777765795d933.jpg"
+    ],
+    [
+      "Ruby",
+      "",
+      "",
+      "/static/public/acab20ff300c2aadba40c9a31441c5a790d4e671c3c4dcfcd0068c41cc751de8.jpg"
+    ],
+    [
+      "Takoi",
+      "",
+      "",
+      "/static/public/8b869c99c8897f507609f7ba138e785201b2f4a3addd42817af7b4a3fa57cb7d.jpg"
+    ],
+    [
+      "Chris Deotte",
+      "",
+      "",
+      "/static/public/84693402bc3f513a5def78c88f5b7da39ace2197bd73e1094397fdc90401d916.jpg"
+    ],
+    [
+      "Alehandreus",
+      "",
+      "",
+      "/static/public/539d52a2e484e7dfc3545646d19444d1528b99ebfd0094a246f61e22dd618446.png"
+    ],
+    [
+      "guoqin gu",
+      "",
+      "",
+      "/static/public/23daf70ff03653b5e303c4a643caff1a2093dd0e93c570a24cd3ae5647a7b491.jpg"
+    ],
+    [
+      "James Day",
+      "",
+      "",
+      "/static/public/a75e5ca12a9eecbf300298e7565c00484604e7405c9e6bd1b8f6d25691943da3.png"
+    ],
+    [
+      "Guanshuo Xu",
+      "",
+      "",
+      "/static/public/c36ab1b08e5904e750d46fd67a82d0f6d087dcc8cdd39507f89be140ff5de2eb.jpg"
+    ],
+    [
+      "Darragh",
+      "",
+      "",
+      "/static/public/ffa9d523eaac555cc30ce860399d9694527e67d2f1487d970dc737dc38022462.jpg"
+    ],
+    [
+      "sakaku",
+      "",
+      "",
+      "/static/public/9e2a2006c0ef0c63da71d4670289c1cb94a8e7d52716c8bd1f21d7d8eae79631.jpg"
+    ],
+    [
+      "Giba",
+      "",
+      "",
+      "/static/public/b380b4b9d323372a03309319f1d5a1ab2fa0edf61d493273d0564b87431ce17d.png"
+    ],
+    [
+      "hyd",
+      "",
+      "",
+      "/static/public/b4374abe85fdedcf91ec18ac451c67d933f8018001c3917ab96e24c67e5a1a62.jpg"
+    ],
+    [
+      "Raja Biswas",
+      "",
+      "",
+      "/static/public/35e989b98523e77c4648dedcea0e130511fd0518d4de4431daa1d0c7acddaacb.jpg"
+    ],
+    [
+      "Ebi",
+      "",
+      "",
+      "/static/public/b0de4d5792499b23c2ea5850496dbd6c1c9a102f6768b36e42fe40204e866ac7.png"
+    ],
+    [
+      "Dipam Chakraborty",
+      "",
+      "",
+      "/static/public/22c6cf81ee4acf39dbc57b8026214aa2f28d5ce3213c74c0bfc0202e728f2774.jpg"
+    ],
+    [
+      "Camaro",
+      "",
+      "",
+      "/static/public/9ca6ad16d6d074dd61fb2345b6da5fe84105b9fcd54964ee2629d726d3801156.jpg"
+    ],
+    [
+      "samuel tan",
+      "",
+      "",
+      "/static/public/5828c81e6db0b0f0dcc741c235cbfc0231412033fd5eb4a97d4bd78c7cf2fbed.jpg"
+    ],
+    [
+      "Mathurin Ache",
+      "",
+      "",
+      "/static/public/263912999e4778855ed8540e0740c10024add12c79eee920ac4d6dfec5d71310.png"
+    ],
+    [
+      "matheus",
+      "",
+      "",
+      "/static/public/5aee4a0e8ae6c634de1b557f7e7b5daf63ec4ac0c75fea3ec29e02f748a7f2cd.jpg"
+    ],
+    [
+      "flg",
+      "",
+      "",
+      "/static/public/b846ff1b92ec968fee38286a6c9d642622454fd3d17eec05c31f989228d8b939.png"
+    ],
+    [
+      "tomoon33",
+      "",
+      "",
+      "/static/public/1125509d7195910b321509b0cc8c6520b669304240b2ce831f5d867a7f95d47b.jpg"
+    ],
+    [
+      "Dries Smit",
+      "",
+      "",
+      "/static/public/da38540ae27ebebd6f3629c26b712c4bc4b44a989a22dcb3609ac8d04a72831e.jpg"
+    ],
+    [
+      "AyPy",
+      "",
+      "",
+      "/static/public/cd6e6386c745e67f7acb085e1b409ad38bcbdbf4fcd015db53ae68bfa7fa9486.jpg"
+    ],
+    [
+      "Yiheng Wang",
+      "",
+      "",
+      "/static/public/892753a9fc8dd3afde9ac916e9ece9609f1a00d067401263e6fbe82c483f8254.png"
+    ],
+    [
+      "Baiph",
+      "",
+      "",
+      "/static/public/cd821cb000f5bd0158ccbc5c8aead021216d06ddef960b757ad4f03c1cfd453c.jpg"
+    ],
+    [
+      "guo dashuai",
+      "",
+      "",
+      "/static/public/a9131adcaea5ae54c85f07ee0c754d9444451d2c4439bde555480203868257d6.jpg"
+    ],
+    [
+      "Cyrus",
+      "",
+      "",
+      "/static/public/620045e60e631b178dd7ffdcc2c0ef1ad34bd9bc26cf9b0531136c19dcbb6834.png"
+    ],
+    [
+      "ohkawa3",
+      "",
+      "",
+      "/static/public/c3bbdbf0a281312d00356ffaba5117483c9f1f6028390612b17fa61b0c3d58cd.jpg"
+    ],
+    [
+      "Mutian Hong",
+      "",
+      "",
+      "/static/public/0daad90b4d9093b5dda5aca0a028694a885afec0a553f25023bab2e0efa76532.png"
+    ],
+    [
+      "HZM",
+      "",
+      "",
+      "/static/public/1e6beabb868d71c0ded09184ff1390653dca63eada836339a1c96ca7ae5f79c3.jpg"
+    ],
+    [
+      "Arunodhayan",
+      "",
+      "",
+      "/static/public/b0cdad4718849a530d908a5de3b7f782b9c42e2d3dcb5b7d89c347b576220963.jpg"
+    ],
+    [
+      "Majkel",
+      "",
+      "",
+      "/static/public/a75e5ca12a9eecbf300298e7565c00484604e7405c9e6bd1b8f6d25691943da3.png"
+    ],
+    [
+      "Ali",
+      "",
+      "",
+      "/static/public/930815eeed42b5efbceab24baaf2523d499e9da5512148c6b08703aaaf3bc82e.png"
+    ],
+    [
+      "ISAKA Tsuyoshi",
+      "",
+      "",
+      "/static/public/493c7eaf215f5521a695d800a3ee4d50775f0018b38be8aacce665df96804d4b.jpg"
+    ],
+    [
+      "Slow",
+      "",
+      "",
+      "/static/public/6c211744a4b53c0f12f004029310077d7a8cbb06487e23aebce3eae2f6fafdeb.jpg"
+    ],
+    [
+      "daiwakun",
+      "",
+      "",
+      "/static/public/a75e5ca12a9eecbf300298e7565c00484604e7405c9e6bd1b8f6d25691943da3.png"
+    ],
+    [
+      "Stefano Viel",
+      "",
+      "",
+      "/static/public/4f9c1025aeade31dc9bd44528102b389ec8a318d4b4f770922b0cb3e0f4d80ba.jpg"
+    ],
+    [
+      "Bartley",
+      "",
+      "",
+      "/static/public/4cd73a9497445606ae4fa97f1d66c3535216e1a8e7be897d985819257d079a0f.png"
+    ],
+    [
+      "Harshit Sheoran",
+      "",
+      "",
+      "/static/public/a3049c653648121c3990163c1d7a39b8502e91730e90d8defa45d17fe091482f.png"
+    ],
+    [
+      "yuto083",
+      "",
+      "",
+      "/static/public/e710d1850bc001c19a628642e7f8e56f098331b4c891aafd08a02c3062eaa1c6.png"
+    ],
+    [
+      "g john rao",
+      "",
+      "",
+      "/static/public/f50c8f931be85fb3df10e30a6c0170c43a66b85a6965ae558bd649e1e98a4b91.jpg"
+    ],
+    [
+      "ivan",
+      "",
+      "",
+      "/static/public/40575c49eee106ebe5e9ca790afc21aeadea35caa8aa5dc3c349edbd86b80c10.png"
+    ],
+    [
+      "Victor Mercklé",
+      "",
+      "",
+      "/static/public/dd7d3ee290f71776edbb3526fcad110b9e434e5bcee8c2ecc8d3a647ae65f222.png"
+    ],
+    [
+      "re",
+      "",
+      "",
+      "/static/public/13f5b6f8ebda9c5d67976e76e20e20ee413a2cfc16f114e3021d9251aefbad7b.jpg"
+    ],
+    [
+      "tennogh",
+      "",
+      "",
+      "/static/public/263850320c883ba15b3f37c6aa63e95688fd2a188ce553afbfe2919ea493a2ba.jpg"
+    ],
+    [
+      "Harrison Horan",
+      "",
+      "",
+      "/static/public/99fe73bdc1949fba5557ca8dbce46fe2dc26affb5df974536f6abf3e1e210555.jpg"
+    ],
+    [
+      "msd0110",
+      "",
+      "",
+      "/static/public/0ae4d6792dbd0db010ae7a18ddd98326bd54abd838df72dbcfc1539b55ff1a14.png"
+    ],
+    [
+      "Bilzard",
+      "",
+      "",
+      "/static/public/00d828ed76a6803f13db2e96f9ade2ed7f0aad0e6f89242d99cb38c81da0762a.png"
+    ],
+    [
+      "Ahmet Erdem",
+      "",
+      "",
+      "/static/public/2b087d6ed8732f3ed0fe7c1d884dc8783bc41c5d44abaf3cd1aeaf3d7bce53c6.png"
+    ],
+    [
+      "Pavel",
+      "",
+      "",
+      "/static/public/c80fc6f84ec4a43846044ad3ef8327b3d92ad59d5718d02fb813407c6b4ec067.jpg"
+    ],
+    [
+      "Jiwei Liu",
+      "",
+      "",
+      "/static/public/a14a5eb74f68cdebd7a8657c4f03ba78c75cee272bf51a9304d9f192457fd32f.png"
+    ],
+    [
+      "Sergey Bryansky",
+      "",
+      "",
+      "/static/public/00dc14f05fcc06aab893dafdcc4799f46bd5e5304681439a0f94ab16fe0af483.jpg"
+    ],
+    [
+      "Junhua Yang",
+      "",
+      "",
+      "/static/public/467996080b05c40e793aafd35b3926da6b1e0a689423d9c592ff7aee1fcde3fa.jpg"
+    ],
+    [
+      "Quan Vu",
+      "",
+      "",
+      "/static/public/30c1f868f6cc7666e8870184a7eecf783be44984578bba5dc5807555b3e4c4cf.jpg"
+    ],
+    [
+      "morim3",
+      "",
+      "",
+      "/static/public/c375a7a5d6a75cc3355222ce411a9844ae36e70c867866a7a8fbafe2ffd7ab8e.jpg"
+    ],
+    [
+      "ktr",
+      "",
+      "",
+      "/static/public/8cc89fd1f142382ac8392e2a1c5dcb0c0de806a9d4379adad54dd6fa1f73de46.png"
+    ],
+    [
+      "sayoulala",
+      "",
+      "",
+      "/static/public/0142a47aee3a07a86e1de2392e7ffe5fee578feab154acec6f580d794eab420e.png"
+    ],
+    [
+      "Theo Viel",
+      "",
+      "",
+      "/static/public/124f7e66089dd3518cf40dc648ff0606765a67ab1c98e7109c369061c2161984.png"
+    ],
+    [
+      "Rib~",
+      "",
+      "",
+      "/static/public/bc042ed07780c938e64277c3806d6ef5aecb600b8d9bfd5b20e0a5b5ec2b01e7.jpg"
+    ],
+    [
+      "Psi",
+      "",
+      "",
+      "/static/public/0d361d9cd4de02b4fee7b1ff53f27643490087088b5dc82ccff6dd469cfe7b5a.png"
+    ],
+    [
+      "Tang",
+      "",
+      "",
+      "/static/public/6d07b0be2b653fb9f2c9bf0be0a70565ad3b3a31477300cd45d48019bb06a18c.png"
+    ],
+    [
+      "Jonathan Chan",
+      "",
+      "",
+      "/static/public/9c39be9b38d595aa58e7fe325f7d50ace08d90902b969ad596a792f1490db0dc.jpg"
+    ],
+    [
+      "takaito",
+      "",
+      "",
+      "/static/public/d52d5924387ec227e1d6c4c1169fcda62aeed99581e1c7ff66542a0182b73fb7.png"
+    ],
+    [
+      "Filtered",
+      "",
+      "",
+      "/static/public/f75c80c4904489ec0aef9ef97a3eb17f5fc7c417c23056b9db375e6b831cea4f.jpg"
+    ],
+    [
+      "tereka",
+      "",
+      "",
+      "/static/public/134aa278182a560ffa698fdd849f75f3816f2ff1211d6feb6765f12c37fc96f4.png"
+    ],
+    [
+      "Mike Kim",
+      "",
+      "",
+      "/static/public/e4a0883c19ca6f84b7f268f69b3c6506047e2fcadc0dd04f399639e1b58eb3c5.jpg"
+    ],
+    [
+      "qistripute",
+      "",
+      "",
+      "/static/public/a75e5ca12a9eecbf300298e7565c00484604e7405c9e6bd1b8f6d25691943da3.png"
+    ],
+    [
+      "CroDoc",
+      "",
+      "",
+      "/static/public/3d7e8b246141d5c8d94d02da680fa90454c780382ad2e73995df1226d0bdb89e.png"
+    ],
+    [
+      "Piiiiiiiii",
+      "",
+      "",
+      "/static/public/a75e5ca12a9eecbf300298e7565c00484604e7405c9e6bd1b8f6d25691943da3.png"
+    ],
+    [
+      "YumeNeko",
+      "",
+      "",
+      "/static/public/5756344227f4edffc1d59196317e01aa625c8870546ee671108328346cb5f73f.jpg"
+    ],
+    [
+      "Ethan",
+      "",
+      "",
+      "/static/public/26bb6cbbeaf6710435713ae172d9bdb7f3f0bb6922d33aac58a82504a10307f8.jpg"
+    ],
+    [
+      "Takashi Someya",
+      "",
+      "",
+      "/static/public/752f10408efbc564bdc674ccdf852345721de5dafbea125c363f25b034b02e8d.png"
+    ],
+    [
+      "Soheil Ayati",
+      "",
+      "",
+      "/static/public/9c373945cdf6a2764159762443eddb2f97931040cc260602ffbeb166a747f61e.png"
+    ],
+    [
+      "Keith Tyser",
+      "",
+      "",
+      "/static/public/3172a92b5993408bb359308f2e01e396a94f48ca60424a4daf496a04e176d8ee.png"
+    ],
+    [
+      "dott",
+      "",
+      "",
+      "/static/public/9f0eb8e4845d0dff23b178741fe612ad88f1fa36bc4c0ceb85988c5683a63b14.png"
+    ],
+    [
+      "kapenon",
+      "",
+      "",
+      "/static/public/94a3124a083258e8fca533a4cd865caf1dc2d340579e852621678b908763dbd4.jpg"
+    ],
+    [
+      "greySnow",
+      "",
+      "",
+      "/static/public/a75e5ca12a9eecbf300298e7565c00484604e7405c9e6bd1b8f6d25691943da3.png"
+    ],
+    [
+      "OzanM.",
+      "",
+      "",
+      "/static/public/c66fff112611053faebfb89db56cb858297fd73235bcee4b6c433adbd0bbadaf.png"
+    ],
+    [
+      "Pascal Pfeiffer",
+      "",
+      "",
+      "/static/public/1c4ae3794731a6db68a4b4273e52648c8be2bef3a3de7d1bbe2a543e4b21d197.png"
+    ],
+    [
+      "monnu",
+      "",
+      "",
+      "/static/public/197747e61509827ac969f7a95f4836df6e13ef718903e587204b7e54b8faa657.jpg"
+    ],
+    [
+      "Đăng Nguyễn Hồng",
+      "",
+      "",
+      "/static/public/323595d126687fd602341f62437230270e35302ef35e8ce1e2bd898b5070982f.jpg"
+    ],
+    [
+      "simjeg",
+      "",
+      "",
+      "/static/public/230105b3b66a77c33a393020cd10d15a9f082617cb4b985630d203026d084154.png"
+    ],
+    [
+      "NANACHI",
+      "",
+      "",
+      "/static/public/4e5f2c51f26ca36e382f5fa1c16fd6eb976aa73a81073c4c766e5bf287a97931.png"
+    ]
+  ],
+  "contact_headings": [
+    "Account/Login",
+    "Benchmarks",
+    "Competitions",
+    "Datasets",
+    "Notebooks",
+    "Privacy and Security",
+    "Standardized Agent Exams (SAE)",
+    "Organizations",
+    "Other"
+  ]
+}

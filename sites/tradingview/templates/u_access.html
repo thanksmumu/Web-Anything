@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="/static/wave2_a/access.css">
+<script src="/static/wave2_a/access.js" defer></script>
+<template id="ua-find-account">
+  <form class="ua-email ua-recovery" autocomplete="off">
+    <button type="button" data-access-back aria-label="Back">{% from 'u_icons.html' import mark %}{{ mark('down') }}</button>
+    <h2>Find your account</h2>
+    <label>Email, username or phone number including country code<input required name="account" maxlength="100" autocomplete="off"></label>
+    <div role="status"></div><button class="ua-primary" type="submit">Search</button>
+  </form>
+</template>

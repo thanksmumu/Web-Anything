@@ -1,0 +1,97 @@
+{
+  "team.png": [
+    "meal_plan",
+    2,
+    "f366e91f0d0b4338e811dc4bc3b28988c70cb711d5f37fff8aa4252367f40155"
+  ],
+  "setup.png": [
+    "meal_plan",
+    6,
+    "67f23cac047c709c413fb3e6f87f75500543767516692f31d87a0f6f12031ff7"
+  ],
+  "orders.png": [
+    "meal_plan",
+    8,
+    "d2f87b4b4099f69fc5680ff1e5bc222b303304deea02c076fb2cc2794668ae78"
+  ],
+  "custom.png": [
+    "meal_plan",
+    5,
+    "5a71ee2d923d62f989efcf09866979b6b4c74ed61e4efa7a396a6abd6ac0ae6b"
+  ],
+  "merchant.webp": [
+    "merchants",
+    9,
+    "1edf5a2b532bec043eb9bd56fd4beb6ba0d3b108f2ebcdc4ed972208ff186691"
+  ],
+  "merchant-logo.svg": [
+    "merchants",
+    14,
+    "6a3fceeb4a71cab58d921e819d361d0e9a84bb96690c115e54408e85b8425c4d"
+  ],
+  "listed.webp": [
+    "merchants",
+    7,
+    "958498df029bdf13d36e9e6c2cd3d4b6bb0f5948ede85c94e4dd9f7b054dd53e"
+  ],
+  "direct.webp": [
+    "merchants",
+    6,
+    "14feaf9449e95aad0cf21c255833a492e6cb94cff0742bc370b0cc411e4a1dc1"
+  ],
+  "insights.webp": [
+    "merchants",
+    3,
+    "177007364200dc6d0be09d4071609a0baca9c74f5f50f4fa0906dbfa17b96121"
+  ],
+  "connections.webp": [
+    "merchants",
+    4,
+    "0a21a269a64b1661d8daedb7d2f14b4292790674c08b77e14acb0b95ab3fee4d"
+  ],
+  "tools.webp": [
+    "merchants",
+    5,
+    "c1a5429d2dcc760511e9133825fe3d0283beefe31342d897406dadc0a19a9266"
+  ],
+  "advantage.webp": [
+    "merchants",
+    8,
+    "3afb0aa2d0e6d2f59e02509e594c78d4e0249fe2fe731ae4fc72621acca44d87"
+  ],
+  "signup.jpeg": [
+    "merchants_s_signup",
+    7,
+    "cf8eb79c0c095039a4524e0e89a9d1df476644459422f9b0e05795d1e565308f"
+  ],
+  "grow.svg": [
+    "merchants_s_signup",
+    16,
+    "c18d9d24f5a2f2e74e22ed8f1eee20b19169a6c0efe0c5d2ba4cf920672e95bd"
+  ],
+  "support.svg": [
+    "merchants_s_signup",
+    14,
+    "4d368059482946e0d79f31f76bbfe7a68e8cfe1027f9ca49c988a7074101095b"
+  ],
+  "bag.webp": [
+    "merchants_s_signup",
+    5,
+    "754c5b2a949a01dfd6bea4d798518a33ec0f8692414571f9022923114e020f68"
+  ],
+  "start.webp": [
+    "merchants_s_signup",
+    2,
+    "7ee274ea2392021d4d69301d3c52148808251478593ebf12fddd4514dab997b4"
+  ],
+  "plan.webp": [
+    "merchants_s_signup",
+    1,
+    "4c293bccc52fe08645ba074bbed21f5edba2682eba30415ac90a128ee0bbc9f1"
+  ],
+  "sell.webp": [
+    "merchants_s_signup",
+    0,
+    "fbf2c5059090038a79bfe479e5a27894cbe9f16ed2fd7115e464ecca91479fda"
+  ]
+}

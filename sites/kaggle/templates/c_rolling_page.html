@@ -1,0 +1,33 @@
+{% extends 'work_shared.html' %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_b/notebook/reading.css">{% endblock %}
+{% block panel %}
+<div class="wc-line wc-byline"><img src="/static/wave2_b/e43b1419d76139fc43737d7c.png" width="32" height="32" alt=""><a href="/organizations/kaggle">Kaggle · Getting Started Prediction Competition · Ongoing</a><a class="wc-btn dark" href="/c/titanic?submit=true">Submit Prediction</a></div>
+<img class="rolling-ship" src="/static/wave2_b/1ee53ea1728c9787dc54c7ee.png" alt=""><h1>{{ competition.title }}</h1><p class="wc-rolling-intro">Start here! Predict survival on the Titanic and get familiar with ML basics</p>
+<nav class="wc-tabs wide">{% for label in ['Overview','Data','Code','Models','Discussion','Leaderboard','Rules'] %}<a href="/competitions/titanic{{ '/'+label|lower if not loop.first }}" class="{{ 'active' if label=='Discussion' }}">{{ label }}</a>{% endfor %}</nav>
+<article class="wc-rolling"><div class="wc-line"><div>{% if thread.image %}<img src="{{ thread.image }}" alt="">{% endif %}{{ thread.author }} · Posted 13 years ago · <b>Kaggle Staff</b></div>{{ vote(thread,'rolling') }}<button aria-label="More Options for this Topic" data-share="{{ request.path }}">{{ symbol('more_vert') }}</button></div><h2>{{ thread.title }}</h2><p>{{ thread.body }}</p>
+<form id="reactions" action="{{ '/account/login' if g.guest else request.path+'/reaction' }}" method="{{ 'get' if g.guest else 'post' }}">
+  {% for label,image,count in rolling_reactions %}
+    <button title="{{ label }}" name="choice" value="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.index0 in rolling_selected else 'false' }}"><img alt="{{ label }}" src="/static/wave2_b/notebook/{{ image }}">{{ count+(loop.index0 in rolling_totals) }}</button>
+  {% endfor %}
+  <button type="button" popovertarget="reaction-picker" aria-label="Add Reaction" title="Add Reaction">{{ symbol('add_reaction',20) }}</button>
+  <div popover id="reaction-picker">{% for label,image,count in rolling_reactions %}<button name="choice" value="{{ loop.index0 }}" title="{{ label }}"><img src="/static/wave2_b/notebook/{{ image }}" alt="{{ label }}"></button>{% endfor %}</div>
+</form></article>
+<p class="wc-line">{{ symbol('lock',18) }} This topic is locked for replies.</p>
+<section id="rolling-comments">
+  <header>{{ symbol('comment',24) }}<h3>43 Comments</h3><a href="#appreciation">3 appreciation comments</a>
+    <details><summary>{{ {'newest':'Newest','oldest':'Oldest','votes':'Most Votes'}.get(rolling_order,'Hotness') }}</summary>
+      <div>{% for key,label in [('hotness','Hotness'),('newest','Newest'),('oldest','Oldest'),('votes','Most Votes')] %}<a href="?sort={{ key }}#rolling-comments">{{ label }}</a>{% endfor %}</div>
+    </details>
+  </header>
+  {% for comment in rolling_comments %}
+    <article id="comment-{{ comment.id }}">
+      {% if comment.portrait %}<img src="/static/wave2_b/notebook/{{ comment.portrait }}" width="48" height="48" alt="">{% else %}<span>{{ symbol('person',28) }}</span>{% endif %}
+      <div><strong>{{ comment.author }}</strong><small>Posted {{ comment.age }}{% if comment.author=='Will Cukierski' %} · Kaggle Staff{% endif %}</small></div>
+      <form action="{{ '/account/login' if g.guest else request.path+'/comments/'+comment.id|string+'/vote?sort='+rolling_order }}" method="{{ 'get' if g.guest else 'post' }}"><button class="wc-vote" aria-label="Upvote" aria-pressed="{{ 'true' if comment.voted and not g.guest else 'false' }}">{{ symbol('arrow_drop_up',18) }}<span>{{ comment.votes+comment.voted }}</span></button></form>
+      <details><summary aria-label="More Options for this Comment">{{ symbol('more_vert',20) }}</summary><div><button data-share="{{ request.path }}#comment-{{ comment.id }}">Copy link</button></div></details>
+      <p>{{ comment.body }}</p>
+    </article>
+  {% endfor %}
+  <section id="appreciation"><h3>3 appreciation comments</h3>{% for comment in rolling_comments if comment.body|length<40 and 'idea' in comment.body|lower %}<a href="#comment-{{ comment.id }}">{{ comment.author }} · {{ comment.body }}</a>{% endfor %}</section>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'ideas_base.html' %}
+{% block title %}Yield Curves — TradingView{% endblock %}
+{% block footer %}{% endblock %}
+{% block body %}
+<section class="wb-wrap wb-yields" data-curves='{{ curves|tojson }}'>
+<h1>Yield Curves</h1><div class="wb-row wb-ybar"><button class="selected" data-yield="Chart">Chart</button><button data-yield="Map">Map</button><span class="wb-space"></span>{% for label in ['Settings','Download and share','Fullscreen mode'] %}<button class="wb-btn" title="{{ label }}" aria-label="{{ label }}" data-yield="{{ label }}">{{ wb_icon('yield'+(loop.index+5)|string) }}</button>{% endfor %}</div>
+<div class="wb-yplot"><canvas id="wb-ycanvas"></canvas><div id="wb-ylabels"></div><div class="wb-brand">{{ wb_icon('yield15') }}{{ wb_icon('yield14') }}</div></div>
+<div class="wb-row wb-yheading"><h2>Compare yields</h2><span class="wb-space"></span><button class="wb-btn" aria-label="Collapse table" data-yield="collapse">{{ wb_icon('yield16') }}</button><button class="wb-btn" aria-label="Maximize table" data-yield="maximize">{{ wb_icon('yield17') }}</button></div>
+<div id="wb-ytable"><table><thead><tr><th></th><th>Country</th><th>On date</th>{% for period in ['1M','3M','6M','1Y','2Y','3Y','5Y','7Y','10Y','20Y','30Y'] %}<th>{{ period }}</th>{% endfor %}<th></th><th></th></tr></thead><tbody></tbody></table><button class="wb-btn" data-yield="add">{{ wb_icon('yield18') }}Add</button></div>
+<template id="wb-yrow"><tr><td><input type="checkbox" checked></td><td><img src="/static/shared/71bfd6b1db0f03e8.svg" alt=""> USA</td><td><button data-yield="date"></button>{{ wb_icon('yield10') }}</td><td><button aria-label="Clone" data-yield="clone">{{ wb_icon('yield11') }}</button></td><td><button aria-label="Remove" data-yield="remove">{{ wb_icon('yield12') }}</button></td></tr></template></section>
+{% endblock %}

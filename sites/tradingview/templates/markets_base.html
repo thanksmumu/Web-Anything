@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from 'markets_icons.html' import ico %}
+{% block title %}{{ category.title if category else page.title }} — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><link rel="stylesheet" href="/static/markets.css">{% if category and category.slug=='world-economy' %}<link rel="stylesheet" href="/static/economy.css">{% endif %}<script defer src="/static/wave2_c.js"></script>{% endblock %}
+{% block content %}
+{% if market_data or page.slug=='earnings-calendar' %}<link rel="stylesheet" href="/static/wave2_b/markets.css"><script defer src="/static/wave2_b/markets.js"></script>{% endif %}
+{% if page.path.startswith('/script/') %}<link rel="stylesheet" href="/static/wave2_c/controls.css"><script defer src="/static/wave2_c/controls.js"></script>{% endif %}
+<div class="wc" data-page="{{ page.slug }}" data-signed="{{ 1 if wb_signed else 0 }}">
+{% block surface %}{% endblock %}
+<dialog id="wc-dialog"><button aria-label="Close" class="wc-close">×</button><h2></h2><div class="wc-content"></div></dialog>
+{% set market=category.slug if category else group %}
+<template id="wc-markets"><div class="wc-links">
+{% if not market %}{% for country in countries %}<a href="/markets/{% if country in ['USA','United States'] %}usa/{% elif country=='United Kingdom' %}united-kingdom/{% elif country in ['China','Mainland China'] %}china/{% elif country in ['Austria','Belgium','Canada'] %}{{ country|lower }}/{% elif country!='Entire world' %}?country={{ country|urlencode }}{% endif %}">{{ country }}</a>{% endfor %}
+{% else %}<a href="/markets/{{ market }}/">Overview</a>
+{% if market=='cryptocurrencies' %}<a href="/markets/cryptocurrencies/prices-all/">Coins</a><a href="/markets/cryptocurrencies/dominance/">Dominance chart</a><a href="/symbols/TOTAL/?exchange=CRYPTOCAP">Market cap charts</a>
+{% elif market=='corporate-bonds' %}<a href="/markets/corporate-bonds/rates-investment-grade/">Rates</a>
+{% elif market=='indices' %}<a href="/markets/indices/quotes-major/">Quotes</a>
+{% elif market=='currencies' %}<a href="/markets/currencies/rates-major/">Rates</a>
+{% elif market=='world-economy' %}<a href="/markets/world-economy/charts-global-trends/">Charts</a>
+{% elif market=='futures' %}<a href="/markets/futures/quotes-all/">Prices</a>{% endif %}
+{% if market!='corporate-bonds' %}<a href="/ideas/?market={{ market }}">Ideas</a>{% endif %}<a href="/news/?market={{ market }}">News</a>{% endif %}</div></template>
+</div>
+{% endblock %}

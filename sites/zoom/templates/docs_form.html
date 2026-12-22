@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>{{document.title}} - Zoom Canvas</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/canvas.css"></head>
+<body class="canvas-form"><form id="editor"><header><a href="/docs/recent">Canvas</a><input name="title" aria-label="表单名称" value="{{document.title}}" required><output></output><button class="primary">保存</button></header>
+<main><input type="hidden" name="body" value="{{document.body}}"><section>{% for question in questions %}<label>问题 <input value="{{question}}"><button type="button">删除</button></label>{% endfor %}</section><button type="button" id="add-question">＋ 添加问题</button></main></form>
+<script src="/static/wave2_a.js"></script><script>
+const questions=document.querySelector('main section');
+function saveQuestions(){const output=document.querySelector('[name=body]');output.value=JSON.stringify([...questions.querySelectorAll('input')].map(input=>input.value));output.dispatchEvent(new Event('input',{bubbles:true}))}
+questions.oninput=saveQuestions;
+questions.onclick=event=>{if(event.target.matches('button')){event.target.closest('label').remove();saveQuestions()}};
+document.querySelector('#add-question').onclick=()=>{const label=document.createElement('label');label.innerHTML='问题 <input><button type="button">删除</button>';questions.append(label);label.querySelector('input').focus();saveQuestions()};
+</script></body></html>

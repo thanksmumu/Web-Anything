@@ -1,0 +1,1472 @@
+[
+ [
+  1,
+  "Meetings",
+  "Schedule, manage, and record meetings.",
+  "Workplace",
+  "/developers/reference/1",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  2,
+  "Chat",
+  "Direct messages, channels, and members.",
+  "Workplace",
+  "/developers/reference/2",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  3,
+  "Phone",
+  "Call routing, recordings, and SMS.",
+  "Workplace",
+  "/developers/reference/3",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  4,
+  "Mail",
+  "Messages, folders, and mailbox settings.",
+  "Workplace",
+  "/developers/reference/4",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  5,
+  "Calendar",
+  "Events and availability across connected calendars.",
+  "Workplace",
+  "/developers/reference/5",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  6,
+  "Scheduler",
+  "Bookable availability links and appointments.",
+  "Workplace",
+  "/developers/reference/6",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  7,
+  "Rooms",
+  "Room hardware, displays, and device controls.",
+  "Workplace",
+  "/developers/reference/7",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  8,
+  "Clips",
+  "Short asynchronous screen and camera recordings.",
+  "Workplace",
+  "/developers/reference/8",
+  [
+   "API",
+   "Master API"
+  ]
+ ],
+ [
+  9,
+  "Whiteboard",
+  "Freeform visual canvas and sticky notes.",
+  "Workplace",
+  "/developers/reference/9",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  10,
+  "Conference Room Connector",
+  "Bridge SIP and H.323 room systems.",
+  "Workplace",
+  "/developers/reference/10",
+  [
+   "API",
+   "Master API"
+  ]
+ ],
+ [
+  11,
+  "Chatbot",
+  "Bots that post into Team Chat.",
+  "Workplace",
+  "/developers/reference/11",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  12,
+  "AI CompanionRetired",
+  "Superseded by AI Services.",
+  "Workplace",
+  "/developers/reference/12",
+  [
+   "API"
+  ]
+ ],
+ [
+  13,
+  "Canvas",
+  "Collaborative documents, pages, and blocks.",
+  "Workplace",
+  "/developers/reference/13",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  14,
+  "Tasks",
+  "Action items assigned across Workplace.",
+  "Workplace",
+  "/developers/reference/14",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  15,
+  "My Notes",
+  "Personal notes linked to meetings.",
+  "Workplace",
+  "/developers/reference/15",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  16,
+  "Hub",
+  "Organize, manage, and share your Zoom content.",
+  "Workplace",
+  "/developers/reference/16",
+  [
+   "API"
+  ]
+ ],
+ [
+  17,
+  "Billing",
+  "Account plans, invoices, and usage.",
+  "Workplace",
+  "/developers/reference/17",
+  [
+   "Master API"
+  ]
+ ],
+ [
+  18,
+  "Zoom Mesh",
+  "Peer-to-peer media delivery, reducing meeting and webinar bandwidth",
+  "Workplace",
+  "/developers/reference/18",
+  [
+   "API"
+  ]
+ ],
+ [
+  19,
+  "Webinars Plus & Events",
+  "Ticketing, hubs, and event registration.",
+  "Business services",
+  "/developers/reference/19",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  20,
+  "Revenue Accelerator",
+  "Sales call analysis and coaching data.",
+  "Business services",
+  "/developers/reference/20",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  21,
+  "Number Management",
+  "Provision, port, and assign phone numbers.",
+  "Business services",
+  "/developers/reference/21",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  22,
+  "Commerce",
+  "Payments, subscriptions, and checkout flows.",
+  "Business services",
+  "/developers/reference/22",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  23,
+  "Healthcare",
+  "Clinical notes and healthcare workflows.",
+  "Business services",
+  "/developers/reference/23",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  24,
+  "Video Management",
+  "Library of recorded and uploaded video.",
+  "Business services",
+  "/developers/reference/24",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  25,
+  "Auto Dialer",
+  "Automated outbound campaign dialing and lists.",
+  "Business services",
+  "/developers/reference/25",
+  [
+   "API"
+  ]
+ ],
+ [
+  26,
+  "Customer Managed Keys Hybrid",
+  "Bring your own encryption keys.",
+  "Business services",
+  "/developers/reference/26",
+  [
+   "API"
+  ]
+ ],
+ [
+  27,
+  "Node",
+  "On-premise appliance health and events.",
+  "Business services",
+  "/developers/reference/27",
+  [
+   "Webhooks"
+  ]
+ ],
+ [
+  28,
+  "Contact Center",
+  "Queues, agents, skills, and dispositions.",
+  "Zoom CX",
+  "/developers/reference/28",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  29,
+  "Virtual Agent",
+  "AI chatbot that deflects contact center tickets.",
+  "Zoom CX",
+  "/developers/reference/29",
+  [
+   "API"
+  ]
+ ],
+ [
+  30,
+  "Quality Management",
+  "Agent evaluation and call scoring.",
+  "Zoom CX",
+  "/developers/reference/30",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  31,
+  "Workforce Management",
+  "Agent scheduling, forecasting, and adherence.",
+  "Zoom CX",
+  "/developers/reference/31",
+  [
+   "API"
+  ]
+ ],
+ [
+  32,
+  "Users",
+  "Create, update, and manage account users.",
+  "Accounts",
+  "/developers/reference/32",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  33,
+  "Accounts",
+  "Sub-accounts, settings, and managed domains.",
+  "Accounts",
+  "/developers/reference/33",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  34,
+  "Quality of Service Subscription",
+  "Real-time quality of service metrics.",
+  "Accounts",
+  "/developers/reference/34",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  35,
+  "SCIM 2",
+  "Standards-based user provisioning and SSO.",
+  "Accounts",
+  "/developers/reference/35",
+  [
+   "API"
+  ]
+ ],
+ [
+  36,
+  "AI Services",
+  "AI summaries, transcripts, and scribe.",
+  "Build platform",
+  "/developers/reference/36",
+  [
+   "API"
+  ]
+ ],
+ [
+  37,
+  "Video SDK",
+  "Build custom video sessions into apps.",
+  "Build platform",
+  "/developers/reference/37",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  38,
+  "Cobrowse SDK",
+  "Co-browsing sessions embedded in your app.",
+  "Build platform",
+  "/developers/reference/38",
+  [
+   "API",
+   "Webhooks"
+  ]
+ ],
+ [
+  39,
+  "Realtime Media Streams (RTMS)",
+  "Stream live meeting audio and video.",
+  "Build platform",
+  "/developers/reference/39",
+  [
+   "Webhooks"
+  ]
+ ],
+ [
+  40,
+  "Apps",
+  "App listings, installs, and deauthorization.",
+  "Marketplace",
+  "/developers/reference/40",
+  [
+   "API",
+   "Master API",
+   "Webhooks"
+  ]
+ ],
+ [
+  41,
+  "Now Available: Zoom AI Services Summarizer & Translator APIs.",
+  "",
+  "Zoom Developers",
+  "/developers/reference/41",
+  []
+ ],
+ [
+  42,
+  "MCP",
+  "",
+  "Zoom Developers",
+  "/developers/reference/42",
+  []
+ ],
+ [
+  43,
+  "Blueprints",
+  "",
+  "Zoom Developers",
+  "/developers/reference/43",
+  []
+ ],
+ [
+  44,
+  "Blog",
+  "",
+  "Zoom Developers",
+  "/developers/reference/44",
+  []
+ ],
+ [
+  45,
+  "Changelog",
+  "",
+  "Zoom Developers",
+  "/developers/reference/45",
+  []
+ ],
+ [
+  46,
+  "Agent Skills",
+  "",
+  "Zoom Developers",
+  "/developers/reference/46",
+  []
+ ],
+ [
+  47,
+  "Using Zoom APIs",
+  "",
+  "Zoom Developers",
+  "/developers/reference/47",
+  []
+ ],
+ [
+  48,
+  "Pagination",
+  "",
+  "Zoom Developers",
+  "/developers/reference/48",
+  []
+ ],
+ [
+  49,
+  "Rate limits",
+  "",
+  "Zoom Developers",
+  "/developers/reference/49",
+  []
+ ],
+ [
+  50,
+  "Error codes",
+  "",
+  "Zoom Developers",
+  "/developers/reference/50",
+  []
+ ],
+ [
+  51,
+  "Webhooks",
+  "",
+  "Zoom Developers",
+  "/developers/reference/51",
+  []
+ ],
+ [
+  52,
+  "WebSockets",
+  "",
+  "Zoom Developers",
+  "/developers/reference/52",
+  []
+ ],
+ [
+  53,
+  "Error Codes",
+  "",
+  "Zoom Developers",
+  "/developers/reference/53",
+  []
+ ],
+ [
+  54,
+  "Postman Public Workspace",
+  "",
+  "Zoom Developers",
+  "/developers/reference/54",
+  []
+ ],
+ [
+  55,
+  "Get Started Fast with Zoom APIs",
+  "",
+  "Zoom Developers",
+  "/developers/reference/55",
+  []
+ ],
+ [
+  56,
+  "Next",
+  "Using Zoom APIs",
+  "Zoom Developers",
+  "/developers/reference/56",
+  []
+ ],
+ [
+  57,
+  "SDK References",
+  "",
+  "Zoom Developers",
+  "/developers/reference/57",
+  []
+ ],
+ [
+  58,
+  "Read llms.txt",
+  "",
+  "Zoom Developers",
+  "/developers/reference/58",
+  []
+ ],
+ [
+  59,
+  "Developer blog",
+  "",
+  "Zoom Developers",
+  "/developers/reference/59",
+  []
+ ],
+ [
+  60,
+  "MVP program",
+  "",
+  "Zoom Developers",
+  "/developers/reference/60",
+  []
+ ],
+ [
+  61,
+  "Github",
+  "",
+  "Zoom Developers",
+  "/developers/reference/61",
+  []
+ ],
+ [
+  62,
+  "Developer forum",
+  "",
+  "Zoom Developers",
+  "/developers/reference/62",
+  []
+ ],
+ [
+  63,
+  "YouTube",
+  "",
+  "Zoom Developers",
+  "/developers/reference/63",
+  []
+ ],
+ [
+  64,
+  "Zoom Support",
+  "",
+  "Zoom Developers",
+  "/developers/reference/64",
+  []
+ ],
+ [
+  65,
+  "Terms",
+  "",
+  "Zoom Developers",
+  "/developers/reference/65",
+  []
+ ],
+ [
+  66,
+  "Privacy Policy",
+  "",
+  "Zoom Developers",
+  "/developers/reference/66",
+  []
+ ],
+ [
+  67,
+  "API Terms of Use",
+  "",
+  "Zoom Developers",
+  "/developers/reference/67",
+  []
+ ],
+ [
+  68,
+  "Marketplace Developer Agreement",
+  "",
+  "Zoom Developers",
+  "/developers/reference/68",
+  []
+ ],
+ [
+  69,
+  "Video SDK quickstart",
+  "",
+  "Zoom Developers",
+  "/developers/reference/69",
+  []
+ ],
+ [
+  70,
+  "OAuth setup",
+  "",
+  "Zoom Developers",
+  "/developers/reference/70",
+  []
+ ],
+ [
+  71,
+  "RTMS deepfake detection",
+  "",
+  "Zoom Developers",
+  "/developers/reference/71",
+  []
+ ],
+ [
+  72,
+  "Realtime Media Streams (RTMS)",
+  "A live data pipeline giving your app access to audio, video, and transcripts mid-meeting — built for real-time AI. Get started",
+  "Zoom Developers",
+  "/developers/reference/72",
+  []
+ ],
+ [
+  73,
+  "Add AI features to meetings",
+  "Tap into live audio, transcripts, and summaries to power intelligent in-meeting experiences. Scribe Summarizer Translator",
+  "Zoom Developers",
+  "/developers/reference/73",
+  []
+ ],
+ [
+  74,
+  "Embed video into my app",
+  "Add HD video sessions, screen sharing, and media controls directly inside your product. Video SDK UI Toolkit Meeting SDK",
+  "Zoom Developers",
+  "/developers/reference/74",
+  []
+ ],
+ [
+  75,
+  "Build a Zoom App",
+  "Create an app that lives inside the Zoom client — in meetings, in Team Chat, or as a standalone Zoom App. Zoom Apps OAuth Team Chat",
+  "Zoom Developers",
+  "/developers/reference/75",
+  []
+ ],
+ [
+  76,
+  "Video SDK — Introduction",
+  "Cross-platform SDKs for embedding video and audio",
+  "Zoom Developers",
+  "/developers/reference/76",
+  []
+ ],
+ [
+  77,
+  "RTMS quickstart",
+  "Connect to live audio and video streams in minutes",
+  "Zoom Developers",
+  "/developers/reference/77",
+  []
+ ],
+ [
+  78,
+  "OAuth 2.0 setup",
+  "Authenticate users and manage scopes",
+  "Zoom Developers",
+  "/developers/reference/78",
+  []
+ ],
+ [
+  79,
+  "Webhooks overview",
+  "React to meeting, user, and recording events",
+  "Zoom Developers",
+  "/developers/reference/79",
+  []
+ ],
+ [
+  80,
+  "AI Services — Scribe API",
+  "Deliver scalable, high-performance transcription",
+  "Zoom Developers",
+  "/developers/reference/80",
+  []
+ ],
+ [
+  81,
+  "Marketplace submission guide",
+  "Review requirements and pass the security checklist",
+  "Zoom Developers",
+  "/developers/reference/81",
+  []
+ ],
+ [
+  82,
+  "Get skills",
+  "",
+  "Zoom Developers",
+  "/developers/reference/82",
+  []
+ ],
+ [
+  83,
+  "Download",
+  "",
+  "Zoom Developers",
+  "/developers/reference/83",
+  []
+ ],
+ [
+  84,
+  "View on GitHub",
+  "",
+  "Zoom Developers",
+  "/developers/reference/84",
+  []
+ ],
+ [
+  85,
+  "Learn more",
+  "",
+  "Zoom Developers",
+  "/developers/reference/85",
+  []
+ ],
+ [
+  86,
+  "Overview",
+  "",
+  "Zoom Developers",
+  "/developers/reference/86",
+  []
+ ],
+ [
+  87,
+  "AI Services",
+  "",
+  "Zoom Developers",
+  "/developers/reference/87",
+  []
+ ],
+ [
+  88,
+  "Realtime Media Streams",
+  "",
+  "Zoom Developers",
+  "/developers/reference/88",
+  []
+ ],
+ [
+  89,
+  "Video SDK",
+  "",
+  "Zoom Developers",
+  "/developers/reference/89",
+  []
+ ],
+ [
+  90,
+  "Cobrowse SDK",
+  "",
+  "Zoom Developers",
+  "/developers/reference/90",
+  []
+ ],
+ [
+  91,
+  "Build your app",
+  "",
+  "Zoom Developers",
+  "/developers/reference/91",
+  []
+ ],
+ [
+  92,
+  "User OAuth",
+  "",
+  "Zoom Developers",
+  "/developers/reference/92",
+  []
+ ],
+ [
+  93,
+  "Server OAuth",
+  "",
+  "Zoom Developers",
+  "/developers/reference/93",
+  []
+ ],
+ [
+  94,
+  "App Distribution",
+  "",
+  "Zoom Developers",
+  "/developers/reference/94",
+  []
+ ],
+ [
+  95,
+  "Contact Center",
+  "",
+  "Zoom Developers",
+  "/developers/reference/95",
+  []
+ ],
+ [
+  96,
+  "Virtual Agent",
+  "",
+  "Zoom Developers",
+  "/developers/reference/96",
+  []
+ ],
+ [
+  97,
+  "Zoom Apps",
+  "",
+  "Zoom Developers",
+  "/developers/reference/97",
+  []
+ ],
+ [
+  98,
+  "Chat",
+  "",
+  "Zoom Developers",
+  "/developers/reference/98",
+  []
+ ],
+ [
+  99,
+  "Phone",
+  "",
+  "Zoom Developers",
+  "/developers/reference/99",
+  []
+ ],
+ [
+  100,
+  "Rooms",
+  "",
+  "Zoom Developers",
+  "/developers/reference/100",
+  []
+ ],
+ [
+  101,
+  "Conference Room Connector",
+  "",
+  "Zoom Developers",
+  "/developers/reference/101",
+  []
+ ],
+ [
+  102,
+  "Calendar",
+  "",
+  "Zoom Developers",
+  "/developers/reference/102",
+  []
+ ],
+ [
+  103,
+  "Clips",
+  "",
+  "Zoom Developers",
+  "/developers/reference/103",
+  []
+ ],
+ [
+  104,
+  "Scheduler",
+  "",
+  "Zoom Developers",
+  "/developers/reference/104",
+  []
+ ],
+ [
+  105,
+  "Mail",
+  "",
+  "Zoom Developers",
+  "/developers/reference/105",
+  []
+ ],
+ [
+  106,
+  "Webinars Plus & Events",
+  "",
+  "Zoom Developers",
+  "/developers/reference/106",
+  []
+ ],
+ [
+  107,
+  "Whiteboard",
+  "",
+  "Zoom Developers",
+  "/developers/reference/107",
+  []
+ ],
+ [
+  108,
+  "Commerce",
+  "",
+  "Zoom Developers",
+  "/developers/reference/108",
+  []
+ ],
+ [
+  109,
+  "Canvas",
+  "",
+  "Zoom Developers",
+  "/developers/reference/109",
+  []
+ ],
+ [
+  110,
+  "Plugin SDK",
+  "",
+  "Zoom Developers",
+  "/developers/reference/110",
+  []
+ ],
+ [
+  111,
+  "My Notes",
+  "",
+  "Zoom Developers",
+  "/developers/reference/111",
+  []
+ ],
+ [
+  112,
+  "SDK Reference",
+  "",
+  "Zoom Developers",
+  "/developers/reference/112",
+  []
+ ],
+ [
+  113,
+  "ISV Partner Reference",
+  "",
+  "Zoom Developers",
+  "/developers/reference/113",
+  []
+ ],
+ [
+  114,
+  "Rivet",
+  "",
+  "Zoom Developers",
+  "/developers/reference/114",
+  []
+ ],
+ [
+  115,
+  "Chatbot Studio",
+  "",
+  "Zoom Developers",
+  "/developers/reference/115",
+  []
+ ],
+ [
+  116,
+  "UI Toolkit",
+  "",
+  "Zoom Developers",
+  "/developers/reference/116",
+  []
+ ],
+ [
+  117,
+  "Probe SDK",
+  "",
+  "Zoom Developers",
+  "/developers/reference/117",
+  []
+ ],
+ [
+  118,
+  "Get credentials",
+  "",
+  "Zoom Developers",
+  "/developers/reference/118",
+  []
+ ],
+ [
+  119,
+  "Upgrade guide",
+  "",
+  "Zoom Developers",
+  "/developers/reference/119",
+  []
+ ],
+ [
+  120,
+  "SDK key migration",
+  "",
+  "Zoom Developers",
+  "/developers/reference/120",
+  []
+ ],
+ [
+  121,
+  "Zoom RTMS (Real-time media streams)",
+  "",
+  "Zoom Developers",
+  "/developers/reference/121",
+  []
+ ],
+ [
+  122,
+  "Announcing Agent Skills",
+  "",
+  "Zoom Developers",
+  "/developers/reference/122",
+  []
+ ],
+ [
+  123,
+  "GitHub",
+  "",
+  "Zoom Developers",
+  "/developers/reference/123",
+  []
+ ],
+ [
+  124,
+  "Android",
+  "",
+  "Zoom Developers",
+  "/developers/reference/124",
+  []
+ ],
+ [
+  125,
+  "iOS",
+  "",
+  "Zoom Developers",
+  "/developers/reference/125",
+  []
+ ],
+ [
+  126,
+  "macOS",
+  "",
+  "Zoom Developers",
+  "/developers/reference/126",
+  []
+ ],
+ [
+  127,
+  "Windows",
+  "",
+  "Zoom Developers",
+  "/developers/reference/127",
+  []
+ ],
+ [
+  128,
+  "Web",
+  "",
+  "Zoom Developers",
+  "/developers/reference/128",
+  []
+ ],
+ [
+  129,
+  "Electron",
+  "",
+  "Zoom Developers",
+  "/developers/reference/129",
+  []
+ ],
+ [
+  130,
+  "Linux",
+  "",
+  "Zoom Developers",
+  "/developers/reference/130",
+  []
+ ],
+ [
+  131,
+  "Unreal",
+  "",
+  "Zoom Developers",
+  "/developers/reference/131",
+  []
+ ],
+ [
+  132,
+  "React Native",
+  "",
+  "Zoom Developers",
+  "/developers/reference/132",
+  []
+ ],
+ [
+  133,
+  "client view",
+  "",
+  "Zoom Developers",
+  "/developers/reference/133",
+  []
+ ],
+ [
+  134,
+  "component view",
+  "",
+  "Zoom Developers",
+  "/developers/reference/134",
+  []
+ ],
+ [
+  135,
+  "generate an SDK JWT",
+  "",
+  "Zoom Developers",
+  "/developers/reference/135",
+  []
+ ],
+ [
+  136,
+  "ZAK (Zoom Access Key) token",
+  "",
+  "Zoom Developers",
+  "/developers/reference/136",
+  []
+ ],
+ [
+  137,
+  "OBF (On Behalf Of) token",
+  "",
+  "Zoom Developers",
+  "/developers/reference/137",
+  []
+ ],
+ [
+  138,
+  "Zoom OAuth",
+  "",
+  "Zoom Developers",
+  "/developers/reference/138",
+  []
+ ],
+ [
+  139,
+  "connect their accounts to your Meeting SDK",
+  "",
+  "Zoom Developers",
+  "/developers/reference/139",
+  []
+ ],
+ [
+  140,
+  "SDK minimum version policy",
+  "",
+  "Zoom Developers",
+  "/developers/reference/140",
+  []
+ ],
+ [
+  141,
+  "Zoom Meetings",
+  "",
+  "Zoom Developers",
+  "/developers/reference/141",
+  []
+ ],
+ [
+  142,
+  "Zoom Webinars",
+  "",
+  "Zoom Developers",
+  "/developers/reference/142",
+  []
+ ],
+ [
+  143,
+  "Zoom ISV Partner Program",
+  "",
+  "Zoom Developers",
+  "/developers/reference/143",
+  []
+ ],
+ [
+  144,
+  "Zoom Connection Process",
+  "",
+  "Zoom Developers",
+  "/developers/reference/144",
+  []
+ ],
+ [
+  145,
+  "Zoom network firewall or proxy server settings",
+  "",
+  "Zoom Developers",
+  "/developers/reference/145",
+  []
+ ],
+ [
+  146,
+  "Meeting SDK",
+  "Integrating Zoom Meeting SDK into Blazor DS David Stowell · Apr 8, 2026 · 8 min read",
+  "Zoom Developers",
+  "/developers/reference/146",
+  []
+ ],
+ [
+  147,
+  "Meeting SDK",
+  "Transitioning to On Behalf Of (OBF) tokens in Meeting SDK apps JS Joan Sirma · Nov 4, 2025 · 5 min read",
+  "Zoom Developers",
+  "/developers/reference/147",
+  []
+ ],
+ [
+  148,
+  "Meeting SDK",
+  "Tutorial Upgrade Distribute Guide macOS Upgrading and distributing Zoom Meeting SDK apps for macOS RY Richard Yeh · Mar 18, 2025 · 12 min read",
+  "Zoom Developers",
+  "/developers/reference/148",
+  []
+ ],
+ [
+  149,
+  "Next",
+  "Get credentials",
+  "Zoom Developers",
+  "/developers/reference/149",
+  []
+ ],
+ [
+  150,
+  "Open a ticket",
+  "",
+  "Developer Support",
+  "/developers/reference/150",
+  []
+ ],
+ [
+  151,
+  "View plans",
+  "",
+  "Developer Support",
+  "/developers/reference/151",
+  []
+ ],
+ [
+  152,
+  "How to submit a case",
+  "",
+  "Developer Support",
+  "/developers/reference/152",
+  []
+ ],
+ [
+  153,
+  "Response time SLAs by plan",
+  "",
+  "Developer Support",
+  "/developers/reference/153",
+  []
+ ],
+ [
+  154,
+  "What's covered under Premier",
+  "",
+  "Developer Support",
+  "/developers/reference/154",
+  []
+ ],
+ [
+  155,
+  "Browse the forum",
+  "",
+  "Developer Support",
+  "/developers/reference/155",
+  []
+ ],
+ [
+  156,
+  "Search existing threads",
+  "",
+  "Developer Support",
+  "/developers/reference/156",
+  []
+ ],
+ [
+  157,
+  "Start a new thread",
+  "",
+  "Developer Support",
+  "/developers/reference/157",
+  []
+ ],
+ [
+  158,
+  "Zoom Developer MVP program",
+  "",
+  "Developer Support",
+  "/developers/reference/158",
+  []
+ ],
+ [
+  159,
+  "All categories",
+  "",
+  "Developer Support",
+  "/developers/reference/159",
+  []
+ ],
+ [
+  160,
+  "APIs & Webhooks",
+  "",
+  "Developer Support",
+  "/developers/reference/160",
+  []
+ ],
+ [
+  161,
+  "Meeting SDK",
+  "",
+  "Developer Support",
+  "/developers/reference/161",
+  []
+ ],
+ [
+  162,
+  "RTMS",
+  "",
+  "Developer Support",
+  "/developers/reference/162",
+  []
+ ],
+ [
+  163,
+  "App Review",
+  "",
+  "Developer Support",
+  "/developers/reference/163",
+  []
+ ],
+ [
+  164,
+  "View all",
+  "",
+  "Developer Support",
+  "/developers/reference/164",
+  []
+ ],
+ [
+  165,
+  "RTMS",
+  "Guide Troubleshooting Getting started Mastering logging in the RTMS SDK for Node.js MM Max Mansfield · Oct 3, 2025 · 5 min read",
+  "Developer Support",
+  "/developers/reference/165",
+  []
+ ],
+ [
+  166,
+  "REST API",
+  "Troubleshooting Getting started Optimize Zoom cloud recording workflows -- guidance and tips for developers for extracting data-rich AI-powered insights GL Gianni Latange · Mar 6, 2024 · 4 min read",
+  "Developer Support",
+  "/developers/reference/166",
+  []
+ ],
+ [
+  167,
+  "Authorization",
+  "Troubleshooting Guide Getting started Troubleshooting Server-to-Server OAuth access tokens GL Gianni Latange · Dec 11, 2023 · 4 min read",
+  "Developer Support",
+  "/developers/reference/167",
+  []
+ ],
+ [
+  168,
+  "Video SDK",
+  "Troubleshooting Procedure to collect logs from Zoom Video SDK apps AY Ajitha Yasmin · Oct 23, 2023 · 4 min read",
+  "Developer Support",
+  "/developers/reference/168",
+  []
+ ],
+ [
+  169,
+  "Meeting SDK",
+  "Troubleshooting Procedure to collect logs from Zoom Meeting SDK apps AY Ajitha Yasmin · Oct 5, 2023 · 4 min read",
+  "Developer Support",
+  "/developers/reference/169",
+  []
+ ]
+]

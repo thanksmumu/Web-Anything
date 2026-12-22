@@ -1,0 +1,134 @@
+{
+  "create": {
+    "source": "home.svgs.json",
+    "sha256": "43ebc09141b32d01f01d980742a29819e411a87871d14dddcb47323b431eaece"
+  },
+  "unchecked": {
+    "source": "home.svgs.json",
+    "sha256": "507fa580fc193e127efd16d5bde8cc90e9bcdbb46062cd6b0ddda89786a030f2"
+  },
+  "stat-ring": {
+    "source": "home.svgs.json",
+    "sha256": "87b30d1867262f6aaffe2e17bb7ae92228f62fad15bb044fc0127aabe1589db1"
+  },
+  "tier-ring": {
+    "source": "home.svgs.json",
+    "sha256": "3d9ca9408d1ee7afeeee3a386bfd102c751a211dbc85e233530a696e09025996"
+  },
+  "sans.woff2": {
+    "source": "https://fonts.gstatic.com/s/googlesansflex/v28/t5tQIQcYNIWbFgDgAAzZ34auoVyXkJCOvoOmPWNbN5hF8Ju1x5tKByN2l9sI40swNJwakXdYAZzz0jbnDYatsRTyqTU.woff2",
+    "sha256": "23b0542994455a3f2ee2ccba25b205a77f40e205b103c0384367ae1897649191"
+  },
+  "symbols.woff2": {
+    "source": "https://fonts.gstatic.com/s/googlesymbols/v478/HhyqU5Ak9u-oMExPeInvcuEmPosC9zS3FYkFU68cPrjdKM1XMoDZlWmzc3IiWvF1SbxVhQidBnv_C-yl9mm4Tw.woff2",
+    "sha256": "2d55e1ddbd3a269f6056878cd00aa6fbee0d5b762a69e5a2cd88f6610560a1c0"
+  },
+  "165501.png": {
+    "source": "https://storage.googleapis.com/kaggle-competitions/kaggle/165501/logos/header.png",
+    "sha256": "2a0912b59277f75a4096854aba1f5d59ec400e910062406b6be471435bafb04b"
+  },
+  "177055.png": {
+    "source": "https://storage.googleapis.com/kaggle-competitions/kaggle/177055/logos/header.png",
+    "sha256": "ea820a11e9518684748db533088c2e426f33a733060cd28d1db9da8339860e3b"
+  },
+  "25383.png": {
+    "source": "https://storage.googleapis.com/kaggle-competitions/kaggle/25383/logos/header.png",
+    "sha256": "9f3872dd9f2c87163979d53796a185f35597b7d15b31716f498b72397b84af07"
+  },
+  "org-2170.png": {
+    "source": "https://storage.googleapis.com/kaggle-organizations/2170/thumbnail.png",
+    "sha256": "866afb477027b7b8cac4dd279bd55ec3997c7cc61265e7b3dc3d243c41da5bfc"
+  },
+  "org-4.png": {
+    "source": "https://storage.googleapis.com/kaggle-organizations/4/thumbnail.png",
+    "sha256": "e43b1419d76139fc43737d7c100da9774a125236e4884e48b0558dd028e78ee5"
+  },
+  "org-5583.png": {
+    "source": "https://storage.googleapis.com/kaggle-organizations/5583/thumbnail.png",
+    "sha256": "f8c052f267ddfda7f7f61c1ce5d7fd61e0c9c150ef6058bfd8094414dbeba6a2"
+  },
+  "futurist-regular.woff2": {
+    "source": "https://www.kaggle.com/static/fonts/futurist-regular.woff2",
+    "sha256": "fa41bb3d0e31bb2d350725aef8d7e2c303d64f8234d640feb45c10aafda1560a"
+  },
+  "liquid_1.png": {
+    "source": "https://www.kaggle.com/static/images/home/liquid_1.png",
+    "sha256": "8edf956b5ed978a2c1e8b98e4332ee8980729f072361f04d33fed8eaf95ef107"
+  },
+  "liquid_2.png": {
+    "source": "https://www.kaggle.com/static/images/home/liquid_2.png",
+    "sha256": "7a9bfef826d2f7912494da4f26ac056423e242e1d5c8a0387d73c35aace80ab6"
+  },
+  "liquid_3.png": {
+    "source": "https://www.kaggle.com/static/images/home/liquid_3.png",
+    "sha256": "b8bb79e5688c2fa1081bd615649cfc81f0aaa658313a3d3104dbaefc44aeda46"
+  },
+  "add.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/add.svg",
+    "sha256": "1dab118892f6bf4ff98ebb1b2ab24b4e45f6375e2c9e9a11ad7d6b8489c632e3"
+  },
+  "arrow_right_alt.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/arrow_right_alt.svg",
+    "sha256": "48de3715298f892c85bc4770fe580075333a540484cea9f6df3de81e550158f4"
+  },
+  "close.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/close.svg",
+    "sha256": "2435c7eb7d5b5f16d56b2cebde4e804c0983e2de5d936c7472b01485d3a866bf"
+  },
+  "expand_less.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/expand_less.svg",
+    "sha256": "30b02faca73b7be43af852c30fd5c5dec3aa2b8683c3dba1a9271b0d78c6774e"
+  },
+  "expand_more.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/expand_more.svg",
+    "sha256": "bd50e29670ced2f155dd2b029a3175e3b544c52cce018bf9a19cbc33d441b1ef"
+  },
+  "nav-arenas.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-arenas.svg",
+    "sha256": "f278a2934050fc09d4fd01740918a4502805c4a2dfcfc9b7df136648a7bd75b9"
+  },
+  "nav-benchmarks.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-benchmarks.svg",
+    "sha256": "1a744183ec52d0809f7ded3298fb027a8b5f1b4285789e6d0040f35c6c215287"
+  },
+  "nav-competitions.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-competitions.svg",
+    "sha256": "44ba68da59e0cf8ecc9117f84b480565d230b9ca75c689e265af24b34f38a5f3"
+  },
+  "nav-data-hub.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-data-hub.svg",
+    "sha256": "2548bb02ef38e93da16c1d6ca4625f424d6380f60d863582f563bebf51cd3e10"
+  },
+  "nav-game-arena.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-game-arena.svg",
+    "sha256": "fb265d970826e58d00ce819b19a61f4055b83f0f61487553a7ba23a30207dd76"
+  },
+  "nav-home.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-home.svg",
+    "sha256": "155e8d17a5373b19091e423a2adb62ec8e88d5b7b14e2a8ba322c4f8702b5a8c"
+  },
+  "nav-more.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-more.svg",
+    "sha256": "849de8dbc78739b53f1db6266cc3169a2fea35089be8231d00a66a0a00b94198"
+  },
+  "nav-your-work.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-your-work.svg",
+    "sha256": "11ab82e35d3572e1384e8128b2cfd46f8d6f5fc6b8c4559da94b467171038cc7"
+  },
+  "search.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/search.svg",
+    "sha256": "656be3a592bf18747a17daa382b81f87cab79c6a7e63f7c875f45b452e31196d"
+  },
+  "new-site-logo-light.svg": {
+    "source": "https://www.kaggle.com/static/images/new-site-logo-light.svg",
+    "sha256": "ffc2b510165c0442dcdb45cc1965b133b8db5c9687b23bc57d8f34d99652f705"
+  },
+  "nav-discussions.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-discussions.svg",
+    "sha256": "51baeebe6004a4aa8891218fdf0f4002a42ae90695c4d097c07dbbe5ee378b84"
+  },
+  "nav-learn.svg": {
+    "source": "https://www.kaggle.com/static/images/icons/nav-learn.svg",
+    "sha256": "5d3904fa5659a8cc8d3b515bbce301233818902f329945a650fca2f0d0a7475d"
+  }
+}

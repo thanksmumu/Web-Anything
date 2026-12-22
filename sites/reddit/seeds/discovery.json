@@ -1,0 +1,182 @@
+[
+  {
+    "name": "NVDA_Stock",
+    "description": "Discussion on investing in NVDA.",
+    "weekly": "29万",
+    "category": "商业与金融",
+    "icon": "/static/captured/e0fc79f1df577f8a1f03e1f0.webp",
+    "source_path": "/t5_3ifo2/styles/communityIcon_ix6q7h8v6d5h1.png",
+    "sha256": "e0fc79f1df577f8a1f03e1f072aa08ce956490ecef3f35eb93f3fe7bf284edaf"
+  },
+  {
+    "name": "LocalLLaMA",
+    "description": "Subreddit to discuss locally hostable AI",
+    "weekly": "89万",
+    "category": "科技",
+    "icon": "/static/captured/57c4eb2bdf1fd1861cbe751e.webp",
+    "source_path": "/t5_81eyvm/styles/communityIcon_cumnsvx9kzma1.png",
+    "sha256": "57c4eb2bdf1fd1861cbe751e61dff52f2161158ed31ae4cd76377f843844ce57"
+  },
+  {
+    "name": "MMA",
+    "description": "Step into the octagon and join the conversation about mixed martial arts.",
+    "weekly": "48万",
+    "category": "体育",
+    "icon": "/static/captured/f24c8beb364549acddafcf05.webp",
+    "source_path": "/t5_2qhj4/styles/communityIcon_r4jiptos14r81.png",
+    "sha256": "f24c8beb364549acddafcf054ade6235e9eeaaf00ba503644226164aa8fa78cc"
+  },
+  {
+    "name": "AskReddit",
+    "description": "The go-to subreddit to ask and answer thought-provoking questions.",
+    "weekly": "1340万",
+    "category": "问答与故事",
+    "icon": "/static/captured/227a8eeb31c66751adb095a2.webp",
+    "source_path": "/t5_2qh1i/styles/communityIcon_h44moa88i84i1.png",
+    "sha256": "227a8eeb31c66751adb095a28006c2eed4c252d36fe2d84b35cd4caa58f39560"
+  },
+  {
+    "name": "avesLA",
+    "description": "Discussion and content about Los Angeles's electronic music scene, local artists, clubs, events and raves. House, techno, drum and bass, garage, jungle, disco, hardcore, electro, trance, dubstep, trap, trance.",
+    "weekly": "2.5万",
+    "category": "音乐",
+    "icon": "/static/captured/9e0dc5c0446881209796a788.webp",
+    "source_path": "/t5_2tn1u/styles/communityIcon_2ggnbifxqnfe1.jpg",
+    "sha256": "9e0dc5c0446881209796a78896c07704e54690c0041a0514b583678e28a95e8a"
+  },
+  {
+    "name": "wallstreetbets",
+    "description": "Join the stock market circus and find your voice among the bulls and bears.",
+    "weekly": "513万",
+    "category": "商业与金融",
+    "icon": "/static/captured/5e0feece7353179eedc0993b.webp",
+    "source_path": "/t5_2th52/styles/communityIcon_vqqah3m0bn8c1.png",
+    "sha256": "5e0feece7353179eedc0993b160872fa17cf6f85d2e72d56c9195adb15bcc194"
+  },
+  {
+    "name": "GirlDinnerDiaries",
+    "description": "For the feral plates and the feral thoughts. Post your unhinged meals, relationship spirals, late-night thoughts, soft moments, braggy moments, your messy moments. 🍝💔",
+    "weekly": "530万",
+    "category": "问答与故事",
+    "icon": "/static/captured/b73a0af98fb33d81c3b9a7c7.webp",
+    "source_path": "/t5_ge31x8/styles/communityIcon_k62ulslyg2vh1.png",
+    "sha256": "b73a0af98fb33d81c3b9a7c72f76d0325543a8a99775be3fe866d4039b831f69"
+  },
+  {
+    "name": "legaladvice",
+    "description": "A community to share your favourite character tropes with the community. From characters with similar themes, to weapons with matching vibes. This subreddit requires a 10 day old account and 10",
+    "weekly": "311万",
+    "category": "问答与故事",
+    "icon": "/static/captured/227a8eeb31c66751adb095a2.webp",
+    "source_path": "/t5_2qh1i/styles/communityIcon_h44moa88i84i1.png",
+    "sha256": "227a8eeb31c66751adb095a28006c2eed4c252d36fe2d84b35cd4caa58f39560"
+  },
+  {
+    "name": "GTA6",
+    "description": "Get excited about the next Grand Theft Auto game. Discuss and speculate.",
+    "weekly": "958万",
+    "category": "游戏",
+    "icon": "/static/captured/03101359d5c5359dac48646b.webp",
+    "source_path": "/t5_2v07v/styles/communityIcon_dsh9w4zu9r0i1.png",
+    "sha256": "03101359d5c5359dac48646bf4db51dc47096437f78f5cce4d1ebd8aa259b2b9"
+  },
+  {
+    "name": "mildlyinfuriating",
+    "description": "Find comfort in knowing you're not alone in life's minor irritations.",
+    "weekly": "1083万",
+    "category": "互联网文化",
+    "icon": "/static/captured/1fd11e0209ada660d2755908.webp",
+    "source_path": "/t5_2ubgg/styles/communityIcon_lkxajjefezh51.png",
+    "sha256": "1fd11e0209ada660d2755908b506a348b5cbfb7b56f453d92bf538821072ab7e"
+  },
+  {
+    "name": "CFB",
+    "description": "Share your love for college football and connect with other fans.",
+    "weekly": "125万",
+    "category": "体育",
+    "icon": "/static/captured/d9f06bd46b586ac97f74de61.webp",
+    "source_path": "/t5_2qm9d/styles/communityIcon_vovndafupv9e1.png",
+    "sha256": "d9f06bd46b586ac97f74de61158f70fea6d77a45be6854f830357e4029586135"
+  },
+  {
+    "name": "TopCharacterTropes",
+    "description": "A community to share your favourite character tropes with the community. From characters with similar themes, to weapons with matching vibes. This subreddit requires a 10 day old account and 100 karma.",
+    "weekly": "311万",
+    "category": "互联网文化",
+    "icon": "/static/captured/4232e14ea92863ac8b8258db.webp",
+    "source_path": "/t5_9t6uuf/styles/communityIcon_1zp9bw0b2txb1.jpg",
+    "sha256": "4232e14ea92863ac8b8258db1fbf7f4556a078093f45d12b2ba77b314af038b5"
+  },
+  {
+    "name": "PixelArt",
+    "description": "Explore the world of pixel art and get inspired by the work of talented artists.",
+    "weekly": "16万",
+    "category": "艺术",
+    "icon": "/static/captured/65cea8bdc903485415f28294.webp",
+    "source_path": "/t5_2ql09/styles/communityIcon_0jvx7swudlte1.png",
+    "sha256": "65cea8bdc903485415f2829455f62da641729e9df882af8a8ee629da06c204bf"
+  },
+  {
+    "name": "photography",
+    "description": "Capture the moment and share your shots with fellow photographers.",
+    "weekly": "27万",
+    "category": "艺术",
+    "icon": "/static/captured/19be23e92925a5b44e370fce.webp",
+    "source_path": "/t5_2qh2a/styles/communityIcon_ewee979e9tib1.png",
+    "sha256": "19be23e92925a5b44e370fce1709aa6565163639bca67d3fad572c373e5c7e8d"
+  },
+  {
+    "name": "Art",
+    "description": "Discuss art, artists, and the creative process with a passionate community.",
+    "weekly": "32万",
+    "category": "艺术",
+    "icon": "/static/captured/56866539f3b180d1a4a9ac94.png",
+    "source_path": "/VoZlOfOxgNGkqayUrmGI96XuSOGKVT-MVI4WK-CXP3o.png",
+    "sha256": "56866539f3b180d1a4a9ac94ae6188f7a5ee48e18a553f8c548e162be0973f7a"
+  },
+  {
+    "name": "urbansketchers",
+    "description": "This sub is for pictures of trees growing over, around, or on top of man-made objects. Please, nothing that was intentional (i.e. stability poles for saplings). AI-gene",
+    "weekly": "601",
+    "category": "艺术",
+    "icon": "/static/captured/5c7d0813c2f0e4b3cd2602c4.webp",
+    "source_path": "/t5_k03d1/styles/communityIcon_fgti15jzzla41.png",
+    "sha256": "5c7d0813c2f0e4b3cd2602c4e19617884431f176898cbac46cb09fd88c019726"
+  },
+  {
+    "name": "characterdesign",
+    "description": "Welcome to r/characterdesign! This subreddit is all about sharing and learning character design. Join us if you love creating characters for animations, games, and more. It's a place to showcase your work, get tips, and connect with fellow character design enthusiasts!",
+    "weekly": "14万",
+    "category": "艺术",
+    "icon": "/static/captured/9dd5c9167f2a564e70b444b5.webp",
+    "source_path": "/t5_2tcyz/styles/communityIcon_o8v16yvkmeac1.png",
+    "sha256": "9dd5c9167f2a564e70b444b5629712ec1fd26f22fccc30aec6833308e5815378"
+  },
+  {
+    "name": "SideshowPerformer",
+    "description": "Welcome, welcome! In this community we celebrate and appreciate the lives of historical sideshow performers, modern disability awareness advocates, famous non-sideshow performers with disabilities/conditions (such as actors, singers, artists, etc) and cute animals who had special talents and/or wer",
+    "weekly": "9.2万",
+    "category": "艺术",
+    "icon": "/static/captured/64776ae696376c10e9c8c075.webp",
+    "source_path": "/t5_f8rkmz/styles/communityIcon_gs47c5kwop1g1.png",
+    "sha256": "64776ae696376c10e9c8c075bce61b9a506bf60b4ad49c1e465b3f67a0f8729f"
+  },
+  {
+    "name": "BananasForScale",
+    "description": "Welcome to r/Bananasforscale! The place where strangers post items with a banana to show scale! Put away those pesky rulers and discard the tape measures because now you have the most precise instrument in the cosmos! A banana! Now in the “Top 100 of Interesting”!",
+    "weekly": "854",
+    "category": "互联网文化",
+    "icon": "/static/captured/d56b038e388576559e4367a1.webp",
+    "source_path": "/t5_2z4pm/styles/communityIcon_oy197e2dv7c71.jpg",
+    "sha256": "d56b038e388576559e4367a12b7ca0fc3f3702ca55ce5ed5d994c7d649fc60e2"
+  },
+  {
+    "name": "treeseatingthings",
+    "description": "This sub is for pictures of trees growing over, around, or on top of man-made objects. Please, nothing that was intentional (i.e. stability poles for saplings). AI-generated content is not allowed.",
+    "weekly": "601",
+    "category": "互联网文化",
+    "icon": "/static/captured/8f076ca1c3a4a01621c91f70.webp",
+    "source_path": "/t5_386lf/styles/communityIcon_1m4opyy1jrsa1.png",
+    "sha256": "8f076ca1c3a4a01621c91f7059175b256be95d8be6a6194bfa100860833e3725"
+  }
+]

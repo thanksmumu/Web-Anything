@@ -1,0 +1,31 @@
+{% extends 'user_shell.html' %}
+{% macro card(entry,compact=false) %}
+<article class="ds-community">
+ <a href="/r/{{ entry.name }}/">{% if entry.icon %}<img src="{{ entry.icon }}" alt="">{% else %}{{ icon('community-fill',40) }}{% endif %}<span><strong>r/{{ entry.name }}</strong><small>{{ entry.weekly }} 个周访客</small></span></a>
+ <button class="rd-join" data-discover="{{ entry.name }}" aria-pressed="{{ 'true' if entry.joined else 'false' }}">{{ '已加入' if entry.joined else '加入' }}</button>
+ {% if not compact %}<p>{{ entry.description }}</p>{% endif %}
+</article>
+{% endmacro %}
+{% block title %}{{ query }} - Reddit 搜索！{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b/search.css"><style>.sb-empty button[data-adjust-search]{background:#000;color:white}.sb-empty button[data-adjust-search]:hover{background:#333}.ds-result .ds-thumb{margin-left:24px}.ds-result:has(.ds-thumb) strong{padding-right:16px;display:flow-root}</style>{% endblock %}
+{% block footer %}{% endblock %}
+{% macro link(key) %}{{ url_for('search_results',q=query,type=key,community=scope or none) }}{% endmacro %}
+{% macro heading(label,key) %}<h2>{{ label }}{% if tab=='all' %}<a href="{{ link(key) }}">查看更多内容 {{ icon('caret-right',20) }}</a>{% endif %}</h2>{% endmacro %}
+{% macro person(user) %}<a class="sb-person" href="/user/{{ user.name }}/">{% if user.avatar %}<img src="{{ user.avatar }}" alt="">{% else %}{{ icon('profile-fill',32) }}{% endif %}<span><strong>u/{{ user.name }}</strong><small>{{ user.karma }} karma</small></span></a>{% endmacro %}
+{% macro empty() %}<div class="sb-empty"><img width="128" height="128" alt="" src="/static/wave2_b/7b010c5e5ed9f4071dcd541f.svg"><h2>嗯…我们找不到“{{ query }}”的任何结果</h2><p>请仔细检查拼写或尝试不同的关键词</p><button class="rd-primary" data-adjust-search>调整你的搜索</button></div>{% endmacro %}
+{% block content %}
+{% if not query %}<main>{{ empty() }}</main>{% else %}
+<nav class="ds-tabs">{% for key,label in filters.items() %}<a class="{{ 'selected' if key==tab }}" href="{{ link(key) }}">{{ label }}</a>{% endfor %}</nav>
+<div class="rd-grid ds-search"><main>
+{% if tab=='ask' %}<form class="sb-ask" action="/search/"><input type="search" name="q" value="{{ query }}" required aria-label="询问"><input type="hidden" name="type" value="comments"><button class="rd-primary">询问</button></form>{% endif %}
+{% if tab in ('all','communities') and communities %}{{ heading('社区','communities') }}{% for entry in (communities[:1] if tab=='all' else communities) %}{{ card(entry) }}{% endfor %}{% endif %}
+{% if tab in ('all','posts','media') and posts %}{{ heading('帖子','posts') }}
+{% for post in posts %}<a class="ds-result" href="{{ post.url }}" data-visit="{{ post.id }}">
+{% set image=post.image or ('/static/wave2_b/f887d5cea6562506f020508c.webp' if post.id=='1yl0nu6' else '') %}
+{% if image %}<img class="ds-thumb" src="{{ image }}" alt="">{% endif %}<small>{% if post.icon %}<img src="{{ post.icon }}" alt="">{% endif %}{{ 'u/' if post.url.startswith('/user/') else 'r/' }}{{ post.community }} · {{ post.age }}</small><strong><span class="ds-result-title">{{ post.title }}</span></strong><p>{{ post.body }}</p><small>{{ post.score+post.vote }} 票 · {{ post.comment_count }} 条评论</small></a>{% endfor %}{% endif %}
+{% if tab in ('all','comments','ask') and comments %}{{ heading('评论','comments') }}{% for item in (comments[:5] if tab=='all' else comments) %}<a class="ds-result" href="/r/{{ item.community }}/comments/{{ item.post_id }}/comment/{{ item.id }}/"><small>u/{{ item.author }} · {{ item.age }}</small><strong>{{ item.title }}</strong><p>{{ item.body }}</p></a>{% endfor %}{% endif %}
+{% if tab in ('users','all') and users %}{{ heading('个人资料','users') }}{% for user in users %}{{ person(user) }}{% endfor %}{% endif %}
+{% if not ((tab in ('all','posts','media') and posts) or (tab in ('all','comments','ask') and comments) or (tab in ('users','all') and users) or (tab in ('all','communities') and communities) or tab=='ask') %}{{ empty() }}{% endif %}
+</main><aside>{% if communities or users %}<section>{% if communities %}<small>社区</small>{% for entry in communities[:5] %}{{ card(entry,true) }}{% endfor %}<a href="{{ link('communities') }}">查看更多社区</a>{% endif %}
+{% if users %}<small>个人资料</small>{% for user in users[:5] %}{{ person(user) }}{% endfor %}<a href="{{ link('users') }}">查看更多个人资料</a>{% endif %}</section>{% endif %}{% include '_footer.html' %}</aside></div>
+{% endif %}{% endblock %}

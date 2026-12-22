@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% from '_product_icons.html' import product_icon %}
+{% block title %}Macro Maps — TradingView{% endblock %}
+{% block content %}<section class="hub"><h1>Macro Maps</h1><nav>{% for label in ['Inflation Rate','Interest Rate','GDP','Unemployment Rate','Government Debt to GDP'] %}<a class="{{ 'chosen' if request.args.get('map','Inflation Rate')==label }}" href="?map={{ label|urlencode }}">{{ label }}</a>{% endfor %}<a href="/markets/world-economy/">More maps</a></nav><div class="macro-world">{{ product_icon('macro-maps13') }}<aside>COUNTRY　 VALUE / OBSERVATION{% if request.args.map=='GDP' %}{% for country in countries %}<p>{{ country.country }}　{{ country.gdp }} USD</p>{% endfor %}{% elif request.args.map %}<h3>{{ request.args.map }}</h3><a href="/markets/world-economy/">Economic trends</a>{% endif %}</aside></div></section>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title if post else 'Kaggle Blog' }} | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/public/editorial.css">{% endblock %}
+{% block content %}
+{% if post %}<article class="editorial-story"><a href="/blog">Kaggle Blog</a><h1>{{ post.title }}</h1><p>{{ post.published }} · {{ post.author }}</p>{% if post.summary %}<h2>{{ post.summary }}</h2>{% endif %}{% for paragraph in post.body.splitlines() if paragraph %}<p>{{ paragraph }}</p>{% endfor %}</article>
+{% else %}<section class="editorial-hero"><div><h1>Stories, AI research, and updates from Kaggle</h1><p>Competition solutions, AI evaluation research, product updates, and community stories from the Kaggle team.</p></div><img src="/static/public/hero-benchmarks.webp" alt=""></section>
+<ol class="editorial-list">{% for entry in posts %}<li><a href="{{ entry.path }}"><time>{{ entry.published }}</time><div><h2>{{ entry.title }}</h2>{% if entry.summary %}<p>{{ entry.summary }}</p>{% endif %}<small>{{ entry.author }}</small></div></a></li>{% endfor %}</ol>{% endif %}
+{% endblock %}

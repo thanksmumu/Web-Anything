@@ -1,0 +1,167 @@
+{
+  "topics": [
+    {
+      "href": "/competitions/mesogeos-plus-one/discussion/769206",
+      "parent": "/competitions/mesogeos-plus-one",
+      "competition": "MeDiTwin: Extending the modalities of the MESOGEOS model",
+      "title": "Are burnt-area inventories (e.g. EFFIS) of past events allowed as fire history, and does the 5-day gap apply to them?",
+      "age": "1h",
+      "author": "Jorge",
+      "missing_parent": true
+    },
+    {
+      "href": "/competitions/santa-2026/discussion/768876",
+      "parent": "/competitions/santa-2026",
+      "competition": "Santa 2026 - The Elf Calculator",
+      "title": "Per-puzzle length exchange for teams around 123.9k–124.5k",
+      "age": "20h",
+      "author": "yashash_mathur",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/physical-engineerings-last-exam/discussion/767409",
+      "parent": "/competitions/physical-engineerings-last-exam",
+      "competition": "Google - Agent Harness on Physical-Engineering's Last Exam",
+      "title": "How should we understand \"For generally commercially available software that you used to generate your Submission\"",
+      "age": "5d",
+      "author": "Pawel _",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/territorial-convergence-ahead-of-impact/discussion/763885",
+      "parent": "/competitions/territorial-convergence-ahead-of-impact",
+      "competition": "Territorial Convergence: Ahead of the Impact",
+      "title": "Allowed pretrained models (official thread)",
+      "age": "16d",
+      "author": "Jerson ACHICANOY",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/squares-in-squares/discussion/761934",
+      "parent": "/competitions/squares-in-squares",
+      "competition": "Squares in Squares",
+      "title": "22 days of vibe coding Squares in Squares: 6th place, 18 world records, and I barely understand any of it. Should I share?Current ranking 6th. I've done this with pure vibe coding. Thinking of releasing all my results. Current Score. 22.0483911315",
+      "age": "21d",
+      "author": "bbarclay6",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/name-that-llm/discussion/769318",
+      "parent": "/competitions/name-that-llm",
+      "competition": "Name That LLM",
+      "title": "How noisy is the public LB? A ±0.02 public-to-private swing is normal here",
+      "age": "24m",
+      "author": "Imran Khan",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/name-that-llm/discussion/769307",
+      "parent": "/competitions/name-that-llm",
+      "competition": "Name That LLM",
+      "title": "Null results at ~0.74, and a question: what separates 0.74 from 0.84?",
+      "age": "43m",
+      "author": "Rajueded",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/google-verifiable-quantum-circuit-compilation/discussion/769306",
+      "parent": "/competitions/google-verifiable-quantum-circuit-compilation",
+      "competition": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "title": "RezOps Briefing: an 18-unit invsqrt step lifts the plateau to 33.64305, the lead changes hands twice, and silver moves again — 2026-12-17",
+      "age": "44m",
+      "author": "manwithacat",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/google-verifiable-quantum-circuit-compilation/discussion/769305",
+      "parent": "/competitions/google-verifiable-quantum-circuit-compilation",
+      "competition": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "title": "How to Reach 33.64304 in Quantum",
+      "age": "1h",
+      "author": "naminorin",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/name-that-llm/discussion/769304",
+      "parent": "/competitions/name-that-llm",
+      "competition": "Name That LLM",
+      "title": "How to Reach 0.744 in Name That LLM",
+      "age": "1h",
+      "author": "naminorin",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/squares-in-squares/discussion/769303",
+      "parent": "/competitions/squares-in-squares",
+      "competition": "Squares in Squares",
+      "title": "How to Reach 22.0678629488 in Squares in Squares",
+      "age": "1h",
+      "author": "naminorin",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/enveda-CASMI26-molecule-id-mass-spectra/discussion/769301",
+      "parent": "/competitions/enveda-CASMI26-molecule-id-mass-spectra",
+      "competition": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+      "title": "Recap of Competition - Congratulations to the Winners!",
+      "age": "1h",
+      "author": "Elizabeth Park",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/rogii-2-wellbore-curve-tracing/discussion/769281",
+      "parent": "/competitions/rogii-2-wellbore-curve-tracing",
+      "competition": "ROGII Wellbore curves recognition",
+      "title": "Clarification on paid LLM/VLM APIs and reproducibility (Section B6/B7)",
+      "age": "1h",
+      "author": "azamat1ch",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/santa-2026/discussion/769275",
+      "parent": "/competitions/santa-2026",
+      "competition": "Santa 2026 - The Elf Calculator",
+      "title": "Why 19,998 new values saved no steps in 200 exact CP-SAT merge tests",
+      "age": "2h",
+      "author": "Atena_u",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/name-that-llm/discussion/769262",
+      "parent": "/competitions/name-that-llm",
+      "competition": "Name That LLM",
+      "title": "Do non-Qwen readers add diversity? A null result on public OOFs (Mistral, OLMo2, Llama3)",
+      "age": "2h",
+      "author": "CHERRYPASHKA",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/physical-engineerings-last-exam/discussion/769249",
+      "parent": "/competitions/physical-engineerings-last-exam",
+      "competition": "Google - Agent Harness on Physical-Engineering's Last Exam",
+      "title": "Production ready custom PLE harness (v0.2.2, 32 MiB, 16/16 protocol tests, ~90% prefix cache hit) — Looking for 1 teammate with Docker / Vertex AI compute",
+      "age": "3h",
+      "author": "Md Arzoo",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/physical-engineerings-last-exam/discussion/768255",
+      "parent": "/competitions/physical-engineerings-last-exam",
+      "competition": "Google - Agent Harness on Physical-Engineering's Last Exam",
+      "title": "Minor (15 years old) Eligibility & Parental Consent Process",
+      "age": "2d",
+      "author": "Shabir Khan",
+      "missing_parent": false
+    },
+    {
+      "href": "/competitions/name-that-llm/discussion/762971",
+      "parent": "/competitions/name-that-llm",
+      "competition": "Name That LLM",
+      "title": "Question about using public notebooks and their external assets",
+      "age": "18d",
+      "author": "益田幸太",
+      "missing_parent": false
+    }
+  ],
+  "ieee": "<h2>3. Prediction Targets &amp; Evaluation Metrics</h2>\n<p>Each row in <code>*_labels.csv</code> is uniquely identified by <code>(src_subject_id, side)</code> where <code>side=1</code> (Right knee) and <code>side=2</code> (Left knee).</p>\n<table>\n<thead>\n<tr>\n<th>Target Column</th>\n<th>Type</th>\n<th>Definition</th>\n<th>Evaluation Metrics</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong><code>tkr_48m</code></strong> <em>(Primary)</em></td>\n<td>Binary (<code>0</code>/<code>1</code>)</td>\n<td>Incident Total Knee Replacement between <code>&gt;365</code> and <code>&lt;=1461</code> days (12–48M).</td>\n<td><strong>ROC-AUC</strong> (primary), <strong>PR-AUC</strong>, <strong>LogLoss</strong>, <strong>Brier Score</strong></td>\n</tr>\n<tr>\n<td><strong><code>kl_prog_48m</code></strong> <em>(Secondary)</em></td>\n<td>Binary (<code>0</code>/<code>1</code>/<code>NaN</code>)</td>\n<td>Radiographic Kellgren-Lawrence worsening (<code>xrkl_48m - xrkl_v00 &gt;= 1</code>). <code>NaN</code> if 48M X-ray is missing/censored.</td>\n<td><strong>ROC-AUC</strong>, <strong>PR-AUC</strong>, <strong>LogLoss</strong></td>\n</tr>\n<tr>\n<td><code>tkr_96m</code> <em>(Optional)</em></td>\n<td>Binary (<code>0</code>/<code>1</code>)</td>\n<td>Incident TKR between <code>&gt;365</code> days and 96M end of study.</td>\n<td>ROC-AUC / PR-AUC</td>\n</tr>\n<tr>\n<td><code>tkr_days</code> <em>(Optional)</em></td>\n<td>Integer</td>\n<td>Days from enrollment to TKR (<code>0</code> = right-censored / no event).</td>\n<td>C-index / Survival Brier</td>\n</tr>\n</tbody>\n</table>\n<hr>\n<h2>4. Flat Benchmark Feature Dictionary (<code>output/challenge/*_features.csv</code>)</h2>\n<p><code>*_features.csv</code> contains <strong>28 columns</strong> (<code>2</code> keys + <code>26</code> features) observed strictly at <code>Baseline</code> (<code>v00</code>) and <code>12-Month Follow Up</code> (<code>v01</code>):</p>\n<table>\n<thead>\n<tr>\n<th>Column</th>\n<th>Type</th>\n<th>Description</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>src_subject_id</code></td>\n<td>String</td>\n<td>Participant ID (e.g., <code>OAI_000001</code>). <strong>Use for GroupKFold; do not pass as a model feature.</strong></td>\n</tr>\n<tr>\n<td><code>side</code></td>\n<td>Integer</td>\n<td>Knee side: <code>1</code> = Right, <code>2</code> = Left.</td>\n</tr>\n<tr>\n<td><code>e_cohort</code></td>\n<td>Integer</td>\n<td>OAI subcohort: <code>1</code> = Progression, <code>2</code> = Incidence, <code>3</code> = Non-exposed Control.</td>\n</tr>\n<tr>\n<td><code>sex</code></td>\n<td>String</td>\n<td>Biological sex (<code>F</code>, <code>M</code>).</td>\n</tr>\n<tr>\n<td><code>age_v00</code></td>\n<td>Integer</td>\n<td>Age in years at Baseline (<code>45</code>–<code>79</code>).</td>\n</tr>\n<tr>\n<td><code>site</code></td>\n<td>String</td>\n<td>Clinic site (<code>A</code>–<code>E</code>).</td>\n</tr>\n<tr>\n<td><code>race</code></td>\n<td>String</td>\n<td>Self-reported race category.</td>\n</tr>\n<tr>\n<td><code>xrkl_v00</code>, <code>xrkl_v01</code></td>\n<td>Integer</td>\n<td>Kellgren-Lawrence radiographic OA grade (<code>0</code>–<code>4</code>) at Baseline and 12M.</td>\n</tr>\n<tr>\n<td><code>xrjsm_v00</code>, <code>xrjsm_v01</code></td>\n<td>Float</td>\n<td>OARSI medial joint space narrowing grade (<code>0</code>–<code>3</code>).</td>\n</tr>\n<tr>\n<td><code>xrjsl_v00</code>, <code>xrjsl_v01</code></td>\n<td>Float</td>\n<td>OARSI lateral joint space narrowing grade (<code>0</code>–<code>3</code>).</td>\n</tr>\n<tr>\n<td><code>xrkl_delta_12m</code></td>\n<td>Float</td>\n<td>12-month change in KL grade (<code>xrkl_v01 - xrkl_v00</code>).</td>\n</tr>\n<tr>\n<td><code>jsw_v00</code>, <code>jsw_v01</code></td>\n<td>Float</td>\n<td>Quantitative medial joint space width (mm) from fixed-flexion X-ray.</td>\n</tr>\n<tr>\n<td><code>jsw_delta_12m</code></td>\n<td>Float</td>\n<td>12-month JSW change (<code>jsw_v01 - jsw_v00</code>).</td>\n</tr>\n<tr>\n<td><code>w20mpace_v00</code>, <code>w20mpace_v01</code></td>\n<td>Float</td>\n<td>Timed 20-meter walk pace (m/s).</td>\n</tr>\n<tr>\n<td><code>w20mpace_delta_12m</code></td>\n<td>Float</td>\n<td>12-month change in 20m walk pace.</td>\n</tr>\n<tr>\n<td><code>mri_quant_pc1_v00</code></td>\n<td>Float</td>\n<td>Baseline quantitative MRI cartilage summary (<code>~92%</code> missing; MRI subcohort only).</td>\n</tr>\n<tr>\n<td><code>pase_v00</code></td>\n<td>Integer</td>\n<td>Physical Activity Scale for the Elderly (PASE) score at Baseline.</td>\n</tr>\n<tr>\n<td><code>charlson_v00</code></td>\n<td>Integer</td>\n<td>Charlson comorbidity count at Baseline.</td>\n</tr>\n<tr>\n<td><code>serum_ctxi_v00</code></td>\n<td>Float</td>\n<td>Serum CTX-I cartilage turnover biomarker (<code>~86%</code> missing; biomarker substudy only).</td>\n</tr>\n<tr>\n<td><code>womkp_v00</code>, <code>womkp_v01</code></td>\n<td>Integer</td>\n<td>WOMAC knee pain subscale (<code>0</code>–<code>20</code>, summed from 5 knee-specific items).</td>\n</tr>\n<tr>\n<td><code>womkp_delta_12m</code></td>\n<td>Integer</td>\n<td>12-month change in WOMAC pain (<code>womkp_v01 - womkp_v00</code>).</td>\n</tr>\n<tr>\n<td><code>med_count_v00</code></td>\n<td>Integer</td>\n<td>Number of reported medications at Baseline (<code>0</code>–<code>6</code>).</td>\n</tr>\n</tbody>\n</table>"
+}

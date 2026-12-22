@@ -1,0 +1,266 @@
+{
+  "/static/public/directory/1f84e3f9e3b8c882cd962274.png": {
+    "source": "/kaggle-static/static/images/default-images/molnar-4-thumb-bright-05.png",
+    "sha256": "1f84e3f9e3b8c882cd962274d500ab093ff09c35a1797bb865ddaa724ca998e5"
+  },
+  "/static/public/directory/2e719c7db59d914b15248c2c.png": {
+    "source": "/kaggle-competitions/kaggle/119106/logos/thumb76_76.png",
+    "sha256": "2e719c7db59d914b15248c2cdfb44edf6bf1f49f164ec9305c5be3d2d30da406"
+  },
+  "/static/public/directory/632ba2bfdcb6fa6d4cc753a9.png": {
+    "source": "/kaggle-competitions/kaggle/111543/logos/thumb76_76.png",
+    "sha256": "632ba2bfdcb6fa6d4cc753a9d2f29caa69a418dd4d9f9c08d70cce9938ebbeb8"
+  },
+  "/static/public/directory/7b0fd1a53c3229ba36f10b66.png": {
+    "source": "/kaggle-competitions/kaggle/154281/logos/thumb76_76.png",
+    "sha256": "7b0fd1a53c3229ba36f10b66818a735bea561bbb8a87f43e5112565ba3052134"
+  },
+  "/static/public/directory/5a6f30e6b8d7cd5b7acfdb34.png": {
+    "source": "/kaggle-competitions/kaggle/91722/logos/thumb76_76.png",
+    "sha256": "5a6f30e6b8d7cd5b7acfdb346368db8ec16b893613fc1e9dbffe0635c96aac5c"
+  },
+  "/static/public/directory/bb8b07864c2e3d91e3732cfc.png": {
+    "source": "/kaggle-competitions/kaggle/125224/logos/thumb76_76.png",
+    "sha256": "bb8b07864c2e3d91e3732cfc4ec1b59cf47589c5f3e92b60de87921096b2ab22"
+  },
+  "/static/public/directory/fa60012a9eed111b842a914c.png": {
+    "source": "/kaggle-datasets-images/11171433/18014459/b7ba942f4d1ef5869bd0207537141345/dataset-thumbnail.png",
+    "sha256": "fa60012a9eed111b842a914c5e637a8a9ea63d5df70ac40eafaea96c04c7bc9f"
+  },
+  "/static/public/directory/b066e74dce1b37c0aad6c3cf.png": {
+    "source": "/kaggle-datasets-images/11172199/18015500/c980785a8dbbacb4100c835fe22ea48b/dataset-thumbnail.png",
+    "sha256": "b066e74dce1b37c0aad6c3cf42b5fc007721a49639526ac6ec2db5ff2635e1f7"
+  },
+  "/static/public/directory/68926983e26494016fb40daa.png": {
+    "source": "/kaggle-datasets-images/12509667/20581425/bc866438db6890efd96dd8740b1f7d55/dataset-thumbnail.png",
+    "sha256": "68926983e26494016fb40daaff362954ad8780f19f57d2d58e79f0ef7ec0767a"
+  },
+  "/static/public/directory/67d69f08e5890a463c5bac76.png": {
+    "source": "/kaggle-datasets-images/12441506/20459312/d0c8c50245e8f87a3157725579efbb9f/dataset-thumbnail.png",
+    "sha256": "67d69f08e5890a463c5bac765fb683df6d9bf438969ad8bb2a9f8b98277631f8"
+  },
+  "/static/public/directory/a9cebcc2d2c2d7dbe889bd2e.png": {
+    "source": "/kaggle-datasets-images/9189739/14389426/812965ef2031502573805e571ebb1144/dataset-thumbnail.png",
+    "sha256": "a9cebcc2d2c2d7dbe889bd2e7160e6a78fd44a6d35444b5b9a41319b517f1e83"
+  },
+  "/static/public/directory/7e276f22880c4d818fb0d499.png": {
+    "source": "/kaggle-datasets-images/8811710/13835788/ee7f35f35ff6301bc668f5e170ed7b20/dataset-thumbnail.png",
+    "sha256": "7e276f22880c4d818fb0d499af677e9639cfe64bcd488e9bd774e2f990bb6a3b"
+  },
+  "/static/public/directory/db4cd599e15293e17d1f125e.png": {
+    "source": "/kaggle-datasets-images/11060207/17744610/8549ab1789ca7051b0c6a83ba681ebe4/dataset-thumbnail.png",
+    "sha256": "db4cd599e15293e17d1f125eb0648df041b4f04190aefeb6aac5e3777c420ee7"
+  },
+  "/static/public/directory/7ca4dd2e1a4fae2a5d15fb8e.png": {
+    "source": "/kaggle-datasets-images/8617802/14211088/563a59e654d30b201dd0bc4923604086/dataset-thumbnail.png",
+    "sha256": "7ca4dd2e1a4fae2a5d15fb8e714df2bd3acc4d22611a3431b683561017d852ef"
+  },
+  "/static/public/directory/7ecd201caae2a9045539a8e7.png": {
+    "source": "/kaggle-datasets-images/8869248/13918982/8c7414cd859b3b8b32a0c8d15d5c1173/dataset-thumbnail.png",
+    "sha256": "7ecd201caae2a9045539a8e7159e9df20123dd4c0e82b9375044e45ec6a4fb58"
+  },
+  "/static/public/directory/a0decd20d968985654056627.png": {
+    "source": "/kaggle-datasets-images/10454290/16307883/9106df5c0588a2b61206c049ca99b579/dataset-thumbnail.png",
+    "sha256": "a0decd20d9689856540566270c61c3687f15f69d1650efaca9886a5b9511c979"
+  },
+  "/static/public/directory/6073f0b3f5c4acde87429ef0.png": {
+    "source": "/kaggle-datasets-images/11059773/17743576/949e26317a91eab774921cd4b1a78377/dataset-thumbnail.png",
+    "sha256": "6073f0b3f5c4acde87429ef00a179e7ef19f161464f32e884b7cd179760c474a"
+  },
+  "/static/public/directory/a0d2d015beae5dd46267380a.png": {
+    "source": "/kaggle-datasets-images/11059958/17744077/902039615a4c5102c32c9ed74b1c4f48/dataset-thumbnail.png",
+    "sha256": "a0d2d015beae5dd46267380a3e62182904e15acd0ccc9e74c3764b72317264b7"
+  },
+  "/static/public/directory/5869a833b3a854daee3080b7.png": {
+    "source": "/kaggle-datasets-images/10479502/16347173/20ab3ed5404f0b490c7d6ebac75322a1/dataset-thumbnail.png",
+    "sha256": "5869a833b3a854daee3080b7dad4540df0a214ac32a47de106746cfc40f1e971"
+  },
+  "/static/public/directory/6ae2cc94bb84b66aadca7947.png": {
+    "source": "/kaggle-datasets-images/10437143/16280167/5e26fa74390d4129da7c1f62edda695c/dataset-thumbnail.png",
+    "sha256": "6ae2cc94bb84b66aadca7947c9a6a33ff1368b835f44c4b1bd266d2a859914e3"
+  },
+  "/static/public/directory/d11180ed8136936ff8571b96.png": {
+    "source": "/kaggle-datasets-images/11244024/18138611/dda40441ce09194fac55a5c506e0d687/dataset-thumbnail.png",
+    "sha256": "d11180ed8136936ff8571b968b23664b47931f81a85f2134eeed87dbd973263f"
+  },
+  "/static/public/directory/a313ad0bc00f29ad6558e87d.png": {
+    "source": "/kaggle-datasets-images/12612638/23871766/22dd3e2dc5db8803b815aa361c7db6f8/dataset-thumbnail.png",
+    "sha256": "a313ad0bc00f29ad6558e87dd28a5f8fe4c6c3b2108a8079f2483cb06f0b305e"
+  },
+  "/static/public/directory/fab055a420ef2373000296bf.png": {
+    "source": "/kaggle-datasets-images/12302098/20187445/c118d135cbacd0fc92a9731a65e3c9c0/dataset-thumbnail.png",
+    "sha256": "fab055a420ef2373000296bfab6b6a635051ffdea6730f0c190148a8906dc732"
+  },
+  "/static/public/directory/f06b831db0db4e7f31779a8d.png": {
+    "source": "/kaggle-datasets-images/14129560/23680335/db739c147d108d572073f5c236f2278f/dataset-thumbnail.png",
+    "sha256": "f06b831db0db4e7f31779a8d5f2ed6b6f1e6ad88f1968c922065632c13934327"
+  },
+  "/static/public/directory/30c208173b9b45088641bb1d.png": {
+    "source": "/kaggle-avatars/thumbnails/24280729-kg.png",
+    "sha256": "30c208173b9b45088641bb1d603ba758d974ce13a066b7a3ccc87d75e2cebe06"
+  },
+  "/static/public/directory/96b711665ca5cf8702c14a6e.png": {
+    "source": "/kaggle-avatars/thumbnails/31266695-kg.png",
+    "sha256": "96b711665ca5cf8702c14a6e727fad53332f648bb131c401835c7492b225a154"
+  },
+  "/static/public/directory/a75e5ca12a9eecbf300298e7.png": {
+    "source": "/kaggle-avatars/thumbnails/default-thumb.png",
+    "sha256": "a75e5ca12a9eecbf300298e7565c00484604e7405c9e6bd1b8f6d25691943da3"
+  },
+  "/static/public/directory/6574a34894e8f49ab5767226.png": {
+    "source": "/kaggle-avatars/thumbnails/30832466-kg.png",
+    "sha256": "6574a34894e8f49ab57672269bde4b454090e6eb79c752069b9bbb4823feec9c"
+  },
+  "/static/public/directory/c5a62c7e60a3d7306a415fa2.png": {
+    "source": "/kaggle-avatars/thumbnails/25458429-kg.png",
+    "sha256": "c5a62c7e60a3d7306a415fa22613882aec35a118968266ca7247e7bc2fe40105"
+  },
+  "/static/public/directory/402ce4b1085586b266f586c5.png": {
+    "source": "/kaggle-avatars/thumbnails/23902188-kg.png",
+    "sha256": "402ce4b1085586b266f586c5baf5d47a945eaa6d659a56a04e02e5128e097ef8"
+  },
+  "/static/public/directory/ca3041ff00b3c43797bbfbe0.png": {
+    "source": "/kaggle-avatars/thumbnails/15720383-kg.png",
+    "sha256": "ca3041ff00b3c43797bbfbe03a54d541acab95be7320536b087a217d42130b00"
+  },
+  "/static/public/directory/b304fdf4fd840983d9fb8d5e.png": {
+    "source": "/kaggle-competitions/kaggle/170484/logos/thumb76_76.png",
+    "sha256": "b304fdf4fd840983d9fb8d5e40420210c30671ab8d2a605bf78c7ded2a245d62"
+  },
+  "/static/public/directory/29560344a4d59f0e4739b241.png": {
+    "source": "/kaggle-competitions/kaggle/134815/logos/thumb76_76.png",
+    "sha256": "29560344a4d59f0e4739b241f72ed0893ed152ead455d5ec81b3aac37a504be5"
+  },
+  "/static/public/directory/2159513ededa19c8424a2e28.png": {
+    "source": "/kaggle-competitions/kaggle/133468/logos/thumb76_76.png",
+    "sha256": "2159513ededa19c8424a2e282421735c67c722dbdf0dd7de8bbd7cf6d8fb7820"
+  },
+  "/static/public/directory/f427cf5f1ac481a9a4d2e9c3.png": {
+    "source": "/kaggle-competitions/kaggle/91496/logos/thumb76_76.png",
+    "sha256": "f427cf5f1ac481a9a4d2e9c3294affaa086064e94778709ceb7f70a2ffcf96c1"
+  },
+  "/static/public/directory/81b256deec8e1b95a161efda.png": {
+    "source": "/kaggle-competitions/kaggle/129716/logos/thumb76_76.png",
+    "sha256": "81b256deec8e1b95a161efdaeb7d893b5bc9ea55d8c712ba44a1c86e24046ce7"
+  },
+  "/static/public/directory/21597028beff21d59dd0587e.png": {
+    "source": "/kaggle-competitions/kaggle/121150/logos/thumb76_76.png",
+    "sha256": "21597028beff21d59dd0587e9026dcd4da6f90f50705d6f3f52199ccb5b7ac47"
+  },
+  "/static/public/directory/4d22985b62a29f20a51b3116.png": {
+    "source": "/kaggle-competitions/kaggle/86023/logos/thumb76_76.png",
+    "sha256": "4d22985b62a29f20a51b311682d0955eb541663c0006590a887be5e799a854a3"
+  },
+  "/static/public/directory/3daf5606cd80a7f20d7bd635.png": {
+    "source": "/kaggle-competitions/kaggle/110281/logos/thumb76_76.png",
+    "sha256": "3daf5606cd80a7f20d7bd635cd785513dc1b0112cf2f135e9ee4ebb849930c93"
+  },
+  "/static/public/directory/3174c562d02744b981ba236b.png": {
+    "source": "/kaggle-competitions/kaggle/94635/logos/thumb76_76.png",
+    "sha256": "3174c562d02744b981ba236b11acc9d4b7fd9071781e5d3bf2d7a39df46991aa"
+  },
+  "/static/public/directory/17ac095f27e752eb8e4054aa.png": {
+    "source": "/kaggle-competitions/kaggle/104383/logos/thumb76_76.png",
+    "sha256": "17ac095f27e752eb8e4054aaf9b646547ea7eb08496d360bc447b40e3eef63d1"
+  },
+  "/static/public/directory/0a9598dc0fab43c3fcf69cfd.png": {
+    "source": "/kaggle-competitions/kaggle/82370/logos/thumb76_76.png",
+    "sha256": "0a9598dc0fab43c3fcf69cfddb638ebfa4b4f53f1a338a646cd2797bc4337410"
+  },
+  "/static/public/directory/838d2719b6ea451dd176a359.png": {
+    "source": "/kaggle-competitions/kaggle/89659/logos/thumb76_76.png",
+    "sha256": "838d2719b6ea451dd176a359c149d4067650542aa0cdd08d1c9743423f41d2af"
+  },
+  "/static/public/directory/0c2d464ba36fd8c10c7afcfd.png": {
+    "source": "/kaggle-competitions/kaggle/84795/logos/thumb76_76.png",
+    "sha256": "0c2d464ba36fd8c10c7afcfdf297ed88430fe0ed49ab380220cae90fca86ce8b"
+  },
+  "/static/public/directory/bfaf7d436070d40bcc72fa54.png": {
+    "source": "/kaggle-competitions/kaggle/83035/logos/thumb76_76.png",
+    "sha256": "bfaf7d436070d40bcc72fa540077f11beb2aba43d20e375416e529b501d815c2"
+  },
+  "/static/public/directory/e44831277161a447f3143de4.png": {
+    "source": "/kaggle-competitions/kaggle/86518/logos/thumb76_76.png",
+    "sha256": "e44831277161a447f3143de44352db21f9844595fb856924433f5a020b2f72d8"
+  },
+  "/static/public/directory/5324397aa706768132101eb0.png": {
+    "source": "/kaggle-competitions/kaggle/82695/logos/thumb76_76.png",
+    "sha256": "5324397aa706768132101eb01ca827dc908b15dd1d50b0709bda7f4a7f7b5b83"
+  },
+  "/static/public/directory/8c2dda587fe2e0de2f7bf130.jpg": {
+    "source": "/kaggle-organizations/3878/thumbnail.jpg",
+    "sha256": "8c2dda587fe2e0de2f7bf130d37fdf5298f68f0c28e061855b3b575ee632df6b"
+  },
+  "/static/public/directory/e05334269ba62523b4acbcc2.png": {
+    "source": "/kaggle-organizations/855/thumbnail.png",
+    "sha256": "e05334269ba62523b4acbcc2d561478e3520269505845b4a4548dc6d02b4f516"
+  },
+  "/static/public/directory/f3ad51ddfb41ee5a69fb016f.png": {
+    "source": "/kaggle-organizations/5238/thumbnail.png",
+    "sha256": "f3ad51ddfb41ee5a69fb016f3aad5377e02c6a56f7a0f52b77e01b781b4e6c76"
+  },
+  "/static/public/directory/af45b4cf02892f37f89f0d28.png": {
+    "source": "/kaggle-organizations/17/thumbnail.png",
+    "sha256": "af45b4cf02892f37f89f0d28a5b01074e3fd0e15d5b9cedb08aaaf19261cf5e9"
+  },
+  "/static/public/directory/e6093e6e8693a50b99f0733a.png": {
+    "source": "/kaggle-organizations/3837/thumbnail-2.png",
+    "sha256": "e6093e6e8693a50b99f0733a31a1a4f9c21c178b181d997592bcc82f468920a6"
+  },
+  "/static/public/directory/4e6e0c4d74f66a72a6554357.png": {
+    "source": "/kaggle-organizations/4582/thumbnail.png",
+    "sha256": "4e6e0c4d74f66a72a6554357c2f1bf1ad5cf19b006c0a3757770912dc66bf031"
+  },
+  "/static/public/directory/9abb7185267ea82edd5b8e63.png": {
+    "source": "/kaggle-organizations/5082/thumbnail.png",
+    "sha256": "9abb7185267ea82edd5b8e6373d77c4b3f982c70b645102c34634e8882363f83"
+  },
+  "/static/public/directory/e43b1419d76139fc43737d7c.png": {
+    "source": "/kaggle-organizations/4/thumbnail.png",
+    "sha256": "e43b1419d76139fc43737d7c100da9774a125236e4884e48b0558dd028e78ee5"
+  },
+  "/static/public/directory/67cd92ed4bd78d29de96cae2.png": {
+    "source": "/kaggle-organizations/1099/thumbnail.png",
+    "sha256": "67cd92ed4bd78d29de96cae248f86563f6ae9960152da98627dedebb4afeaafa"
+  },
+  "/static/public/directory/4c40fe04476e44ce7cbb7ab9.png": {
+    "source": "/kaggle-organizations/4569/thumbnail.png",
+    "sha256": "4c40fe04476e44ce7cbb7ab90da5d81f9434baa91bb021842899cae6fa675353"
+  },
+  "/static/public/directory/f78568933c639de2abd14e9a.jpg": {
+    "source": "/kaggle-avatars/thumbnails/566400-kg.jpg",
+    "sha256": "f78568933c639de2abd14e9a0495d05c00ae44a6b1213b5353a4561494a38f3e"
+  },
+  "/static/public/directory/1b96e25dea8aba7b21a87d57.png": {
+    "source": "/kaggle-datasets-images/13598491/22662151/7156ebcb84031488910a874c633cd7f5/dataset-thumbnail.png",
+    "sha256": "1b96e25dea8aba7b21a87d57696b27873053172b4e3eb8edf09130ba6c58954c"
+  },
+  "/static/public/directory/458fa611d7a674407f5720d3.png": {
+    "source": "/kaggle-datasets-images/new-version-temp-images/default-backgrounds-67.png-15566374/dataset-thumbnail.png",
+    "sha256": "458fa611d7a674407f5720d3539ca256b9d7ba3d58395ada50eb00b6ff55393c"
+  },
+  "/static/public/directory/218547459203476d1202b18d.png": {
+    "source": "/kaggle-datasets-images/14301877/24019273/f59831782a380f015493fb231cb1d5a7/dataset-thumbnail.png",
+    "sha256": "218547459203476d1202b18dbd6535d6a3afc76477131655c3b41f58b0a8dd97"
+  },
+  "/static/public/directory/af0a30bdb917d76e236eda83.png": {
+    "source": "/kaggle-avatars/thumbnails/17713523-kg.png",
+    "sha256": "af0a30bdb917d76e236eda8332d935bace60c658d2df9d513865cff9305a12d6"
+  },
+  "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg": {
+    "source": "/kaggle-avatars/images/1134433-kg.jpg",
+    "sha256": "87c510891f2421f5c6f9d6d4e62337ddcab93145478c72d9c2e46d3806a3e814"
+  },
+  "/static/public/directory/e6b1e62ce8e3af0d86f81662.png": {
+    "source": "/kaggle-avatars/thumbnails/36726129-kg.png",
+    "sha256": "e6b1e62ce8e3af0d86f8166225dcc1df6f9dd26fd64f64a140bcaf1a3eadf83d"
+  },
+  "/static/public/directory/e44f190faa5001cd92047a10.png": {
+    "source": "/kaggle-competitions/kaggle/168019/logos/thumb76_76.png",
+    "sha256": "e44f190faa5001cd92047a10f521767af780fc60defd7280f4af03bc21df9f48"
+  },
+  "/static/public/directory/02c240818aed4b612dc89431.jpg": {
+    "source": "/kaggle-avatars/thumbnails/31770368-kg.jpg",
+    "sha256": "02c240818aed4b612dc894316582e36be6941703df58518349d4ecb915e4c049"
+  }
+}

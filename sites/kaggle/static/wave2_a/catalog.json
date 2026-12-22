@@ -1,0 +1,1328 @@
+{
+  "books": [
+    {
+      "path": "/code/katsudonchan/road-to-96th-squares-public-merge-22-0680",
+      "title": "Road to 96th: Squares Public Merge 22.0680",
+      "author": "udon",
+      "age": "3h ago",
+      "subtitle": "Squares in Squares Verified Packings 22-083716+45",
+      "category": "Trending",
+      "votes": 7,
+      "cover": "/static/wave2_a/65a11d8459e323bf38.png",
+      "avatar": "/static/wave2_a/9bb282c63829ab7aae.jpg",
+      "views": "180",
+      "copies": "3",
+      "comments": 0,
+      "version": 11,
+      "runtime": "8m 16s",
+      "tags": [],
+      "inputs": "Competitions Squares in Squares Datasets JoeGun Squares in Squares Packings Squares in Squares - Bank Merge + Hopper Packings Squares in Squares - Best Packings Squares in Squares - best public bank (22.0787) trending_flat See All Notebooks Squares in Squares - top-1 santa 2025 22.0748 | CPU/CUDA/MPS | EDA + Gap Proof 22.0744554119 | Contact QP · CUDA V24 baseline Squares in Squares | Mapping the Packing Frontier trending_flat See All",
+      "competition": "Squares in Squares",
+      "sources": [
+        [
+          "Squares in Squares",
+          "/competitions/squares-in-squares"
+        ]
+      ],
+      "logo": "/static/wave2_a/9f90c32116fedb83f3.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "updated": "2 hours ago",
+      "medal": "/static/wave2_a/a0a9fca1b0f7adee92.png",
+      "scores": [
+        [
+          "Best Score",
+          "22.0681884216 V7"
+        ]
+      ],
+      "related": {
+        "Datasets": [
+          [
+            "JoeGun Squares in Squares Packings",
+            "/static/wave2_a/21b6e564cd3e8ce4bc.png"
+          ],
+          [
+            "Squares in Squares - Bank Merge + Hopper Packings",
+            "/static/wave2_a/02c13a7007ac878f6b.png"
+          ],
+          [
+            "Squares in Squares - Best Packings",
+            "/static/wave2_a/9a06fdc485840f8279.png"
+          ],
+          [
+            "Squares in Squares - best public bank (22.0787)",
+            "/static/wave2_a/222e7c6d3cfc559302.png"
+          ]
+        ],
+        "Notebooks": [
+          [
+            "Squares in Squares - top-1 santa 2025",
+            "/static/wave2_a/1812be4b545bfb9e15.jpg"
+          ],
+          [
+            "22.0748 | CPU/CUDA/MPS | EDA + Gap Proof",
+            "/static/wave2_a/ffc6d4cbb5dc30db02.png"
+          ],
+          [
+            "22.0744554119 | Contact QP · CUDA V24 baseline",
+            "/static/wave2_a/75998928d791bf98ff.jpg"
+          ],
+          [
+            "Squares in Squares | Mapping the Packing Frontier",
+            "/static/wave2_a/651236836fe791dfa6.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/dennis6886/ptcg-action-and-deck-lab",
+      "title": "PTCG | Action and Deck Lab",
+      "author": "奶龙",
+      "age": "7 hours ago",
+      "subtitle": "The Pokémon Company - PTCG AI Battle Challenge Playground+1",
+      "category": "Trending",
+      "votes": 23,
+      "cover": "/static/wave2_a/e44f190faa5001cd92.png",
+      "avatar": "/static/wave2_a/e6b1e62ce8e3af0d86.png",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "7 hours ago"
+    },
+    {
+      "path": "/code/sarveshchhetri/eda-of-700-000-crashes-2006-2026",
+      "title": "EDA of 700,000+ Crashes (2006–2026)",
+      "author": "Sarvesh Chhetri",
+      "age": "6 hours ago",
+      "subtitle": "New Zealand Road Crash Dataset (2006–2026)",
+      "category": "Trending",
+      "votes": 5,
+      "cover": "/static/wave2_a/059a19a2ae8ea68ce1.png",
+      "avatar": "/static/wave2_a/36be76c48ed1bdc980.png",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "6 hours ago"
+    },
+    {
+      "path": "/code/proamari/anatomy-of-the-best-packings-lb-22-06819",
+      "title": "Anatomy of the Best Packings | LB 22.06819",
+      "author": "Marina Afanaseva",
+      "age": "7 hours ago",
+      "subtitle": "Squares Certify Kit+13",
+      "category": "Trending",
+      "votes": 23,
+      "cover": "/static/wave2_a/e0baa2af5cf1444aec.png",
+      "avatar": "/static/wave2_a/6fe3b1dbac1c853c14.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "7 hours ago"
+    },
+    {
+      "path": "/code/avikdas567/grace-acc1b-spectral-kalman-deep-forecasting",
+      "title": "GRACE ACC1B: Spectral, Kalman & Deep Forecasting",
+      "author": "Avik Das",
+      "age": "12 days ago",
+      "subtitle": "GRACE simulated accelerometer data",
+      "category": "Signal Processing",
+      "votes": 21,
+      "cover": "/static/wave2_a/de52cd6906b6975cdb.png",
+      "avatar": "/static/wave2_a/f68dc3defbb9e87f1e.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "12 days ago"
+    },
+    {
+      "path": "/code/avikdas567/riemannian-sop-radon-das-fibre-vehicle-sensing",
+      "title": "Riemannian SOP & Radon-DAS Fibre Vehicle Sensing",
+      "author": "Avik Das",
+      "age": "4 days ago",
+      "subtitle": "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+      "category": "Signal Processing",
+      "votes": 12,
+      "cover": "/static/wave2_a/743018e5b088b7462d.png",
+      "avatar": "/static/wave2_a/f68dc3defbb9e87f1e.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "4 days ago"
+    },
+    {
+      "path": "/code/avikdas567/nanohertz-gwb-hellings-downs-nanograv-15yr-pta",
+      "title": "Nanohertz GWB & Hellings-Downs: NANOGrav 15yr PTA",
+      "author": "Avik Das",
+      "age": "8 days ago",
+      "subtitle": "Gravitational Wave Background Data / Pulsar Timing",
+      "category": "Signal Processing",
+      "votes": 17,
+      "cover": "/static/wave2_a/218268b7dc61709e76.png",
+      "avatar": "/static/wave2_a/f68dc3defbb9e87f1e.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "8 days ago"
+    },
+    {
+      "path": "/code/avikdas567/aiub-g3p-grace-geodynamics-eof-mass-imputation",
+      "title": "AIUB-G3P GRACE Geodynamics, EOF & Mass Imputation",
+      "author": "Avik Das",
+      "age": "7 days ago",
+      "subtitle": "AIUB-G3P GRACE monthly gravity field",
+      "category": "Signal Processing",
+      "votes": 12,
+      "cover": "/static/wave2_a/91f268846a62d60cbc.png",
+      "avatar": "/static/wave2_a/f68dc3defbb9e87f1e.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "7 days ago"
+    },
+    {
+      "path": "/code/jovian/jvn-ml0101en-clas-decision-trees-drug-py-v1",
+      "title": "jvn/ML0101EN-Clas-Decision-Trees-drug-py-v1",
+      "author": "Jovian",
+      "age": "7 years ago",
+      "subtitle": "",
+      "category": "Business",
+      "votes": 17,
+      "cover": "/static/wave2_a/f9a607cf37f4e7c1f2.png",
+      "avatar": "",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "7 years ago"
+    },
+    {
+      "path": "/code/hassanjameelahmed/microsoft-stock-forecast-2021-2026",
+      "title": "Microsoft Stock Forecast 2021–2026",
+      "author": "Hassan Jameel Ahmed",
+      "age": "10 months ago",
+      "subtitle": "Microsoft Stock Price Analysis & Forecasting 21-26+1",
+      "category": "Business",
+      "votes": 24,
+      "cover": "/static/wave2_a/ff7efcb7872f72f29c.png",
+      "avatar": "/static/wave2_a/0b4af9ac393fd96ab7.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "10 months ago"
+    },
+    {
+      "path": "/code/mochandrisetiawan26/employee-selection-using-ahp-method",
+      "title": "Employee Selection Using AHP Method",
+      "author": "Moch. Andri Setiawan",
+      "age": "4 months ago",
+      "subtitle": "",
+      "category": "Business",
+      "votes": 6,
+      "cover": "/static/wave2_a/d01235ce2b2b0697f8.png",
+      "avatar": "/static/wave2_a/6f29710716a6d9cfcb.png",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "4 months ago"
+    },
+    {
+      "path": "/code/amaradoesdata/wine-enthusiasts-segmentation-prediction",
+      "title": "Wine Enthusiasts Segmentation & Prediction",
+      "author": "Amara does data",
+      "age": "9 months ago",
+      "subtitle": "Customer Personality Analysis",
+      "category": "Business",
+      "votes": 18,
+      "cover": "/static/wave2_a/01fb31accb530b57bf.png",
+      "avatar": "/static/wave2_a/239d17083e142dcbc1.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "9 months ago"
+    },
+    {
+      "path": "/code/shauryasrivastava01/text-preprocessing-complete-guide",
+      "title": "Text Preprocessing | Complete Guide",
+      "author": "Shaurya Srivastava",
+      "age": "9 months ago",
+      "subtitle": "",
+      "category": "NLTK",
+      "votes": 16,
+      "cover": "/static/wave2_a/6cf97546743abf001c.png",
+      "avatar": "/static/wave2_a/b3e86867c5508146f7.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "9 months ago"
+    },
+    {
+      "path": "/code/muhammadsaifwaheed/the-turing-test-decoding-ai-vs-human-authorship",
+      "title": "The Turing Test: Decoding AI vs. Human Authorship",
+      "author": "Muhammad Saif Waheed",
+      "age": "9 months ago",
+      "subtitle": "[Private Datasource]",
+      "category": "NLTK",
+      "votes": 24,
+      "cover": "/static/wave2_a/884824f0bf5873c6e2.png",
+      "avatar": "/static/wave2_a/9d07e3ae96101bebd2.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "9 months ago"
+    },
+    {
+      "path": "/code/miadul/exploratory-data-analysis-cleaning-visualizatio",
+      "title": "Exploratory Data Analysis, Cleaning & Visualizatio",
+      "author": "Arif Miah",
+      "age": "10 months ago",
+      "subtitle": "[Private Datasource]",
+      "category": "NLTK",
+      "votes": 19,
+      "cover": "/static/wave2_a/41649d117c7b69ca18.png",
+      "avatar": "/static/wave2_a/7a11e12c9e211766d0.png",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "10 months ago"
+    },
+    {
+      "path": "/code/miadul/predict-human-preference-among-response",
+      "title": "predict human preference among Response ",
+      "author": "Arif Miah",
+      "age": "6 months ago",
+      "subtitle": "LLM Classification Finetuning",
+      "category": "NLTK",
+      "votes": 12,
+      "cover": "/static/wave2_a/e44831277161a447f3.png",
+      "avatar": "/static/wave2_a/7a11e12c9e211766d0.png",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "6 months ago"
+    },
+    {
+      "path": "/code/kozykappa/ntl-lb-0-744-forensic-style-atlas-refinement",
+      "title": "NTL | LB[0.744] | Forensic Style ATLAS Refinement",
+      "author": "Kydyrbek Kozykorpesh",
+      "age": "3 hours ago",
+      "subtitle": "NTL two-stage LoRA part two+34",
+      "category": "Competition Notebooks",
+      "votes": 17,
+      "cover": "/static/wave2_a/1dc828e125af66c22f.png",
+      "avatar": "/static/wave2_a/07ee8db2ce3ce71386.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "3 hours ago"
+    },
+    {
+      "path": "/code/minoriendou/santa-2026-124-430-six-steps-48-registers",
+      "title": "Santa 2026 | 124,430 | Six steps, 48 registers",
+      "author": "Bonoron",
+      "age": "9 hours ago",
+      "subtitle": "Santa 2026 Frontier Programs+1",
+      "category": "Competition Notebooks",
+      "votes": 23,
+      "cover": "/static/wave2_a/bc17cfc7fd6e89fb89.png",
+      "avatar": "/static/wave2_a/74f248d1ad3b2068f6.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "9 hours ago"
+    },
+    {
+      "path": "/code/proamari/qcc-field-guide-inside-the-15-angle-loaders",
+      "title": "QCC Field Guide: Inside the 15 Angle Loaders",
+      "author": "Marina Afanaseva",
+      "age": "12 hours ago",
+      "subtitle": "QCC light MU selector DQI+3",
+      "category": "Competition Notebooks",
+      "votes": 19,
+      "cover": "/static/wave2_a/4e21fa31327ff596fe.png",
+      "avatar": "/static/wave2_a/6fe3b1dbac1c853c14.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "12 hours ago"
+    },
+    {
+      "path": "/code/kalidenaiarys/glm-vs-flash-v2-0-737-error-coverage",
+      "title": "GLM vs Flash | V2 0.737 | Error Coverage",
+      "author": "Kaliden Aiarys",
+      "age": "15 hours ago",
+      "subtitle": "NTL two-stage LoRA part two+34",
+      "category": "Competition Notebooks",
+      "votes": 20,
+      "cover": "/static/wave2_a/402b2d74865539a35e.png",
+      "avatar": "/static/wave2_a/dc4932cf62f87a78a6.jpg",
+      "language": "Python",
+      "more": false,
+      "views": "",
+      "tags": [],
+      "runtime": "0s",
+      "updated": "15 hours ago"
+    },
+    {
+      "path": "/code/adrianmcmahon/ai-fur-good-who-needs-funding-most-starter-eda",
+      "category": "Competition Notebooks",
+      "subtitle": "PetFinder.my - AI Fur Good",
+      "cover": "",
+      "title": "AI Fur Good | Who Needs Funding Most? Starter EDA",
+      "age": "2d ago",
+      "author": "Adrian McMahon",
+      "views": "518",
+      "votes": 13,
+      "copies": "4",
+      "comments": 0,
+      "version": 4,
+      "runtime": "56s",
+      "tags": [
+        "Animals",
+        "Exploratory Data Analysis",
+        "Data Visualization",
+        "Classification",
+        "LightGBM"
+      ],
+      "inputs": "Competitions PetFinder.my - AI Fur Good",
+      "competition": "PetFinder.my - AI Fur Good",
+      "sources": [
+        [
+          "PetFinder.my - AI Fur Good",
+          "/competitions/petfinder-ai-fur-good"
+        ]
+      ],
+      "avatar": "/static/wave2_a/e67868746a29fa82d0.jpg",
+      "logo": "/static/wave2_a/0defd6e78fd92aa6ca.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "",
+      "scores": [],
+      "related": {}
+    },
+    {
+      "path": "/code/alexisbcook/titanic-tutorial",
+      "category": "Competition Notebooks",
+      "subtitle": "Competitions Titanic - Machine Learning from Disaster",
+      "cover": "",
+      "title": "Titanic Tutorial",
+      "age": "4y ago",
+      "author": "Alexis Cook",
+      "views": "3,382,226",
+      "votes": 62494,
+      "copies": "54039",
+      "comments": 30681,
+      "version": 22,
+      "runtime": "16s",
+      "tags": [],
+      "inputs": "Competitions Titanic - Machine Learning from Disaster",
+      "competition": "",
+      "sources": [
+        [
+          "Titanic - Machine Learning from Disaster",
+          "/c/titanic"
+        ]
+      ],
+      "avatar": "/static/wave2_a/f4917f16732260640b.jpg",
+      "logo": "/static/wave2_a/e7e6296a7e54d9a6db.png",
+      "github": false,
+      "more": false,
+      "language": "Python",
+      "medal": "/static/wave2_a/efe743e45beb5485a9.png",
+      "scores": [],
+      "related": {},
+      "tutorial": "/static/wave2_a/9be78c138d31a05ffa.svg"
+    },
+    {
+      "path": "/code/avikdas567/cross-table-manifold-copula-density-ratio-study",
+      "category": "Competition Notebooks",
+      "subtitle": "Dal Tabular Turing Test",
+      "cover": "",
+      "title": "Cross-Table Manifold, Copula & Density-Ratio Study",
+      "age": "18h ago",
+      "author": "Avik Das",
+      "views": "117",
+      "votes": 9,
+      "copies": "",
+      "comments": 0,
+      "version": 1,
+      "runtime": "19m 18s · GPU T4 x2",
+      "tags": [
+        "Statistical Analysis",
+        "Ensembling",
+        "Feature Engineering",
+        "Gradient Boosting",
+        "PyTorch"
+      ],
+      "inputs": "Competitions Dal Tabular Turing Test",
+      "competition": "Dal Tabular Turing Test",
+      "sources": [
+        [
+          "Dal Tabular Turing Test",
+          "/competitions/dal-tabular-turing"
+        ]
+      ],
+      "avatar": "/static/wave2_a/f68dc3defbb9e87f1e.jpg",
+      "logo": "/static/wave2_a/11adcb564c889c5efc.png",
+      "github": true,
+      "more": true,
+      "language": "Python",
+      "medal": "/static/wave2_a/a0a9fca1b0f7adee92.png",
+      "scores": [
+        [
+          "Public Score",
+          "0.791"
+        ],
+        [
+          "Best Score",
+          "0.791 V1"
+        ]
+      ],
+      "related": {}
+    },
+    {
+      "path": "/code/avikdas567/surrogate-guided-3v3-multi-agent-combat-in-fortify",
+      "category": "Competition Notebooks",
+      "subtitle": "Fortify.is AI Game Challenge",
+      "cover": "",
+      "title": "Surrogate-Guided 3v3 Multi-Agent Combat in Fortify",
+      "age": "1d ago",
+      "author": "Avik Das",
+      "views": "61",
+      "votes": 11,
+      "copies": "1",
+      "comments": 0,
+      "version": 1,
+      "runtime": "24m 11s · GPU T4 x2",
+      "tags": [
+        "Games",
+        "Artificial Intelligence",
+        "Statistical Analysis",
+        "Neural Networks",
+        "Optimization"
+      ],
+      "inputs": "Competitions Fortify.is AI Game Challenge Datasets Fortify Dojo v15",
+      "competition": "Fortify.is AI Game Challenge",
+      "sources": [
+        [
+          "Fortify.is AI Game Challenge",
+          "/competitions/fortify-dojo-army-strategy-challenge"
+        ]
+      ],
+      "avatar": "/static/wave2_a/f68dc3defbb9e87f1e.jpg",
+      "logo": "/static/wave2_a/11ca721cd2089e3a58.png",
+      "github": true,
+      "more": true,
+      "language": "Python",
+      "medal": "/static/wave2_a/a0a9fca1b0f7adee92.png",
+      "scores": [],
+      "related": {
+        "Datasets": [
+          [
+            "Fortify Dojo v15",
+            "/static/wave2_a/c23980080b879c22bb.png"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/benhamner/python-data-visualizations",
+      "category": "Notebooks",
+      "subtitle": "Datasets Iris Species",
+      "cover": "",
+      "title": "Python Data Visualizations",
+      "age": "9y ago",
+      "author": "Ben Hamner",
+      "views": "531,619",
+      "votes": 19364,
+      "copies": "22748",
+      "comments": 277,
+      "version": 15,
+      "runtime": "2m 7s",
+      "tags": [
+        "Beginner",
+        "Data Visualization"
+      ],
+      "inputs": "Datasets Iris Species",
+      "competition": "",
+      "sources": [
+        [
+          "Iris Species",
+          "/datasets/uciml/iris"
+        ]
+      ],
+      "avatar": "/static/wave2_a/99a4bbac74421d282f.jpg",
+      "logo": "/static/wave2_a/4003f8a6742c68658e.jpg",
+      "github": false,
+      "more": false,
+      "language": "Python",
+      "medal": "/static/wave2_a/efe743e45beb5485a9.png",
+      "scores": [],
+      "related": {}
+    },
+    {
+      "path": "/code/berkgez/aptos-2019-camera-shortcut-a-2-ms-dr-grader",
+      "category": "Competition Notebooks",
+      "subtitle": "APTOS 2019 Blindness Detection",
+      "cover": "",
+      "title": "APTOS 2019: Camera Shortcut & a 2 ms DR Grader",
+      "age": "1d ago",
+      "author": "Berk Gezgin (Randir)",
+      "views": "47",
+      "votes": 5,
+      "copies": "",
+      "comments": 0,
+      "version": 4,
+      "runtime": "5m 44s · GPU T4 x2",
+      "tags": [
+        "Healthcare",
+        "Medicine",
+        "Deep Learning",
+        "GPU",
+        "Image Classification"
+      ],
+      "inputs": "Competitions APTOS 2019 Blindness Detection Datasets APTOS 2019 local weights and results",
+      "competition": "APTOS 2019 Blindness Detection",
+      "sources": [
+        [
+          "APTOS 2019 Blindness Detection",
+          "/competitions/aptos2019-blindness-detection"
+        ]
+      ],
+      "avatar": "/static/wave2_a/425fb542ca09cf4a17.png",
+      "logo": "/static/wave2_a/afa075cdc4879660b3.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "",
+      "scores": [
+        [
+          "Private Score",
+          "0.916256"
+        ],
+        [
+          "Best Score",
+          "0.916256 V4"
+        ]
+      ],
+      "related": {
+        "Datasets": [
+          [
+            "APTOS 2019 local weights and results",
+            "/static/wave2_a/b52b0e128c7eab0e23.png"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/cosmorin/0-744-name-that-llm-kimi-atlas-blend",
+      "category": "Competition Notebooks",
+      "subtitle": "Name That LLM",
+      "cover": "",
+      "title": "0.744 | Name That LLM: Kimi ATLAS Blend",
+      "age": "8h ago",
+      "author": "cosmorin",
+      "views": "381",
+      "votes": 39,
+      "copies": "35",
+      "comments": 0,
+      "version": 5,
+      "runtime": "14s",
+      "tags": [],
+      "inputs": "Competitions Name That LLM Datasets GLM-5.3 User-Prefix Likelihood: NTL Train Name That LLM Artifacts Name That LLM: pipeline code, configs, OOF Name That LLM: pipeline reader weights trending_flat See All Models Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 trending_flat See All Notebooks ntl-glm-prefix-ab",
+      "competition": "Name That LLM",
+      "sources": [
+        [
+          "Name That LLM",
+          "/competitions/name-that-llm"
+        ]
+      ],
+      "avatar": "/static/wave2_a/40c678cde9b03e3c0e.jpg",
+      "logo": "/static/wave2_a/b304fdf4fd840983d9.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "/static/wave2_a/a0a9fca1b0f7adee92.png",
+      "scores": [
+        [
+          "Best Score",
+          "0.743 V1"
+        ]
+      ],
+      "related": {
+        "Datasets": [
+          [
+            "GLM-5.3 User-Prefix Likelihood: NTL Train",
+            "/static/wave2_a/1b96e25dea8aba7b21.png"
+          ],
+          [
+            "Name That LLM Artifacts",
+            "/static/wave2_a/458fa611d7a674407f.png"
+          ],
+          [
+            "Name That LLM: pipeline code, configs, OOF",
+            "/static/wave2_a/218547459203476d12.png"
+          ],
+          [
+            "Name That LLM: pipeline reader weights",
+            "/static/wave2_a/218547459203476d12.png"
+          ]
+        ],
+        "Models": [
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ]
+        ],
+        "Notebooks": [
+          [
+            "ntl-glm-prefix-ab",
+            "/static/wave2_a/af0a30bdb917d76e23.png"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/ctogaurav/gga-v47-coach-specialists",
+      "category": "Competition Notebooks",
+      "subtitle": "Generalist Gaming Agent",
+      "cover": "",
+      "title": "GGA v47 coach specialists",
+      "age": "20h ago",
+      "author": "Gaurav Vyas",
+      "views": "73",
+      "votes": 5,
+      "copies": "7",
+      "comments": 0,
+      "version": 1,
+      "runtime": "29s · GPU RTX Pro 6000",
+      "tags": [
+        "GPU"
+      ],
+      "inputs": "Competitions Generalist Gaming Agent Datasets pennyroyal-v253 Portable Python 3.12 (CPython) for Kaggle Models albucino-Qwen3.8-Flash-Next-drafter · ...xt-drafter · V1 Intel-Qwen3.8-Flash-Next-W4A16-AutoRound · ...-autoround · V1 Notebooks GGA SGLang Cache Builder",
+      "competition": "Generalist Gaming Agent",
+      "sources": [
+        [
+          "Generalist Gaming Agent",
+          "/competitions/generalist-gaming-agent"
+        ]
+      ],
+      "avatar": "",
+      "logo": "/static/wave2_a/f5f8054bb9d7a0f15c.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "",
+      "scores": [
+        [
+          "Public Score",
+          "0.400"
+        ],
+        [
+          "Best Score",
+          "0.400 V1"
+        ]
+      ],
+      "related": {
+        "Datasets": [
+          [
+            "pennyroyal-v253",
+            "/static/wave2_a/cb8d0037b7a18c1a9e.png"
+          ],
+          [
+            "Portable Python 3.12 (CPython) for Kaggle",
+            "/static/wave2_a/cffd3d861b8bff9659.png"
+          ]
+        ],
+        "Models": [
+          [
+            "albucino-Qwen3.8-Flash-Next-drafter · ...xt-drafter · V1",
+            "/static/wave2_a/a9c5d92a9f54bfb461.png"
+          ],
+          [
+            "Intel-Qwen3.8-Flash-Next-W4A16-AutoRound · ...-autoround · V1",
+            "/static/wave2_a/a9c5d92a9f54bfb461.png"
+          ]
+        ],
+        "Notebooks": [
+          [
+            "GGA SGLang Cache Builder",
+            "/static/wave2_a/cf11dcb1e968a16a5c.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/helloromiro/s26-one-more-slot-one-less-move-lb-124-434",
+      "category": "Competition Notebooks",
+      "subtitle": "Santa 2026 - The Elf Calculator",
+      "cover": "",
+      "title": "S26 | One More Slot, One Less Move | LB 124,434",
+      "age": "21h ago",
+      "author": "Roman M",
+      "views": "446",
+      "votes": 12,
+      "copies": "3",
+      "comments": 0,
+      "version": 7,
+      "runtime": "24s",
+      "tags": [],
+      "inputs": "Competitions Santa 2026 - The Elf Calculator Notebooks Santa 2026 | Open Frontier | LB 124,424",
+      "competition": "Santa 2026 - The Elf Calculator",
+      "sources": [
+        [
+          "Santa 2026 - The Elf Calculator",
+          "/competitions/santa-2026"
+        ]
+      ],
+      "avatar": "/static/wave2_a/1fb393bbfa76f76751.png",
+      "logo": "/static/wave2_a/51779c12b9f8dc2913.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "/static/wave2_a/a0a9fca1b0f7adee92.png",
+      "scores": [
+        [
+          "Public Score",
+          "124434"
+        ],
+        [
+          "Best Score",
+          "124434 V7"
+        ]
+      ],
+      "related": {
+        "Notebooks": [
+          [
+            "Santa 2026 | Open Frontier | LB 124,424",
+            "/static/wave2_a/cf11dcb1e968a16a5c.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/joey1d/ntl-auto-fork-0-744-every-model-fingerprint",
+      "category": "Competition Notebooks",
+      "subtitle": "Name That LLM",
+      "cover": "",
+      "title": "NTL auto fork | 0.744 Every Model Fingerprint",
+      "age": "1d ago",
+      "author": "JY T",
+      "views": "101",
+      "votes": 6,
+      "copies": "5",
+      "comments": 0,
+      "version": 1,
+      "runtime": "43s · GPU T4 x2",
+      "tags": [],
+      "inputs": "Competitions Name That LLM Datasets GLM-5.3 User-Prefix Likelihood: NTL Train Name That LLM Artifacts Name That LLM: pipeline code, configs, OOF Name That LLM: pipeline reader weights trending_flat See All Models Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V2 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 trending_flat See All Notebooks ntl-glm-prefix-ab",
+      "competition": "Name That LLM",
+      "sources": [
+        [
+          "Name That LLM",
+          "/competitions/name-that-llm"
+        ]
+      ],
+      "avatar": "",
+      "logo": "/static/wave2_a/b304fdf4fd840983d9.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "",
+      "scores": [
+        [
+          "Public Score",
+          "0.744"
+        ],
+        [
+          "Best Score",
+          "0.744 V1"
+        ]
+      ],
+      "related": {
+        "Datasets": [
+          [
+            "GLM-5.3 User-Prefix Likelihood: NTL Train",
+            "/static/wave2_a/1b96e25dea8aba7b21.png"
+          ],
+          [
+            "Name That LLM Artifacts",
+            "/static/wave2_a/458fa611d7a674407f.png"
+          ],
+          [
+            "Name That LLM: pipeline code, configs, OOF",
+            "/static/wave2_a/218547459203476d12.png"
+          ],
+          [
+            "Name That LLM: pipeline reader weights",
+            "/static/wave2_a/218547459203476d12.png"
+          ]
+        ],
+        "Models": [
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V2",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ]
+        ],
+        "Notebooks": [
+          [
+            "ntl-glm-prefix-ab",
+            "/static/wave2_a/af0a30bdb917d76e23.png"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/kavindamihiran/santa-2026-124-432-5-puzzle-families-explained",
+      "category": "Competition Notebooks",
+      "subtitle": "Santa 2026 - The Elf Calculator",
+      "cover": "",
+      "title": "Santa 2026 | 124,432 | 5 Puzzle Families Explained",
+      "age": "18h ago",
+      "author": "Kavinda Mihiran",
+      "views": "286",
+      "votes": 6,
+      "copies": "",
+      "comments": 0,
+      "version": 3,
+      "runtime": "27s",
+      "tags": [
+        "Exploratory Data Analysis",
+        "Data Visualization",
+        "Mathematics"
+      ],
+      "inputs": "Competitions Santa 2026 - The Elf Calculator Notebooks Santa 2026 | 124,432 | 5 Puzzle Families Explained Santa's not real",
+      "competition": "Santa 2026 - The Elf Calculator",
+      "sources": [
+        [
+          "Santa 2026 - The Elf Calculator",
+          "/competitions/santa-2026"
+        ]
+      ],
+      "avatar": "/static/wave2_a/4f97d2b0d16894eeb0.jpg",
+      "logo": "/static/wave2_a/51779c12b9f8dc2913.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "",
+      "scores": [
+        [
+          "Public Score",
+          "124432"
+        ],
+        [
+          "Best Score",
+          "124432 V3"
+        ]
+      ],
+      "related": {
+        "Notebooks": [
+          [
+            "Santa 2026 | 124,432 | 5 Puzzle Families Explained",
+            "/static/wave2_a/4f97d2b0d16894eeb0.jpg"
+          ],
+          [
+            "Santa's not real",
+            "/static/wave2_a/76aca1fb3cb8f29397.jpg"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/kishor1123/name-that-llm-v14-kimi-and-paired-atlas",
+      "category": "Competition Notebooks",
+      "subtitle": "Name That LLM",
+      "cover": "",
+      "title": "Name That LLM - V14 Kimi and Paired ATLAS",
+      "age": "2d ago",
+      "author": "kishor datta gupta",
+      "views": "98",
+      "votes": 6,
+      "copies": "11",
+      "comments": 0,
+      "version": 1,
+      "runtime": "36s · GPU T4 x2",
+      "tags": [],
+      "inputs": "Competitions Name That LLM Datasets GLM-5.3 User-Prefix Likelihood: NTL Train Name That LLM Artifacts Name That LLM: pipeline code, configs, OOF Name That LLM: pipeline reader weights trending_flat See All Models Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1 trending_flat See All Notebooks ntl-glm-prefix-ab",
+      "competition": "Name That LLM",
+      "sources": [
+        [
+          "Name That LLM",
+          "/competitions/name-that-llm"
+        ]
+      ],
+      "avatar": "/static/wave2_a/78e09fb6eb434f9959.png",
+      "logo": "/static/wave2_a/b304fdf4fd840983d9.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "",
+      "scores": [
+        [
+          "Public Score",
+          "0.744"
+        ],
+        [
+          "Best Score",
+          "0.744 V1"
+        ]
+      ],
+      "related": {
+        "Datasets": [
+          [
+            "GLM-5.3 User-Prefix Likelihood: NTL Train",
+            "/static/wave2_a/1b96e25dea8aba7b21.png"
+          ],
+          [
+            "Name That LLM Artifacts",
+            "/static/wave2_a/458fa611d7a674407f.png"
+          ],
+          [
+            "Name That LLM: pipeline code, configs, OOF",
+            "/static/wave2_a/218547459203476d12.png"
+          ],
+          [
+            "Name That LLM: pipeline reader weights",
+            "/static/wave2_a/218547459203476d12.png"
+          ]
+        ],
+        "Models": [
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/wave2_a/87c510891f2421f5c6.jpg"
+          ]
+        ],
+        "Notebooks": [
+          [
+            "ntl-glm-prefix-ab",
+            "/static/wave2_a/af0a30bdb917d76e23.png"
+          ]
+        ]
+      }
+    },
+    {
+      "path": "/code/mpwolke/resistthispawpularity-could-you-lgbm",
+      "category": "Competition Notebooks",
+      "subtitle": "PetFinder.my - AI Fur Good",
+      "cover": "",
+      "title": "ResistThisPawpularity Could you LGBM?",
+      "age": "2d ago",
+      "author": "Marília Prata",
+      "views": "144",
+      "votes": 15,
+      "copies": "",
+      "comments": 2,
+      "version": 1,
+      "runtime": "11s",
+      "tags": [],
+      "inputs": "Competitions PetFinder.my - AI Fur Good",
+      "competition": "PetFinder.my - AI Fur Good",
+      "sources": [
+        [
+          "PetFinder.my - AI Fur Good",
+          "/competitions/petfinder-ai-fur-good"
+        ]
+      ],
+      "avatar": "/static/wave2_a/61fb837544f7291432.jpg",
+      "logo": "/static/wave2_a/0defd6e78fd92aa6ca.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "/static/wave2_a/a0a9fca1b0f7adee92.png",
+      "scores": [],
+      "related": {}
+    },
+    {
+      "path": "/code/varianceofx/vqcc-positive-spectrum-refit",
+      "category": "Competition Notebooks",
+      "subtitle": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "cover": "",
+      "title": "VQCC Positive Spectrum Refit",
+      "age": "1d ago",
+      "author": "varianceofx",
+      "views": "60",
+      "votes": 6,
+      "copies": "2",
+      "comments": 0,
+      "version": 1,
+      "runtime": "2m 5s",
+      "tags": [],
+      "inputs": "Competitions Google Quantum AI - Verifiable Quantum Circuit Compilation Notebooks VQCC Eight Control Inverse Shift VQCC | 33.63922 LB | Chemistry Refit +5.025e-6",
+      "competition": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "sources": [
+        [
+          "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+          "/competitions/google-verifiable-quantum-circuit-compilation"
+        ]
+      ],
+      "avatar": "",
+      "logo": "/static/wave2_a/59818691268c98640d.png",
+      "github": false,
+      "more": true,
+      "language": "Python",
+      "medal": "/static/wave2_a/a0a9fca1b0f7adee92.png",
+      "scores": [
+        [
+          "Public Score",
+          "33.63898"
+        ],
+        [
+          "Best Score",
+          "33.63898 V1"
+        ]
+      ],
+      "related": {
+        "Notebooks": [
+          [
+            "VQCC Eight Control Inverse Shift",
+            "/static/wave2_a/a75e5ca12a9eecbf30.png"
+          ],
+          [
+            "VQCC | 33.63922 LB | Chemistry Refit +5.025e-6",
+            "/static/wave2_a/07ee8db2ce3ce71386.jpg"
+          ]
+        ]
+      }
+    }
+  ],
+  "learn": [
+    [
+      "/learn-guide/5-day-agents-vibecoding",
+      "5-Day AI Agents: Vibe Coding Course",
+      "A self-paced guide to agent foundations, architecture, and development with Google.",
+      "/static/wave2_a/4122fde5ff647d016c.svg"
+    ],
+    [
+      "/learn-guide/5-day-agents",
+      "5-Day AI Agents Intensive Course",
+      "A self-paced guide to building and deploying AI agents in partnership with Google.",
+      "/static/wave2_a/bcf73458f64b02bc2b.svg"
+    ],
+    [
+      "/learn-guide/5-day-genai",
+      "5-Day Intensive Generative AI Course",
+      "A self-paced guide to the fundamentals of Generative AI in partnership with Google.",
+      "/static/wave2_a/269f5da0d260a83629.svg"
+    ],
+    [
+      "/learn-guide/kaggle-benchmarks-deep-dive",
+      "Kaggle Benchmarks Deep Dive",
+      "A comprehensive deep dive into Kaggle Benchmarks.",
+      "/static/wave2_a/a8e3e42b9ce6c0c3c7.svg"
+    ],
+    [
+      "/learn-guide/kaggle-competitions",
+      "Kaggle Competitions Guide",
+      "Kaggle Competitions are machine learning challenges, often with large prizes.",
+      "/static/wave2_a/34358d1c461b0cd539.svg"
+    ],
+    [
+      "/learn-guide/intro-nlp",
+      "Introductory Natural Language Processing",
+      "Start learning NLP with an approachable introduction.",
+      "/static/wave2_a/af82bbd7b91ade9971.svg"
+    ],
+    [
+      "/learn-guide/intermediate-nlp",
+      "Intermediate Natural Language Processing",
+      "Take your natural language processing skills to the next level.",
+      "/static/wave2_a/61f1a2d0d09120ab00.svg"
+    ],
+    [
+      "/learn-guide/advanced-nlp",
+      "Advanced Natural Language Processing",
+      "Dive deeper into advanced NLP techniques and applications.",
+      "/static/wave2_a/d527c07119cee2f74d.svg"
+    ],
+    [
+      "/learn-guide/model-evaluation",
+      "Model Evaluation",
+      "Learn techniques and best practices for evaluating machine learning models.",
+      "/static/wave2_a/c9aa78884866794403.svg"
+    ],
+    [
+      "/learn/intro-to-programming",
+      "Intro to Programming",
+      "Get started with Python, if you have no coding experience.",
+      "/static/wave2_a/9be78c138d31a05ffa.svg"
+    ],
+    [
+      "/learn/python",
+      "Python",
+      "Learn the most important language for data science.",
+      "/static/wave2_a/c94eece29512ec7dc9.svg"
+    ],
+    [
+      "/learn/intro-to-machine-learning",
+      "Intro to Machine Learning",
+      "Learn the core ideas in machine learning, and build your first models.",
+      "/static/wave2_a/2882cc5aae456fe7b4.svg"
+    ],
+    [
+      "/learn/pandas",
+      "Pandas",
+      "Solve short hands-on challenges to perfect your data manipulation skills.",
+      "/static/wave2_a/60c69cf6520d7c421c.svg"
+    ],
+    [
+      "/learn/intermediate-machine-learning",
+      "Intermediate Machine Learning",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Handle missing values, non-numeric values, data leakage, and more.",
+      "/static/wave2_a/f07f63d7d1ad3e5b8e.svg"
+    ],
+    [
+      "/learn/data-visualization",
+      "Data Visualization",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Make great data visualizations. A great way to see the power of coding!",
+      "/static/wave2_a/d9165b9480225598b8.svg"
+    ],
+    [
+      "/learn/feature-engineering",
+      "Feature Engineering",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Better features make better models. Discover how to get the most out of your data.",
+      "/static/wave2_a/a58134d107e7e70c76.svg"
+    ],
+    [
+      "/learn/intro-to-sql",
+      "Intro to SQL",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Learn SQL for working with databases, using Google BigQuery.",
+      "/static/wave2_a/f80f4b30fa1803672a.svg"
+    ],
+    [
+      "/learn/advanced-sql",
+      "Advanced SQL",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Take your SQL skills to the next level.",
+      "/static/wave2_a/b731d67c4d58d7ca93.svg"
+    ],
+    [
+      "/learn/time-series",
+      "Time Series",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Apply machine learning to real-world forecasting tasks.",
+      "/static/wave2_a/cf4a4e9243f911f232.svg"
+    ],
+    [
+      "/learn/data-cleaning",
+      "Data Cleaning",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Master efficient workflows for cleaning real-world, messy data.",
+      "/static/wave2_a/83f6c235e25af15be4.svg"
+    ],
+    [
+      "/learn/intro-to-ai-ethics",
+      "Intro to AI Ethics",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Explore practical tools to guide the moral design of AI systems.",
+      "/static/wave2_a/9fd52367e296c1d864.svg"
+    ],
+    [
+      "/learn/geospatial-analysis",
+      "Geospatial Analysis",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Create interactive maps, and discover patterns in geospatial data.",
+      "/static/wave2_a/7cb31746e51c7d9bc6.svg"
+    ],
+    [
+      "/learn/machine-learning-explainability",
+      "Machine Learning Explainability",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Extract human-understandable insights from any model.",
+      "/static/wave2_a/0622923412629d0d64.svg"
+    ],
+    [
+      "/learn/intro-to-game-ai-and-reinforcement-learning",
+      "Intro to Game AI and Reinforcement Learning",
+      "Legacy: This course is no longer maintained and may have issues with outdated dependencies.Build your own video game bots, using classic and cutting-edge algorithms.",
+      "/static/wave2_a/5754749eb7199b3180.svg"
+    ]
+  ],
+  "groups": [
+    [
+      "Trending",
+      "See all (797)"
+    ],
+    [
+      "Signal Processing",
+      "See all (350)"
+    ],
+    [
+      "Business",
+      "See all (26,433)"
+    ],
+    [
+      "NLTK",
+      "See all (3,651)"
+    ],
+    [
+      "Competition Notebooks",
+      "See all (274)"
+    ]
+  ]
+}

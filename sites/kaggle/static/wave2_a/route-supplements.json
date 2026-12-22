@@ -1,0 +1,1291 @@
+{
+  "/docs/notebooks": {
+    "blocks": [
+      {
+        "tag": "h2",
+        "body": "Notebooks",
+        "position": 0
+      },
+      {
+        "tag": "h3",
+        "body": "Types of Notebooks",
+        "position": 1
+      },
+      {
+        "tag": "p",
+        "body": "There are multiple different types of Notebooks on Kaggle.",
+        "position": 2
+      },
+      {
+        "tag": "h4",
+        "body": "Notebooks",
+        "position": 3
+      },
+      {
+        "tag": "p",
+        "body": "The most common type is Jupyter notebooks (usually just “notebooks”). Jupyter notebooks consist of a sequence of cells, where each cell is formatted in either Markdown (for writing text) or in a programming language of your choice (for writing code). To start a notebook, click on Create > New Notebook . This will open the Notebooks editing interface.",
+        "position": 4
+      },
+      {
+        "tag": "p",
+        "body": "Notebooks may be written in either R or Python. The language can be changed under the File > Language menu.",
+        "position": 5
+      },
+      {
+        "tag": "h4",
+        "body": "Scripts",
+        "position": 6
+      },
+      {
+        "tag": "p",
+        "body": "It's also possible to create a script. Scripts are files that execute everything as code sequentially. To start a script, create a new notebook, and then change the type to Script under File > Editor Type .",
+        "position": 7
+      },
+      {
+        "tag": "p",
+        "body": "Also under the File menu, you can select what type of script you would like to execute. You may write scripts in R or in Python.",
+        "position": 8
+      },
+      {
+        "tag": "p",
+        "body": "You can also execute selected lines of code by highlighting the code in the editor interface and clicking the “Run” button or hitting shift-enter. Any results will be printed to the console.",
+        "position": 9
+      },
+      {
+        "tag": "h5",
+        "body": "RMarkdown Scripts",
+        "position": 10
+      },
+      {
+        "tag": "p",
+        "body": "RMarkdown scripts are a special type of script that executes not just R code, but RMarkdown code. This is a combination of R code and Markdown editing syntax that is prefered by many R authors in our community.",
+        "position": 11
+      },
+      {
+        "tag": "p",
+        "body": "The RMarkdown editor is the same one used for basic R or Python scripts, except that it uses the special RMarkdown syntax. To start editing an RMarkdown script, create a new notebook, change the file type to \"Script\" under File > Editor Type and then change the language under File > Language",
+        "position": 12
+      },
+      {
+        "tag": "h3",
+        "body": "Searching for Notebooks",
+        "position": 13
+      },
+      {
+        "tag": "p",
+        "body": "In addition to being an interactive editing platform, you can find and use code that others in the community have shared public. Kagglers working with data across both the Datasets and Competitions platforms are constantly building cool things. Exploring and reading other Kagglers’ code is a great way to both learn new techniques and stay involved in the community.",
+        "position": 14
+      },
+      {
+        "tag": "p",
+        "body": "There’s no better place than Kaggle Notebooks to discover such a huge repository of public, open-sourced, and reproducible code for data science and machine learning.",
+        "position": 15
+      },
+      {
+        "tag": "p",
+        "body": "The latest and greatest from Notebooks is surfaced on Kaggle in several different places.",
+        "position": 16
+      },
+      {
+        "tag": "h4",
+        "body": "Site Search",
+        "position": 17
+      },
+      {
+        "tag": "p",
+        "body": "You can use the site search in the top bar of the website while on any page to look for not only Notebooks but Datasets, Competitions, Users, and more across Kaggle. Start typing a search query to get quick results and hit \"Enter\" to see a full page of results that you can drill down into. From the full page search results, you can filter just to \"Notebooks\" and add even more filter criteria using the filter options on the left hand side of the page.",
+        "position": 18
+      },
+      {
+        "tag": "h4",
+        "body": "Homepage",
+        "position": 19
+      },
+      {
+        "tag": "p",
+        "body": "When you’re logged into your Kaggle account, the Kaggle homepage provides a live newsfeed of what people are doing on the platform. While Discussion forum posts and new Datasets make up some of the contents of the home page, most of it is dedicated to hot new Notebooks activity. By browsing down the page you can check out all the latest updates from your fellow Kagglers.",
+        "position": 20
+      },
+      {
+        "tag": "p",
+        "body": "You can tweak your newsfeed to your liking by following other Kagglers. To follow someone, go to their profile page and click on “Follow User”. Content posted and upvotes made by users you have followed will show up more prominently.",
+        "position": 21
+      },
+      {
+        "tag": "p",
+        "body": "The same is true of other users who choose to follow you. Post high-quality notebooks and datasets and you will soon find other users following along with what you are doing!",
+        "position": 22
+      },
+      {
+        "tag": "h4",
+        "body": "Notebook Listing",
+        "position": 23
+      },
+      {
+        "tag": "p",
+        "body": "A more structured way of accessing Notebooks is the Notebook listing , accessible from the “Notebooks” tab in the main menu bar.",
+        "position": 24
+      },
+      {
+        "tag": "p",
+        "body": "The Notebook listing is sorted by “ Hotness ” by default. “Hotness” is what it sounds like: a way of measuring the interestingness of Notebooks on the platform. Notebooks which score highly in Hotness, and thus appear highly in this list, are usually either recently written Notebooks that are scoring highly in things like upvotes and views, or “all-time” greats that have been consistently popular on the platform for a long time.",
+        "position": 25
+      },
+      {
+        "tag": "p",
+        "body": "Other methods of sorting are by",
+        "position": 26
+      },
+      {
+        "tag": "li",
+        "body": "Most Votes : Surfaces the most popular notebooks of all time",
+        "position": 27
+      },
+      {
+        "tag": "li",
+        "body": "Most Comments : Returns the most discussed notebooks of all time",
+        "position": 28
+      },
+      {
+        "tag": "li",
+        "body": "Recently Created : A real-time stream of new Notebooks",
+        "position": 29
+      },
+      {
+        "tag": "li",
+        "body": "Recently Run : A real-time stream of activity",
+        "position": 30
+      },
+      {
+        "tag": "li",
+        "body": "Relevance : Sorts the results based on their relevance to the query",
+        "position": 31
+      },
+      {
+        "tag": "p",
+        "body": "Other filtering options, available from the navigation bar, are Categories (Datasets or Competitions?), Outputs, Languages (R or Python?), and Types (Script or Notebook?).",
+        "position": 32
+      },
+      {
+        "tag": "p",
+        "body": "You can also use the Notebook listing to sort through your own Notebooks (“Your Work”), find Notebooks that others have shared with you (\"Shared With You\"), or to look at Notebooks you have previously upvoted (“Favorites”).",
+        "position": 33
+      },
+      {
+        "tag": "p",
+        "body": "Finally, a Notebooks-specific search bar is available here. This is often the fastest way to find a specific Notebook that you are looking for.",
+        "position": 34
+      },
+      {
+        "tag": "h4",
+        "body": "Datasets and Competitions",
+        "position": 35
+      },
+      {
+        "tag": "p",
+        "body": "Data on Kaggle is available through either Datasets or our Competitions. Both prominently feature the best community-created Notebooks on the “Notebooks” tab. Browsing Notebooks on Datasets and Competitions provides a way to quickly get acquainted with a specific dataset. You can fork any existing public Notebook to make a copy of the code and start experimenting with changes.",
+        "position": 36
+      },
+      {
+        "tag": "p",
+        "body": "The Iris Species dataset and the Titanic competition are two classic examples of Datasets and Competitions, respectively, hosting great Notebooks on their content.",
+        "position": 37
+      },
+      {
+        "tag": "h4",
+        "body": "Tags and Tag Pages",
+        "position": 38
+      },
+      {
+        "tag": "p",
+        "body": "Tags are the most advanced of the searching options available in the Notebook listing page. Tags are added by Notebook owners to indicate the topic of the Notebook, techniques you can use (e.g., “classification”), or the type of the data itself (e.g., “text data”). You can navigate to tag pages to browse more content sharing a tag either by clicking on a tag on a Notebook, or by searching by tag using the tag-specific search syntax: tag:[TAG NAME] .",
+        "position": 39
+      },
+      {
+        "tag": "p",
+        "body": "Searching by tags allow you to search for Notebooks by topical area or technique. For example, if you are interested in learning new techniques for tackling classification problems you might try a search with the tag “classification” ( tag:classification ); if you are interested in an analysis of police records maybe a search with “crime” ( tag:crime ) would do the trick.",
+        "position": 40
+      },
+      {
+        "tag": "p",
+        "body": "Alternatively, you can achieve the same thing by visiting the related tag pages. For example, the crime and classification tags live at https://www.kaggle.com/tags/crime and https://www.kaggle.com/tags/classification , respectively.",
+        "position": 41
+      },
+      {
+        "tag": "p",
+        "body": "Tag pages include a section listing the most popular pages with the given tag, making them a great way of searching for Notebooks by content.",
+        "position": 42
+      },
+      {
+        "tag": "h3",
+        "body": "Using the Notebook Editor",
+        "position": 43
+      },
+      {
+        "tag": "p",
+        "body": "Kaggle Notebooks may be created and edited via the Notebook editor. On larger screens, the Notebook editor consists of three parts:",
+        "position": 44
+      },
+      {
+        "tag": "li",
+        "body": "An editing window",
+        "position": 45
+      },
+      {
+        "tag": "li",
+        "body": "A console",
+        "position": 46
+      },
+      {
+        "tag": "li",
+        "body": "A settings window",
+        "position": 47
+      },
+      {
+        "tag": "p",
+        "body": "The Notebook editor allows you to write and execute both traditional Scripts (for code-only files ideal for batch execution or Rmarkdown scripts) and Notebooks (for interactive code and markdown editor ideal for narrative analyses, visualizations, and sharing work).",
+        "position": 48
+      },
+      {
+        "tag": "p",
+        "body": "The main difference between Scripts and Notebooks is the editing pane and how you experience editing and executing code.",
+        "position": 49
+      },
+      {
+        "tag": "h4",
+        "body": "Editing",
+        "position": 50
+      },
+      {
+        "tag": "p",
+        "body": "Whether you use Scripts or Notebooks might depend on your choice of language and what your use case is. R users tend to prefer the Scripts, while Python users prefer the Notebooks. For more on why that is, refer to the “Types of Notebooks” section . Scripts are also favored for making competition submissions where the code is the focus, whereas Notebooks are popular for sharing EDAs (exploratory data analysis), tutorials, and other share-worthy insights.",
+        "position": 51
+      },
+      {
+        "tag": "p",
+        "body": "Both editing interfaces are organized around the concept of “Versions”. This is a collection consisting of a Notebook version, the output it generates, and the associated metadata about the environment.",
+        "position": 52
+      },
+      {
+        "tag": "p",
+        "body": "In the Script editor, the code you write is executed all at once, whenever you generate a new version. For finer-grained control, it’s also possible to specifically execute only a single line or selection of lines of code.",
+        "position": 53
+      },
+      {
+        "tag": "p",
+        "body": "Notebooks are built on Jupyter notebooks. Notebooks consist of individual cells, each of which may be a Markdown (text) cell or a code cell. Code can be run (and the resulting variables saved) by running individual code cells, and cells can be added or deleted from the notebook at any time.",
+        "position": 54
+      },
+      {
+        "tag": "h4",
+        "body": "Console",
+        "position": 55
+      },
+      {
+        "tag": "p",
+        "body": "The console tab provides an alternative interface to the same Python or R container running in the Notebook. Commands you input into the console will not change the content of your version. However, any variables you create in the console will persist throughout the session (unless you delete them). Additionally, any code that you execute in the editor will also execute in the console pane.",
+        "position": 56
+      },
+      {
+        "tag": "h4",
+        "body": "Settings",
+        "position": 57
+      },
+      {
+        "tag": "p",
+        "body": "In the expanded editor, the Settings pane takes up the right side of the screen. In the compact editor (where you hide the settings pane), it is folded into tabs above the Editor tab. In either case the Settings pane contains the following main tabs:",
+        "position": 58
+      },
+      {
+        "tag": "li",
+        "body": "Input : add and remove data sources attached to the Notebook. See more info in the Adding Data Sources section below.",
+        "position": 59
+      },
+      {
+        "tag": "li",
+        "body": "Output : view output files created by the Notebook.",
+        "position": 60
+      },
+      {
+        "tag": "li",
+        "body": "Table of contents : see and navigate the headings of the Notebook.",
+        "position": 61
+      },
+      {
+        "tag": "li",
+        "body": "Session options : configure how the Notebook will run, including language, internet, acccelerator, and docker image settings. See more info in the The Notebook Environment section below.",
+        "position": 62
+      },
+      {
+        "tag": "li",
+        "body": "Scheduling options : a notebook may be configured to run automatically. See more info in the Scheduling Notebooks section below.",
+        "position": 63
+      },
+      {
+        "tag": "p",
+        "body": "Other sections may also be available, depending on the Notebook's configurations.",
+        "position": 64
+      },
+      {
+        "tag": "h3",
+        "body": "Adding Data Sources",
+        "position": 65
+      },
+      {
+        "tag": "p",
+        "body": "One of the advantages to using Notebooks as your data science workbench is that you can easily add data sources from thousands of publicly available data sources or even upload your own. You can also use output files from another Notebook as a data source. You can add multiple data sources to your Notebook’s environment, allowing you to join them together and produce new insights.",
+        "position": 66
+      },
+      {
+        "tag": "h4",
+        "body": "Models",
+        "position": 67
+      },
+      {
+        "tag": "p",
+        "body": "Kaggle Models contain many of the latest models from leading researchers and the Kaggle community.",
+        "position": 68
+      },
+      {
+        "tag": "p",
+        "body": "There are two ways of loading a Model in a Notebook. The first is to navigate to a chosen model's detail page, click on the \"Code\" button, and select \"New Notebook\". When the Notebook Editor loads, you will be able to select a framework and variation, and then the model will be attached automatically.",
+        "position": 69
+      },
+      {
+        "tag": "p",
+        "body": "Alternatively, you may wish to add models after creating your Notebook. To do that, navigate to the “Input” pane in a Notebook editor and click the “Add Input” button. From here, you can search and add any models you have access to.",
+        "position": 70
+      },
+      {
+        "tag": "p",
+        "body": "Note that some models require you to accept licenses, which you'll have to do before you can add them to your Notebook.",
+        "position": 71
+      },
+      {
+        "tag": "h4",
+        "body": "Datasets",
+        "position": 72
+      },
+      {
+        "tag": "p",
+        "body": "Kaggle Datasets provides a rich variety of interesting datasets for any kind of data science project.",
+        "position": 73
+      },
+      {
+        "tag": "p",
+        "body": "Similar to models, there are two ways of loading a Dataset in a Notebook. The first is to navigate to a chosen dataset’s detail page, click on the \"Code\" button, and select \"Create a notebook\" at the bottom. This will launch a new Notebook session with the dataset in question spun up and ready to go.",
+        "position": 74
+      },
+      {
+        "tag": "p",
+        "body": "Alternatively, you may wish to add datasets after creating your Notebook. To do that, navigate to the “Input” pane in a Notebook editor and click the “Add Input” button. From here, you can search and add any datasets you have access to.",
+        "position": 75
+      },
+      {
+        "tag": "h4",
+        "body": "Competitions",
+        "position": 76
+      },
+      {
+        "tag": "p",
+        "body": "You can also add Competition data sources to your Notebook environment using the same steps as above.",
+        "position": 77
+      },
+      {
+        "tag": "p",
+        "body": "The main difference is that you need to accept the rules for any Competition data sources you add to your Notebook. Whether you start a new Notebook from the “Notebooks” tab of a Competition or add a Competition data source from an existing Notebook editor, you’ll be prompted to read and accept the rules first.",
+        "position": 78
+      },
+      {
+        "tag": "p",
+        "body": "You can mix Competitions and Datasets data sources in the same Notebook, but please be sure to abide by the rules of the specific Competition with respect to using external data sources. If you don’t, you risk consequences for rule-breaking in the Competition.",
+        "position": 79
+      },
+      {
+        "tag": "h4",
+        "body": "Notebooks",
+        "position": 80
+      },
+      {
+        "tag": "p",
+        "body": "Up to 20 GBs of output from a Notebook may be saved to disk in /kaggle/working. This data is saved automatically and you can then reuse that data in any future Notebook: just navigate to the “Input” pane in a Notebook editor, click on “Add Input”, and search for any Notebook with output files, just as with Models, Datasets, and Competitions.",
+        "position": 81
+      },
+      {
+        "tag": "p",
+        "body": "By chaining Notebooks as data sources in this way, it’s possible to build pipelines and generate more and better content than you could in a single notebook alone.",
+        "position": 82
+      },
+      {
+        "tag": "p",
+        "body": "“ Minimal LSTM + NB-SVM baseline ensemble ”, written by Jeremy Howard, is one example of a great Notebook using this feature. Click on the “Input” tab to view the data sources he uses.",
+        "position": 83
+      },
+      {
+        "tag": "h3",
+        "body": "Collaborating on Notebooks",
+        "position": 84
+      },
+      {
+        "tag": "p",
+        "body": "Notebooks collaboration is a powerful feature. It allows multiple users to co-own and edit a Notebook. For example, you can work with Competition teammates to iterate on a model or collaborate with classmates on a data science project.",
+        "position": 85
+      },
+      {
+        "tag": "h4",
+        "body": "Inviting Collaborators",
+        "position": 86
+      },
+      {
+        "tag": "p",
+        "body": "From your Notebook editor or viewer, public or private, you may navigate to the 'Share' or 'Sharing' button in the Notebook’s menu to expose, among other settings, the Collaborators options. There, use the search box to find and add other users as Notebook collaborators.",
+        "position": 87
+      },
+      {
+        "tag": "p",
+        "body": "If your Notebook is private, you may choose between giving Collaborators either viewing privileges (“Can view”) or editing privileges (“Can edit”). If your Notebook is public, Collaborators can only be added with editing privileges (“Can edit”), as anyone can view it already.",
+        "position": 88
+      },
+      {
+        "tag": "p",
+        "body": "When you add a collaborator, they will receive a notification via email.",
+        "position": 89
+      },
+      {
+        "tag": "p",
+        "body": "“ Creating, Reading & Writing Data ”, a Notebook from the Advanced Pandas Kaggle Learn track , is one example of great collaborative Notebook.",
+        "position": 90
+      },
+      {
+        "tag": "h4",
+        "body": "Collaborating on Datasets",
+        "position": 91
+      },
+      {
+        "tag": "p",
+        "body": "Using Notebooks is a powerful way to work with your collaborators on Datasets, too.",
+        "position": 92
+      },
+      {
+        "tag": "p",
+        "body": "Datasets created on Kaggle also have privacy settings, and these settings are distinct from the sharing settings on your Notebook meaning each can be shared with a different group of users. That is, your Notebook collaborators won’t automatically have the same access to any private Datasets as you unless they are explicitly invited to collaborate on the Dataset. Anyone has access to Datasets shared publicly.",
+        "position": 93
+      },
+      {
+        "tag": "p",
+        "body": "To learn more about how to use Datasets collaboratively, read more here.",
+        "position": 94
+      },
+      {
+        "tag": "h3",
+        "body": "The Notebook Environment",
+        "position": 95
+      },
+      {
+        "tag": "p",
+        "body": "Notebooks is more than just a code editor. It’s a versioned computational environment designed to make it easy to reproduce data science work. In the Notebooks IDE, you have access to an interactive session running in a Docker container with pre-installed packages, the ability to mount versioned data sources, customizable compute resources like GPUs, and more.",
+        "position": 96
+      },
+      {
+        "tag": "h4",
+        "body": "Notebook Versions and Containers",
+        "position": 97
+      },
+      {
+        "tag": "p",
+        "body": "When you create a Notebook version using 'Save & Run All', you execute the Notebook from top to bottom in a separate session from your interactive session. Once it finishes, you will have generated a new Notebook version. A Notebook version is a snapshot of your work including your compiled code, log files, output files, data sources, and more. The latest Notebook version of your Notebook is what is shown to users in the Notebook viewer.",
+        "position": 98
+      },
+      {
+        "tag": "p",
+        "body": "Every Notebook version you create is associated with a specific Docker image version as well. Docker is a containerization technology which provides an isolated environment in which to do your work. Docker specifies the contents of this environment including installed Python and R packages using what is known as an image.",
+        "position": 99
+      },
+      {
+        "tag": "p",
+        "body": "By default for new notebooks, this will be the latest version of the default Python or R images that we maintain at Kaggle. The contents of this image is publicly available on GitHub. You may view it at https://github.com/Kaggle/docker-rstats for the R container, or https://github.com/Kaggle/docker-python for the Python container.",
+        "position": 100
+      },
+      {
+        "tag": "h4",
+        "body": "Dockerfiles and Notebook Versions",
+        "position": 101
+      },
+      {
+        "tag": "p",
+        "body": "Even if you are using one of the default Kaggle containers, the number, names, and versions of the packages that you’re using are still a moving target as our team continually updates them to ensure the latest and greatest packages are available. We update the images about every two weeks, mainly to upgrade to the latest versions of the packages we provide but also occasionally to add or remove certain packages. You can subscribe to notifications when we release a new Docker image on GitHub .",
+        "position": 102
+      },
+      {
+        "tag": "p",
+        "body": "It is also possible to pin a specific Docker image for use in a Notebook if there are multiple custom images available. This can be done by accessing the “Settings” pane in the Notebook editor. Under the \"Session options\" section, look for the selection for \"Environment\". This will enable you to select the original environment that the Notebook was created with or the latest environment. Using the original environment helps ensure that the Notebook is reproducible, while using the latest environment ensures that the Notebook receives the latest package updates.",
+        "position": 103
+      },
+      {
+        "tag": "p",
+        "body": "In order to ensure that Notebooks remain reproducible, we publicly share the Docker image that the Notebook version was created in. You find a link to this by visiting the \"Logs\" tab in the Notebook Viewer and looking under the \"Environment\" header.",
+        "position": 104
+      },
+      {
+        "tag": "h4",
+        "body": "Modifying the Default Environment",
+        "position": 105
+      },
+      {
+        "tag": "p",
+        "body": "You can request a modification to the default environment by submitting a pull request or an issue to the R or Python container on GitHub. This is also a good way to let us know if something in our image is broken, which we try to prevent but can happen occasionally.",
+        "position": 106
+      },
+      {
+        "tag": "p",
+        "body": "If you think a package would be beneficial to the majority of Kaggle users, feel free to let us know in our GitHub container repos. Be sure to explain why you think a package would be useful to a majority of Kaggle users. Note that we add packages selectively to avoid increasing the size of our image drastically. Also note that even if approved, it may take several days before the image is updated on the website.",
+        "position": 107
+      },
+      {
+        "tag": "p",
+        "body": "On the other hand, if you need to install a particular dependency for just one notebook, read on below.",
+        "position": 108
+      },
+      {
+        "tag": "h4",
+        "body": "Modifying a Notebook-specific Environment",
+        "position": 109
+      },
+      {
+        "tag": "p",
+        "body": "It is also possible to modify the Docker container associated with the current Notebook image.",
+        "position": 110
+      },
+      {
+        "tag": "p",
+        "body": "In the Notebook Editor, make sure \"Internet\" is enabled in the Settings pane (it will be by default if it's a new notebook).",
+        "position": 111
+      },
+      {
+        "tag": "p",
+        "body": "For Python, you can run arbitrary shell commands by prepending ! to a code cell. For instance, to install a new package using pip, run !pip install my-new-package . You can also upgrade or downgrade an existing package by running !pip install my-existing-package==X.Y.Z .",
+        "position": 112
+      },
+      {
+        "tag": "p",
+        "body": "To install packages from GitHub in R, load the devtools package by running library(devtools) . Then, you can run commands such as install_github(\"some_user/some_package\") to install a new package from GitHub.",
+        "position": 113
+      },
+      {
+        "tag": "p",
+        "body": "Configure your notebooks to perform offline pip installs using the Dependency Manager editor. Configured notebooks are then able to be submitted to internet disabled competitions.",
+        "position": 114
+      },
+      {
+        "tag": "p",
+        "body": "In the Dependency Manager editor, enter pip install commands like pip install my-new-package . You can also upgrade existing packages by adding pip install -U my-existing-package . You may also use pip to install packages from github using pip install git+https://github.com/author/package.git .",
+        "position": 115
+      },
+      {
+        "tag": "p",
+        "body": "During every notebook commit, a Dependency Installation Notebook will be shared with you and automatically attached to your notebook. This notebook contains python wheels and an installation script that is executed before the start of your notebook to install your packages.",
+        "position": 116
+      },
+      {
+        "tag": "p",
+        "body": "If the Dependency Installation Notebook fails to download packages, the notebook will contain logs that can be used for debugging.",
+        "position": 117
+      },
+      {
+        "tag": "p",
+        "body": "Note: Notebooks still need to have internet disabled to be submitted into select competitions.",
+        "position": 118
+      },
+      {
+        "tag": "h5",
+        "body": "Adding a free GPU",
+        "position": 119
+      },
+      {
+        "tag": "p",
+        "body": "You can add a single NVIDIA Tesla P100 to your Notebook for free. GPU environments have lower CPU and main memory, but are a great way to achieve significant speed-ups for certain types of work like training neural networks on image data. One of the major benefits to using Notebooks as opposed to a local machine or your own VM is that the Notebook environment is already pre-configured with GPU-ready software and packages which can be time consuming and frustrating to set-up. Free GPU availability is limited: in busy times, you might be placed in a queue.",
+        "position": 120
+      },
+      {
+        "tag": "p",
+        "body": "To add a GPU, navigate to the “Settings” pane from the Notebook editor and click the “Accelerator\" > GPU option. Your session will restart which may take a few moments to several minutes if you don’t need to wait in a queue to access a GPU-enabled machine.",
+        "position": 121
+      },
+      {
+        "tag": "p",
+        "body": "To learn more about getting the most out of using a GPU in Notebooks, check out this tutorial Notebook by Dan Becker .",
+        "position": 122
+      },
+      {
+        "tag": "h5",
+        "body": "Adding a free TPU",
+        "position": 123
+      },
+      {
+        "tag": "p",
+        "body": "You can add a TPU v3-8 to your Notebook for free. TPUs are hardware accelerators specialized in deep learning tasks. They are supported in Tensorflow 2.1 both through the Keras high-level API and, at a lower level, in models using a custom training loop. Free TPU availability is limited: in busy times, you might be placed in a queue. To learn more about getting the most out of using a TPU in Notebooks, check out this in depth guide .",
+        "position": 124
+      },
+      {
+        "tag": "p",
+        "body": "To add a TPU, navigate to the “Settings” pane from the Notebook editor and click the “Accelerator\" > TPU v3-8 option. Your session will restart which may take a few moments to several minutes if you don’t need to wait in a queue to access a TPU-enabled machine.",
+        "position": 125
+      },
+      {
+        "tag": "h3",
+        "body": "Connecting Kaggle Notebooks to Google Cloud Services",
+        "position": 126
+      },
+      {
+        "tag": "p",
+        "body": "Some of these services incur charges to attached GCP accounts. Please review pricing for each of the following products before you begin to use them in your notebook.",
+        "position": 127
+      },
+      {
+        "tag": "p",
+        "body": "Kaggle currently has integrations with the Google Cloud Storage, BigQuery, and AutoML products. To enable these integrations, click on the “Add-ons” menu in the notebook editor and select “Google Cloud Services”. Once on the “Google Cloud Services” page you will need to attach your account to your notebook and you will need to select which of the integrations you want to enable. After enabling these integrations, you will be provided with a code snippet that can be copied and pasted into your notebook.",
+        "position": 128
+      },
+      {
+        "tag": "p",
+        "body": "Each line of this code snippet corresponds to a different Google Cloud Services Integration where PROJECT_ID should be an existing Google Cloud Project. Per AutoML docs (linked below), AutoML currently requires that the location ( COMPUTE_REGION ) must be `us-central1` for your GCS Bucket.",
+        "position": 129
+      },
+      {
+        "tag": "p",
+        "body": "For more information on how to use these services, please refer to Google Cloud Documentation or any of the specific product documentation.",
+        "position": 130
+      },
+      {
+        "tag": "h4",
+        "body": "BigQuery",
+        "position": 131
+      },
+      {
+        "tag": "li",
+        "body": "BQ Documentation , BQML Documentation",
+        "position": 132
+      },
+      {
+        "tag": "p",
+        "body": "Google BigQuery is a fully managed, petabyte scale, low cost analytics data warehouse. There is no management required for users—instead, users can focus solely on analyzing data through queries and BigQuery ML to find meaningful insights in a pay-as-you-go billing model.",
+        "position": 133
+      },
+      {
+        "tag": "p",
+        "body": "Google BigQuery can be accessed using Kaggle’s free-tier account to query public data but requires a billing-enabled GCP account to query any data that isn’t publicly released by BigQuery. You should carefully review the prices of BigQuery before trying the integration in Kaggle Notebooks, as it can be easy to incur charges.",
+        "position": 134
+      },
+      {
+        "tag": "p",
+        "body": "For a more in-depth walkthrough of using the integration, please refer to the following notebooks:",
+        "position": 135
+      },
+      {
+        "tag": "li",
+        "body": "BigQuery in Kaggle Notebooks",
+        "position": 136
+      },
+      {
+        "tag": "li",
+        "body": "BigQuery Machine Learning Tutorial",
+        "position": 137
+      },
+      {
+        "tag": "h4",
+        "body": "Google Cloud Storage (GCS)",
+        "position": 138
+      },
+      {
+        "tag": "li",
+        "body": "GCS Documentation",
+        "position": 139
+      },
+      {
+        "tag": "p",
+        "body": "Google Cloud Storage allows for storage and retrieval of data at any time across the globe. Users are able to use the storage space for any type of data and only pay for used storage space (per GB per month).",
+        "position": 140
+      },
+      {
+        "tag": "p",
+        "body": "Google Cloud Storage is a paid service and requires a billing-enabled GCP account. You should carefully review the prices of GCS before trying the integration in Kaggle Notebooks, as it can be easy to incur charges.",
+        "position": 141
+      },
+      {
+        "tag": "p",
+        "body": "For a more in-depth walkthrough of using the integration, please refer to the following notebooks:",
+        "position": 142
+      },
+      {
+        "tag": "li",
+        "body": "Moving Data to/from GCS",
+        "position": 143
+      },
+      {
+        "tag": "h4",
+        "body": "AutoML",
+        "position": 144
+      },
+      {
+        "tag": "li",
+        "body": "AutoML Documentation",
+        "position": 145
+      },
+      {
+        "tag": "p",
+        "body": "Google AutoML is a suite of products that enables users to train custom machine learning models for tasks on structured data, vision and language. It is currently in Beta , so you may encounter usability frictions or known issues. We welcome all feedback from the community. User feedback will help us improve documentation and be shared directly with the AutoML team to help improve the product.",
+        "position": 146
+      },
+      {
+        "tag": "p",
+        "body": "Google AutoML is a paid service and requires a billing-enabled GCP account. You should carefully review the prices of AutoML before trying the integration in Kaggle Notebooks, as it can be easy to incur charges. You can see the pricing for each of the offerings in beta here:",
+        "position": 147
+      },
+      {
+        "tag": "li",
+        "body": "AutoML Tables Pricing",
+        "position": 148
+      },
+      {
+        "tag": "li",
+        "body": "AutoML Vision Pricing",
+        "position": 149
+      },
+      {
+        "tag": "li",
+        "body": "AutoML Natural Language Pricing",
+        "position": 150
+      },
+      {
+        "tag": "p",
+        "body": "For a more in-depth walkthrough of using the integration, please refer to the following notebooks:",
+        "position": 151
+      },
+      {
+        "tag": "li",
+        "body": "AutoML Tables Tutorial",
+        "position": 152
+      },
+      {
+        "tag": "h4",
+        "body": "Google Cloud AI Notebooks",
+        "position": 153
+      },
+      {
+        "tag": "p",
+        "body": "If you run into compute constraints while using notebooks on Kaggle, you can consider upgrading to Google Cloud AI Notebooks. These notebooks run under your project in Google Cloud, and can be configured to use your choice of virtual machine, accelerators and run without limits",
+        "position": 154
+      },
+      {
+        "tag": "p",
+        "body": "To export your notebook to Google Cloud, you can go to the File menu and select \"Upgrade to Google Cloud AI Notebooks\" from within the Notebooks Editor. You can also upgrade a notebook from the Viewer by clicking on the three-dot menu on the top right.",
+        "position": 155
+      },
+      {
+        "tag": "p",
+        "body": "For a more detailed description of how to export your Kaggle Notebooks to Google Cloud AI Notebooks, check out the announcement post here:",
+        "position": 156
+      },
+      {
+        "tag": "li",
+        "body": "[Feature Launch] Upgrade to Notebooks on Google Cloud for more compute!",
+        "position": 157
+      },
+      {
+        "tag": "h3",
+        "body": "Scheduling Notebooks",
+        "position": 158
+      },
+      {
+        "tag": "p",
+        "body": "Notebooks can be set to re-run automatically based different criteria:",
+        "position": 159
+      },
+      {
+        "tag": "li",
+        "body": "Time-based (Frequency): set the notebook to run daily, weekly, or monthly.",
+        "position": 160
+      },
+      {
+        "tag": "li",
+        "body": "Dataset update: have the notebook run whenever the datasets it uses change. This will happen at most once per day, even if the data changes multiple times.",
+        "position": 161
+      },
+      {
+        "tag": "p",
+        "body": "A Notebook can be scheduled in either the Editor or the Viewer. In the Notebook Editor, under the right-hand Settings menu, find the section called \"Schedule a notebook to run\". In that section, there are options for each of the configurations described above. The same options are also available in the Settings tab of the Notebook Viewer.",
+        "position": 162
+      },
+      {
+        "tag": "p",
+        "body": "Note that there are limits to the number of notebooks you can have scheduled. See the Active Events pane for a listing of all your scheduled notebooks.",
+        "position": 163
+      },
+      {
+        "tag": "h3",
+        "body": "[EXPERIMENTAL] Kaggle Jupyter Server",
+        "position": 164
+      },
+      {
+        "tag": "p",
+        "body": "Notebook workloads are executed on a backing Kaggle Jupyter Server , sometimes referred to as a Session .",
+        "position": 165
+      },
+      {
+        "tag": "p",
+        "body": "Kaggle Jupyter Servers are highly optimized for accessing Kaggle resources - like large Datasets, Models, and Competition data - on Kaggle’s backing hardware. While Kaggle Notebooks are the primary way to execute workloads on Kaggle, users can also connect to a Kaggle Jupyter Server from a variety of notebook editors like Colab or VS Code. By connecting Colab or VS Code to the a Kaggle Jupyter Server , users can take advantage of these optimizations within those environments.",
+        "position": 166
+      },
+      {
+        "tag": "p",
+        "body": "We are continually working on deeper integrations with external notebook environments. We welcome your feedback and suggestions to help us improve. If you have any comments or need assistance, please create a post in the Kaggle Product Feedback forum.",
+        "position": 167
+      },
+      {
+        "tag": "h4",
+        "body": "Open a Notebook in Colab and automatically connect to a Kaggle Jupyter Server",
+        "position": 168
+      },
+      {
+        "tag": "p",
+        "body": "Within the Kaggle notebook editor, the Run > Kaggle Jupyter Server menu item opens a side panel titled Kaggle Jupyter Server .",
+        "position": 169
+      },
+      {
+        "tag": "p",
+        "body": "This panel includes an \"Open in Colab\" button. The \"Open in Colab\" button is enabled only when a Kaggle Jupyter Server session is active; users need to start a Kaggle session before the button becomes clickable . Clicking the \"Open in Colab\" button initiates the following: the current Kaggle notebook (.ipynb file) is copied to a new tab in Colab, and is automatically configured to connect the new Colab notebook to the user's running Kaggle Jupyter Server session.",
+        "position": 170
+      },
+      {
+        "tag": "p",
+        "body": "When opening and connecting Colab notebooks in a new tab, the notebook file (.ipynb) is copied, not synchronized. Modifications made in Colab will not be reflected in the original Kaggle notebook, and vice versa. Only the backend Jupyter Server and its execution environment are shared between Kaggle and Colab.",
+        "position": 171
+      },
+      {
+        "tag": "p",
+        "body": "The notebook in your newly opened Colab tab will not save automatically. To avoid losing your work, be sure to backup your Colab notebook - for example, using Colab’s File > Save a copy in Drive menu option.",
+        "position": 172
+      },
+      {
+        "tag": "p",
+        "body": "If your Kaggle Jupyter Server shuts down - for example, due to inactivity - then your connected Colab editor will silently disconnect from that backing session. The next section will show how to reconnect those disconnected sessions to a new Kaggle Jupyter Server .",
+        "position": 173
+      },
+      {
+        "tag": "h4",
+        "body": "Reconnect an existing Colab notebook to your Kaggle Jupyter Server",
+        "position": 174
+      },
+      {
+        "tag": "p",
+        "body": "The Kaggle Jupyter Server panel provides a \"Manually Connect\" section. This section displays a \"Colab Compatible URL\" that users can copy to their clipboard. To reconnect an existing Colab notebook to Kaggle:",
+        "position": 175
+      },
+      {
+        "tag": "li",
+        "body": "begin by starting a Kaggle Jupyter Server session,",
+        "position": 176
+      },
+      {
+        "tag": "li",
+        "body": "copy the \"Colab Compatible URL\" from the Kaggle Jupyter Server panel,",
+        "position": 177
+      },
+      {
+        "tag": "li",
+        "body": "in the Colab notebook navigate to Reconnect > Connect to a local runtime ,",
+        "position": 178
+      },
+      {
+        "tag": "li",
+        "body": "paste the copied URL into the provided text field, and click the \"Connect\" button.",
+        "position": 179
+      },
+      {
+        "tag": "p",
+        "body": "This process connects the Colab notebook to the Kaggle Jupyter Server . Click here to learn more about Colab’s local runtimes feature.",
+        "position": 180
+      },
+      {
+        "tag": "p",
+        "body": "Users can use these same steps to connect any existing Colab notebook to Kaggle Jupyter Server, even if that Colab notebook was never opened from Kaggle.",
+        "position": 181
+      },
+      {
+        "tag": "h4",
+        "body": "Connect from VS Code or Jupyter /tree",
+        "position": 182
+      },
+      {
+        "tag": "p",
+        "body": "The \"Manually Connect\" section also provides a \"VS Code Compatible URL.\" Users can utilize this URL to connect a VS Code-powered .ipynb editor to the Kaggle backend. See VSCode's documentation Connect to Jupyter Server for more info.",
+        "position": 183
+      },
+      {
+        "tag": "p",
+        "body": "Users can also paste the \"Colab Compatible URL\" into their browser's address bar to access the Jupyter Server's /tree interface directly.",
+        "position": 184
+      },
+      {
+        "tag": "h3",
+        "body": "Technical Specifications",
+        "position": 185
+      },
+      {
+        "tag": "p",
+        "body": "Kaggle Notebooks run in a remote computational environment. We provide the hardware—you need only worry about the code.",
+        "position": 186
+      },
+      {
+        "tag": "p",
+        "body": "At time of writing, each Notebook editing session is provided with the following resources:",
+        "position": 187
+      },
+      {
+        "tag": "li",
+        "body": "12 hours execution time for CPU and GPU notebook sessions and 9 hours for TPU notebook sessions",
+        "position": 188
+      },
+      {
+        "tag": "li",
+        "body": "20 Gigabytes of auto-saved disk space (/kaggle/working)",
+        "position": 189
+      },
+      {
+        "tag": "li",
+        "body": "Additional scratchpad disk space (outside /kaggle/working) that will not be saved outside of the current session",
+        "position": 190
+      },
+      {
+        "tag": "p",
+        "body": "CPU Specifications",
+        "position": 191
+      },
+      {
+        "tag": "li",
+        "body": "4 CPU cores",
+        "position": 192
+      },
+      {
+        "tag": "li",
+        "body": "30 Gigabytes of RAM",
+        "position": 193
+      },
+      {
+        "tag": "p",
+        "body": "P100 GPU Specifications",
+        "position": 194
+      },
+      {
+        "tag": "li",
+        "body": "1 Nvidia Tesla P100 GPU",
+        "position": 195
+      },
+      {
+        "tag": "li",
+        "body": "4 CPU cores",
+        "position": 196
+      },
+      {
+        "tag": "li",
+        "body": "29 Gigabytes of RAM",
+        "position": 197
+      },
+      {
+        "tag": "p",
+        "body": "T4 x2 GPU Specifications",
+        "position": 198
+      },
+      {
+        "tag": "li",
+        "body": "2 Nvidia Tesla T4 GPUs",
+        "position": 199
+      },
+      {
+        "tag": "li",
+        "body": "4 CPU cores",
+        "position": 200
+      },
+      {
+        "tag": "li",
+        "body": "29 Gigabytes of RAM",
+        "position": 201
+      },
+      {
+        "tag": "p",
+        "body": "TPU 1VM Specifications",
+        "position": 202
+      },
+      {
+        "tag": "li",
+        "body": "96 CPU cores",
+        "position": 203
+      },
+      {
+        "tag": "li",
+        "body": "330 Gigabytes of RAM",
+        "position": 204
+      },
+      {
+        "tag": "p",
+        "body": "NOTE: CPU Platforms (ex. Intel Skylake, Broadwell, AMD) may be variable during regular notebook runs, however submissions runs (for code competitions or when submissions are rerun in bulk) are always run on Intel Skylake CPUs.",
+        "position": 205
+      },
+      {
+        "tag": "p",
+        "body": "CPU Specifications",
+        "position": 206
+      },
+      {
+        "tag": "p",
+        "body": "While editing a Notebook, you are provided with 20 minutes of idle time for your interactive session. If the code is not modified or executed in that time the current interactive session will end. If this happens, you will need to click the Edit button again to continue editing. If you want to run a computation that takes longer, you can Save a Version of your Notebook from top to bottom by selecting the \"Save & Run All\" option in the \"Save Version\" menu (see below).",
+        "position": 207
+      },
+      {
+        "tag": "p",
+        "body": "Once you are satisfied with the contents of the Notebook you can click \"Save Version\" to save your changes. From there you will have two options for creating a new version:",
+        "position": 208
+      },
+      {
+        "tag": "li",
+        "body": "Quick Save skips the top-to-bottom notebook execution and just takes a snapshot of your notebook exactly as it’s displayed in the editor. This is a great option for taking a bunch of versions while you’re still actively experimenting. Quick Save is a brand new way of saving work on Kaggle.",
+        "position": 209
+      },
+      {
+        "tag": "li",
+        "body": "Save & Run All creates a new session with a completely clean state and runs your notebook from top to bottom. This is perfect for major milestones or when you want to share your work, as it gives you (and anyone else who reads your notebook) the confidence that your notebook can be run reproducibly. In order to save successfully, the entire Notebook must execute within 12 hours (9 hours for TPU notebooks). Save & Run All is identical to the “Commit” behavior you may have used previously on Kaggle.",
+        "position": 210
+      },
+      {
+        "tag": "h3",
+        "body": "[EXPERIMENTAL] Increase GPU compute with Colab Pro",
+        "position": 211
+      },
+      {
+        "tag": "p",
+        "body": "We're introducing an experimental feature that gives you access to additional GPU hours on Kaggle if you are a Colab Pro customer. This is a limited time promotion and we expect it to modify and graduate to a sustainable, long term pay to scale feature on Kaggle.",
+        "position": 212
+      },
+      {
+        "tag": "p",
+        "body": "How it works",
+        "position": 213
+      },
+      {
+        "tag": "li",
+        "body": "You may link your Colab Account in the Notebook editor via the `File` menu and clicking the `Link to Colab` option. User who have linked their account previously are automatically enrolled into this promotion.",
+        "position": 214
+      },
+      {
+        "tag": "li",
+        "body": "Colab Pro and Pro+ users will get 15 and 30 hours of extra GPU hours per week respectively on Kaggle. To claim this benefit, you will verify your Colab subscription by linking your Kaggle account with an active Colab Pro account.",
+        "position": 215
+      },
+      {
+        "tag": "li",
+        "body": "These extra GPU hours don't consume your Colab compute units.",
+        "position": 216
+      },
+      {
+        "tag": "li",
+        "body": "You'll be using the same Kaggle hardware you're accustomed to (CPUs, T4s, P100s, TPUv3-8).",
+        "position": 217
+      },
+      {
+        "tag": "li",
+        "body": "Once the account is verified to have an active Colab subscription, you will be granted additional GPU hours and you can see them in quotas in your Kaggle account settings.",
+        "position": 218
+      },
+      {
+        "tag": "li",
+        "body": "You may unlink your Colab Account via the settings page at any time.",
+        "position": 219
+      },
+      {
+        "tag": "p",
+        "body": "Legal Terms",
+        "position": 220
+      },
+      {
+        "tag": "li",
+        "body": "Kaggle reserves the right to end or suspend the Promotion at any time, with or without notice, at its sole discretion. The end date of the Promotion may not be publicly announced and can occur without prior warning.",
+        "position": 221
+      },
+      {
+        "tag": "li",
+        "body": "Kaggle reserves the right to modify the amount of extra GPU hours offered or the terms of the Promotion at any time without prior notice.",
+        "position": 222
+      },
+      {
+        "tag": "li",
+        "body": "Kaggle shall not be liable for any loss or inconvenience resulting from the termination or modification of the Promotion.",
+        "position": 223
+      },
+      {
+        "tag": "li",
+        "body": "This Promotion is limited to one linked Kaggle account for each Colab Pro subscriber.",
+        "position": 224
+      },
+      {
+        "tag": "li",
+        "body": "If a Kaggle user cancels their Colab Pro account, Kaggle may terminate the extra GPU hours for their linked Kaggle account.",
+        "position": 225
+      },
+      {
+        "tag": "li",
+        "body": "The extra GPU hours are non-transferable and cannot be exchanged for cash or any other goods or services.",
+        "position": 226
+      },
+      {
+        "tag": "li",
+        "body": "The use of Kaggle's GPU resources is subject to Kaggle's Terms of Use and other applicable policies. Abuse or misuse of GPU resources may result in the suspension or termination of your Kaggle account.",
+        "position": 227
+      },
+      {
+        "tag": "li",
+        "body": "Kaggle reserves the right to disqualify any user who violates these Terms or engages in fraudulent or abusive activity related to the Promotion.",
+        "position": 228
+      }
+    ],
+    "nav": [
+      [
+        "/docs/competitions",
+        "Competitions"
+      ],
+      [
+        "/docs/datasets",
+        "Datasets"
+      ],
+      [
+        "/docs/efficient-gpu-usage",
+        "Efficient GPU Usage Tips"
+      ],
+      [
+        "/docs/tpu",
+        "Tensor Processing Units (TPUs)"
+      ],
+      [
+        "/docs/models",
+        "Models"
+      ],
+      [
+        "/docs/competitions-setup",
+        "Competitions Setup"
+      ],
+      [
+        "/docs/organizations",
+        "Organizations"
+      ],
+      [
+        "/docs/groups",
+        "Groups"
+      ],
+      [
+        "/docs/packages",
+        "Kaggle Packages"
+      ],
+      [
+        "/docs/mcp",
+        "MCP Server"
+      ],
+      [
+        "/docs/benchmarks",
+        "Benchmarks"
+      ],
+      [
+        "/docs/api",
+        "Public API"
+      ]
+    ]
+  },
+  "/proamari": {
+    "handle": "proamari",
+    "name": "Marina Afanaseva",
+    "avatar": "/static/wave2_a/a2162a45bd07788f385b44c3.jpg",
+    "cover": "/static/wave2_a/395f8627027058435d358646.svg",
+    "tier": "/static/wave2_a/7941fb717c49af35bf03f121.svg",
+    "medal": "/static/wave2_a/a0a9fca1b0f7adee922c49dc.png",
+    "location": "Zlatibor, Serbia",
+    "joined": "Joined 3 years ago · last seen in the past day",
+    "rank": "1,167",
+    "total": "56,567",
+    "medals": 6,
+    "tabs": {
+      "About": 0,
+      "Competitions": 9,
+      "Datasets": 1,
+      "Code": 7,
+      "Discussion": 8,
+      "Followers": 15,
+      "Following": 7
+    },
+    "bio": "Hi 🙂 My name is Marina. I’m passionate about big data and its practical applications in the life sciences, with a particular interest in the reliability of agentic AI systems.",
+    "followers": [
+      "Santiago Mota",
+      "Дворкин Евгений Владимирович",
+      "goodpjw2008",
+      "Asterios Panoras",
+      "AlekseiProvorov",
+      "jindata",
+      "Santiago Maniches",
+      "Avik Das"
+    ],
+    "following": " Heads or Tails Santiago Mota Yi-Chia Chen Mahmoud saad Elgharib AlekseiProvorov Santiago Maniches Luca Lullo "
+  },
+  "/c/about/host": {
+    "slides": [
+      "/static/wave2_a/8aea59baa3c2e5465ab597f3.png",
+      "/static/wave2_a/241c5535a197b9cf3b60914e.png"
+    ],
+    "title": "Host your AI Competition on Kaggle",
+    "intro": "Turn your toughest problem into a global competition and unlock state-of-the-art results from the world’s best talent.",
+    "stats": [
+      [
+        "35,000",
+        "Competitions"
+      ],
+      [
+        "7,000",
+        "Solutions"
+      ],
+      [
+        "35M+",
+        "Members"
+      ]
+    ],
+    "cases": [],
+    "paragraphs": [
+      "Work with the Kaggle team to design, promote, and run a competition that attracts and and run a competition that attracts the world's largest community of data scientists. To learn more about budget, data requirements, and timeline, see expectations for partnering with us here .",
+      "“A thousand times acceleration of the image recognition process. What used to take an hour? It's effectively instantaneous. This saves lab time by 90%.”"
+    ]
+  },
+  "/competitions/hack-ieee-ml-challenge": {
+    "headings": [
+      "Description",
+      "Evaluation",
+      "Prizes"
+    ],
+    "sections": [
+      "<h1>HackIEEE ML Challenge: Knee Osteoarthritis Progression Prediction</h1>\n<p>⚠️ IMPORTANT — Prize Eligibility: To be eligible for prizes, all participants must also register on the official portal at hack.ieeenirma.org/register . Submissions without a matching portal registration will not be considered for awards.</p>\n<h2>Overview</h2>\n<p>Knee osteoarthritis (OA) is a leading cause of chronic pain and physical disability, yet disease progression is highly heterogeneous: some patients remain stable for years while others experience rapid joint-space loss and require Total Knee Replacement (TKR) . Early identification of high-risk knees using routine clinical, radiographic, functional, and biomarker measurements enables targeted preventive interventions and clinical trial enrichment.</p>\n<p>In this challenge, you are given longitudinal, multi-modal clinical cohort data modeled on the Osteoarthritis Initiative (OAI) and structured to NIMH Data Archive (NDA) schemas across 28 relational tables ($N = 10,000$ subjects / $20,000$ knees). Observations are provided up to an early observation cutoff ( Baseline and 12-Month Follow-Up ), and your goal is to predict 48-month structural and clinical outcomes for each eligible knee.</p>",
+      "<h2>Task Definition</h2>\n<p>For each knee ( src_subject_id , side , where 1 = Right and 2 = Left ) without prevalent TKR during the first 12 months ( tkr_days == 0 or tkr_days &gt; 365 ), predict the probability of future progression using only features observed at or before the 12-Month Follow-Up ( V01 ) :</p>\n<p>Task ( tkr_48m — Binary Classification):</p>\n<h2>Predict whether the knee undergoes Total Knee Replacement (TKR) between Month 12 and Month 48 ( 365 &lt; tkr_days &lt;= 1461 ).</h2>\n<h2>Data &amp; Splits</h2>\n<h3>Relational Source Tables ( output/raw/ )</h3>\n<p>28 NDA-formatted CSVs covering the following domains:</p>\n<table><tr><th>Domain</th><th>Tables</th></tr><tr><td>Demographics &amp; Risk Factors</td><td>oai_enrollee01 , oai_oarisk01</td></tr><tr><td>Comorbidities, Meds &amp; Nutrition</td><td>oai_charlson01 , oai_meduse01 , oai_nutrition01</td></tr><tr><td>Physical Activity &amp; Accelerometry</td><td>oai_exercise01 , oai_pase01 , oai_accelsummary01 , oai_accelday01</td></tr><tr><td>Physical Performance</td><td>oai_physfunct01</td></tr><tr><td>Patient-Reported Outcomes</td><td>oai_koos_womac01 , oai_oapain01 , oai_cope01 , oai_sf1201 , oai_lld01 , oai_gfadl01</td></tr><tr><td>Biospecimens &amp; Biomarkers</td><td>oai_labcollection01 , oai_biomarker01 , oai_sage01</td></tr><tr><td>Imaging</td><td>oai_inventory01 , oai_xrmeta01 , oai_kxrsemiquant01 , oai_kxrquantjsw01 , oai_xralign01 , oai_mrimeta01 , oai_kmrisemiquant01 , oai_kmriquant01</td></tr><tr><td>Outcomes</td><td>oai_outcome01</td></tr></table>\n<h3>Benchmark Splits ( output/challenge/ )</h3>\n<p>Subject-disjoint 70% / 15% / 15% partitions ( 19,286 eligible knees total ):</p>\n<p>train : 13,489 knees (6,931 subjects)</p>\n<p>val_public : 2,905 knees (1,488 subjects)</p>\n<p>test_private : 2,892 knees (1,485 subjects)</p>\n<h3>Key Modeling Challenges</h3>\n<p>Correlated bilateral knees: Left and right knees of the same participant share systemic risk factors; cross-validation must be grouped by src_subject_id .</p>\n<p>Substudy &amp; MAR missingness: Quantitative MRI (~92% missing) and biochemical biomarkers (~86% missing) are collected only on designated subcohorts, and MRI availability is subject to contraindication exclusions.</p>\n<p>Confounding by indication: Analgesic/NSAID medication counts correlate positively with pain severity and TKR risk in raw observations.</p>",
+      "<p>Primary Metric: Area Under the ROC Curve ( ROC-AUC ) on tkr_48m .</p>\n<p>Rules: Models may use any relational table in output/raw/ restricted to Baseline and 12-Month Follow-Up for val_public and test_private subjects; post-12M visits and oai_outcome01 are strictly prohibited at inference time.</p>\n<p>Eligibility for Awards: The organizing team reserves the right to modify award eligibility criteria or disqualify participants at its sole discretion for rule violations, suspected misconduct, or any other actions that compromise the integrity or fairness of the event—even if not explicitly stated in the written rules.</p>",
+      "<p>Prizes to be declared soon on hack.ieeenirma.org</p>\n<p>The organizing team reserves the right to modify prize amounts, adjust award distribution, or disqualify participants from receiving prizes at its sole discretion at any time, without prior notice or obligation.</p>\n<h3>Citation</h3>\n<p>IEEE Computer Society at Nirma University Team. HackIEEE ML Challenge. https://www.kaggle.com/competitions/hack-ieee-ml-challenge, 2026. Kaggle.</p>"
+    ]
+  },
+  "/competitions/hack-ieee-ml-challenge/data": {
+    "html": "<h2>3. Prediction Targets &amp; Evaluation Metrics</h2>\n<p>Each row in *_labels.csv is uniquely identified by (src_subject_id, side) where side=1 (Right knee) and side=2 (Left knee).</p>\n<table><tr><th>Target Column</th><th>Type</th><th>Definition</th><th>Evaluation Metrics</th></tr><tr><td>tkr_48m (Primary)</td><td>Binary ( 0 / 1 )</td><td>Incident Total Knee Replacement between &gt;365 and &lt;=1461 days (12–48M).</td><td>ROC-AUC (primary), PR-AUC , LogLoss , Brier Score</td></tr><tr><td>kl_prog_48m (Secondary)</td><td>Binary ( 0 / 1 / NaN )</td><td>Radiographic Kellgren-Lawrence worsening ( xrkl_48m - xrkl_v00 &gt;= 1 ). NaN if 48M X-ray is missing/censored.</td><td>ROC-AUC , PR-AUC , LogLoss</td></tr><tr><td>tkr_96m (Optional)</td><td>Binary ( 0 / 1 )</td><td>Incident TKR between &gt;365 days and 96M end of study.</td><td>ROC-AUC / PR-AUC</td></tr><tr><td>tkr_days (Optional)</td><td>Integer</td><td>Days from enrollment to TKR ( 0 = right-censored / no event).</td><td>C-index / Survival Brier</td></tr></table>\n<h2>4. Flat Benchmark Feature Dictionary ( output/challenge/*_features.csv )</h2>\n<p>*_features.csv contains 28 columns ( 2 keys + 26 features) observed strictly at Baseline ( v00 ) and 12-Month Follow Up ( v01 ):</p>\n<table><tr><th>Column</th><th>Type</th><th>Description</th></tr><tr><td>src_subject_id</td><td>String</td><td>Participant ID (e.g., OAI_000001 ). Use for GroupKFold; do not pass as a model feature.</td></tr><tr><td>side</td><td>Integer</td><td>Knee side: 1 = Right, 2 = Left.</td></tr><tr><td>e_cohort</td><td>Integer</td><td>OAI subcohort: 1 = Progression, 2 = Incidence, 3 = Non-exposed Control.</td></tr><tr><td>sex</td><td>String</td><td>Biological sex ( F , M ).</td></tr><tr><td>age_v00</td><td>Integer</td><td>Age in years at Baseline ( 45 – 79 ).</td></tr><tr><td>site</td><td>String</td><td>Clinic site ( A – E ).</td></tr><tr><td>race</td><td>String</td><td>Self-reported race category.</td></tr><tr><td>xrkl_v00 , xrkl_v01</td><td>Integer</td><td>Kellgren-Lawrence radiographic OA grade ( 0 – 4 ) at Baseline and 12M.</td></tr><tr><td>xrjsm_v00 , xrjsm_v01</td><td>Float</td><td>OARSI medial joint space narrowing grade ( 0 – 3 ).</td></tr><tr><td>xrjsl_v00 , xrjsl_v01</td><td>Float</td><td>OARSI lateral joint space narrowing grade ( 0 – 3 ).</td></tr><tr><td>xrkl_delta_12m</td><td>Float</td><td>12-month change in KL grade ( xrkl_v01 - xrkl_v00 ).</td></tr><tr><td>jsw_v00 , jsw_v01</td><td>Float</td><td>Quantitative medial joint space width (mm) from fixed-flexion X-ray.</td></tr><tr><td>jsw_delta_12m</td><td>Float</td><td>12-month JSW change ( jsw_v01 - jsw_v00 ).</td></tr><tr><td>w20mpace_v00 , w20mpace_v01</td><td>Float</td><td>Timed 20-meter walk pace (m/s).</td></tr><tr><td>w20mpace_delta_12m</td><td>Float</td><td>12-month change in 20m walk pace.</td></tr><tr><td>mri_quant_pc1_v00</td><td>Float</td><td>Baseline quantitative MRI cartilage summary ( ~92% missing; MRI subcohort only).</td></tr><tr><td>pase_v00</td><td>Integer</td><td>Physical Activity Scale for the Elderly (PASE) score at Baseline.</td></tr><tr><td>charlson_v00</td><td>Integer</td><td>Charlson comorbidity count at Baseline.</td></tr><tr><td>serum_ctxi_v00</td><td>Float</td><td>Serum CTX-I cartilage turnover biomarker ( ~86% missing; biomarker substudy only).</td></tr><tr><td>womkp_v00 , womkp_v01</td><td>Integer</td><td>WOMAC knee pain subscale ( 0 – 20 , summed from 5 knee-specific items).</td></tr><tr><td>womkp_delta_12m</td><td>Integer</td><td>12-month change in WOMAC pain ( womkp_v01 - womkp_v00 ).</td></tr><tr><td>med_count_v00</td><td>Integer</td><td>Number of reported medications at Baseline ( 0 – 6 ).</td></tr></table>",
+    "summary": "Files 5 files Size 2.61 MB Type csv License MIT ",
+    "file": "sample_submission.csv (88.72 kB)"
+  },
+  "/competitions/hack-ieee-ml-challenge/code": [
+    {
+      "title": "Bilateral Multi-Task Survival for Knee OA 48M TKR",
+      "href": "/competitions/hack-ieee-ml-challenge/code#resource-1",
+      "meta": " Updated 11h ago 0 comments · HackIEEE ML Challenge ",
+      "icon": "/static/wave2_a/f68dc3defbb9e87f1ec45d40.jpg",
+      "votes": 5,
+      "score": "",
+      "voted": false
+    }
+  ]
+}

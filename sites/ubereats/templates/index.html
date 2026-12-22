@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% from '_address.html' import address with context %}
+{% block content %}
+<section class="home-hero {{'pickup-hero' if promos}}"><h1>{{'Pide a domicilio cerca de ti' if spanish else 'Order delivery near you'}}</h1>
+{{address('pickup','Search here') if promos else address('green')}}
+{% if invite %}<div class="invite-login">Already have an account? <a class="pill dark" href="/signin">Log in</a><a class="pill" href="/signup">Sign up</a></div>{% endif %}</section>
+{% if promos %}{% include '_promotions.html' %}{% endif %}
+<div class="services wrap">{% for item in services %}<a class="service" href="{{destination(item.href)}}"><div><h2>{{item.title}}</h2><p>{{item.description}}</p><span class="pill">{{item.action}} {{icon('arrow',16)}}</span></div><img alt="{{item.title}}" src="/static/base/{{item.photo}}.jpg"></a>{% endfor %}</div>
+<section class="store-section"><div class="wrap"><h2>Stores near you</h2><div class="store-row">
+{% for store in stores %}<a href="{{destination(store.href)}}"><img alt="{{store.title}}" src="{{store.image}}">{% if store.deal %}<span>{{icon('sale',14)}} {{store.deal}}</span>{% endif %}<strong>{{store.title}}</strong><small>{{store.eta}}</small></a>{% endfor %}</div>
+<div class="pages"><button class="round" data-slide="-1" aria-label="Previous" disabled>{{icon('prev',16)}}</button><i class="active"></i><i></i><button class="round" data-slide="1" aria-label="Next">{{icon('next',16)}}</button></div></div></section>
+<section class="popular"><div class="wrap"><div role="tablist">{% for label in ['chains','stores','cities','categories'] %}<button role="tab" aria-selected="{{'true' if loop.first else 'false'}}" data-section="{{loop.index0}}" data-label="{{label}}">Popular {{label}}</button>{% endfor %}</div>
+{% for group in range(4) %}<div role="tabpanel" {% if group %}hidden{% endif %}>{% for col in range(4) %}<div>{% for link in popular[group*48+col*12:group*48+col*12+12] %}<a href="{{destination(link.href)}}">{{link.title}}</a>{% endfor %}</div>{% endfor %}</div>{% endfor %}
+<button id="expand">Load more chains</button></div></section>
+{% if modern and prefs.savings %}<aside class="savings"><a href="/eats-pass?access-point=web_upsell_banner">{{icon('locate',24)}} $0 Delivery Fee with Uber One</a><button aria-label="Close savings banner">{{icon('close')}}</button></aside>{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="{{locale|default('zh-CN')}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ title|default('Zoom') }} - Zoom{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css">{% block head %}{% endblock %}</head>
+<body>{% from '_icons.html' import icon %}{% block header %}{% include '_header.html' %}{% endblock %}
+<div class="portal-layout" data-route="{{request.path}}">{% block sidebar %}{% include '_sidebar.html' %}{% endblock %}
+<main class="portal-main">{% block content %}{% endblock %}</main></div>
+{% block footer %}{% include '_localized_footer.html' if copy else '_footer.html' %}{% endblock %}
+{% if request.path!='/billing' %}<button class="support-chat" aria-label="支持" data-open="support">{{icon('chat',28)}}</button>{% endif %}
+<dialog id="support"><h2>Zoom 支持</h2><p><a href="/learning/learn">Zoom学习中心</a></p><p><a href="/profile/setting">搜索设置</a></p><p><a href="/service/知识库">知识库</a></p><button class="primary" data-close>关闭</button></dialog>
+<script src="/static/portal.js"></script>{% block scripts %}{% endblock %}
+{% if english or request.path in ['/billing/payment','/billing/report','/account/report/reportedparticipants'] %}<script src="/static/portal_english.js"></script>{% endif %}</body></html>

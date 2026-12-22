@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import symbol %}
+{% block title %}{{ profile.name }} | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css"><style>.ca-public-profile .ca-achievements button[data-history]{position:relative;border:1px solid #ddd;border-radius:20px;padding:16px;text-align:left}.ca-public-profile .ca-achievements button[data-history]>span:first-child img{position:absolute;right:16px;top:16px;width:40px;height:40px}</style>{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_a.js"></script>{% endblock %}
+{% block content %}
+<div class="ca-public-profile ca-dennis">
+  <div class="ca-cover" style="background-image:url('{{ profile.cover }}')"><div><img src="{{ profile.tier }}" alt="">Competitions Expert <span>4,110 of 231,434</span></div></div>
+  <div class="ca-profile-summary"><img src="{{ profile.avatar }}" alt="{{ profile.name }}"><div><small>{{ profile.handle }}</small><h1>{{ profile.name }}</h1>
+  {% for icon,label in profile.meta %}<p>{{ symbol(icon,18) }}{{ label }}</p>{% endfor %}</div></div>
+  <nav>{% for label,count in profile.tabs.items() %}<a href="/{{ profile.handle }}{{ '/' + label|lower if not loop.first }}" {% if section==label|lower %}aria-current="page"{% endif %}>{{ label }}{% if count %} ({{ count + (following and label=='Followers')|int }}){% endif %}</a>{% endfor %}</nav>
+  <div class="ca-profile-actions">{% if g.guest %}<a href="/account/login">Follow</a>{% else %}<form method="post" action="/{{ profile.handle }}"><button id="ca-follow">{{ 'Following' if following else 'Follow' }}</button></form>{% endif %}<button aria-label="More actions for this user" data-ca-more>{{ symbol('more_vert',20) }}</button></div>
+  <dialog id="ca-profile-dialog"><form method="dialog"><button aria-label="Close">{{ symbol('close',22) }}</button></form><h2></h2><p></p><button data-ca-share>Copy profile link</button></dialog>
+  {% if section=='about' %}<h2>Kaggle Achievements</h2>
+  <div class="ca-achievements">{% for achievement in profile.achievements %}
+  <button data-history="{{ achievement.label }}" aria-label="View {{ achievement.label }} rankings history for {{ profile.name }}"><span><img src="{{ profile.tier }}" alt="">{{ achievement.label }} Expert</span><span>Medals</span><strong>{% for count in achievement.medals %}{% if count %}<img src="{{ profile.medals[loop.index0] }}" alt="">{{ count }}{% endif %}{% endfor %}</strong><span>Rank</span><strong>{{ achievement.rank }} of {{ achievement.total }}</strong><small>{{ achievement.best }}</small></button>
+  {% endfor %}</div><h2>Bio</h2><p>No bio yet... Quietly working away</p>
+  {% elif section in ('followers','following') %}<h2>{{ section|title }}</h2>{% for person in profile[section] %}<p>{{ person }}</p>{% endfor %}{% if following and section=='followers' %}<p>Jordan Chen</p>{% endif %}
+  {% else %}<h2>{{ section|title }}</h2>{% for item in items %}<p><a href="{{ item.href }}">{{ item.title }}</a></p>{% else %}<p>No results found</p>{% endfor %}{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'near_me_layout.html' %}
+{% from '_address.html' import address with context %}
+{% set deals = request.path=='/deals' %}
+{% set food = kind=='food' %}
+{% set title = 'Restaurants near me' if food else (kind|title + ' Delivery Near Me') %}
+{% block title %}{{'Order Same-Day Grocery Delivery Online Near You' if kind=='grocery' else title}} | Uber Eats{% endblock %}
+{% block body_class %}wc-near{% endblock %}
+{% block content %}
+{% if deals and prefs.savings %}<aside class="savings"><a href="/eats-pass?access-point=web_upsell_banner">{{icon('locate',24)}} $0 Delivery Fee with Uber One</a><button aria-label="Close savings banner">{{icon('close')}}</button></aside>{% endif %}
+{% if food and not deals %}<nav class="wc-modes"><a href="/near-me" aria-current="page">Delivery</a><a href="/pickup/near-me">Pickup</a></nav>{% endif %}
+{% if not section or deals %}<div class="wc-hero wc-{{'deals' if deals else kind}}">
+  <h2>{{'Find deals' if deals else ('Order your favorites' if food else (kind|title + ' Delivery'))}} with Uber Eats</h2>
+  {{address()}}
+</div>{% endif %}
+<div class="wc-list" id="stores">
+  {% if not food %}<a href="/near-me" class="wc-back">Restaurants near me</a> / {{kind|title}} delivery near me{% endif %}
+  <h1>{{'Deals' if deals else section or title}}</h1>
+  {% if section %}{% if not deals %}<a href="/near-me#stores">{{title}}</a>{% endif %}{% elif food %}
+  <h2>Popular locations</h2>
+  <div class="wc-places">{% for place in places %}<a href="{{place.path}}">{{place.name}}</a>{% endfor %}</div>
+  {% else %}<p>Uber Eats offers online grocery delivery from your favorite supermarkets and grocery stores near you. Fast and convenient, get same day delivery of grocery and everyday essentials in as little as 25 minutes.</p>{% endif %}
+  {% for group in groups %}
+  {% set carousel=food and not section and group.name!='All stores' %}
+  {% if carousel %}<div class="wc-row"><h2><a href="{{group.url}}">{{group.name}}</a></h2><a href="{{group.url}}">See all</a><button aria-label="Previous" class="round" data-shift="-1">{{icon('prev',16)}}</button><button aria-label="Next" class="round" data-shift="1">{{icon('next',16)}}</button></div>{% elif food and not section %}<h2>{{group.name}}</h2>{% endif %}
+  <div class="wc-cards wc-{{kind}}-cards {{'wc-rail' if carousel}}">
+    {% for store in group.stores %}
+    {% set width=photo_widths.get(store.image, 0) %}
+    <a href="{{store.path}}" data-testid="store-card"{% if width>=100 %} style="--photo-limit:{{(width*2.2)|int}}px"{% endif %}>{% if store.image %}<img loading="lazy"{% if width and width<100 %} class="wc-icon"{% endif %} src="/static/wave2_c/{{store.image}}" alt="{{store.title}}">{% endif %}
+      {% if store.offer and store.image %}<span>{{store.offer}}</span>{% endif %}
+      <h3>{{store.title}}</h3><p>{{store.details}}</p>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}<p>No stores found. <a class="wc-back" href="{{request.path}}#stores">View all stores</a></p>{% endfor %}
+  {% if questions %}{{faq(questions)}}{% endif %}
+  <h2>Restaurants near me</h2><nav class="wc-places">{% for link in related %}<a href="{{link.path}}">{{link.name}}</a>{% endfor %}</nav>
+  <nav class="wc-links">{% if not food %}<a href="/near-me">Restaurants near me</a>{% endif %}{% if kind=='retail' %}<a href="/near-me/grocery">Grocery delivery near me</a>{% endif %}{% if kind!='retail' %}<a href="/near-me/retail">Retail delivery near me</a>{% endif %}<a href="/shopping">All categories</a></nav>
+</div>
+{% endblock %}

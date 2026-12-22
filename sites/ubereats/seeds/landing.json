@@ -1,0 +1,1287 @@
+{
+  "stores": [
+    [
+      "Ralphs",
+      "/store/ralphs-9th-flower/bcxwq0WBWzWMmoXVbli88w",
+      "/static/base/store0.jpg",
+      "by 5:00 AM",
+      ""
+    ],
+    [
+      "CVS",
+      "/store/cvs-1050-w-sunset-boulevard/koyqLTV7XoCxpbKpPIfxtQ",
+      "/static/base/store1.png",
+      "10 min",
+      "30% off"
+    ],
+    [
+      "7-Eleven",
+      "/store/7-eleven-701-w-cesar-e-chavez-ave/a5sz7llqUu657peVpKFU-g",
+      "/static/base/store2.png",
+      "10 min",
+      ""
+    ],
+    [
+      "Walgreens",
+      "/store/walgreens-3201-w-6th-st/5uGVGdF8Rc6Qx0b4Dzs1KA",
+      "/static/base/store3.png",
+      "19 min",
+      "25% off"
+    ],
+    [
+      "Gopuff",
+      "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw",
+      "/static/base/store4.png",
+      "21 min",
+      ""
+    ],
+    [
+      "Speedway",
+      "/store/speedway-106-s-azusa-ave/vGDF_ZHWX4Cy1GBSquZhAw",
+      "/static/base/store5.png",
+      "39 min",
+      "$4 off"
+    ],
+    [
+      "Food 4 Less",
+      "/store/food-4-less-6th-burlington/M8WxC9-0WAmMpIdxhr2uEw",
+      "/static/base/store6.jpg",
+      "by 6:00 AM",
+      ""
+    ],
+    [
+      "Target",
+      "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q",
+      "/static/base/store7.png",
+      "by 7:00 AM",
+      ""
+    ],
+    [
+      "Vons",
+      "/store/vons-1342-n-alvarado-st/TupC10fKXOSsP7HNot6_mg",
+      "/static/base/store8.png",
+      "by 6:00 AM",
+      ""
+    ],
+    [
+      "Sprouts Farmers Market",
+      "/store/sprouts-farmers-market-1433-glendale-blvd/0dWfgDxeV7GuZV0qMcKadg",
+      "/static/base/store9.jpg",
+      "by 6:15 AM",
+      ""
+    ],
+    [
+      "Dollar Tree",
+      "/store/dollar-tree-1007-cypress-ave/af4XxGILWhaNX8qVkqOeMQ",
+      "/static/base/store10.jpg",
+      "by 8:00 AM",
+      "$10 off"
+    ],
+    [
+      "Smart & Final",
+      "/store/smart-%26-final-845-so-figueroa-st-%23100/KBKVLB7mUQaDwGSHgK1ebA",
+      "/static/base/store11.png",
+      "by 6:00 AM",
+      ""
+    ]
+  ],
+  "popular": [
+    [
+      0,
+      0,
+      "Subway",
+      "/brand/subway"
+    ],
+    [
+      0,
+      1,
+      "Dunkin'",
+      "/brand/dunkin-donuts"
+    ],
+    [
+      0,
+      2,
+      "Pizza Hut",
+      "/brand/pizza-hut"
+    ],
+    [
+      0,
+      3,
+      "Arby's",
+      "/brand/arbys"
+    ],
+    [
+      0,
+      4,
+      "KFC",
+      "/brand/kfc"
+    ],
+    [
+      0,
+      5,
+      "Jersey Mike's Subs",
+      "/brand/jersey-mikes"
+    ],
+    [
+      0,
+      6,
+      "Panera",
+      "/brand/panera"
+    ],
+    [
+      0,
+      7,
+      "Tropical Smoothie Cafe",
+      "/brand/tropical-smoothie"
+    ],
+    [
+      0,
+      8,
+      "Breakfast Beauties",
+      "/brand/breakfast-beauties"
+    ],
+    [
+      0,
+      9,
+      "The Burger Den",
+      "/brand/burger-den"
+    ],
+    [
+      0,
+      10,
+      "Whataburger",
+      "/brand/whataburger"
+    ],
+    [
+      0,
+      11,
+      "Krispy Krunchy Chicken",
+      "/brand/krispy-krunchy-chicken"
+    ],
+    [
+      0,
+      12,
+      "McDonald's",
+      "/brand/mcdonalds"
+    ],
+    [
+      0,
+      13,
+      "Domino's",
+      "/brand/dominos"
+    ],
+    [
+      0,
+      14,
+      "Little Caesars Pizza",
+      "/brand/little-caesars"
+    ],
+    [
+      0,
+      15,
+      "Wingstop",
+      "/brand/wingstop"
+    ],
+    [
+      0,
+      16,
+      "Popeyes",
+      "/brand/popeyes"
+    ],
+    [
+      0,
+      17,
+      "Panda Express",
+      "/brand/panda-express"
+    ],
+    [
+      0,
+      18,
+      "Burgerim",
+      "/brand/burgerim"
+    ],
+    [
+      0,
+      19,
+      "IHOP",
+      "/brand/ihop"
+    ],
+    [
+      0,
+      20,
+      "Five Guys Burgers & Fries",
+      "/brand/five-guys"
+    ],
+    [
+      0,
+      21,
+      "Culver's",
+      "/brand/culvers"
+    ],
+    [
+      0,
+      22,
+      "Zaxby's",
+      "/brand/zaxbys"
+    ],
+    [
+      0,
+      23,
+      "Raising Cane's Chicken Fingers",
+      "/brand/raising-canes-chicken-fingers"
+    ],
+    [
+      0,
+      24,
+      "Taco Bell",
+      "/brand/taco-bell"
+    ],
+    [
+      0,
+      25,
+      "Burger King",
+      "/brand/burger-king"
+    ],
+    [
+      0,
+      26,
+      "Chipotle Mexican Grill",
+      "/brand/chipotle"
+    ],
+    [
+      0,
+      27,
+      "Bai Tong Thai Restaurant",
+      "/brand/bai-tong-thai-restaurant"
+    ],
+    [
+      0,
+      28,
+      "Dairy Queen",
+      "/brand/dairy-queen"
+    ],
+    [
+      0,
+      29,
+      "Chili's Grill & Bar",
+      "/brand/chilis"
+    ],
+    [
+      0,
+      30,
+      "Baskin-Robbins",
+      "/brand/baskin-robbins"
+    ],
+    [
+      0,
+      31,
+      "Applebee's",
+      "/brand/applebees"
+    ],
+    [
+      0,
+      32,
+      "Firehouse Subs",
+      "/brand/firehouse-subs"
+    ],
+    [
+      0,
+      33,
+      "Marco's Pizza",
+      "/brand/marcos-pizza"
+    ],
+    [
+      0,
+      34,
+      "Auntie Anne's",
+      "/brand/auntie-annes"
+    ],
+    [
+      0,
+      35,
+      "Pardon My Cheesesteak",
+      "/brand/pardon-my-cheesesteak"
+    ],
+    [
+      0,
+      36,
+      "Starbucks®",
+      "/brand/starbucks"
+    ],
+    [
+      0,
+      37,
+      "Wendy's",
+      "/brand/wendys"
+    ],
+    [
+      0,
+      38,
+      "Papa Johns Pizza",
+      "/brand/papa-johns"
+    ],
+    [
+      0,
+      39,
+      "Sonic Drive-In",
+      "/brand/sonic-drive-in"
+    ],
+    [
+      0,
+      40,
+      "Chick-Fil-A",
+      "/brand/chick-fil-a"
+    ],
+    [
+      0,
+      41,
+      "Jimmy John's",
+      "/brand/jimmy-johns"
+    ],
+    [
+      0,
+      42,
+      "Jack in the Box",
+      "/brand/jack-in-the-box"
+    ],
+    [
+      0,
+      43,
+      "Buffalo Wild Wings",
+      "/brand/buffalo-wild-wings"
+    ],
+    [
+      0,
+      44,
+      "Smoothie King",
+      "/brand/smoothie-king"
+    ],
+    [
+      0,
+      45,
+      "Denny's",
+      "/brand/dennys"
+    ],
+    [
+      0,
+      46,
+      "Crumbl",
+      "/brand/crumbl"
+    ],
+    [
+      0,
+      47,
+      "Carl's Jr",
+      "/brand/carls-jr"
+    ],
+    [
+      1,
+      0,
+      "Dollar General",
+      "/brand/dollar-general"
+    ],
+    [
+      1,
+      1,
+      "Family Dollar",
+      "/brand/family-dollar"
+    ],
+    [
+      1,
+      2,
+      "Tractor Supply",
+      "/brand/tractor-supply"
+    ],
+    [
+      1,
+      3,
+      "AutoParts.com",
+      "/brand/auto-parts"
+    ],
+    [
+      1,
+      4,
+      "Bloom Haus",
+      "/brand/bloomhaus"
+    ],
+    [
+      1,
+      5,
+      "Ulta beauty",
+      "/brand/ulta-beauty"
+    ],
+    [
+      1,
+      6,
+      "Petco",
+      "/brand/petco-us"
+    ],
+    [
+      1,
+      7,
+      "Wawa",
+      "/brand/wawa"
+    ],
+    [
+      1,
+      8,
+      "Staples",
+      "/brand/staples"
+    ],
+    [
+      1,
+      9,
+      "Rocket",
+      "/brand/rocket"
+    ],
+    [
+      1,
+      10,
+      "Costco",
+      "/brand/costco"
+    ],
+    [
+      1,
+      11,
+      "Vitamin Shoppe",
+      "/brand/vitaminshoppe"
+    ],
+    [
+      1,
+      12,
+      "Dollar Tree",
+      "/brand/dollar-tree"
+    ],
+    [
+      1,
+      13,
+      "7-Eleven",
+      "/brand/7-eleven"
+    ],
+    [
+      1,
+      14,
+      "Sally Beauty",
+      "/brand/sally-beauty-us"
+    ],
+    [
+      1,
+      15,
+      "Target",
+      "/brand/target"
+    ],
+    [
+      1,
+      16,
+      "ProFlowers",
+      "/brand/proflowers"
+    ],
+    [
+      1,
+      17,
+      "Safeway",
+      "/brand/safeway"
+    ],
+    [
+      1,
+      18,
+      "Kroger",
+      "/brand/kroger"
+    ],
+    [
+      1,
+      19,
+      "Food Lion",
+      "/brand/food-lion"
+    ],
+    [
+      1,
+      20,
+      "Best Buy",
+      "/brand/best-buy"
+    ],
+    [
+      1,
+      21,
+      "Dick's Sporting Goods",
+      "/brand/dicks-sporting-goods"
+    ],
+    [
+      1,
+      22,
+      "Foot Locker",
+      "/brand/foot-locker"
+    ],
+    [
+      1,
+      23,
+      "Cumberland Farms",
+      "/brand/cumberland-farms"
+    ],
+    [
+      1,
+      24,
+      "Walgreens",
+      "/brand/walgreens"
+    ],
+    [
+      1,
+      25,
+      "Ace Hardware",
+      "/brand/ace-hardware"
+    ],
+    [
+      1,
+      26,
+      "Five Below",
+      "/brand/five-below"
+    ],
+    [
+      1,
+      27,
+      "Bath and Body Works",
+      "/brand/bathandbodyworks"
+    ],
+    [
+      1,
+      28,
+      "FedEx Office",
+      "/brand/fedex-office"
+    ],
+    [
+      1,
+      29,
+      "PetSmart",
+      "/brand/petsmart"
+    ],
+    [
+      1,
+      30,
+      "Michaels",
+      "/brand/michaels"
+    ],
+    [
+      1,
+      31,
+      "Kroger Fresh and Ready",
+      "/brand/fresh-and-ready"
+    ],
+    [
+      1,
+      32,
+      "Gopuff",
+      "/brand/gopuff"
+    ],
+    [
+      1,
+      33,
+      "Pet Supplies Plus",
+      "/brand/pet-supplies-plus"
+    ],
+    [
+      1,
+      34,
+      "Albertsons",
+      "/brand/albertsons"
+    ],
+    [
+      1,
+      35,
+      "Ben & Jerry's",
+      "/brand/ben-jerry"
+    ],
+    [
+      1,
+      36,
+      "CVS Pharmacy",
+      "/brand/cvs-pharmacy"
+    ],
+    [
+      1,
+      37,
+      "ALDI",
+      "/brand/aldi"
+    ],
+    [
+      1,
+      38,
+      "The Home Depot",
+      "/brand/the-home-depot-us"
+    ],
+    [
+      1,
+      39,
+      "Lowe's",
+      "/brand/lowes"
+    ],
+    [
+      1,
+      40,
+      "GNC",
+      "/brand/gnc"
+    ],
+    [
+      1,
+      41,
+      "Sushi",
+      "/brand/sushiby"
+    ],
+    [
+      1,
+      42,
+      "Kohl's",
+      "/brand/kohls"
+    ],
+    [
+      1,
+      43,
+      "Bloomnation",
+      "/brand/bloom-nation"
+    ],
+    [
+      1,
+      44,
+      "Office Depot",
+      "/brand/office-depot"
+    ],
+    [
+      1,
+      45,
+      "Sephora",
+      "/brand/sephora"
+    ],
+    [
+      1,
+      46,
+      "Carter's",
+      "/brand/carters"
+    ],
+    [
+      1,
+      47,
+      "Save A Lot",
+      "/brand/save-a-lot"
+    ],
+    [
+      2,
+      0,
+      "New York City",
+      "/city/new-york-city"
+    ],
+    [
+      2,
+      1,
+      "Miami",
+      "/city/miami-fl"
+    ],
+    [
+      2,
+      2,
+      "San Antonio",
+      "/city/san-antonio-tx"
+    ],
+    [
+      2,
+      3,
+      "Phoenix",
+      "/city/phoenix-az"
+    ],
+    [
+      2,
+      4,
+      "Baltimore",
+      "/city/baltimore-md"
+    ],
+    [
+      2,
+      5,
+      "Charlotte",
+      "/city/charlotte-nc"
+    ],
+    [
+      2,
+      6,
+      "Boston",
+      "/city/boston-ma"
+    ],
+    [
+      2,
+      7,
+      "Indianapolis",
+      "/city/indianapolis-in"
+    ],
+    [
+      2,
+      8,
+      "Tucson",
+      "/city/tucson-az"
+    ],
+    [
+      2,
+      9,
+      "Louisville",
+      "/city/louisville-ky"
+    ],
+    [
+      2,
+      10,
+      "Fort Lauderdale",
+      "/city/fort-lauderdale-fl"
+    ],
+    [
+      2,
+      11,
+      "Virginia Beach",
+      "/city/virginia-beach-va"
+    ],
+    [
+      2,
+      12,
+      "Los Angeles",
+      "/city/los-angeles-ca"
+    ],
+    [
+      2,
+      13,
+      "Philadelphia",
+      "/city/philadelphia-pa"
+    ],
+    [
+      2,
+      14,
+      "Austin",
+      "/city/austin-tx"
+    ],
+    [
+      2,
+      15,
+      "Atlanta",
+      "/city/atlanta-ga"
+    ],
+    [
+      2,
+      16,
+      "Tampa",
+      "/city/tampa-fl"
+    ],
+    [
+      2,
+      17,
+      "Portland",
+      "/city/portland-or"
+    ],
+    [
+      2,
+      18,
+      "Denver",
+      "/city/denver-co"
+    ],
+    [
+      2,
+      19,
+      "Saint Louis",
+      "/city/saint-louis-mo"
+    ],
+    [
+      2,
+      20,
+      "Memphis",
+      "/city/memphis-tn"
+    ],
+    [
+      2,
+      21,
+      "New Orleans",
+      "/city/new-orleans-la"
+    ],
+    [
+      2,
+      22,
+      "Raleigh",
+      "/city/raleigh-nc"
+    ],
+    [
+      2,
+      23,
+      "Colorado Springs",
+      "/city/colorado-springs-co"
+    ],
+    [
+      2,
+      24,
+      "Houston",
+      "/city/houston-tx"
+    ],
+    [
+      2,
+      25,
+      "Las Vegas",
+      "/city/las-vegas-nv"
+    ],
+    [
+      2,
+      26,
+      "San Francisco",
+      "/city/san-francisco-ca"
+    ],
+    [
+      2,
+      27,
+      "Orlando",
+      "/city/orlando-fl"
+    ],
+    [
+      2,
+      28,
+      "Washington",
+      "/city/washington-dc"
+    ],
+    [
+      2,
+      29,
+      "Columbus",
+      "/city/columbus-oh"
+    ],
+    [
+      2,
+      30,
+      "Jacksonville",
+      "/city/jacksonville-fl"
+    ],
+    [
+      2,
+      31,
+      "El Paso",
+      "/city/el-paso-tx"
+    ],
+    [
+      2,
+      32,
+      "Oklahoma City",
+      "/city/oklahoma-city-ok"
+    ],
+    [
+      2,
+      33,
+      "Long Beach",
+      "/city/long-beach-ca"
+    ],
+    [
+      2,
+      34,
+      "Plano",
+      "/city/plano-tx"
+    ],
+    [
+      2,
+      35,
+      "Oakland",
+      "/city/oakland-ca"
+    ],
+    [
+      2,
+      36,
+      "Chicago",
+      "/city/chicago-il"
+    ],
+    [
+      2,
+      37,
+      "San Diego",
+      "/city/san-diego-ca"
+    ],
+    [
+      2,
+      38,
+      "Dallas",
+      "/city/dallas-tx"
+    ],
+    [
+      2,
+      39,
+      "Nashville",
+      "/city/nashville-tn"
+    ],
+    [
+      2,
+      40,
+      "Seattle",
+      "/city/seattle-wa"
+    ],
+    [
+      2,
+      41,
+      "San Jose",
+      "/city/san-jose-ca"
+    ],
+    [
+      2,
+      42,
+      "Fort Worth",
+      "/city/fort-worth-tx"
+    ],
+    [
+      2,
+      43,
+      "Sacramento",
+      "/city/sacramento-ca"
+    ],
+    [
+      2,
+      44,
+      "Cincinnati",
+      "/city/cincinnati-oh"
+    ],
+    [
+      2,
+      45,
+      "Pittsburgh",
+      "/city/pittsburgh-pa"
+    ],
+    [
+      2,
+      46,
+      "Mesa",
+      "/city/mesa-az"
+    ],
+    [
+      2,
+      47,
+      "Fresno",
+      "/city/fresno-ca"
+    ],
+    [
+      3,
+      0,
+      "Cola",
+      "/shopping/beverage-non-alcoholic-578"
+    ],
+    [
+      3,
+      1,
+      "Tortilla Chips",
+      "/shopping/food-snacks-and-candy-6681"
+    ],
+    [
+      3,
+      2,
+      "Whole Eggs",
+      "/shopping/food-dairy-4984"
+    ],
+    [
+      3,
+      3,
+      "Chicken",
+      "/shopping/food-raw-meats-and-fish-72"
+    ],
+    [
+      3,
+      4,
+      "Standard Yellow Bananas",
+      "/shopping/food-produce-5133"
+    ],
+    [
+      3,
+      5,
+      "Corn Chips",
+      "/shopping/food-snacks-and-candy-6680"
+    ],
+    [
+      3,
+      6,
+      "Lemon-Lime Soda",
+      "/shopping/beverage-non-alcoholic-583"
+    ],
+    [
+      3,
+      7,
+      "Popcorn",
+      "/shopping/food-snacks-and-candy-124"
+    ],
+    [
+      3,
+      8,
+      "Donuts",
+      "/shopping/food-bakery-98"
+    ],
+    [
+      3,
+      9,
+      "Paper Towels",
+      "/shopping/household-paper-products-9905"
+    ],
+    [
+      3,
+      10,
+      "Prepared Pizzas",
+      "/shopping/food-prepared-food-6559"
+    ],
+    [
+      3,
+      11,
+      "Flavored Greek & Icelandic Yogurt",
+      "/shopping/food-dairy-4987"
+    ],
+    [
+      3,
+      12,
+      "Ice Cream",
+      "/shopping/food-frozen-foods-140"
+    ],
+    [
+      3,
+      13,
+      "Candy & Chocolate Bars",
+      "/shopping/candy-cookies-and-chocolate-4716"
+    ],
+    [
+      3,
+      14,
+      "Plain Whole Milk",
+      "/shopping/beverage-non-alcoholic-2959"
+    ],
+    [
+      3,
+      15,
+      "Prepared Sandwiches & Wraps",
+      "/shopping/food-prepared-food-6570"
+    ],
+    [
+      3,
+      16,
+      "Fruit Flavored Soda",
+      "/shopping/beverage-non-alcoholic-3015"
+    ],
+    [
+      3,
+      17,
+      "Cheese Puffs",
+      "/shopping/food-snacks-and-candy-113"
+    ],
+    [
+      3,
+      18,
+      "Crackers",
+      "/shopping/food-snacks-and-candy-115"
+    ],
+    [
+      3,
+      19,
+      "Sandwich Cookies",
+      "/shopping/food-bakery-4455"
+    ],
+    [
+      3,
+      20,
+      "White Wine",
+      "/shopping/beverage-alcoholic-447"
+    ],
+    [
+      3,
+      21,
+      "Flavored / Infused Sparkling Water & Seltzer",
+      "/shopping/beverage-non-alcoholic-3099"
+    ],
+    [
+      3,
+      22,
+      "Orange Juice",
+      "/shopping/beverage-non-alcoholic-595"
+    ],
+    [
+      3,
+      23,
+      "Frozen Pizza",
+      "/shopping/food-frozen-foods-145"
+    ],
+    [
+      3,
+      24,
+      "Energy Drinks",
+      "/shopping/beverage-non-alcoholic-604"
+    ],
+    [
+      3,
+      25,
+      "Sports & Electrolyte Drinks",
+      "/shopping/beverage-non-alcoholic-603"
+    ],
+    [
+      3,
+      26,
+      "Beef",
+      "/shopping/food-raw-meats-and-fish-71"
+    ],
+    [
+      3,
+      27,
+      "Fruit Juice Blends",
+      "/shopping/beverage-non-alcoholic-2936"
+    ],
+    [
+      3,
+      28,
+      "American-Style Lager",
+      "/shopping/beverage-alcoholic-373"
+    ],
+    [
+      3,
+      29,
+      "Prepared Food",
+      "/shopping/food-prepared-food-258"
+    ],
+    [
+      3,
+      30,
+      "Toilet Paper / Bath Tissues",
+      "/shopping/household-paper-products-9906"
+    ],
+    [
+      3,
+      31,
+      "Chocolate Chip Cookies",
+      "/shopping/food-bakery-4441"
+    ],
+    [
+      3,
+      32,
+      "Unflavored Vodka",
+      "/shopping/beverage-alcoholic-2920"
+    ],
+    [
+      3,
+      33,
+      "Cheddar Cheeses",
+      "/shopping/food-dairy-4845"
+    ],
+    [
+      3,
+      34,
+      "Ready-to-Drink Liquid Coffee",
+      "/shopping/beverage-non-alcoholic-2928"
+    ],
+    [
+      3,
+      35,
+      "Ice Cream Bars",
+      "/shopping/food-frozen-foods-5812"
+    ],
+    [
+      3,
+      36,
+      "Potato Chips",
+      "/shopping/food-snacks-and-candy-6689"
+    ],
+    [
+      3,
+      37,
+      "Purified / Distilled Water",
+      "/shopping/beverage-non-alcoholic-3103"
+    ],
+    [
+      3,
+      38,
+      "Soft & Chewy Candy",
+      "/shopping/candy-cookies-and-chocolate-4723"
+    ],
+    [
+      3,
+      39,
+      "Spring / Glacier Water",
+      "/shopping/beverage-non-alcoholic-3104"
+    ],
+    [
+      3,
+      40,
+      "Gummy Candy",
+      "/shopping/candy-cookies-and-chocolate-4718"
+    ],
+    [
+      3,
+      41,
+      "Cold Cereals",
+      "/shopping/cereal-oatmeal-and-granola-4620"
+    ],
+    [
+      3,
+      42,
+      "Plain 2% Reduced Fat / Semi-Skimmed Milk",
+      "/shopping/beverage-non-alcoholic-2953"
+    ],
+    [
+      3,
+      43,
+      "Lemonade & Limeades",
+      "/shopping/beverage-non-alcoholic-592"
+    ],
+    [
+      3,
+      44,
+      "White Breads",
+      "/shopping/food-bakery-4416"
+    ],
+    [
+      3,
+      45,
+      "Alcoholic Beverages",
+      "/shopping/beverage-alcoholic-28"
+    ],
+    [
+      3,
+      46,
+      "Fruit Snacks",
+      "/shopping/food-snacks-and-candy-119"
+    ],
+    [
+      3,
+      47,
+      "Red Wine",
+      "/shopping/beverage-alcoholic-446"
+    ]
+  ],
+  "brands": [
+    [
+      "arbys",
+      "/static/base/arbys0.png",
+      "/static/base/arbys1.jpg"
+    ],
+    [
+      "dunkin-donuts",
+      "/static/base/dunkin-donuts0.png",
+      "/static/base/dunkin-donuts1.jpg"
+    ],
+    [
+      "pizza-hut",
+      "/static/base/pizza-hut0.png",
+      "/static/base/pizza-hut1.jpg"
+    ],
+    [
+      "subway",
+      "/static/base/subway0.png",
+      "/static/base/subway1.jpg"
+    ]
+  ],
+  "services": [
+    [
+      "Restaurants",
+      "Find local restaurants and get your favorite meals delivered.",
+      "Find restaurants",
+      "/near-me",
+      "food"
+    ],
+    [
+      "Grocery stores",
+      "Get everything on your list, including fresh produce and pantry staples.",
+      "Shop groceries",
+      "/near-me/grocery",
+      "groceries"
+    ],
+    [
+      "Retail & convenience",
+      "Shop everyday essentials and last-minute needs, across beauty, electronics, and more.",
+      "Browse stores",
+      "/near-me/retail",
+      "retail"
+    ]
+  ]
+}

@@ -1,0 +1,87 @@
+{% extends 'code_base.html' %}
+{% block title %}{{ book.title }} | Kaggle{% endblock %}
+{% block content %}
+{% set version_query = '?version=' ~ book.version if request.args.get('version')|int(-1) == book.version else '' %}
+<div class="nb nb-detail" data-tab="{{ tab }}" data-guest="{{ 1 if notebook_guest else 0 }}" data-path="{{ book.path }}" data-more="{{ 1 if (book.more or book.path.startswith(('/code/bigbag1983/', '/code/benhamner/', '/code/alexisbcook/'))) and not book.path.startswith('/code/kishor1123/') and tab != 'comments' else 0 }}">
+  <div class="nb-byline">
+    {% set profile='/demo_kaggler' if own else '/katsudonchan' if book.path.startswith('/code/katsudonchan/') else '/code/authors/'+book.path.split('/')[2] %}
+    {% if book.avatar %}<a href="{{ profile }}" aria-label="{{ book.author }}"><img width="32" height="32" src="{{ book.avatar }}" alt=""></a>{% endif %}
+    <span><a href="{{ profile }}">{{ book.author }}</a>{% if book.github %} · Linked to GitHub{% endif %} · {{ book.age }}{% if book.views %} · {{ book.views }} views{% endif %}</span>
+    {{ vote(book) }}
+    <div class="nb-btn nb-black"><a href="{{ book.path }}/edit{{ version_query }}">{{ 'Edit' if own else 'Copy & Edit' }}</a>{% if book.copies %}<button class="nb-split" data-copies>{{ book.copies }}</button>{% endif %}</div>
+    <a class="nb-btn nb-black" href="{{ book.path }}/download{{ version_query }}">{{ sym('file_download',16) }}Download</a>{% if book.medal %}<img class="nb-medal" width="18" height="18" src="{{ book.medal }}" alt="">{% endif %}{{ options(book) }}
+  </div>
+  <h1>{{ book.title }}</h1>
+  {% set iris=book.path=='/code/benhamner/python-data-visualizations' %}
+  {% set titanic=book.path=='/code/alexisbcook/titanic-tutorial' %}
+  {% set paw=book.path=='/code/mpwolke/resistthispawpularity-could-you-lgbm' %}
+  {% if notebook_guest %}{% set comments=[] %}{% endif %}
+  {% if book.path.startswith('/code/kishor1123/') %}<p class="nb-origin">Copied from private notebook (<span style="color:#008b47">+85</span>, <span style="color:#c6382c">-17</span>)</p>{% endif %}
+  {% if book.copies %}<dialog id="nb-copies" class="nb-dialog"><form method="dialog"><button class="kg-round nb-end" aria-label="Close">{{ sym('close') }}</button></form><h2>{{ book.copies }} Copies</h2><p>{{ book.title }}</p><a class="nb-btn nb-black" href="{{ book.path }}/edit{{ version_query }}">Copy &amp; Edit</a></dialog>{% endif %}
+  {% if book.parent %}<p>Copied from <a class="nb-link" href="{{ book.parent }}">{{ book.parent.split('/')[-1] }}</a></p>{% endif %}
+  <nav class="nb-tabs">{% for key,label in [('notebook','Notebook'),('input','Input'),('output','Output'),('log','Logs'),('comments','Comments')] %}
+    <a href="{{ book.path }}/{{ key }}{{ version_query }}" {% if key==tab %}aria-current="page"{% endif %}>{{ label }}{% if key=='comments' %} ({{ (book.comments or 0)+comments|length }}){% endif %}</a>
+  {% endfor %}</nav>
+  <div class="nb-columns">
+    <section>
+      {% if tab=='notebook' %}
+        {% if book.competition %}<a class="nb-comp" href="{{ book.sources[0][1] }}">{% if book.logo %}<img width="48" height="48" src="{{ book.logo }}" alt="">{% endif %}<div><h3>Competition Notebook</h3><span class="nb-link">{{ book.competition }}</span></div>
+          {% for name,value in book.scores %}<div class="nb-score nb-end"><b>{{ name }}</b><p>{{ value }}</p></div>{% endfor %}</a>{% endif %}
+        {% if book.tutorial %}<a href="/learn/intro-to-programming" class="nb-comp nb-tutorial"><img src="{{ book.tutorial }}" alt="" width="48" height="48"><div><b>Learn Tutorial</b><p class="nb-link">Intro to Programming</p></div><div class="nb-end"><b>Course step</b><p>Bonus Lesson {{ sym('arrow_drop_down',16) }}</p></div></a>{% endif %}
+        <div class="nb-viewer" role="region" aria-label="Notebook cells" data-study="{{ 'iris' if iris else 'titanic' if titanic else 'fork' if book.path=='/code/bigbag1983/ntl-0743-fork' else 'pawpledge' if book.path=='/code/pablodiegoo/petfinder-ai-fur-good-pawpledge' else '' }}">{% for item in book.cells %}{{ cell(item) }}{% endfor %}</div>
+        <h3>License</h3><p>This Notebook has been released under the Apache 2.0 open source license.</p>
+        <h2>Continue exploring</h2><div class="nb-row">{% for route,title in [('input','Input'),('output','Output'),('log','Logs'),('comments','Comments')] %}<a class="nb-btn" href="{{ book.path }}/{{ route }}{{ version_query }}">{{ title }}</a>{% endfor %}</div>
+      {% elif tab=='comments' %}
+        <div class="nb-row thread-heading">{{ sym('comment',24) }}<h2>{{ (book.comments or 0)+comments|length+thread_messages|length }} Comments</h2>{% if iris %}<a href="#read-thread" id="appreciation" class="nb-link" aria-label="Go To Appreciation Comments (44 total)">44 appreciation comments</a>{% endif %}<button class="nb-btn nb-end" data-read="follow">{{ 'Following Comments' if ('follow',0) in read_actions else 'Follow Comments' }}</button><select id="thread-order" aria-label="Sort comments"><option>Hotness</option><option>Newest</option><option>Oldest</option><option>Most Votes</option></select></div>
+        <form class="nb-comment">
+          <div class="compose-tools">{% for icon,label in [('undo','Undo'),('redo','Redo'),('format_size','Heading'),('format_bold','Bold'),('format_italic','Italic'),('strikethrough_s','Strikethrough'),('link','Link'),('format_quote','Quote'),('code','Code'),('format_list_numbered','Numbered list'),('format_list_bulleted','Bulleted list'),('table_chart','Table'),('image','Insert Image'),('smart_display','Embed YouTube Video'),('mood','Insert Emoticon')] %}{% if loop.index in [3,7,10,12] %}<i></i>{% endif %}<button type="button" data-format="{{ label }}" aria-label="{{ label }}" title="{{ label }}">{{ sym(icon,22) }}</button>{% endfor %}<i></i><button type="button" popovertarget="markdown-help" aria-label="Go to Markdown documentation">{{ sym('help',22) }}</button></div>
+          <aside popover id="markdown-help"><h3>Markdown</h3><p>## Heading</p><p>**Bold** · _Italic_ · `Code`</p><p>[Link text](url) · ![Image description](url)</p><button type="button" data-format="Preview" class="nb-link">Preview</button></aside>
+          <textarea aria-label="Add a comment" placeholder="Comment here. Be patient, be friendly, and focus on ideas. We're all here to learn and improve!" required maxlength="10000" rows="2"></textarea><pre hidden class="compose-preview"></pre>
+          <small>This comment will be made public once posted.</small><button type="submit" class="nb-btn nb-black">Post Comment</button>
+        </form>
+        {% for comment in comments if not notebook_guest %}<article class="nb-post"><div class="nb-row"><h3>Jordan Chen</h3><button class="kg-round nb-end" data-delete="{{ comment.id }}" aria-label="Delete comment">{{ sym('delete',20) }}</button></div><p>{{ comment.body }}</p></article>{% endfor %}
+        {% set posts=public_data('paw_comments') if paw else public_data('comments').get(book.path,[]) %}
+        {% set thread=public_data('thread') if iris else [] %}
+        <section id="read-thread">{% for author,age,version,votes,body in posts %}
+          {% set index=loop.index %}{% set record=thread[loop.index0] if loop.index0<thread|length else {} %}{% set voted=('vote',index) in read_actions %}
+          <article class="nb-post read-post" data-depth="{{ record.depth or 11 }}" data-age="{{ age }}" data-votes="{{ votes|int+voted }}" id="comment-{{ index }}"><div class="nb-row">{% if record.photo %}<img width="36" height="36" src="{{ record.photo }}" alt="">{% endif %}<div><b>{{ author }}</b><br><small>Posted {{ age }} · Posted on Version {{ version }}</small></div><div class="read-votes nb-end"><button aria-label="Upvote comment" data-read="vote" data-target="{{ index }}" aria-pressed="{{ 'true' if voted else 'false' }}">{{ sym('arrow_drop_up',20) }}</button><button data-total>{{ votes|int+voted }}</button></div></div><p>{{ body }}</p>
+          <details class="thread-options"><summary aria-label="More options">{{ sym('more_horiz',20) }}</summary><button type="button" data-comment-link="comment-{{ index }}">Copy link</button></details><button data-respond>{{ sym('reply',18) }} Reply</button> <button data-read="react" data-target="{{ index }}">{{ sym('add_reaction',18) }} {{ 'Reacted' if ('react',index) in read_actions else 'React' }}</button>
+          <form hidden method="post" action="/api/wave2-b/reading"><input type="hidden" name="scope" value="{{ request.path }}"><input type="hidden" name="action" value="reply"><input type="hidden" name="target" value="{{ index }}"><textarea required name="body" placeholder="Add a reply" maxlength="10000"></textarea><button class="nb-btn nb-black">Post Reply</button></form>
+          {% for message in thread_messages if message.parent==index %}<blockquote><b>Jordan Chen</b><p>{{ message.body }}</p></blockquote>{% endfor %}</article>
+        {% endfor %}</section>
+      {% elif tab=='input' and iris %}<h2>Input Data</h2><div class="nb-heading"><h3 id="input-name">Iris.csv</h3><a id="input-download" class="nb-end" href="{{ book.path }}/files/Iris.csv">{{ sym('download') }}Download</a></div><div class="iris-table"><table><thead><tr>{% for name in ['Id','SepalLengthCm','SepalWidthCm','PetalLengthCm','PetalWidthCm','Species'] %}<th>{{ name }}</th>{% endfor %}</tr></thead><tbody>{% for row in public_data('iris') %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+      {% elif tab=='input' %}<h2>Input Data</h2>{% if not book.sources %}<p>{{ book.subtitle or 'No input files' }}</p>{% endif %}
+        {% for name,path in book.sources %}<a class="nb-comp" href="{{ path }}">{{ sym('open_in_new') }}{{ name }}</a>{% endfor %}
+        {% if book.related %}{% for group,rows in book.related.items() %}<h2>{{ group }}</h2>{% for title,image in rows %}<article class="nb-comp" id="{{ group }}-{{ loop.index }}">{% if image %}<img width="40" height="40" alt="" src="{{ image }}">{% endif %}<h3>{{ title }}</h3></article>{% endfor %}{% endfor %}{% endif %}
+      {% elif tab=='output' and iris %}<h2>Output Data</h2><a class="nb-comp" href="{{ book.path }}/files/output.zip">{{ sym('download') }}Download notebook output</a>
+      {% elif tab=='log' and iris %}<h2>Logs</h2><h3>{{ sym('check_circle') }} Successfully ran in 127.1s</h3><p>Accelerator · None</p><p>Environment · Latest Container Image</p><p>Output · 0 B</p>
+      {% elif tab=='output' and book.run_record and book.run_record.files %}<h2>Output</h2>
+        {% for filename,size in book.run_record.files.items() %}<div class="nb-row nb-file">{{ sym('description',20) }}{{ filename }}<span class="nb-end">{{ '{:,}'.format(size) }} B</span></div>{% endfor %}
+      {% elif tab=='output' %}<h2>Output</h2>{% for item in book.cells if item.output %}<pre class="nb-result">{{ item.output }}</pre>{% else %}<a class="nb-comp" href="{{ book.path }}/download{{ version_query }}">{{ sym('download') }}{{ book.title }}.ipynb</a>{% endfor %}
+      {% else %}<h2>Logs</h2><pre class="nb-result">Version {{ book.version }} · {{ book.runtime or 'Python' }}
+{% for item in book.cells if item.output %}{{ item.output }}
+{% endfor %}Execution completed</pre>{% endif %}
+    </section>
+    {% if tab=='comments' %}
+    {% elif tab=='input' and iris %}<aside class="nb-info"><h3>Input (15.35 kB)</h3><details open><summary>Data Sources</summary><details open><summary>Iris Species</summary>{% for filename in ['Iris.csv','database.sqlite'] %}<button class="nb-source" data-filename="{{ filename }}">{{ sym('table_chart' if loop.first else 'database',18) }}{{ filename }}</button>{% endfor %}</details></details></aside>{% else %}
+    <aside class="nb-info"><div class="nb-row"><div class="nb-options"><button class="nb-btn" data-history>{{ sym('history',16) }}Version {{ book.version }} of {{ versions[0].version }}</button>
+      <div class="nb-pop" hidden>{% for version in versions %}<a href="{{ book.path }}?version={{ version.version }}">Version {{ version.version }} {{ version.note }}</a>{% endfor %}</div></div><button class="kg-round" aria-label="Collapse sidebar" data-collapse>{{ sym('chevron_right') }}</button></div>
+      <div class="nb-info-body">
+        {% if book.github %}<h3>Source</h3><p>Linked From GitHub</p>{% endif %}
+        <h3>Runtime</h3><p>{{ sym('play_arrow',18) }} {{ book.runtime or '0s' }}</p>
+        <h3><a href="{{ book.path }}/input{{ version_query }}" aria-label="Go to input tab">Input</a></h3>
+        {% if book.sources %}{% for name,path in book.sources %}<b>{{ 'Datasets' if path.startswith('/datasets') else 'Competitions' }}</b><a class="nb-source" href="{{ path }}">{% if book.logo %}<img width="16" height="16" src="{{ book.logo }}" alt="">{% endif %}{{ name }}</a>{% endfor %}{% else %}<p>{{ book.subtitle or 'No input files' }}</p>{% endif %}
+        {% if book.related %}{% for name,rows in book.related.items() %}<b>{{ name }}</b>{% for title,image in rows %}<a class="nb-source" href="{{ book.path }}/input{{ version_query }}#{{ name }}-{{ loop.index }}">{% if image %}<img width="16" height="16" src="{{ image }}" alt="">{% endif %}<span>{{ title }}</span></a>{% endfor %}{% if rows|length>=4 %}<a class="nb-source" href="{{ book.path }}/input{{ version_query }}#{{ name }}-1">{{ sym('trending_flat',20) }}See All</a>{% endif %}{% endfor %}{% endif %}
+        {% if book.tags %}<h3>Tags</h3><div class="nb-row nb-chips">{% for tag in book.tags %}<a class="nb-chip" href="/code?filter={{ tag|urlencode }}">{{ tag }}</a>{% endfor %}</div>{% endif %}
+        <h3>Language</h3><p>{{ book.language }}</p>
+        {% if tab=='notebook' and (iris or titanic) %}<div class="book-outline" hidden><h3>Table of Contents</h3><nav aria-label="Table of Contents"></nav></div>{% endif %}
+      </div>
+    </aside>
+    {% endif %}
+  </div>
+  <dialog class="history-panel"><form method="dialog" class="nb-row"><h2>Version History</h2><button aria-label="Close" class="kg-round nb-end">{{ sym('close') }}</button></form>
+    {% if iris or titanic %}{% for number,diff,runtime,age in public_data('titanic_history' if titanic else 'history') %}<details><summary>Version {{ number }} {{ sym('more_horiz',20) }}<small>{{ diff }}<br>{{ runtime }} · {{ age }}</small></summary>{% if number|int in versions|map(attribute='version')|list %}<a class="nb-link" href="{{ book.path }}?version={{ number }}">View Version</a> · <a class="nb-link" href="{{ book.path }}/edit?version={{ number }}">Copy &amp; Edit This Version</a> · <a class="nb-link" href="{{ book.path }}/download?version={{ number }}">Download</a>{% else %}<small>Version unavailable</small>{% endif %}</details>{% endfor %}
+    {% else %}{% for version in versions %}<details><summary>Version {{ version.version }}<small>{{ version.note or book.runtime }}</small></summary><a class="nb-link" href="{{ book.path }}?version={{ version.version }}">View Version</a> · <a class="nb-link" href="{{ book.path }}/edit?version={{ version.version }}">{{ 'Edit' if own else 'Copy & Edit This Version' }}</a></details>{% endfor %}{% endif %}
+  </dialog>
+</div>
+{% endblock %}

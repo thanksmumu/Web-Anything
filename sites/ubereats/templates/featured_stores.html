@@ -1,0 +1,13 @@
+{% extends 'near_me_layout.html' %}
+{% from '_pickup_icons.html' import pickup_icon %}
+{% block title %}Stores near you | Uber Eats{% endblock %}
+{% block content %}
+<section class="local-stores" id="stores" aria-label="Stores near you"{% if not current_user or not current_user.signed_in %} data-signin="/signin?next=%2Ffeeds%2FFeaturedStoresSeeAllPlugin"{% endif %}>
+{% for store in stores %}
+  <article><a data-testid="store-card" href="{{store.href}}">
+    {% if store.image %}<img src="/static/wave2_c/{{store.image}}" width="64" height="64" alt="" loading="lazy">{% endif %}
+    <div><h3>{{store.title}}</h3><p>{{store.eta}}</p>{% if store.deal %}<span>{{store.deal}}</span>{% endif %}</div>
+  </a><button aria-label="Save {{store.title}}" aria-pressed="{{'true' if store.saved else 'false'}}">{{pickup_icon('heart')}}</button></article>
+{% endfor %}
+</section>
+{% endblock %}

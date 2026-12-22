@@ -1,0 +1,19 @@
+{% extends 'u_layout.html' %}
+{% from 'u_art.html' import art %}
+{% set heading='ETF Screener' if etf else 'CEX Screener' %}
+{% set presets=product.presets[1:] %}
+{% block title %}{{ heading }} — TradingView{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_c/art.css"><link rel="stylesheet" href="/static/wave2_c/products.css"><link rel="stylesheet" href="/static/wave2_c/controls.css">{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_c/screener.js"></script><script defer src="/static/wave2_c/controls.js"></script>{% endblock %}
+{% block footer %}{% endblock %}
+{% block surface %}
+<section class="ax-workspace ax-dex wc-scan" data-product='{{ product|tojson }}'>
+<details><summary>{{ heading }} {{ art('dex_screener16') }}</summary><div class="ax-menu">{% for route,name in [('screener','Stock'),('etf-screener','ETF'),('cex-screener','CEX'),('dex-screener','DEX'),('bond-screener','Bond')] %}<a href="/{{ route }}/">{{ name }} Screener</a>{% endfor %}</div></details>
+<div class="ax-line"><details><summary><h1>{{ presets[0] }}</h1>{{ art('dex_screener11') }}</summary><div class="ax-menu">{% for preset in presets %}<button data-preset="{{ loop.index0 }}">{{ preset }}</button>{% endfor %}</div></details><span class="ax-space"></span><button title="Undo last action" data-undo disabled>{{ art('dex_screener12') }}</button><button title="Redo last action" data-redo disabled>{{ art('dex_screener13') }}</button><details><summary class="ax-border" title="Screener settings">{{ art('dex_screener7') }}</summary><div class="ax-menu ax-right"><button data-reset>Reset options</button><button data-login>Save screen as…</button></div></details></div>
+<div class="ax-line ax-presets">{% for preset in presets[:6] %}<button data-preset="{{ loop.index0 }}" title="{{ product.descriptions[loop.index0] or preset }}" class="{{ 'ax-current' if loop.first }}">{{ preset }}</button>{% endfor %}{% if etf %}<button data-more>More {{ art('dex_screener16') }}</button>{% endif %}</div>
+<div class="ax-line ax-filters">{% if etf %}<details><summary class="ax-border"><span>US</span>{{ art('dex_screener16') }}</summary><div class="ax-menu">{% for name in ['US','Canada','United Kingdom','Germany','Japan'] %}<button data-choose>{{ name }}</button>{% endfor %}</div></details>{% endif %}<button data-login class="ax-border">Watchlist {{ art('heatmap_crypto6') }}</button><span data-applied></span><details><summary class="ax-border">{{ art('dex_screener1') }} Add filter</summary><div class="ax-menu">{% for name in product.filters[0] %}<button data-filter>{{ name }}</button>{% endfor %}</div></details></div>
+<div class="ax-line ax-dex-tabs"><details><summary title="View type">{{ art('dex_screener8') }}<span>Table</span>{{ art('heatmap_crypto6') }}</summary><div class="ax-menu"><button data-choose>Table</button><button data-choose>Chart</button></div></details>
+{% for name in product.tabs %}<button data-tab class="{{ 'ax-current' if loop.first }}">{{ name }}</button>{% endfor %}<span class="ax-space"></span><button class="ax-border" title="Refresh" data-refresh>{{ art('dex_screener9') }}</button><button class="ax-border" title="Maximize" data-full>{{ art('dex_screener10') }}</button></div>
+<div class="ax-line ax-columns"><button aria-label="Search symbols" data-find>{{ art('dex_screener17') }}</button><input type="search" placeholder="Search symbol" hidden><div data-columns></div><details><summary title="Add column">{{ art('dex_screener1') }}</summary><div class="ax-menu ax-right">{% for name in product.filters[0] %}<button data-column>{{ name }}</button>{% endfor %}</div></details></div>
+<div class="ax-zero"><div class="illustration-Y4e0XrWD"></div><strong>No symbols match your filters</strong><span>Adjust the filters or <button data-reset>reset</button> them to see results.</span></div></section>
+{% endblock %}

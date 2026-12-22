@@ -1,0 +1,4884 @@
+{
+ "blueprints": {
+  "title": "Blueprints",
+  "intro": "Curated collections around common use cases and industries.",
+  "cards": [
+   {
+    "title": "Analyze meeting sentiment in real time",
+    "body": [],
+    "label": "Enterprise",
+    "image": "catalog-1d6789a832704f9a.webp",
+    "href": "/blueprints/transcript-sentiment-analysis"
+   },
+   {
+    "title": "Monitor contact center calls in real time",
+    "body": [],
+    "label": "Enterprise",
+    "image": "catalog-ef3fdcfc6b4451c3.webp",
+    "href": "/blueprints/engagement-remote-access"
+   },
+   {
+    "title": "Capture live meeting transcripts for search and storage",
+    "body": [],
+    "label": "Enterprise",
+    "image": "catalog-c369aea49cb26172.webp",
+    "href": "/blueprints/meeting-transcript-quickstart"
+   },
+   {
+    "title": "Detect deepfakes in live Zoom calls",
+    "body": [],
+    "label": "Enterprise",
+    "image": "catalog-1af04236ae16d1fe.webp",
+    "href": "/blueprints/detect-deepfakes-in-meetings"
+   },
+   {
+    "title": "Real-time compliance monitoring for Zoom meetings",
+    "body": [],
+    "label": "Enterprise",
+    "image": "catalog-4243c9813dec0fbf.webp",
+    "href": "/blueprints/realtime-compliance-advisor"
+   },
+   {
+    "title": "Send meeting media to Amazon S3",
+    "body": [],
+    "label": "Enterprise",
+    "image": "catalog-d45efce79a7cd863.webp",
+    "href": "/blueprints/archive-meeting-media-to-s3"
+   },
+   {
+    "title": "How to migrate a Zoom meeting bot to RTMS",
+    "body": [],
+    "label": "Apps",
+    "image": "catalog-5045665b92104c22.webp",
+    "href": "/blueprints/migrate-bot-to-rtms"
+   },
+   {
+    "title": "Analyze meeting sentiment in real time",
+    "body": [],
+    "label": "Apps",
+    "image": "catalog-1d6789a832704f9a.webp",
+    "href": "/blueprints/transcript-sentiment-analysis"
+   },
+   {
+    "title": "Build a secure scheduling and invite system",
+    "body": [],
+    "label": "Apps",
+    "image": "catalog-f631bb0eabdca2ea.webp",
+    "href": "/blueprints/videosdk-scheduling-and-invite"
+   },
+   {
+    "title": "Build a virtual classroom with screen sharing on iOS",
+    "body": [],
+    "label": "Apps",
+    "image": "catalog-58da8fdb7add98cb.webp",
+    "href": "/blueprints/interactive-virtual-classroom"
+   },
+   {
+    "title": "Moderate content in real-time video sessions",
+    "body": [],
+    "label": "Apps",
+    "image": "catalog-8b63e266b73c085b.webp",
+    "href": "/blueprints/content-moderation-and-detection"
+   },
+   {
+    "title": "Embed a Zoom meeting in your website",
+    "body": [],
+    "label": "Apps",
+    "image": "catalog-a43fa3eaf488089e.webp",
+    "href": "/blueprints/embed-meetings-website"
+   },
+   {
+    "title": "Real-time call assistant for Zoom Phone agents",
+    "body": [],
+    "label": "Agents",
+    "image": "catalog-614ca620f73abe9b.webp",
+    "href": "/blueprints/real-time-call-assistant"
+   },
+   {
+    "title": "Real-time sales coaching inside Zoom calls",
+    "body": [],
+    "label": "Agents",
+    "image": "catalog-7147e9532c148cf4.webp",
+    "href": "/blueprints/realtime-sales-coach"
+   },
+   {
+    "title": "How to migrate a Zoom meeting bot to RTMS",
+    "body": [],
+    "label": "Agents",
+    "image": "catalog-5045665b92104c22.webp",
+    "href": "/blueprints/migrate-bot-to-rtms"
+   },
+   {
+    "title": "Add human approval to an AI workplace agent",
+    "body": [],
+    "label": "Agents",
+    "image": "catalog-23ee3282249daf1c.webp",
+    "href": "/blueprints/human-in-the-loop"
+   },
+   {
+    "title": "Add an OpenAI voice assistant to Zoom meetings",
+    "body": [],
+    "label": "Agents",
+    "image": "catalog-abf9111dd707dd4f.webp",
+    "href": "/blueprints/openai-meeting-voice-agent"
+   },
+   {
+    "title": "Connect Zoom transcripts to AI tools via MCP",
+    "body": [],
+    "label": "Agents",
+    "image": "catalog-84ccb30d5cd032c6.webp",
+    "href": "/blueprints/transcripts-to-mcp"
+   }
+  ]
+ },
+ "changelog": {
+  "title": "Developer Changelog",
+  "intro": "Keep track of changes and upgrades to the Zoom Developer platform. You can also subscribe to our Changelog RSS feed below.",
+  "cards": [
+   {
+    "title": "Higher daily rate limit for the Create a meeting and Update a meeting APIs for paid accounts",
+    "body": [
+     [
+      "p",
+      "Dec 16, 2026 API releaseStarting December 21, 2026, paid accounts can make up to 300 Create a meeting and Update a meeting API requests per user per day.View more"
+     ]
+    ],
+    "label": "Meetings",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "New request field for Decisions API",
+    "body": [
+     [
+      "p",
+      "Dec 10, 2026 API releaseThe Decisions API now accepts an x-api-key request field on the POST /v2/aiservices/decisions/decide endpoint.View more"
+     ]
+    ],
+    "label": "AI Services",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "New emails and phones request fields for Contacts APIs",
+    "body": [
+     [
+      "p",
+      "Dec 7, 2026 API releaseThe Contacts API endpoints for creating and updating personal contacts now accept email addresses and phone numbers in the request, so you can set these details when adding a new contact or editing an existing one.View more"
+     ]
+    ],
+    "label": "Chat",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "New response field for Billing API",
+    "body": [
+     [
+      "p",
+      "Dec 7, 2026 API releaseAdded endpoint for invoices in Billing API.View more"
+     ]
+    ],
+    "label": "Commerce",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "December 07, 2026 release",
+    "body": [
+     [
+      "p",
+      "Dec 7, 2026 MCP releaseZoom Room MCP Server - Deprecated tools and their replacments.View more"
+     ]
+    ],
+    "label": "MCP",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "New request and response fields in Surveys and Webinars API endpoints.",
+    "body": [
+     [
+      "p",
+      "Dec 7, 2026 API releaseNew request and response fields in Surveys and Webinars API endpoints.View more"
+     ]
+    ],
+    "label": "Meetings",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "New webhook event",
+    "body": [
+     [
+      "p",
+      "Dec 7, 2026 API releaseAdded Workspaces webhook event.View more"
+     ]
+    ],
+    "label": "Rooms",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Increase API rate limits and daily quotas",
+    "body": [
+     [
+      "p",
+      "Dec 3, 2026 API releaseIncreased the rate limits and daily quotas for Zoom Contact Center APIs.View more"
+     ]
+    ],
+    "label": "Contact Center",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "December 03, 2026 release",
+    "body": [
+     [
+      "p",
+      "Dec 3, 2026 MCP releaseNew tool and references for Zoom Workflows MCP server in Zoom MCP server.View more"
+     ]
+    ],
+    "label": "MCP",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.5",
+    "body": [
+     [
+      "p",
+      "•React NativeDec 3, 2026 Bug fixSDK versionAdded support for meeting information notification before the meeting starts; added new events in src/events.ts; upgrade sample app React Native version to 0.86.3; fixed an issue where an empty meeting status was accidentally provided. `onMeetingStateChange`.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "New question and answer fields added to the scheduled events attendee API",
+    "body": [
+     [
+      "p",
+      "Dec 3, 2026 API releaseThe scheduled events attendee API now supports submitting responses to scheduling questions, making it easier to capture attendee answers when adding them to an event.View more"
+     ]
+    ],
+    "label": "Scheduler",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 2.6.11",
+    "body": [
+     [
+      "p",
+      "•FlutterDec 3, 2026 Breaking changeBug fixSDK versionRemove several items including ZoomVideoSdkUser.getShareStatus, ZoomVideoSdkUser.canSetUserVolume, and ZoomVideoSdkAnnotationHelper.isSenderDisableAnnotation; deprecate EventType.onUserVideoNetworkStatusChanged; remove several error codes; add on-hold support; fixed three issues, including an issue where changing ZoomView.cameraDeviceId during preview applied the latest camera.View more"
+     ]
+    ],
+    "label": "Video SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•AndroidDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•ElectronDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•iOSDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•LinuxDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•macOSDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•WindowsDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "December 1, 2026 release",
+    "body": [
+     [
+      "p",
+      "Dec 1, 2026 API releaseNew response fields.View more"
+     ]
+    ],
+    "label": "App Marketplace",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•macOSNov 30, 2026 SDK versionAdded FIPS mode support,View more"
+     ]
+    ],
+    "label": "Zoom Rooms Controller",
+    "image": "",
+    "href": ""
+   }
+  ]
+ },
+ "changelog?product=Meeting+SDK": {
+  "title": "Developer Changelog",
+  "intro": "Keep track of changes and upgrades to the Zoom Developer platform. You can also subscribe to our Changelog RSS feed below.",
+  "cards": [
+   {
+    "title": "Version 7.2.5",
+    "body": [
+     [
+      "p",
+      "•React NativeDec 3, 2026 Bug fixSDK versionAdded support for meeting information notification before the meeting starts; added new events in src/events.ts; upgrade sample app React Native version to 0.86.3; fixed an issue where an empty meeting status was accidentally provided. `onMeetingStateChange`.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•AndroidDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•ElectronDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•iOSDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•LinuxDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•macOSDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.6",
+    "body": [
+     [
+      "p",
+      "•WindowsDec 2, 2026 Breaking changeSDK versionEnabling FIPS mode on government domains; added enableFips parameter; added three MobileRTCSDKError values.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 6.10.5",
+    "body": [
+     [
+      "p",
+      "•WebNov 23, 2026 Bug fixSDK versionIncludes general improvements such as error info display when ZAK is disabled on bot apps, along with several bug fixes in Client view (QoS monitoring, Virtual Backgrounds, passcode in invite links, and Webinar attendee visibility). Component view adds RTMS control support in AAN and host tools, and fixes issues with the Webinar Q&A button and the getCurrentUser().bRaiseHand method.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.5",
+    "body": [
+     [
+      "p",
+      "•AndroidNov 6, 2026 Bug fixSDK versionMinor bug fixes.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.5",
+    "body": [
+     [
+      "p",
+      "•iOSNov 6, 2026 Bug fixSDK versionMinor bug fixes.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.5",
+    "body": [
+     [
+      "p",
+      "•LinuxNov 6, 2026 Bug fixSDK versionIntroduces support for 1080P and 60fps video, display of an archival disclaimer when archiving transcripts, an endpoint update for starting or stopping AI Companion phase 1, and talkback support in breakout rooms. All changes involve internal logic adjustments with no impact on external interfaces. Also includes minor bug fixes.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.5",
+    "body": [
+     [
+      "p",
+      "•macOSNov 6, 2026 Bug fixSDK versionUpdated the SDK sample app-exit flow to prevent a deadlock caused by CFMessagePortSendRequest by ensuring the app leaves the meeting and waits for the leave callback before uninitializing the SDK. Added talk-back support for Breakout Rooms. Also includes minor bug fixes.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.5",
+    "body": [
+     [
+      "p",
+      "•WindowsNov 6, 2026 Bug fixSDK versionMinor bug fixes.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.2",
+    "body": [
+     [
+      "p",
+      "•LinuxOct 26, 2026 Bug fixSDK versionMinor bug fix when joining using ARM64 Linux (Ubuntu 24.04).View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 6.10.0",
+    "body": [
+     [
+      "p",
+      "•WebOct 22, 2026 Breaking changeBug fixSDK versionAdded ESM support. Added ESM support. Enhanced WebRTC reliability (connection recovery, video scope, and WebCodecs fallback), improved mobile audio device selection, and added audio denoising support across more devices and browsers. Breaking change includes a migration from webpack to Vite 8 with UMD support via ESM wrapping. Client view enhancements include improved PEPC usermedia handling for browser compatibility, optimized Zoom AI workflow, footer layout updates, a repositioned mobile \"Leave\" button, a draggable annotation button, webinar API support for onUserAdd, onUserJoin, and onUserLeft, Host Tools UI changes, dark theme support across all dialogs, reaction permission settings, and mixed native client message support. Bug fixes address duplicate meeting.participant_jbh_waiting_left events and incorrect passcode inclusion in copied URLs. Component view fixes restore the default Gallery view in non-SAB environments, correct resize handle behavior during screen sharing, prevent popups from rendering off-screen, update the share view DOM structure from canvas to video-player-container, and resolve a hidden Webinar Q&A button issue.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.1",
+    "body": [
+     [
+      "p",
+      "•AndroidSep 21, 2026 Breaking changeDeprecationSDK versionBreaking changes include the removal of numerous interfaces, methods, and enum values across classes such as AccountService, InMeetingUserList, InMeetingSmartSummaryController, and others, most with designated replacements, and raw audio sending now enforces a 100 ms per-call limit with a new error code SDKRawDataError_SEND_TOO_MUCH_DATA_IN_SINGLE_TIME. Additions include APIs for retrieving logged-in user account information via ZoomSDKAccountInfo, audio source management methods in InMeetingAudioController with a new AudioSourceType enum, full backstage support for Android webinars through the new InMeetingBackstageController interface along with related status and reason enums, single-app screen share support for annotation, and a new Video_NotReceiving status for poor network conditions in video callbacks. Several older audio-related methods in InMeetingAudioController and whiteboard methods in InMeetingWhiteboardController have been deprecated in favor of the newly introduced APIs.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.1",
+    "body": [
+     [
+      "p",
+      "•ElectronSep 21, 2026 Breaking changeDeprecationSDK versionUpgrades to Electron 43.3.0. Breaking changes include removing deprecated MeetingReminderType enum values, multiple interfaces across UI control, webinar, statistics, settings, virtual background, and configuration modules. Adds new enums (PinResult, SpotlightResult, VideoSharingQuality, ActionType), expands cloud whiteboard configuration interfaces, introduces reminder and disclaimer management APIs, and extends video control capabilities with new pin, spotlight, and video ordering interfaces in zoom_meeting_video.js. Notable changes include renaming FeatureEnableOption enum prefixes and simplifying the MeetingVideo_PinVideoToFirstView parameter signature, and deprecation of two whiteboard interfaces (EnableParticipantsCreateWithoutHost and IsParticipantsCreateWithoutHostEnabled).View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.1",
+    "body": [
+     [
+      "p",
+      "•iOSSep 21, 2026 Breaking changeDeprecationSDK versionBreaking changes include how the SDK reduces raw audio send delay after screen share starts by enforcing a smaller send buffer, individual calls must not exceed 100 ms of audio, with a new error code MobileRTCRawData_Send_Too_Much_Data_In_Single_Time returned if violated. And all deprecated APIs introduced before version 7.0.0 removed. Additions include a getDisplayName method on MobileRTCAccountInfo for retrieving the logged-in user's screen name, full support for the webinar backstage feature (with new enums, callbacks, and interfaces across MobileRTCMeetingService+Backstage.h, MobileRTCMeetingService+Webinar.h, MobileRTCAudioRawDataHelper.h, and MobileRTCConstants.h), and a new Video_NotReceiving enum value in VideoStatus to distinguish poor network conditions from a video-off state. Deprecated numerous methods in MobileRTCAccountInfo marked as no longer used, Smart Summary APIs superseded by MobileRTCAICompanionSmartSummaryHelper, and several whiteboard and meeting state methods replaced by updated alternatives.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.1",
+    "body": [
+     [
+      "p",
+      "•LinuxSep 21, 2026 Breaking changeBug fixSDK versionBreaking changes include SDK enforcement of a 100 ms maximum per raw audio send call, with a new error code SDKERR_SEND_TOO_MUCH_DATA_IN_SINGLE_TIME, and removal of a large set of deprecated Smart Summary, sharing, audio, breakout room, chat, webinar, and settings APIs that were introduced before version 7.0.0. New additions include an onShareCursorDataReceived callback with the ZoomSDKShareCursorData struct for share raw data receivers, and full webinar backstage support with a new IMeetingBackstageController interface, backstage-related meeting statuses and types, a ZoomSDKSessionSource enumeration, updated subscribe/unSubscribe signatures, and new webinar and participant list builder APIs. Notable changes include support for 1080p & 60fps video, archival disclaimer display during transcript archiving, AI Companion phase 1 endpoint updates, and talkback support in breakout rooms. The release also fixes five bugs, including an ARM64 Linux hang during joinSession with GLib, virtual microphone audio failures with ZAK, and multiple local recording capture issues.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   },
+   {
+    "title": "Version 7.2.1",
+    "body": [
+     [
+      "p",
+      "•macOSSep 21, 2026 Breaking changeDeprecationSDK versionBreaking changes include two new required libraries (cmmbase.framework and zServiceHubCore.framework) that must be added, an updated SDK code-signing certificate, OpenGL no longer supported for Zoom rendering on macOS (since 7.2.0), raw audio sending after screen share now enforces a smaller send buffer where individual calls must not exceed 100 ms of audio (with a new error code ZoomSDKError_SendTooMuchDataInSingleTime returned if violated), the EndMeetingReason_Undefined enum value changed from 7 to 100, and all deprecated APIs introduced before version 7.0.0 were removed. Additions include a dedicated ZoomSDKVideoStatus_NotReceiving enum value to distinguish poor network conditions from a video-off state, an onShareCursorDataReceived callback in ZoomSDKRendererDelegate for share raw data receivers, full support for the webinar backstage feature with new enums, interfaces, and callbacks across ZoomSDKBackstageController, ZoomSDKWebinarController, ZoomSDKAudioRawDataHelper, ZoomSDKRawDataController.h, and ZoomSDKMeetingService, and support for capturing and transmitting app-window share at up to 60fps via a new ZoomSDKVideoSharingQuality enum and related interfaces in ZoomSDKASController.h. Updated the SDK sample app-exit flow to prevent a deadlock from CFMessagePortSendRequest. Talk-back support added for Breakout Rooms. Deprecated several interfaces in ZoomSDKMeetingWhiteboardController and ZoomSDKAudioRawDataHelper in favor of updated alternatives. Fixed two bugs, one where tapping Stop Sharing in the system popup failed to stop screen sharing, and another where setExternalAudioSource did not work when called within the meeting status callback.View more"
+     ]
+    ],
+    "label": "Meeting SDK",
+    "image": "",
+    "href": ""
+   }
+  ]
+ },
+ "blog": {
+  "title": "Developer Blog",
+  "intro": "Product announcements, technical deep dives, and behind-the-scenes looks at what we are building for the Zoom Developer platform.",
+  "cards": [
+   {
+    "title": "Use OpenAI Voice Agents with the Zoom Video SDK",
+    "body": [
+     [
+      "p",
+      "A guide to add OpenAI Realtime Voice Agents to the Zoom Video SDK sessions"
+     ]
+    ],
+    "label": "Video SDK · Featured",
+    "image": "",
+    "href": "/blog/add-realtime-voice-agents-to-zoom-video-sdk"
+   },
+   {
+    "title": "Implement Waiting Rooms using Video SDK Hold Feature",
+    "body": [
+     [
+      "p",
+      "AndroidWebVideo-SdkTHTicorrian Heard · Nov 25, 2026 · 7 min"
+     ]
+    ],
+    "label": "Video SDK",
+    "image": "catalog-d985e58621a5e99e.webp",
+    "href": "/blog/implement-waiting-rooms-using-video-sdk-hold-feature"
+   },
+   {
+    "title": "Add CallKit to a Zoom Video SDK app on iOS",
+    "body": [
+     [
+      "p",
+      "IosCallkitPushkitSwiftuiTutorialBJTEABoon Jun Tan and Ekaansh Arora · Nov 25, 2026 · 11 min"
+     ]
+    ],
+    "label": "Video SDK",
+    "image": "catalog-aa333619b3885722.webp",
+    "href": "/blog/video-sdk-ios-swiftui-callkit"
+   },
+   {
+    "title": "Introducing Realtime Media Streams for Zoom Phone",
+    "body": [
+     [
+      "p",
+      "RTMSPhoneAnnouncementELElisa Levet · Nov 20, 2026 · 3 min"
+     ]
+    ],
+    "label": "Phone",
+    "image": "catalog-5dd09bdf53707c58.webp",
+    "href": "/blog/zp-rtms-announcement"
+   },
+   {
+    "title": "Explore RTMS V2",
+    "body": [
+     [
+      "p",
+      "AnnouncementReleaseRTMSRARehema Armorer · Nov 18, 2026 · 4 min"
+     ]
+    ],
+    "label": "RTMS",
+    "image": "catalog-0b792f4b30fd3a5b.webp",
+    "href": "/blog/rtms-v2-release"
+   },
+   {
+    "title": "Translate live customer calls with the Zoom Interpreter API",
+    "body": [
+     [
+      "p",
+      "APIAi-ServicesCustomer-SupportEAEkaansh Arora · Nov 16, 2026 · 5 min"
+     ]
+    ],
+    "label": "AI-Services",
+    "image": "catalog-12b22be02fc5edaf.webp",
+    "href": "/blog/translate-live-customer-calls-with-interpreter-api"
+   },
+   {
+    "title": "Turn primary-care consultations into reviewable SOAP notes with the Zoom Clinical Notes API",
+    "body": [
+     [
+      "p",
+      "APIAi-ServicesHealthcareEAEkaansh Arora · Nov 16, 2026 · 3 min"
+     ]
+    ],
+    "label": "AI-Services",
+    "image": "catalog-26606047b2dd3a9b.webp",
+    "href": "/blog/turn-primary-care-consultations-into-reviewable-soap-notes"
+   },
+   {
+    "title": "Turn meeting summaries into audio recaps with the Zoom Text-to-Speech API",
+    "body": [
+     [
+      "p",
+      "APIAi-ServicesText-To-SpeechEAEkaansh Arora · Nov 9, 2026 · 4 min"
+     ]
+    ],
+    "label": "AI-Services",
+    "image": "catalog-d2341cb9be5cb4cc.webp",
+    "href": "/blog/turn-meeting-summaries-into-audio-recaps-with-tts-api"
+   },
+   {
+    "title": "Route customer complaints to the right teams with the Zoom Decisions API",
+    "body": [
+     [
+      "p",
+      "APIAi-ServicesCustomer-SupportEAEkaansh Arora · Oct 20, 2026 · 5 min"
+     ]
+    ],
+    "label": "AI-Services",
+    "image": "catalog-16975b52695524f0.webp",
+    "href": "/blog/route-customer-complaints-with-decisions-api"
+   },
+   {
+    "title": "Live escalation recaps using Zoom Speech Summarizer",
+    "body": [
+     [
+      "p",
+      "AnnouncementAPIAi-ServicesTHTicorrian Heard · Oct 19, 2026 · 5 min"
+     ]
+    ],
+    "label": "AI-Services",
+    "image": "catalog-5c7680f838dbc318.webp",
+    "href": "/blog/live-escalation-recap-with-speech-summarizer"
+   },
+   {
+    "title": "New RTMS permissions and controls for auto-start to boost app adoption",
+    "body": [
+     [
+      "p",
+      "AnnouncementRTMSZoom AppsMHMichael Harrington · Oct 19, 2026 · 5 min"
+     ]
+    ],
+    "label": "RTMS",
+    "image": "catalog-c05515aca21f3cd0.webp",
+    "href": "/blog/rtms-permissions-and-auto-start-controls"
+   },
+   {
+    "title": "Create a speaking-practice partner with the Zoom Voice Agent",
+    "body": [
+     [
+      "p",
+      "AnnouncementAPIAi-ServicesTHTicorrian Heard · Oct 19, 2026 · 5 min"
+     ]
+    ],
+    "label": "AI-Services",
+    "image": "catalog-4e71e10acceadbc3.webp",
+    "href": "/blog/speaking-practice-partner-with-voice-agent"
+   },
+   {
+    "title": "Take the wheel: manual RTMS stream control for Zoom Contact Center admins",
+    "body": [
+     [
+      "p",
+      "GuideContact CenterRTMSRARehema Armorer · Sep 21, 2026 · 6 min"
+     ]
+    ],
+    "label": "Contact Center",
+    "image": "catalog-c679fe11c2da51ea.webp",
+    "href": "/blog/zcc-rtms-manual"
+   },
+   {
+    "title": "Conversations are becoming programmable",
+    "body": [
+     [
+      "p",
+      "RTMSAIReal-TimeConversational-AiZoom-AppsJBJen Brissman · Sep 14, 2026 · 6 min"
+     ]
+    ],
+    "label": "RTMS",
+    "image": "catalog-beb14ed5f6d820f4.webp",
+    "href": "/blog/rtms-conversations-are-becoming-programmable"
+   },
+   {
+    "title": "Zoom Telehealth Starter Kit for web, powered by the Video SDK",
+    "body": [
+     [
+      "p",
+      "ResourceAnnouncementWebEAEkaansh Arora · Sep 2, 2026 · 4 min"
+     ]
+    ],
+    "label": "Video SDK",
+    "image": "catalog-e29dea6e44832377.webp",
+    "href": "/blog/video-sdk-telehealth-intro"
+   },
+   {
+    "title": "RTMS on AWS: Capture Participant Photos in Real Time",
+    "body": [
+     [
+      "p",
+      "GuideGetting StartedMMMax Mansfield · Aug 31, 2026 · 7 min"
+     ]
+    ],
+    "label": "RTMS",
+    "image": "catalog-5dff9a91ff9c417b.webp",
+    "href": "/blog/rtms-on-aws"
+   },
+   {
+    "title": "Use native Android call UI to join a Zoom session",
+    "body": [
+     [
+      "p",
+      "TutorialAndroidTHTicorrian Heard · Aug 17, 2026 · 5 min"
+     ]
+    ],
+    "label": "Video SDK",
+    "image": "catalog-d2ed950a8b65ca0c.webp",
+    "href": "/blog/videosdk-android-call-ui"
+   },
+   {
+    "title": "New SDKs expand possibilities for direct integration with Zoom Workplace",
+    "body": [
+     [
+      "p",
+      "AnnouncementMacosWindowsACAndy Carluccio · Aug 5, 2026 · 6 min"
+     ]
+    ],
+    "label": "SDK",
+    "image": "catalog-d43fb9b2ea7fa391.webp",
+    "href": "/blog/new-sdks-expand-possibilities-for-direct-integration-with-zoom-workplace"
+   },
+   {
+    "title": "Zoom Scribe API: introducing Live mode",
+    "body": [
+     [
+      "p",
+      "AnnouncementAPIAi-ServicesTranscriptionEAEkaansh Arora · Jul 31, 2026 · 2 min"
+     ]
+    ],
+    "label": "AI-Services",
+    "image": "catalog-e89def327ac9c218.webp",
+    "href": "/blog/introducing-scribe-live-api"
+   },
+   {
+    "title": "Zoom Developer Summit 2026 recap: Intelligence in Motion, Beyond the Meeting",
+    "body": [
+     [
+      "p",
+      "EventAYAmanda Yiu · Jul 1, 2026 · 4 min"
+     ]
+    ],
+    "label": "Dev Summit",
+    "image": "catalog-02096374428ad19a.webp",
+    "href": "/blog/developer-summit-2026-recap"
+   },
+   {
+    "title": "Intelligence is table stakes. Context is the differentiator.",
+    "body": [
+     [
+      "p",
+      "ZoommateAIBTBen Tezcan · Jun 25, 2026 · 5 min"
+     ]
+    ],
+    "label": "AI",
+    "image": "catalog-425201a6ec9304f8.webp",
+    "href": "/blog/intelligence-is-tablestakes"
+   }
+  ]
+ },
+ "blog/announcing-agent-skills": {
+  "title": "Announcing Agent Skills for the Zoom Developer Platform",
+  "body": [
+   [
+    "p",
+    "We are excited to introduce Agent Skills, now available on GitHub! This is a new way for developers to build faster, smarter, and more innovative applications on Zoom. These skills give your coding agent context to easily perform complex programming tasks when building with the Zoom Developer Platform."
+   ],
+   [
+    "h2",
+    "Why you should start building with Agent Skills today"
+   ],
+   [
+    "h3",
+    "1. Higher accuracy for coding agents"
+   ],
+   [
+    "p",
+    "By giving your coding agent a set of defined skills, you ensure it follows an established framework instead of guessing. Rather than speculating about how to call a Zoom API or structure an integration, the agent can use a pre-defined skill to complete the task more accurately."
+   ],
+   [
+    "h3",
+    "2. Handle complex, multi-step tasks"
+   ],
+   [
+    "p",
+    "Agent Skills help your coding agent reason through workflows that involve multiple systems and several stages of execution. For example, your agent can work through a sequence like pulling a transcript, identifying action items, and then updating a third-party CRM without losing track of the overall flow."
+   ],
+   [
+    "h3",
+    "3. Accelerated development and streamlined troubleshooting"
+   ],
+   [
+    "p",
+    "Agent Skills reduce the trial-and-error that often comes with heavy prompt engineering. Because the technical context is already defined, your coding agent can spend less time making incorrect assumptions and you can spend less time debugging failed executions."
+   ],
+   [
+    "h2",
+    "See it in action"
+   ],
+   [
+    "p",
+    "Ready to see how it works? Watch this Getting Started Video to see a step-by-step walkthrough of how to load and utilize Agent Skills for the Zoom Developer Platform:"
+   ],
+   [
+    "p",
+    "Watch the \"Getting Started\" video"
+   ],
+   [
+    "h2",
+    "Agent Skills loading in 3 steps"
+   ],
+   [
+    "h3",
+    "Step 1: Clone the repository"
+   ],
+   [
+    "p",
+    "Run the following command in your terminal:"
+   ],
+   [
+    "h3",
+    "Step 2: Load the skills"
+   ],
+   [
+    "p",
+    "Open your favorite CLI and ask your coding agent to load the skills using one of these commands:"
+   ],
+   [
+    "li",
+    "From local directory: load these skills located at ~/skills"
+   ],
+   [
+    "li",
+    "From GitHub directly: load these skills located at https://github.com/zoom/skills"
+   ],
+   [
+    "h3",
+    "Step 3: Verify the installation"
+   ],
+   [
+    "li",
+    "Restart your CLI"
+   ],
+   [
+    "li",
+    "Verify successful loading by asking your coding agent: what are the list of skills that are loaded?"
+   ],
+   [
+    "p",
+    "It's as easy as that! Now your agent can build with an established knowledge of Zoom skills."
+   ],
+   [
+    "h2",
+    "Implementation resources"
+   ],
+   [
+    "p",
+    "You can begin integrating Agent Skills into your project using the resources below:"
+   ],
+   [
+    "li",
+    "Clone the Skills: github.com/zoom/skills"
+   ],
+   [
+    "li",
+    "Have Questions? We are here to help! Reach out to our team and the developer community on the Zoom Developer Forum ."
+   ]
+  ],
+  "links": []
+ },
+ "docs/ai-services": {
+  "title": "AI Services",
+  "body": [
+   [
+    "p",
+    "AI Services are a suite of intelligence APIs for common AI workloads. You can use these APIs to process media data and create customized solutions."
+   ],
+   [
+    "p",
+    "This documentation covers API concepts, authentication, processing modes, and endpoint references for each AI service to help you integrate these capabilities into your applications."
+   ],
+   [
+    "p",
+    "To quickly get started, visit Zoom.ai to explore pricing plans, try interactive demos, and set up your account."
+   ],
+   [
+    "h2",
+    "Scribe API"
+   ],
+   [
+    "p",
+    "Scribe API provides speech-to-text transcription for audio. It supports real-time (Live mode), fast synchronous (Fast mode), and large-scale batch (Batch mode) transcript processing."
+   ],
+   [
+    "h3",
+    "Scribe key features"
+   ],
+   [
+    "li",
+    "Large-scale processing Transcribes up to 10,000 audio files in a single job, or 1,000 files from a manifest"
+   ],
+   [
+    "li",
+    "Smart formatting Automatically adds timestamps, punctuation, and speaker separation"
+   ],
+   [
+    "li",
+    "Common audio formats Transcribes WAV, M4A, MP3, MP4, and WebM files"
+   ],
+   [
+    "li",
+    "Speech understanding Supports multilingual recognition, language detection, custom vocabulary, Text Polishing, and labeling each transcript item with the participant or source that spoke it"
+   ],
+   [
+    "h2",
+    "Text-to-Speech API"
+   ],
+   [
+    "p",
+    "Text-to-Speech API converts plain text into synthesized speech with one HTTP request and a streamed audio response."
+   ],
+   [
+    "h3",
+    "Text-to-Speech key features"
+   ],
+   [
+    "li",
+    "Streaming audio Streams raw 44.1 kHz mono PCM audio in the response as it's synthesized"
+   ],
+   [
+    "li",
+    "Voice controls Selects one of ten voices and sets speaking speed and volume"
+   ],
+   [
+    "h2",
+    "Voice Agent API"
+   ],
+   [
+    "p",
+    "Voice Agent API provides real-time spoken conversation with transcription, synthesized speech, automatic turn detection, and function calling."
+   ],
+   [
+    "h3",
+    "Voice Agent key features"
+   ],
+   [
+    "li",
+    "Bidirectional voice interaction Streams user audio and agent responses over one connection"
+   ],
+   [
+    "li",
+    "Natural turn taking Detects when the user finishes speaking and lets the user interrupt the agent"
+   ],
+   [
+    "li",
+    "Model choice Uses the built-in model or your own OpenAI or Anthropic key"
+   ],
+   [
+    "li",
+    "Function calling Connects spoken interactions to your application's tools and data"
+   ],
+   [
+    "h2",
+    "Translator API"
+   ],
+   [
+    "p",
+    "Translator API delivers machine translation for text across a broad range of languages. It supports fast synchronous translation and large-scale batch processing."
+   ],
+   [
+    "h3",
+    "Translator key features"
+   ],
+   [
+    "li",
+    "Fast translation Translates plain text in a single synchronous API call"
+   ],
+   [
+    "li",
+    "Batch processing Processes multiple files asynchronously for large-scale translation workloads"
+   ],
+   [
+    "li",
+    "Broad language support Translates directly between any two supported languages, including all 24 official EU languages"
+   ],
+   [
+    "h2",
+    "Interpreter API"
+   ],
+   [
+    "p",
+    "Interpreter API provides real-time speech-to-speech translation over WebSocket."
+   ],
+   [
+    "p",
+    "This API enables:"
+   ],
+   [
+    "li",
+    "Streaming interpretation Receives live PCM audio and returns translated text and synthesized speech"
+   ],
+   [
+    "li",
+    "Final text Returns translated text and optional source transcripts that are never revised"
+   ],
+   [
+    "li",
+    "Nine languages Translates between nine languages, with nine voices for translated speech"
+   ],
+   [
+    "h2",
+    "Summarizer API"
+   ],
+   [
+    "p",
+    "Summarizer API offers conversation and meeting summarization for transcripts from any system. It supports fast synchronous summarization and large-scale batch processing."
+   ],
+   [
+    "h3",
+    "Summarizer key features"
+   ],
+   [
+    "li",
+    "Conversation-focused summarization Summarizes meeting, call, chat, and other dialogue-based transcript content"
+   ],
+   [
+    "li",
+    "Structured outputs Returns recap, action item, summary, or full summary results for workflows and automation"
+   ],
+   [
+    "li",
+    "Flexible processing Supports inline text requests and storage-based batch jobs for transcript files"
+   ],
+   [
+    "h2",
+    "Speech Summarization API"
+   ],
+   [
+    "p",
+    "Speech Summarization API transcribes an uploaded audio or video recording and streams a Markdown summary in one request."
+   ],
+   [
+    "h3",
+    "Speech Summarization key features"
+   ],
+   [
+    "li",
+    "Recording summaries Returns a completed transcript followed by summary updates over Server-Sent Events"
+   ],
+   [
+    "li",
+    "Summary templates Selects a template automatically or uses a predefined or custom template"
+   ],
+   [
+    "li",
+    "Transcript citations Includes optional references to the transcript evidence behind the summary"
+   ],
+   [
+    "h2",
+    "Decisions API"
+   ],
+   [
+    "p",
+    "Decisions API evaluates shared text or image input against typed questions and returns structured results in one synchronous response."
+   ],
+   [
+    "h3",
+    "Decisions key features"
+   ],
+   [
+    "li",
+    "Typed decisions Returns a probability for a condition, a selected choice, or a score against ordered levels"
+   ],
+   [
+    "li",
+    "Multiple questions Evaluates several independent questions against the same input in one request"
+   ],
+   [
+    "li",
+    "Text and image input Accepts text, images, or both as evidence"
+   ],
+   [
+    "h2",
+    "Clinical Notes API"
+   ],
+   [
+    "p",
+    "Clinical Notes API transcribes a recording and generates a clinical note from the transcript."
+   ],
+   [
+    "h3",
+    "Clinical Notes key features"
+   ],
+   [
+    "li",
+    "Note templates Generates notes using SOAP, General Medicine, or General Behavioral Health templates"
+   ],
+   [
+    "li",
+    "Structured output Returns the transcript, a complete Markdown note, and individual note sections"
+   ],
+   [
+    "li",
+    "Synchronous and asynchronous processing Returns results in one response, or processes a recording URL as a job that you poll"
+   ]
+  ],
+  "links": [
+   "/docs/ai-services/scribe/",
+   "/docs/ai-services/tts/",
+   "/docs/ai-services/voice-agent/",
+   "/docs/ai-services/translator/",
+   "/docs/ai-services/interpreter/",
+   "/docs/ai-services/summarizer/",
+   "/docs/ai-services/speech-summarization/",
+   "/docs/ai-services/decisions/",
+   "/docs/ai-services/clinical-notes/"
+  ]
+ },
+ "docs/mcp": {
+  "title": "Getting started with Zoom MCP",
+  "body": [
+   [
+    "p",
+    "Zoom's MCP servers let AI assistants and agents work with Zoom meetings, recordings, transcripts, notes, chat, and docs through the Model Context Protocol (MCP) , an open standard for connecting AI applications to tools and data. There are three ways to use Zoom with MCP:"
+   ],
+   [
+    "li",
+    "Use a Zoom-built integration in Claude, ChatGPT, Codex, Slackbot, or Microsoft 365 Copilot. No code needed."
+   ],
+   [
+    "li",
+    "Connect your own MCP client or agent to Zoom's remote MCP servers."
+   ],
+   [
+    "li",
+    "Connect external MCP servers to Zoom so Zoom AI Companion custom agents can use them. See Zoom as client."
+   ],
+   [
+    "h2",
+    "Use Zoom in your AI assistant"
+   ],
+   [
+    "p",
+    "Zoom builds and maintains integrations for these assistants. Install the integration from the assistant's directory and sign in to Zoom."
+   ],
+   [
+    "tr",
+    "AI assistantZoom integrationCustomer guide"
+   ],
+   [
+    "tr",
+    "ClaudeZoom connector for Claude, from Claude's connector directoryKB0085220"
+   ],
+   [
+    "tr",
+    "ChatGPT and CodexZoom plugin for ChatGPT and Codex, from ChatGPT's Plugins directoryKB0083574"
+   ],
+   [
+    "tr",
+    "Slack (Slackbot)Zoom MCP for Slack, in Slackbot > Manage appsKB0086051"
+   ],
+   [
+    "tr",
+    "Microsoft 365 CopilotZoom for Microsoft 365 Copilot, listed as Zoom Connector in the Microsoft 365 admin centerKB0088547"
+   ],
+   [
+    "p",
+    "To learn what each integration can do, see Zoom integrations for AI assistants."
+   ],
+   [
+    "h2",
+    "Connect your own MCP client"
+   ],
+   [
+    "p",
+    "To connect an MCP client or agent that you build or run, such as Cursor, VS Code, or a custom agent, follow these steps."
+   ],
+   [
+    "li",
+    "Create a Zoom app. In the Zoom App Marketplace , select Developers, click the plus (+) icon and Build app, then select General app and click Create. Zoom MCP servers use manual client registration."
+   ],
+   [
+    "li",
+    "Add scopes. Add the scopes for the tools you need. Each server page lists its tools and scopes, for example the Zoom MCP server."
+   ],
+   [
+    "li",
+    "Authenticate. Use OAuth 2.1 with the authorization code grant and PKCE. Send the access token as a Bearer token."
+   ],
+   [
+    "li",
+    "Connect. Point your client at the server's streamable HTTP endpoint, for example https://mcp.zoom.us/mcp/zoom/streamable."
+   ],
+   [
+    "li",
+    "Make a first call. List the server's tools, then call search with a query such as \"pricing meeting last week\"."
+   ],
+   [
+    "p",
+    "For the full steps, see Connect to Zoom MCP servers."
+   ],
+   [
+    "h2",
+    "Regional gateway URLs"
+   ],
+   [
+    "p",
+    "Use the gateway for your account's region."
+   ],
+   [
+    "tr",
+    "RegionGateway URL"
+   ],
+   [
+    "tr",
+    "Globalhttps://mcp.zoom.us/"
+   ],
+   [
+    "tr",
+    "Australiahttps://mcp-au.zoom.us/"
+   ],
+   [
+    "tr",
+    "Canadahttps://mcp-ca.zoom.us/"
+   ],
+   [
+    "tr",
+    "European Unionhttps://mcp-eu.zoom.us/"
+   ],
+   [
+    "tr",
+    "Indiahttps://mcp-in.zoom.us/"
+   ],
+   [
+    "tr",
+    "Saudi Arabiahttps://mcp-sa.zoom.us/"
+   ],
+   [
+    "tr",
+    "Singaporehttps://mcp-sg.zoom.us/"
+   ],
+   [
+    "tr",
+    "United Stateshttps://mcp-us.zoom.us/"
+   ],
+   [
+    "h2",
+    "MCP terms used in these docs"
+   ],
+   [
+    "p",
+    "Terms vary across the industry, and companies may call the same thing a plugin or a connector."
+   ],
+   [
+    "tr",
+    "TermWhat it meansZoom example"
+   ],
+   [
+    "tr",
+    "MCP clientAn app or agent that calls MCP toolsClaude, ChatGPT, Codex, Slackbot, Microsoft 365 Copilot"
+   ],
+   [
+    "tr",
+    "MCP serverExposes tools and data over MCPThe Zoom MCP server"
+   ],
+   [
+    "tr",
+    "PluginPackages tools, skills, and workflows for a clientThe Zoom plugin for ChatGPT and Codex"
+   ],
+   [
+    "tr",
+    "ConnectorHandles sign-in and the connection to a serverThe Zoom connector for Claude"
+   ],
+   [
+    "h2",
+    "Get help"
+   ],
+   [
+    "p",
+    "Use these resources to get help with Zoom MCP."
+   ],
+   [
+    "li",
+    "Zoom developer forum"
+   ],
+   [
+    "li",
+    "Developer Support, including Premier Developer Support"
+   ],
+   [
+    "li",
+    "Zoom Support for help using an integration"
+   ],
+   [
+    "li",
+    "Zoom status"
+   ],
+   [
+    "li",
+    "MCP changelog"
+   ],
+   [
+    "p",
+    "Last updated: November 2026"
+   ]
+  ],
+  "links": [
+   "/docs/mcp/caic-to-3party-server/",
+   "/docs/mcp/plug-ins-and-connectors/claude-connector/",
+   "/docs/mcp/plug-ins-and-connectors/codex-plugin/",
+   "/docs/mcp/plug-ins-and-connectors/slackbot/",
+   "/docs/mcp/plug-ins-and-connectors/microsoft-365-copilot/",
+   "/docs/mcp/plug-ins-and-connectors/",
+   "/docs/mcp/zoom/",
+   "/docs/mcp/servers/connect-to-zoom-mcp-servers/",
+   "/support/",
+   "/changelog/mcp/"
+  ]
+ },
+ "docs/rtms": {
+  "title": "Realtime Media Streams",
+  "body": [
+   [
+    "p",
+    "Realtime Media Streams (RTMS) is a data pipeline that gives your app access to live audio, video, and transcript data from Zoom meetings. Instead of having participant bots or automated clients in meetings, use RTMS apps to collect the media data from the meeting."
+   ],
+   [
+    "p",
+    "Media data is delivered over WebSocket connections by default. With protocol V2, data connections can also use SRT, which handles packet loss and unstable networks well. For more information, see Connecting over SRT."
+   ],
+   [
+    "p",
+    "Once you've collected this data, you can then use AI or machine learning applications to parse the resulting data to meet your needs. For example, you could use the data collected through RTMS to create detailed transcripts that meet regulatory requirements or you could create recordings of meetings to be shared with people who missed the meeting without having to depend on a user remembering to record the meeting."
+   ],
+   [
+    "p",
+    "Note"
+   ],
+   [
+    "p",
+    "To use RTMS, you'll need credits on your account. For plan options and concurrent stream limits, see Developer pricing . For volume discounts or commitments above 500 credits, contact sales ."
+   ],
+   [
+    "p",
+    "RTMS is available to be used with Zoom Contact Center, Zoom Meetings, Zoom Phone, and the Zoom Video SDK. For more information, see"
+   ],
+   [
+    "li",
+    "Overview of RTMS for Contact Center"
+   ],
+   [
+    "li",
+    "Overview of RTMS for Meetings"
+   ],
+   [
+    "li",
+    "Overview of RTMS for Zoom Phone"
+   ],
+   [
+    "li",
+    "Overview of RTMS for the Zoom Video SDK"
+   ],
+   [
+    "h2",
+    "From the developer blog:"
+   ],
+   [
+    "h3",
+    "Explore RTMS V2"
+   ],
+   [
+    "h3",
+    "New RTMS permissions and controls for auto-start to boost app adoption"
+   ],
+   [
+    "h3",
+    "Conversations are becoming programmable"
+   ]
+  ],
+  "links": [
+   "/docs/rtms/srt/connecting-over-srt/",
+   "/docs/rtms/contact-center/",
+   "/docs/rtms/meetings/",
+   "/docs/rtms/phone/",
+   "/docs/rtms/video-sdk/",
+   "/blog/rtms-v2-release/",
+   "/blog/rtms-permissions-and-auto-start-controls/",
+   "/blog/rtms-conversations-are-becoming-programmable/"
+  ]
+ },
+ "docs/meeting-sdk/auth/jwt": {
+  "title": "Start or join internal meetings (JWT)",
+  "body": [
+   [
+    "p",
+    "Use cases internal to your organization do not require any additional token. For example:"
+   ],
+   [
+    "li",
+    "An internal tool, such as an automated testing app."
+   ],
+   [
+    "li",
+    "Starting development with the Meeting SDK, including starting and joining meetings owned by the same Zoom account as the developer."
+   ],
+   [
+    "li",
+    "Zoom ISV program: A telehealth app that manages meetings between providers and patients. The providers and patients do not need Zoom accounts; the developer manages creating the meeting and distributing the start_url and join_url to providers and patients, allowing them to join with the Meeting SDK or the standard Zoom web, mobile, or desktop app."
+   ],
+   [
+    "p",
+    "These samples demonstrate how to use the Meeting SDK JWT to join a Zoom meeting or webinar."
+   ],
+   [
+    "p",
+    "Web (component view)"
+   ],
+   [
+    "p",
+    "Web (client view)"
+   ],
+   [
+    "p",
+    "Windows C++"
+   ],
+   [
+    "p",
+    "Windows C"
+   ]
+  ],
+  "links": [
+   "/docs/isv/"
+  ]
+ },
+ "docs/meeting-sdk/auth/obf": {
+  "title": "Join external meetings as a bot (OBF)",
+  "body": [
+   [
+    "p",
+    "Bots and other non-human users can use the Meeting SDK to join meetings with an On Behalf of (OBF) token that associates them with the account owner who authorized them. For example, someone might use OAuth to connect an AI Notetaker app from the Zoom App Marketplace to their Zoom account, authorizing it to join their meetings as a companion using the Meeting SDK."
+   ],
+   [
+    "li",
+    "Implement an OAuth flow and request an access token. Use this access token to authorize subsequent API requests. OAuth login and app review requirements Zoom OAuth supports Zoom login, SSO, and signing in with Apple, Google, and Facebook. All apps must go through app review in order to access meetings or webinars hosted outside the developer account that created the app. Additionally, the user must authorize your app."
+   ],
+   [
+    "li",
+    "Use the Users API to get an OBF token. When you use this API, tokens expire after 2 hours. You can also set a custom time to live (TTL) for the token, up to a maximum of one year. It's a best practice to get the OBF token right before you start the meeting. Endpoint: GET https://api.zoom.us/v2/users/{userId}/token?type=onbehalf Request Header: Copy9123›{ \"Authorization\": \"Bearer {{ACCESS_TOKEN}}\"} Response Code: 200 OK Response Body: Copy9123›{ \"token\": \"{{OBF_TOKEN}}\"}"
+   ]
+  ],
+  "links": [
+   "/docs/integrations/oauth/#step-1-request-user-authorization",
+   "/docs/distribute/",
+   "/docs/api/users/#tag/users/get/users/{userId}/token"
+  ]
+ },
+ "docs/meeting-sdk/auth/zak": {
+  "title": "Start or join external meetings (ZAK)",
+  "body": [
+   [
+    "p",
+    "People (not bots) can use the Meeting SDK to start or join a meeting signed in to their Zoom account using a Zoom Access Key (ZAK) token. For example, someone might connect a calendar scheduling app from the Zoom App Marketplace to their Zoom account with OAuth, then join the meeting from your website using the Meeting SDK for web."
+   ],
+   [
+    "p",
+    "Note"
+   ],
+   [
+    "p",
+    "This feature is not available to bots or AI notetakers that join external meetings."
+   ],
+   [
+    "p",
+    "Pass in the user's ZAK token to start or join a meeting with their Zoom identity or pass in an alternative host's ZAK token to start a webinar."
+   ],
+   [
+    "p",
+    "Note: If the user clicks Sign Me Out from All Devices in their Zoom profile, Zoom invalidates any existing prior ZAK tokens."
+   ],
+   [
+    "li",
+    "Implement an OAuth flow and request an access token. Use this access token to authorize subsequent API requests. OAuth login and app review requirements Zoom OAuth supports Zoom login, SSO, and signing in with Apple, Google, and Facebook. All apps must go through app review in order to access meetings or webinars hosted outside the developer account that created the app. Additionally, the user must authorize your app."
+   ],
+   [
+    "li",
+    "Use the Get a user's token API to get a ZAK token. When you use this API, tokens expire after: 2 hours for regular users identified by userID. 90 days for API users created with custCreate. You can also set a custom time to live (TTL) for the token, up to a maximum of one year. It's a best practice to get the ZAK token right before you start the meeting. Endpoint: GET https://api.zoom.us/v2/users/{userId}/token?type=zak Request Header: Copy9123›{ \"Authorization\": \"Bearer {{ACCESS_TOKEN}}\"} Response Code: 200 OK Response Body: Copy9123›{ \"token\": \"{{ZAK_TOKEN}}\"}"
+   ]
+  ],
+  "links": [
+   "/docs/integrations/oauth/#step-1-request-user-authorization",
+   "/docs/distribute/",
+   "/docs/api/users/#tag/users/get/users/{userId}/token"
+  ]
+ },
+ "api12": [
+  {
+   "title": "List archived files",
+   "method": "GET",
+   "path": "/archive_files",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Get an account's archived meeting or webinar files."
+    ],
+    [
+     "p",
+     "Zoom's archiving solution lets account administrators set up an automated mechanism to record, collect, and archive meeting data to a third-party platform of their choice to satisfy FINRA or other compliance requirements."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "List archived file download audit logs",
+   "method": "GET",
+   "path": "/archive_files/download_audit",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Get an account's archived meeting or webinar file download audit logs. The response groups audit records by meeting or webinar instance, archive file, and source IP address."
+    ],
+    [
+     "p",
+     "Zoom's archiving solution lets account administrators set up an automated mechanism to record, collect, and archive meeting data to a third-party platform of their choice to satisfy FINRA or other compliance requirements."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "Get archived file statistics",
+   "method": "GET",
+   "path": "/archive_files/statistics",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Get statistics about an account's archived meeting or webinar files."
+    ],
+    [
+     "p",
+     "Zoom's archiving solution lets account administrators set up an automated mechanism to record, collect, and archive meeting data to a third-party platform of their choice to satisfy FINRA and other compliance requirements."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "Update an archived file's auto-delete status",
+   "method": "PATCH",
+   "path": "/archive_files/{fileId}",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Update an archived file's auto-delete status."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: recording:write,recording:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting's archive token for local archiving",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/jointoken/local_archiving",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Get a meeting's archive token to allow local archiving. The archive token allows a meeting SDK app or bot to get archive permission to access the meeting's raw audio and video media stream in real-time."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting_token:read:admin:local_archiving"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting's archived files",
+   "method": "GET",
+   "path": "/past_meetings/{meetingUUID}/archive_files",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Return a specific meeting instance's archived files."
+    ],
+    [
+     "p",
+     "See Archived JSON schemas for in-meeting chat message and subgroup archiving activity JSON schemas."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a meeting's archived files",
+   "method": "DELETE",
+   "path": "/past_meetings/{meetingUUID}/archive_files",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Delete all of a meeting's archived files."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting recordings",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/recordings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Returns all of a meeting's recordings. Use the download_url property listed in the response to download the recording files. To access a password-protected cloud recording, send the download_access_token or the user's OAuth access token as a Bearer token in the Authorization header. For example:"
+    ],
+    [
+     "p",
+     "curl -H 'Authorization: Bearer <ACCESS_TOKEN>' https://{{base-domain}}/rec/archive/download/xyz"
+    ],
+    [
+     "p",
+     "Scopes: recording:read,phone_recording:read:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Delete meeting or webinar recordings",
+   "method": "DELETE",
+   "path": "/meetings/{meetingId}/recordings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Delete all of a meeting's or webinar's recording files."
+    ],
+    [
+     "p",
+     "Prerequisites"
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin,recording:write"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting or webinar recording's analytics details",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/recordings/analytics_details",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve a meeting or webinar recording's analytics details. Maximum duration: 1 month."
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:read:recording_analytics_details,cloud_recording:read:recording_analytics_details:master,cloud_recording:read:recording_analytics_details:admin"
+    ],
+    [
+     "p",
+     "To get a meeting's cloud recordings, provide the meeting ID or meeting UUID. If the meeting ID is provided instead of UUID, the response will be for the latest meeting instance."
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting or webinar recording's analytics summary",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/recordings/analytics_summary",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve meeting recording's analytics summary. Maximum duration: 1 month."
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:read:recording_analytics_summary,cloud_recording:read:recording_analytics_summary:master,cloud_recording:read:recording_analytics_summary:admin"
+    ],
+    [
+     "p",
+     "To get a meeting's cloud recordings, provide the meeting ID or meeting UUID. If the meeting ID is provided instead of UUID, the response will be for the latest meeting instance."
+    ]
+   ]
+  },
+  {
+   "title": "List recording registrants",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/recordings/registrants",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Get a list of registrants of a past meeting's on-demand cloud recordings. Users must register to view the recordings."
+    ],
+    [
+     "p",
+     "Scopes: recording:read:admin,recording:read"
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:read:list_recording_registrants,cloud_recording:read:list_recording_registrants:admin,cloud_recording:read:list_recording_registrants:master"
+    ]
+   ]
+  },
+  {
+   "title": "Create a recording registrant",
+   "method": "POST",
+   "path": "/meetings/{meetingId}/recordings/registrants",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Register a user to gain access to On-demand cloud recordings of a previous meeting."
+    ],
+    [
+     "p",
+     "Cloud recordings of past Zoom meetings can be made on-demand. Users should be registered to view these recordings."
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin,recording:write"
+    ]
+   ]
+  },
+  {
+   "title": "Get registration questions",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/recordings/registrants/questions",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve a list of questions that are displayed for users to complete when registering to view the recording of a specific meeting."
+    ],
+    [
+     "p",
+     "For on-demand meeting recordings, you can include fields with questions that will be shown to registrants when they register to view the recording."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ]
+   ]
+  },
+  {
+   "title": "Update registration questions",
+   "method": "PATCH",
+   "path": "/meetings/{meetingId}/recordings/registrants/questions",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Update registration questions for users to answer while registering to view a recording."
+    ],
+    [
+     "p",
+     "For on-demand meeting recordings, you can include fields with questions that will be shown to registrants when they register to view the recording."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ]
+   ]
+  },
+  {
+   "title": "Update a registrant's status",
+   "method": "PUT",
+   "path": "/meetings/{meetingId}/recordings/registrants/status",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Update a registrant's status. A registrant can either be approved or denied from viewing the on-demand recording."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin,recording:write"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting recording settings",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/recordings/settings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve settings applied to a meeting's cloud recording."
+    ],
+    [
+     "p",
+     "Response includes recording content access information, which requires the current user to have the View the recording content permission to access it."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ]
+   ]
+  },
+  {
+   "title": "Update meeting recording settings",
+   "method": "PATCH",
+   "path": "/meetings/{meetingId}/recordings/settings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Update settings applied to a meeting's cloud recording. The request contains the recording content access information, which requires the current user to have the view recording content and recording editing permissions to access."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin,recording:write"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a recording file for a meeting or webinar",
+   "method": "DELETE",
+   "path": "/meetings/{meetingId}/recordings/{recordingId}",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Delete a specific recording file from a meeting or webinar. Note: To use this API, you must enable the The host can delete cloud recordings setting. Find this setting in the Recording tab of the Settings interface in the Zoom web portal."
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin,recording:write"
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:delete:recording_file,cloud_recording:delete:recording_file:admin,cloud_recording:delete:recording_file:master"
+    ]
+   ]
+  },
+  {
+   "title": "Recover a single recording",
+   "method": "PUT",
+   "path": "/meetings/{meetingId}/recordings/{recordingId}/status",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Recover a single recording file from the meeting."
+    ],
+    [
+     "p",
+     "Zoom lets users recover recordings from trash for up to 30 days from the deletion date."
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin,recording:write"
+    ]
+   ]
+  },
+  {
+   "title": "Recover meeting recordings",
+   "method": "PUT",
+   "path": "/meetings/{meetingUUID}/recordings/status",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Recover all deleted cloud recordings of a specific meeting.Zoom lets users recover recordings from trash for up to 30 days from the deletion date."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: recording:write:admin,recording:write"
+    ]
+   ]
+  },
+  {
+   "title": "List all recordings",
+   "method": "GET",
+   "path": "/users/{userId}/recordings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Lists all cloud recordings for a user."
+    ],
+    [
+     "p",
+     "For user-level apps, pass the me value instead of the userId parameter. To access a user's passcode protected cloud recording, send the user's OAuth access token as a bearer token in the authorization header."
+    ],
+    [
+     "p",
+     "Example: curl -H \"Authorization: Bearer <ACCESS_TOKEN>\" https://{{base-domain}}/rec/archive/download/xyz"
+    ]
+   ]
+  },
+  {
+   "title": "List devices",
+   "method": "GET",
+   "path": "/devices",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "This API lets you list devices."
+    ],
+    [
+     "p",
+     "Scopes: device:read:admin,device:write:admin"
+    ],
+    [
+     "p",
+     "Rate Limit Label: HEAVY"
+    ]
+   ]
+  },
+  {
+   "title": "Add a new device",
+   "method": "POST",
+   "path": "/devices",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Add a new device to Zoom account."
+    ],
+    [
+     "p",
+     "Scope: device:write:admin"
+    ],
+    [
+     "p",
+     "Rate Limit Label: Medium"
+    ]
+   ]
+  },
+  {
+   "title": "Get ZDM group info",
+   "method": "GET",
+   "path": "/devices/groups",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Get Zoom Device Manager (ZDM) group information for an account."
+    ],
+    [
+     "p",
+     "Scopes: device:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: device:read:list_groups:admin,device:read:list_groups:master"
+    ]
+   ]
+  },
+  {
+   "title": "Assign a device to a user or commonarea",
+   "method": "POST",
+   "path": "/devices/zpa/assignment",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Assign a device to a user or common area, or move a device to another user or common area, or remove a device."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: device:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Get Zoom Phone Appliance settings by user ID",
+   "method": "GET",
+   "path": "/devices/zpa/settings",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Get a user's Zoom Phone Appliance (ZPA) device profile settings. For user-level apps, pass the me value instead of the userId parameter."
+    ],
+    [
+     "p",
+     "Scopes: device:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: device:read:user_setting:admin,device:read:user_setting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Upgrade ZPA firmware or app",
+   "method": "POST",
+   "path": "/devices/zpa/upgrade",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Upgrade ZPA firmware or app by Zoom Device Manager (ZDM) group ID."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: device:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Delete ZPA device by vendor and mac address",
+   "method": "DELETE",
+   "path": "/devices/zpa/vendors/{vendor}/mac_addresses/{macAddress}",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Remove a ZPA device from the device manager, by vendor and mac address."
+    ],
+    [
+     "p",
+     "Scopes: device:write:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: device:delete:zpa_device:admin,device:delete:zpa_device:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get ZPA version info",
+   "method": "GET",
+   "path": "/devices/zpa/zdm_groups/{zdmGroupId}/versions",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Get ZPA firmware and app version information that can be upgraded for devices."
+    ],
+    [
+     "p",
+     "Scopes: device:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: device:read:list_zpa_versions:admin,device:read:list_zpa_versions:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get device detail",
+   "method": "GET",
+   "path": "/devices/{deviceId}",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Retrieve a device's details."
+    ],
+    [
+     "p",
+     "Scopes: device:read:admin,device:write:admin"
+    ],
+    [
+     "p",
+     "Rate Limit Label: HEAVY"
+    ]
+   ]
+  },
+  {
+   "title": "Delete device",
+   "method": "DELETE",
+   "path": "/devices/{deviceId}",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Delete a device from a Zoom account."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: device:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Change device",
+   "method": "PATCH",
+   "path": "/devices/{deviceId}",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Change device name."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: device:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Assign a device to a group",
+   "method": "PATCH",
+   "path": "/devices/{deviceId}/assign_group",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Assign a device to a new group."
+    ],
+    [
+     "p",
+     "Scopes: device:write:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: device:write:group:admin,device:write:group:master"
+    ]
+   ]
+  },
+  {
+   "title": "Change device association",
+   "method": "PATCH",
+   "path": "/devices/{deviceId}/assignment",
+   "category": "Devices",
+   "info": [
+    [
+     "p",
+     "Change a device's association from one Zoom Room to another. Prerequisites Device must be enrolled in ZDM (Zoom Device Management). \\n\\nNote Currently, only Poly TC10’s may make Zoom Room assignments."
+    ],
+    [
+     "p",
+     "Scopes: device:write:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: device:update:zdm_device_assignment:admin"
+    ]
+   ]
+  },
+  {
+   "title": "List H.323/SIP devices",
+   "method": "GET",
+   "path": "/h323/devices",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting. Use this API to list all H.323/SIP Devices on a Zoom account."
+    ],
+    [
+     "p",
+     "Scopes: h323:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: h323_device:read:list_devices:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Create a H.323/SIP device",
+   "method": "POST",
+   "path": "/h323/devices",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting. Use this API to add a H.323/SIP device to your Zoom account"
+    ],
+    [
+     "p",
+     "Scopes: h323:write:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: h323_device:write:device:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a H.323/SIP device",
+   "method": "DELETE",
+   "path": "/h323/devices/{deviceId}",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting. Use this API to delete a H.323/SIP device from your Zoom account."
+    ],
+    [
+     "p",
+     "Scopes: h323:write:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: h323_device:delete:device:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Update a H.323/SIP device",
+   "method": "PATCH",
+   "path": "/h323/devices/{deviceId}",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "Edit information for a H.323/SIP device from your Zoom account."
+    ],
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting."
+    ],
+    [
+     "p",
+     "Scopes: h323:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Add a meeting app",
+   "method": "POST",
+   "path": "/meetings/{meetingId}/open_apps",
+   "category": "In-Meeting Apps",
+   "info": [
+    [
+     "p",
+     "Add an auto-open app in a meeting. This endpoint lets a developer auto-open an app in a specific meeting. This is only for configuring an app to automatically open before a given session. This can't open the app while a meeting or webinar is in session."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write,meeting:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a meeting app",
+   "method": "DELETE",
+   "path": "/meetings/{meetingId}/open_apps",
+   "category": "In-Meeting Apps",
+   "info": [
+    [
+     "p",
+     "Delete a meeting auto-open app."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write,meeting:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a live meeting message",
+   "method": "DELETE",
+   "path": "/live_meetings/{meetingId}/chat/messages/{messageId}",
+   "category": "In-Meeting Features",
+   "info": [
+    [
+     "p",
+     "Delete a message in a live meeting, based on ID."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write,meeting:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Update a live meeting message",
+   "method": "PATCH",
+   "path": "/live_meetings/{meetingId}/chat/messages/{messageId}",
+   "category": "In-Meeting Features",
+   "info": [
+    [
+     "p",
+     "Update a message in a live meeting, based on ID. Prerequisites: * Have Zoom enable the DLP for the in-meeting chat feature to use this API."
+    ],
+    [
+     "p",
+     "Scopes: meeting:write,meeting:write:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:update:live_meeting_chat_message,meeting:update:live_meeting_chat_message:admin"
+    ]
+   ]
+  },
+  {
+   "title": "In-meeting controls",
+   "method": "PATCH",
+   "path": "/live_meetings/{meetingId}/events",
+   "category": "In-Meeting Features",
+   "info": [
+    [
+     "p",
+     "In-meeting controls include starting, stopping, pausing, and resuming a recording; inviting participants; updating the waiting room with a custom message; and starting, stopping, or disabling Zoom AI."
+    ],
+    [
+     "p",
+     "Note: This API's recording control only works for cloud recordings, not for local recordings."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting's join token for local recording",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/jointoken/local_recording",
+   "category": "In-Meeting Features",
+   "info": [
+    [
+     "p",
+     "Get a meeting's join token to allow for local recording. The join token lets a recording bot implemented using Zoom Meeting SDK to connect to a Zoom meeting. The recording bot can then automatically start locally recording. This supports both regular and raw local recording types."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting_token:read:admin:local_recording,meeting_token:read:local_recording"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting's token",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/token",
+   "category": "In-Meeting Features",
+   "info": [
+    [
+     "p",
+     "Get a meeting's closed caption token (caption URL). This token lets you use a third-party service to stream text to their closed captioning software to the Zoom meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Perform batch registration",
+   "method": "POST",
+   "path": "/meetings/{meetingId}/batch_registrants",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Register up to 30 registrants at once for a meeting that requires registration."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write,meeting:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting invitation",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/invitation",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Retrieve the meeting invitation note for a specific meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Create a meeting's invite links",
+   "method": "POST",
+   "path": "/meetings/{meetingId}/invite_links",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Create a batch of invitation links for a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write:admin,meeting:write"
+    ]
+   ]
+  },
+  {
+   "title": "List meeting registrants",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/registrants",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "List users that have registered for a meeting. A host or a user with admin permission can require registration for a Zoom meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:read"
+    ]
+   ]
+  },
+  {
+   "title": "Add a meeting registrant",
+   "method": "POST",
+   "path": "/meetings/{meetingId}/registrants",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Create and submit a user's registration to a meeting. See Customizing webinar registration for details on how to set the requirements for these fields. Note that there is a maximum limit of 4,999 registrants per meeting and users will see an error if the meeting's capacity is reached."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write:admin,meeting:write"
+    ]
+   ]
+  },
+  {
+   "title": "List registration questions",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/registrants/questions",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "List registration questions that will be displayed to users while registering for a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Update registration questions",
+   "method": "PATCH",
+   "path": "/meetings/{meetingId}/registrants/questions",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Update registration questions that will be displayed to users while registering for a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write,meeting:write:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Update registrant's status",
+   "method": "PUT",
+   "path": "/meetings/{meetingId}/registrants/status",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Update a meeting registrant's status by either approving, cancelling or denying a registrant from joining the meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "This API has an additional rate limit of requests per registrant, per 24-hour period. See the Rate Limits page for more information."
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting registrant",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/registrants/{registrantId}",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Retrieve details on a specific user who has registered for the meeting. A host or a user with administrative permissions can require registration for Zoom meetings."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:read"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a meeting registrant",
+   "method": "DELETE",
+   "path": "/meetings/{meetingId}/registrants/{registrantId}",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Delete a meeting registrant."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write:admin,meeting:write"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting's join token for live streaming",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/jointoken/live_streaming",
+   "category": "Live streaming",
+   "info": [
+    [
+     "p",
+     "Get a meeting's join token to allow live streaming. The join token allows a recording bot implemented using Zoom meeting SDK to connect to a Zoom meeting \"hosted by the issuer of the token\", and can call the streaming method automatically. It supports both regular live streaming, and raw streaming."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting_token:read:admin:live_streaming,meeting_token:read:live_streaming"
+    ]
+   ]
+  },
+  {
+   "title": "Get livestream details",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/livestream",
+   "category": "Live streaming",
+   "info": [
+    [
+     "p",
+     "Zoom allows users to livestream a meeting to a custom platform. Get a meeting's livestream configuration details such as Stream URL, Stream Key and Page URL."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:read"
+    ]
+   ]
+  },
+  {
+   "title": "Update a livestream",
+   "method": "PATCH",
+   "path": "/meetings/{meetingId}/livestream",
+   "category": "Live streaming",
+   "info": [
+    [
+     "p",
+     "Update a meeting's livestream information. Zoom allows users to livestream a meeting to a custom platform."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write:admin,meeting:write"
+    ]
+   ]
+  },
+  {
+   "title": "Update livestream status",
+   "method": "PATCH",
+   "path": "/meetings/{meetingId}/livestream/status",
+   "category": "Live streaming",
+   "info": [
+    [
+     "p",
+     "Zoom allows users to livestream a meeting to a custom platform. Update the status of a meeting's livestream."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write:admin,meeting:write"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting transcript",
+   "method": "GET",
+   "path": "/meetings/{meetingId}/transcript",
+   "category": "Meeting Transcript",
+   "info": [
+    [
+     "p",
+     "Return a meeting's transcript information. Use the download_url property listed in the response to download the transcript content."
+    ],
+    [
+     "p",
+     "To download the trancript, send the user's OAuth access token as a Bearer token in the Authorization header."
+    ],
+    [
+     "p",
+     "curl -H 'Authorization: Bearer <ACCESS_TOKEN>' https://{{base-domain}}//rec/meeting/transcript/download/xyz"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a meeting or webinar transcript",
+   "method": "DELETE",
+   "path": "/meetings/{meetingId}/transcript",
+   "category": "Meeting Transcript",
+   "info": [
+    [
+     "p",
+     "Delete a transcript for a meeting or webinar."
+    ],
+    [
+     "p",
+     "Scopes: recording:write,recording:write:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:delete:meeting_transcript,cloud_recording:delete:meeting_transcript:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Update participant Real-Time Media Streams (RTMS) app status",
+   "method": "PATCH",
+   "path": "/live_meetings/{meetingId}/rtms_app/status",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Update the Real-Time Media Streams (RTMS) status for a specific participant in an ongoing meeting. Zoom lets individuals control their own RTMS during a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write:admin,meeting:write"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting",
+   "method": "GET",
+   "path": "/meetings/{meetingId}",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Retrieve the given meeting's details."
+    ],
+    [
+     "p",
+     "Prerequisites"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a meeting",
+   "method": "DELETE",
+   "path": "/meetings/{meetingId}",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Delete a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write:admin,meeting:write"
+    ]
+   ]
+  },
+  {
+   "title": "Update a meeting",
+   "method": "PATCH",
+   "path": "/meetings/{meetingId}",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Updates meeting details."
+    ],
+    [
+     "p",
+     "Prerequisites"
+    ],
+    [
+     "p",
+     "Scopes: meeting:write,meeting:write:admin"
+    ]
+   ]
+  }
+ ],
+ "api13": [
+  {
+   "title": "List archived files",
+   "method": "GET",
+   "path": "/accounts/{accountId}/archive_files",
+   "category": "Archiving",
+   "info": [
+    [
+     "p",
+     "Get an account's archived meeting or webinar files."
+    ],
+    [
+     "p",
+     "Zoom's archiving solution lets account administrators set up an automated mechanism to record, collect, and archive meeting data to a third-party platform of their choice to satisfy FINRA or other compliance requirements."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting recordings",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Returns all of a meeting's recordings. Use the download_url property listed in the response to download the recording files. To access a password-protected cloud recording, send the download_access_token or the user's OAuth access token as a Bearer token in the Authorization header. For example:"
+    ],
+    [
+     "p",
+     "curl -H 'Authorization: Bearer <ACCESS_TOKEN>' https://{{base-domain}}/rec/archive/download/xyz"
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ]
+   ]
+  },
+  {
+   "title": "Delete meeting or webinar recordings",
+   "method": "DELETE",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Delete all of a meeting's or webinar's recording files."
+    ],
+    [
+     "p",
+     "Prerequisites"
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting or webinar recording's analytics details",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/analytics_details",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve a meeting or webinar recording's analytics details. Maximum duration: 1 month."
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:read:recording_analytics_details:master"
+    ],
+    [
+     "p",
+     "To get a meeting's cloud recordings, provide the meeting ID or meeting UUID. If the meeting ID is provided instead of UUID, the response will be for the latest meeting instance."
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting or webinar recording's analytics summary",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/analytics_summary",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve meeting recording's analytics summary. Maximum duration: 1 month."
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:read:recording_analytics_summary:master"
+    ],
+    [
+     "p",
+     "To get a meeting's cloud recordings, provide the meeting ID or meeting UUID. If the meeting ID is provided instead of UUID, the response will be for the latest meeting instance."
+    ]
+   ]
+  },
+  {
+   "title": "List recording registrants",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/registrants",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Get a list of registrants of a past meeting's on-demand cloud recordings. Users must register to view the recordings."
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:read:list_recording_registrants:master"
+    ]
+   ]
+  },
+  {
+   "title": "Create a recording registrant",
+   "method": "POST",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/registrants",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Register a user to gain access to On-demand cloud recordings of a previous meeting."
+    ],
+    [
+     "p",
+     "Cloud recordings of past Zoom meetings can be made on-demand. Users should be registered to view these recordings."
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get registration questions",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/registrants/questions",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve a list of questions that are displayed for users to complete when registering to view the recording of a specific meeting."
+    ],
+    [
+     "p",
+     "For on-demand meeting recordings, you can include fields with questions that will be shown to registrants when they register to view the recording."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ]
+   ]
+  },
+  {
+   "title": "Update registration questions",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/registrants/questions",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Update registration questions for users to answer while registering to view a recording."
+    ],
+    [
+     "p",
+     "For on-demand meeting recordings, you can include fields with questions that will be shown to registrants when they register to view the recording."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ]
+   ]
+  },
+  {
+   "title": "Update a registrant's status",
+   "method": "PUT",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/registrants/status",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Update a registrant's status. A registrant can either be approved or denied from viewing the on-demand recording."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting recording settings",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/settings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Retrieve settings applied to a meeting's cloud recording."
+    ],
+    [
+     "p",
+     "Response includes recording content access information, which requires the current user to have the View the recording content permission to access it."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ]
+   ]
+  },
+  {
+   "title": "Update meeting recording settings",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/settings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Update settings applied to a meeting's cloud recording. The request contains the recording content access information, which requires the current user to have the view recording content and recording editing permissions to access."
+    ],
+    [
+     "p",
+     "Learn more about enabling cloud recordings and managing cloud recording settings."
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a recording file for a meeting or webinar",
+   "method": "DELETE",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/{recordingId}",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Delete a specific recording file from a meeting or webinar. Note: To use this API, you must enable the The host can delete cloud recordings setting. Find this setting in the Recording tab of the Settings interface in the Zoom web portal."
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: cloud_recording:delete:recording_file:master"
+    ]
+   ]
+  },
+  {
+   "title": "Recover a single recording",
+   "method": "PUT",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/recordings/{recordingId}/status",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Recover a single recording file from the meeting."
+    ],
+    [
+     "p",
+     "Zoom lets users recover recordings from trash for up to 30 days from the deletion date."
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ]
+   ]
+  },
+  {
+   "title": "Recover meeting recordings",
+   "method": "PUT",
+   "path": "/accounts/{accountId}/meetings/{meetingUUID}/recordings/status",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Recover all deleted cloud recordings of a specific meeting.Zoom lets users recover recordings from trash for up to 30 days from the deletion date."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: recording:master"
+    ]
+   ]
+  },
+  {
+   "title": "List an account's recordings",
+   "method": "GET",
+   "path": "/accounts/{accountId}/recordings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Lists the cloud recordings available on an account."
+    ],
+    [
+     "p",
+     "To access a passcode protected cloud recording, send the access token through the authorization header. curl -H \"Authorization: Bearer ACCESS_TOKEN\" https://BASE_DOMAIN/rec/archive/download/xyz"
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "List all recordings",
+   "method": "GET",
+   "path": "/accounts/{accountId}/users/{userId}/recordings",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "Lists all cloud recordings for a user."
+    ],
+    [
+     "p",
+     "For user-level apps, pass the me value instead of the userId parameter. To access a user's passcode protected cloud recording, send the user's OAuth access token as a bearer token in the authorization header."
+    ],
+    [
+     "p",
+     "Example: curl -H \"Authorization: Bearer <ACCESS_TOKEN>\" https://{{base-domain}}/rec/archive/download/xyz"
+    ]
+   ]
+  },
+  {
+   "title": "List H.323/SIP devices",
+   "method": "GET",
+   "path": "/accounts/{accountId}/h323/devices",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting. Use this API to list all H.323/SIP Devices on a Zoom account."
+    ],
+    [
+     "p",
+     "Scopes: h323:master"
+    ],
+    [
+     "p",
+     "Rate Limit Label: MEDIUM"
+    ]
+   ]
+  },
+  {
+   "title": "Create a H.323/SIP device",
+   "method": "POST",
+   "path": "/accounts/{accountId}/h323/devices",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting. Use this API to add a H.323/SIP device to your Zoom account"
+    ],
+    [
+     "p",
+     "Scopes: h323:master"
+    ],
+    [
+     "p",
+     "Rate Limit Label: LIGHT"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a H.323/SIP device",
+   "method": "DELETE",
+   "path": "/accounts/{accountId}/h323/devices/{deviceId}",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting. Use this API to delete a H.323/SIP device from your Zoom account."
+    ],
+    [
+     "p",
+     "Scopes: h323:master"
+    ],
+    [
+     "p",
+     "Rate Limit Label: LIGHT"
+    ]
+   ]
+  },
+  {
+   "title": "Update a H.323/SIP device",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/h323/devices/{deviceId}",
+   "category": "H323 Devices",
+   "info": [
+    [
+     "p",
+     "Edit information for a H.323/SIP device from your Zoom account."
+    ],
+    [
+     "p",
+     "A H.323 or SIP device can make a video call to a Room Connector to join a Zoom cloud meeting. A Room Connector can also call out to a H.323 or SIP device to join a Zoom cloud meeting."
+    ],
+    [
+     "p",
+     "Scopes: h323:master"
+    ]
+   ]
+  },
+  {
+   "title": "In-meeting controls",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/live_meetings/{meetingId}/events",
+   "category": "In-Meeting Features",
+   "info": [
+    [
+     "p",
+     "In-meeting controls include starting, stopping, pausing, and resuming a recording; inviting participants; updating the waiting room with a custom message; and starting, stopping, or disabling Zoom AI."
+    ],
+    [
+     "p",
+     "Note: This API's recording control only works for cloud recordings, not for local recordings."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting's token",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/token",
+   "category": "In-Meeting Features",
+   "info": [
+    [
+     "p",
+     "Get a meeting's closed caption token (caption URL). This token lets you use a third-party service to stream text to their closed captioning software to the Zoom meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Perform batch registration",
+   "method": "POST",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/batch_registrants",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Register up to 30 registrants at once for a meeting that requires registration."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get meeting invitation",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/invitation",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Retrieve the meeting invitation note for a specific meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Create a meeting's invite links",
+   "method": "POST",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/invite_links",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Create a batch of invitation links for a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "List meeting registrants",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/registrants",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "List users that have registered for a meeting. A host or a user with admin permission can require registration for a Zoom meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Add a meeting registrant",
+   "method": "POST",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/registrants",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Create and submit a user's registration to a meeting. See Customizing webinar registration for details on how to set the requirements for these fields. Note that there is a maximum limit of 4,999 registrants per meeting and users will see an error if the meeting's capacity is reached."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "List registration questions",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/registrants/questions",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "List registration questions that will be displayed to users while registering for a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Update registration questions",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/registrants/questions",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Update registration questions that will be displayed to users while registering for a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Update registrant's status",
+   "method": "PUT",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/registrants/status",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Update a meeting registrant's status by either approving, cancelling or denying a registrant from joining the meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "This API has an additional rate limit of requests per registrant, per 24-hour period. See the Rate Limits page for more information."
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting registrant",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/registrants/{registrantId}",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Retrieve details on a specific user who has registered for the meeting. A host or a user with administrative permissions can require registration for Zoom meetings."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a meeting registrant",
+   "method": "DELETE",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/registrants/{registrantId}",
+   "category": "Invitation & Registration",
+   "info": [
+    [
+     "p",
+     "Delete a meeting registrant."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get livestream details",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/livestream",
+   "category": "Live streaming",
+   "info": [
+    [
+     "p",
+     "Zoom allows users to livestream a meeting to a custom platform. Get a meeting's livestream configuration details such as Stream URL, Stream Key and Page URL."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Update a livestream",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/livestream",
+   "category": "Live streaming",
+   "info": [
+    [
+     "p",
+     "Update a meeting's livestream information. Zoom allows users to livestream a meeting to a custom platform."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Update livestream status",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/livestream/status",
+   "category": "Live streaming",
+   "info": [
+    [
+     "p",
+     "Zoom allows users to livestream a meeting to a custom platform. Update the status of a meeting's livestream."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Get a meeting",
+   "method": "GET",
+   "path": "/accounts/{accountId}/meetings/{meetingId}",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Retrieve the given meeting's details."
+    ],
+    [
+     "p",
+     "Prerequisites"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Delete a meeting",
+   "method": "DELETE",
+   "path": "/accounts/{accountId}/meetings/{meetingId}",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Delete a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Update a meeting",
+   "method": "PATCH",
+   "path": "/accounts/{accountId}/meetings/{meetingId}",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Updates meeting details."
+    ],
+    [
+     "p",
+     "Prerequisites"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Update meeting status",
+   "method": "PUT",
+   "path": "/accounts/{accountId}/meetings/{meetingId}/status",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Update the status of a meeting."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "List past meeting instances",
+   "method": "GET",
+   "path": "/accounts/{accountId}/past_meetings/{meetingId}/instances",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Return a list of past meeting instances."
+    ],
+    [
+     "p",
+     "Prerequisites"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "List meetings",
+   "method": "GET",
+   "path": "/accounts/{accountId}/users/{userId}/meetings",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "List a meeting host user's scheduled meetings. For user-level apps, pass the me value instead of the userId parameter."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "Create a meeting",
+   "method": "POST",
+   "path": "/accounts/{accountId}/users/{userId}/meetings",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "Creates a meeting for a user. For user-level apps, pass the me value instead of the userId parameter."
+    ],
+    [
+     "p",
+     "Prerequisites:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:master"
+    ]
+   ]
+  }
+ ],
+ "api14": [
+  {
+   "title": "meeting.participant_jbh_waiting",
+   "method": "POST",
+   "path": "meeting.participant_jbh_waiting",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Participant waiting for host to join event is triggered every time an attendee has been waiting for the host to join the meeting for at least 30 seconds."
+    ],
+    [
+     "p",
+     "NOTE For native clients and SDKs, the Participant waiting for host to join event is triggered every time an attendee using the native client has been waiting for the host to join the meeting for at least 30 seconds. For web clients and SDKs, this webhook fires immediately."
+    ],
+    [
+     "p",
+     "When scheduling a meeting, the organizer or host of the meeting can enable the Enable join before host option. This allows attendees to join the meeting before the host of the meeting arrives. This meeting also starts as soon as the first meeting participant joins."
+    ]
+   ]
+  },
+  {
+   "title": "meeting.summary_recovered",
+   "method": "POST",
+   "path": "meeting.summary_recovered",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting summary has been recovered from trash event is triggered every time one of your app users or account users recovers a summary from the trash."
+    ],
+    [
+     "p",
+     "Scopes: meeting_summary:read:admin,meeting_summary:read,meeting_summary:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:summary:master,meeting:read:summary,meeting:read:summary:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_left_breakout_room",
+   "method": "POST",
+   "path": "meeting.participant_left_breakout_room",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting participant has left a breakout room event is triggered when a meeting participant leaves a meeting breakout room."
+    ],
+    [
+     "p",
+     "Breakout rooms are sessions that are split off from the main Zoom meeting. They let participants meet in smaller groups and are completely isolated in terms of audio and video from the main session."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.device_tested",
+   "method": "POST",
+   "path": "meeting.device_tested",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting Device Tested event is triggered every time a user completes a connected device test."
+    ],
+    [
+     "p",
+     "When a user joins a meeting, they choose to test their connected camera, microphone, and speaker devices. The Zoom client performs a test for the selected device and prompts a user to confirm whether the device works."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.summary_shared",
+   "method": "POST",
+   "path": "meeting.summary_shared",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting summary has been shared event is triggered every time one of your app users or account users shares a meeting summary."
+    ],
+    [
+     "p",
+     "Scopes: meeting_summary:read:admin,meeting_summary:read,meeting_summary:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:summary:master,meeting:read:summary,meeting:read:summary:admin"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.chat_message_file_downloaded",
+   "method": "POST",
+   "path": "webinar.chat_message_file_downloaded",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The In-webinar chat message file has been downloaded event is triggered when a message file from a webinar is downloaded. The webhook is needed to enable the DLP option in the web portal."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: webinar:read:chat_message,webinar:read:chat_message:admin"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.deleted",
+   "method": "POST",
+   "path": "webinar.deleted",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Webinar has been deleted event is triggered every time a webinar scheduled by one of your app users or account users, is deleted."
+    ],
+    [
+     "p",
+     "A webinar host or a user with admin privileges can delete a scheduled webinar. Users can delete a webinar using the Delete feature for a webinar, from the Zoom Web Portal or the Zoom Client App. Alternatively, users can use the Delete a webinar API to delete webinars programmatically."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ]
+   ]
+  },
+  {
+   "title": "recording.registration_approved",
+   "method": "POST",
+   "path": "recording.registration_approved",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "The View registrant has approved for this recording event is triggered every time a registrant is approved to view a cloud recording."
+    ],
+    [
+     "p",
+     "Cloud recordings of Zoom meetings and webinars can be made on-demand. With on-demand recordings, users can view the recordings of past meetings and webinars at any time as long as they have not been removed. To view these recordings, users can register manually by filling out the registration form that pops up when users click on the Recording URL. After the registration, registrants that are approved will be able to view the recording."
+    ],
+    [
+     "p",
+     "An account owner, a host of the meeting/webinar or a user with admin privileges can customize the cloud recording registration approval settings. If the Automatically Approve setting is enabled, registrants can view the recording automatically after a successful registration. If the Manually Approve setting is enabled, the registrants must be manually approved before they can view the recording."
+    ]
+   ]
+  },
+  {
+   "title": "meeting.risk_alert",
+   "method": "POST",
+   "path": "meeting.risk_alert",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The At-Risk Meeting Notifier event is triggered every time someone posts a Zoom meeting link to a social media account, such as Reddit or Twitter. The webhook sends the event to an authorized OAuth app."
+    ],
+    [
+     "p",
+     "The At-Risk Meeting Notifier (ARMN) scans public posts on social media sites and other public online resources for Zoom meeting links. When it finds publicly-posted meeting information indicating that a given meeting may be at high risk of being disrupted, Zoom notifies account owners and admins via email."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.aic_transcript_completed",
+   "method": "POST",
+   "path": "meeting.aic_transcript_completed",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The AIC transcript completed triggers when the meeting transcript file is completed after a meeting or webinar ends."
+    ],
+    [
+     "p",
+     "Scopes: meeting_summary:read,meeting_summary:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:summary:admin,meeting:read:summary"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.participant_feedback",
+   "method": "POST",
+   "path": "webinar.participant_feedback",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Get participant survey feedback for webinars event is triggered every time an attendee completes an end-of-webinar feedback survey for a webinar. A webinar attendee is a webinar participant or the host."
+    ],
+    [
+     "p",
+     "Enable Event Subscriptions for your Marketplace app with:"
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_joined_waiting_room",
+   "method": "POST",
+   "path": "meeting.participant_joined_waiting_room",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Participant joined a waiting room event is triggered every time an attendee joins a waiting room prior to being admitted to the meeting. The meeting host must be a user in your account or a user in any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "The waiting room feature allows the host to control when participants join a meeting. When a participant attempts to join a meeting with this feature enabled, the participant is first admitted to the waiting room. The meeting host can then admit attendees one by one or hold all attendees in the waiting room and admit them all at once."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.ai_companion_assets_deleted",
+   "method": "POST",
+   "path": "meeting.ai_companion_assets_deleted",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The AI Companion assets deleted event is triggered when all AI Companion meeting assets, such as transcripts and summaries, are deleted during a live meeting."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:ai_companion,meeting:read:ai_companion:admin"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.converted_to_meeting",
+   "method": "POST",
+   "path": "webinar.converted_to_meeting",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Webinar has been converted to a Meeting event is triggered every time one of your app users or account users converts a webinar into a meeting."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read,webinar:read:admin,webinar:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: webinar:read:webinar:master,webinar:read:webinar,webinar:read:webinar:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_phone_callout_ringing",
+   "method": "POST",
+   "path": "meeting.participant_phone_callout_ringing",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Invited party's phone (call out) ringing event is triggered every time a user's phone rings when they are invited to join a meeting through phone (call out)."
+    ],
+    [
+     "p",
+     "Enable Event Subscriptions for your Marketplace app with:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_jbh_joined",
+   "method": "POST",
+   "path": "meeting.participant_jbh_joined",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Participant joined meeting before host event is triggered every time an attendee joins a meeting before the host. The host of the meeting must be a user in your account or a user in any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "When scheduling a meeting, the organizer or host of the meeting can enable the Enable join before host option. This allows attendees to join the meeting before the host of the meeting arrives. This meeting also starts as soon as the first meeting participant joins."
+    ],
+    [
+     "p",
+     "If this option is disabled, participants are prompted to wait for the host to arrive before joining the meeting."
+    ]
+   ]
+  },
+  {
+   "title": "meeting.invitation_accepted",
+   "method": "POST",
+   "path": "meeting.invitation_accepted",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Invited party answered a meeting invitation event is triggered every time an invitation's recipient accepts an invitation to join a meeting or video call. This event is only suitable for triggering with the ZOOM client."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:invitation,meeting:read:invitation:admin"
+    ]
+   ]
+  },
+  {
+   "title": "recording.archive_files_completed",
+   "method": "POST",
+   "path": "recording.archive_files_completed",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "The Recording Archive Files Completed event is triggered every time the archived files of a meeting or webinar become available to download."
+    ],
+    [
+     "p",
+     "Zoom's meeting and webinar archiving solution allows account administrators to set up an automated mechanism to collect and archive meeting data to a 3rd party platform of their choice. This helps to satisfy FINRA or other compliance requirements."
+    ],
+    [
+     "p",
+     "The archiving process begins once a meeting or webinar, hosted by an account that has enabled the archiving feature, begins. The archiving of the meeting data completes after a meeting or webinar ends."
+    ]
+   ]
+  },
+  {
+   "title": "meeting.alert",
+   "method": "POST",
+   "path": "meeting.alert",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting issues alert event is triggered every time a service issue is encountered during a meeting scheduled by a user in your account or in accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "Zoom monitors meeting statistics in regards to the quality of service for each meeting. The following quality metrics can trigger an alert:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.chat_message_file_sent",
+   "method": "POST",
+   "path": "meeting.chat_message_file_sent",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The In-meeting chat message file received event is triggered when a meeting's message file is available to view or download. The event is sent to the configured endpoint in your Marketplace app."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:read,meeting:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:chat_message:master,meeting:read:chat_message,meeting:read:chat_message:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.deleted",
+   "method": "POST",
+   "path": "meeting.deleted",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting has been deleted event is triggered every time a meeting scheduled by one of your app users or account users, is deleted."
+    ],
+    [
+     "p",
+     "A meeting host or a user with admin privileges can delete a scheduled meeting. Users can delete a meeting manually using the Delete feature for a meeting via the Zoom web portal or the Zoom client. Users can also programmatically delete meetings through the Delete a Meeting API."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_joined",
+   "method": "POST",
+   "path": "meeting.participant_joined",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Participant or Host joined meeting event is triggered every time an attendee joins a meeting. A meeting attendee is a meeting participant or the host. The meeting host must be a user in your account or a user in any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:participant:master,meeting:read:participant,meeting:read:participant:admin"
+    ]
+   ]
+  },
+  {
+   "title": "user.tsp_deleted",
+   "method": "POST",
+   "path": "user.tsp_deleted",
+   "category": "TSP",
+   "info": [
+    [
+     "p",
+     "The A user's TSP account was deleted event is triggered every time a TSP user account is deleted."
+    ],
+    [
+     "p",
+     "Zoom allows certain carrier partners to provision Telephony Service Provider (TSP) audio to users. For users to use TSP audio, carrier partners must create a TSP user account with Zoom for the users. Zoom account owners and admins can delete an existing TSP user account."
+    ],
+    [
+     "p",
+     "Scopes: tsp:read:admin,tsp:write:admin,tsp:read,tsp:write,tsp:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.ai_companion_started",
+   "method": "POST",
+   "path": "meeting.ai_companion_started",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The AI Companion started event is triggered when a user starts the AI Companion during a live meeting."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:ai_companion,meeting:read:ai_companion:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.invitation_dispatched",
+   "method": "POST",
+   "path": "meeting.invitation_dispatched",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Invited party's Zoom is ringing event is triggered every time a user sends an invitation to join a meeting or video call to one or more recipients."
+    ],
+    [
+     "p",
+     "This event is only suitable for triggering with the ZOOM client."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.ended",
+   "method": "POST",
+   "path": "webinar.ended",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The End Webinar event is triggered every time a user in your account or your app ends a webinar."
+    ],
+    [
+     "p",
+     "Zoom users with a Webinar Plan have permissions for creating and managing webinars. Zoom Video Webinar allows users to broadcast a Zoom meeting to up to 1000 attendees. A webinar host can start and end a webinar."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.converted_to_webinar",
+   "method": "POST",
+   "path": "meeting.converted_to_webinar",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting has been converted to a Webinar event is triggered every time one of your app users or account users converts a meeting into a webinar."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin,meeting:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:meeting:master,meeting:read:meeting,meeting:read:meeting:admin"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.recovered",
+   "method": "POST",
+   "path": "webinar.recovered",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Webinar has been recovered event is triggered every time a user recovers a previously-deleted webinar. The user must be a user on your account or on any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "Zoom users can restore previously-deleted webinars for up to one week after deletion. Any invitations, links, and webinar IDs sent prior to the webinar's deletion will still work after a user recovers it."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.participant_role_changed",
+   "method": "POST",
+   "path": "webinar.participant_role_changed",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Participant role changed event is triggered every time a host or webinar attendee changes the role during a webinar created by one of your app users or account users. A webinar host can invite other users to attend the webinar."
+    ],
+    [
+     "p",
+     "Zoom users with a Webinar plan have access to creating and managing webinars. Zoom webinars let users to broadcast a Zoom meeting to up to 1,000 attendees."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_jbh_waiting_left",
+   "method": "POST",
+   "path": "meeting.participant_jbh_waiting_left",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Waiting participant left meeting before host joined event is triggered every time an attendee waiting for the host to join the meeting leaves before the host. The host of the meeting must be a user in your account or users in any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "When scheduling a meeting, the organizer or host of the meeting can enable the Enable join before host option. This allows attendees to join the meeting before the host of the meeting arrives. This meeting also starts as soon as the first meeting participant joins."
+    ],
+    [
+     "p",
+     "If this option is disabled, participants are prompted to wait for the host to arrive before joining the meeting."
+    ]
+   ]
+  },
+  {
+   "title": "user.tsp_created",
+   "method": "POST",
+   "path": "user.tsp_created",
+   "category": "TSP",
+   "info": [
+    [
+     "p",
+     "The A user's TSP account was created event is triggered every time a TSP user account is created in Zoom."
+    ],
+    [
+     "p",
+     "Zoom allows certain carrier partners to provision Telephony Service Provider (TSP) audio to users. For users to use TSP audio, carrier partners must create a TSP user account with Zoom for the users."
+    ],
+    [
+     "p",
+     "Scopes: tsp:read:admin,tsp:write:admin,tsp:read,tsp:write,tsp:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.breakout_room_sharing_ended",
+   "method": "POST",
+   "path": "meeting.breakout_room_sharing_ended",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The User in breakout room stopped sharing event is triggered when a user in a breakout room ends their content-sharing, such as their desktop or the classic whiteboard."
+    ],
+    [
+     "p",
+     "Breakout rooms are sessions that are split off from the main Zoom meeting. They allow the participants to meet in smaller groups and are completely isolated in terms of audio and video from the main session."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.updated",
+   "method": "POST",
+   "path": "meeting.updated",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting has been updated event is triggered when a meeting scheduled by one of your app users or account users is updated."
+    ],
+    [
+     "p",
+     "Meeting hosts or users with admin privileges can update scheduled meetings."
+    ],
+    [
+     "p",
+     "You can update the meeting manually through the Edit feature in the Zoom web portal or the Zoom client, or programmatically update a meeting through the Update a meeting API."
+    ]
+   ]
+  },
+  {
+   "title": "meeting.ai_companion_stopped",
+   "method": "POST",
+   "path": "meeting.ai_companion_stopped",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The AI Companion stopped event is triggered when a user stops the AI Companion during a live meeting."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read,meeting:read:admin"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:ai_companion,meeting:read:ai_companion:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.registration_denied",
+   "method": "POST",
+   "path": "meeting.registration_denied",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting Registration has been denied event is triggered every time a registrant is denied from participating in a meeting."
+    ],
+    [
+     "p",
+     "A host with the Pro user type can enable the Registration feature when scheduling or updating a meeting. By enabling registration for meetings, participants must fill out a registration form receive information about joining the meeting."
+    ],
+    [
+     "p",
+     "A host can manually reject registrant. Hosts can also programmatically reject attendees via the Update registrant's status API."
+    ]
+   ]
+  },
+  {
+   "title": "webinar.registration_denied",
+   "method": "POST",
+   "path": "webinar.registration_denied",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Webinar Registration has been denied event is triggered every time one of your app users or account users denies a user's registration."
+    ],
+    [
+     "p",
+     "Scheduling a Webinar with registration requires registrants to complete a brief form before receiving the link to join the Webinar.Webinar Registration options can be customized by a Zoom admin or a Webinar host. This customization allows them to choose whether to approve attendees automatically or manually."
+    ],
+    [
+     "p",
+     "When the registration is set to be approved manually, a pending registrant can be denied from joining the Webinar. To deny a registrant manually, navigate to your Webinars page and click on the name of the Webinar. Click Edit to the right of Manage Attendees option, select the user and click Deny. Alternatively, the registrant can be denied using the Update registrant's status API."
+    ]
+   ]
+  },
+  {
+   "title": "meeting.registration_approved",
+   "method": "POST",
+   "path": "meeting.registration_approved",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting Registration has been approved event is triggered every time a registrant is approved for the meeting. The meeting host should be a user on your account or a user of your webhook-enabled app."
+    ],
+    [
+     "p",
+     "A meeting host or a user with admin privileges can restrict meeting registrations by manually approving registrants. With the Manually Approve option enabled for meeting registrations, the host of the meeting must approve registrants before they receive information about how to join the meeting."
+    ],
+    [
+     "p",
+     "Meeting hosts can approve an attendee's meeting invitation via the Zoom web portal. To do this, navigate to the scheduled meeting's page and click Edit next to the Manage Attendees section. Select the attendee to approve in the Pending Approval section, then click Approve."
+    ]
+   ]
+  },
+  {
+   "title": "webinar.participant_left",
+   "method": "POST",
+   "path": "webinar.participant_left",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Participant/Host left webinar event is triggered every time a host of a webinar or an attendee leaves the webinar. The host must be a user on your account or on other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "Zoom users with a Webinar Plan have access to creating and managing Webinars. Zoom Video Webinar allows users to broadcast a Zoom meeting to up to 1000 attendees."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ]
+   ]
+  },
+  {
+   "title": "recording.batch_deleted",
+   "method": "POST",
+   "path": "recording.batch_deleted",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "The Batch recording deleted event is triggered every time one of your app users or account users permanently deletes one or more cloud recordings."
+    ],
+    [
+     "p",
+     "When a user initially deletes a recording, it is sent to the trash. At this stage, the recording can still be recovered for up to 30 days after deletion. To permanently delete a recording, users must delete it from the trash."
+    ],
+    [
+     "p",
+     "Users can permanently delete a recording via the Delete meeting recordings API with the delete query parameter or in the Zoom web portal."
+    ]
+   ]
+  },
+  {
+   "title": "webinar.alert",
+   "method": "POST",
+   "path": "webinar.alert",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Webinar issues alert event is triggered every time a Webinar hosted by one of your app users or account users, encounters a service issue."
+    ],
+    [
+     "p",
+     "Zoom monitors the Webinar statistics in regard to the quality of service for each Webinar. An account owner or a user with admin permissions on a Business or higher plan can view these statistics via Dashboard. The following quality metrics can trigger an alert:"
+    ],
+    [
+     "p",
+     "To receive notifications for this event, you must meet the following prerequisites."
+    ]
+   ]
+  },
+  {
+   "title": "webinar.chat_message_sent",
+   "method": "POST",
+   "path": "webinar.chat_message_sent",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The In-webinar chat message received event is triggered when a user sends a public or private chat message during a webinar using the chat feature. The event is sent to the configured endpoint in your Marketplace app."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: webinar:read:chat_message:master,webinar:read:chat_message,webinar:read:chat_message:admin"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.chat_message_file_sent",
+   "method": "POST",
+   "path": "webinar.chat_message_file_sent",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The In-webinar chat message file received event is triggered when a message file of a webinar is available to view or download. The event is sent to the configured endpoint in your Marketplace app."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:read,webinar:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: webinar:read:chat_message:master,webinar:read:chat_message,webinar:read:chat_message:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.ended",
+   "method": "POST",
+   "path": "meeting.ended",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The End Meeting event is triggered every time a meeting host ends the meeting. The host must be a user in your account or a user in any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:meeting:master,meeting:read:meeting,meeting:read:meeting:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_joined_breakout_room",
+   "method": "POST",
+   "path": "meeting.participant_joined_breakout_room",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting participant has joined a breakout room event is triggered when a meeting participant joins a meeting breakout room."
+    ],
+    [
+     "p",
+     "Breakout rooms are sessions that are split off from the main Zoom meeting. They let participants meet in smaller groups and are completely isolated in terms of audio and video from the main session."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_left_waiting_room",
+   "method": "POST",
+   "path": "meeting.participant_left_waiting_room",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Participant left a waiting room event is triggered every time a meeting host does not admit a participant to the meeting and removes the participant from the waiting room. This event also triggers if a participant leaves the waiting room. The meeting host must be a user in your account or a user in any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "The waiting room feature allows the host to control when participants join a meeting. When a participant attempts to join a meeting with this feature enabled, the participant is first admitted to the waiting room. The meeting host can then admit attendees one by one or hold all attendees in the waiting room and admit them all at once."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.started",
+   "method": "POST",
+   "path": "meeting.started",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Start Meeting event is triggered every time a meeting host starts a meeting. The meeting host must either be a user on your account or a user of your webhook-enabled app."
+    ],
+    [
+     "p",
+     "A meeting host can start a meeting from the Zoom desktop client for Mac, PC or Linux, the Zoom app for Android or iOS, a web browser, or an H.323 or SIP device."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.registration_cancelled",
+   "method": "POST",
+   "path": "meeting.registration_cancelled",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting Registration has been canceled event is triggered every time a registration is canceled for a meeting. The meeting host should be a user on your account or a user of your webhook-enabled app."
+    ],
+    [
+     "p",
+     "A host with the Pro user type can enable the Registration feature when scheduling or updating a meeting. By enabling registration for meetings, participants must fill out a registration form receive information about joining the meeting."
+    ],
+    [
+     "p",
+     "Meeting attendees can cancel their registration at any time. A meeting host can also cancel an attendee's meeting invitation via the Zoom web portal. To do this, navigate to the scheduled meeting's page and click Edit next to the Manage Attendees section. The Approved section will display all approved attendees. Select the attendee whose meeting registration you want to revoke and click Cancel Registration."
+    ]
+   ]
+  },
+  {
+   "title": "meeting.summary_completed",
+   "method": "POST",
+   "path": "meeting.summary_completed",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting summary has been completed event is triggered every time the summary of the meeting is made available for one of your app users or account users after the summarized meeting/webinar ends."
+    ],
+    [
+     "p",
+     "Scopes: meeting_summary:read:admin,meeting_summary:read,meeting:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:summary:master,meeting:read:summary,meeting:read:summary:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_left",
+   "method": "POST",
+   "path": "meeting.participant_left",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Participant/Host left meeting event is triggered every time an attendee leaves a meeting. A meeting attendee is a meeting participant or the host. The meeting host must be a user in your account or a user in any other accounts that have installed your webhook-enabled app."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ],
+    [
+     "p",
+     "Granular Scopes: meeting:read:participant:master,meeting:read:participant,meeting:read:participant:admin"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_phone_callout_rejected",
+   "method": "POST",
+   "path": "meeting.participant_phone_callout_rejected",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Invited party rejected a meeting invitation through phone (call out) event is triggered every time a user rejects an invitation to join a meeting through phone (call out)."
+    ],
+    [
+     "p",
+     "Enable Event Subscriptions for your Marketplace app with:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.participant_phone_callout_accepted",
+   "method": "POST",
+   "path": "meeting.participant_phone_callout_accepted",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Invited party answered a meeting invitation through phone (call out) event is triggered every time a user accepts an invitation to join a meeting through phone (call out)."
+    ],
+    [
+     "p",
+     "Enable Event Subscriptions for your Marketplace app with:"
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "webinar.sharing_started",
+   "method": "POST",
+   "path": "webinar.sharing_started",
+   "category": "Webinars",
+   "info": [
+    [
+     "p",
+     "The Webinar Sharing Started event is triggered every time one of your app users or account users share their screen during a Webinar."
+    ],
+    [
+     "p",
+     "Zoom supports screen sharing by host or panelists on desktop, tablet and mobile devices running Zoom during Webinars."
+    ],
+    [
+     "p",
+     "Scopes: webinar:read:admin,webinar:write:admin,webinar:read,webinar:write,webinar:master"
+    ]
+   ]
+  },
+  {
+   "title": "meeting.registration_created",
+   "method": "POST",
+   "path": "meeting.registration_created",
+   "category": "Meetings",
+   "info": [
+    [
+     "p",
+     "The Meeting Registration has been created event is triggered every time a user registers for a meeting."
+    ],
+    [
+     "p",
+     "A host with the Pro user type can enable the Registration feature when scheduling or updating a meeting. By enabling registration for meetings, participants must fill out a registration form receive information about joining the meeting. You can also programmatically register a participant via the Add Meeting Registrant API."
+    ],
+    [
+     "p",
+     "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+    ]
+   ]
+  },
+  {
+   "title": "recording.recovered",
+   "method": "POST",
+   "path": "recording.recovered",
+   "category": "Cloud Recording",
+   "info": [
+    [
+     "p",
+     "This event is triggered when a user recovers a recording from the trash."
+    ],
+    [
+     "p",
+     "Zoom allows users to recover their cloud recordings from the trash within 30 days of deletion. You can recover a deleted cloud recording via the Recordings tab in the Zoom web client or via the Recover meeting recordings API."
+    ],
+    [
+     "p",
+     "Scopes: recording:read:admin,recording:write:admin,recording:read,recording:write,recording:master"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import symbol as sym %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b.css">{% if kind=='competitions' %}<link rel="stylesheet" href="/static/wave2_a.css">{% endif %}{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_b.js"></script>{% if kind=='competitions' %}<script defer src="/static/wave2_a.js"></script>{% endif %}{% endblock %}
+{% macro vote(row) %}<button class="wb-vote" aria-label="Upvote" aria-pressed="{{ 'true' if row.voted and not (g.guest and row.href.startswith('/competitions/')) else 'false' }}" data-act="upvote" data-href="{{ row.href }}">{{ sym('arrow_drop_up',20) }}<span>{{ row.votes + row.voted }}</span></button>{% endmacro %}
+{% macro more(row, horizontal=false) %}<button class="wb-more" aria-label="More options" data-menu="{{ row.href }}">{{ sym('more_horiz' if horizontal else 'more_vert',18) }}</button>{% endmacro %}
+{% macro close() %}<button type="button" class="wb-close" aria-label="Close" data-dismiss>{{ sym('close') }}</button>{% endmacro %}
+{% block content %}
+<div class="wb wb-{{ kind }}" data-kind="{{ kind }}">
+{% if kind=='datasets' %}<style>
+.dataset-article .wb-table td:first-child,.dataset-article .wc-filetree summary{white-space:nowrap!important;overflow-wrap:normal!important}
+.dataset-article .wb-explorer .wb-heading{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.dataset-article .wb-explorer .wb-heading h2{margin:0 auto 0 0}
+.dataset-article .wb-explorer .wb-heading :is(a,button){display:grid;place-items:center;width:36px;height:36px}
+.dataset-article aside>h3{margin-top:22px}
+.dataset-article>div,.dataset-article aside{min-width:0}.dataset-article .wb-table td,#readme-full td{white-space:normal;overflow-wrap:anywhere;vertical-align:top;line-height:22px;padding:10px}.dataset-article .wb-prose li{margin:6px 0 6px 24px;list-style:disc}.wb #dataset-download{width:min(550px,92vw)}#dataset-download pre{background:#f7f7f7;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:18px}#dataset-download p{margin:18px 0}#dataset-download p a{display:inline-flex;align-items:center;gap:12px}.wb #readme-full{width:90vw;max-height:90vh;overflow:auto}.wb #readme-full p{margin:16px 0}
+</style>{% endif %}
+{% block screen %}{% endblock %}
+{% if kind=='competitions' %}
+<dialog id="ca-options" class="ca-popup"><button data-open="ca-collection">{{ sym('create_new_folder',20) }}Add to Collection</button><button data-act="bookmark">{{ sym('bookmark_border',20) }}<span>Bookmark</span></button></dialog>
+<dialog id="ca-collection">{{ close() }}<h2>Add to Collection</h2><form method="post" action="/work/collections"><input name="href" type="hidden"><label>Collection name<input name="title" required></label><button class="wb-btn dark">Create</button></form></dialog>
+<dialog id="ca-identity"><div>{{ sym('how_to_reg',130) }}</div><div><h2>To continue, please verify your identity</h2><p>Verifying your identity helps us ensure competitions remain fair and equitable. Scarce resources such as TPUs and Benchmark Models also require identity verification. You'll complete verification with a smartphone or webcam on Persona, a trusted 3rd-party service.</p><div class="ca-end"><button data-dismiss>Cancel</button><button class="wb-btn dark" data-open="ca-persona">Continue to Persona</button></div></div></dialog>
+<dialog id="ca-persona">{{ close() }}<h2>Identity verification</h2><p>Verification requires a connection to Persona.</p></dialog>
+<dialog id="ca-phone">{{ close() }}<h2>Phone verification</h2><p>Please verify your phone number to reply to this topic.</p></dialog>
+{% endif %}
+<dialog id="wb-menu">{{ close() }}<button data-act="bookmark">{{ sym('bookmark_border',20) }}<span>Bookmark</span></button><button data-copy>{{ sym('link',20) }}Copy link</button></dialog>
+<div class="wb-toast" hidden role="status"></div>
+</div>
+{% endblock %}

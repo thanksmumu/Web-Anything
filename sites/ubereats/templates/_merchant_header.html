@@ -1,0 +1,13 @@
+<header class="wb-bar"><nav>
+  <a href="/merchants" aria-label="Go to the Merchant website"><img width="98" src="/static/wave2_b/merchant-logo.svg" alt="Uber Eats for Merchants"></a>
+  {% if not signup %}
+  <div class="wb-mainnav"><a href="/merchants/us/en/why-uber">Why Uber</a>
+    {% for section in ['Solutions','Business types','Resources'] %}<details><summary>{{section}} {{graphic('down',18)}}</summary><div>{% for link in links if link.section==section %}{% if link.title=='Contact us' %}<button data-open="wb-help">Contact us</button>{% else %}<a href="{{link.path|partner_link}}">{{link.title}}</a>{% endif %}{% endfor %}</div></details>{% endfor %}
+    <a href="/merchants/partner/us/en/pricing">Pricing</a>
+  </div>{% endif %}
+  <div class="wb-right"><button data-open="languages" aria-label="Change language">{{graphic('world',16)}} {{'ES' if spanish else '中文' if prefs.language=='中文' else 'EN'}}</button>
+  {% if not signup %}<button data-open="wb-help">Get support</button>{% endif %}
+  {% if saved %}<details><summary>{{details.first or 'Alex'}} {{graphic('down',18)}}</summary><div><a href="{{manager_path}}">Uber Eats Manager</a><form action="/merchants/logout" method="post"><button>Logout</button></form></div></details>
+  {% else %}<details><summary>{{graphic('person',16)}} Log in</summary><div><a href="/signin?next=/merchants/us/en/services/uber-direct">Uber Direct</a><a href="{{manager_path}}">Uber Eats Manager</a></div></details>{% endif %}
+  {% if page %}<a class="wb-start" href="{{signup_path}}">Get started</a>{% elif not signup %}<button data-open="wb-apply">Get started</button>{% endif %}</div>
+</nav></header>

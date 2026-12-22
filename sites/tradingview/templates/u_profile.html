@@ -1,0 +1,72 @@
+{% extends 'u_layout.html' %}
+{% from 'u_art.html' import art %}
+{% block title %}Trader {{ profile.name }} — Trading Ideas &amp; Charts — TradingView{% endblock %}
+{% block surface %}
+<div class="ua-page" data-author="{{ profile.name }}">
+  <section class="ua-profile">
+    {% if profile.avatar %}<img class="ua-avatar" src="{{ profile.avatar }}" alt="{{ profile.name }}">{% endif %}
+    <div class="ua-main">
+      <div class="ua-name"><h1>{{ profile.name }}</h1>
+        {% if profile.badge %}<a href="{{ destination('/pricing/','Pricing') }}" class="ua-badge">{{ profile.badge }}</a>{% elif profile.name in ['LonesomeTheBlue','Zeiierman'] %}<span class="ua-wizard">Wizard</span>{% elif profile.name in ['TradingView','vanathi'] %}{{ mark('staff') }}{% endif %}
+        <small class="{{ 'online' if profile.status=='Online' }}">{{ profile.status }}</small>
+      </div>
+      <div class="ua-stats">
+        {% for label in ['Followers','Following','Ideas','Scripts'] %}<button {{ 'data-network' if loop.index < 3 else 'data-jump' }}="{{ label }}">{{ label }}<span>{{ profile[label|lower] }}</span></button>{% endfor %}
+      </div>
+      {% if profile.bio %}<div class="ua-bio">{{ profile.bio }}</div>{% endif %}
+      <div class="ua-joined">{{ mark('joined') }} {{ profile.joined }}{% if profile.networks %}<span>·</span>Also on:
+        {% for network in profile.networks.split('|') %}{% if network=='Website' and profile.name=='TradingView' %}<a href="/" aria-label="Website" title="Website">{{ mark(network) }}</a>{% else %}<button aria-label="{{ network }}" title="{{ network }}" data-info="{{ profile.name }} on {{ network }}" data-text="{{ profile.bio }}">{{ mark(network) }}</button>{% endif %}{% endfor %}{% endif %}
+      </div>
+    </div>
+    <div class="ua-actions">
+      <button class="ua-primary" {{ 'data-follow' if current_user.signed_in else 'data-login' }} aria-pressed="{{ 'true' if following else 'false' }}">{{ 'Following' if following else 'Follow' }}</button>
+      <button aria-label="Message" {{ 'data-message' if current_user.signed_in else 'data-login' }}>{{ mark('Message') }}</button>
+    </div>
+    {% if current_user.signed_in %}<dialog class="ua-dialog ua-chat"><button data-dismiss aria-label="Close">×</button><h2>{{ profile.name }}</h2>
+      <div aria-live="polite">{% for message in messages %}<p>{{ message.body }}</p>{% endfor %}</div>
+      <form action="{{ url_for('wa_contact',name=profile.name) }}" method="post"><input type="hidden" name="action" value="message"><textarea aria-label="Message" name="body" maxlength="2000" required></textarea><button class="ua-primary">Send</button></form>
+    </dialog>{% endif %}
+  </section>
+  {% if profile.suite %}<section class="ua-suite"><div><h2>{{ profile.suite }}</h2>{{ profile.summary }}</div><button class="ua-primary" data-jump="Scripts">Explore</button></section>{% endif %}
+  <nav class="ua-tabs" aria-label="Publications">
+    {% for tab,href in [('Ideas','published-charts'),('Minds','minds'),('Scripts','published-scripts')] %}<a href="#{{ href }}" data-tab="{{ tab }}">{{ tab }}</a>{% endfor %}
+  </nav>
+  <div class="ua-heading"><h2>Market analysis and trading tutorials</h2>
+    <label class="ua-search">{{ mark('search') }}<input type="search" placeholder="Search" aria-label="Search publications"></label>
+    {% if profile.multilingual %}<div class="ua-picker"><button class="ua-language" aria-expanded="false"><img src="/static/wave2_a/71bfd6b1db0f03e8ad.svg" width="16" alt=""><span>English</span>{{ mark('Products menu') }}</button>
+      <div class="ua-options" hidden><small>Publication language</small>
+        {% for code,label,count in [('en','English','525'),('es','Español','185'),('tr','Türkçe','149'),('de','Deutsch','139'),('pt','Português','111'),('ru','Русский','106'),('ko','한국어','105'),('ja','日本語','68'),('in','English (India)','67'),('it','Italiano','60'),('zh','简体中文','60'),('tw','繁體中文','60'),('ar','العربية','59'),('id','Bahasa Indonesia','58'),('pl','Polski','58'),('ms','Bahasa Melayu','58'),('he','עברית','57')] %}
+        <button data-publication-lang="{{ code }}"><span>{{ label }}</span><small>{{ count if profile.name=='TradingView' }}</small></button>{% endfor %}
+      </div></div>{% endif %}
+  </div>
+  <div class="ua-grid">
+    {% for post in posts %}
+    {% set href = post.canonical or url_for('wa_publication',name=profile.name,post_id=post.id) %}
+    <article class="ua-card" data-kind="{{ post.kind }}" data-locale="{{ post.locale }}" {% if post.kind!='Ideas' or post.locale!='en' %}hidden{% endif %}>
+      <a class="ua-link" href="{{ href }}">
+        <div class="ua-cover">{% if post.image %}<img src="{{ post.image }}" alt="" loading="lazy">{% endif %}
+          {% if post.duration %}<span class="ua-play">{{ art('play') }}</span><time class="ua-length">{{ post.duration }}</time>{% endif %}
+          {% if post.pick %}<span class="ua-pick"><img src="{{ post.pick }}" alt="Editors' pick"></span>{% endif %}
+          <div class="ua-symbols">{% if post.symbol %}<img src="{{ post.symbol }}" alt="">{% endif %}{% if post.direction %}<span class="{{ post.direction }}">{{ mark(post.direction) }}</span>{% endif %}</div>
+        </div>
+        <div class="ua-copy"><h3>{{ post.title }}</h3><p>{{ post.description }}</p></div>
+      </a>
+      <div class="ua-byline"><div>by {{ profile.name }}<time>{{ post.stamp }}</time></div>
+        <a href="{{ href }}#comments" aria-label="{{ post.comments+post.replies }} comments">{{ mark('comments') }} {{ post.comments+post.replies or '' }}</a>
+        <button class="ua-react" data-action="boost" data-id="{{ post.id }}" aria-label="Boost" aria-pressed="{{ 'true' if post.boosted else 'false' }}">{{ mark('Boost') }}<span>{{ post.boosts+post.boosted or '' }}</span></button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <section class="ua-empty" hidden><div>{{ mark('empty') }}</div><h3></h3><a class="ua-primary" href="/ideas/">See community ideas</a></section>
+  {% if profile.multilingual %}<section class="ua-locales" hidden>{{ mark('locale') }}<h3>Nothing here yet... in this language</h3>But {{ profile.name }} has shared posts in different languages. Choose one of them to see.</section>{% endif %}
+</div>
+<dialog class="ua-drawer"><button data-dismiss aria-label="Close">×</button>
+  <div class="ua-toggle"><button data-list="Followers">Followers</button><button data-list="Following">Following</button></div>
+  {% for person in people %}<div class="ua-person" data-side="{{ person.kind }}">
+    {% if person.avatar %}<img src="{{ person.avatar }}" alt="">{% endif %}
+    <a href="/u/{{ person.username|urlencode }}/">{{ person.username }}{% if person.avatar %}<small>{{ person.followers }} followers · {{ person.ideas }} ideas</small>{% endif %}</a>
+    <button data-login class="ua-primary">Follow</button></div>{% endfor %}
+  <p hidden>No users yet</p>
+</dialog>
+{% endblock %}

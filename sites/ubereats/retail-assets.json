@@ -1,0 +1,12 @@
+{
+  "d71cdec0519cee22.svg": {
+    "source": "https://www.ubereats.com/_static/d71cdec0519cee22.svg",
+    "sha256": "a2fde4373743b363ddfbceb5b4bb011214685954ace2484666bd5f86e5fd2e09",
+    "route": "/near-me/retail"
+  },
+  "7981ed1c9d3bc9f4.svg": {
+    "source": "https://www.ubereats.com/_static/7981ed1c9d3bc9f4.svg",
+    "sha256": "595bec698401dc58f082cb360dc7a7f799a897b11a9e4cf259b07a62d91d1830",
+    "route": "/near-me/retail"
+  }
+}

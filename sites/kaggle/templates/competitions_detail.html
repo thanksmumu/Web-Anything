@@ -1,0 +1,105 @@
+{% extends 'competitions_base.html' %}
+{% set comp=kind=='competitions' %}
+{% if comp and g.guest %}
+{% set item=dict(item,joined=false,voted=false) %}
+{% set saved=false %}
+{% if topic %}{% set topic=dict(topic,reacted=false) %}{% endif %}
+{% endif %}
+{% set dataset=kind=='datasets' %}
+{% set model=kind=='models' %}
+{% set titanic=item.href=='/competitions/titanic' %}
+{% set intensive=comp and item.href.startswith('/competitions/5-day-ai-evaluation') %}
+{% if intensive %}{% set tabs=['Overview','Discussion'] %}{% endif %}
+{% block title %}{{ topic.title if topic else item.title }} | Kaggle{% endblock %}
+{% macro paragraphs(lines) %}{% for tag,text in lines %}{% if tag.startswith('h') %}<h4>{{ text }}</h4>{% else %}<p>{{ text }}</p>{% endif %}{% endfor %}{% endmacro %}
+{% macro explorer() %}<section class="wb-explorer" id="explorer"><div class="wb-heading"><h2>Data Explorer</h2><a href="{{ item.href }}/download" title="Download">{{ sym('download',20) }}</a></div><p>{{ item.filename or ('train.csv' if titanic else 'README.md' if 'name-that-llm-pipeline' in item.href else 'Metadata') }}</p><div class="wb-table"><table>{% for line in preview %}<tr>{% for value in line %}<td>{{ value }}</td>{% endfor %}</tr>{% endfor %}</table></div></section>{% endmacro %}
+{% block screen %}
+<div class="wb-detail" data-item="{{ item.href }}" data-saved="{{ saved|int }}"{% if comp and g.guest %} data-guest{% endif %}>
+{% if dataset %}
+<dialog id="dataset-download">{{ close() }}<h2>Download via kagglehub</h2>
+<p>New to Kaggle API? <a href="/docs"><u>Here's how to set up your API keys.</u></a></p>
+<pre>import kagglehub
+
+# Download latest version
+path = kagglehub.dataset_download("{{ item.href[10:] }}")
+
+print("Path to dataset files:", path)</pre><button data-copy-code aria-label="Copy code">{{ sym('content_copy',18) }}</button>
+<p><a download href="{{ item.href }}/download?format=zip">{{ sym('folder_zip',20) }} Download dataset as zip</a></p>
+<p><a download href="{{ item.href }}/download?format=croissant">{{ sym('bakery_dining',20) }} Export metadata as Croissant</a></p></dialog>
+{% endif %}
+{% if item.href=='/competitions/name-that-llm' %}{% set item=dict(item,verify=true,start=supplement.start,close=supplement.close,participation=supplement.participation,awards=supplement.awards,tags=supplement.tags) %}{% endif %}
+<div class="wb-byline">{% if item.icon %}<img src="{{ item.icon }}" alt="">{% endif %}<small>{{ item.byline or item.owner }}{% if intensive %} · Featured Hackathon · a month to go{% elif dataset %} · Updated {{ item.time }}{% elif model and 'kimi-k3-int3' in item.href %} · Created On 2026.11.25{% endif %}</small>
+{% if intensive %}<button class="wb-btn dark" data-boundary="Register Here">Register Here</button>
+{% elif comp and g.guest %}<a class="wb-btn dark" href="/account/login">Join Competition</a>
+{% elif comp %}<button class="wb-btn dark" data-open="{{ 'ca-identity' if item.verify else 'wb-submit' if item.joined else 'wb-join' }}">{{ 'Submit Prediction' if item.joined and not item.verify else item.action or 'Join Competition' }}</button>
+{% elif dataset or model %}{% if dataset and g.guest %}<a class="wb-vote" role="button" aria-pressed="false" aria-label="Upvote" href="/account/login">{{ sym('arrow_drop_up',20) }}<span>{{ item.votes }}</span></a>{% else %}{{ vote(item) }}{% endif %}{% if dataset %}<a class="wb-btn" href="{{ item.href }}/code">{{ sym('code',18) }}Code</a>{% endif %}<a class="wb-btn {{ 'dark' if dataset }}" href="{{ item.href }}/download">{{ sym('download',18) }}Download</a>{% if model %}<button class="wb-btn dark" data-open="wb-code">{{ sym('code',18) }}Code</button>{% endif %}{% endif %}{{ more(item,comp) }}</div>
+<div class="wb-title"><div><h1>{{ item.title }}</h1><p>{{ item.href[8:] if model else item.description }}</p>{% if model %}<p>{{ item.description }}</p>{% endif %}</div>{% if item.image %}<img src="{{ item.image }}" alt="">{% endif %}</div>
+<nav class="wb-tabs">{% for name in tabs %}{% set key='overview' if loop.first else name|lower %}<a href="{{ item.href }}{{ '' if loop.first else '/'+key }}" {% if tab==key %}aria-current="page"{% endif %}>{{ name }}{% if not comp and name=='Discussion' %} ({{ item.thread_counts.get(item.href,0) + item.discussion_count|default(0) }}){% elif dataset and name=='Suggestions' %} ({{ item.thread_counts.get(item.href+'/suggestions',0) }}){% elif name=='Code' and item.code_count %} ({{ item.code_count }}){% elif model and name=='Code' and 'Notebooks' in item.meta %} ({{ item.meta.split()[-2] }}){% endif %}</a>{% endfor %}</nav>
+{% if comp and reference %}
+<article class="wb-content ca-reference"><a href="{{ request.path }}">{{ sym('arrow_back',20) }} {{ topic.title if topic else item.title }}</a>
+<h2>{{ reference.title }}</h2><strong>{{ reference.subtitle }}</strong>
+{% for paragraph in reference.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</article>
+{% elif comp and topic and content.html %}{% include 'competitions_topic.html' %}
+{% elif item.href=='/competitions/hack-ieee-ml-challenge' and tab=='data' and content.html %}
+<section class="wb-columns ca-ieee"><article><h2>Dataset Description</h2><div class="ca-rich">{{ content.html|safe }}</div><h3>{{ content.file }}</h3></article><aside>{% for pair in [('Files','5 files'),('Size','2.61 MB'),('Type','csv'),('License','MIT')] %}<h3>{{ pair[0] }}</h3><p>{{ pair[1] }}</p>{% endfor %}</aside></section>
+{% elif item.href=='/competitions/hack-ieee-ml-challenge' and tab=='code' and content %}{% include 'competitions_related.html' %}
+{% elif titanic and tab=='team' %}<section class="wb-content" style="text-align:center"><img width="310" src="/static/public/repairs/a8f97f7290c33627255d44.svg" alt=""><h2>We can't find that page.</h2><p>You can search Kaggle above or visit our <a href="/"><u>homepage</u></a>.</p></section>
+{% elif titanic and tab=='data' %}{% include 'competitions_data.html' %}
+{% elif titanic and tab in ('models','code') %}{% include 'competitions_related.html' %}
+{% elif comp and tab=='leaderboard' and item.href in ['/competitions/titanic','/competitions/hack-ieee-ml-challenge'] %}
+{% include 'competitions_standings.html' %}
+{% elif comp and item.href=='/competitions/hack-ieee-ml-challenge' and tab=='models' %}
+<section class="wb-content ca-related"><h2>Models</h2><nav class="wb-tabs">{% for title in ['All','Your Work','Shared With You'] %}<a href="?scope={{ loop.index }}" {% if request.args.get('scope','1')==loop.index|string %}aria-current="page"{% endif %}>{{ title }}</a>{% endfor %}<span style="margin-left:auto">Most Usage</span></nav><div class="ca-empty-models"><h3>No models found</h3><p>Models from Kaggle's model hub used in public competition notebooks will appear here.</p><a href="/docs/models">Learn more</a></div></section>
+{% elif comp and tab=='writeups' and covers %}
+{% set requested=request.args.get('page',1)|int(1) %}{% set page=requested if requested in (1,2,3) else 1 %}
+<section class="wb-content"><h2>Writeups</h2><div class="ca-projects">
+{% for index in range((page-1)*20,[page*20,48]|min) %}<article><img src="{{ covers[index % covers|length] }}" alt=""><div><b>{{ sym('check_circle',14) }} Submitted</b><h3>Project submitted {{ sym('visibility_off',16) }}</h3><small>Viewable at Hackathon close</small></div><footer>Team {{ index+1 }}</footer></article>{% endfor %}</div>
+<nav class="ca-end">{% for number in range(1,4) %}<a class="wb-chip" href="?page={{ number }}" {% if number==page %}aria-current="page"{% endif %}>{{ number }}</a>{% endfor %}</nav></section>
+{% elif tab=='overview' and comp and supplement.sections %}
+{% if item.verify %}<div class="wb-verify">{{ sym('how_to_reg',22) }}<div><b>This competition requires identity verification</b><br>To submit to this competition, you'll need to verify your identity. <button data-open="ca-identity"><u>Learn More</u></button></div><button class="wb-btn" data-open="ca-identity">Verify now</button></div>{% endif %}
+{% include 'competitions_overview.html' %}
+{% elif tab=='overview' and comp %}
+<div class="wb-columns"><div><h2>Overview</h2>
+{% if titanic %}<div class="wb-notice">{{ sym('all_inclusive') }}<span>This competition runs indefinitely with a rolling leaderboard. <a href="{{ item.href }}/rules"><u>Learn more</u></a></span></div>{% endif %}
+{% for name,lines in item.sections %}{% if name=='Overview' %}<div class="wb-prose">{{ paragraphs(lines) }}</div><div class="wb-timeline"><span>Start<small>{{ item.start }}</small></span><span>Close<small>{{ item.close }}</small></span></div>
+{% else %}<details open id="section-{{ loop.index }}"><summary>{{ name }}<button data-anchor="section-{{ loop.index }}" aria-label="Copy link">{{ sym('link',20) }}</button>{{ sym('keyboard_arrow_up',20) }}</summary><div class="wb-prose">{{ paragraphs(lines) }}</div></details>{% endif %}{% else %}<div class="wb-prose"><p>{{ item.description }}</p><p>{{ item.meta }}</p></div>{% endfor %}</div>
+<aside>{% if item.icon %}<img src="{{ item.icon }}" alt="">{% endif %}<h3>Competition Host</h3><p>{{ item.owner or 'Kaggle' }}</p><h3>Prizes & Awards</h3><p>{{ item.prize }}<br>{{ item.awards }}</p><h3>Participation</h3><p>{% for count in item.participation %}{{ count }}<br>{% else %}{{ item.teams or item.meta }}{% endfor %}</p>
+{% if item.tags %}<h3>Tags</h3><div class="wb-tags">{% for tag in item.tags %}<a href="/competitions?q={{ tag|urlencode }}" class="wb-chip">{{ tag }}</a>{% endfor %}</div>{% endif %}
+{% if item.sections %}<h3>Table of Contents</h3>{% for name,lines in item.sections %}<a class="wb-toc" href="#section-{{ loop.index }}">{{ name }}</a>{% endfor %}{% endif %}</aside></div>
+{% elif tab=='overview' and dataset and item.about %}
+{% include 'dataset_article.html' %}
+{% elif tab=='overview' and dataset %}
+<div class="wb-columns"><div><h2>About Dataset</h2><div class="wb-prose">
+{% if 'name-that-llm-pipeline' in item.href %}<h2>Name That LLM: solution code, configs and train predictions</h2><p>Companion files for our write-up in the competition forum. Reader, ATLAS and probe weights are in the dataset <code>siddhantrajhans/name-that-llm-pipeline-weights</code>.</p><p>Labels are in alphabetical order everywhere (<code>claude-fable-5</code> first, <code>qwen3.8-max</code> last); each <code>oof_*.npz</code> stores the order as <code>labels</code>.</p><h4>The final entry (s1set4q4ln, public LB 0.725 to 0.727)</h4>{% else %}<p>{{ item.description or item.title }}</p><p>{{ item.meta }}</p>{% endif %}</div>{{ explorer() }}</div>
+<aside><h3>Usability {{ sym('info',14) }}</h3><p>{{ '8.75' if 'name-that-llm-pipeline' in item.href else item.usability }}</p>{% if 'name-that-llm-pipeline' in item.href %}<h3>License</h3><p>Apache 2.0</p><h3>Expected update frequency</h3><p>Never</p><h3>Tags</h3><div class="wb-tags">{% for tag in ['Classification','NLP','Deep Learning'] %}<a class="wb-chip" href="/datasets?q={{ tag }}">{{ tag }}</a>{% endfor %}</div>{% endif %}<h3>Metadata</h3><p>{{ item.meta }}</p><h3><a href="#explorer">Data Explorer</a></h3></aside></div>
+{% elif tab=='overview' and model %}
+<div class="wb-columns"><div><h2>Model Details</h2><div class="wb-prose">{% if 'kimi-k3-int3' in item.href %}<h2>Kimi-K3, INT3 experts</h2><p>Kimi-K3 (moonshotai/Kimi-K3, revision 1f5d44f794) with its routed experts re-quantized to INT3.</p><ul><li><b>Routed experts:</b> INT3 (uint3, group size 128, with zero points).</li><li><b>Everything else</b> (attention, shared experts, norms, embeddings, output matrix) is exactly as released.</li><li><b>Target device:</b> NVIDIA T4, fp16.</li></ul><h4>Files</h4><p>Kaggle limits the size of a model instance, so the checkpoint is split across 8 instances (<code>int3-t4-p0</code> to <code>int3-t4-p7</code>); attach all of them. <code>model.safetensors.index.json</code> in <code>int3-t4-p0</code> indexes the whole checkpoint. Each instance's <code>manifest.json</code> lists every file with its SHA-256.</p><p>This is an unofficial derivative. It is not made, reviewed or endorsed by Moonshot AI.</p>{% else %}<p>{{ item.description or item.title }}</p><p>{{ item.meta }}</p>{% endif %}</div>
+<h2>Model variations</h2><label>Framework <select id="wb-framework"><option>All</option><option>{{ item.framework }}</option></select></label><select id="wb-variation" aria-label="Variation">{% for number in range(8 if 'kimi-k3-int3' in item.href else 1) %}<option>{{ 'int3-t4-p' ~ number if 'kimi-k3-int3' in item.href else 'default' }}</option>{% endfor %}</select><h3>Usage</h3><pre data-snippet>import kagglehub
+path = kagglehub.model_download("{{ item.href[8:] }}/{{ item.framework|lower }}/default")</pre></div><aside><h3>{{ item.owner }}</h3><p>{{ item.meta }}</p>{% if 'kimi-k3-int3' in item.href %}<h3>Downloads</h3><p>45.1K</p><h3>Usability</h3><p>6.67</p>{% endif %}</aside></div>
+{% elif dataset and tab=='suggestions' %}
+<section class="wb-discussion"><div class="wb-heading"><h2>Suggestions</h2><button class="wb-btn dark" data-open="suggestion-entry">{{ sym('chat',18) }}Add Suggestion</button></div>
+<dialog id="suggestion-entry">{{ close() }}<h2>Add Suggestion</h2><form data-action="comment"><input type="hidden" name="href" value="{{ item.href }}"><input type="hidden" name="scope" value="suggestions"><textarea name="body" aria-label="Suggestion" required></textarea><button class="wb-btn dark">Add Suggestion</button></form></dialog>
+<form class="wb-actions" method="get"><input type="search" name="q" aria-label="Search suggestions" value="{{ request.args.get('q','') }}"><button class="wb-btn">{{ sym('tune',18) }}All Filters</button><a href="{{ item.href }}/suggestions">Clear All</a><span>Pending</span><span>Recently updated</span></form>
+{% for comment in comments|reverse if request.args.get('q','')|lower in comment.body|lower %}<article class="wb-link"><strong>{{ comment.author }}</strong><p>{{ comment.body }}</p></article>{% else %}<div style="text-align:center;margin:72px"><h3>No results found</h3><p>To see more results, try reducing the number of filters.</p><a href="{{ item.href }}/suggestions"><u>Clear filters</u></a></div>{% endfor %}</section>
+{% elif comp and tab=='discussion' and not topic and (titanic or item.href=='/competitions/hack-ieee-ml-challenge') %}{% include 'competition_discussions.html' %}
+{% elif tab=='discussion' %}
+<section class="wb-content">
+{% if topic %}<div class="wb-byline">{% if topic.icon %}<img src="{{ topic.icon }}" alt="">{% endif %}<span>{{ topic.author }} · Posted {{ topic.age }}</span>{{ vote(topic) }}{{ more(topic) }}</div><h2 class="wb-topic-title">{{ topic.title }}</h2>{% include '_topic_activity.html' %}<button class="wb-react" data-act="react" data-href="{{ topic.href }}" aria-pressed="{{ 'true' if topic.reacted else 'false' }}">{{ sym('add_reaction',18) }} React</button>
+{% else %}<div class="wb-heading"><h2>{{ tab.capitalize() }}</h2>{% if comp %}<button data-open="wb-topic" class="wb-btn dark">New Topic</button>{% endif %}</div>{% for entry in topics %}<a class="wb-link" href="{{ entry.href }}"><strong>{{ entry.title }}</strong><small>{{ entry.author }} · {{ entry.age }}</small></a>{% endfor %}{% endif %}
+{% if comp and topic %}<p class="ca-gate">Please <button data-open="ca-phone"><u>verify your phone number</u></button> to reply to this topic.</p>{% if comments %}<h3>{{ comments|length }} Comments</h3>{% for reply in comments %}<article class="wb-link"><strong>{{ reply.author }}</strong><p>{{ reply.body }}</p></article>{% endfor %}{% endif %}{% elif not comp %}<form data-action="comment"><input type="hidden" name="href" value="{{ topic.href if topic else item.href }}"><textarea name="body" required placeholder="Add a comment"></textarea><button class="wb-btn dark">{{ 'Reply' if topic else 'Post Comment' }}</button></form><h2>{{ comments|length }} Comments</h2>{% for comment in comments %}<div class="wb-link"><strong>{{ comment.author }}</strong><p>{{ comment.body }}</p></div>{% endfor %}{% endif %}{% if topic and topic.related %}<h3>Related discussions</h3>{% for other in topic.related %}<a class="wb-link" href="{{ other.href }}">{{ other.title }}</a>{% endfor %}{% endif %}</section>
+{% else %}<section class="wb-content"><h2>{{ tab.capitalize() }}</h2>
+{% if tab=='data' %}<h3>Dataset Description</h3><p>{{ item.description }}</p>{{ explorer() }}
+{% elif tab=='leaderboard' %}<table><tr><td>Rank</td><td>Team Name</td><td>Score</td>{% if not g.guest %}<td>Submission</td>{% endif %}</tr>{% for entry in submissions %}<tr><td>{{ loop.index }}</td><td>Jordan Chen</td><td>{{ '%.5f'|format(entry.score) }}</td>{% if not g.guest %}<td>{{ entry.filename }} · {{ entry.description }}</td>{% endif %}</tr>{% else %}<tr><td colspan="4">No submissions yet</td></tr>{% endfor %}</table>
+{% elif tab=='rules' %}<h3>Competition Rules</h3><p>{{ item.title }} · {{ item.prize }}</p><p>Maximum daily submissions: {{ item.max_submissions or 5 }}</p>{% for name,lines in item.sections if name in ['Evaluation','Code Requirements','Submission Requirements','Timeline'] %}<h3>{{ name }}</h3>{{ paragraphs(lines) }}{% endfor %}
+{% elif tab=='code' %}<a class="wb-btn dark" href="/code/new">New Notebook</a>{% for link in related %}<a class="wb-link" href="{{ link.href }}">{{ link.title }}</a>{% endfor %}{% if model %}<button class="wb-btn" data-open="wb-code">Usage</button>{% endif %}
+{% elif tab in ['models','competitions'] %}<a class="wb-link" href="/{{ tab }}?q={{ item.title.split()[0]|urlencode }}">Search {{ tab }} for {{ item.title }}</a>
+{% elif kind=='arenas' %}<p>{{ item.meta }}</p><div class="wb-match">Couldn't load a matchup</div>
+{% else %}<p>{{ item.description }}</p>{% endif %}</section>{% endif %}
+{% for action,heading in [('submit','Submit Prediction'),('join',item.action or 'Join Competition'),('topic','New Topic')] if not comp or action=='topic' or (not g.guest and not item.verify and action==('submit' if item.joined else 'join')) %}<dialog id="wb-{{ action }}">{{ close() }}<h2>{{ heading }}</h2><form data-action="{{ action }}"><input type="hidden" name="href" value="{{ item.href }}">
+{% if action=='join' %}<h3>{{ item.title }}</h3><a href="{{ item.href }}/rules"><u>Competition Rules</u></a><label><input type="checkbox" required> I understand and accept the competition rules</label>
+{% elif action=='submit' %}<label>Upload submission file<input type="file" accept=".csv" name="file"></label><label>CSV<textarea name="csv" placeholder="{{ 'PassengerId,Survived' if titanic else 'id,prediction' }}"></textarea></label><label>Description<input name="body"></label>
+{% else %}<label>Title<input required name="title"></label><label>Message<textarea name="body" required></textarea></label>{% endif %}<button class="wb-btn dark">{{ 'Submit' if action=='submit' else 'Post' if action=='topic' else 'I Understand and Accept' }}</button></form></dialog>{% endfor %}
+<dialog id="wb-code">{{ close() }}<h2>Code</h2><pre data-snippet>import kagglehub
+path = kagglehub.model_download("{{ item.href[8:] }}/{{ item.framework|default('')|lower }}/default")</pre><button class="wb-btn" data-copy-code>Copy</button></dialog>
+</div>
+{% endblock %}

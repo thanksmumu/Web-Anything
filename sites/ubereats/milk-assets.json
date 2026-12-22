@@ -1,0 +1,547 @@
+{
+  "61e10e63008a81acff030f.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODdlZTg2NWRkYTg3MmM4NjFiYzJjNzk4MTM1MzA4N2MvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "61e10e63008a81acff030fc578c754c42519af7a39354916d42eb5eb7693ff44",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "7369684fad2862dcd8d8b4.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZGVhMjNhMTZlZmI5MGMxN2U1ZWFmZGYxOTAwMzVjNzIvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "7369684fad2862dcd8d8b4c30f6af65f94b333b955f7f167c5ec7eb953046811",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "926af16e302a1f84d2cb1b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZmE4Yjg0ZThmODRhYTVmNjBjNDNiNmZjNTM0YmE3MTUvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "926af16e302a1f84d2cb1b54b9e0fe47b0309caaeabbebc7839cd2a832ff2ee9",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "6981976cbccf262ff872e8.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMDQ1YWMyYWYwZWMwMmUwNTExYTRmM2RiZmFmNzM5MmMvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "6981976cbccf262ff872e8323b9e1a209d3d6bf5135192ed63d0239accbb5713",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "dfe855700325a2e102c656.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNTg4NjA1ZjIxZTMzMzQ1ZWM1YjQ5YzJhNzlhMGYwMDgvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "dfe855700325a2e102c65644b472a466cd2b9a99147a68c3747748b9d256df7f",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "fc346cf34c7eff1e9c3d33.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMWQ0MWVhY2NiNzlhNzUxM2U4ZTAzZGI0Y2Q1YzcyODIvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "fc346cf34c7eff1e9c3d333fb24e2c25caa36f56b832bc7c1744b4a4b15a07fd",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "87157f2a832d536ee96dc9.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNmMxNWEyYjEzOWRkOGExZDE0MWI4ZjQ5Njg5MDY2ZGMvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "87157f2a832d536ee96dc9c9f6278f14e9e2c0a9196bc7dd183f48d621dfe7bd",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "d2d056d359224c6e2175d2.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYjk1ZWZhN2E2MTUyMTQxNDRkYjlmMmJhMGE1MDM3MWIvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "d2d056d359224c6e2175d234c9e6e0da9ae5d05462d6004baeee50d5006e659d",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "41fe309fada9a3256a2da3.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYWFhMzExODYzYTc1ZTliOGNhNDRmNDMyMTkzMDM0NDEvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "41fe309fada9a3256a2da3b1e6b9d97a5d637abac422127f4a45c0e3b0bde0fb",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "019e00364a85224b99d17f.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNmYxYmI0OTVjMzZjOWRiMmI3ZDZjNjdiYjM4OTQyYzMvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "019e00364a85224b99d17f8c44302219df0bbec97a0af1f3c7c3249c94c0b1d5",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "1b0d5d1976a4bcd72fde41.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMDM0NjZlNzg1MmU4YmJhMGE0MzQyZWQwMGU1MzM1YTUvZjk1ODZjMzZhYjdkYjg0ZDA5Yjc3N2NlZThjODI5YjEuanBlZw==",
+    "sha256": "1b0d5d1976a4bcd72fde412f1da7588e6978fe0f01aa750a3724530a39f8dd16",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "ff4e39208ee8ad1efad4ad.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYmU1NjMwMTBiZmVhMGM0N2Y0OWU3NmJiYTkxMWRjMDUvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "ff4e39208ee8ad1efad4ad76ec4bf7a69803d166a87e817dba125cd27cf58d7a",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "22c37f58a050c09d95aaeb.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNTgwYWVjOTVmZmQ0NmVkM2U5YmM5MDc5MmU2ZTQ1NzUvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "22c37f58a050c09d95aaeb30791d08e29378f7f5d282570b52331d7f4acf5dd9",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "cd21013e8c0ed29c8bb9f7.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDhiMTYyM2JjMjYzMjRhMjYyODQwZWUzMzNmMmM1YTYvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "cd21013e8c0ed29c8bb9f71f0fb2bc2f3dc271b4d9440201b64a0d63ec765ca5",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "e25591c3d2148907994620.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMWQ5MzcxNzM1YzY1M2Y3MDAzYzBjNTQ1ZDBlYTg1ZjkvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "e25591c3d2148907994620f03eae192a85763f3829c60b90f6c06cac4b3327f6",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "ca04cffc0a246cb20729dc.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMGQyZDU2NDg0MmMwMjVkOTRkMzc4YmY1ZTQ0ZTVlNmUvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "ca04cffc0a246cb20729dc92593df1af82c2bd15412967241b0a7badfc90ef4d",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "bf07d13e58d20116dd0caa.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMGU2MWRhMTFmZjkwYWRiZTMxNGE1Y2NkOTI3NDJiZmMvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "bf07d13e58d20116dd0caa64ed46d3a055c4f5b47b06713010cba761c3745ac1",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "108948076e78cefaecc783.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZTllNmJlMDdkZTYwMDZjODdiZDBhNWMxMmYyMGJmZGYvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "108948076e78cefaecc783c8eebb87ec8210b87504ac7924af83c6a494554226",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "4223736a8a6d3622fd64bf.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYTM2MWRkMDk4YTUyNzk1MjlmZjA2OGYyNmNlOGM1MDQvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "4223736a8a6d3622fd64bf7f0eb9070f00397e6aec7447d73beaf673d5994ca6",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "e37aa9ac8b36bb67dcd434.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZTExNWM3MzZlNTFmOWMwMGYzNjEyMTYxNjc0ODI2NzMvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "e37aa9ac8b36bb67dcd434aa479744e88501b7c767ada0691874e0b30692b4cd",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "78a60bd4f63996136baf96.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMWYzMTMxZWUxZDY1YmFiNDdkMDI4NDljODY4Mzk3ZTUvMGU1MzEzYmU3YTg4MzFiOGVkNjBmOGRhYjNjMmRmMTAuanBlZw==",
+    "sha256": "78a60bd4f63996136baf9629e3e1c0993575724caa0a08816457829ddcf82e3b",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "8fdff88c4eb6edb3fa8db5.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDc3MjRjMTBkMzY0MWEyZjg5MWEwNDQ0MmVkOTIyZmQvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "8fdff88c4eb6edb3fa8db5655f12d8b8c2505459281162b4be59ebaeb7d8cc42",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "fda11d7d23ca5aa12bc171.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMzU4MDljZmI3MTQzY2RlY2Y1MzU1MWI0NDFhNGU0ZDYvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "fda11d7d23ca5aa12bc1711d42a410ce13ef29ad552afcd31ecfae85363d65c0",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "bb254914857beabee0d8ab.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvOGFhOGJiNTc0YzdhMGZjY2IwM2Q4NGJhZTY5MzA4NWMvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "bb254914857beabee0d8ab97a6b5436917b03984a7b6b9d5b1fba47e70adcb87",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "e91fa2ba457f2611ba88a3.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvN2UyZjE5MzZiOWFmMmNkOGY2MGZmMGE5OTdlMGUzZGQvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "e91fa2ba457f2611ba88a39654f158f8d697617766e7513dba8b18ada3df11a7",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "b504eaaf4a4e07e52893ef.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNGY5NjFiNzdhZjI2MmM1MGNmY2EzMzQzNDE0MTU3MzcvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "b504eaaf4a4e07e52893efb03504e7a4b905e121e619fc5eecffa65447075173",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "16ecb147c88c9636b94fae.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYzYxNjRkYzMwYmJhNWEwODliYTU3OWQ1Y2E3ZDE0N2IvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "16ecb147c88c9636b94faecd95bfb11e0e561a83393a4cbba9cc48ef3718c818",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "77828046acb212d25dd615.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMThmNTVmYzYyNjA1MTQxODhmMzMzMWQxZDA2ZWQ5YzEvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "77828046acb212d25dd615b0f5711a610cc7d127fa20259cc572b29d6cde73a3",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "41816e51e81e15e0485efd.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDI5MjkwMmIyNWUyNzRjZWJlYTdlZTFiZGIwYWZhY2YvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "41816e51e81e15e0485efdb72509be998b9ced7b48958b8001cd49f21d8d5d48",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "2d9edc9eb2e4138f87dba6.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYmEwOWM3ODYwNDU4NDdhNjU1YjI1OTI2Y2VkOTQ3ZDMvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "2d9edc9eb2e4138f87dba6eb4723654fd370cd8876d48d44e7958aae38927596",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "26e46d1063f418714b50e3.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZjZmN2NhNmM0NzRlNDAyOTJhMTU4ZjgzYjY0ZGU2NGEvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "26e46d1063f418714b50e3a7d119d52595dbed97ea564281db48dcdfebb74d37",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "7be092fc37cdbc1938ffcf.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMzJjNGFjOWYyNzFiNDgxYzU2YTMzZDA2MTE0ZjI0ZGUvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "7be092fc37cdbc1938ffcfc90a5f3690845c8e68d05c4f7121ae18bd97a7ff7e",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "471cc498f8bf747e27be66.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODA1ODNmOTgxNGI4MjdkZTRhMTNlYTU5NWIwNWYwZjcvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "471cc498f8bf747e27be6638d611af6b443d53274eb471cb4f98359d6e6e0bdb",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "374a48678ab5534e56538d.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODIyOWNmMGJkODQxNDQ1MDU5YzI5NDAwZjk5MzA4MjEvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "374a48678ab5534e56538d5ff539506feba46be031bac23462f5f269afc76a58",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "9357be0e6e7c528bb36e7e.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvN2VkZTRjNWNhMTczYzg4MDhmODBhYjRmNzQzM2RjZGIvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "9357be0e6e7c528bb36e7e59a7b63f3974229af880a93f25425984a480e78fcb",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "2b7ab12b79e4d4fa741f3b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZGJjMmUwZmVlOGU4OWVmYTVjNDRiZGJhNTQxY2QxYTMvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "2b7ab12b79e4d4fa741f3b958e7ff1001491c64e0ecadb15dffeb81662473383",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "a55683c424e92cd44b6c3f.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNzIzMzllYmYyZjQ3NzQ5NWY1Nzc5OGM3Yzc4OTc0YjgvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "a55683c424e92cd44b6c3f143e10d89b3d7738e2519e7b39e03342016b1805f3",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "4a1ddbb52574eff03ca75b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZTg1MWZjYTY2YTEyYWVlN2FhYTU2YWFhZDFkZjg3NjgvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "4a1ddbb52574eff03ca75b0261c30cf21b615374bf18c1174256792aa38236e6",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "961e81a869e4a8c2a16bbf.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvY2JlNjNiN2Y3OTI4OTc0NDVjMWQwYTc2ZjkzMDQ0ZWEvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "961e81a869e4a8c2a16bbf7722a9f299594feccd4a2d560511d4906d0ef72534",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "8cca61b8fba7decaf7ca8e.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMTZmODc0ZTYyZWJhYzdhMDgxOTVjYTFhNTYzMmQyNTMvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "8cca61b8fba7decaf7ca8eed0ea4d67b4d39a7f9de81a1515bbd4673b10423f6",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "a0044d93abbcc94056f701.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZWQxMDUzMDFlYmIwOGYwZjQyNGY2OWM0YmIwOThiZDEvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "a0044d93abbcc94056f70145425fce65bedbdf0d48cdafa24478db64a778bf35",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "e932a07c3ea81609d63327.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODM0OGE3NjQ3NzI1YjRiZDhlMDE5MDBkYzJjYWI2NmYvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "e932a07c3ea81609d63327b4655700887498dc74cfda0dab374f3d5fd318b71d",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "336ccdbccd8d09364432f6.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNGUzNDMzYzFmZDA3Njc0N2NhNjcyNjEwYzIzZDcxZTQvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "336ccdbccd8d09364432f6201673eefae0997a6bb0f1ee101c5aa6554c8751d4",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "d9f6efeb41621b6a20b4bc.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMWE2NjkzNGU1ZmIxNWRjYjBmMWEzMGZmMGQ3NjQ3YmIvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "d9f6efeb41621b6a20b4bca00c983c5d7a2c22ae0f453cb3b1fba841ba98baa2",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "6bd190e4b16f64be1baf65.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMzYyYTFkMzgyMDY5MWRhNzg5MjMwODM0NDVlYThhZTkvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "6bd190e4b16f64be1baf6571fd9a85446153b055acf8d6955d0c38dab225b22b",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "81ece39c42bdbe6b9fccab.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODQyZTJmNjU2ZTgyOTcxYzMxMTg4NWJhYWQwMTkzMGUvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "81ece39c42bdbe6b9fccabbefa7aae36ac219a0f5978159d291d75779b7c281b",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "9b96b3b0eb8c2b75fb9b94.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMjQ0MmQ4ZjI1ZTVmNGUyM2NmZTYzZTI3ZDQ2NTFjNTkvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "9b96b3b0eb8c2b75fb9b94c6aa4c3969f0a3df0005fd1d3f860c8cbf38159050",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "8601c32713d8371792a43c.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZjAyMDQ4ZDAyMmQyNzhiMTMyYTQzMjg5NTMwNjdmZTMvMGU1MzEzYmU3YTg4MzFiOGVkNjBmOGRhYjNjMmRmMTAuanBlZw==",
+    "sha256": "8601c32713d8371792a43c7d9dbac69bdc7afbc58fc28df0e80f607ecf8d6939",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "f2dcc94b07704f8928ba1b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNTFlMDgzNTg2ZGExNDBhMTI3Njk5NWMxZTE4ZjQ5YjQvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "f2dcc94b07704f8928ba1bd2edd86951006e030090afc9852e57e4429615cb8d",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "164da03ccbe59037f38418.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYmU5NWVmZTU1ZjRkODUxMGYzYzZmNGQ4NjRiNTAyMWIvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "164da03ccbe59037f38418871ff74b8d1c072da914e2e34571089ada014aa05c",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "e989ec572de09d8b8870c1.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZmU3MmMzYTdkOGExY2IzNTBkNDE0Y2YyNWQ1OGI3ZGQvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "e989ec572de09d8b8870c182ab064624327a237a82c8ec32ece4787f91e2a2ab",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "85fdc948054d71e04a08b8.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZDVlYmU4NDMyOTkzYmQyYjdjMWJkZTEyODBkNjcyNmUvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "85fdc948054d71e04a08b8d11c5391a3ef2118414967001abafde9ec2551dbcf",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "c754aa649b38e77342ebaa.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYzY3MGY3MDgzNWE3MjYyMzQwZjY2MTYzNGE5YTc0NmUvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "c754aa649b38e77342ebaa4af8bc9a99ab225384285c172960f1db944bd8f9ab",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "632e1fa606cda10d7c4b2b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODNlYmI2YWI0NzM5ZTk0YTM2ZDM2ZGQ5NGViNDE1Y2UvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "632e1fa606cda10d7c4b2b826f856bd46bd353d6b5cd6b82aee2327c42d47304",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "199b94c3245a3940379791.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZjM4ZTQ5OTU0MzhlZjQxYzBmNDYxM2MyMDgzNGZhODAvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "199b94c3245a394037979120d7bbf992bacdfbf37eceae37ab54cb94c7c860ae",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "b56225722e9283ca5cde6b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYTllYTVhYjA4MWU3ZjQ5ZjM4ZmVmNGE3NThiM2ZjZmYvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "b56225722e9283ca5cde6be6b3428df1a728ffc9a13d009c64a00a94a6b937cc",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "6154e68ca6a2bb212aea76.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYzljNDkwZWE5ZDE1NjcwMTMzY2RlZTg5NGM5NDEwNTEvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "6154e68ca6a2bb212aea768e211fcaaf0183bf7ad439ee3a88e9b70667a772fe",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "8dcf3b204d8eb97b2b673f.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMGZlM2JlY2EzMjIyN2I1NGY2NjQ4NjcwYTBkZWJkOGUvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "8dcf3b204d8eb97b2b673fa9296cb700ca0a3009f4ea8d583d17c77a45011bc7",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "33751c2c445b0446ae98f4.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZDQxNDQ0ODNjNDdkOThkMWNhNTY1OWU1NjQ5NWY3YzUvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "33751c2c445b0446ae98f4f0330fe53f8b0986373722253eac896afe46a91518",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "35f7c46260d51174fe8d4b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZDIzMjM5N2UxNzVlZjIzOTQwNWQzYzE3ZmI0MzBkODQvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "35f7c46260d51174fe8d4bdbe1f3a6a90c3308edd632862f1be223201c18abcd",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "28d2d2eed2cca1a2022496.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYWIyYjliYWNmYWNlYTA3OTViYmZiYjYwZTE5MDI3OTIvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "28d2d2eed2cca1a2022496de8104c80e1de8b03f60e5974b51ef0da19c32bbc0",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "d4e9eb6fd9e39f6780a750.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZDI3M2Q1NmFlZWQyZTM5Mzc5NGRiM2FmNjAwOTI0M2YvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "d4e9eb6fd9e39f6780a75014596ca45cdf7f61900c9a83e434eb90cd2e27b458",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "c1be3a18262efbc8428394.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYzM2ODZlNzIxNWYxODMxYjNjNmYyNjczMDI3MGMxMzkvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "c1be3a18262efbc84283940611a4761d517e853a2c3cce25c0931fa5ddcb371d",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "5ebc65b2ac8792a7e7138d.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZDgzZTNlOWY0YWQxNTczZjEyYmVjZjllYjBjYmY1ZTgvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "5ebc65b2ac8792a7e7138d65603e1a0c94f72923176747316109e7d7fcac6ffd",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "69645c170bce9a61c0fb3a.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZWFjMGM4NDA2NjQ0OTRjZTNmYzI5ZTliMzZkMjRmNWQvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "69645c170bce9a61c0fb3ad53cb8159755b56340b89aaa65a2d9ede2aa08bcbb",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "0211c4bceb36cfd9d4b2a1.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMmFkZDliODkyNTYzMWEwNmU2MzgzNjExYjgyZjExZDUvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "0211c4bceb36cfd9d4b2a18dc9e9db59d11dd6071c4eb4c5829fcda01119aa32",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "c491714d0b39993acbfddb.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODcwOWVlMTM5ZmIxM2Q3NWQzNjcxNTVhZWMwODI0MDUvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "c491714d0b39993acbfddb0122df7eb235e8075313affeabd6bb782f4be90607",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "a28665bf0acf5502e71bc1.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZjQyZmY1ZTdjOTkzMGE0ZWY0ODBhZTJkMjVjNzYyNGIvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "a28665bf0acf5502e71bc183a106bab3996007ee20d42c1faeb5f49e37fe043a",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "03a6d64a95690157ede68b.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZWJjMDA3ZmI0M2FlZDIwYjdiZmVjNjhjYjZkNzhkZmEvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "03a6d64a95690157ede68b1973dc8d0f183f19ef50f5d941ed3d913481be55a0",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "cfb8157206a4a4926f503f.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMDFhM2RjNDVlMDRlYjIyZDcwNDAxZmEwN2JiOWQxNWMvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "cfb8157206a4a4926f503f1c42a027a2914df42b7b0adc2429b987a311d4a32e",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "63977193da48190d6e24d7.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMmJhNTRkNDNlOTg4NjI2OTg3MzdjYmJhNzk4ZmQyZDIvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "63977193da48190d6e24d7c5005333fa233ae198e323d6c6d63842f5f3abd5e3",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "cfc675a1f34cfb5fd894f3.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvN2RmOWM1Njk5ZDYzZjFmZmY2MGJjNTRiNzE3ZGM4MzUvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "cfc675a1f34cfb5fd894f34820b190bd5a84818debb3363e2b564217f24c11ae",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "f6c13580cd1bac153b55e1.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDZmZmE4YTg5NDc0YmNkMzRhMDI2MDAyNjMxNmQ5MGEvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "f6c13580cd1bac153b55e1db9b85314ba58cde33a2e1f3fe0e6b64c5c80ace0e",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "0e99467feb059071172bc6.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZDljNGE4YjI0MzZmZmU4ZTEyNjQ1NDJiNWU5ZjY1YzgvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "0e99467feb059071172bc67b75d6b54ac3c6cf2a5ad7f86bba67321015d1070a",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "a9e2b96fb4be27fdb650f6.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNzQ1MzBjODM2MTcyMTU3YTM0NGQzM2YzNzMyOTY5OTQvMGU1MzEzYmU3YTg4MzFiOGVkNjBmOGRhYjNjMmRmMTAuanBlZw==",
+    "sha256": "a9e2b96fb4be27fdb650f671732cfe0653eaed24ea66a1e0ae40040b2070ce73",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "d5c0bb504fcc5adf2c35e0.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMTkwMTAyZDA0MjNiNGM4YTdlMTYwN2Q0OWNmMWYxNGYvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "d5c0bb504fcc5adf2c35e080f246e11d26ddc1dc37efba7ac4ee3c8a9b0b0755",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "fe8c1b5363d33f0c41857a.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvN2E4NzZhNmQ5NDM3NDc4NzE0ZWMxZWZiMDhiMDdjYTkvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "fe8c1b5363d33f0c41857ac52150aeabec5f7e7a1b27f63618e3bd03d46a18e1",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "0dc09f6d4e138f75fbb5e4.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvY2U0MjBlNGMwMjFjMzIyMDU1YWQ5YTIwNjUyYTg4MWQvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "0dc09f6d4e138f75fbb5e440e8ab96054d3f46397cff32f5d020470406070b79",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "7a1c7f5c4325c046f1ae7a.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMzJlYTk1MTEyZjI1ZDJhMTJmMjQ2ZmNmNmI0MjFiMDAvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "7a1c7f5c4325c046f1ae7a44a0e25c8465dcb1e7f22ad92ccb1f3bbb046e78c8",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "f966f9a5c5a7a459ba79e9.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYzZjMzM2ZTU0MWYzZjc2ZWU3ODljNWE4MTU0ZDEwNTkvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "f966f9a5c5a7a459ba79e9ca7cd816b345e6bf1f0d05364b0f8ec7c276383d11",
+    "route": "/shopping/flavored-1-low-fat-milk-2949"
+  },
+  "dbf9f044a52eb8a1f7.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDE2ZTE5NjQ4M2NjMzJiZjI3NWQyMGMzYjk4ODRkODYvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "dbf9f044a52eb8a1f7627d59a4394000f76b27205da82cfa508e8ad575a618b8",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "7d19d53873484acbd6.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDZhZGVkMjdmODJjOWMyN2M2MjdhYTdkMWY1YzVlNWUvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "7d19d53873484acbd6d4df4f099d51dc569cb84d0c2cf4bf97b444762ce91826",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "61e46cf83947287fd9.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDFmODI0MDcwYTcwYjJmMmRlZTEwZTVjN2MzNjkyNzcvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "61e46cf83947287fd909163f08462a28f404a3dc58b28f0eccd851b274dc5376",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "c8f1fcb3176482b4c9.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMmZjZjk4Y2Q3MDMyNTJlYzIyYWRhNTkxMGI5MGRhNWQvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "c8f1fcb3176482b4c99e1ef09ba6410be24fece0a7280fd8833bbc0093936e96",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "7b04054bd2c7d96db1.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMDE4MmI0ODdlYTJmNjAxMzM5MzUzNTk5ODZhMjkwYzgvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "7b04054bd2c7d96db1a6bb065e2ffe86030d8b95e3e15c5d56617eb3a40d0e32",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "61dc69e5d7a5a8a927.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMjdlN2VjNGU1NTZkNzUzZWJmYWYyMzNlZTYzMWY0ZmIvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "61dc69e5d7a5a8a92735f3b13470ede71d17fc3c94318071c2115ac64fa5cc7d",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "1028de6923293fae12.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMDE0ZDhmMjM0OTNmMjA4NWIyNTU1OTMwNWRhODQyOWIvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "1028de6923293fae120676fe7fd995d1d17c2dec6289750bd1d704c6f39e09eb",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "befbd926a542c03837.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNjk0MGQ0M2I1M2M3NzM0ZGI0ZTkwNDk0OWFmMTUzNTIvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "befbd926a542c038377635bfdee4662791aa1c43dd14a15dcd05d0eebd4ad3ea",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "cc49284112f3084f2c.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMmY1NDRmZDg3NGQzNGQ5NmM2M2E4NDMxMTQ0NDIwNGEvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "cc49284112f3084f2c3f19a8452ee487296646c6afa52ff7dbfeb892ae4c3ad5",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "b4589390be0dd0275f.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMjk1NjZmYzVhZTg2NmM4MjcwYjc1N2YyN2U2NGQzNTYvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "b4589390be0dd0275f56c3598f3423576548bf05f7e4e7a0d4e5975c939aa020",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "cafa951e4ff51b4a83.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMzk3ZGM5ZGQ3NDc3YjkyNDgwMDI1Yzk1MDFkN2QxYzYvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "cafa951e4ff51b4a8367a5f3cd33e13a4c4ede38d044cd2dabb7de70110f916a",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "b10f3ae764fe63d128.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvOTRhNmE2M2RkYTQ0NTI3YjY0MThkOTViZDYyYWZhNDgvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "b10f3ae764fe63d1282ea7fc0f55c28d02ca526239f63d2342ba0b0b0500a8dc",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "8f49a922f8fb54d23e.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMGJhNzc2YmFkZDQwNGI4M2MxYzJiOTAwOTY4NGM1YTAvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "8f49a922f8fb54d23e10ff9c9d82a89bc95699dbd2c724b087ee743b6f90d6a1",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "f02f745e94f86c9a0c.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYmNhMzk1ZmI2MTEzNTZkNmE5MjIyNTEwODI2MjIzOTUvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "f02f745e94f86c9a0c26e09bbfd54ed566ea4effb49ae64306e047d6314d3fab",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "a5d0af83e92d660fbd.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNGE1NjcxYjk2Y2FiMDU1OGE0YmNlNDVmNjRlMDdkZTUvMGU1MzEzYmU3YTg4MzFiOGVkNjBmOGRhYjNjMmRmMTAuanBlZw==",
+    "sha256": "a5d0af83e92d660fbdb2c276c221a9753572fb9d87cb4b5c689f55026f944822",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "d0890a39ed1d9c499d.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMTA3MTU5MjBjZGIxZTEzMTM4NWQ1ZTI2M2YyMjhhNmEvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "d0890a39ed1d9c499d64cfa6bd9ea8ffa65f39eddbfdc0311575034a827bd9f6",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "517dad170950931c49.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNjQ5NGEzZTY3Yzg4MjZkOTVmZmViNDA0ZmVhOWUwYmEvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "517dad170950931c49d007cdfddbf44b9344edd083cb6129b2502ad628d6b1c9",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "f621f12ebf314a3b57.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYjFlMjliMDg4ZmQxZWMxNTI5NDdiOTI0N2QwYzQ5ZGUvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "f621f12ebf314a3b57b3f8b7d19c9fc6048fbf8689bb44c032fffb3410b89e13",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "9c1da552c19705eec9.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMWM5NDkyZmM5NjgyODM0NjBlNTc4ZTgwZWVmYjZmMGMvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "9c1da552c19705eec94a709ae7937c919749b098f832367737cf284a08ebc2af",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "8cde3d981a8121f3a6.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvOWQwNGVhZjQxZmZmNjNlMzgyY2I4ZWUxODM4MGEzMjIvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "8cde3d981a8121f3a6fada0515b58ba6a32e71a6fd3e8f1d5276a7499eeab493",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "343608d4e341bda23e.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvM2MwYzQ0ZDA1YjQxZTZkMDA2YzZmNGMxMWQyNDJmMjkvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "343608d4e341bda23efbbf3285fc2895e2c75ceab78e09574eb5c0806d1ca986",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "31007b2b9c31899845.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvMTgxOWExN2RhODcwMGRmOGRkYjEyOTQ0ODZmYTk5NWYvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "31007b2b9c318998454facf4bcd17e480eef386186f12b18601779e217bb3941",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "2171c90c0f5d9ba6c7.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNGMzNDE3Zjk2NDg3YmU0MDhmZDdiMzIyZmQwMmVhYjYvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "2171c90c0f5d9ba6c7759168c63c7a15bde1d5617c1149d08d6459809f01015b",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "63095644adb401af94.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYWM5YWEwNmY0NmJiZDRhYTEwMzBhMTAyMzhlN2NkOGQvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "63095644adb401af941cae37fc10799f13dcf946d3da6e3e91de8784522a6552",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "25b06fcb0f08bc0f87.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNDE0YzM1Nzc5ZmM2OWEwYzhlNmE0YTU5NzQ3Nzg2ZDMvYjQ2NjVjMTkxYjM0YmFmM2QwZTBmYTQ1ZGZkZDNkMWQuanBlZw==",
+    "sha256": "25b06fcb0f08bc0f87e499e474e8e66697da808add623001e0cf77ea020afab3",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "00737eab73f3ffe1c4.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvODY4NDE3YzMwYTQxMmUzYTdmMjRjZWY0ZGNiMzdiZjkvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "00737eab73f3ffe1c470f5c0bb8e074e556858cb772e241f8ac82c041bee61ad",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "9dfc50a97169a13def.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvYzg1NTUzYzRiZGFmNjk4OTlhNDVjZGMwNjQwYWRiOWQvZTBiNWY0OGY3NmVkNjY3MDJmMmM2ZjdkZjBjYWIyZGQuanBlZw==",
+    "sha256": "9dfc50a97169a13def41d66ea85c66506bfd59139b9e8279ae9f3aff44b833ff",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "105758278ffd339c9c.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvNTk4M2I2ZWZiZjk3OGE5NTdjMWM1Y2M2ODJhOTdlYjkvMWJlYmNkYzFhYWY1ODI2NjRmOTUwN2Q1MWQzZTcyZGUuanBlZw==",
+    "sha256": "105758278ffd339c9cde1764be7ef2a27e979465e939c7821d204f94fd616511",
+    "route": "/shopping/1-low-fat-milk-2948"
+  },
+  "dad5e8f1b82187d7aa.webp": {
+    "source": "https://cn-geo1.uber.com/image-proc/resize/eats/format=webp/width=550/height=440/quality=70/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC9pbWFnZS1wcm9jL3Byb2Nlc3NlZF9pbWFnZXMvZjI2ZTY4YjExNDIxMWZjNDQ0YjFiZmM0Y2M2YTJiMDQvOTU3Nzc3ZGU0ZThkNzQzOWJlZjU2ZGFkZGJmYWUyMjcuanBlZw==",
+    "sha256": "dad5e8f1b82187d7aa0ba9656b0837567741d54b08cf2eaeaa38eb0703da006c",
+    "route": "/shopping/1-low-fat-milk-2948"
+  }
+}

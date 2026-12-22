@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}版主{% endblock %}
+{% block header %}{% if community=='LocalLLaMA' %}{% include 'mod_account.html' %}{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><script src="/static/wave2_c.js" defer></script>{% endblock %}
+{% block content %}
+<main class="wc-mod">
+  <h1><a href="/r/{{ community }}/">r/{{ community }}</a> 版主</h1>
+  <label class="wc-search">{{ icon('search') }}<input type="search" aria-label="搜索版主" placeholder="搜索版主" autocomplete="off"></label>
+  <table>
+    <thead><tr><th>用户名</th><th>权限</th><th>可以进行编辑</th><th>已加入</th></tr></thead>
+    <tbody>
+    {% for mod in moderators %}
+      <tr data-member="{{ mod.username }}"{% if community=='LocalLLaMA' and loop.index in (5,9) %} class="wc-snoovatar"{% endif %}>
+        <td><a href="/user/{{ mod.username }}/">{% if mod.avatar %}<img src="{{ mod.avatar }}" alt="">{% else %}{{ icon('profile-fill',32) }}{% endif %}u/{{ mod.username }}</a></td>
+        <td>{{ mod.permissions }}</td><td>{{ '是' if mod.editable else '否' }}</td>
+        <td><time>{{ mod.date.strftime('%H:%M') }}<br>{{ mod.date.year }}年{{ mod.date.month }}月{{ mod.date.day }}日</time></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p hidden role="status">未找到版主</p>
+</main>
+{% endblock %}

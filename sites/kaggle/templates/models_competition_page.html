@@ -1,0 +1,13 @@
+{% extends 'work_shared.html' %}
+{% block panel %}
+<article class="wc-linked-model">
+  <a class="wc-link" href="/competitions/titanic/models">{{ symbol('arrow_back',18) }} Titanic - Machine Learning from Disaster</a>
+  <h1>{{ title }}</h1><p>{{ owner }}/{{ slug }}</p>
+  <h2>About Variation</h2><p>{{ model.description }}</p>
+  <dl><dt>Framework</dt><dd>{{ framework }}</dd><dt>Variation</dt><dd>{{ variant }}</dd></dl>
+  <h2>Example Use</h2>
+  <pre>import kagglehub
+path = kagglehub.model_download("{{ model.path[8:] }}")</pre>
+  <a class="wc-btn dark" href="/code/new?model={{ model.path|urlencode }}">{{ symbol('code',18) }} New Notebook</a>
+</article>
+{% endblock %}

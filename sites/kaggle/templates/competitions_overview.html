@@ -1,0 +1,14 @@
+<div class="wb-columns{% if item.href=='/competitions/hack-ieee-ml-challenge' %} ca-ieee-intro{% elif intensive %} ca-evaluation-course{% endif %}"><div><h2 id="overview">Overview</h2>
+{% if titanic %}<div class="wb-notice">{{ sym('all_inclusive') }}<span>This competition runs indefinitely with a rolling leaderboard. <a href="{{ item.href }}/rules"><u>Learn more</u></a></span></div>
+{% else %}<div class="ca-rich ca-intro" id="abstract">{{ supplement.sections[0]|safe }}</div>
+{% if item.start %}<div class="wb-timeline"><span>Start<small>{{ item.start }}</small></span><div><i></i><i></i>{% if 'petfinder' not in item.href %}<i><span>{{ 'Merger' if 'generalist' in item.href else 'Merger & Entry' }}</span></i>{% endif %}<i></i></div><span>Close<small>{{ item.close }}</small></span></div>{% endif %}{% endif %}
+{% for body in supplement.sections if titanic or body!=supplement.sections[0] %}{% set heading=supplement.headings[loop.index0] %}
+<details open id="{{ heading|lower|replace(' ','-') }}"><summary>{{ heading }}<button data-anchor="{{ heading|lower|replace(' ','-') }}" aria-label="Copy link">{{ sym('link',20) }}</button>{{ sym('keyboard_arrow_up',20) }}</summary><div class="ca-rich ca-intro">{{ body|safe }}</div></details>{% endfor %}</div>
+<aside>{% if item.icon %}<img src="{{ item.icon }}" alt="">{% endif %}<h3>{{ 'Host' if intensive else 'Competition Host' }}</h3><p>{% if supplement.host %}<a href="{{ supplement.host }}">{{ item.owner }}</a>{% else %}{{ item.owner }}{% endif %}</p>
+{% if not intensive %}<h3>Prizes &amp; Awards</h3><p>{{ item.prize }}<br>{{ item.awards }}</p><h3>Participation</h3><p>{% for count in item.participation %}{{ count }}<br>{% endfor %}</p>{% endif %}
+<h3>Tags</h3><div class="wb-tags">{% for tag in (['Learn','Evaluation'] if intensive else item.tags) %}<a href="/competitions?q={{ tag|urlencode }}" class="wb-chip">{{ tag }}</a>{% endfor %}</div>
+<h3>Table of Contents <button title="Collapse all" data-collapse>{{ sym('unfold_less',20) }}</button></h3>
+{% if intensive %}<a class="wb-toc" href="#overview">Overview</a>{% endif %}
+{% for heading in supplement.headings[:supplement.sections|length-(0 if titanic else 1)] %}{% set key=heading|lower|replace(' ','-') %}<a class="wb-toc" href="{{ item.href+'/overview/'+key if titanic and loop.index<=2 else '#'+key }}">{{ heading }}</a>{% endfor %}
+{% if intensive or request.path.startswith('/competitions/titanic/overview/') %}<a class="wb-toc" href="#citation">Citation</a>{% endif %}</aside></div>
+{% if intensive or request.path.startswith('/competitions/titanic/overview/') %}<section class="wb-content" id="citation"><h2>Citation</h2><p>{{ item.owner }}. {{ item.title }}. Kaggle. <a href="{{ item.href }}">{{ item.href }}</a></p></section>{% endif %}

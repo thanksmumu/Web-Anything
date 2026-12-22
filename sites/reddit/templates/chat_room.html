@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Reddit Chat{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><script src="/static/wave2_c.js" defer></script>{% endblock %}
+{% block content %}
+{% include 'chat_symbols.html' %}
+{% macro avatar(person) %}{% if person.avatar %}<img src="{{ person.avatar }}" width="28" height="28" alt="">{% else %}{{ icon('profile-fill',24) }}{% endif %}{% endmacro %}
+<main class="wc-chat" data-contact="{{ contact.handle }}">
+  <aside>
+    <header>
+      <a href="/" aria-label="主页">{{ icon('snoo',24) }}</a><a href="/chat">聊天</a>
+      <button data-read title="全部标为已读" aria-label="全部标为已读">{{ icon('mark-read') }}</button>
+      <a data-new-chat href="/chat/room/create" title="新聊天" aria-label="新聊天">{{ icon('new-chat') }}</a>
+      <button data-menu="wc-chat-filters" aria-label="筛选聊天">{{ icon('filter') }}{{ icon('caret-down') }}</button>
+      <div class="rd-popup" id="wc-chat-filters" hidden><button data-filter="all">所有聊天</button><button data-filter="unread">未读</button></div>
+    </header>
+    <button class="wc-threads" aria-expanded="false">{{ icon('reply',24) }}讨论串{{ icon('caret-right',20) }}</button>
+    <section id="wc-threads" hidden>
+      {% for msg in messages if msg.reply_to %}<a href="#msg-{{ msg.id }}">{{ msg.body|truncate(28) }}</a>{% else %}<p>暂无讨论串</p>{% endfor %}
+      <a href="/chat">所有聊天</a>
+    </section>
+    {% for room in rooms %}<a class="wc-room" data-unread="{{ room.unread }}" href="/chat/user/{{ room.handle }}" {% if room.handle==contact.handle %}aria-current="page"{% endif %}>{{ avatar(room) }}{{ room.name }}{% if room.unread %}<b>{{ room.unread }}</b>{% endif %}</a>{% endfor %}
+    <p id="wc-chat-empty" hidden>没有未读聊天</p>
+  </aside>
+  <section class="wc-conversation">
+    {% if creating %}
+    <header><button data-show-rooms aria-label="聊天列表">{{ icon('menu',20) }}</button>创建聊天</header>
+    <form id="wc-new-chat">
+      <div class="wc-find-user">
+        <label><input type="text" aria-label="输入用户名" placeholder=" " maxlength="40" autofocus autocomplete="off" required><span>输入用户名 <em>*</em></span></label>
+        <small>按用户名搜索并与其聊天。</small>
+        <div hidden>{% for user in contacts %}<a href="/chat/user/{{ user.handle }}" class="wc-room">{{ avatar(user) }}{{ user.name }}</a>{% endfor %}</div>
+      </div>
+      <footer><a href="/chat">取消</a><button disabled>创建</button></footer>
+    </form>
+    {% elif inbox and not rooms %}<div class="wc-welcome"><img src="/static/wave2_c/chat-welcome.png" alt=""><b>欢迎聊天！</b><p>与其他 Reddit 用户开始直接聊天或群组聊天。</p><a class="wc-pill" href="/chat/room/create" data-new-chat>{{ icon('new-chat',24) }}开始新聊天</a></div>
+    {% else %}
+    <header><button data-show-rooms aria-label="聊天列表">{{ icon('menu',20) }}</button><a href="/user/{{ contact.name }}/">{{ avatar(contact) }}{{ contact.name }}</a></header>
+    <div class="wc-log" role="log">
+      {% for msg in messages %}
+        <article id="msg-{{ msg.id }}" class="{{ 'wc-sent' if msg.outgoing }}">
+          <div><b>{{ current_user.username if msg.outgoing else contact.name }}</b> <time>{{ msg.sent[11:16] }}</time></div>
+          {% if msg.quoted %}<a href="#msg-{{ msg.reply_to }}">{{ msg.quoted|truncate(100) }}</a>{% endif %}
+          <p>{{ msg.body }}</p><button data-reply-to="{{ msg.id }}">{{ icon('reply') }}回复</button>
+        </article>
+      {% endfor %}
+    </div>
+    {% if not messages %}<div class="wc-invite">发送邀请消息以开始聊天！ 👋</div>{% endif %}
+    <div class="wc-invite" id="wc-quote" hidden><span></span><button aria-label="取消回复">{{ icon('close') }}</button></div>
+    <form id="wc-message"><textarea name="body" maxlength="10000" rows="1" placeholder="消息" aria-label="消息" required></textarea><button aria-label="发送" disabled>{{ icon('send-fill') }}</button></form>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

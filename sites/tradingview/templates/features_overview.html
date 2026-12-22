@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}Supercharged Supercharts — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c/promo.css"><script defer src="/static/wave2_c/promo.js"></script>{% endblock %}
+{% block content %}
+<section class="wc-promo wc-features">
+  <button class="wc-update" data-open-promo="wc-updates" aria-haspopup="dialog"><b>What's new</b><span>Analyze options on palm oil and KLCI futures</span>{{ icon('next') }}</button>
+  <h1>Supercharged<span>Supercharts</span></h1>
+  <a class="wc-platform" href="/chart/" aria-label="Open Supercharts"><img src="/static/wave2_c/platform.webp" width="2310" height="1300" alt="Apple and Bitcoin charts on Supercharts"></a>
+  <dialog id="wc-updates" class="wc-updates">
+    <form method="dialog"><strong>What's new</strong><button aria-label="Close">{% include 'features_close.html' %}</button></form>
+    <h2>Analyze options on palm oil and KLCI futures</h2>
+    <a href="/chart/?symbol=MYX-FCPO1!">FCPO1! · Supercharts {{ icon('next') }}</a>
+  </dialog>
+</section>
+{% endblock %}

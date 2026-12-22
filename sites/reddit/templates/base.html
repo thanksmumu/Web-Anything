@@ -1,0 +1,27 @@
+{% from '_icons.html' import icon, symbols %}
+{% set section = request.path.strip('/').split('/')[0] %}
+{% set scope = request.path.split('/')[2] if section == 'r' and feed!='popular' else request.args.get('community','') if section=='search' else '' %}
+{% set rail = shell_preferences.sidebar if shell_preferences.sidebar != 'initial' else ('empty' if section in ['','notifications','search','explore'] or feed=='popular' else 'collapsed') %}
+{% if pid in ['1x51k0q','1xzq4ve'] and shell_preferences.sidebar=='initial' %}{% set rail='empty' %}{% endif %}
+<!doctype html>
+<html lang="zh-CN" data-theme="{{ shell_preferences.theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_config.display_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/shell.js"></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body data-section="{{ section }}" data-sidebar="{{ rail }}" data-baseline-clock="{{ baseline_clock }}" {% if session.get('signed_out') %}data-guest{% endif %}>
+  {{ symbols() }}
+  {% block header %}{% if section != 'chat' %}{% include '_header.html' %}{% endif %}{% endblock %}
+  {% block sidebar %}{% if section not in ['chat','mod'] %}{% include '_sidebar.html' %}{% endif %}{% endblock %}
+  <div class="wa-shell">
+    <div class="wa-main">{% block content %}{% endblock %}</div>
+    {% block footer %}{% if section not in ['chat','mod','r','user'] %}{% include '_footer.html' %}{% endif %}{% endblock %}
+  </div>
+  <div id="shell-toast" role="status" hidden></div>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

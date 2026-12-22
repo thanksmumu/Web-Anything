@@ -1,0 +1,43 @@
+{% extends 'developers_shell.html' %}{% block documentation %}
+{% if guide %}
+{% if operations %}
+<div class="api-product"><a href="/developers/docs/api">APIs</a> / <strong>Meetings</strong>
+{% set active=active_product %}
+{% for tab in ['API','Master API','Webhooks'] %}<a href="?type={{tab|urlencode}}" {% if active==tab %}aria-current="page"{% endif %}>{{tab}}</a>{% endfor %}
+<a class="api-md" href="?type={{active|urlencode}}&format=markdown">View as Markdown</a>
+<a href="?type={{active|urlencode}}&format=openapi" download>Download OpenAPI</a></div>
+<style>.api-product{display:flex;align-items:center;gap:20px;min-height:54px;border-bottom:1px solid var(--border-subtle-neutral);padding:0 32px;font-size:14px;flex-wrap:wrap}.api-product a{padding:14px 0;color:inherit;text-decoration:none}.api-product a[aria-current]{color:var(--fill-primary);box-shadow:inset 0 -2px currentColor}.api-product .api-md{margin-left:auto}.operation-reader nav,.operation-reader aside{max-height:calc(100vh - 160px);overflow:auto}.operation-reader article{overflow-wrap:anywhere}</style>
+{% endif %}
+<main class="guide-reader {{'operation-reader' if operations else 'sdk-reader'}}"><nav>{% if entry.id==1 %}<a href="/developers">Zoom Developers</a>{% endif %}
+{% if entry.id==1 %}<a href="/developers/docs/api">API Reference</a>{% for badge in entry.badges %}<a href="{{entry.url}}?type={{badge|urlencode}}">Meetings {{badge}}</a>{% endfor %}
+{% else %}
+<strong class="guide-title">Meeting SDK</strong><a href="/developers/docs/meeting-sdk">Introduction</a>
+{% for number in [118,119] %}<a href="{{articles[number].url}}">{{articles[number].title}}</a>{% endfor %}
+<a href="/developers/docs/meeting-sdk#meeting-and-webinar-authorization">Authorize</a><a href="{{articles[120].url}}">SDK key migration</a><a href="/developers/docs/api">API references</a>
+<div class="guide-chips"><strong>PLATFORMS</strong>{% for index in range(124,133) %}<a href="{{articles[index].url}}" {% if index==entry.id %}aria-current="page"{% endif %}>{{articles[index].title}}</a>{% endfor %}</div>
+<strong class="guide-title">{{entry.title}}</strong><a class="selected-guide" href="#section-1">Overview</a>
+<a href="{{articles[118].url}}">Get started</a>
+{% if entry.id==128 %}
+{% for index,anchor in [(134,10),(133,8)] %}<details><summary>{{articles[index].title|capitalize}}</summary><a href="#section-{{anchor}}">Overview</a><a href="{{articles[index].url}}">{{articles[index].title|capitalize}}</a></details>{% endfor %}
+<a href="#section-5">Browser support</a><a href="#section-12">Supported features</a><a href="#section-14">Sample apps</a>
+{% else %}<details><summary>{{entry.title}} SDK</summary><a href="{{articles[118].url}}">Get credentials</a><a href="{{articles[135].url}}">Authorize</a><a href="{{articles[119].url}}">Upgrade guide</a></details>
+{% for tag,text in guide %}{% if tag=='h2' %}<a href="#section-{{loop.index}}">{{text|replace('#','')}}</a>{% endif %}{% endfor %}{% endif %}{% endif %}
+{% if operations %}<label class="operation-filter"><input type="search" placeholder="Search operations" aria-label="Search operations"></label>
+{% for group,items in operations|groupby('category') %}<details open><summary>{{group}}</summary>{% for operation in items %}<a data-operation="{{operation.section}}" href="#section-{{operation.section}}"><small>{{operation.method}}</small> {{operation.title}}</a>{% endfor %}</details>{% endfor %}<p hidden id="no-operations">No operations found</p>{% endif %}</nav>
+<article><div class="guide-crumb"><a href="/developers">Zoom Developers</a> / <a href="{{'/developers/docs/api' if entry.id==1 else '/developers/docs/meeting-sdk'}}">{{'API Reference' if entry.id==1 else 'Meeting SDK'}}</a> / {{entry.title}}</div>
+{% for tag,text in guide %}
+{% if text.startswith('curl ') or text.startswith('Example: curl ') %}<div class="code-sample"><button type="button" class="copy-command" id="section-{{loop.index}}" aria-label="Copy example" data-copy-command><code>{{text}}</code><span>Copy example</span></button></div>
+{% else %}<{{tag}} class="{{'guide-policy' if entry.id!=1 and loop.index in (2,3) else ''}}" id="section-{{loop.index}}">{{text}}</{{tag}}>{% endif %}
+{% if loop.first and not operations %}<div class="article-tools"><button type="button" data-copy-guide>Copy for LLM</button><a href="?format=markdown">View as Markdown</a></div>{% endif %}
+{% endfor %}</article>
+<aside>{% if operations %}<div class="example-pane"><b>Server</b><p>{{guide[5][1].split(':',1)[-1]|trim}}</p><label>Client Library<select aria-label="Client language"><option>Shell</option><option>Python</option><option>JavaScript</option></select></label><pre></pre><button type="button" data-copy-example>Copy example</button></div>{% endif %}On this page{% for tag,text in guide %}{% if tag in ['h2','h3'] %}<a href="#section-{{loop.index}}">{{text}}</a>{% endif %}{% endfor %}</aside></main>
+<script type="application/json" id="operation-index">{{operations|tojson}}</script><script src="/static/guide-reader.js"></script>
+{% else %}
+<main class="mx-auto w-full max-w-page py-8 flex-1 px-5 sm:px-6 lg:px-8"><article class="dev-reference">
+<a href="/developers">Zoom Developers</a> / {{entry.category}}
+<h1>{{entry.title}} {{request.args.get('type','')}}</h1><p>{{entry.description}}</p>
+{% for badge in entry.badges %}<a href="{{entry.url}}?type={{badge|urlencode}}">{{badge}}</a>　{% endfor %}
+<h2>Related resources</h2><div class="reference-links">{% if entry.badges %}{% for number in [47,48,49,50,51] %}<a href="{{articles[number].url}}">{{articles[number].title}}</a>{% endfor %}{% endif %}
+<a href="/developers/docs/api">API Reference</a><a href="/developers/docs/meeting-sdk">Zoom Meeting SDK</a><a href="/developers/support">Developer Support</a></div></article></main>
+
+{% endif %}{% endblock %}

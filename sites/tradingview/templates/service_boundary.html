@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} — TradingView{% endblock %}
+{% block content %}<section class="tv-modal" style="text-align:center;margin:10vh auto"><h1>{{ title }}</h1>{% if section in ['policies','privacy-policy','terms-of-use'] %}<p>TradingView, Inc. All rights reserved.</p>{% elif section=='broker-awards' %}<a href="/brokers/">Explore brokers</a>{% else %}<button class="tv-confirm" data-login>Log in</button>{% endif %}<p><a href="/">TradingView</a></p></section>{% endblock %}

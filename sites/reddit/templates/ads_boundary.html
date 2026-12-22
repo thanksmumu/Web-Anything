@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Reddit Ads{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css">{% endblock %}
+{% block sidebar %}{% endblock %}{% block footer %}{% endblock %}
+{% block header %}
+<header class="wc-ads-nav"><a href="/"><img src="/static/wave2_c/f041c5b022a79ad528a22204.svg" width="40" height="28" alt="Reddit Ads"></a>
+{% if not session.get('signed_out') %}<form method="post"><button>Log Out</button></form>{% else %}<a href="?destination=Reddit+Ads">Log In</a>{% endif %}</header>
+{% endblock %}
+{% block content %}
+<main class="wc-ads">
+  <div class="wc-ads-hero"><div class="wc-ads-copy">
+    <img src="/static/wave2_c/8fee9816b790d89a449b61df.svg" alt="Reddit Ads" width="200">
+    <h1>Reach people ready to buy</h1><p>100,000+ communities influencing what people are researching and buying. <sup>1</sup></p>
+  </div><div class="wc-ads-right">
+    <div class="wc-credit"><img src="/static/wave2_c/ads-credit.svg" width="20" alt=""><span>Get $500 in ad credit when you spend $500! <a href="?destination=Terms">Terms apply.</a></span></div>
+    <section><h2><img width="54" height="46" src="/static/wave2_c/f041c5b022a79ad528a22204.svg" alt="">Let's get started</h2>
+      <a class="wc-ads-account" href="?destination=Google">通过 Google 继续操作</a>
+      {% if not session.get('signed_out') %}<a class="wc-ads-account" href="?destination=Reddit+Ads"><img width="24" height="24" src="/static/wave2_c/0c72e02629d26fdbda9c5121.png" alt="">Continue as u/{{ current_user.username }}</a>{% endif %}
+      <div class="wc-ads-or">OR</div>
+      <form action="/ads/register"><input type="hidden" name="destination" value="Reddit Ads"><label>Email *<input type="email" placeholder="Ex. email@business.com" autocomplete="off" required></label><button>Get started</button></form>
+      <p>By continuing, you agree to our <a href="?destination=User+Agreement">User Agreement</a> and acknowledge that you understand our <a href="?destination=Privacy+Policy">Privacy Policy</a>.</p>
+      <p>Already have an account? <a href="?destination=Reddit+Ads">Log In</a></p>
+    </section>
+    Have questions? <a href="?destination=Book+a+call+with+an+expert">Book a call with an expert.</a>
+  </div></div>
+  <section class="wc-audience"><h2>Explore your Reddit audience</h2><form action="/ads/register"><input type="hidden" name="destination" value="Explore your Reddit audience"><label>Enter your website to explore<input required placeholder="Example: reddit.com" pattern=".+[.].+"></label><button>Go</button></form></section>
+  <h2>Trusted businesses across all industries and sizes use Reddit Ads to meet their goals.</h2>
+  <a class="wc-ads-help" href="?destination=Help">Need Help?</a>
+</main>
+{% endblock %}

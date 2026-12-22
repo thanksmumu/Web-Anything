@@ -1,0 +1,6 @@
+{% extends 'work_shared.html' %}
+{% block panel %}<section class="qwen-browser"><header><span>{{ info.author }}</span><form action="{{ item.path if not g.guest else '/account/login' }}" method="{{ 'post' if not g.guest else 'get' }}"><button class="wc-btn" aria-label="Upvote" aria-pressed="{{ 'true' if item.voted and not g.guest else 'false' }}">{{ symbol('arrow_drop_up',18) }} {{ info.votes+item.voted }}</button></form><button class="wc-btn" data-open="qwen-download">{{ symbol('download',18) }}Download</button><a class="wc-btn dark" href="/code/new?model=%2Fmodels%2Fqwen-lm%2Fqwen2.5%2FTransformers%2F14b%2F1">{{ symbol('code',18) }} Code</a><button data-share="{{ request.path }}" aria-label="More options">{{ symbol('more_vert') }}</button></header>
+<h1>{{ title }}</h1><p>qwen-lm/qwen2.5</p><p>{{ info.description }}</p>{% include '_qwen_tabs.html' %}
+<dialog id="qwen-download"><button data-close class="wc-x">{{ symbol('close') }}</button><h2>Download via kagglehub</h2><pre>import kagglehub
+path = kagglehub.model_download("qwen-lm/qwen2.5/Transformers/14b/1")</pre></dialog>
+{% include '_directory.html' %}</section>{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'u_layout.html' %}
+{% from '_facts.html' import questions %}
+{% from 'u_art.html' import art %}
+{% block title %}Economic Calendar — TradingView{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/discovery.css">{% endblock %}
+{% block surface %}
+<section class="ax-workspace ax-calendar">
+ <h1>Calendar</h1>
+ <nav>{% for tab in ['Economic','Earnings','Dividends'] %}<button data-calendar-tab class="{{ 'ax-current' if loop.first }}">{{ tab }}</button>{% endfor %}<a href="/ipo-calendar/">IPOs</a></nav>
+ <div class="ax-line">
+  <button data-week="0" class="ax-border" title="Open today">Today</button>
+  <details class="ac-date"><summary title="Select week">{{ art('economic-calendar8') }}</summary><div class="ax-menu"><input type="date" aria-label="Select week" value="{{ baseline_clock[:10] }}"></div></details>
+  <button data-week="-1" title="Previous week">{{ art('economic-calendar9') }}</button><button data-week="1" title="Next week">{{ art('economic-calendar10') }}</button><strong data-week-title></strong><span class="ax-space"></span>
+  <details><summary class="ac-country">{{ art('economic-calendar11') }}<span>Top 20 Economies</span>{{ art('economic-calendar12') }}</summary><div class="ax-menu">{% for country in ['Top 20 Economies']+events|map(attribute='country')|unique|list %}<button data-country>{{ country }}</button>{% endfor %}</div></details>
+  <button title="High importance" aria-pressed="false" data-importance>{{ art('economic-calendar13') }}</button>
+  <details><summary title="All categories">{{ art('economic-calendar14') }}<span>All categories</span>{{ art('economic-calendar15') }}</summary><div class="ax-menu ax-right">{% for label in ['All categories','Interest rates','Housing','Labour','Prices','Trade'] %}<button data-category>{{ label }}</button>{% endfor %}</div></details>
+  <details><summary title="Time zone">{{ art('economic-calendar16') }}<span>UTC+8</span>{{ art('economic-calendar15') }}</summary><div class="ax-menu ax-right">{% for offset in range(-12,15) %}<button data-zone="{{ offset }}">UTC{{ '+' if offset>0 }}{{ offset }}</button>{% endfor %}</div></details>
+ </div>
+ <div class="ac-head"><b></b><span>Actual</span><span>Forecast</span><span>Prior</span></div>
+ {% set flags={'Russia':'RU','European Union':'EU','Canada':'CA','USA':'US'} %}
+ {% for event in events %}
+ {% set importance=3 if event.id in [2,3,5,6,8] else 2 if event.id in [1,7,12,13,15] else 1 %}
+ {% set category='Interest rates' if 'Rate' in event.event else 'Housing' if 'Building' in event.event or 'Hous' in event.event else 'Labour' if 'Claims' in event.event else 'Prices' if 'Price' in event.event else 'Trade' %}
+ {% if event.day is defined and event.day and loop.changed(event.day) %}<div class="ac-head ac-later" data-next-day="{{ event.day }}"><b>{{ 'Friday, December 18' if event.day==1 else 'Saturday, December 19' }}</b><span>Actual</span><span>Forecast</span><span>Prior</span></div>{% endif %}
+ <details data-event="{{ event.time }}" data-day="{{ event.day|default(0) }}" data-nation="{{ event.country }}" data-type="{{ category }}" data-level="{{ importance }}">
+ <summary class="ac-row"><span class="{{ 'ac-urgent' if loop.first }}"><time>{{ event.time }}</time></span><span><img src="/static/shared/flag-{{ flags[event.country] }}.svg" alt="">{{ event.country }}</span><span class="ac-importance" title="Importance: {{ importance }}">{% for bar in range(3) %}<i class="{{ 'dim' if bar>=importance }}"></i>{% endfor %}</span><span>{{ event.event }}</span><span class="ac-urgent">{{ 'Coming in 09:53' if loop.first }}</span><span>{{ event.forecast }}</span><span>{{ event.prior }}</span></summary>
+ <p class="ac-detail">{{ event.country }} · {{ event.event }} · {{ event.time }} UTC+8 · <a href="/markets/world-economy/">Economic trends</a></p></details>
+ {% endfor %}
+ <p class="ac-empty" hidden></p><section class="ac-calendar-guide"><h2>How to use Economic Calendar</h2><p>{{ guide.guide }}</p></section>{{ questions(guide) }}
+</section>
+{% endblock %}

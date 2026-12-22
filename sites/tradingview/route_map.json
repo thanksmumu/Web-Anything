@@ -1,0 +1,1439 @@
+{
+  "schema_version": 1,
+  "site_id": "tradingview",
+  "routes": {
+    "/bond-screener": {
+      "family": "bond-screener",
+      "route_id": "bond_screener",
+      "source_route": "/bond-screener",
+      "local_route": "/bond-screener",
+      "source_url": "https://www.tradingview.com/bond-screener"
+    },
+    "/brokers": {
+      "family": "brokers",
+      "route_id": "brokers",
+      "source_route": "/brokers",
+      "local_route": "/brokers",
+      "source_url": "https://www.tradingview.com/brokers"
+    },
+    "/chart": {
+      "family": "chart",
+      "route_id": "chart",
+      "source_route": "/chart",
+      "local_route": "/chart",
+      "source_url": "https://www.tradingview.com/chart"
+    },
+    "/chart/BTCUSD/9n0QTsGJ-Bitcoin-Can-the-Short-Term-Recovery-Be-Sustained": {
+      "family": "publication",
+      "route_id": "chart_btcusd_9n0qtsgj_bitcoin_can_the_shor",
+      "source_route": "/chart/BTCUSD/9n0QTsGJ-Bitcoin-Can-the-Short-Term-Recovery-Be-Sustained",
+      "local_route": "/chart/BTCUSD/9n0QTsGJ-Bitcoin-Can-the-Short-Term-Recovery-Be-Sustained",
+      "source_url": "https://www.tradingview.com/chart/BTCUSD/9n0QTsGJ-Bitcoin-Can-the-Short-Term-Recovery-Be-Sustained"
+    },
+    "/chart/DXY/j7E717gH-DXY-Before-the-Fed-Still-Watching-the-Upside-Target": {
+      "family": "publication",
+      "route_id": "chart_dxy_j7e717gh_dxy_before_the_fed_stil",
+      "source_route": "/chart/DXY/j7E717gH-DXY-Before-the-Fed-Still-Watching-the-Upside-Target",
+      "local_route": "/chart/DXY/j7E717gH-DXY-Before-the-Fed-Still-Watching-the-Upside-Target",
+      "source_url": "https://www.tradingview.com/chart/DXY/j7E717gH-DXY-Before-the-Fed-Still-Watching-the-Upside-Target"
+    },
+    "/chart/DXY/javDNaUg-Everyone-Is-Buying-the-Dollar-That-s-Becoming-a-Risk": {
+      "family": "publication",
+      "route_id": "chart_dxy_javdnaug_everyone_is_buying_the_",
+      "source_route": "/chart/DXY/javDNaUg-Everyone-Is-Buying-the-Dollar-That-s-Becoming-a-Risk",
+      "local_route": "/chart/DXY/javDNaUg-Everyone-Is-Buying-the-Dollar-That-s-Becoming-a-Risk",
+      "source_url": "https://www.tradingview.com/chart/DXY/javDNaUg-Everyone-Is-Buying-the-Dollar-That-s-Becoming-a-Risk"
+    },
+    "/chart/ETHUSD/3rg7KNcs-Ethereum-Analysis-Can-Buyers-Defend-the-1-078-Region": {
+      "family": "publication",
+      "route_id": "chart_ethusd_3rg7kncs_ethereum_analysis_ca",
+      "source_route": "/chart/ETHUSD/3rg7KNcs-Ethereum-Analysis-Can-Buyers-Defend-the-1-078-Region",
+      "local_route": "/chart/ETHUSD/3rg7KNcs-Ethereum-Analysis-Can-Buyers-Defend-the-1-078-Region",
+      "source_url": "https://www.tradingview.com/chart/ETHUSD/3rg7KNcs-Ethereum-Analysis-Can-Buyers-Defend-the-1-078-Region"
+    },
+    "/chart/GDX/BSKfjPvR-Gold-Miners-Held-Their-Gap-What-Would-Confirm-the-Rebound": {
+      "family": "publication",
+      "route_id": "chart_gdx_bskfjpvr_gold_miners_held_their_",
+      "source_route": "/chart/GDX/BSKfjPvR-Gold-Miners-Held-Their-Gap-What-Would-Confirm-the-Rebound",
+      "local_route": "/chart/GDX/BSKfjPvR-Gold-Miners-Held-Their-Gap-What-Would-Confirm-the-Rebound",
+      "source_url": "https://www.tradingview.com/chart/GDX/BSKfjPvR-Gold-Miners-Held-Their-Gap-What-Would-Confirm-the-Rebound"
+    },
+    "/chart/NIFTY/VBC9Qh1b-Nifty-Weekly-Review-Dec-14-to-Dec-18": {
+      "family": "publication",
+      "route_id": "chart_nifty_vbc9qh1b_nifty_weekly_review_d",
+      "source_route": "/chart/NIFTY/VBC9Qh1b-Nifty-Weekly-Review-Dec-14-to-Dec-18",
+      "local_route": "/chart/NIFTY/VBC9Qh1b-Nifty-Weekly-Review-Dec-14-to-Dec-18",
+      "source_url": "https://www.tradingview.com/chart/NIFTY/VBC9Qh1b-Nifty-Weekly-Review-Dec-14-to-Dec-18"
+    },
+    "/chart/PLTR/ZzxFwovO-PLTR-Trend-Resumes-Off-the-November-Low-2-1": {
+      "family": "publication",
+      "route_id": "chart_pltr_zzxfwovo_pltr_trend_resumes_off",
+      "source_route": "/chart/PLTR/ZzxFwovO-PLTR-Trend-Resumes-Off-the-November-Low-2-1",
+      "local_route": "/chart/PLTR/ZzxFwovO-PLTR-Trend-Resumes-Off-the-November-Low-2-1",
+      "source_url": "https://www.tradingview.com/chart/PLTR/ZzxFwovO-PLTR-Trend-Resumes-Off-the-November-Low-2-1"
+    },
+    "/chart/SPX500/qjNouOCq-SPX500-RSI-Signalling-Impulsive-Downside": {
+      "family": "publication",
+      "route_id": "chart_spx500_qjnouocq_spx500_rsi_signallin",
+      "source_route": "/chart/SPX500/qjNouOCq-SPX500-RSI-Signalling-Impulsive-Downside",
+      "local_route": "/chart/SPX500/qjNouOCq-SPX500-RSI-Signalling-Impulsive-Downside",
+      "source_url": "https://www.tradingview.com/chart/SPX500/qjNouOCq-SPX500-RSI-Signalling-Impulsive-Downside"
+    },
+    "/chart/USDJPY/nGNWIuMB-The-Yen-Is-Back-at-161-Can-Japan-Stop-the-Dollar": {
+      "family": "publication",
+      "route_id": "chart_usdjpy_ngnwiumb_the_yen_is_back_at_1",
+      "source_route": "/chart/USDJPY/nGNWIuMB-The-Yen-Is-Back-at-161-Can-Japan-Stop-the-Dollar",
+      "local_route": "/chart/USDJPY/nGNWIuMB-The-Yen-Is-Back-at-161-Can-Japan-Stop-the-Dollar",
+      "source_url": "https://www.tradingview.com/chart/USDJPY/nGNWIuMB-The-Yen-Is-Back-at-161-Can-Japan-Stop-the-Dollar"
+    },
+    "/chart/XAK1!/OXpq6utB-XAK-Tech-Futures-Rate-Hikes-and-AI-Doubts-Test-3000-Support": {
+      "family": "publication",
+      "route_id": "chart_xak1_oxpq6utb_xak_tech_futures_rate_",
+      "source_route": "/chart/XAK1!/OXpq6utB-XAK-Tech-Futures-Rate-Hikes-and-AI-Doubts-Test-3000-Support",
+      "local_route": "/chart/XAK1!/OXpq6utB-XAK-Tech-Futures-Rate-Hikes-and-AI-Doubts-Test-3000-Support",
+      "source_url": "https://www.tradingview.com/chart/XAK1!/OXpq6utB-XAK-Tech-Futures-Rate-Hikes-and-AI-Doubts-Test-3000-Support"
+    },
+    "/": {
+      "family": "home",
+      "route_id": "home",
+      "source_route": "/",
+      "local_route": "/",
+      "source_url": "https://www.tradingview.com/"
+    },
+    "/ideas": {
+      "family": "ideas",
+      "route_id": "ideas",
+      "source_route": "/ideas",
+      "local_route": "/ideas",
+      "source_url": "https://www.tradingview.com/ideas"
+    },
+    "/ideas/editors-picks": {
+      "family": "ideas",
+      "route_id": "ideas_editors_picks",
+      "source_route": "/ideas/editors-picks",
+      "local_route": "/ideas/editors-picks",
+      "source_url": "https://www.tradingview.com/ideas/editors-picks"
+    },
+    "/ipo-calendar?countries=us&ipo_countries=": {
+      "family": "ipo-calendar",
+      "route_id": "ipo_calendar",
+      "source_route": "/ipo-calendar?countries=us&ipo_countries=",
+      "local_route": "/ipo-calendar?countries=us&ipo_countries=",
+      "source_url": "https://www.tradingview.com/ipo-calendar?countries=us&ipo_countries="
+    },
+    "/markets": {
+      "family": "markets",
+      "route_id": "markets",
+      "source_route": "/markets",
+      "local_route": "/markets",
+      "source_url": "https://www.tradingview.com/markets"
+    },
+    "/markets/corporate-bonds/rates-investment-grade": {
+      "family": "markets",
+      "route_id": "markets_corporate_bonds_rates_investment_g",
+      "source_route": "/markets/corporate-bonds/rates-investment-grade",
+      "local_route": "/markets/corporate-bonds/rates-investment-grade",
+      "source_url": "https://www.tradingview.com/markets/corporate-bonds/rates-investment-grade"
+    },
+    "/markets/cryptocurrencies/dominance": {
+      "family": "markets",
+      "route_id": "markets_cryptocurrencies_dominance",
+      "source_route": "/markets/cryptocurrencies/dominance",
+      "local_route": "/markets/cryptocurrencies/dominance",
+      "source_url": "https://www.tradingview.com/markets/cryptocurrencies/dominance"
+    },
+    "/markets/cryptocurrencies/prices-all": {
+      "family": "markets",
+      "route_id": "markets_cryptocurrencies_prices_all",
+      "source_route": "/markets/cryptocurrencies/prices-all",
+      "local_route": "/markets/cryptocurrencies/prices-all",
+      "source_url": "https://www.tradingview.com/markets/cryptocurrencies/prices-all"
+    },
+    "/markets/futures/quotes-all": {
+      "family": "markets",
+      "route_id": "markets_futures_quotes_all",
+      "source_route": "/markets/futures/quotes-all",
+      "local_route": "/markets/futures/quotes-all",
+      "source_url": "https://www.tradingview.com/markets/futures/quotes-all"
+    },
+    "/markets/indices/quotes-major": {
+      "family": "markets",
+      "route_id": "markets_indices_quotes_major",
+      "source_route": "/markets/indices/quotes-major",
+      "local_route": "/markets/indices/quotes-major",
+      "source_url": "https://www.tradingview.com/markets/indices/quotes-major"
+    },
+    "/script/1RUxLln5": {
+      "family": "script",
+      "route_id": "script_1ruxlln5",
+      "source_route": "/script/1RUxLln5",
+      "local_route": "/script/1RUxLln5",
+      "source_url": "https://www.tradingview.com/script/1RUxLln5",
+      "states": [
+        {
+          "id": "source-code",
+          "action": "click",
+          "target": ".wc-pills [data-code]",
+          "local_route": "/script/1RUxLln5/#source-code",
+          "expected": ".wc-source:not([hidden]) [data-pine]"
+        }
+      ]
+    },
+    "/script/AmwVr0kF-Level-Radar-GBB": {
+      "family": "script",
+      "route_id": "script_amwvr0kf_level_radar_gbb",
+      "source_route": "/script/AmwVr0kF-Level-Radar-GBB",
+      "local_route": "/script/AmwVr0kF-Level-Radar-GBB",
+      "source_url": "https://www.tradingview.com/script/AmwVr0kF-Level-Radar-GBB",
+      "states": [
+        {
+          "id": "source-code",
+          "action": "click",
+          "target": ".wc-pills [data-code]",
+          "local_route": "/script/AmwVr0kF-Level-Radar-GBB/#source-code",
+          "expected": ".wc-source:not([hidden]) [data-pine]"
+        }
+      ]
+    },
+    "/script/lnISSfbN-Opening-Price-Strength-AlgoNorth": {
+      "family": "script",
+      "route_id": "script_lnissfbn_opening_price_strength_alg",
+      "source_route": "/script/lnISSfbN-Opening-Price-Strength-AlgoNorth",
+      "local_route": "/script/lnISSfbN-Opening-Price-Strength-AlgoNorth",
+      "source_url": "https://www.tradingview.com/script/lnISSfbN-Opening-Price-Strength-AlgoNorth",
+      "states": [
+        {
+          "id": "source-code",
+          "action": "click",
+          "target": ".wc-pills [data-code]",
+          "local_route": "/script/lnISSfbN-Opening-Price-Strength-AlgoNorth/#source-code",
+          "expected": ".wc-source:not([hidden]) [data-pine]"
+        }
+      ]
+    },
+    "/script/oaleFbQz-Shock-Butterfly-Market-Liberator": {
+      "family": "script",
+      "route_id": "script_oalefbqz_shock_butterfly_market_lib",
+      "source_route": "/script/oaleFbQz-Shock-Butterfly-Market-Liberator",
+      "local_route": "/script/oaleFbQz-Shock-Butterfly-Market-Liberator",
+      "source_url": "https://www.tradingview.com/script/oaleFbQz-Shock-Butterfly-Market-Liberator",
+      "states": [
+        {
+          "id": "source-code",
+          "action": "click",
+          "target": ".wc-pills [data-code]",
+          "local_route": "/script/oaleFbQz-Shock-Butterfly-Market-Liberator/#source-code",
+          "expected": ".wc-source:not([hidden]) [data-pine]"
+        }
+      ]
+    },
+    "/script/Q36kvzsh-Bullish-Percent-Index-Stocks": {
+      "family": "script",
+      "route_id": "script_q36kvzsh_bullish_percent_index_stoc",
+      "source_route": "/script/Q36kvzsh-Bullish-Percent-Index-Stocks",
+      "local_route": "/script/Q36kvzsh-Bullish-Percent-Index-Stocks",
+      "source_url": "https://www.tradingview.com/script/Q36kvzsh-Bullish-Percent-Index-Stocks",
+      "states": [
+        {
+          "id": "source-code",
+          "action": "click",
+          "target": ".wc-pills [data-code]",
+          "local_route": "/script/Q36kvzsh-Bullish-Percent-Index-Stocks/#source-code",
+          "expected": ".wc-source:not([hidden]) [data-pine]"
+        }
+      ]
+    },
+    "/script/uZMJkrwq-Wyckoff-Accumulation-Schematic-KG": {
+      "family": "script",
+      "route_id": "script_uzmjkrwq_wyckoff_accumulation_schem",
+      "source_route": "/script/uZMJkrwq-Wyckoff-Accumulation-Schematic-KG",
+      "local_route": "/script/uZMJkrwq-Wyckoff-Accumulation-Schematic-KG",
+      "source_url": "https://www.tradingview.com/script/uZMJkrwq-Wyckoff-Accumulation-Schematic-KG",
+      "states": [
+        {
+          "id": "source-code",
+          "action": "click",
+          "target": ".wc-pills [data-code]",
+          "local_route": "/script/uZMJkrwq-Wyckoff-Accumulation-Schematic-KG/#source-code",
+          "expected": ".wc-source:not([hidden]) [data-pine]"
+        }
+      ]
+    },
+    "/scripts": {
+      "family": "scripts",
+      "route_id": "scripts",
+      "source_route": "/scripts",
+      "local_route": "/scripts",
+      "source_url": "https://www.tradingview.com/scripts"
+    },
+    "/scripts/editors-picks": {
+      "family": "scripts",
+      "route_id": "scripts_editors_picks",
+      "source_route": "/scripts/editors-picks",
+      "local_route": "/scripts/editors-picks",
+      "source_url": "https://www.tradingview.com/scripts/editors-picks"
+    },
+    "/symbols/FTSE-UKX": {
+      "family": "symbols",
+      "route_id": "symbols_ftse_ukx",
+      "source_route": "/symbols/FTSE-UKX",
+      "local_route": "/symbols/FTSE-UKX",
+      "source_url": "https://www.tradingview.com/symbols/FTSE-UKX"
+    },
+    "/symbols/NASDAQ-NDX": {
+      "family": "symbols",
+      "route_id": "symbols_nasdaq_ndx",
+      "source_route": "/symbols/NASDAQ-NDX",
+      "local_route": "/symbols/NASDAQ-NDX",
+      "source_url": "https://www.tradingview.com/symbols/NASDAQ-NDX"
+    },
+    "/symbols/SPX?exchange=SP": {
+      "family": "symbols",
+      "route_id": "symbols_spx",
+      "source_route": "/symbols/SPX?exchange=SP",
+      "local_route": "/symbols/SPX?exchange=SP",
+      "source_url": "https://www.tradingview.com/symbols/SPX?exchange=SP"
+    },
+    "/symbols/SSE-000001": {
+      "family": "symbols",
+      "route_id": "symbols_sse_000001",
+      "source_route": "/symbols/SSE-000001",
+      "local_route": "/symbols/SSE-000001",
+      "source_url": "https://www.tradingview.com/symbols/SSE-000001"
+    },
+    "/symbols/TVC-NI225": {
+      "family": "symbols",
+      "route_id": "symbols_tvc_ni225",
+      "source_route": "/symbols/TVC-NI225",
+      "local_route": "/symbols/TVC-NI225",
+      "source_url": "https://www.tradingview.com/symbols/TVC-NI225"
+    },
+    "/u/AlgoNorth": {
+      "family": "u",
+      "route_id": "u_algonorth",
+      "source_route": "/u/AlgoNorth",
+      "local_route": "/u/AlgoNorth",
+      "source_url": "https://www.tradingview.com/u/AlgoNorth"
+    },
+    "/broker/CoinJar": {
+      "family": "broker",
+      "route_id": "u_coinjar",
+      "source_route": "/broker/CoinJar",
+      "local_route": "/broker/CoinJar",
+      "source_url": "https://www.tradingview.com/broker/CoinJar"
+    },
+    "/broker/EdgeClear": {
+      "family": "broker",
+      "route_id": "u_edgeclear",
+      "source_route": "/broker/EdgeClear",
+      "local_route": "/broker/EdgeClear",
+      "source_url": "https://www.tradingview.com/broker/EdgeClear"
+    },
+    "/u/GoodBadBitcoin": {
+      "family": "u",
+      "route_id": "u_goodbadbitcoin",
+      "source_route": "/u/GoodBadBitcoin",
+      "local_route": "/u/GoodBadBitcoin",
+      "source_url": "https://www.tradingview.com/u/GoodBadBitcoin"
+    },
+    "/u/kingshukghosh71": {
+      "family": "u",
+      "route_id": "u_kingshukghosh71",
+      "source_route": "/u/kingshukghosh71",
+      "local_route": "/u/kingshukghosh71",
+      "source_url": "https://www.tradingview.com/u/kingshukghosh71"
+    },
+    "/u/LonesomeTheBlue": {
+      "family": "u",
+      "route_id": "u_lonesometheblue",
+      "source_route": "/u/LonesomeTheBlue",
+      "local_route": "/u/LonesomeTheBlue",
+      "source_url": "https://www.tradingview.com/u/LonesomeTheBlue"
+    },
+    "/u/MarketLiberator": {
+      "family": "u",
+      "route_id": "u_marketliberator",
+      "source_route": "/u/MarketLiberator",
+      "local_route": "/u/MarketLiberator",
+      "source_url": "https://www.tradingview.com/u/MarketLiberator"
+    },
+    "/u/Michael_Harding": {
+      "family": "u",
+      "route_id": "u_michael_harding",
+      "source_route": "/u/Michael_Harding",
+      "local_route": "/u/Michael_Harding",
+      "source_url": "https://www.tradingview.com/u/Michael_Harding"
+    },
+    "/broker/Pepperstone": {
+      "family": "broker",
+      "route_id": "u_pepperstone",
+      "source_route": "/broker/Pepperstone",
+      "local_route": "/broker/Pepperstone",
+      "source_url": "https://www.tradingview.com/broker/Pepperstone"
+    },
+    "/u/Pineify": {
+      "family": "u",
+      "route_id": "u_pineify",
+      "source_route": "/u/Pineify",
+      "local_route": "/u/Pineify",
+      "source_url": "https://www.tradingview.com/u/Pineify"
+    },
+    "/u/QuantAlgo": {
+      "family": "u",
+      "route_id": "u_quantalgo",
+      "source_route": "/u/QuantAlgo",
+      "local_route": "/u/QuantAlgo",
+      "source_url": "https://www.tradingview.com/u/QuantAlgo"
+    },
+    "/u/RedKTrader": {
+      "family": "u",
+      "route_id": "u_redktrader",
+      "source_route": "/u/RedKTrader",
+      "local_route": "/u/RedKTrader",
+      "source_url": "https://www.tradingview.com/u/RedKTrader"
+    },
+    "/u/ThinkFastTrades": {
+      "family": "u",
+      "route_id": "u_thinkfasttrades",
+      "source_route": "/u/ThinkFastTrades",
+      "local_route": "/u/ThinkFastTrades",
+      "source_url": "https://www.tradingview.com/u/ThinkFastTrades"
+    },
+    "/u/TradingFinder": {
+      "family": "u",
+      "route_id": "u_tradingfinder",
+      "source_route": "/u/TradingFinder",
+      "local_route": "/u/TradingFinder",
+      "source_url": "https://www.tradingview.com/u/TradingFinder"
+    },
+    "/u/TradingView": {
+      "family": "u",
+      "route_id": "u_tradingview",
+      "source_route": "/u/TradingView",
+      "local_route": "/u/TradingView",
+      "source_url": "https://www.tradingview.com/u/TradingView"
+    },
+    "/u/Uncle_the_shooter": {
+      "family": "u",
+      "route_id": "u_uncle_the_shooter",
+      "source_route": "/u/Uncle_the_shooter",
+      "local_route": "/u/Uncle_the_shooter",
+      "source_url": "https://www.tradingview.com/u/Uncle_the_shooter"
+    },
+    "/u/vanathi": {
+      "family": "u",
+      "route_id": "u_vanathi",
+      "source_route": "/u/vanathi",
+      "local_route": "/u/vanathi",
+      "source_url": "https://www.tradingview.com/u/vanathi"
+    },
+    "/u/yieldzilla888": {
+      "family": "u",
+      "route_id": "u_yieldzilla888",
+      "source_route": "/u/yieldzilla888",
+      "local_route": "/u/yieldzilla888",
+      "source_url": "https://www.tradingview.com/u/yieldzilla888"
+    },
+    "/yield-curves": {
+      "family": "yield-curves",
+      "route_id": "yield_curves",
+      "source_route": "/yield-curves",
+      "local_route": "/yield-curves",
+      "source_url": "https://www.tradingview.com/yield-curves"
+    },
+    "/search": {
+      "family": "search",
+      "route_id": "search",
+      "source_route": "/search",
+      "local_route": "/search",
+      "source_url": "https://www.tradingview.com/search"
+    },
+    "/screener/": {
+      "family": "screener",
+      "route_id": "screener",
+      "source_route": "/screener/",
+      "local_route": "/screener/",
+      "source_url": "https://www.tradingview.com/screener/"
+    },
+    "/crypto-coins-screener/": {
+      "family": "crypto-coins-screener",
+      "route_id": "crypto-coins-screener",
+      "source_route": "/crypto-coins-screener/",
+      "local_route": "/crypto-coins-screener/",
+      "source_url": "https://www.tradingview.com/crypto-coins-screener/"
+    },
+    "/crypto-screener/": {
+      "family": "crypto-screener",
+      "route_id": "crypto-screener",
+      "source_route": "/crypto-screener/",
+      "local_route": "/crypto-screener/",
+      "source_url": "https://www.tradingview.com/crypto-screener/"
+    },
+    "/news/": {
+      "family": "news",
+      "route_id": "news",
+      "source_route": "/news/",
+      "local_route": "/news/",
+      "source_url": "https://www.tradingview.com/news/"
+    },
+    "/economic-calendar/": {
+      "family": "economic-calendar",
+      "route_id": "economic-calendar",
+      "source_route": "/economic-calendar/",
+      "local_route": "/economic-calendar/",
+      "source_url": "https://www.tradingview.com/economic-calendar/"
+    },
+    "/markets/stocks-usa/": {
+      "family": "markets",
+      "route_id": "markets_stocks-usa",
+      "source_route": "/markets/stocks-usa/",
+      "local_route": "/markets/stocks-usa/",
+      "source_url": "https://www.tradingview.com/markets/stocks-usa/"
+    },
+    "/markets/world-economy/": {
+      "family": "markets",
+      "route_id": "markets_world-economy",
+      "source_route": "/markets/world-economy/",
+      "local_route": "/markets/world-economy/",
+      "source_url": "https://www.tradingview.com/markets/world-economy/"
+    },
+    "/markets/cryptocurrencies/": {
+      "family": "markets",
+      "route_id": "markets_cryptocurrencies",
+      "source_route": "/markets/cryptocurrencies/",
+      "local_route": "/markets/cryptocurrencies/",
+      "source_url": "https://www.tradingview.com/markets/cryptocurrencies/"
+    },
+    "/markets/indices/": {
+      "family": "markets",
+      "route_id": "markets_indices",
+      "source_route": "/markets/indices/",
+      "local_route": "/markets/indices/",
+      "source_url": "https://www.tradingview.com/markets/indices/"
+    },
+    "/markets/currencies/": {
+      "family": "markets",
+      "route_id": "markets_currencies",
+      "source_route": "/markets/currencies/",
+      "local_route": "/markets/currencies/",
+      "source_url": "https://www.tradingview.com/markets/currencies/"
+    },
+    "/markets/futures/": {
+      "family": "markets",
+      "route_id": "markets_futures",
+      "source_route": "/markets/futures/",
+      "local_route": "/markets/futures/",
+      "source_url": "https://www.tradingview.com/markets/futures/"
+    },
+    "/symbols/NASDAQ-AAPL/": {
+      "family": "symbols",
+      "route_id": "symbols_NASDAQ-AAPL",
+      "source_route": "/symbols/NASDAQ-AAPL/",
+      "local_route": "/symbols/NASDAQ-AAPL/",
+      "source_url": "https://www.tradingview.com/symbols/NASDAQ-AAPL/"
+    },
+    "/pricing/": {
+      "family": "pricing",
+      "route_id": "pricing",
+      "source_route": "/pricing/",
+      "local_route": "/pricing/",
+      "source_url": "https://www.tradingview.com/pricing/"
+    },
+    "/gopro/": {
+      "family": "gopro",
+      "route_id": "gopro",
+      "source_route": "/gopro/",
+      "local_route": "/gopro/",
+      "source_url": "https://www.tradingview.com/gopro/"
+    },
+    "/policies/": {
+      "family": "policies",
+      "route_id": "policies",
+      "source_route": "/policies/",
+      "local_route": "/policies/",
+      "source_url": "https://www.tradingview.com/policies/"
+    },
+    "/privacy-policy/": {
+      "family": "privacy-policy",
+      "route_id": "privacy-policy",
+      "source_route": "/privacy-policy/",
+      "local_route": "/privacy-policy/",
+      "source_url": "https://www.tradingview.com/privacy-policy/"
+    },
+    "/terms-of-use/": {
+      "family": "terms-of-use",
+      "route_id": "terms-of-use",
+      "source_route": "/terms-of-use/",
+      "local_route": "/terms-of-use/",
+      "source_url": "https://www.tradingview.com/terms-of-use/"
+    },
+    "/accounts/signin/": {
+      "family": "accounts",
+      "route_id": "accounts_signin",
+      "source_route": "/accounts/signin/",
+      "local_route": "/accounts/signin/",
+      "source_url": "https://www.tradingview.com/accounts/signin/"
+    },
+    "/accounts/signup/": {
+      "family": "accounts",
+      "route_id": "accounts_signup",
+      "source_route": "/accounts/signup/",
+      "local_route": "/accounts/signup/",
+      "source_url": "https://www.tradingview.com/accounts/signup/"
+    },
+    "/oauth/": {
+      "family": "oauth",
+      "route_id": "oauth",
+      "source_route": "/oauth/",
+      "local_route": "/oauth/",
+      "source_url": "https://www.tradingview.com/oauth/"
+    },
+    "/broker-awards/": {
+      "family": "broker-awards",
+      "route_id": "broker-awards",
+      "source_route": "/broker-awards/",
+      "local_route": "/broker-awards/",
+      "source_url": "https://www.tradingview.com/broker-awards/"
+    },
+    "/brokers/compare": {
+      "family": "brokers",
+      "route_id": "brokers_compare",
+      "source_route": "/brokers/compare",
+      "local_route": "/brokers/compare",
+      "source_url": "https://www.tradingview.com/brokers/compare"
+    },
+    "/cex-screener": {
+      "family": "cex-screener",
+      "route_id": "cex_screener",
+      "source_route": "/cex-screener",
+      "local_route": "/cex-screener",
+      "source_url": "https://www.tradingview.com/cex-screener"
+    },
+    "/community-competitions": {
+      "family": "community-competitions",
+      "route_id": "community_competitions",
+      "source_route": "/community-competitions",
+      "local_route": "/community-competitions",
+      "source_url": "https://www.tradingview.com/community-competitions"
+    },
+    "/dex-screener": {
+      "family": "dex-screener",
+      "route_id": "dex_screener",
+      "source_route": "/dex-screener",
+      "local_route": "/dex-screener",
+      "source_url": "https://www.tradingview.com/dex-screener"
+    },
+    "/dividend-calendar": {
+      "family": "dividend-calendar",
+      "route_id": "dividend_calendar",
+      "source_route": "/dividend-calendar",
+      "local_route": "/dividend-calendar",
+      "source_url": "https://www.tradingview.com/dividend-calendar"
+    },
+    "/dividend-calendar?countries=us": {
+      "family": "dividend-calendar",
+      "route_id": "dividend_calendar_2",
+      "source_route": "/dividend-calendar?countries=us",
+      "local_route": "/dividend-calendar?countries=us",
+      "source_url": "https://www.tradingview.com/dividend-calendar?countries=us"
+    },
+    "/earnings-calendar": {
+      "family": "earnings-calendar",
+      "route_id": "earnings_calendar",
+      "source_route": "/earnings-calendar",
+      "local_route": "/earnings-calendar",
+      "source_url": "https://www.tradingview.com/earnings-calendar"
+    },
+    "/earnings-calendar?countries=us": {
+      "family": "earnings-calendar",
+      "route_id": "earnings_calendar_2",
+      "source_route": "/earnings-calendar?countries=us",
+      "local_route": "/earnings-calendar?countries=us",
+      "source_url": "https://www.tradingview.com/earnings-calendar?countries=us"
+    },
+    "/economic-calendar?countries=us": {
+      "family": "economic-calendar",
+      "route_id": "economic_calendar",
+      "source_route": "/economic-calendar?countries=us",
+      "local_route": "/economic-calendar?countries=us",
+      "source_url": "https://www.tradingview.com/economic-calendar?countries=us"
+    },
+    "/etf-screener": {
+      "family": "etf-screener",
+      "route_id": "etf_screener",
+      "source_route": "/etf-screener",
+      "local_route": "/etf-screener",
+      "source_url": "https://www.tradingview.com/etf-screener"
+    },
+    "/heatmap/crypto": {
+      "family": "heatmap",
+      "route_id": "heatmap_crypto",
+      "source_route": "/heatmap/crypto",
+      "local_route": "/heatmap/crypto",
+      "source_url": "https://www.tradingview.com/heatmap/crypto"
+    },
+    "/heatmap/etf": {
+      "family": "heatmap",
+      "route_id": "heatmap_etf",
+      "source_route": "/heatmap/etf",
+      "local_route": "/heatmap/etf",
+      "source_url": "https://www.tradingview.com/heatmap/etf"
+    },
+    "/markets/corporate-bonds": {
+      "family": "markets",
+      "route_id": "markets_corporate_bonds",
+      "source_route": "/markets/corporate-bonds",
+      "local_route": "/markets/corporate-bonds",
+      "source_url": "https://www.tradingview.com/markets/corporate-bonds"
+    },
+    "/markets/corporate-bonds/rates-long-term": {
+      "family": "markets",
+      "route_id": "markets_corporate_bonds_rates_long_term",
+      "source_route": "/markets/corporate-bonds/rates-long-term",
+      "local_route": "/markets/corporate-bonds/rates-long-term",
+      "source_url": "https://www.tradingview.com/markets/corporate-bonds/rates-long-term"
+    },
+    "/markets/cryptocurrencies": {
+      "family": "markets",
+      "route_id": "markets_cryptocurrencies",
+      "source_route": "/markets/cryptocurrencies",
+      "local_route": "/markets/cryptocurrencies",
+      "source_url": "https://www.tradingview.com/markets/cryptocurrencies"
+    },
+    "/markets/cryptocurrencies/prices-highest-total-value-locked": {
+      "family": "markets",
+      "route_id": "markets_cryptocurrencies_prices_highest_to",
+      "source_route": "/markets/cryptocurrencies/prices-highest-total-value-locked",
+      "local_route": "/markets/cryptocurrencies/prices-highest-total-value-locked",
+      "source_url": "https://www.tradingview.com/markets/cryptocurrencies/prices-highest-total-value-locked"
+    },
+    "/news/top-stories/all": {
+      "family": "news",
+      "route_id": "news_top_stories_all",
+      "source_route": "/news/top-stories/all",
+      "local_route": "/news/top-stories/all",
+      "source_url": "https://www.tradingview.com/news/top-stories/all"
+    },
+    "/news/tradingview:1fd3ecd04094b:0-coin-coinbase-stock-hits-three-year-low-as-crypto-rout-wipes-out-67-from-january-peak": {
+      "family": "news",
+      "route_id": "news_tradingview_1fd3ecd04094b_0_coin_coin",
+      "source_route": "/news/tradingview:1fd3ecd04094b:0-coin-coinbase-stock-hits-three-year-low-as-crypto-rout-wipes-out-67-from-january-peak",
+      "local_route": "/news/tradingview:1fd3ecd04094b:0-coin-coinbase-stock-hits-three-year-low-as-crypto-rout-wipes-out-67-from-january-peak",
+      "source_url": "https://www.tradingview.com/news/tradingview:1fd3ecd04094b:0-coin-coinbase-stock-hits-three-year-low-as-crypto-rout-wipes-out-67-from-january-peak"
+    },
+    "/news/tradingview:2e6f176af094b:0-nq-nasdaq-futures-jump-1-as-blockbuster-ai-deals-revive-wall-street-s-december-rally": {
+      "family": "news",
+      "route_id": "news_tradingview_2e6f176af094b_0_nq_nasdaq",
+      "source_route": "/news/tradingview:2e6f176af094b:0-nq-nasdaq-futures-jump-1-as-blockbuster-ai-deals-revive-wall-street-s-december-rally",
+      "local_route": "/news/tradingview:2e6f176af094b:0-nq-nasdaq-futures-jump-1-as-blockbuster-ai-deals-revive-wall-street-s-december-rally",
+      "source_url": "https://www.tradingview.com/news/tradingview:2e6f176af094b:0-nq-nasdaq-futures-jump-1-as-blockbuster-ai-deals-revive-wall-street-s-december-rally"
+    },
+    "/news/tradingview:d495e24e9094b:0-sxxp-stoxx-600-hits-three-week-low-as-growth-fears-mount-ahead-of-ecb-rate-decision": {
+      "family": "news",
+      "route_id": "news_tradingview_d495e24e9094b_0_sxxp_stox",
+      "source_route": "/news/tradingview:d495e24e9094b:0-sxxp-stoxx-600-hits-three-week-low-as-growth-fears-mount-ahead-of-ecb-rate-decision",
+      "local_route": "/news/tradingview:d495e24e9094b:0-sxxp-stoxx-600-hits-three-week-low-as-growth-fears-mount-ahead-of-ecb-rate-decision",
+      "source_url": "https://www.tradingview.com/news/tradingview:d495e24e9094b:0-sxxp-stoxx-600-hits-three-week-low-as-growth-fears-mount-ahead-of-ecb-rate-decision"
+    },
+    "/brokers?type=stock": {
+      "family": "brokers",
+      "route_id": "brokers",
+      "source_route": "/brokers?type=stock",
+      "local_route": "/brokers?type=stock",
+      "source_url": "https://www.tradingview.com/brokers?type=stock"
+    },
+    "/heatmap/stock/": {
+      "family": "heatmap",
+      "route_id": "heatmap_stock",
+      "source_route": "/heatmap/stock/",
+      "local_route": "/heatmap/stock/",
+      "source_url": "https://www.tradingview.com/heatmap/stock/"
+    },
+    "/macro-maps/": {
+      "family": "macro-maps",
+      "route_id": "macro-maps",
+      "source_route": "/macro-maps/",
+      "local_route": "/macro-maps/",
+      "source_url": "https://www.tradingview.com/macro-maps/"
+    },
+    "/news-flow/": {
+      "family": "news-flow",
+      "route_id": "news-flow",
+      "source_route": "/news-flow/",
+      "local_route": "/news-flow/",
+      "source_url": "https://www.tradingview.com/news-flow/"
+    },
+    "/options/": {
+      "family": "options",
+      "route_id": "options",
+      "source_route": "/options/",
+      "local_route": "/options/",
+      "source_url": "https://www.tradingview.com/options/"
+    },
+    "/pine-screener/": {
+      "family": "pine-screener",
+      "route_id": "pine-screener",
+      "source_route": "/pine-screener/",
+      "local_route": "/pine-screener/",
+      "source_url": "https://www.tradingview.com/pine-screener/"
+    },
+    "/portfolios/": {
+      "family": "portfolios",
+      "route_id": "portfolios",
+      "source_route": "/portfolios/",
+      "local_route": "/portfolios/",
+      "source_url": "https://www.tradingview.com/portfolios/"
+    },
+    "/the-leap/": {
+      "family": "the-leap",
+      "route_id": "the-leap",
+      "source_route": "/the-leap/",
+      "local_route": "/the-leap/",
+      "source_url": "https://www.tradingview.com/the-leap/"
+    },
+    "/trading/": {
+      "family": "trading",
+      "route_id": "trading",
+      "source_route": "/trading/",
+      "local_route": "/trading/",
+      "source_url": "https://www.tradingview.com/trading/"
+    },
+    "/news/?section=saved": {
+      "family": "news",
+      "route_id": "news_",
+      "source_route": "/news/?section=saved",
+      "local_route": "/news/?section=saved",
+      "source_url": "https://www.tradingview.com/news/?section=saved"
+    },
+    "/u/TradingView/publication/246/": {
+      "family": "u",
+      "route_id": "u_TradingView_publication_246",
+      "source_route": "/u/TradingView/publication/246/",
+      "local_route": "/u/TradingView/publication/246/",
+      "source_url": "https://www.tradingview.com/u/TradingView/publication/246/"
+    },
+    "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One/": {
+      "family": "publication",
+      "route_id": "chart_SPX_OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One",
+      "source_route": "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One/",
+      "local_route": "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One/",
+      "source_url": "https://www.tradingview.com/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One/"
+    },
+    "/symbols/SPX/options/": {
+      "family": "symbols",
+      "route_id": "symbols_SPX_options",
+      "source_route": "/symbols/SPX/options/",
+      "local_route": "/symbols/SPX/options/",
+      "source_url": "https://www.tradingview.com/symbols/SPX/options/"
+    },
+    "/symbols/SPX/seasonals/": {
+      "family": "symbols",
+      "route_id": "symbols_SPX_seasonals",
+      "source_route": "/symbols/SPX/seasonals/",
+      "local_route": "/symbols/SPX/seasonals/",
+      "source_url": "https://www.tradingview.com/symbols/SPX/seasonals/"
+    },
+    "/support/knowledge-base/": {
+      "family": "support",
+      "route_id": "support_knowledge-base",
+      "source_route": "/support/knowledge-base/",
+      "local_route": "/support/knowledge-base/",
+      "source_url": "https://www.tradingview.com/support/knowledge-base/"
+    },
+    "/options/chain/": {
+      "family": "options",
+      "route_id": "options_chain",
+      "source_route": "/options/chain/",
+      "local_route": "/options/chain/",
+      "source_url": "https://www.tradingview.com/options/chain/"
+    },
+    "/chart/BTCUSD/EormPnIs-BTCUSD-Strong-Bearish-Market-Structure-SMC-Analysis": {
+      "family": "publication",
+      "route_id": "chart_btcusd_eormpnis_btcusd_strong_bearis",
+      "source_route": "/chart/BTCUSD/EormPnIs-BTCUSD-Strong-Bearish-Market-Structure-SMC-Analysis",
+      "local_route": "/chart/BTCUSD/EormPnIs-BTCUSD-Strong-Bearish-Market-Structure-SMC-Analysis",
+      "source_url": "https://www.tradingview.com/chart/BTCUSD/EormPnIs-BTCUSD-Strong-Bearish-Market-Structure-SMC-Analysis"
+    },
+    "/crypto-coins-screener": {
+      "family": "crypto-coins-screener",
+      "route_id": "crypto_coins_screener",
+      "source_route": "/crypto-coins-screener",
+      "local_route": "/crypto-coins-screener",
+      "source_url": "https://www.tradingview.com/crypto-coins-screener"
+    },
+    "/ideas?is_video=true": {
+      "family": "ideas",
+      "route_id": "ideas_2",
+      "source_route": "/ideas?is_video=true",
+      "local_route": "/ideas?is_video=true",
+      "source_url": "https://www.tradingview.com/ideas?is_video=true"
+    },
+    "/markets/futures": {
+      "family": "markets",
+      "route_id": "markets_futures",
+      "source_route": "/markets/futures",
+      "local_route": "/markets/futures",
+      "source_url": "https://www.tradingview.com/markets/futures"
+    },
+    "/markets/futures/quotes-agricultural": {
+      "family": "markets",
+      "route_id": "markets_futures_quotes_agricultural",
+      "source_route": "/markets/futures/quotes-agricultural",
+      "local_route": "/markets/futures/quotes-agricultural",
+      "source_url": "https://www.tradingview.com/markets/futures/quotes-agricultural"
+    },
+    "/markets/futures/quotes-currencies": {
+      "family": "markets",
+      "route_id": "markets_futures_quotes_currencies",
+      "source_route": "/markets/futures/quotes-currencies",
+      "local_route": "/markets/futures/quotes-currencies",
+      "source_url": "https://www.tradingview.com/markets/futures/quotes-currencies"
+    },
+    "/markets/futures/quotes-energy": {
+      "family": "markets",
+      "route_id": "markets_futures_quotes_energy",
+      "source_route": "/markets/futures/quotes-energy",
+      "local_route": "/markets/futures/quotes-energy",
+      "source_url": "https://www.tradingview.com/markets/futures/quotes-energy"
+    },
+    "/support/solutions/43000703396-drawing-tools-available-on-tradingview": {
+      "family": "support",
+      "route_id": "support_solutions_43000703396",
+      "source_route": "/support/solutions/43000703396-drawing-tools-available-on-tradingview",
+      "local_route": "/support/solutions/43000703396-drawing-tools-available-on-tradingview",
+      "source_url": "https://www.tradingview.com/support/solutions/43000703396-drawing-tools-available-on-tradingview"
+    },
+    "/u/CEO_OF_GOLD": {
+      "family": "u",
+      "route_id": "u_ceo_of_gold",
+      "source_route": "/u/CEO_OF_GOLD",
+      "local_route": "/u/CEO_OF_GOLD",
+      "source_url": "https://www.tradingview.com/u/CEO_OF_GOLD"
+    },
+    "/u/ICT-ALGO_Signals": {
+      "family": "u",
+      "route_id": "u_ict_algo_signals",
+      "source_route": "/u/ICT-ALGO_Signals",
+      "local_route": "/u/ICT-ALGO_Signals",
+      "source_url": "https://www.tradingview.com/u/ICT-ALGO_Signals"
+    },
+    "/u/LegionQ8": {
+      "family": "u",
+      "route_id": "u_legionq8",
+      "source_route": "/u/LegionQ8",
+      "local_route": "/u/LegionQ8",
+      "source_url": "https://www.tradingview.com/u/LegionQ8"
+    },
+    "/broker/CoinJar/publications-ideas": {
+      "family": "broker",
+      "route_id": "broker_coinjar_publications_ideas",
+      "source_route": "/broker/CoinJar/publications-ideas",
+      "local_route": "/broker/CoinJar/publications-ideas",
+      "source_url": "https://www.tradingview.com/broker/CoinJar/publications-ideas"
+    },
+    "/broker/CoinJar/reviews": {
+      "family": "broker",
+      "route_id": "broker_coinjar_reviews",
+      "source_route": "/broker/CoinJar/reviews",
+      "local_route": "/broker/CoinJar/reviews",
+      "source_url": "https://www.tradingview.com/broker/CoinJar/reviews"
+    },
+    "/broker/EdgeClear/publications-ideas": {
+      "family": "broker",
+      "route_id": "broker_edgeclear_publications_ideas",
+      "source_route": "/broker/EdgeClear/publications-ideas",
+      "local_route": "/broker/EdgeClear/publications-ideas",
+      "source_url": "https://www.tradingview.com/broker/EdgeClear/publications-ideas"
+    },
+    "/broker/EdgeClear/reviews": {
+      "family": "broker",
+      "route_id": "broker_edgeclear_reviews",
+      "source_route": "/broker/EdgeClear/reviews",
+      "local_route": "/broker/EdgeClear/reviews",
+      "source_url": "https://www.tradingview.com/broker/EdgeClear/reviews"
+    },
+    "/broker/Pepperstone/reviews": {
+      "family": "broker",
+      "route_id": "broker_pepperstone_reviews",
+      "source_route": "/broker/Pepperstone/reviews",
+      "local_route": "/broker/Pepperstone/reviews",
+      "source_url": "https://www.tradingview.com/broker/Pepperstone/reviews"
+    },
+    "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One": {
+      "family": "chart",
+      "route_id": "chart_spx_onpszufw_were_you_a_good_trader_",
+      "source_route": "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One",
+      "local_route": "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One",
+      "source_url": "https://www.tradingview.com/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One"
+    },
+    "/macro-maps": {
+      "family": "macro-maps",
+      "route_id": "macro_maps",
+      "source_route": "/macro-maps",
+      "local_route": "/macro-maps",
+      "source_url": "https://www.tradingview.com/macro-maps"
+    },
+    "/markets/united-kingdom": {
+      "family": "markets",
+      "route_id": "markets_united_kingdom",
+      "source_route": "/markets/united-kingdom",
+      "local_route": "/markets/united-kingdom",
+      "source_url": "https://www.tradingview.com/markets/united-kingdom"
+    },
+    "/markets/usa": {
+      "family": "markets",
+      "route_id": "markets_usa",
+      "source_route": "/markets/usa",
+      "local_route": "/markets/usa",
+      "source_url": "https://www.tradingview.com/markets/usa"
+    },
+    "/news-flow": {
+      "family": "news-flow",
+      "route_id": "news_flow",
+      "source_route": "/news-flow",
+      "local_route": "/news-flow",
+      "source_url": "https://www.tradingview.com/news-flow"
+    },
+    "/pine-screener": {
+      "family": "pine-screener",
+      "route_id": "pine_screener",
+      "source_route": "/pine-screener",
+      "local_route": "/pine-screener",
+      "source_url": "https://www.tradingview.com/pine-screener"
+    },
+    "/scripts/marketplace": {
+      "family": "scripts",
+      "route_id": "scripts_marketplace",
+      "source_route": "/scripts/marketplace",
+      "local_route": "/scripts/marketplace",
+      "source_url": "https://www.tradingview.com/scripts/marketplace"
+    },
+    "/symbols/FTSE-UKX/ideas": {
+      "family": "symbols",
+      "route_id": "symbols_ftse_ukx_ideas",
+      "source_route": "/symbols/FTSE-UKX/ideas",
+      "local_route": "/symbols/FTSE-UKX/ideas",
+      "source_url": "https://www.tradingview.com/symbols/FTSE-UKX/ideas"
+    },
+    "/symbols/FTSE-UKX/news": {
+      "family": "symbols",
+      "route_id": "symbols_ftse_ukx_news",
+      "source_route": "/symbols/FTSE-UKX/news",
+      "local_route": "/symbols/FTSE-UKX/news",
+      "source_url": "https://www.tradingview.com/symbols/FTSE-UKX/news"
+    },
+    "/symbols/FTSE-UKX/technicals": {
+      "family": "symbols",
+      "route_id": "symbols_ftse_ukx_technicals",
+      "source_route": "/symbols/FTSE-UKX/technicals",
+      "local_route": "/symbols/FTSE-UKX/technicals",
+      "source_url": "https://www.tradingview.com/symbols/FTSE-UKX/technicals"
+    },
+    "/symbols/NASDAQ-NDX/news": {
+      "family": "symbols",
+      "route_id": "symbols_nasdaq_ndx_news",
+      "source_route": "/symbols/NASDAQ-NDX/news",
+      "local_route": "/symbols/NASDAQ-NDX/news",
+      "source_url": "https://www.tradingview.com/symbols/NASDAQ-NDX/news"
+    },
+    "/symbols/SPX/options-chain": {
+      "family": "symbols",
+      "route_id": "symbols_spx_options",
+      "source_route": "/symbols/SPX/options-chain",
+      "local_route": "/symbols/SPX/options-chain",
+      "source_url": "https://www.tradingview.com/symbols/SPX/options-chain"
+    },
+    "/symbols/SPX/seasonals": {
+      "family": "symbols",
+      "route_id": "symbols_spx_seasonals",
+      "source_route": "/symbols/SPX/seasonals",
+      "local_route": "/symbols/SPX/seasonals",
+      "source_url": "https://www.tradingview.com/symbols/SPX/seasonals"
+    },
+    "/u/Alex_Setups": {
+      "family": "u",
+      "route_id": "u_alex_setups",
+      "source_route": "/u/Alex_Setups",
+      "local_route": "/u/Alex_Setups",
+      "source_url": "https://www.tradingview.com/u/Alex_Setups"
+    },
+    "/u/malenkagi": {
+      "family": "u",
+      "route_id": "u_malenkagi",
+      "source_route": "/u/malenkagi",
+      "local_route": "/u/malenkagi",
+      "source_url": "https://www.tradingview.com/u/malenkagi"
+    },
+    "/u/Zeiierman": {
+      "family": "u",
+      "route_id": "u_zeiierman",
+      "source_route": "/u/Zeiierman",
+      "local_route": "/u/Zeiierman",
+      "source_url": "https://www.tradingview.com/u/Zeiierman"
+    },
+    "/broker-awards": {
+      "family": "broker-awards",
+      "route_id": "broker_awards",
+      "source_route": "/broker-awards",
+      "local_route": "/broker-awards",
+      "source_url": "https://www.tradingview.com/broker-awards"
+    },
+    "/broker/OKX": {
+      "family": "broker",
+      "route_id": "broker_okx",
+      "source_route": "/broker/OKX",
+      "local_route": "/broker/OKX",
+      "source_url": "https://www.tradingview.com/broker/OKX"
+    },
+    "/broker/Pepperstone/publications-ideas": {
+      "family": "broker",
+      "route_id": "broker_pepperstone_publications_ideas",
+      "source_route": "/broker/Pepperstone/publications-ideas",
+      "local_route": "/broker/Pepperstone/publications-ideas",
+      "source_url": "https://www.tradingview.com/broker/Pepperstone/publications-ideas"
+    },
+    "/broker/Pepperstone/publications-minds": {
+      "family": "broker",
+      "route_id": "broker_pepperstone_publications_minds",
+      "source_route": "/broker/Pepperstone/publications-minds",
+      "local_route": "/broker/Pepperstone/publications-minds",
+      "source_url": "https://www.tradingview.com/broker/Pepperstone/publications-minds"
+    },
+    "/broker/Pepperstone/reviews?category=Trading+terms+and+promotions": {
+      "family": "broker",
+      "route_id": "broker_pepperstone_reviews_2",
+      "source_route": "/broker/Pepperstone/reviews?category=Trading+terms+and+promotions",
+      "local_route": "/broker/Pepperstone/reviews?category=Trading+terms+and+promotions",
+      "source_url": "https://www.tradingview.com/broker/Pepperstone/reviews?category=Trading+terms+and+promotions"
+    },
+    "/chart/SPOTCRUDE/vURSwYaT-Oil-WTI-Could-Friday-s-Sell-Off-Signal-a-Bigger-Move-Ahead": {
+      "family": "chart",
+      "route_id": "chart_spotcrude_vurswyat_oil_wti_could_fri",
+      "source_route": "/chart/SPOTCRUDE/vURSwYaT-Oil-WTI-Could-Friday-s-Sell-Off-Signal-a-Bigger-Move-Ahead",
+      "local_route": "/chart/SPOTCRUDE/vURSwYaT-Oil-WTI-Could-Friday-s-Sell-Off-Signal-a-Bigger-Move-Ahead",
+      "source_url": "https://www.tradingview.com/chart/SPOTCRUDE/vURSwYaT-Oil-WTI-Could-Friday-s-Sell-Off-Signal-a-Bigger-Move-Ahead"
+    },
+    "/features": {
+      "family": "features",
+      "route_id": "features",
+      "source_route": "/features",
+      "local_route": "/features",
+      "source_url": "https://www.tradingview.com/features"
+    },
+    "/markets/china": {
+      "family": "markets",
+      "route_id": "markets_china",
+      "source_route": "/markets/china",
+      "local_route": "/markets/china",
+      "source_url": "https://www.tradingview.com/markets/china"
+    },
+    "/markets/currencies/rates-major": {
+      "family": "markets",
+      "route_id": "markets_currencies_rates_major",
+      "source_route": "/markets/currencies/rates-major",
+      "local_route": "/markets/currencies/rates-major",
+      "source_url": "https://www.tradingview.com/markets/currencies/rates-major"
+    },
+    "/markets/futures/quotes-metals": {
+      "family": "markets",
+      "route_id": "markets_futures_quotes_metals",
+      "source_route": "/markets/futures/quotes-metals",
+      "local_route": "/markets/futures/quotes-metals",
+      "source_url": "https://www.tradingview.com/markets/futures/quotes-metals"
+    },
+    "/markets/world-economy/charts-global-trends": {
+      "family": "markets",
+      "route_id": "markets_world_economy_charts_global_trends",
+      "source_route": "/markets/world-economy/charts-global-trends",
+      "local_route": "/markets/world-economy/charts-global-trends",
+      "source_url": "https://www.tradingview.com/markets/world-economy/charts-global-trends"
+    },
+    "/news/business_wire:dfc0562d42977:0-schwab-announces-its-winter-business-update": {
+      "family": "news",
+      "route_id": "news_business_wire_dfc0562d42977_0_schwab_",
+      "source_route": "/news/business_wire:dfc0562d42977:0-schwab-announces-its-winter-business-update",
+      "local_route": "/news/business_wire:dfc0562d42977:0-schwab-announces-its-winter-business-update",
+      "source_url": "https://www.tradingview.com/news/business_wire:dfc0562d42977:0-schwab-announces-its-winter-business-update"
+    },
+    "/social-network": {
+      "family": "social-network",
+      "route_id": "social_network",
+      "source_route": "/social-network",
+      "local_route": "/social-network",
+      "source_url": "https://www.tradingview.com/social-network"
+    },
+    "/symbols/NASDAQ-MRNA": {
+      "family": "symbols",
+      "route_id": "symbols_nasdaq_mrna",
+      "source_route": "/symbols/NASDAQ-MRNA",
+      "local_route": "/symbols/NASDAQ-MRNA",
+      "source_url": "https://www.tradingview.com/symbols/NASDAQ-MRNA"
+    },
+    "/symbols/SSE-000001/ideas": {
+      "family": "symbols",
+      "route_id": "symbols_sse_000001_ideas",
+      "source_route": "/symbols/SSE-000001/ideas",
+      "local_route": "/symbols/SSE-000001/ideas",
+      "source_url": "https://www.tradingview.com/symbols/SSE-000001/ideas"
+    },
+    "/symbols/SSE-000001/news": {
+      "family": "symbols",
+      "route_id": "symbols_sse_000001_news",
+      "source_route": "/symbols/SSE-000001/news",
+      "local_route": "/symbols/SSE-000001/news",
+      "source_url": "https://www.tradingview.com/symbols/SSE-000001/news"
+    },
+    "/symbols/SSE-000001/technicals": {
+      "family": "symbols",
+      "route_id": "symbols_sse_000001_technicals",
+      "source_route": "/symbols/SSE-000001/technicals",
+      "local_route": "/symbols/SSE-000001/technicals",
+      "source_url": "https://www.tradingview.com/symbols/SSE-000001/technicals"
+    },
+    "/u/charityngina": {
+      "family": "u",
+      "route_id": "u_charityngina",
+      "source_route": "/u/charityngina",
+      "local_route": "/u/charityngina",
+      "source_url": "https://www.tradingview.com/u/charityngina"
+    },
+    "/u/sanctustrades": {
+      "family": "u",
+      "route_id": "u_sanctustrades",
+      "source_route": "/u/sanctustrades",
+      "local_route": "/u/sanctustrades",
+      "source_url": "https://www.tradingview.com/u/sanctustrades"
+    },
+    "/u/vunolwethu": {
+      "family": "u",
+      "route_id": "u_vunolwethu",
+      "source_route": "/u/vunolwethu",
+      "local_route": "/u/vunolwethu",
+      "source_url": "https://www.tradingview.com/u/vunolwethu"
+    },
+    "/wall-of-love": {
+      "family": "wall-of-love",
+      "route_id": "wall_of_love",
+      "source_route": "/wall-of-love",
+      "local_route": "/wall-of-love",
+      "source_url": "https://www.tradingview.com/wall-of-love"
+    },
+    "/widget": {
+      "family": "widget",
+      "route_id": "widget",
+      "source_route": "/widget",
+      "local_route": "/widget",
+      "source_url": "https://www.tradingview.com/widget"
+    },
+    "/broker/OKX/publications-ideas": {
+      "family": "broker",
+      "route_id": "broker_okx_publications_ideas",
+      "source_route": "/broker/OKX/publications-ideas",
+      "local_route": "/broker/OKX/publications-ideas",
+      "source_url": "https://www.tradingview.com/broker/OKX/publications-ideas"
+    },
+    "/broker/OKX/reviews": {
+      "family": "broker",
+      "route_id": "broker_okx_reviews",
+      "source_route": "/broker/OKX/reviews",
+      "local_route": "/broker/OKX/reviews",
+      "source_url": "https://www.tradingview.com/broker/OKX/reviews"
+    },
+    "/chart/AMIX/Ook8Lnnb-ODD-LOTS-in-Charts": {
+      "family": "publication",
+      "route_id": "chart_amix_ook8lnnb_odd_lots_in_charts",
+      "source_route": "/chart/AMIX/Ook8Lnnb-ODD-LOTS-in-Charts",
+      "local_route": "/chart/AMIX/Ook8Lnnb-ODD-LOTS-in-Charts",
+      "source_url": "https://www.tradingview.com/chart/AMIX/Ook8Lnnb-ODD-LOTS-in-Charts"
+    },
+    "/chart/BTCUSD/b9O1pqUo-Add-free-buy-Bitcoin-signal-At-45K": {
+      "family": "publication",
+      "route_id": "chart_btcusd_b9o1pquo_add_free_buy_bitcoin",
+      "source_route": "/chart/BTCUSD/b9O1pqUo-Add-free-buy-Bitcoin-signal-At-45K",
+      "local_route": "/chart/BTCUSD/b9O1pqUo-Add-free-buy-Bitcoin-signal-At-45K",
+      "source_url": "https://www.tradingview.com/chart/BTCUSD/b9O1pqUo-Add-free-buy-Bitcoin-signal-At-45K"
+    },
+    "/chart/BTCUSD/KUH2mlSj-BITCOIN-DESCENDING-CHANNEL-MEETS-STRONG-SUPPORT": {
+      "family": "publication",
+      "route_id": "chart_btcusd_kuh2mlsj_bitcoin_descending_c",
+      "source_route": "/chart/BTCUSD/KUH2mlSj-BITCOIN-DESCENDING-CHANNEL-MEETS-STRONG-SUPPORT",
+      "local_route": "/chart/BTCUSD/KUH2mlSj-BITCOIN-DESCENDING-CHANNEL-MEETS-STRONG-SUPPORT",
+      "source_url": "https://www.tradingview.com/chart/BTCUSD/KUH2mlSj-BITCOIN-DESCENDING-CHANNEL-MEETS-STRONG-SUPPORT"
+    },
+    "/chart/BTCUSDT/9Es1eM8l-BTC-Breaks-the-Head-and-Shoulders-Neckline-What-s-Next": {
+      "family": "publication",
+      "route_id": "chart_btcusdt_9es1em8l_btc_breaks_the_head",
+      "source_route": "/chart/BTCUSDT/9Es1eM8l-BTC-Breaks-the-Head-and-Shoulders-Neckline-What-s-Next",
+      "local_route": "/chart/BTCUSDT/9Es1eM8l-BTC-Breaks-the-Head-and-Shoulders-Neckline-What-s-Next",
+      "source_url": "https://www.tradingview.com/chart/BTCUSDT/9Es1eM8l-BTC-Breaks-the-Head-and-Shoulders-Neckline-What-s-Next"
+    },
+    "/chart/BTCUSDT/grhnBaLY-Bitcoin-Bearish-Structure-Remains-as-Price-Re-enters-Old-Range": {
+      "family": "publication",
+      "route_id": "chart_btcusdt_grhnbaly_bitcoin_bearish_str",
+      "source_route": "/chart/BTCUSDT/grhnBaLY-Bitcoin-Bearish-Structure-Remains-as-Price-Re-enters-Old-Range",
+      "local_route": "/chart/BTCUSDT/grhnBaLY-Bitcoin-Bearish-Structure-Remains-as-Price-Re-enters-Old-Range",
+      "source_url": "https://www.tradingview.com/chart/BTCUSDT/grhnBaLY-Bitcoin-Bearish-Structure-Remains-as-Price-Re-enters-Old-Range"
+    },
+    "/chart/GBPJPY/l74qkPBC-GBPJPY-Bullish-Recovery-After-Channel-Breakdown": {
+      "family": "publication",
+      "route_id": "chart_gbpjpy_l74qkpbc_gbpjpy_bullish_recov",
+      "source_route": "/chart/GBPJPY/l74qkPBC-GBPJPY-Bullish-Recovery-After-Channel-Breakdown",
+      "local_route": "/chart/GBPJPY/l74qkPBC-GBPJPY-Bullish-Recovery-After-Channel-Breakdown",
+      "source_url": "https://www.tradingview.com/chart/GBPJPY/l74qkPBC-GBPJPY-Bullish-Recovery-After-Channel-Breakdown"
+    },
+    "/chart/XAUUSD/DuXrLBmC-Gold-Outlook-Tightening-Range-at-3690": {
+      "family": "publication",
+      "route_id": "chart_xauusd_duxrlbmc_gold_outlook_tighten",
+      "source_route": "/chart/XAUUSD/DuXrLBmC-Gold-Outlook-Tightening-Range-at-3690",
+      "local_route": "/chart/XAUUSD/DuXrLBmC-Gold-Outlook-Tightening-Range-at-3690",
+      "source_url": "https://www.tradingview.com/chart/XAUUSD/DuXrLBmC-Gold-Outlook-Tightening-Range-at-3690"
+    },
+    "/chart/XAUUSD/RESD82c3-Gold-Outlook-Strong-Rebound-Flip-Zone-Test-at-3660-3680": {
+      "family": "publication",
+      "route_id": "chart_xauusd_resd82c3_gold_outlook_strong_",
+      "source_route": "/chart/XAUUSD/RESD82c3-Gold-Outlook-Strong-Rebound-Flip-Zone-Test-at-3660-3680",
+      "local_route": "/chart/XAUUSD/RESD82c3-Gold-Outlook-Strong-Rebound-Flip-Zone-Test-at-3660-3680",
+      "source_url": "https://www.tradingview.com/chart/XAUUSD/RESD82c3-Gold-Outlook-Strong-Rebound-Flip-Zone-Test-at-3660-3680"
+    },
+    "/free-charting-libraries": {
+      "family": "free-charting-libraries",
+      "route_id": "free_charting_libraries",
+      "source_route": "/free-charting-libraries",
+      "local_route": "/free-charting-libraries",
+      "source_url": "https://www.tradingview.com/free-charting-libraries"
+    },
+    "/markets/austria": {
+      "family": "markets",
+      "route_id": "markets_austria",
+      "source_route": "/markets/austria",
+      "local_route": "/markets/austria",
+      "source_url": "https://www.tradingview.com/markets/austria"
+    },
+    "/markets/belgium": {
+      "family": "markets",
+      "route_id": "markets_belgium",
+      "source_route": "/markets/belgium",
+      "local_route": "/markets/belgium",
+      "source_url": "https://www.tradingview.com/markets/belgium"
+    },
+    "/markets/canada": {
+      "family": "markets",
+      "route_id": "markets_canada",
+      "source_route": "/markets/canada",
+      "local_route": "/markets/canada",
+      "source_url": "https://www.tradingview.com/markets/canada"
+    },
+    "/markets/stocks-china/market-movers-all-stocks": {
+      "family": "markets",
+      "route_id": "markets_stocks_china_market_movers_all_sto",
+      "source_route": "/markets/stocks-china/market-movers-all-stocks",
+      "local_route": "/markets/stocks-china/market-movers-all-stocks",
+      "source_url": "https://www.tradingview.com/markets/stocks-china/market-movers-all-stocks"
+    },
+    "/news/DJN_DN20261217004334:0-sen-warren-says-she-ll-grill-lutnick-on-chip-smuggling-wsj": {
+      "family": "news",
+      "route_id": "news_djn_dn20261217004334_0_sen_warren_say",
+      "source_route": "/news/DJN_DN20261217004334:0-sen-warren-says-she-ll-grill-lutnick-on-chip-smuggling-wsj",
+      "local_route": "/news/DJN_DN20261217004334:0-sen-warren-says-she-ll-grill-lutnick-on-chip-smuggling-wsj",
+      "source_url": "https://www.tradingview.com/news/DJN_DN20261217004334:0-sen-warren-says-she-ll-grill-lutnick-on-chip-smuggling-wsj"
+    },
+    "/portfolios": {
+      "family": "portfolios",
+      "route_id": "portfolios",
+      "source_route": "/portfolios",
+      "local_route": "/portfolios",
+      "source_url": "https://www.tradingview.com/portfolios"
+    },
+    "/pricing?source=badge&feature=pro": {
+      "family": "pricing",
+      "route_id": "pricing",
+      "source_route": "/pricing?source=badge&feature=pro",
+      "local_route": "/pricing?source=badge&feature=pro",
+      "source_url": "https://www.tradingview.com/pricing?source=badge&feature=pro"
+    },
+    "/script/3iB9D4Bl-Aperture-Profile-Zeiierman": {
+      "family": "script",
+      "route_id": "script_3ib9d4bl_aperture_profile_zeiierman",
+      "source_route": "/script/3iB9D4Bl-Aperture-Profile-Zeiierman",
+      "local_route": "/script/3iB9D4Bl-Aperture-Profile-Zeiierman",
+      "source_url": "https://www.tradingview.com/script/3iB9D4Bl-Aperture-Profile-Zeiierman"
+    },
+    "/symbols/NASDAQ-AMIX": {
+      "family": "symbols",
+      "route_id": "symbols_nasdaq_amix",
+      "source_route": "/symbols/NASDAQ-AMIX",
+      "local_route": "/symbols/NASDAQ-AMIX",
+      "source_url": "https://www.tradingview.com/symbols/NASDAQ-AMIX"
+    },
+    "/the-leap": {
+      "family": "the-leap",
+      "route_id": "the_leap",
+      "source_route": "/the-leap",
+      "local_route": "/the-leap",
+      "source_url": "https://www.tradingview.com/the-leap"
+    },
+    "/u/barkajohnsuleman": {
+      "family": "u",
+      "route_id": "u_barkajohnsuleman",
+      "source_route": "/u/barkajohnsuleman",
+      "local_route": "/u/barkajohnsuleman",
+      "source_url": "https://www.tradingview.com/u/barkajohnsuleman"
+    },
+    "/u/Charan_Mahendra": {
+      "family": "u",
+      "route_id": "u_charan_mahendra",
+      "source_route": "/u/Charan_Mahendra",
+      "local_route": "/u/Charan_Mahendra",
+      "source_url": "https://www.tradingview.com/u/Charan_Mahendra"
+    },
+    "/u/CM6317": {
+      "family": "u",
+      "route_id": "u_cm6317",
+      "source_route": "/u/CM6317",
+      "local_route": "/u/CM6317",
+      "source_url": "https://www.tradingview.com/u/CM6317"
+    },
+    "/u/favDgreatfx": {
+      "family": "u",
+      "route_id": "u_favdgreatfx",
+      "source_route": "/u/favDgreatfx",
+      "local_route": "/u/favDgreatfx",
+      "source_url": "https://www.tradingview.com/u/favDgreatfx"
+    },
+    "/u/joshsizzle": {
+      "family": "u",
+      "route_id": "u_joshsizzle",
+      "source_route": "/u/joshsizzle",
+      "local_route": "/u/joshsizzle",
+      "source_url": "https://www.tradingview.com/u/joshsizzle"
+    },
+    "/u/OrderFlow_Trades": {
+      "family": "u",
+      "route_id": "u_orderflow_trades",
+      "source_route": "/u/OrderFlow_Trades",
+      "local_route": "/u/OrderFlow_Trades",
+      "source_url": "https://www.tradingview.com/u/OrderFlow_Trades"
+    },
+    "/u/sarabrbatovci": {
+      "family": "u",
+      "route_id": "u_sarabrbatovci",
+      "source_route": "/u/sarabrbatovci",
+      "local_route": "/u/sarabrbatovci",
+      "source_url": "https://www.tradingview.com/u/sarabrbatovci"
+    },
+    "/u/TradeFlow_Signals": {
+      "family": "u",
+      "route_id": "u_tradeflow_signals",
+      "source_route": "/u/TradeFlow_Signals",
+      "local_route": "/u/TradeFlow_Signals",
+      "source_url": "https://www.tradingview.com/u/TradeFlow_Signals"
+    },
+    "/widget-docs/widgets/charts/symbol-overview": {
+      "family": "widget-docs",
+      "route_id": "widget_docs_widgets_charts_symbol_overview",
+      "source_route": "/widget-docs/widgets/charts/symbol-overview",
+      "local_route": "/widget-docs/widgets/charts/symbol-overview",
+      "source_url": "https://www.tradingview.com/widget-docs/widgets/charts/symbol-overview"
+    }
+  }
+}

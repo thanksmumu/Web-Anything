@@ -1,0 +1,13 @@
+{
+  "term": "LocalLLaMA",
+  "communities": [
+    ["LocalLLaMA", "89万", null],
+    ["LocalLLM", "49万", null],
+    ["LocalAIStack", "1.3万", "676bb8a20d5ec4c4595fcd46.webp"],
+    ["LocalAIServers", "2.6万", "d75310d04b18658b5a912dff.webp"],
+    ["MacLocalLLM", "1万", "2aeb693d1aed46d831e0c0fd.webp"]
+  ],
+  "profiles": {
+    "LocalLlama69": {"display":"LocalLlama69","karma":1,"avatar":"/static/wave2_b/0c72e02629d26fdbda9c5121.png"}
+  }
+}

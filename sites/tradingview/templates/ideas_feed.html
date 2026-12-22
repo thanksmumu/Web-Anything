@@ -1,0 +1,23 @@
+{% extends 'ideas_base.html' %}
+{% from 'ideas_cards.html' import cards with context %}
+{% set scripts = family=='scripts' %}
+{% set heading = 'Indicators and strategies' if scripts else 'Community ideas' %}
+{% block title %}{{ heading }} — TradingView{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_c/controls.css"><link rel="stylesheet" href="/static/wave2_c/surfaces.css"><script defer src="/static/wave2_c/controls.js"></script>{% endblock %}
+{% block body %}
+<div class="wb-wrap wb-feed">
+{% if editors or market %}<div class="wb-crumb"><a href="/{{ family }}/">{{ heading if scripts else 'Ideas' }}</a><span>/</span>{{ 'Marketplace' if market else "Editors' picks" }}</div>{% endif %}
+<h1>{{ topic or heading }}</h1>
+<nav class="wb-tabs" id="popular"><a class="{{ 'selected' if not editors and not market }}" href="/{{ family }}/#popular" aria-current="{{ 'page' if not editors and not market else 'false' }}">Popular</a>{% if scripts %}<a class="{{ 'selected' if market }}" href="/scripts/marketplace/">{{ wb_icon('script6') }} Marketplace</a>{% endif %}<a class="{{ 'selected' if editors }}" href="/{{ family }}/editors-picks/">Editors' picks</a></nav>
+<div class="wb-controls wb-row">
+<div class="wb-relative"><button class="wb-btn" data-toggle="types" aria-label="{{ 'Script' if scripts else 'Idea' }} type filter">{{ request.args.get('type') or ('All types' if scripts else 'All ideas') }} {{ wb_icon('idea9') }}</button>
+<div class="wb-menu" id="types" hidden>{% for option in (['All types','Indicators','Strategies','Libraries'] if scripts else ['All ideas','Trading ideas','Educational ideas']) %}<button data-filter="type" data-value="{{ '' if loop.first else option }}">{{ option }}</button>{% endfor %}</div></div>
+{% if not scripts or not editors %}{% set flag='open_source' if scripts else 'is_video' %}<button class="wb-btn" data-filter="{{ flag }}" data-value="{{ '' if request.args.get(flag) else 'true' }}" aria-pressed="{{ 'true' if request.args.get(flag) else 'false' }}">{{ wb_icon('script7' if scripts else 'idea6') }}{{ 'Open-source only' if scripts else 'Videos only' }}</button>{% endif %}
+{% if not editors %}<div class="wb-sort"><button class="{{ 'selected' if request.args.get('sort') }}" data-filter="sort" data-value="recent_extended" aria-label="Sort by most recent">{{ wb_icon('idea7') }}</button><button class="{{ 'selected' if not request.args.get('sort') }}" data-filter="sort" data-value="" aria-label="Sort by popularity">{{ wb_icon('idea8') }}</button></div>{% endif %}
+</div>
+{% if wc_pages %}
+{{ cards((posts|list+wc_more[:24*(wc_current-1)]) if request.args.get('more') else (posts if wc_current==1 else wc_more[(wc_current-2)*24:(wc_current-1)*24])) }}
+<nav class="wc-paging">{% if wc_current<wc_pages %}<a class="wb-btn" href="?page={{ wc_current+1 }}&more=1">Show more publications</a>{% endif %}<div>{% for number in range(1,wc_pages+1) %}<a class="{{ 'wb-dark' if wc_current==number else 'wb-btn' }}" href="?page={{ number }}">{{ number }}</a>{% endfor %}{% if wc_current<wc_pages %}<a class="wb-btn" href="?page={{ wc_current+1 }}" aria-label="Next page">{{ wb_icon('story12') }}</a>{% endif %}</div></nav>
+{% else %}{{ cards(posts) }}{% endif %}
+</div>
+{% endblock %}

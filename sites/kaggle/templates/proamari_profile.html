@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import symbol %}
+{% block title %}{{ page.name }} | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css">{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_a.js"></script>{% endblock %}
+{% block content %}
+<div class="ca-public-profile ca-marina">
+<div class="ca-cover" style="background-image:url('{{ page.cover }}')"><div><img src="{{ page.tier }}" alt="">Notebooks Expert<span>{{ page.rank }} of {{ page.total }}</span></div></div>
+<div class="ca-profile-summary"><img src="{{ page.avatar }}" alt="{{ page.name }}"><div><small>{{ page.handle }}</small><h1>{{ page.name }}</h1><p>{{ symbol('pin_drop',20) }}{{ page.location }}</p><p>{{ symbol('date_range',20) }}{{ page.joined }}</p></div></div>
+<nav>{% for name,count in page.tabs.items() %}<a href="/{{ page.handle }}{{ '/'+name|lower if not loop.first }}" {% if name|lower==section %}aria-current="page"{% endif %}>{{ name }}{% if count %} ({{ count+(followed and name=='Followers')|int }}){% endif %}</a>{% endfor %}</nav>
+<div class="ca-profile-actions">{% if g.guest %}<a href="/account/login">Follow</a>{% else %}<form action="/proamari" method="post"><button id="ca-follow">{{ 'Following' if followed else 'Follow' }}</button></form>{% endif %}<button data-ca-more aria-label="More actions for this user">{{ symbol('more_vert',20) }}</button></div>
+<dialog id="ca-profile-dialog"><form method="dialog"><button aria-label="Close">{{ symbol('close',22) }}</button></form><h2></h2><p></p><button data-ca-share>Copy profile link</button></dialog>
+{% if section=='about' %}<h2>Kaggle Achievements</h2><div class="ca-achievements"><button data-history="Notebooks" aria-label="View Notebooks rankings history for {{ page.name }}"><span><img src="{{ page.tier }}" alt="">Notebooks<br>Expert</span><span>Medals</span><strong><img src="{{ page.medal }}" alt="Bronze">{{ page.medals }}</strong><span>Rank</span><strong>{{ page.rank }}</strong><small>of {{ page.total }}</small></button></div><h2>Bio</h2><p>{{ page.bio }}</p>
+{% elif section=='followers' %}<h2>Followers</h2>{% if followed %}<p>Jordan Chen</p>{% endif %}{% for name in page.followers %}<p>{{ name }}</p>{% endfor %}
+{% elif section=='following' %}<h2>Following</h2><p>{{ page.following }}</p>
+{% else %}<h2>{{ section|title }}</h2>{% for entry in entries %}<p><a href="{{ entry.href }}">{{ entry.title }}</a></p>{% else %}<p>No results found</p>{% endfor %}{% endif %}
+</div>{% endblock %}

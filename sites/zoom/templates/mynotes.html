@@ -1,0 +1,28 @@
+{% from '_note_icons.html' import note_icon as glyph %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Notes - Zoom</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/mynotes.css"></head>
+<body><aside><header><strong>My Notes</strong><button aria-label="Search" data-panel="search">{{glyph('Search')}}</button><button aria-label="Hide sidebar" onclick="document.body.classList.add('compact')">{{glyph('Hide sidebar')}}</button></header>
+<button class="item new" data-panel="editor">{{glyph('New note')}}New note</button>
+<a class="item {{'active' if tab in ['owned','shared','starred'] and not selected}}" href="/mynotes/home">{{glyph('Home')}}Home</a>
+<a class="item {{'active' if tab=='all'}}" href="?tab=all">{{glyph('All notes')}}All notes</a>
+<h3>Tags</h3><button class="item small" data-panel="tag">Create tag {{glyph('Create tag')}}</button>
+{% for tag in tags %}<a class="item {{'active' if tag==selected}}" href="{{url_for('personal_notes',tag=tag)}}">{{tag}}</a>{% endfor %}
+<footer><a href="?tab=trash" aria-label="Trash">{{glyph('Trash')}}</a><button aria-label="Settings" data-panel="settings">{{glyph('Settings')}}</button></footer></aside>
+<button aria-label="Show sidebar" id="expand" onclick="document.body.classList.remove('compact')">{{glyph('Hide sidebar')}}</button>
+<main><button class="avatar" aria-label="Profile options" popovertarget="profile">{{current_user.last_name[0]|lower}}</button>
+<div popover id="profile"><a href="/profile">{{current_user.display_name}}</a><form method="post" action="/account/logout"><button>Logout</button></form></div>
+<nav>{% if query or selected or tab in ['trash','all'] %}<strong>{{query or selected or ('Trash' if tab=='trash' else 'All notes')}}</strong>
+{% else %}{% for value,label in [('owned','Owned by me'),('shared','Shared with me'),('starred','Starred')] %}<a class="{{'selected' if tab==value}}" href="?tab={{value}}">{{label}}</a>{% endfor %}{% endif %}</nav>
+{% for note in notes %}<form method="post" class="row"><input type="hidden" name="id" value="{{note.id}}"><a href="?edit={{note.id}}">{{note.title}}</a><span>{{note.day}}</span><button name="action" value="starred">{{'Unstar' if note.starred else 'Star'}}</button><button name="action" value="trashed">{{'Restore' if note.trashed else 'Trash'}}</button></form>
+{% else %}<section class="empty"><img width="160" height="160" src="/static/portal/empty-notes.svg" alt=""><b>{{'No results' if query else 'Trash is empty' if tab=='trash' else 'No starred notes' if tab=='starred' else 'No shared notes' if tab=='shared' else 'No notes yet'}}</b><p>Transcribe meetings, get AI summaries, and capture notes.</p></section>{% endfor %}</main>
+{% for key,heading in [('tag','Create tag'),('search','Search'),('settings','Settings'),('editor','Edit note' if editing else 'New note')] %}
+<dialog id="{{key}}"><form method="{{'get' if key=='search' else 'post'}}"><h2>{{heading}}</h2>
+{% if key=='tag' %}<input name="tag" aria-label="Tag name" placeholder="Tag name" required maxlength="40" autofocus>
+{% elif key=='search' %}<input type="search" name="q" placeholder="Search" value="{{query}}" autofocus>
+{% elif key=='settings' %}<label>Sort by <select name="sort"><option value="recent">Last modified</option><option value="title" {{'selected' if settings.sort=='title'}}>Title</option></select></label>
+{% else %}<input type="hidden" name="id" value="{{editing.id}}"><input name="title" placeholder="Title" value="{{editing.title}}" autofocus><textarea rows="8" name="content" placeholder="Notes">{{editing.content}}</textarea>
+<select name="tag" aria-label="Tags"><option value="">Tags</option>{% for tag in tags %}<option {{'selected' if tag==(settings.get('note:'~editing.id) if editing else selected)}}>{{tag}}</option>{% endfor %}</select>{% endif %}
+<div class="actions"><button type="button" onclick="this.closest('dialog').close()">Cancel</button><button class="primary" {% if key!='search' %}name="action" value="{{'save' if key=='editor' else key}}"{% endif %}>{{'Create' if key=='tag' else 'Search' if key=='search' else 'Save'}}</button></div></form></dialog>
+{% endfor %}
+<script>for(const button of document.querySelectorAll('[data-panel]'))button.onclick=()=>document.getElementById(button.dataset.panel).showModal();
+{% if editing %}document.getElementById('editor').showModal();document.getElementById('editor').onclose=()=>location.replace('/mynotes/home');{% endif %}</script></body></html>

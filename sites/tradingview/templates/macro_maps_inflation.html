@@ -1,0 +1,22 @@
+{% extends 'u_layout.html' %}
+{% block title %}Macro Maps — Global Macroeconomic Trends — TradingView{% endblock %}
+{% block surface %}
+<section class="hub ua-macro">
+  <h1>Macro Maps</h1>
+  <nav>{% for label in ['Inflation Rate','Interest Rate','GDP','Unemployment Rate','Government Debt to GDP'] %}<a class="{{ 'chosen' if loop.first }}" href="?map={{ label|urlencode }}">{{ label }}</a>{% endfor %}<a href="/markets/world-economy/">More maps</a></nav>
+  <div class="ua-map-body">
+    <div class="ua-map-main">
+      <svg viewBox="0 0 745 372" aria-label="Inflation Rate" role="img">
+        {% for area in regions %}<path id="land-{{ area.code }}" d="{{ area.outline }}" fill="{{ area.inflation_color }}" transform="{{ area.transform }}"/>{% endfor %}
+      </svg>
+      {% include 'macro_maps_brand.html' %}
+      <div class="ua-map-buttons">{% from 'markets_icons.html' import ico %}<button data-zoom-map="-1" aria-label="Zoom out">{{ ico('1RUxLln512') }}</button><button data-zoom-map="1" aria-label="Zoom in">{{ ico('1RUxLln513') }}</button></div>
+      <div class="ua-scale">{% for limit in macro_limits %}<span>{{ limit }}</span>{% endfor %}</div>
+      <div class="ua-dates">{% for date in macro_dates %}<span>{{ date }}</span>{% endfor %}</div>
+    </div>
+    <aside><strong>G20</strong><header>COUNTRY <span>VALUE / OBSERVATION</span></header>
+      {% for entry in observations %}<button data-region="{{ entry.symbol[:2] }}">{% if flags.get(entry.symbol[:2]) %}<img src="{{ flags[entry.symbol[:2]] }}" alt="" width="24" height="24">{% endif %}<span>{{ entry.country }}<small>{{ entry.symbol }}</small></span><span>{{ entry.value }}<small>{{ entry.observed }}</small></span></button>{% endfor %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

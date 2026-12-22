@@ -1,0 +1,12 @@
+.profile{padding-top:24px;overflow-wrap:anywhere}
+.profile-head{min-height:380px;display:grid;grid-template-columns:354px 1fr;gap:24px;border:1px solid var(--border);border-radius:30px;background:var(--cream) url('/static/shared/profile-header.svg') right center/cover no-repeat;padding:48px 0 30px}
+.profile-head>div:first-child{text-align:center}.profile-head img{display:block;margin:0 auto 16px}
+.profile-head>div+div{padding-top:14px}.profile-head h1{margin-bottom:32px}.profile p{color:var(--muted)}
+.profile nav{margin:32px 0 40px;border-bottom:1px solid var(--border);display:flex;overflow:auto;gap:24px;padding:0 12px}
+.profile nav a{white-space:nowrap;font-size:16px;line-height:48px;color:var(--muted)}.profile nav [aria-current]{box-shadow:inset 0 -4px var(--ink);color:var(--ink)}
+.profile h2{font:24px/34px var(--display);margin:8px 0 16px}.profile-title{display:flex;justify-content:space-between;align-items:center}
+.profile-title a{padding:12px 24px;border-radius:28px;background:var(--ink);color:white;font-weight:500}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:798px;gap:24px;margin:10px 0 40px}
+.profile-grid a{padding:16px;border:1px solid var(--border);border-radius:20px}.profile-grid h3{font-weight:500;margin-bottom:16px}
+.profile-grid hr{border:0;border-top:1px solid var(--border);margin:16px 0}.profile-grid p{margin-top:8px}.profile-item{display:block;border-bottom:1px solid var(--border);padding:16px 0}
+.profile-grid a:hover,.profile-item:hover{background:#f8f8f8}@media(max-width:800px){.profile-head{display:block;text-align:center}.profile-grid{grid-template-columns:1fr}}

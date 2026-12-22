@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Paid Spaces — Community-Crafted Indicators — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b.css"><link rel="stylesheet" href="/static/symbols.css"><link rel="stylesheet" href="/static/wave2_a/marketplace.css"><script defer src="/static/wave2_a/marketplace.js"></script>{% endblock %}
+{% block content %}<section class="wb">
+<div class="wb-wrap wb-feed">
+  <div class="wb-crumb"><a href="/scripts/">Indicators and strategies</a><span>/</span><a href="/scripts/marketplace/">Marketplace</a>{% if seller %}<span>/</span>{{ seller }}{% endif %}</div>
+  <h1>{{ offers[0].title if seller else 'Indicators and strategies' }}</h1>
+  <nav class="wb-tabs"><a href="/scripts/">Popular</a><a class="selected" href="/scripts/marketplace/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" fill="none"><path fill="currentColor" d="M14.001 2a4 4 0 0 1 3.998 3.999V7H23l1 17H4L5 7h5.002V5.998A4 4 0 0 1 14.001 2M5.797 19h16.406l-.617-10.5h-3.587V11h-1.5V8.5h-4.997V11h-1.5V8.5H6.414zM14 3.5a2.5 2.5 0 0 0-2.499 2.498V7h4.997V5.999A2.5 2.5 0 0 0 14.001 3.5"></path></svg> Marketplace</a><a href="/scripts/editors-picks/">Editors' picks</a></nav>
+  <section class="ua-offers {{ 'single' if seller }}">
+    {% for offer in offers %}<article>
+      <header>{% if offer.avatar %}<img src="{{ offer.avatar }}" alt="">{% endif %}<div><h2><a href="{{ url_for('wa_seller',seller=offer.seller) }}">{{ offer.title }}</a></h2>by {{ offer.seller }} <small>{{ offer.badge }}</small></div><strong>{{ offer.price }}</strong></header>
+      <p>{{ offer.description }}</p>
+      <div class="ua-carousel">
+        <div>{% for preview in offer.previews %}<img src="{{ preview }}" alt="{{ offer.title }} {{ loop.index }}" loading="lazy">{% endfor %}</div>
+        {% if offer.previews|length>1 %}<button aria-label="Previous" data-move="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" height="18"><path fill="currentColor" d="M14 10H4V8.5h10V10Z"></path></svg></button><button aria-label="Next" data-move="1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" width="18" height="18"><path fill="currentColor" d="M8.25 13.75v-9.5h1.5v9.5h-1.5Z"></path><path fill="currentColor" d="M13.75 9.75h-9.5v-1.5h9.5v1.5Z"></path></svg></button>{% endif %}
+      </div>
+    </article>{% endfor %}
+  </section>
+</div></section>
+{% endblock %}

@@ -1,0 +1,17 @@
+<section class="wb-content topic-browser" data-guest="{{ g.guest|int }}">
+  <div class="wb-heading"><h2>Discussion</h2>
+    <button class="wb-btn" data-act="watch" data-href="{{ item.href }}" aria-pressed="{{ 'true' if item.watching else 'false' }}">{{ sym('notifications',18) }}<span>{{ 'Following' if item.watching else 'Follow' }}</span>{{ sym('arrow_drop_down',18) }}</button>
+    <button data-open="wb-topic" class="wb-btn dark">New Topic</button>
+  </div>
+  <div class="ca-code-search">{{ sym('search',22) }}<input type="search" aria-label="Search discussions" placeholder="Search discussions"><button data-open="topic-filter">{{ sym('filter_list',18) }} Filters</button></div>
+  <dialog id="topic-filter">{{ close() }}<h2>Filters</h2><label><input type="checkbox" name="pinned"> Pinned topics</label><label><input type="checkbox" name="answered"> With comments</label><button data-dismiss class="wb-btn dark">Done</button></dialog>
+  <nav class="wb-tabs">{% for title in ['All','Owned','Bookmarks'] %}<button type="button" data-scope="{{ title }}" {% if loop.first %}aria-current="page"{% endif %}>{{ title }}</button>{% endfor %}<select aria-label="Sort discussions"><option>Recent Comments</option><option>Most Votes</option><option>Most Comments</option><option>Newest</option></select></nav>
+  <div class="topic-results">
+  {% for row in topics %}
+    <article data-order="{{ loop.index }}" data-pinned="{{ 1 if row.pinned else 0 }}" data-saved="{{ 1 if row.saved and not g.guest else 0 }}" data-owned="{{ 1 if row.author=='Jordan Chen' and not g.guest else 0 }}" data-comments="{{ (row.comments or '0').split()[0]|replace(',','') }}">
+      <a href="{{ row.href }}">{% if row.icon %}<img src="{{ row.icon }}" width="40" height="40" alt="">{% endif %}<div><strong>{% if row.pinned %}{{ sym('push_pin',16) }} {% endif %}{{ row.title }}</strong><small>{{ row.author }} · {{ row.age }}</small></div></a>
+      {{ vote(row) }}<a href="{{ row.href }}#comments">{{ sym('comment',18) }} {{ row.comments or '0 comments' }}</a>{{ more(row,true) }}
+    </article>
+  {% endfor %}
+  </div><p hidden data-no-topics>No discussions found</p>
+</section>

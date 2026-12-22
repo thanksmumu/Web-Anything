@@ -1,0 +1,218 @@
+[
+  [
+    139324,
+    "Babs",
+    "10 years ago",
+    86,
+    "Hi everybody,\n\nPlease guide me, I really don't have a clue what is expected from me. What is the aim of this website? Must I write new machine learning code or must I use the one given here in the example? Quite pointless I would think, everybody that uses the example code will have the same result for submission.\n\nAny suggestion on what coding language I should use: R or Python? or something else.\nI currently do coding of other projects in C++.\n\nCheers,\nBabs",
+    "be5d23de68700338ee49d129.jpg"
+  ],
+  [
+    180352,
+    "v_krish",
+    "10 years ago",
+    16,
+    "A decent data set and tutorials for newbies.\n\nThanks!!",
+    "a75e5ca12a9eecbf300298e7.png"
+  ],
+  [
+    150003,
+    "jlacr",
+    "10 years ago",
+    19,
+    "@William Cukierski I am just starting on Kaggle and I hadn't found the information that you give on it (I'm sure it is there, though). I had certainly imagined that some persons might be cheating (or trying to prove that it is possible to cheat) and indeed had discovered places in the Internet where you can have the exact same list of Titanic passengers and their fate, but, despite that, I decided not to cheat and to start by the basics (Titanic and Boston House Prices), one about classification and the other about regression. By the way, is there some introductory competition centered on clustering (though I can apply clustering in both regression and classification)?\n\nYou reassure me because if, after a considerable work, I would risk being displaced also in other competitions by a competition rule that I do not really agree with, I'd have found other ways of trying to document some capacity (happily I didn't lose much since I am just starting in this field). But I needed that guarantee. Kaggle is very motivating in that you get immediate feedback and can compare your performance to that of many others. It is much better than trying to figure out your level by just scoring yourself in terms of other criteria, like the number of correctly solved exercises and their subjectively scored difficulty (which I also practice).\n\nA very interesting thing for persons in my situation would be to have a \"learning path\" (a description of a progressive and increasingly difficult sequence) of competitions. Learning paths generally refer to theoreticaI knowledge, but I believe that it is hard to assume real knowledge in the absence of practice. The term \"practice path\" might be coined (a very speedy search in Google suggests that it has already been used, but I believe that not in this context). I discovered Kaggle through Analytics Vidhya and they have an article making suggestions on this matter, but I believe that it should be possible to give more guidance. And indeed you already have the competitions set, what is probably the hardest part of the work to be done :-)",
+    "64499c8161f8602594340183.jpg"
+  ],
+  [
+    175454,
+    "solver",
+    "10 years ago",
+    6,
+    "It's a good idea. Improving my solution will give me a better place in LeaderBoard, which let me gain the sense of fulfillment.",
+    "cbb4c18540b4438f30eb38d5.jpg"
+  ],
+  [
+    172981,
+    "Sun Nov",
+    "10 years ago",
+    5,
+    "Yeah good idea. But still, when making a submission, it's hard to evaluate how good it is.",
+    "2716e4305b7492fbd635ea81.jpg"
+  ],
+  [
+    172927,
+    "Malarick",
+    "10 years ago",
+    5,
+    "Still a newbie using Excel to submit and earned 4k-ish position… This idea is amazing..\nOtherwise, I wouldn't be ranked at all.",
+    "abcb8ff779c41bd1064d0939.jpg"
+  ],
+  [
+    33394,
+    "Trevor Stephens",
+    "13 years ago",
+    21,
+    "It's an excellent idea, nice work Kaggle.\n\nBut how about the other 50% of the test data, is there any way for us to know how we did on the private leaderboard once we 'expire', just for curiosity's sake?\n\nPerhaps it's possible to have a second column on our 'Your Submissions' page with private scores for expired submissions?",
+    "db74e4de05197e9f021c8deb.jpg"
+  ],
+  [
+    163841,
+    "Adriano Marques",
+    "10 years ago",
+    4,
+    "Agree with the comment of same place for people with equal score. The very least, should be on the same percentile.",
+    "43720d06c77aacda1b441afc.jpg"
+  ],
+  [
+    163956,
+    "Karthikeyan Ramakrishnan",
+    "10 years ago",
+    5,
+    "hi am new to kaggle … Right now public score is 79.9 & last submission score is 77.4 how to improve the accuracy of my model that will go up in 10% of competitors. How to check on the final ranking should i need to wait for three years to get that? kindly guide me",
+    "a75e5ca12a9eecbf300298e7.png"
+  ],
+  [
+    149419,
+    "jlacr",
+    "10 years ago",
+    4,
+    "Suppose that the present leader has got a perfect score. Why should (s)he post any more submissions, given that the perfect score had already been achieved? Why should s(he) even look again at this competition, given that no best result could possibly be achieved? And suppose also that the previous number 2 had a score inferior to that of number 1, but happily presented the submission less than 2 months before the end of the competition. Should then number 2, objectively worse than number 1, get the top position? This doesn't seem serious at all to me. The rules of this competition do not mention anything like this and do not speak about any such time window.\n\nI believe that, if someone achieves the top score (or indeed any score), that person should not lose it because of this arbitray time window of 2 months (why not 6? Why not zero?). But, if you remain persuaded that this is the right approach, then the rational decision for us is not to make any serious submission more than 2 months before the deadline, perhaps not what you want. Otherwise, even if we had managed something big (at least in comparative terms), it might not even count (!!!???). \n\nI do not really know what the rules are (or will be, since the message that I am replying to suggests, at least to me,  that they were once changed), since at least this one doesn't seem to be written. The spirit of the getting started competitions shouldn't probably be that the results can be rigged in such a way that everyone has a moment of glory. But, if the intention is to make things very, very accessible, then one could perhaps more directly invent the rule that everyone will get the first place, no matter what score one gets (that is not the spirit, I believe, but I'm pushing that idea to the limit). It would be feasible: just remove all the guys that had a equal or greater score immediately after, say, a first submission. First place guaranteed. I'm not at all recommending that, indeed I would not understand that. \n\nI do believe that the fair thing to do is to give the same place to all persons that achieve the same score. Full stop. With a possible exception, when a monetary prize is involved (indeed just because of lack of a better alternative, though this is arguable; one could imagine better ways to disentangle a tie). In that case, if there is a tie, I would give the prize to the person who has first achieved the top score (because, arbitrarily, someone should perhaps receive the prize and no other criteria have been developed up to now, though they perhaps should). I would also perfectly accept that the place immediately after the 1st place is the 5000th place, if 4998 competitors would achieve the same score of the person who first posted the best one. But I cannot accept that someone who has been number 1 (or number 10 000) loses that place because Kaggle has defined a time window of 2 months that is not even mentioned in the competition rules. And, believe it or not, I suppose that I was not the only person who got completely puzzled when this happened (I might be wrong). Unexpected, to say the least. \n\nSome of us might just be trying to prove, even perhaps not as their main objective and just to ourselves,  that we can achieve results and are improving (or not), not necessarily that we are the very best guys. It is also interesting in itself to be able to know how good (or bad) you are in comparison with everybody else. A mobile score that doesn't even consider the whole universe of the competitors defeats that purpose. \n\nAnother strange thing is that if we resubmit our previous submission, we (if my experience is representative) go to the last place of the queue with that score, which can be more than 5% worse than the one that we had already won. I do not know about many competitions with such a rule, which is totally arbitrary. Last, after a while, could become first, even if none of the 2 parties had submitted anything new, just because of this time window.\n\nBut there's worse. I noticed this, but others, perhaps with an even better position than mine,  might not have noticed it and might still be persuaded that they have already achieved a decently good result which is neverthless going to vanish (or has already vanished). I'm not just defending my personal position, I would like a fair system in which I would of course accept to lose.\n\nYou are establishing that no matter how good we are (and make no mistake, I certainly was not number one) we will be displaced by a rule that you do not even describe in the rules of this competition. That sounds very, very harsh, at least to me.\n\nAnd yes, a score is not necessarily the main objective in a Kaggle competition. One might just intend to learn or to motivate oneself to learn (Kaggle does wonders in terms of this last objective, at least as far as I am concerned). But the score also counts and you would like it to reflect the real value of a submission compared with all other previous submissions of all competitors.",
+    "64499c8161f8602594340183.jpg"
+  ],
+  [
+    34852,
+    "Will Cukierski",
+    "13 years ago",
+    15,
+    "The hall-of-fame would be full of cheaters - short of running sandboxed code, we have no way to check who is looking up answers when the test set is public.",
+    "19f9edfad5aeabb4e6a2ca76.png"
+  ],
+  [
+    173317,
+    "Anton Karazeev",
+    "10 years ago",
+    3,
+    "hi!",
+    "208ecba75d34e804cf66f435.jpg"
+  ],
+  [
+    171950,
+    "liuxin",
+    "10 years ago",
+    3,
+    "I am a novice here. Thanks very much for your good idea! I learn a lot from this.",
+    "a75e5ca12a9eecbf300298e7.png"
+  ],
+  [
+    169830,
+    "Adrian",
+    "10 years ago",
+    3,
+    "It appears Kaggle is no longer responding to this thread.  However I too am curious as to how we will ever see how our model did with the private 50% of the test set?",
+    "69a8b4246dfd244672570ce7.jpg"
+  ],
+  [
+    169836,
+    "Will Cukierski",
+    "10 years ago",
+    3,
+    "It's a long story, but the tl;dr version is that this competition was never meant to have a private leaderboard. We may at some point transition to show scores on the full test set, but I can't promise when that would happen.",
+    "19f9edfad5aeabb4e6a2ca76.png"
+  ],
+  [
+    166264,
+    "Thomas Yang",
+    "10 years ago",
+    3,
+    "Although this is posted 3 years ago, but still i have to say good job!!",
+    "48fed03b57af7b12d4ece962.jpg"
+  ],
+  [
+    33360,
+    "Rohit Sivaprasad",
+    "13 years ago",
+    13,
+    "How about change the format to require code along with submission for Learning competitions where the ground truth is public info?\n\nThat way one can see the different models used along with the scores and will keep the vanity submission out.",
+    "00dece73f6feefa7b348c04c.jpg"
+  ],
+  [
+    161060,
+    "Prashant",
+    "10 years ago",
+    3,
+    "Is there actually going to be a private leaderboard with the \"other\" 50% of the data, for this particular Getting Started competition?",
+    "d661f962f760850469625592.jpg"
+  ],
+  [
+    149764,
+    "Will Cukierski",
+    "10 years ago",
+    3,
+    "@jlacr All \"getting started\" competitions have a ground truth that is public on the internet, so people can and do look up the answers and cheat, accidentally or intentionally. None of the perfect scores (and most of the near-perfect scores) on this competition are legitimate machine learning approaches.\n\nI'd recommend competing in our standard competitions, whose answers are not public, if you want a fair leaderboard comparison and ranking that doesn't change.",
+    "19f9edfad5aeabb4e6a2ca76.png"
+  ],
+  [
+    34856,
+    "Will Cukierski",
+    "13 years ago",
+    10,
+    "It's a nice idea, but we just don't have the time or desire to look over thousands of submissions to verify them. Have you seen MLComp? It's similar to what you are describing except they have a sandboxed code environment (and therefore don't have to check anything by hand). The downside  is that it's hard for people to get things running in the sandbox, and to provision the sandbox with all the tools, libraries, and configurations that Kagglers use.",
+    "19f9edfad5aeabb4e6a2ca76.png"
+  ],
+  [
+    33357,
+    "soates",
+    "13 years ago",
+    10,
+    "Great idea! Hopefully it also discourages people from using outside data to create better scores if the benefit is only two months of (pseudo) glory.",
+    "f8290245b4e2ae3a3aaa7bce.jpg"
+  ],
+  [
+    123335,
+    "Rafael Reis",
+    "11 years ago",
+    3,
+    "I have joined this competition 3 years ago with a group. Now I what to do it by myself but I can't leave the group. Do you know if that is possible?",
+    "8ce5d5babaa446b4ba442729.jpg"
+  ],
+  [
+    175443,
+    "Valerie Williams",
+    "10 years ago",
+    2,
+    "okay I am totally lost…there are post from 5 years ago and not enough info on how to get a score… I downloaded the training and the test attachments and I am lost… the names don't match and I am youtubing and taking the time out to read post and still lost…can someone help me out…",
+    "a75e5ca12a9eecbf300298e7.png"
+  ],
+  [
+    152531,
+    "Srikanth",
+    "10 years ago",
+    2,
+    "Good Idea!",
+    "3fa03db9e75bbcdb44ae06aa.jpg"
+  ],
+  [
+    141360,
+    "ZacharyGilliom",
+    "10 years ago",
+    2,
+    "Cool Idea!",
+    "a75e5ca12a9eecbf300298e7.png"
+  ],
+  [
+    137567,
+    "Deleted User",
+    "10 years ago",
+    2,
+    "It's a horrible story.",
+    "a75e5ca12a9eecbf300298e7.png"
+  ],
+  [
+    137190,
+    "Thanh Long",
+    "10 years ago",
+    2,
+    "i become a contributor now .haha",
+    "8ad1cc681e0e4c2aede9d103.jpg"
+  ]
+]

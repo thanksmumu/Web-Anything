@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% from '_address.html' import address with context %}
+{% block title %}{{title}} | Uber Eats{% endblock %}
+{% block content %}{% if brand %}<section class="brand-hero" {% if art %}style="background-image:linear-gradient(#1e1e1ebf,#1e1e1ebf),url('{{art.banner}}')"{% endif %}>
+{% if art %}<img src="{{art.logo}}" alt="{{title}}">{% endif %}<h1>Order {{title}} for Delivery{% if city %} in {{city}}{% endif %}</h1>{{address('regular','Order Now')}}</section>
+<section class="brand-directory wrap">
+{% if locations %}<h2>{{title}} locations in United States</h2><nav>{% for location in locations %}<a href="{{location.path}}">{{location.city}}</a>{% endfor %}</nav>{% endif %}
+{% if questions %}<h2>Frequently asked questions</h2>{% for entry in questions %}<details><summary>{{entry.question}}</summary><p>{{entry.answer}}</p></details>{% endfor %}{% endif %}</section>
+{% else %}<section class="receipt boundary">{% if match and match.image %}<img width="120" src="{{match.image}}" alt="">{% endif %}<h1>{{title}}</h1>
+{% if path=='/feed' %}<p>{{prefs.mode}} · {{prefs.address}}</p><button data-open="ue-address" class="action">Change address</button><a class="action dark" href="/#stores">Stores near you</a>
+{% elif match or path.startswith('/near-me') or path=='/pickup/near-me' %}<p>{{match.eta if match and match.eta else 'Order delivery near you'}}</p>{{address()}}
+{% elif terms %}<p style="white-space:pre-line">{{terms}}</p><a class="action" href="/uber-one">Uber One</a>
+{% elif path=='/signin' or path=='/signup' %}<p>Continue with Uber to access your account.</p><a class="action dark" href="{{back}}">{{'Back' if back!='/' else 'Find food'}}</a>
+{% elif path=='/location' or path=='/countries' %}<a class="action" href="/?tab=cities#popular">Popular cities</a>
+{% elif path=='/help' %}<a class="action" href="/orders">Orders</a><a class="action" href="/about">How Uber Eats works</a>
+{% else %}<p>{{title}} is available through Uber Eats.</p>{% endif %}
+<a href="/" class="action">Back to Uber Eats</a></section>{% endif %}{% endblock %}

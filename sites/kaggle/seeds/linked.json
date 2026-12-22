@@ -1,0 +1,169 @@
+{
+  "books": [
+    {
+      "path": "/code/avikdas567/multimodal-adoption-triage-pawpularity-modeling",
+      "title": "Multimodal Adoption Triage & Pawpularity Modeling",
+      "author": "Avik Das",
+      "age": "2d ago",
+      "views": "125",
+      "votes": 10,
+      "github": true
+    },
+    {
+      "path": "/code/bigbag1983/ntl-0743-fork",
+      "title": "ntl 0743 fork",
+      "author": "PavelLiashkov",
+      "age": "2d ago",
+      "views": "99",
+      "votes": 7,
+      "github": false
+    },
+    {
+      "path": "/code/cosmorin/0-744-name-that-llm-calibration-deep-dive",
+      "title": "0.744 | Name That LLM: Calibration Deep-Dive",
+      "author": "cosmorin",
+      "age": "8h ago",
+      "views": "1,126",
+      "votes": 55,
+      "github": false
+    },
+    {
+      "path": "/code/nina2025/fibre-optic-vehicle-detection-h-blend",
+      "title": "Fibre-Optic Vehicle Detection | h-blend",
+      "author": "F.A.Nina",
+      "age": "3d ago",
+      "views": "188",
+      "votes": 19,
+      "github": false
+    },
+    {
+      "path": "/code/pablodiegoo/petfinder-ai-fur-good-pawpledge",
+      "title": "Petfinder AI Fur Good Pawpledge",
+      "author": "Pablo Diego Pereira",
+      "age": "2d ago",
+      "views": "285",
+      "votes": 6,
+      "github": false
+    },
+    {
+      "path": "/code/shadab80k/indian-railways-delay-prediction-lightgbm",
+      "title": "Indian Railways Delay Prediction | LightGBM",
+      "author": "Mohd Shadab",
+      "age": "2d ago",
+      "views": "42",
+      "votes": 8,
+      "github": false
+    },
+    {
+      "path": "/code/varianceofx/vqcc-seven-controls-quadratic-filter",
+      "title": "VQCC Seven Controls Quadratic Filter",
+      "author": "varianceofx",
+      "age": "2d ago",
+      "views": "180",
+      "votes": 16,
+      "github": false
+    }
+  ],
+  "topics": [
+    {
+      "href": "/competitions/gemma-4-developer-agent/discussion/768409",
+      "parent": "/competitions/gemma-4-developer-agent",
+      "title": "Recap of Competition - Congratulations to the Winners!",
+      "author": "Elizabeth Park",
+      "age": "2d",
+      "body": "Hi Kagglers,\n\nWe’re happy to announce the conclusion of the Google - The Gemma 4 Developer Agent Competition competition. Thank you everyone for your participation!\n\nThis competition ended with 19,090 registrations and 8,230 participants on 7,142 teams. We had 71,720 submissions from 119 countries. For 2,605 users (including 26 in the top 100!), this was their first competition. Thank you all for your hard work in this competition and congratulations to our winners and to those who gained a new ranking!\n\nThe top potential winning teams will be contacted via email for the next steps. We look forward to learning more about their winning solutions.\n\nWe've cleaned the leaderboard and disqualified some teams that have violated the rules. If you think you were removed by mistake, or believe you have evidence that suggests another team cheated, please contact compliance. Please fill in all the fields honestly.\n\nWe highly encourage you to post a solution write-up about your approach and solution in the forums (see instructions). You may also refer to Kaggle Solution Write-Up Documentation for guidance. You are also encouraged to publish your models on Kaggle Models!\n\nThanks for continuing to make Kaggle a great place to learn, practice, and test data science techniques!\n\nHappy Modeling!\n\nKaggle Team"
+    },
+    {
+      "href": "/competitions/google-verifiable-quantum-circuit-compilation/discussion/768065",
+      "parent": "/competitions/google-verifiable-quantum-circuit-compilation",
+      "title": "Clarification on Prize Eligibility, Circuit Generators, and Open-Source Reuse",
+      "author": "Tanuj Khattar",
+      "age": "2d",
+      "body": "Hi everyone,\n\nHere is a consolidated clarification covering all cash prizes (Overall, Single-Task, Milestone, and Longest Leader).\n\nOur main goal with these requirements is human understanding: a winning solution shouldn't just produce an opaque submission file that passes the verifier. A human researcher should be able to read your code and methodology to understand how the circuit is constructed, where the resource savings come from, and how to reproduce and build on the ideas end to end. That principle drives the guidelines below:\n\nCore rule: Winners must deliver an Apache-2.0 artifact (source code, rebuild instructions, and methodology documentation) that programmatically generates every submitted .kmx / .kmb file.\nNot eligible: Taking external pre-compiled .kmx / .kmb files as input, embedding raw circuit text, or unexplained gate/table dumps. (Intermediate .kmx / .kmb files written and read within your own pipeline are fine.)\nAllowed generators: Our official reference generators (and starter submission.npz), eligible public open-source generators under a compatible permissive license (preserving required LICENSE/NOTICE/attribution), or your own generators written from scratch (including re-implementations of publicly described ideas).\nSearch / fit outputs (submission.npz, angles): Saved structured parameters are allowed if you include the optimization/search code that finds them (bit-identical reruns aren't required) and your generator deterministically emits the exact submitted .kmx / .kmb from them.\nSingle-Task Prizes ($10k): All three tasks in a winning selected final submission must satisfy the generator rule (you can use the official reference generators for the other two tasks if focusing on one).\nLeaderboard & Medals (non-prize): Per Topics 752085 and 766279, reusing open-source .kmx / .kmb files per their licenses is permitted for leaderboard ranking and medals, just not cash prizes.\n\nFinal prize eligibility will be confirmed during winner verification under the official Competition Rules."
+    },
+    {
+      "href": "/competitions/petfinder-ai-fur-good/discussion/765979",
+      "parent": "/competitions/petfinder-ai-fur-good",
+      "title": "Welcome to PetFinder.my – AI Fur Good! 🐾",
+      "author": "Mongrel Jedi",
+      "age": "9d",
+      "body": "Dear Kaggle Contestants,\n\nA very warm welcome to AI Fur Good! 🐶🐱\n\nThank you so much for joining us. Whether you're here to compete, learn or just explore, we're truly glad you're here.\n\nAbout PetFinder.my\n\nPetFinder.my has been Malaysia's leading animal welfare platform since 2008. 28,000 rescuers and shelters use it to find homes for rescued strays, and over 230,000 animals have been listed, with 89,000 happy adoptions so far.\n\nSome of you may remember our earlier Kaggle competitions, Adoption Prediction and Pawpularity Contest, where this community helped rescue animals get noticed and adopted faster. Thank you, again!\n\nWhy fundraising?\n\nFinding homes is only half of rescue. Every animal waiting for adoption needs food, vaccinations, sterilization and vet care, and someone has to pay for it.\n\nPetFinder.my's welfare platform incurs significant expenses. We support 28,000 rescuers and shelters and more than 230,000 animals. That means significant infrastructure and staff costs to keep the platform running, plus the cost of building new features to empower our community. As a non-profit, we've had seasons when funds ran dangerously low.\nMost rescuers are individuals who pay for food and vet bills out of their own pockets.\nShelters are stretched thin, with little time for supply drives or grant applications.\nA lonely \"Donate Now\" button rarely sparks giving, and donor fatigue is real.\nMost AI tools are out of reach. Many cost more in cloud bills than they would ever raise.\n\nWhat we're asking you to build\n\nA working digital fundraising system (a website, an app, or an add-on for PetFinder.my) powered by data science or machine learning, that turns everyday pet-lover moments into steady funding for PetFinder.my, shelters and individual rescuers. The best entries will be:\n\nInnovative: fresh ideas that make giving fun\nReal: your models do genuine work under the hood\nAffordable: inexpensive to keep the system running\nSafe: with practical protection against bots and abuse\n\nWinning entries will be made available to PetFinder.my and to shelters and rescuers worldwide, with US$50,000 in prizes across the Main Track and three Category Awards.\n\nA heartfelt thank you to the amazing Kaggle team, who have compassionately supported our cause over the years. This is our third competition together, and each one has brought the world's data science community closer to the animals who need it most.\n\nQuestions?\n\nJust reply to this post. No question is too small, and we'll be checking in regularly. We'd also love to hear your ideas as they take shape! The Overview, Data and Rules tabs have all the details.\n\nEvery system you build could mean a full food bowl, a vet visit, and a permanent, loving home for the stray animals. We can't wait to see what you create.\n\nVolunteer with us\n\nIf you'd like to volunteer your data science and AI skills to save more lives, we'd love to have you join our PetFinder.my AI Task Force. Please get in touch with us.\n\nGood luck, and have fun! 💪"
+    },
+    {
+      "href": "/competitions/santa-2026/discussion/769057",
+      "parent": "/competitions/santa-2026",
+      "title": "Prize eligibility when using a public MIT-licensed solver",
+      "author": "Mo Rahman",
+      "age": "8h",
+      "body": "Could the organizers confirm whether a prize-eligible submission may generate fresh programs from the official inputs using or adapting MIT-licensed solver source published on GitHub but not on Kaggle? No third-party programs, predictions, or checkpoints would be used. Is retaining the MIT notice and crediting the author and commit sufficient, or must the original publisher also share the source or a link on Kaggle? If this is allowed, how should entrants handle the winning-source license required by Rule B.5?"
+    }
+  ],
+  "catalog": [
+    {
+      "href": "/competitions/aptos2019-blindness-detection",
+      "kind": "competitions",
+      "title": "APTOS 2019 Blindness Detection",
+      "owner": "Asia Pacific Tele-Ophthalmology Society (APTOS)",
+      "description": "Detect diabetic retinopathy to stop blindness before it's too late",
+      "byline": "Asia Pacific Tele-Ophthalmology Society (APTOS) · Featured Code Competition · 7 years ago",
+      "section": "Results",
+      "action": "Late Submission"
+    },
+    {
+      "href": "/competitions/fortify-dojo-army-strategy-challenge",
+      "kind": "competitions",
+      "title": "Fortify.is AI Game Challenge",
+      "owner": "Leonard Speiser",
+      "description": "Build an AI agent, coordinate with allies in 3v3 battles, and climb the Fortify Elo leaderboard.",
+      "byline": "Leonard Speiser · Community Hackathon · a month to go",
+      "section": "Results",
+      "action": "Join Hackathon"
+    },
+    {
+      "href": "/datasets/uciml/iris",
+      "kind": "datasets",
+      "title": "Iris Species",
+      "owner": "UCI Machine Learning and 1 collaborator",
+      "description": "Classify iris plants into three species in this classic dataset",
+      "byline": "",
+      "section": "Results",
+      "votes": 5065,
+      "time": "10 years ago",
+      "filename": "Iris.csv",
+      "preview": [
+        [
+          "Id",
+          "SepalLengthCm",
+          "SepalWidthCm",
+          "PetalLengthCm",
+          "PetalWidthCm",
+          "Species"
+        ],
+        [
+          1,
+          5.1,
+          3.5,
+          1.4,
+          0.2,
+          "Iris-setosa"
+        ],
+        [
+          2,
+          4.9,
+          3,
+          1.4,
+          0.2,
+          "Iris-setosa"
+        ],
+        [
+          3,
+          4.7,
+          3.2,
+          1.3,
+          0.2,
+          "Iris-setosa"
+        ]
+      ]
+    }
+  ]
+}

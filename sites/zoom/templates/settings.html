@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% from '_controls.html' import switch,checkbox,radios %}{% from '_icons.html' import icon %}
+{% block content %}<form class="search-settings" action="/profile/setting">{{icon('search')}}<input type="search" placeholder="搜索设置" name="q" value="{{query}}" aria-label="搜索设置"></form>
+<div class="tab-strip"><button data-scroll="-1" aria-label="滚动到上一页的选项卡" hidden>{{icon('arrow',10)}}</button>
+<div class="tabs" role="tablist">{% for name in site_config.settings_tabs %}<a role="tab" aria-selected="{{'true' if tab==name and not query else 'false'}}" href="/profile/setting?tab={{name|urlencode}}">{{name}}{% if name in ('Paper','Sheets','Slides','Hub') %}<small>NEW</small>{% endif %}</a>{% endfor %}</div>
+<button data-scroll="1" aria-label="滚动到下一页的选项卡">{{icon('arrow',10)}}</button></div>
+{% if tab=='Zoom AI' and not query %}<p class="responsible">负责任AI是我们生成式AI功能的核心。</p>{% endif %}
+<div class="settings-columns"><aside><div class="category-nav">{% for name in sections %}<a href="#group-{{loop.index}}">{{name}}</a>{% endfor %}</div><div class="resources"><b>资源</b><a href="/service/白皮书">白皮书</a><a href="/service/入门指南">入门指南</a><a href="/service/入门中心">入门中心</a></div></aside>
+<div class="feature-list">{% for name,rows in sections.items() %}<section id="group-{{loop.index}}"><h2>{{name}}</h2><div class="panel">
+{% for row in rows %}<article id="feature-{{row.id}}" class="feature{% if row.id in (1,15,17,18,19) %} has-child-row{% endif %}">
+{% set title=row.title|replace('NEW','')|trim %}{% if row.enabled!=none %}{{switch('feature:'~row.id,title,row.enabled)}}{% endif %}
+<h4><span class="zoom-highlight-text">{{title}}</span>{% if 'NEW' in row.title %}<small>NEW</small>{% endif %}</h4>
+{% if row.description %}<p>{% if row.id==9 %}{{row.description|e|replace('个人信息','<a href="/profile">个人信息</a>'|safe)}}{% else %}{{row.description|replace('。此设置控制','。\n此设置控制')|replace('。注意：','。\n注意：')}}{% endif %}</p>{% endif %}
+{% if row.id==2 and prefs.banner=='1' %}<div class="notice">{{icon('info',20)}}<span>此设置需在<a href="/profile/setting#feature-13">ZoomMate</a>部分配置。</span><button aria-label="关闭横幅消息" data-dismiss="banner">{{icon('dismiss')}}</button></div>{% endif %}
+{% if row.id==17 %}<div class="notice">{{icon('info',20)}}<span>此设置需要在<a href="/profile/setting?tab=My%20Notes#feature-163">笔记</a>部分中进行配置。</span></div>{% endif %}
+{% if row.id in (6,7,10,11) %}<div class="child-options" {% if row.enabled==0 %}hidden{% endif %}>
+{% if row.id==6 %}{{checkbox('auto_ask','会议开始时自动启动',prefs)}}<b>谁可以询问关于会议的问题：</b>{{radios('ask',['所有参会者和受邀者','所有参会者（仅加入后）','组织内的参会者和受邀者','组织中的参会者（仅加入后）','仅限会议主持人'],prefs)}}
+{% elif row.id==7 %}{{checkbox('auto_summary','会议开始时自动启动',prefs)}}{{checkbox('notify','与参会者共享时发送电子邮件通知',prefs)}}<select data-pref="mail_format" aria-label="电子邮件内容"><option value="0">在电子邮件中包含摘要文本</option><option value="1" {% if prefs.mail_format=='1' %}selected{% endif %}>仅包含摘要链接</option></select>{{checkbox('restrict_share','限制用户共享摘要',prefs)}}<b>自动将摘要共享给：</b>{{radios('summary',['仅限我（会议主持人）','仅会议主持人、联席主持人和备选主持人','仅限我自己（会议主持人）和我们组织中的会议受邀者','所有会议受邀者（包括组织外的受邀者）'],prefs)}}
+{% elif row.id==10 %}{{checkbox('phone_notice','要求仅通过电话加入的用户按1同意使用AI',prefs)}}{{checkbox('phone_repeat','为电话用户提供多个通知',prefs)}}
+{% else %}<div class="calendar-providers">{{icon('meeting-provider',20)}}{{icon('teams-provider',20)}}</div>
+<div class="calendar-warning">{{icon('calendar-warning')}}<div><strong>你尚未连接到日历服务</strong><p>连接你的日历服务后，AI将能够找到包含视频会议链接的日历事件，以便它可以自动加入这些会议。</p></div><a class="primary" href="/profile#calendar-integration">连接</a></div>
+{% for option,explanation in [('自动加入用户日历上的会议','启用此设置后，你无需手动选择会议以及开启AI。'),('会议前电子邮件通知','在会议开始前10分钟，向会议的主持人和/或参会者发送电子邮件通知。')] %}<label class="calendar-dependent"><input type="checkbox" disabled><span>{{option}}<span>{{explanation}}</span></span></label>{% endfor %}
+{% endif %}</div>{% endif %}</article>{% endfor %}</div></section>
+{% else %}<h2>{{'未找到相关设置' if query else tab}}</h2><a href="/profile/setting">返回设置</a>{% endfor %}</div></div>{% endblock %}

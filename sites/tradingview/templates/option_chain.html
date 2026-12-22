@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Options Chain — TradingView{% endblock %}
+{% block content %}<section class="hub"><h1>Options</h1><nav><a class="chosen" href="/symbols/SPX/options/">Chain</a>{% for label in ['Strategy builder','Strategy finder','Volatility','Volume'] %}<button data-login>{{ label }}</button>{% endfor %}</nav><div class="hub-center"><a class="hub-btn" href="/symbols/SPX/options/">SPX · Contracts overview</a></div></section>{% endblock %}

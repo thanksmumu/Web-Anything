@@ -1,0 +1,18 @@
+{% extends 'work_shared.html' %}
+{% block panel %}
+<h1 class="wc-doc-title">{{ title }}</h1>
+<div class="wc-doc"><article><button class="wc-btn plain" data-markdown>{{ symbol('content_copy',18) }}Copy as Markdown</button>
+{% for block in blocks %}
+  {% if block.tag in ['h2','h3','h4','h5'] %}
+    <{{ block.tag }} id="section-{{ block.position }}">{{ block.body }}</{{ block.tag }}>
+    {% if loop.first %}<strong>Find challenges for every interest level</strong>{% endif %}
+  {% elif block.tag=='li' %}
+    {% set list_tag='ol' if 46 <= block.position <= 49 else 'ul' %}
+    {% if loop.first or loop.previtem.tag!='li' %}<{{ list_tag }}>{% endif %}
+    <li>{{ block.body }}</li>
+    {% if loop.last or loop.nextitem.tag!='li' %}</{{ list_tag }}>{% endif %}
+  {% else %}<p>{{ block.body }}</p>{% endif %}
+{% endfor %}</article>
+<aside><details open><summary>Competitions</summary>{% for block in blocks if block.tag=='h3' %}<a href="#section-{{ block.position }}">{{ block.body }}</a>{% endfor %}</details>
+{% for guide in guides if guide.slug!='competitions' %}<a href="/docs/{{ guide.slug }}">{{ symbol('chevron_right',16) }}{{ guide.title }}</a>{% endfor %}</aside></div>
+{% endblock %}

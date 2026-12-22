@@ -1,0 +1,10 @@
+{% extends 'work_shared.html' %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_b/reading.css">{% endblock %}
+{% block panel %}
+<header class="wc-progress"><h1>{{ title }}</h1><p>The Progression system on Kaggle offers ways to track your progress and stay motivated no matter what your goals are. You can also explore the progress of other Kagglers and find inspiration for your next steps.</p></header>
+<nav class="wc-tabs wide">{% for section,label in tabs.items() %}<a href="/progression/{{ section }}" class="{{ 'active' if label==tab }}">{{ label }}</a>{% endfor %}</nav>
+{% if tab in ['Your Dashboard','Badges'] %}<div class="wc-line"><h2 class="wc-major">{{ symbol('family_star') }} Badges</h2><a class="wc-btn plain" href="/progression/{{ 'badges' if tab!='Badges' else 'dashboard' }}">{{ symbol('arrow_forward',18) }}{{ 'Explore all Badges' if tab!='Badges' else 'Your Dashboard' }}</a></div><p>You've achieved these 1 Badges. Keep going!</p>
+<div class="wc-badges">{% for badge in badges %}<button class="{{ 'earned' if badge.title=='Kaggle Community Member Badge' }}" title="{{ badge.title }}" data-badge="{{ badge.title }}"><img src="{{ badge.icon }}" alt="{{ badge.title }}"></button>{% endfor %}</div>{% endif %}
+{% if tab=='About Progression' %}<h2 class="wc-major">About Progression</h2><p>Novice · Contributor · Expert · Master · Grandmaster</p>{% endif %}
+<div class="wc-milestones">{% for kind,count in [('Competitions',2),('Datasets',3),('Code',5)] if tab in ['Your Dashboard','About Progression',kind] %}<article><img src="{{ art.progression }}" alt=""><h3>{{ kind }}</h3>On path to Expert<h3>Medals to expert</h3>0 / {{ count }} bronze or above<p><a class="wc-link" href="/{{ kind|lower }}">Learn how to earn {{ kind }} medals →</a></p></article>{% endfor %}</div>
+{% endblock %}

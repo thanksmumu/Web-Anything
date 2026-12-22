@@ -1,0 +1,8 @@
+{% extends 'work_shared.html' %}
+{% block title %}Getting Started on Kaggle | Kaggle{% endblock %}
+{% block panel %}
+<h1 class="wc-doc-home">{{ title }}</h1>
+<section class="wc-guides">{% for guide in guides %}
+  <a href="/docs/{{ guide.slug }}"><h3>{{ guide.title }}</h3>{% if guide.description %}<p>{{ guide.description }}</p>{% endif %}</a>
+{% endfor %}</section>
+{% endblock %}

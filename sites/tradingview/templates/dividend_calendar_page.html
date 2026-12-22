@@ -1,0 +1,10 @@
+{% extends 'markets_base.html' %}
+{% block title %}Dividend Calendar — Ex-Date, Yield, and More — TradingView{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_c/products.css"><script defer src="/static/wave2_c/products.js"></script>{% endblock %}
+{% block footer %}{% endblock %}
+{% block surface %}
+<section class="wc-cal wc-dividends"><h1>Calendar</h1><nav class="wc-pills"><a class="wc-pill" href="/economic-calendar/">Economic</a><a class="wc-pill" href="/earnings-calendar/">Earnings</a><a class="wc-pill is-on" href="/dividend-calendar/">Dividends</a><a class="wc-pill" href="/ipo-calendar/">IPOs</a></nav>
+<div class="wc-row"><button class="wc-box" aria-label="Open today" data-today>Today</button><button class="wc-box" data-pick-date aria-label="Select week">{{ wc_icon('dividend_calendar7') }}</button><input type="date" hidden><button aria-label="Previous week" data-offset="-1">{{ wc_icon('dividend_calendar8') }}</button><button aria-label="Next week" data-offset="1">{{ wc_icon('dividend_calendar9') }}</button><strong data-week-label></strong><button class="wc-black wc-end" data-country><span>{{ 'US' if request.args.get('countries') == 'us' else 'Top 20 Economies' }}</span> {{ wc_icon('dividend_calendar10') }}</button><a class="wc-box" data-reset-country href="/dividend-calendar/" {% if not request.args.get('countries') %}hidden{% endif %}>Reset</a><button data-zone>{{ wc_icon('dividend_calendar11') }}<span>UTC+8</span>{{ wc_icon('dividend_calendar13') }}</button></div>
+<div class="wc-error">{{ wc_icon('dividend_calendar14') }}<strong>Oops, something went wrong</strong><span>Refresh the page or come back later to keep reading.</span><button type="button" class="wc-black" data-reload-calendar>Retry</button></div>
+<section class="wc-faq"><h2>How to use the Dividend Calendar?</h2><p>{{ guide }}</p></section></section>
+{% endblock %}

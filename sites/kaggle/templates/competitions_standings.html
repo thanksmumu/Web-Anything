@@ -1,0 +1,13 @@
+<section class="wb-content ca-standings">
+<div class="wb-heading"><h2>Leaderboard</h2><button data-rank-download>{{ sym('file_download',20) }} Raw Data</button><a href="{{ item.href }}/leaderboard">{{ sym('refresh',20) }} Refresh</a></div>
+<label class="ca-rank-search">{{ sym('search',20) }}<input type="search" aria-label="Search teams" placeholder="Search teams"></label>
+{% if not titanic %}<nav class="wb-tabs"><a href="?board=public" {% if request.args.board!='private' %}aria-current="page"{% endif %}>Public</a><a href="?board=private" {% if request.args.board=='private' %}aria-current="page"{% endif %}>Private</a></nav>{% endif %}
+<p>{{ 'This leaderboard is calculated with all of the test data.' if titanic else 'This leaderboard is calculated with approximately 50% of the test data. The final results will be based on the other 50%, so the final standings may be different.' }}</p>
+{% set rows=content|list %}
+{% if submissions %}{% set rows=rows+[dict(name='Jordan Chen',score=submissions[0].score,entries=submissions|length,last='now')] %}{% endif %}
+{% if not titanic and request.args.board=='private' %}{% set rows=[] %}{% endif %}
+<table><thead><tr><th>#</th><th>Team</th><th>Members</th><th>Score</th><th>Entries</th><th>Last</th><th>Join</th></tr></thead><tbody>
+{% for row in rows|sort(attribute='score',reverse=true) %}<tr><td>{{ loop.index }}</td><td>{{ row.name }}</td><td>{% if row.portrait %}<img src="{{ row.portrait }}" width="30" height="30" style="border-radius:50%" alt="{{ row.name }}">{% endif %}</td><td>{{ '%.5f'|format(row.score) }}</td><td>{{ row.entries }}</td><td>{{ row.last }}</td><td></td></tr>{% endfor %}
+</tbody></table><p class="ca-no-teams" {% if rows %}hidden{% endif %}>No results found</p>
+{% if not g.guest and submissions %}<section class="ca-my-submissions"><h3>Your Submissions</h3>{% for submission in submissions %}<p>{{ submission.filename }} · {{ submission.description }} · {{ '%.5f'|format(submission.score) }}</p>{% endfor %}</section>{% endif %}
+</section>

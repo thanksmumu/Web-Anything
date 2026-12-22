@@ -1,0 +1,14 @@
+{% from '_icons.html' import icon, symbols %}
+{% set modern = home and not promos %}
+{% set spanish = prefs.language=='Español' or request.path.startswith('/us-es/') %}
+<!doctype html><html lang="{{'es' if spanish else 'en'}}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Uber Eats | Food & Grocery Delivery | Order Groceries and Food Online{% endblock %}</title>
+<link rel="stylesheet" href="/static/style.css"><script defer src="/static/base.js"></script>{% block head %}{% endblock %}</head>
+<body class="{{'modern' if modern else 'classic'}} {{'landing' if home}} {{'about' if about}} {% block body_class %}{% endblock %}">
+{{symbols()}}<a class="skip" href="#main-content">Skip to content</a>
+{% block header %}{% include '_header.html' %}{% endblock %}
+{% block sidebar %}{% include '_sidebar.html' %}{% endblock %}
+<main id="main-content">{% block content %}{% endblock %}</main>
+{% block footer %}{% include '_footer.html' %}{% endblock %}
+{% block scripts %}{% endblock %}</body></html>

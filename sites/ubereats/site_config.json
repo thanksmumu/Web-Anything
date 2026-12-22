@@ -1,0 +1,9 @@
+{
+  "schema_version": 1, "site_id":"ubereats", "display_name":"Uber Eats",
+  "baseline_clock":"2026-12-17T03:36:00-08:00", "primary_table":"home_stores",
+  "default_auth":{"signed_in":false,"display_name":""},
+  "nav_items":[["Search","/search"],["Orders","/orders"],["Favorites","/favorites"],["Account","/account"],["Cart","/checkout"],["Promotions","/?mod=promos"],["Uber One","/uber-one"],["Restaurants near me","/near-me"],["Shop groceries","/near-me/grocery"],["Pickup near me","/pickup/near-me"],["About Uber Eats","/about"]],
+  "footer_left":[["Get Help","/help"],["Buy gift cards","/gift-cards"],["Add your restaurant","/merchants"],["Sign up to deliver","/deliver"],["Create a business account","/business"]],
+  "footer_right":[["Restaurants near me","/near-me"],["View all cities","/location"],["View all countries","/location?section=countries#all-countries"],["Pickup near me","/pickup/near-me"],["About Uber Eats","/about"],["Shop groceries","/shopping"]],
+  "legal":[["Privacy Policy","/privacy"],["Terms","/terms"],["Pricing","/pricing"],["Do not sell or share my personal information","/privacy/choices"]]
+}

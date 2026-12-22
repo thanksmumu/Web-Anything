@@ -1,0 +1,688 @@
+{
+  "filters": {
+    "/competitions/petfinder-ai-fur-good": {
+      "segment": 2,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Animals",
+        "Crowdfunding"
+      ],
+      "teams": 48
+    },
+    "/competitions/generalist-gaming-agent": {
+      "segment": 2,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Games",
+        "Agentic",
+        "Custom Metric"
+      ],
+      "teams": 2943
+    },
+    "/competitions/santa-2026": {
+      "segment": 1,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Optimization",
+        "Holidays and Cultural Events",
+        "Competition Metric",
+        "Custom Metric"
+      ],
+      "teams": 6363
+    },
+    "/competitions/titanic": {
+      "segment": 5,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Beginner",
+        "Tabular",
+        "Binary Classification",
+        "Categorization Accuracy"
+      ],
+      "teams": 10699
+    },
+    "/competitions/house-prices-advanced-regression-techniques": {
+      "segment": 5,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Tabular",
+        "Regression",
+        "Root Mean Squared Logarithmic Error"
+      ],
+      "teams": 4460
+    },
+    "/competitions/spaceship-titanic": {
+      "segment": 5,
+      "medals": false,
+      "simulation": false,
+      "cloneable": true,
+      "tags": [
+        "Beginner",
+        "Tabular",
+        "Binary Classification",
+        "Categorization Accuracy"
+      ],
+      "teams": 2382
+    },
+    "/competitions/llm-classification-finetuning": {
+      "segment": 5,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Languages",
+        "Text Conversation",
+        "Log Loss"
+      ],
+      "teams": 476
+    },
+    "/competitions/rogii-2-wellbore-curve-tracing": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Custom Metric"
+      ],
+      "teams": 600
+    },
+    "/competitions/ofc-2027-ml-challenge-fibre-optic-vehicle-detection": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Custom Metric"
+      ],
+      "teams": 107
+    },
+    "/competitions/territorial-convergence-ahead-of-impact": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Time Series Analysis",
+        "Natural Disasters",
+        "Weather and Climate",
+        "Public Health",
+        "Custom Metric"
+      ],
+      "teams": 48
+    },
+    "/competitions/gov-tech-match-ai-hackaton": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [],
+      "teams": 1
+    },
+    "/competitions/enveda-CASMI26-molecule-id-mass-spectra": {
+      "segment": 1,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Biology",
+        "Chemistry",
+        "Custom Metric"
+      ],
+      "teams": 7275
+    },
+    "/competitions/gemma-4-developer-agent": {
+      "segment": 1,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Artificial Intelligence",
+        "Coding",
+        "Custom Metric"
+      ],
+      "teams": 7142
+    },
+    "/competitions/playground-series-s6e11": {
+      "segment": 8,
+      "medals": false,
+      "simulation": false,
+      "cloneable": true,
+      "tags": [
+        "Beginner",
+        "Tabular",
+        "Roc Auc Score"
+      ],
+      "teams": 3768
+    },
+    "/competitions/gemma-4-developer-agent-paper": {
+      "segment": 1,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Artificial Intelligence",
+        "Coding"
+      ],
+      "teams": 1355
+    },
+    "/competitions/arc-prize-2026-paper-track": {
+      "segment": 1,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Artificial Intelligence",
+        "Reasoning"
+      ],
+      "teams": 674
+    },
+    "/competitions/arc-prize-2026-arc-agi-2": {
+      "segment": 1,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Artificial Intelligence",
+        "Custom Metric"
+      ],
+      "teams": 3543
+    },
+    "/competitions/arc-prize-2026-arc-agi-3": {
+      "segment": 1,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Artificial Intelligence",
+        "Reasoning",
+        "Custom Metric"
+      ],
+      "teams": 4923
+    },
+    "/competitions/playground-series-s6e10": {
+      "segment": 8,
+      "medals": false,
+      "simulation": false,
+      "cloneable": true,
+      "tags": [
+        "Beginner",
+        "Tabular",
+        "Roc Auc Score"
+      ],
+      "teams": 3734
+    },
+    "/competitions/rsna-knee-abnormality-detection": {
+      "segment": 2,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Medicine",
+        "Computer Vision",
+        "Image",
+        "Text",
+        "Image Classification",
+        "Roc Auc Score"
+      ],
+      "teams": 6299
+    },
+    "/competitions/contradictory-my-dear-watson": {
+      "segment": 5,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "NLP",
+        "Text",
+        "Multiclass Classification",
+        "Categorization Accuracy"
+      ],
+      "teams": 97
+    },
+    "/competitions/physical-engineerings-last-exam": {
+      "segment": 1,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Engineering",
+        "NLP",
+        "Model Comparison",
+        "Agentic"
+      ],
+      "teams": 305
+    },
+    "/competitions/google-verifiable-quantum-circuit-compilation": {
+      "segment": 1,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Physics",
+        "Computer Science",
+        "Custom Metric"
+      ],
+      "teams": 5064
+    },
+    "/competitions/nfl-big-data-bowl-2027": {
+      "segment": 1,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Football",
+        "Sports",
+        "Data Analytics"
+      ],
+      "teams": 1181
+    },
+    "/competitions/name-that-llm": {
+      "segment": 1,
+      "medals": true,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Classification",
+        "Balanced Accuracy Score"
+      ],
+      "teams": 10055
+    },
+    "/competitions/squares-in-squares": {
+      "segment": 8,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Optimization",
+        "Mathematics",
+        "Math",
+        "Custom Metric"
+      ],
+      "teams": 3253
+    },
+    "/competitions/playground-series-s6e12": {
+      "segment": 8,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Beginner",
+        "Tabular",
+        "Roc Auc Score"
+      ],
+      "teams": 2026
+    },
+    "/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground": {
+      "segment": 8,
+      "medals": false,
+      "simulation": true,
+      "cloneable": false,
+      "tags": [
+        "Games",
+        "Artificial Intelligence",
+        "Reinforcement Learning",
+        "Custom Metric"
+      ],
+      "teams": 1089
+    },
+    "/competitions/5-day-ai-evaluation-intensive-course-with-google": {
+      "segment": 1,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Learn",
+        "Evaluation"
+      ],
+      "teams": 0
+    },
+    "/competitions/neurips-2026-smart-buildings": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Mean Absolute Error"
+      ],
+      "teams": 1192
+    },
+    "/competitions/flag-os-open-computing-global-challenge-season-2": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [],
+      "teams": 11
+    },
+    "/competitions/siclink-mouse-visual-reconstruction-bci-challenge": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Custom Metric"
+      ],
+      "teams": 429
+    },
+    "/competitions/soccer-feature-design-hackathon": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [],
+      "teams": 140
+    },
+    "/competitions/baseball-feature-design-hackathon": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [],
+      "teams": 97
+    },
+    "/competitions/flag-os-open-computing-global-challenge-track-2": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [],
+      "teams": 6
+    },
+    "/competitions/flag-os-open-computing-global-challenge-track-1": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [],
+      "teams": 7
+    },
+    "/competitions/dal-tabular-turing": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Custom Metric"
+      ],
+      "teams": 96
+    },
+    "/competitions/fortify-dojo-army-strategy-challenge": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [],
+      "teams": 5
+    },
+    "/competitions/hack-ieee-ml-challenge": {
+      "segment": 10,
+      "medals": false,
+      "simulation": false,
+      "cloneable": false,
+      "tags": [
+        "Roc Auc Score"
+      ],
+      "teams": 0
+    }
+  },
+  "votes": {
+    "/competitions/santa-2026/discussion/769138": [
+      0,
+      0
+    ],
+    "/competitions/squares-in-squares/discussion/769131": [],
+    "/competitions/santa-2026/discussion/769101": [
+      0
+    ],
+    "/competitions/name-that-llm/discussion/768425": [
+      0,
+      0,
+      0
+    ],
+    "/competitions/rogii-2-wellbore-curve-tracing/discussion/768916": [
+      0
+    ],
+    "/competitions/petfinder-ai-fur-good/discussion/765979": [
+      1,
+      0,
+      1,
+      0,
+      1
+    ],
+    "/competitions/contradictory-my-dear-watson/discussion/769125": [],
+    "/competitions/playground-series-s6e12/discussion/769179": [],
+    "/competitions/google-verifiable-quantum-circuit-compilation/discussion/768065": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "/competitions/hack-ieee-ml-challenge/discussion/769145": [],
+    "/competitions/generalist-gaming-agent/discussion/769176": [],
+    "/competitions/vr-calibration-free-emg-challenge-pieeg/discussion/768733": [
+      0,
+      0
+    ],
+    "/competitions/petfinder-ai-fur-good/discussion/768559": [
+      0,
+      0
+    ]
+  },
+  "notebooks": {
+    "/code/alexisbcook/titanic-tutorial": 62495,
+    "/code/gusthema/titanic-competition-w-tensorflow-decision-forests": 9232,
+    "/code/ailsarona/titanic-survival-prediction-random-forest-baseli": 0,
+    "/code/bennylabs/titanic-helpers": 0,
+    "/code/zangar09417/titanic-women-child-groups-explained-small-gbm": 2,
+    "/code/zagdragchaa/titanic-simple-random-forest-baseline": 0,
+    "/code/rizz01107/titanic-grouped-cv-gradient-boosting-ensemble": 0,
+    "/code/killknight/getting-started-with-titanic-dataset": 1,
+    "/code/sch0118/titanic-families-live-or-die-together-0-766-0-801": 7,
+    "/code/rsoares10/titanic-exploratory-predictive-analysis": 5,
+    "/code/tatsutaka/2026-dataanalysis-titanic-chapter08": 12,
+    "/code/mathimithap/titanic-survival-prediction-using-decision-tree": 4,
+    "/code/hairulanggara/modul-7": 10,
+    "/code/robertmaciaszek/titanic": 2,
+    "/code/hairulanggara/modul-8": 8,
+    "/code/rizz01107/titanic-survival-prediction-with-random-forest": 1,
+    "/code/dhruvgupta1608/dl-experiment2": 2,
+    "/code/lucalullo/simple-morphtree": 5,
+    "/code/thomaserhel/getting-started-with-titanic": 5,
+    "/code/sitrakamatthew/titanic-on-le-finit-ensemble": 2,
+    "/code/mabelheidi/titanic-trabajo-final-mabel-iba-ez": 4,
+    "/code/lucalullo/simple-codadapt": 3
+  },
+  "competition_hosts": {
+    "Generalist-Gaming": {
+      "title": "GARC (Generalist Agent Research Collective)",
+      "logo": "/static/wave2_b/f8c052f267ddfda7f7f61c1c.png",
+      "tabs": [
+        "Overview",
+        "Competitions"
+      ],
+      "members": [],
+      "cards": [
+        {
+          "title": "Generalist Gaming Agent",
+          "href": "/competitions/generalist-gaming-agent",
+          "info": [
+            "Build an agent that can play unfamiliar games",
+            "GARC (Generalist Agent Research Collective)"
+          ],
+          "pics": [
+            "/static/wave2_b/2a0912b59277f75a4096854a.png"
+          ],
+          "footer": [
+            "$50,000",
+            "2 months to go"
+          ]
+        }
+      ]
+    },
+    "petfinder": {
+      "title": "PetFinder.my",
+      "logo": "/static/wave2_b/866afb477027b7b8cac4dd27.png",
+      "tabs": [
+        "Overview",
+        "Competitions"
+      ],
+      "members": [],
+      "cards": [
+        {
+          "title": "PetFinder.my - AI Fur Good",
+          "href": "/competitions/petfinder-ai-fur-good",
+          "info": [
+            "Use AI to help PetFinder.my, shelters, and rescuers fundraise online",
+            "PetFinder.my"
+          ],
+          "pics": [
+            "/static/shared/25383.png"
+          ],
+          "footer": [
+            "$50,000",
+            "2 months to go"
+          ]
+        }
+      ]
+    },
+    "openai": {
+      "title": "OpenAI",
+      "logo": "/static/wave2_c/438a5f0e4da5e6fe5b98042f.png",
+      "tabs": [
+        "Overview",
+        "Benchmarks"
+      ],
+      "members": [],
+      "cards": [
+        {
+          "title": "Game Arena",
+          "href": "/benchmarks/kaggle/game-arena/versions/1",
+          "info": [
+            "Measuring the frontier of model capabilities through dynamic game environments.",
+            "OpenAI"
+          ],
+          "pics": [],
+          "footer": [
+            "GPT-6.2 Astra",
+            "506"
+          ]
+        },
+        {
+          "title": "Go",
+          "href": "/benchmarks/kaggle/go/versions/1",
+          "info": [
+            "Place Stones. Claim Territory.",
+            "OpenAI"
+          ],
+          "pics": [],
+          "footer": [
+            "GPT-6.2 Astra",
+            "1730"
+          ]
+        },
+        {
+          "title": "Word Art",
+          "href": "/benchmarks/kaggle/word-art/versions/1",
+          "info": [
+            "Draw and Guess ASCII Art",
+            "OpenAI"
+          ],
+          "pics": [],
+          "footer": [
+            "GPT-6.3 Astra",
+            "2338"
+          ]
+        },
+        {
+          "title": "Reversi",
+          "href": "/benchmarks/kaggle/reversi/versions/1",
+          "info": [
+            "Flank a Line. Flip the Disks.",
+            "OpenAI"
+          ],
+          "pics": [],
+          "footer": [
+            "GPT-6.3 Astra",
+            "930"
+          ]
+        }
+      ]
+    },
+    "anthropic": {
+      "title": "Anthropic",
+      "logo": "/static/wave2_c/a3101f3047a119aa11825ad9.svg",
+      "tabs": [
+        "Overview",
+        "Benchmarks"
+      ],
+      "members": [],
+      "cards": [
+        {
+          "title": "Game Arena",
+          "href": "/benchmarks/kaggle/game-arena/versions/1",
+          "info": [
+            "Measuring the frontier of model capabilities through dynamic game environments.",
+            "Anthropic"
+          ],
+          "pics": [],
+          "footer": [
+            "Claude Fable 5.2",
+            "535"
+          ]
+        },
+        {
+          "title": "Go",
+          "href": "/benchmarks/kaggle/go/versions/1",
+          "info": [
+            "Place Stones. Claim Territory.",
+            "Anthropic"
+          ],
+          "pics": [],
+          "footer": [
+            "Claude Fable 5.2",
+            "1637"
+          ]
+        },
+        {
+          "title": "Word Art",
+          "href": "/benchmarks/kaggle/word-art/versions/1",
+          "info": [
+            "Draw and Guess ASCII Art",
+            "Anthropic"
+          ],
+          "pics": [],
+          "footer": [
+            "Claude Fable 5.2",
+            "2042"
+          ]
+        },
+        {
+          "title": "Reversi",
+          "href": "/benchmarks/kaggle/reversi/versions/1",
+          "info": [
+            "Flank a Line. Flip the Disks.",
+            "Anthropic"
+          ],
+          "pics": [],
+          "footer": [
+            "Claude Opus 5",
+            "865"
+          ]
+        }
+      ]
+    }
+  }
+}

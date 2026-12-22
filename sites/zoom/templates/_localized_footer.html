@@ -1,0 +1,21 @@
+{% set paths=['','/developers/blog','/en/customer/all','/en/team','/careers','/refer','/marketplace','/mypartnerportal/s/login','/investors','/service/Press','/en/zoom-esg','/en/media-kit','/learning/learn','/developers','','/download','/download#rooms','/download#controller','/download#browser','/download#outlook','/download#android','/en/virtual-backgrounds','','/service/电话支持','/contact-sales','/pricing','/service/申请演示','/events','/service/Zoom Experience Center','','/'+locale+'/test','/account','/hc/en-us','/learning/learn','/service/Zoom Community','','/en/contact','/en/accessibility','/developers/support','/legal'] %}
+<footer class="portal-footer">
+{% for first,last in [(0,14),(14,22),(22,29),(29,40)] %}
+<div><b>{{copy.footer[first]}}</b>
+{% for idx in range(first+1,last) if copy.footer[idx] %}
+{% if idx==35 %}{% if testing %}<button data-open="feedback" style="display:block;color:inherit;line-height:24px">{{copy.footer[idx]}}</button>{% endif %}
+{% else %}<a href="{{'/learning/learn?section=Zoom+Meetings' if idx==12 else paths[idx]}}">{{copy.footer[idx]}}</a>{% endif %}
+{% endfor %}</div>
+{% endfor %}
+<div><b>{{copy.prefs[0]}}</b><select aria-label="Language {{copy.language}}" id="portal-language">{% for code,translation in languages.items() %}<option value="{{code}}" {% if code==locale %}selected{% endif %}>{{translation.language}}</option>{% endfor %}</select>
+<b>{{copy.prefs[1]}}</b><select aria-label="{{copy.prefs[1]}}" data-pref="currency">{% for currency in [copy.currency,'EUR €','GBP £','JPY ¥'] %}<option {% if prefs.currency==currency %}selected{% endif %}>{{currency}}</option>{% endfor %}</select></div>
+<div class="social">{% for network in ['WordPress','LinkedIn','X','YouTube','Facebook','Instagram'] %}<a aria-label="{{network}}" href="/service/{{network}}" style="background-position-x:-{{loop.index0*45}}px"></a>{% endfor %}</div>
+<div class="legal">Copyright ©2026 Zoom Communications, Inc. <a href="/terms">Terms</a> | <a href="/privacy">Privacy</a> | <a href="/trust">Trust Center</a> | <button data-open="cookie-options">Cookie Preferences</button></div></footer>
+{% include '_consent.html' %}
+<script>
+document.getElementById('portal-language').onchange=async function(){
+ const language=this.selectedOptions[0].text;
+ const result=await fetch('/api/portal/preference',{method:'POST',body:new URLSearchParams({name:'language',value:language})});
+ if(result.ok)location.assign({% if testing %}'/'+this.value+'/test'{% else %}location.pathname+'?lang='+this.value{% endif %});
+};
+</script>

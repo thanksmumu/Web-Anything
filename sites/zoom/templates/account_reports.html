@@ -1,0 +1,12 @@
+{% extends 'user_shell.html' %}{% block content %}<link rel="stylesheet" href="/static/admin.css">
+{% if participants %}
+<nav class="report-tabs">{% for name in ['Wait for My Confirmation','Confirmed','Completed'] %}<a class="{{'active' if request.args.get('tab','1')==loop.index|string}}" href="?tab={{loop.index}}">{{name}}</a>{% endfor %}</nav>
+<button data-open="report-info" class="primary">＋ Report Participants</button>
+<dialog id="report-info"><h2>Report Participants</h2><p>To report a participant, select a previous meeting.</p><a href="/meeting?tab=previous">Previous Meetings</a><button class="primary" data-close>Close</button></dialog>
+<section class="report-empty"><img src="/static/client/empty.png" width="209" alt=""><p>No Data</p></section><button class="muted-button" aria-label="Previous page" disabled>‹</button>　<button class="muted-button" aria-label="Next page" disabled>›</button>
+{% else %}{% set activity=request.args.get('tab')=='activity' %}
+<nav class="report-tabs"><a class="{{'active' if not activity}}" href="?tab=usage">使用报告</a><a class="{{'active' if activity}}" href="?tab=activity">用户活动报告</a><a style="margin-left:auto;font-size:14px" href="/service/报告帮助">帮助文档</a></nav>
+{% if activity %}<a class="report-link" href="/account/report/reportedparticipants"><b>报告的参会者</b>查看你以前报告过的参会者。</a>
+{% else %}<h2>你目前使用的是基础版套餐（免费）</h2><a class="primary" style="background:#f96a19;padding:12px 50px" href="/billing">升级</a>{% endif %}
+<div class="report-info"><p>要查看以下报告和其他高级功能，请<a href="/billing">升级</a>到专业版套餐。</p><ul>
+{% for name,text in [('每天','显示一个月内每天的新用户数量、会议数量、参会者数量和会议时长（分钟）。'),('活跃主持人','查看特定时间范围内的会议、参会者和会议时长。'),('即将发生的事件','查看即将召开的会议和网络研讨会。'),('会议','查看会议的注册报告和问卷报告。'),('云录制','查看各主持人的云存储空间使用情况的详细信息。'),('远程支持','查看特定时间期限的会议中支持会话。')] %}<li><strong>{{name}}：</strong>{{text}}</li>{% endfor %}</ul></div>{% endif %}{% endblock %}

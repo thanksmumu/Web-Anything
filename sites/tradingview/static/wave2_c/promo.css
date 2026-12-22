@@ -1,0 +1,21 @@
+body:has(.wc-promo){background:#000;color:white}
+body:has(.wc-promo) .tv-bar{--blue:#58a6ff}
+.wc-promo{box-sizing:border-box;min-height:calc(100vh - 64px);padding:120px 40px 100px;text-align:center;background:#000;color:white;overflow:hidden}
+.wc-promo h1{font:600 clamp(44px,8.3333vw,150px)/1 EuclidCircularSemibold,sans-serif;letter-spacing:-.02em;margin:24px 0 0}
+.wc-promo h1 span{display:table;margin:0 auto -.16em;padding-bottom:.16em;background:linear-gradient(90deg,#2962ff 30%,#d500f9);background-clip:text;-webkit-text-fill-color:transparent}
+.wc-update,.wc-share{display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;font-weight:500}
+.wc-update{max-width:100%;border:1px solid #444;border-radius:8px;padding:8px;height:42px;font-size:16px;line-height:24px}
+.wc-update:hover{background:#202020}.wc-update b{background:white;color:#171717;font-size:11px;text-transform:uppercase;line-height:20px;letter-spacing:1px;border-radius:3px;padding:0 8px;white-space:nowrap}
+.wc-update span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc-update svg,.wc-updates a svg{width:14px;height:14px;flex:none}
+.wc-platform{position:relative;display:block;box-sizing:border-box;width:min(100%,calc(100vw - 116px));max-width:1800px;margin:76px auto 0;border-radius:20px;padding:8px;background:linear-gradient(145deg,#25252c,#101012);box-shadow:0 120px 220px 45px #25254880}
+.wc-platform img{display:block;width:100%;height:auto;border-radius:14px}
+.wc-wall h1{margin-top:0}.wc-share{height:80px;margin:40px auto 80px;padding:0 32px;font-size:20px;font-weight:600;color:#000;background:#f2f2f2;border-radius:60px}.wc-share:hover{background:#ddd}.wc-share svg{width:22px;height:22px}
+.wc-wall-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1720px;margin:auto;grid-auto-flow:dense}
+.wc-wall-gallery button{overflow:hidden;aspect-ratio:1;border-radius:24px}.wc-wall-gallery button:nth-child(9n+1){grid-column:span 2;grid-row:span 2}
+.wc-wall-gallery img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .2s}.wc-wall-gallery button:hover img{transform:scale(1.04)}
+.wc-promo dialog{box-sizing:border-box;color:white;background:#101010;border:1px solid #303030;border-radius:18px;text-align:left;padding:24px;max-width:94vw}
+.wc-promo dialog::backdrop{background:#0009}.wc-promo dialog form{display:flex;align-items:center;justify-content:space-between;gap:24px}.wc-promo dialog form button{display:grid;place-items:center;width:32px;height:32px;border-radius:8px}.wc-promo dialog form button:hover{background:#333}
+.wc-promo .wc-updates{width:min(720px,100vw);max-width:100vw;max-height:100vh;height:100vh;margin:0 0 0 auto;border-radius:0;background:black}.wc-updates h2{margin:48px 0 24px;font-size:32px}.wc-updates a{display:flex;align-items:center;gap:8px;color:#58a6ff}
+.wc-sharing [data-copy-hashtag]{border-radius:10px;background:#fff;color:#000;padding:10px 16px}.wc-sharing output{margin-left:16px}#wc-lightbox img{display:block;max-width:84vw;max-height:76vh;margin-top:14px}
+@media(max-width:1439px){.wc-promo{padding-inline:32px}.wc-platform{width:100%}}
+@media(max-width:760px){.wc-promo{padding:72px 20px}.wc-update{font-size:13px}.wc-share{height:56px;padding:0 18px;font-size:16px;margin:32px auto 48px}.wc-wall-gallery{grid-template-columns:repeat(2,1fr);gap:14px}.wc-platform{margin-top:48px;padding:4px;border-radius:12px}.wc-platform img{border-radius:8px}}

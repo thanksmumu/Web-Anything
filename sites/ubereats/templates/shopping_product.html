@@ -1,0 +1,25 @@
+{% extends 'near_me_layout.html' %}
+{% block title %}{{selected.name}} | Uber Eats{% endblock %}
+{% block content %}
+<div class="wc-product">
+  <nav class="wc-breadcrumb">{% for label,path in catalog.crumbs %}<a href="{{path}}">{{label}}</a>{{icon('chevron',14)}}{% endfor %}
+    <a href="{{parent}}">{{parent_name or 'Shopping'}}</a>{{icon('chevron',14)}}<span>{{selected.name}}</span></nav>
+  <div class="wc-product-body">
+    <section class="wc-pack"><img src="/static/wave2_c/{{images[0]}}" alt="{{selected.name}}">
+      {% if images|length>1 %}<div>{% for file in images %}<button aria-label="Image {{loop.index}}" aria-pressed="{{'true' if loop.first else 'false'}}"><img src="/static/wave2_c/{{file}}" alt=""></button>{% endfor %}</div>{% endif %}
+    </section>
+    <section><h1>{{selected.name}}</h1>
+      {% if details and details.price %}<strong>{{details.price}}</strong>{% endif %}
+      {% if details and details.unit %}<p>{{details.unit}}</p>{% endif %}
+      <button class="action dark" data-open="availability">{{prefs.address or 'Enter address for availability'}}</button>
+      <h2>Browse more categories</h2><nav class="wc-related">{% for label,url in catalog.children or catalog.related %}<a href="{{url}}">{{label}}</a>{% else %}<a href="{{parent}}">{{parent_name or 'Shopping'}}</a>{% endfor %}</nav>
+    </section>
+  </div>
+  {% if stores %}
+  <div class="wc-row"><h2>Stores near you</h2><a href="/feeds/FeaturedStoresSeeAllPlugin">See all</a><button class="round" aria-label="Previous" data-shift="-1">{{icon('prev',16)}}</button><button class="round" aria-label="Next" data-shift="1">{{icon('next',16)}}</button></div>
+  {% include '_store_logos.html' %}
+  {% endif %}
+  {% if products %}<div class="wc-row"><h2>Related Products</h2><button class="round" aria-label="Previous" data-shift="-1">{{icon('prev',16)}}</button><button class="round" aria-label="Next" data-shift="1">{{icon('next',16)}}</button></div>
+  <div class="wc-rail wc-related-items">{% for item in products %}<a href="{{item.path}}"><img src="/static/wave2_c/{{item.image}}" alt="">{{item.name}}</a>{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

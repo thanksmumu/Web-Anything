@@ -1,0 +1,27 @@
+@font-face{font-family:PortalHappy;src:url(portal/career-happy.woff2) format('woff2')}
+@font-face{font-family:PortalHappy;src:url(portal/career-happy-semibold.woff2) format('woff2');font-weight:600 800}
+body{font-family:PortalHappy,Helvetica,Arial,sans-serif}
+.portal-main{padding:0;min-width:0}
+.portal-layout{min-height:0}
+.portal-footer select{field-sizing:content;min-width:86px}
+.portal-header .utility{font-weight:500}
+.mast{font-weight:500}
+.mast .quick{flex-shrink:0}
+body:has(.test-meeting) .portal-footer{grid-template-columns:18.3% 19.5% 18.6% 18.7% auto;gap:0}
+.test-meeting h1{font-size:24px}
+.test-meeting p{line-height:24px;margin:14px 0 30px}
+.lost-portal{display:grid;grid-template-columns:60% 40%;align-items:center;max-width:1440px;min-height:626px;margin:auto;color:#333;font-size:20px;line-height:38px;font-weight:500}
+.lost-portal img{display:block;width:calc(100% - 22px);margin-left:30px;position:absolute;max-width:842px;top:10px;left:0}
+.lost-portal{position:relative;overflow:hidden}
+.lost-portal>div{grid-column:2;z-index:1}
+.lost-portal>div{padding:32px 22px 0 8px}
+.lost-portal h1{font-size:48px;line-height:60px;margin:0 0 17px;color:inherit}
+.lost-portal p{font-size:30px;line-height:42px;margin:0 0 47px}
+body:has(.lost-portal) .mast{padding:0 24px 0 44px}
+body:has(.lost-portal) .quick{gap:8px;color:#0b5cff}
+body:has(.lost-portal) .quick a{display:flex;align-items:center;justify-content:center;height:42px;padding:0 20px;border-radius:28px;border:1px solid #0b5cff}
+body:has(.lost-portal) .quick a:last-child{color:white;background:#0b5cff}
+@media(max-width:1439px){.lost-portal img{width:58.47%;top:50%;transform:translateY(-50%)}}
+@media(max-width:1350px){.mast,.mast .quick{gap:16px}.mast{font-size:14px}}
+@media(max-width:960px){.lost-portal img{position:static;transform:none;margin:0}}
+@media(max-width:960px){.lost-portal{display:flex;flex-direction:column;padding:34px 8%}.lost-portal img{width:80%}.lost-portal>div{padding:10px}.lost-portal p{font-size:24px;line-height:32px}.mast .quick{flex-shrink:1}.mast{font-size:13px}}

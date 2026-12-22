@@ -1,0 +1,38 @@
+{% extends 'u_layout.html' %}
+{% block extra_scripts %}{{ super() }}<script defer src="/static/wave2_c/brokers.js"></script>{% endblock %}
+{% block title %}Top Brokers — Verified Reviews by Actual Clients — TradingView{% endblock %}
+{% block surface %}
+<div class="ua-brokers">
+  <a class="ua-awards" href="/broker-awards/"><span>Time to crown this year's best brokers! Cast your vote in the Broker Awards 2026.</span><b>Vote now</b></a>
+  <section class="ua-hero"><h1>Made to trade</h1>
+    <div class="ua-digits" aria-label="459,323,425">{% for digit in '459,323,425' %}{% if digit==',' %}<i>,</i>{% else %}<b>{{ digit }}</b>{% endif %}{% endfor %}</div>
+    <div>Trades with real money</div>
+  </section>
+  <div class="ua-filterbar">
+    <div class="ua-sort"><button aria-expanded="false"><span>Best rated</span>{{ mark('down') }}</button>
+      <div hidden>{% for order in ['Best rated','Most reviews','Most users'] %}<button data-order="{{ order }}">{{ order }}</button>{% endfor %}</div>
+    </div><span></span>
+    {% for category in ['All brokers','Stocks','Crypto','Forex','Futures','ETFs','Options'] %}<button data-asset="{{ category }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ category }}</button>{% endfor %}
+  </div>
+  <section class="ua-list">
+    {% for broker in brokers %}
+    {% set detail = broker.href %}
+    <article class="ua-broker {{ 'featured' if loop.first }}" data-rank="{{ broker.id }}" data-reviews="{{ broker.reviews }}" data-accounts="{{ broker.accounts }}" data-assets="{{ broker.assets }}">
+      {% if loop.first %}<button class="ua-feature" data-info="Featured partner" data-text="{{ broker.name }} · {{ broker.promotion }}">Featured</button>{% endif %}
+      <div class="ua-offer">
+        <div class="ua-brand"><a href="{{ detail }}">{{ broker.name }}</a>
+          {% for badge in broker.badges.split('|') if badge %}<span class="{{ badge.split()[0] }}">{{ badge }}</span>{% endfor %}</div>
+        <div class="ua-assets">Tradable assets: {{ broker.assets }}</div>
+        <div class="ua-rating"><div><button data-info="Genuine rating by TradingView" data-text="{{ broker.rating }} · {{ broker.quality }} · {{ broker.reviews }} Reviews">{{ broker.rating }} · {{ broker.quality }} {{ mark('verified') }}</button>
+          <div>{% for num in range(1,6) %}{{ mark('star' if num<=broker.rating|float else 'half' if num-1<broker.rating|float else 'emptyStar') }}{% endfor %}</div></div>
+          <div>{{ mark('review') }} {{ broker.reviews }}<small>Reviews</small></div><div>{{ mark('accounts') }} {{ broker.accounts }}<small>Accounts</small></div>
+        </div>
+        {% if broker.promotion %}<div class="ua-promotion">{{ broker.promotion }}<small>Promotion</small></div>{% endif %}
+        <div class="ua-brokerlinks">{% if broker.account %}<a class="wb-account" href="{{ detail.rstrip('/') }}/open-account/">Open account {{ mark('external') }}</a>{% endif %}<a href="{{ detail }}">Learn more</a></div>
+      </div>
+      <img loading="lazy" src="{{ broker.image }}" alt="{{ broker.name }}">
+    </article>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

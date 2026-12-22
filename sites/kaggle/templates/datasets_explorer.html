@@ -1,0 +1,14 @@
+<section class="wc-filetree">
+  <h3>Data Explorer</h3>
+  <details open><summary>Version 1 (48.82 MB)</summary>
+    <details><summary>LICENSE</summary><p>{{ dataset.license }}</p></details>
+    <a href="#explorer">README.md</a>
+    {% for filename in ['atl_fusion_s1_s1set4_t4.json','atl_fusion_s1_t4.json','atl_ref16.npz','atl_ref16_14.npz','atl_ref16_14_t4.npz','atl_ref16_14g.npz','atl_ref16_t4.npz','atlas_member.py','atlas_member2.py'] %}<details><summary>{{ filename }}</summary><p>{{ filename.split('.')[-1]|upper }} · Version 1</p></details>{% endfor %}
+    <details><summary>Readers</summary><p>{{ dataset.readme[4][1].splitlines()[1].split('\t')[-1] }}</p></details>
+    <details><summary>Pipeline</summary>
+      {% for line in dataset.readme[4][1].splitlines()[2:] %}<p>{{ line.split('\t')[-1] }}</p>{% endfor %}
+    </details>
+  </details>
+  <h3>Metadata</h3><p>{{ dataset.meta }}</p>
+  <h3>Activity</h3><p>Updated {{ dataset.time }}</p><a href="/siddhantrajhans">{{ dataset.owner }}</a>
+</section>

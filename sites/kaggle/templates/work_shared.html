@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon,symbol %}
+{% block title %}{{ title }} | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css">{% if request.path.startswith('/rankings') %}<link rel="stylesheet" href="/static/wave2_b/notebook/reading.css">{% endif %}{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_c.js"></script>{% endblock %}
+{% block content %}<div class="wc" data-guest="{{ g.guest|int }}">{% block panel %}{% endblock %}
+<dialog id="wc-info"><button class="wc-x" data-close>{{ symbol('close') }}</button><h2></h2><div></div></dialog>
+</div>{% endblock %}
+{% macro search(label) %}<label class="wc-search">{{ icon('search-icon') }}<input type="search" placeholder="{{ label }}" aria-label="{{ label }}" data-search></label>{% endmacro %}
+{% macro empty(art,visible=false) %}<div class="wc-empty" {% if not visible %}hidden{% endif %}><img src="{{ art.work }}" alt=""><h3>No results found</h3><p>We couldn't find any relevant content on Kaggle.</p></div>{% endmacro %}
+{% macro dialog(id,title,action) %}<dialog id="{{ id }}"><button data-close class="wc-x" aria-label="Close">{{ symbol('close') }}</button><form method="post" action="{{ action }}"><h2>{{ title }}</h2>{{ caller() }}</form></dialog>{% endmacro %}
+{% macro vote(item,action='upvote') %}<button class="wc-vote" aria-label="Upvote" data-action="{{ action }}/{{ item.id }}" aria-pressed="{{ 'true' if item.voted or action=='reply' and item.votes else 'false' }}">{{ symbol('arrow_drop_up',20) }}<span>{{ item.votes }}</span></button>{% endmacro %}
+{% macro banner(title,image) %}<div class="wc-banner"><div><h1>{{ title }}</h1>{{ caller() }}</div><img src="{{ image }}" alt=""></div>{% endmacro %}

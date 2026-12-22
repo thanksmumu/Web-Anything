@@ -1,0 +1,2 @@
+.wc-screen:has(.ua-coin-views) #filters[data-initial="empty"]:not([data-edited]) .wc-filters [data-reset],
+.wc-screen:has(.ua-coin-views):has(#filters[data-initial="empty"]:not([data-edited])) .wc-empty [data-reset]{display:none}

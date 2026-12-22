@@ -1,0 +1,15 @@
+<link rel="stylesheet" href="/static/wave2_a/coins.css">
+<link rel="stylesheet" href="/static/wave2_c/coins-initial.css">
+<script defer src="/static/wave2_c/coins-initial.js"></script>
+{% include 'crypto_coins_screener_tools.html' %}
+<div class="ua-coin-views">
+<details class="ua-view-picker"><summary title="View type">Table</summary><nav><button type="button" data-layout="Table">Table</button><button type="button" data-layout="Chart">Chart</button></nav></details>
+<div class="wc-squares" role="tablist" aria-label="Column sets" style="overflow-x:auto;white-space:nowrap">
+  {% for label in ['Overview','Performance','Technicals','Valuation','Derivatives','Addresses','Transactions','Sentiment','More'] %}
+  <button type="button" role="tab" data-crypto-view="{{ label }}" aria-selected="{{ 'true' if loop.first else 'false' }}" class="{{ 'is-on' if loop.first }}">{{ label }}</button>
+  {% endfor %}
+</div>
+</div>
+<script src="/static/wave2_c/crypto-columns.js" defer></script>
+<input type="hidden" form="filters" name="category" id="ua-coin-category" value="{{ wa_coin_category }}">
+<script src="/static/wave2_a/preset.js" defer></script>

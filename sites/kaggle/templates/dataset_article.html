@@ -1,0 +1,25 @@
+{% macro article(blocks) %}
+{% for tag,body in blocks %}
+{% if tag=='table' %}<div class="wb-table"><table>{% for row in body.splitlines() %}<tr>{% for field in row.split('\t') %}<td>{{ field }}</td>{% endfor %}</tr>{% endfor %}</table></div>
+{% elif tag=='li' %}<li>{{ body }}</li>
+{% elif tag=='h1' %}<h2 class="article-title">{{ body }}</h2>
+{% elif tag=='h2' %}<h2>{{ body }}</h2>
+{% elif tag=='h3' %}<h4>{{ body }}</h4>
+{% else %}<p>{{ body }}</p>{% endif %}
+{% endfor %}
+{% endmacro %}
+<div class="wb-columns dataset-article"><div>
+{% if item.synthetic %}<p class="synthesis-note">{{ sym('info',22) }} This dataset was synthetically generated and may not reflect real-world data.</p>{% endif %}
+<h2>About Dataset</h2>
+<div class="wb-prose">{{ article(item.about) }}</div>
+{% if item.readme %}
+<section class="wb-explorer" id="explorer"><div class="wb-heading"><h2>README.md</h2>
+<a href="{{ item.href }}/download?format=file" download title="Download README.md">{{ sym('get_app',20) }}</a>
+<button data-open="readme-full" aria-label="Fullscreen">{{ sym('fullscreen',20) }}</button></div>
+<div class="wb-prose">{{ article(item.readme) }}</div></section>
+<dialog id="readme-full">{{ close() }}<h2>README.md</h2>{{ article(item.readme) }}</dialog>
+{% else %}{{ explorer() }}{% endif %}</div>
+<aside><h3>Usability {{ sym('info',14) }}</h3><p>{{ item.usability }}</p>
+<h3>License</h3><p>{% if item.license=='MIT' %}<button data-open="dataset-license"><u>MIT</u></button><dialog id="dataset-license">{{ close() }}<h2>MIT License</h2><p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files, to deal in the Software without restriction, subject to inclusion of the copyright and permission notices.</p></dialog>{% else %}{{ item.license }}{% endif %}</p><h3>Expected update frequency</h3><p>{{ item.frequency }}</p>
+<h3>Tags</h3><div class="wb-tags">{% for tag in item.tags %}<a class="wb-chip" href="/datasets?q={{ tag|urlencode }}">{{ tag }}</a>{% endfor %}</div>
+<h3>Data Explorer</h3><a href="#explorer">{{ item.filename }}</a><h3>Metadata</h3><p>{{ item.meta }}</p></aside></div>

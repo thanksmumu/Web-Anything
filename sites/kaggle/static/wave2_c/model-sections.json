@@ -1,0 +1,122 @@
+{
+  "/models/qwen-lm/qwen-3/Transformers/4b-base/1": {
+    "intro": [
+      "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+      "💜 Qwen Chat | 🤖 ModelScope | 📑 Blog ｜ 📖 Documentation | 💬 WeChat (微信) | 🫨 Discord",
+      "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features:",
+      "Uniquely support of seamless switching between thinking mode (for complex logical reasoning, math, and coding) and non-thinking mode (for efficient, general-purpose dialogue) within single model, ensuring optimal performance across various scenarios."
+    ],
+    "features": [
+      "Type: Causal Language Models",
+      "Training Stage: Pretraining",
+      "Number of Parameters: 4.0B",
+      "Number of Paramaters (Non-Embedding): 3.6B",
+      "Number of Layers: 36",
+      "Number of Attention Heads (GQA): 32 for Q and 8 for KV",
+      "Context Length: 32,768"
+    ],
+    "filename": "README.md (2.85 kB)",
+    "preview": "license: apache-2.0 library_name: transformers Qwen3-4B-Base Qwen3 Highlights Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Building upon extensive advancements in training data, model architecture, and optimization techniques, Qwen3 delivers the following key improvements over the previously released Qwen2.5: Expanded Higher-Quality Pre-training Corpus: Qwen3 is pre-trained on 36 trillion tokens across 119 languages — tripling the language coverage of Qwen2.5 — with a much richer mix of high-quality data, including coding, STEM, reasoning, book, multilingual, and synthetic data. Training Techniques and Model Architecture: Qwen3 incorporates a series of training techiques and architectural refinemen"
+  },
+  "/models/rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p6/1": {
+    "intro": [
+      "An int4 re-packaging of the official open weights zai-org/GLM-5.3 (revision ba32f8c19c87), made for layer-by-layer likelihood scoring on 2x T4 (Kaggle Name That LLM). Nothing is fine-tuned: the numbers are the official weights, only stored differently.",
+      "One file per decoder layer (layer_000 ... layer_077.safetensors), tensor names as in Hugging Face transformers.",
+      "Routed-expert weights: asymmetric round-to-nearest int4, group 64 along the input dimension (2 values per byte, fp16 scale, uint8 zero point; tensor keys end in ::q, ::scale, ::zp).",
+      "Router weights fp32; every other tensor fp16. top.safetensors = token embeddings, final norm, lm_head."
+    ],
+    "features": [],
+    "filename": "layer_065.safetensors (5.7 GB)",
+    "preview": "Unable to show preview Previews for binary data are not supported Files 74.11 GB insert_drive_file layer_065.safetensors insert_drive_file layer_066.safetensors insert_drive_file layer_067.safetensors insert_drive_file layer_068.safetensors insert_drive_file layer_069.safetensors insert_drive_file layer_070.safetensors insert_drive_file layer_071.safetensors insert_drive_file layer_072.safetensors insert_drive_file layer_073.safetensors insert_drive_file layer_074.safetensors insert_drive_file layer_075.safetensors insert_drive_file layer_076.safetensors insert_drive_file layer_077.safetensors ntl_store_part.json text_snippet Metadata unfold_more Expand All Collaborators keyboard_arrow_down Authors keyboard_arrow_down DOI Citation keyboard_arrow_down Provenance keyboard_arrow_down insights"
+  },
+  "/models/rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p5/1": {
+    "intro": [
+      "An int4 re-packaging of the official open weights zai-org/GLM-5.3 (revision ba32f8c19c87), made for layer-by-layer likelihood scoring on 2x T4 (Kaggle Name That LLM). Nothing is fine-tuned: the numbers are the official weights, only stored differently.",
+      "One file per decoder layer (layer_000 ... layer_077.safetensors), tensor names as in Hugging Face transformers.",
+      "Routed-expert weights: asymmetric round-to-nearest int4, group 64 along the input dimension (2 values per byte, fp16 scale, uint8 zero point; tensor keys end in ::q, ::scale, ::zp).",
+      "Router weights fp32; every other tensor fp16. top.safetensors = token embeddings, final norm, lm_head."
+    ],
+    "features": [],
+    "filename": "layer_052.safetensors (5.7 GB)",
+    "preview": "Unable to show preview Previews for binary data are not supported Files 74.11 GB insert_drive_file layer_052.safetensors insert_drive_file layer_053.safetensors insert_drive_file layer_054.safetensors insert_drive_file layer_055.safetensors insert_drive_file layer_056.safetensors insert_drive_file layer_057.safetensors insert_drive_file layer_058.safetensors insert_drive_file layer_059.safetensors insert_drive_file layer_060.safetensors insert_drive_file layer_061.safetensors insert_drive_file layer_062.safetensors insert_drive_file layer_063.safetensors insert_drive_file layer_064.safetensors ntl_store_part.json text_snippet Metadata unfold_more Expand All Collaborators keyboard_arrow_down Authors keyboard_arrow_down DOI Citation keyboard_arrow_down Provenance keyboard_arrow_down insights"
+  },
+  "/models/qwen-lm/qwen-3/Transformers/14b-base/1": {
+    "intro": [
+      "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+      "💜 Qwen Chat | 🤖 ModelScope | 📑 Blog ｜ 📖 Documentation | 💬 WeChat (微信) | 🫨 Discord",
+      "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features:",
+      "Uniquely support of seamless switching between thinking mode (for complex logical reasoning, math, and coding) and non-thinking mode (for efficient, general-purpose dialogue) within single model, ensuring optimal performance across various scenarios."
+    ],
+    "features": [
+      "Type: Causal Language Models",
+      "Training Stage: Pretraining",
+      "Number of Parameters: 14.8B",
+      "Number of Paramaters (Non-Embedding): 13.2B",
+      "Number of Layers: 40",
+      "Number of Attention Heads (GQA): 40 for Q and 8 for KV",
+      "Context Length: 32,768"
+    ],
+    "filename": "README.md (2.85 kB)",
+    "preview": "license: apache-2.0 library_name: transformers Qwen3-14B-Base Qwen3 Highlights Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Building upon extensive advancements in training data, model architecture, and optimization techniques, Qwen3 delivers the following key improvements over the previously released Qwen2.5: Expanded Higher-Quality Pre-training Corpus: Qwen3 is pre-trained on 36 trillion tokens across 119 languages — tripling the language coverage of Qwen2.5 — with a much richer mix of high-quality data, including coding, STEM, reasoning, book, multilingual, and synthetic data. Training Techniques and Model Architecture: Qwen3 incorporates a series of training techiques and architectural refineme"
+  },
+  "/models/qwen-lm/qwen-3/Transformers/8b-base/1": {
+    "intro": [
+      "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models.",
+      "💜 Qwen Chat | 🤖 ModelScope | 📑 Blog ｜ 📖 Documentation | 💬 WeChat (微信) | 🫨 Discord",
+      "Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Built upon extensive training, Qwen3 delivers groundbreaking advancements in reasoning, instruction-following, agent capabilities, and multilingual support, with the following key features:",
+      "Uniquely support of seamless switching between thinking mode (for complex logical reasoning, math, and coding) and non-thinking mode (for efficient, general-purpose dialogue) within single model, ensuring optimal performance across various scenarios."
+    ],
+    "features": [
+      "Type: Causal Language Models",
+      "Training Stage: Pretraining",
+      "Number of Parameters: 8.2B",
+      "Number of Paramaters (Non-Embedding): 6.95B",
+      "Number of Layers: 36",
+      "Number of Attention Heads (GQA): 32 for Q and 8 for KV",
+      "Context Length: 32,768"
+    ],
+    "filename": "README.md (2.85 kB)",
+    "preview": "license: apache-2.0 library_name: transformers Qwen3-8B-Base Qwen3 Highlights Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Building upon extensive advancements in training data, model architecture, and optimization techniques, Qwen3 delivers the following key improvements over the previously released Qwen2.5: Expanded Higher-Quality Pre-training Corpus: Qwen3 is pre-trained on 36 trillion tokens across 119 languages — tripling the language coverage of Qwen2.5 — with a much richer mix of high-quality data, including coding, STEM, reasoning, book, multilingual, and synthetic data. Training Techniques and Model Architecture: Qwen3 incorporates a series of training techiques and architectural refinemen"
+  },
+  "/models/qwen-lm/qwen2.5/Transformers/14b/1": {
+    "intro": [
+      "Qwen2.5 is the latest series of Qwen large language models. Qwen2.5 has a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters.",
+      "ModelScope | 📑 Paper (TBD) | 📑 Blog ｜ 📖 Documentation 🖥️ Demo | 💬 WeChat (微信) | 🫨 Discord",
+      "To learn more about Qwen2.5, feel free to read our documentation [EN|ZH]. Our documentation consists of the following sections:",
+      "In the past three months since Qwen2's release, numerous developers have built new models on the Qwen2 language models, providing us with valuable feedback. During this period, we have focused on creating smarter and more knowledgeable language models. Today, we are excited to introduce the latest addition to the Qwen family: Qwen2.5."
+    ],
+    "features": [],
+    "filename": "README.md (3.8 kB)",
+    "preview": "license: apache-2.0 license_link: https://huggingface.co/Qwen/Qwen2.5-14B/blob/main/LICENSE language: en pipeline_tag: text-generation Qwen2.5-14B Introduction Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2: Significantly more knowledge and has greatly improved capabilities in coding and mathematics , thanks to our specialized expert models in these domains. Significant improvements in instruction following , generating long texts (over 8K tokens), understanding structured data (e.g, tables), and generating structured outputs especially JSON. More resilient to the diversity of system prompts , enhanci"
+  },
+  "/models/rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p1/1": {
+    "intro": [
+      "An int4 re-packaging of the official open weights zai-org/GLM-5.3 (revision ba32f8c19c87), made for layer-by-layer likelihood scoring on 2x T4 (Kaggle Name That LLM). Nothing is fine-tuned: the numbers are the official weights, only stored differently.",
+      "One file per decoder layer (layer_000 ... layer_077.safetensors), tensor names as in Hugging Face transformers.",
+      "Routed-expert weights: asymmetric round-to-nearest int4, group 64 along the input dimension (2 values per byte, fp16 scale, uint8 zero point; tensor keys end in ::q, ::scale, ::zp).",
+      "Router weights fp32; every other tensor fp16. top.safetensors = token embeddings, final norm, lm_head."
+    ],
+    "features": [],
+    "filename": "README.md (14.21 kB)",
+    "preview": "language: en zh library_name: transformers license: other license_name: glm-5.3 pipeline_tag: text-generation GLM-5.3 GLM-5.3 uses the same base model as GLM-5.2 — every gain comes from post-training. Compared with GLM-5.2, it is much better at complex coding and long-horizon tasks: Stronger Coding: GLM-5.3 is the most capable open-weights model for coding, with a 50% improvement over GLM-5.2 on our in-house Z.ai Code Bench. It also achieve open-source SOTA on public benchmarks including Terminal Bench 3.0 and Agents' Last Exam. Emergent Cyber Capability: As we scaled post-training, cyber capability developed faster than we expected. GLM-5.3 is state of the art on CyberGym for vulnerability discovery, and its gains are largest further up the exploitation chain, where it more than doubles GLM-5.2 on"
+  },
+  "/models/alexchilton/llama-3-1-8b-base/Transformers/default/1": {
+    "intro": [
+      "Public copy of the Hugging Face repo meta-llama/Llama-3.1-8B, the base model (four safetensors shards, config, tokenizer, LICENSE and USE_POLICY included, files unchanged; no fine-tuning, no adapters). Llama 3.1 Community License (LICENSE in this instance). Uploaded so public Kaggle notebooks can read Llama-3.1-8B from the Models mount after avazaku's hash-checked cache kernel became unreadable (2026-10-29); used by 'Name That LLM 0.662: All Public + What Failed'."
+    ],
+    "features": [],
+    "filename": "README.md (40.88 kB)",
+    "preview": "language: en de fr it pt hi es th pipeline_tag: text-generation tags: facebook meta pytorch llama llama-3 license: llama3.1 extra_gated_prompt: >- LLAMA 3.1 COMMUNITY LICENSE AGREEMENT Llama 3.1 Version Release Date: July 23, 2024 \"Agreement\" means the terms and conditions for use, reproduction, distribution and modification of the Llama Materials set forth herein. \"Documentation\" means the specifications, manuals and documentation accompanying Llama 3.1 distributed by Meta at https://llama.meta.com/doc/overview . \"Licensee\" or \"you\" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your empl"
+  },
+  "/models/qwen-lm/qwen-3-embedding/Transformers/8b/1": {
+    "intro": [
+      "Qwen3 Embedding model is a proprietary model built for text embedding and ranking. It significantly improves performance across various tasks like text retrieval, code retrieval, text classification, text clustering, and bitext mining.",
+      "The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. Building upon the dense foundational models of the Qwen3 series, it provides a comprehensive range of text embeddings and reranking models in various sizes (0.6B, 4B, and 8B). This series inherits the exceptional multilingual capabilities, long-text understanding, and reasoning skills of its foundational model. The Qwen3 Embedding series represents significant advancements in multiple text embedding and ranking tasks, including text retrieval, code retrieval, text classification, text clustering, and bitext mining.",
+      "Exceptional Versatility: The embedding model has achieved state-of-the-art performance across a wide range of downstream application evaluations. The 8B size embedding model ranks No.1 in the MTEB multilingual leaderboard (as of June 5, 2025, score 70.58), while the reranking model excels in various text retrieval scenarios.",
+      "Comprehensive Flexibility: The Qwen3 Embedding series offers a full spectrum of sizes (from 0.6B to 8B) for both embedding and reranking models, catering to diverse use cases that prioritize efficiency and effectiveness. Developers can seamlessly combine these two modules. Additionally, the embedding model allows for flexible vector definitions across all dimensions, and both embedding and reranking models support user-defined instructions to enhance performance for specific tasks, languages, or scenarios."
+    ],
+    "features": [],
+    "filename": "README.md (13.71 kB)",
+    "preview": "license: apache-2.0 base_model: Qwen/Qwen3-8B-Base library_name: transformers Qwen3-Embedding-8B Highlights The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. Building upon the dense foundational models of the Qwen3 series, it provides a comprehensive range of text embeddings and reranking models in various sizes (0.6B, 4B, and 8B). This series inherits the exceptional multilingual capabilities, long-text understanding, and reasoning skills of its foundational model. The Qwen3 Embedding series represents significant advancements in multiple text embedding and ranking tasks, including text retrieval, code retrieval, text classification, text clustering, and bitext mining. Exceptional Versatility : The embedd"
+  }
+}

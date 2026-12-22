@@ -1,0 +1,24 @@
+.b-schedule{max-width:980px;padding-bottom:0}
+.b-schedule>div{margin-bottom:24px}
+.b-schedule>div:has(#guests){margin-bottom:8px}
+.b-schedule aside:before{content:none}
+.b-schedule aside .z-icon{position:absolute;left:15px;top:15px;color:#b96413}
+.b-schedule .b-hint{padding:8px 12px 8px 16px;height:40px}
+.b-schedule .b-hint .z-icon{color:var(--blue);margin-right:8px}
+.b-schedule .b-hint a{display:flex;align-items:center;font-size:12px;background:#e9edf2;padding:3px 10px;border-radius:14px;gap:4px}
+.b-schedule .b-hint a .z-icon{margin:0}
+.b-schedule input[type=radio]{appearance:none;border:1px solid #929baa;border-radius:50%;background:white}
+.b-schedule input[type=radio]:checked{border:4px solid var(--blue)}
+.b-schedule input[type=checkbox]:not(:checked){appearance:none;border:1px solid #929baa;border-radius:4px;background:white}
+.b-schedule .security{margin-top:25px}
+.security>div{border-bottom:1px solid var(--line);padding-bottom:26px}
+.security p{margin:5px 0 15px 24px;color:var(--gray)}
+.b-schedule .security~div{margin:32px 0}
+.meeting-choices label{display:block;margin:12px 0}
+.meeting-choices>div{padding-left:22px}
+.video-choice{display:grid;grid-template-columns:136px 70px 70px;line-height:32px}
+.b-schedule summary{color:var(--blue);list-style:none}
+.b-schedule footer{padding:8px 0 24px;z-index:2}
+.b-schedule dialog label{display:block;margin:16px 0}
+.b-schedule #passcode{width:200px}
+.b-schedule .security~div .z-icon{color:#008e39}

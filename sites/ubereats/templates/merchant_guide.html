@@ -1,0 +1,57 @@
+{% extends 'merchants_base.html' %}
+{% block title %}{{guide.title if guide else link.title if link else 'Change of ownership'}} | Uber Eats{% endblock %}
+{% block body_class %}wb-merchant{% endblock %}
+{% block merchant_header %}{% if page=='ownership' %}<header class="wb-admin"><a href="{{manager_path}}">{{graphic('manager',28,215)}}</a></header>{% else %}{% include '_merchant_header.html' %}{% endif %}{% endblock %}
+{% block footer %}{% if page!='ownership' %}{{super()}}{% endif %}{% endblock %}
+{% macro body(block) %}
+{% for tag,value in block.body %}{% if tag=='li' %}<li>{{value}}</li>{% else %}<p>{{value}}</p>{% endif %}{% endfor %}
+{% for caption,url in block.links|reverse|unique(attribute=1) %}{% if url!=guide_path and caption!=block.title and url|partner_link!=signup_path %}<a class="wb-read" href="{{url|partner_link}}">{{'Uber Eats Marketplace' if url=='/merchants/us/en/services/delivery-pickup' and caption in ['Uber Eats','Uber Eats marketplace'] else caption}}</a>{% elif caption=='Get details' %}<a class="pill dark" href="#plans">Get details</a>{% elif url==signup_path %}<a class="wb-read" href="{{signup_path}}#wb-search">Get started</a>{% endif %}{% endfor %}
+{% endmacro %}
+{% block content %}
+{% if page=='ownership' %}
+<section class="wb-transfer"><h1>Start the change of ownership process</h1>
+<label>Search for the store<span class="wb-store-search"><input id="wb-address" list="wb-locations" placeholder="Enter store address" autocomplete="off">{{icon('down',16)}}</span></label>
+<datalist id="wb-locations">{% for store in addresses %}<option value="{{store.address}}">{% endfor %}</datalist>
+<button class="wb-contact" data-open="wb-help">{{graphic('contact',24)}}<span>Need help?<small>Reach out to our support team for assistance at merchants@uber.com</small></span></button>
+<a class="pill" href="{{manager_path}}">{{icon('prev',16)}} Back</a><button class="pill dark" id="wb-next" disabled data-open="wb-transfer">Next {{graphic('arrow',16)}}</button></section>
+{% elif guide and page.startswith('resources/success-stories/') %}
+<article class="wb-case">
+  <header><div class="wb-wide">
+    <div><h1>{{guide.title}}</h1><p>{{guide.intro}}</p></div>
+    <img src="/static/wave2_b/{{guide.hero}}" alt="{{link.description if link else guide.title}}">
+  </div></header>
+  <div class="wb-case-body">
+    {% for block in sections %}
+      {% if block.tag=='stats' %}<dl>{% for stat in block.entries %}<div><dt>{{stat.value}}</dt><dd>{{stat.caption}}</dd></div>{% endfor %}</dl>
+      {% elif block.tag=='h2' %}<h2>{{block.text}}</h2>
+      {% elif block.tag=='h3' %}<h3>{{block.text}}</h3>
+      {% else %}<p>{{block.text}}</p>{% endif %}
+    {% endfor %}
+    <a class="wb-read" href="/merchants/partner/us/en/resources/success-stories">See more stories</a>
+    <a class="pill dark" href="{{signup_path}}">Sign up today</a>
+  </div>
+</article>
+{% elif guide %}
+{% set story=page=='resources/success-stories' %}{% set split=page.startswith('academy/') %}
+{% if page=='services/uber-direct' %}<aside class="wb-direct">Sign up today and get your first 5 deliveries free! <a href="{{signup_path}}"><u>Get started</u></a><button id="wb-dismiss" aria-label="Close">{{icon('cross',16)}}</button></aside>{% endif %}
+<section class="wb-lead {{page.split('/')[-1]}}" {% if guide.hero %}style="background-image:linear-gradient(90deg,#0006,#0001),url('/static/wave2_b/{{guide.hero}}')"{% endif %}>
+<div class="wb-wide"><div><h1>{{guide.title}}</h1><p>{{guide.intro}}</p>
+{% if guide.hero and page!='why-uber' %}<a class="pill" href="{{signup_path}}">{{'Get started today' if page.startswith('services/') else 'Partner with Uber'}}</a>{% endif %}</div>
+{% if split %}<img src="/static/wave2_b/{{images[0]}}" alt="">{% endif %}
+{% if story %}{% for block in sections[:3] %}<article class="wb-feature" {% if not loop.first %}hidden{% endif %}><img src="/static/wave2_b/{{images[loop.index0]}}" alt=""><div><h3>{{block.title}}</h3>{{body(block)}}</div></article>{% endfor %}
+<nav><span id="wb-current">1/3</span><button class="round" disabled data-story="-1" aria-label="Previous">{{icon('prev')}}</button><button class="round" data-story="1" aria-label="Next">{{icon('next')}}</button></nav>{% endif %}
+</div></section>
+{% if page=='academy/storefront' %}<section class="wb-lesson"><div class="wb-wide"><img src="/static/wave2_b/{{images[1]}}" alt=""><div><h2>{{sections[0].title}}</h2>{{body(sections[0])}}</div></div></section>{% endif %}
+<section class="wb-wide wb-lessons {{page.split('/')[-1]}}" {% if page.startswith('services/') %}id="service-overview"{% endif %}>
+{% set cursor=namespace(image=3 if story else 1 if split else 0) %}
+{% for block in sections[3 if story else 1 if page=='academy/storefront' else 0:] %}
+{% if loop.first and page in ['services/delivery-pickup','services/uber-direct'] and images and images[0] %}
+<header class="wb-service-intro"><img src="/static/wave2_b/{{images[0]}}" alt=""><div><h2>{{block.title}}</h2>{{body(block)}}</div></header>
+{% set cursor.image=1 %}
+{% elif block.tag=='h2' %}<header><h2>{{block.title}}</h2>{{body(block)}}</header>
+{% else %}<article {% if page=='pricing' and loop.index==2 %}id="plans"{% endif %}>
+{% if page not in ['pricing','academy/storefront'] and cursor.image<images|length and images[cursor.image] %}<img loading="lazy" src="/static/wave2_b/{{images[cursor.image]}}" alt="">{% endif %}
+{% set cursor.image=cursor.image+1 %}<h3>{{block.title}}</h3>{{body(block)}}</article>{% endif %}{% endfor %}
+</section>
+{% else %}<article class="wb-wide wb-guide" id="service-overview"><h1>{{link.title}}</h1><p>{{link.description}}</p><a href="{{signup_path}}" class="pill dark">Get started</a><a href="/merchants">Uber Eats for Merchants</a></article>{% endif %}
+{% endblock %}

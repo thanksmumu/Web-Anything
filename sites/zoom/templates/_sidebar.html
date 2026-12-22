@@ -1,0 +1,9 @@
+{% macro link(label,path) %}<a class="side-item{% if request.path==path.split('?')[0] %} selected{% endif %}" href="{{path}}">{{label}}</a>{% endmacro %}
+{% macro folder(name) %}<summary class="side-item">{{icon('arrow',10)}}{{name}}</summary>{% endmacro %}
+<aside class="portal-side"><nav>{{link('主页','/myhome')}}<div class="product-heading">My Products</div>
+{% for item in nav_items %}<a class="side-item{% if request.path==item.href.split('?')[0] or (item.href=='/meeting' and (request.path.startswith('/meeting/') or request.path=='/wc/meetings')) %} selected{% endif %}" href="{{item.href}}" {% if item.external %}target="_blank" rel="noopener"{% endif %}>{{item.label}}<span class="spacer"></span>{% if item.new %}<small>New</small>{% endif %}{% if item.external %}{{icon('external')}}{% endif %}</a>{% endfor %}
+<details class="account-folder" {% if request.path in ('/','/myhome') or request.path.startswith(('/profile','/personal-devices','/user/personalContact')) %}open{% endif %}>{{folder('我的账户')}}{% for label,path in site_config.account_nav %}{{link(label,path)}}{% endfor %}</details>
+<details {% if request.path.startswith(('/account','/billing')) and 'discover' not in request.path %}open{% endif %}>{{folder('管理员')}}
+{% for name,items in site_config.admin_nav.items() %}<details {% if request.path in items|map('last')|list %}open{% endif %}>{{folder(name)}}{% for label,path in items %}{{link(label,path)}}{% endfor %}</details>{% endfor %}</details>
+<details>{{folder('支持')}}{{link('Zoom学习中心','/learning/learn')}}{{link('视频教程','/service/视频教程')}}{{link('知识库','/service/知识库')}}</details>
+<a class="upgrade" href="/pricing">{{icon('star')}} 升级到专业版</a></nav></aside>

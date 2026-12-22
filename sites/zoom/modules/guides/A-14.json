@@ -1,0 +1,674 @@
+[
+ [
+  "h1",
+  "Meetings Webhooks"
+ ],
+ [
+  "li",
+  "OpenAPI Version: 3.1.1"
+ ],
+ [
+  "li",
+  "API Version: 1.0.0"
+ ],
+ [
+  "p",
+  "The Zoom Meeting webhooks allow developers to receive events for Zoom Meetings and Webinars."
+ ],
+ [
+  "h2",
+  "Servers"
+ ],
+ [
+  "li",
+  "URL: https://{your-endpoint-url}"
+ ],
+ [
+  "h2",
+  "Operations"
+ ],
+ [
+  "h3",
+  "meeting.participant_jbh_waiting"
+ ],
+ [
+  "li",
+  "Method: POST"
+ ],
+ [
+  "li",
+  "Path: meeting.participant_jbh_waiting"
+ ],
+ [
+  "li",
+  "Tags: Meetings"
+ ],
+ [
+  "p",
+  "The Participant waiting for host to join event is triggered every time an attendee has been waiting for the host to join the meeting for at least 30 seconds."
+ ],
+ [
+  "p",
+  "NOTE For native clients and SDKs, the Participant waiting for host to join event is triggered every time an attendee using the native client has been waiting for the host to join the meeting for at least 30 seconds. For web clients and SDKs, this webhook fires immediately."
+ ],
+ [
+  "p",
+  "When scheduling a meeting, the organizer or host of the meeting can enable the Enable join before host option. This allows attendees to join the meeting before the host of the meeting arrives. This meeting also starts as soon as the first meeting participant joins."
+ ],
+ [
+  "p",
+  "If this option is disabled, participants are prompted to wait for the host to arrive before joining the meeting."
+ ],
+ [
+  "h2",
+  "Prerequisites"
+ ],
+ [
+  "li",
+  "A Pro or a higher plan."
+ ],
+ [
+  "li",
+  "Disable the Enable join before host option for the scheduled meeting."
+ ],
+ [
+  "li",
+  "The attendee has been waiting for at least 30 seconds before the event is triggered."
+ ],
+ [
+  "li",
+  "Enable Event Subscriptions for your Marketplace app with:\nA valid Event Notification Endpoint URL.\nThe Participant waiting for host to join subscription enabled under the Meeting event."
+ ],
+ [
+  "li",
+  "A valid Event Notification Endpoint URL."
+ ],
+ [
+  "li",
+  "The Participant waiting for host to join subscription enabled under the Meeting event."
+ ],
+ [
+  "p",
+  "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+ ],
+ [
+  "p",
+  "Granular Scopes: meeting:read:participant:master,meeting:read:participant,meeting:read:participant:admin"
+ ],
+ [
+  "li",
+  "event (required)\n\nstring — The name of the event."
+ ],
+ [
+  "p",
+  "string — The name of the event."
+ ],
+ [
+  "li",
+  "event_ts (required)\n\ninteger, format: int64 — A timestamp when the event occurred."
+ ],
+ [
+  "p",
+  "integer, format: int64 — A timestamp when the event occurred."
+ ],
+ [
+  "li",
+  "payload (required)\n\nobject\n\naccount_id (required)\n\nstring — The account ID of the user who created the meeting.\n\nobject (required)\n\nobject — Information about the meeting.\n\nduration (required)\n\ninteger — The scheduled meeting duration.\n\nhost_id (required)\n\nstring — The meeting host's user ID.\n\nid (required)\n\nstring — The meeting ID.\n\nparticipant (required)\n\nobject — Information about the meeting participant.\n\nuser_name (required)\n\nstring — The participant's display name.\n\ncustomer_key\n\nstring — The participant's SDK identifier. This value can be alphanumeric.\n\nid\n\nstring — The participant's universally unique ID (UUID). * If the participant joins the meeting by logging into Zoom, this value is the `id` value in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API response. * If the participant joins the meeting **without** logging into Zoom, this returns an empty string value.\n\nregistrant_id\n\nstring — The participant's registrant ID. A host or a user with administrative permissions can require [registration for Zoom meetings](https://support.zoom.com/hc/en/article"
+ ],
+ [
+  "p",
+  "object"
+ ],
+ [
+  "li",
+  "account_id (required)\n\nstring — The account ID of the user who created the meeting."
+ ],
+ [
+  "p",
+  "string — The account ID of the user who created the meeting."
+ ],
+ [
+  "p",
+  "object — Information about the meeting."
+ ],
+ [
+  "li",
+  "duration (required)\n\ninteger — The scheduled meeting duration."
+ ],
+ [
+  "p",
+  "integer — The scheduled meeting duration."
+ ],
+ [
+  "li",
+  "host_id (required)\n\nstring — The meeting host's user ID."
+ ],
+ [
+  "p",
+  "string — The meeting host's user ID."
+ ],
+ [
+  "li",
+  "id (required)\n\nstring — The meeting ID."
+ ],
+ [
+  "p",
+  "string — The meeting ID."
+ ],
+ [
+  "p",
+  "object — Information about the meeting participant."
+ ],
+ [
+  "li",
+  "user_name (required)\n\nstring — The participant's display name."
+ ],
+ [
+  "p",
+  "string — The participant's display name."
+ ],
+ [
+  "li",
+  "customer_key\n\nstring — The participant's SDK identifier. This value can be alphanumeric."
+ ],
+ [
+  "p",
+  "string — The participant's SDK identifier. This value can be alphanumeric."
+ ],
+ [
+  "li",
+  "id\n\nstring — The participant's universally unique ID (UUID). * If the participant joins the meeting by logging into Zoom, this value is the `id` value in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API response. * If the participant joins the meeting **without** logging into Zoom, this returns an empty string value."
+ ],
+ [
+  "p",
+  "string — The participant's universally unique ID (UUID). * If the participant joins the meeting by logging into Zoom, this value is the `id` value in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API response. * If the participant joins the meeting **without** logging into Zoom, this returns an empty string value."
+ ],
+ [
+  "li",
+  "topic (required)\n\nstring — The meeting's topic."
+ ],
+ [
+  "p",
+  "string — The meeting's topic."
+ ],
+ [
+  "li",
+  "uuid (required)\n\nstring — The meeting's universally unique identifier (UUID). Each meeting instance generates a meeting UUID."
+ ],
+ [
+  "p",
+  "string — The meeting's universally unique identifier (UUID). Each meeting instance generates a meeting UUID."
+ ],
+ [
+  "li",
+  "custom_keys\n\narray — Custom key-value pairs associated with the meeting.\n\nItems:\nkey\n\nstring — The custom field's name.\n\nvalue\n\nstring — The custom field's value."
+ ],
+ [
+  "p",
+  "array — Custom key-value pairs associated with the meeting."
+ ],
+ [
+  "li",
+  "key\n\nstring — The custom field's name."
+ ],
+ [
+  "p",
+  "string — The custom field's name."
+ ],
+ [
+  "li",
+  "value\n\nstring — The custom field's value."
+ ],
+ [
+  "p",
+  "string — The custom field's value."
+ ],
+ [
+  "li",
+  "start_time\n\nstring, format: date-time — The meeting's start time."
+ ],
+ [
+  "p",
+  "string, format: date-time — The meeting's start time."
+ ],
+ [
+  "li",
+  "timezone\n\nstring — The meeting's [timezone](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#timezones)."
+ ],
+ [
+  "p",
+  "string — The meeting's [timezone](https://developers.zoom.us/docs/api/rest/other-references/abbreviation-lists/#timezones)."
+ ],
+ [
+  "p",
+  "Example:"
+ ],
+ [
+  "h3",
+  "meeting.summary_recovered"
+ ],
+ [
+  "li",
+  "Method: POST"
+ ],
+ [
+  "li",
+  "Path: meeting.summary_recovered"
+ ],
+ [
+  "li",
+  "Tags: Meetings"
+ ],
+ [
+  "p",
+  "The Meeting summary has been recovered from trash event is triggered every time one of your app users or account users recovers a summary from the trash."
+ ],
+ [
+  "h2",
+  "Prerequisites"
+ ],
+ [
+  "li",
+  "Host user must be Pro or higher plan."
+ ],
+ [
+  "li",
+  "Enable the Meeting Summary with AI Companion feature in the host's account."
+ ],
+ [
+  "li",
+  "E2ee meetings do not have summary feature enabled."
+ ],
+ [
+  "li",
+  "Enable Event Subscriptions for your Marketplace app with:\nA valid Event Notification Endpoint URL.\nThe Meeting summary has been recovered from trash subscription enabled under the Meeting event."
+ ],
+ [
+  "li",
+  "A valid Event Notification Endpoint URL."
+ ],
+ [
+  "li",
+  "The Meeting summary has been recovered from trash subscription enabled under the Meeting event."
+ ],
+ [
+  "p",
+  "Scopes: meeting_summary:read:admin,meeting_summary:read,meeting_summary:master"
+ ],
+ [
+  "p",
+  "Granular Scopes: meeting:read:summary:master,meeting:read:summary,meeting:read:summary:admin"
+ ],
+ [
+  "li",
+  "event (required)\n\nstring — The event's name."
+ ],
+ [
+  "p",
+  "string — The event's name."
+ ],
+ [
+  "li",
+  "event_ts (required)\n\ninteger, format: int64 — A timestamp when the event occurred."
+ ],
+ [
+  "p",
+  "integer, format: int64 — A timestamp when the event occurred."
+ ],
+ [
+  "p",
+  "object"
+ ],
+ [
+  "li",
+  "account_id (required)\n\nstring — The account ID of the user who hosted the meeting."
+ ],
+ [
+  "p",
+  "string — The account ID of the user who hosted the meeting."
+ ],
+ [
+  "p",
+  "object — Information about the meeting summary."
+ ],
+ [
+  "li",
+  "meeting_end_time (required)\n\nstring, format: date-time — The meeting's end date and time."
+ ],
+ [
+  "p",
+  "string, format: date-time — The meeting's end date and time."
+ ],
+ [
+  "li",
+  "meeting_host_email (required)\n\nstring, format: email — The meeting host's email address."
+ ],
+ [
+  "p",
+  "string, format: email — The meeting host's email address."
+ ],
+ [
+  "li",
+  "meeting_host_id (required)\n\nstring — The ID of the user who is set as the meeting host."
+ ],
+ [
+  "p",
+  "string — The ID of the user who is set as the meeting host."
+ ],
+ [
+  "li",
+  "meeting_start_time (required)\n\nstring, format: date-time — The meeting's start date and time."
+ ],
+ [
+  "p",
+  "string, format: date-time — The meeting's start date and time."
+ ],
+ [
+  "li",
+  "meeting_topic (required)\n\nstring — Meeting topic."
+ ],
+ [
+  "p",
+  "string — Meeting topic."
+ ],
+ [
+  "li",
+  "meeting_uuid (required)\n\nstring — Unique meeting ID. Each meeting instance generates its own meeting UUID - after a meeting ends, a new UUID is generated for the next instance of the meeting. Retrieve a list of UUIDs from past meeting instances using the [**List past meeting instances**](https://developers.zoom.us/docs/api/rest/reference/zoom-api/methods/#operation/pastMeetings) API. [Double encode](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a `/` or contains `//` in it."
+ ],
+ [
+  "p",
+  "string — Unique meeting ID. Each meeting instance generates its own meeting UUID - after a meeting ends, a new UUID is generated for the next instance of the meeting. Retrieve a list of UUIDs from past meeting instances using the [**List past meeting instances**](https://developers.zoom.us/docs/api/rest/reference/zoom-api/methods/#operation/pastMeetings) API. [Double encode](https://developers.zoom.us/docs/api/rest/using-zoom-apis/#meeting-id-and-uuid) your UUID when using it for API calls if the UUID begins with a `/` or contains `//` in it."
+ ],
+ [
+  "li",
+  "summary_created_time (required)\n\nstring, format: date-time — The date and time when the meeting summary was created."
+ ],
+ [
+  "p",
+  "string, format: date-time — The date and time when the meeting summary was created."
+ ],
+ [
+  "li",
+  "summary_end_time (required)\n\nstring, format: date-time — The summary's end date and time."
+ ],
+ [
+  "p",
+  "string, format: date-time — The summary's end date and time."
+ ],
+ [
+  "li",
+  "summary_last_modified_time (required)\n\nstring, format: date-time — The date and time when the meeting summary was last modified."
+ ],
+ [
+  "p",
+  "string, format: date-time — The date and time when the meeting summary was last modified."
+ ],
+ [
+  "li",
+  "summary_start_time (required)\n\nstring, format: date-time — The summary's start date and time."
+ ],
+ [
+  "p",
+  "string, format: date-time — The summary's start date and time."
+ ],
+ [
+  "li",
+  "summary_title (required)\n\nstring — The summary title."
+ ],
+ [
+  "p",
+  "string — The summary title."
+ ],
+ [
+  "li",
+  "operator (required)\n\nstring — The email address of the user who recovered the meeting summary."
+ ],
+ [
+  "p",
+  "string — The email address of the user who recovered the meeting summary."
+ ],
+ [
+  "li",
+  "operator_id (required)\n\nstring — The user ID of the user who recovered the meeting summary."
+ ],
+ [
+  "p",
+  "string — The user ID of the user who recovered the meeting summary."
+ ],
+ [
+  "p",
+  "Example:"
+ ],
+ [
+  "h3",
+  "meeting.participant_left_breakout_room"
+ ],
+ [
+  "li",
+  "Method: POST"
+ ],
+ [
+  "li",
+  "Path: meeting.participant_left_breakout_room"
+ ],
+ [
+  "li",
+  "Tags: Meetings"
+ ],
+ [
+  "p",
+  "The Meeting participant has left a breakout room event is triggered when a meeting participant leaves a meeting breakout room."
+ ],
+ [
+  "p",
+  "Breakout rooms are sessions that are split off from the main Zoom meeting. They let participants meet in smaller groups and are completely isolated in terms of audio and video from the main session."
+ ],
+ [
+  "h2",
+  "Prerequisites"
+ ],
+ [
+  "li",
+  "Enable Event Subscriptions for your Marketplace app with:\nA valid Event Notification Endpoint URL.\nThe Meeting participant has left a breakout room subscription enabled under the Meeting event."
+ ],
+ [
+  "li",
+  "A valid Event Notification Endpoint URL."
+ ],
+ [
+  "li",
+  "The Meeting participant has left a breakout room subscription enabled under the Meeting event."
+ ],
+ [
+  "p",
+  "Scopes: meeting:read:admin,meeting:write:admin,meeting:read,meeting:write,meeting:master"
+ ],
+ [
+  "p",
+  "Granular Scopes: meeting:read:participant:master,meeting:read:participant,meeting:read:participant:admin"
+ ],
+ [
+  "li",
+  "event (required)\n\nstring — The event's name."
+ ],
+ [
+  "p",
+  "string — The event's name."
+ ],
+ [
+  "li",
+  "event_ts (required)\n\ninteger, format: int64 — A timestamp when the event occurred."
+ ],
+ [
+  "p",
+  "integer, format: int64 — A timestamp when the event occurred."
+ ],
+ [
+  "li",
+  "payload (required)\n\nobject\n\naccount_id (required)\n\nstring — The account ID of the user who created the meeting.\n\nobject (required)\n\nobject — Information about the meeting.\n\nbreakout_room_uuid (required)\n\nstring — The breakout room's universally unique identifier (UUID). Each breakout room instance generates a breakout room UUID.\n\nduration (required)\n\ninteger — The main scheduled meeting duration.\n\nhost_id (required)\n\nstring — The main meeting host's user ID.\n\nid (required)\n\nstring — The main meeting ID.\n\nparticipant (required)\n\nobject — Information about the meeting participant.\n\nemail (required)\n\nstring, format: email — The participant's email address. This response only returns if the participant joined the meeting by logging into Zoom.\n\nleave_time (required)\n\nstring, format: date-time — The time when the participant left the meeting.\n\nuser_id (required)\n\nstring — The participant's meeting user ID. This value is assigned to a participant when they join a meeting, and is only valid for the duration of the meeting.\n\nuser_name (required)\n\nstring — The participant's display name.\n\ncust"
+ ],
+ [
+  "p",
+  "object"
+ ],
+ [
+  "li",
+  "account_id (required)\n\nstring — The account ID of the user who created the meeting."
+ ],
+ [
+  "p",
+  "string — The account ID of the user who created the meeting."
+ ],
+ [
+  "li",
+  "object (required)\n\nobject — Information about the meeting.\n\nbreakout_room_uuid (required)\n\nstring — The breakout room's universally unique identifier (UUID). Each breakout room instance generates a breakout room UUID.\n\nduration (required)\n\ninteger — The main scheduled meeting duration.\n\nhost_id (required)\n\nstring — The main meeting host's user ID.\n\nid (required)\n\nstring — The main meeting ID.\n\nparticipant (required)\n\nobject — Information about the meeting participant.\n\nemail (required)\n\nstring, format: email — The participant's email address. This response only returns if the participant joined the meeting by logging into Zoom.\n\nleave_time (required)\n\nstring, format: date-time — The time when the participant left the meeting.\n\nuser_id (required)\n\nstring — The participant's meeting user ID. This value is assigned to a participant when they join a meeting, and is only valid for the duration of the meeting.\n\nuser_name (required)\n\nstring — The participant's display name.\n\ncustomer_key\n\nstring — The participant's SDK identifier. This value can be alphanumeric.\n\nid\n\nstring — The participan"
+ ],
+ [
+  "p",
+  "object — Information about the meeting."
+ ],
+ [
+  "li",
+  "breakout_room_uuid (required)\n\nstring — The breakout room's universally unique identifier (UUID). Each breakout room instance generates a breakout room UUID."
+ ],
+ [
+  "p",
+  "string — The breakout room's universally unique identifier (UUID). Each breakout room instance generates a breakout room UUID."
+ ],
+ [
+  "li",
+  "duration (required)\n\ninteger — The main scheduled meeting duration."
+ ],
+ [
+  "p",
+  "integer — The main scheduled meeting duration."
+ ],
+ [
+  "li",
+  "host_id (required)\n\nstring — The main meeting host's user ID."
+ ],
+ [
+  "p",
+  "string — The main meeting host's user ID."
+ ],
+ [
+  "li",
+  "id (required)\n\nstring — The main meeting ID."
+ ],
+ [
+  "p",
+  "string — The main meeting ID."
+ ],
+ [
+  "li",
+  "participant (required)\n\nobject — Information about the meeting participant.\n\nemail (required)\n\nstring, format: email — The participant's email address. This response only returns if the participant joined the meeting by logging into Zoom.\n\nleave_time (required)\n\nstring, format: date-time — The time when the participant left the meeting.\n\nuser_id (required)\n\nstring — The participant's meeting user ID. This value is assigned to a participant when they join a meeting, and is only valid for the duration of the meeting.\n\nuser_name (required)\n\nstring — The participant's display name.\n\ncustomer_key\n\nstring — The participant's SDK identifier. This value can be alphanumeric.\n\nid\n\nstring — The participant's unique ID. * If meeting registration was **not** required and the participant joined by logging into Zoom, this value is the same as the `userId` field used in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API. * If registration was required for the meeting and the participant joined the meeting by logging into Zoom, this value is the same as the `id` value in the [**"
+ ],
+ [
+  "p",
+  "object — Information about the meeting participant."
+ ],
+ [
+  "li",
+  "email (required)\n\nstring, format: email — The participant's email address. This response only returns if the participant joined the meeting by logging into Zoom."
+ ],
+ [
+  "p",
+  "string, format: email — The participant's email address. This response only returns if the participant joined the meeting by logging into Zoom."
+ ],
+ [
+  "li",
+  "leave_time (required)\n\nstring, format: date-time — The time when the participant left the meeting."
+ ],
+ [
+  "p",
+  "string, format: date-time — The time when the participant left the meeting."
+ ],
+ [
+  "li",
+  "user_id (required)\n\nstring — The participant's meeting user ID. This value is assigned to a participant when they join a meeting, and is only valid for the duration of the meeting."
+ ],
+ [
+  "p",
+  "string — The participant's meeting user ID. This value is assigned to a participant when they join a meeting, and is only valid for the duration of the meeting."
+ ],
+ [
+  "li",
+  "user_name (required)\n\nstring — The participant's display name."
+ ],
+ [
+  "p",
+  "string — The participant's display name."
+ ],
+ [
+  "li",
+  "customer_key\n\nstring — The participant's SDK identifier. This value can be alphanumeric."
+ ],
+ [
+  "p",
+  "string — The participant's SDK identifier. This value can be alphanumeric."
+ ],
+ [
+  "li",
+  "id\n\nstring — The participant's unique ID. * If meeting registration was **not** required and the participant joined by logging into Zoom, this value is the same as the `userId` field used in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API. * If registration was required for the meeting and the participant joined the meeting by logging into Zoom, this value is the same as the `id` value in the [**List meeting registrants**](/api-reference/zoom-api/methods#operation/meetingRegistrants) API response. * If participant joins without logging into Zoom, this returns an empty string value. This value returns blank for external users. **Note:** Use the `participant_user_id` value instead of this value. We will remove this response in a future release."
+ ],
+ [
+  "p",
+  "string — The participant's unique ID. * If meeting registration was **not** required and the participant joined by logging into Zoom, this value is the same as the `userId` field used in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API. * If registration was required for the meeting and the participant joined the meeting by logging into Zoom, this value is the same as the `id` value in the [**List meeting registrants**](/api-reference/zoom-api/methods#operation/meetingRegistrants) API response. * If participant joins without logging into Zoom, this returns an empty string value. This value returns blank for external users. **Note:** Use the `participant_user_id` value instead of this value. We will remove this response in a future release."
+ ],
+ [
+  "li",
+  "leave_reason\n\nstring — The reason why the participant left the meeting."
+ ],
+ [
+  "p",
+  "string — The reason why the participant left the meeting."
+ ],
+ [
+  "li",
+  "parent_user_id\n\nstring — The participant's main meeting user ID (`user_id`)."
+ ],
+ [
+  "p",
+  "string — The participant's main meeting user ID (`user_id`)."
+ ],
+ [
+  "li",
+  "participant_user_id\n\nstring — The participant's unique ID. * If meeting registration was **not** required and the participant joined by logging into Zoom, this value is the same as the `userId` field used in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API. * If registration was required for the meeting and the participant joined the meeting by logging into Zoom, this value is the same as the `id` value in the [**List meeting registrants**](/api-reference/zoom-api/methods#operation/meetingRegistrants) API response. * If participant joins without logging into Zoom, this returns an empty string value. This value returns blank for external users."
+ ],
+ [
+  "p",
+  "string — The participant's unique ID. * If meeting registration was **not** required and the participant joined by logging into Zoom, this value is the same as the `userId` field used in the [**Get a user**](/api-reference/zoom-api/methods#operation/user) API. * If registration was required for the meeting and the participant joined the meeting by logging into Zoom, this value is the same as the `id` value in the [**List meeting registrants**](/api-reference/zoom-api/methods#operation/meetingRegistrants) API response. * If participant joins without logging into Zoom, this returns an empty string value. This value returns blank for external users."
+ ],
+ [
+  "li",
+  "participant_uuid\n\nstring — The participant's UUID for this specific meeting and any breakout rooms created in this meeting. This value is assigned to a participant when they join a meeting, and is only valid for the duration of that meeting."
+ ],
+ [
+  "p",
+  "string — The participant's UUID for this specific meeting and any breakout rooms created in this meeting. This value is assigned to a participant when they join a meeting, and is only valid for the duration of that meeting."
+ ],
+ [
+  "li",
+  "phone_number\n\nstring — Phone number of participant joined via PSTN."
+ ],
+ [
+  "p",
+  "string — Phone number of participant joined via PSTN."
+ ],
+ [
+  "li",
+  "start_time (required)\n\nstring — The main meeting's start time."
+ ],
+ [
+  "p",
+  "string — The main meeting's start time."
+ ],
+ [
+  "li",
+  "topic (required)\n\nstring — The main meeting's topic."
+ ],
+ [
+  "p",
+  "string — The main meeting's topic."
+ ]
+]

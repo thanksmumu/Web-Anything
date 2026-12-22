@@ -1,0 +1,1661 @@
+{
+  "apps": [
+    {
+      "slug": "bot-bouncer",
+      "title": "Bot Bouncer",
+      "description": "Bans users that have been classified as bots or similar harmful accounts from subreddits",
+      "icon": "",
+      "count": 13331
+    },
+    {
+      "slug": "comment-nuke",
+      "title": "Comment Mop",
+      "description": "Removes and/or locks a parent comment and all of its child comments.",
+      "icon": "/static/wave2_c/3386959e0340daeed556b064.png",
+      "count": 7268,
+      "creator": "fsv",
+      "version": "9.3.2",
+      "updated": "Dec 7, 2026",
+      "tags": [
+        "Moderator",
+        "Tool"
+      ]
+    },
+    {
+      "slug": "purge-user",
+      "title": "Remove Macro",
+      "description": "Remove a user's posts and comments from your sub, optional ban",
+      "icon": "",
+      "count": 5942,
+      "creator": "undefined-variable-x",
+      "version": "2.0.2",
+      "updated": "Jan 8, 2026",
+      "tags": []
+    },
+    {
+      "slug": "floodassistant",
+      "title": "Flooding Assistant",
+      "description": "Prevents flooding by restricting users to a configurable number of posts in a specific period.",
+      "icon": "",
+      "count": 5498,
+      "creator": "PitchforkAssistant",
+      "version": "1.4.0",
+      "updated": "May 24, 2026",
+      "tags": []
+    },
+    {
+      "slug": "admin-tattler",
+      "title": "Admin Tattler",
+      "description": "Get notified when the Reddit Admins action content in your subreddit. Supports Modmail, Slack, and Discord.",
+      "icon": "/static/wave2_c/ab8f9e8b7ee5eb4e0df5e16f.png",
+      "count": 5241
+    },
+    {
+      "slug": "evasion-guard",
+      "title": "Evasion Guard",
+      "description": "Where a user is evading a ban, remove content and/or ban the user.",
+      "icon": "",
+      "count": 5098
+    },
+    {
+      "slug": "subscriber-goal",
+      "title": "Subscriber Goal",
+      "description": "Grow your subreddit faster with a Join Now button. Discover other goals at r/SubGoal",
+      "icon": "/static/wave2_c/ce8ce9fa6fa747f596f73c17.png",
+      "count": 4596
+    },
+    {
+      "slug": "community-home",
+      "title": "🚀 ​​Community Home",
+      "description": "Adds moderator-only post types: 🚀 Home Posts + 📌 Topic Posts with  🕒 Reminders  📊 Polls  🎁 Contests",
+      "icon": "/static/wave2_c/ca093f10184f1dd81ac9a611.png",
+      "count": 4348
+    },
+    {
+      "slug": "subscriber-count",
+      "title": "📈 ​Subscriber Sidebar",
+      "description": "Make your subscriber count public again by putting it in the sidebar. Supports Mobile, Shreddit, and Old Reddit.",
+      "icon": "",
+      "count": 4317
+    },
+    {
+      "slug": "modmail-userinfo",
+      "title": "Modmail Quick User Summary",
+      "description": "When a user writes in to Modmail, creates a summary about the user to aid quick decision making.",
+      "icon": "",
+      "count": 3850
+    },
+    {
+      "slug": "hive-protect",
+      "title": "Hive Protector",
+      "description": "Reports or removes content from users who have participated in a specified set of subreddits or submitted posts from domains configurable by sub mods when they comment or post in their sub",
+      "icon": "",
+      "count": 3526
+    },
+    {
+      "slug": "sub-stats-bot",
+      "title": "Subreddit Statistics",
+      "description": "Provides detailed monthly statistics about post and comment activity in an automatically updated wiki page",
+      "icon": "",
+      "count": 3293
+    },
+    {
+      "slug": "spotlight-app",
+      "title": "Spotlight",
+      "description": "Spotlight lets OPs, mods, and trusted users pin relevant comments to add context, clarify discussions, and highlight key info. Ideal for viral posts, fact-checks, and hot threads.",
+      "icon": "/static/wave2_c/220b0ada8f05088024f46a19.png",
+      "count": 2652
+    },
+    {
+      "slug": "banhammerapp",
+      "title": "Banhammer",
+      "description": "Allows moderators to quickly ban spam accounts across multiple subreddits you moderate.",
+      "icon": "",
+      "count": 2382
+    },
+    {
+      "slug": "auto-modmail",
+      "title": "Modmail Automator",
+      "description": "Like Automoderator, just for modmail. Allows sub mods to configure rules to enable autoresponders, automate ban appeals and more. See https://www.reddit.com/r/fsvapps/wiki/auto-modmail for usage.",
+      "icon": "",
+      "count": 2291
+    },
+    {
+      "slug": "drawing-app",
+      "title": "NSFW Post Remover",
+      "description": "An app to auto-remove NSFW tagged posts, notifies the user about the removal through a sticky comment and a message.",
+      "icon": "",
+      "count": 2122
+    },
+    {
+      "slug": "removed-posts",
+      "title": "Lock Removed Posts",
+      "description": "Automatically lock comments on removed or deleted posts. Optionally remove all comments in spam posts.",
+      "icon": "/static/wave2_c/85cb05ef448cfff7305de14c.png",
+      "count": 1995
+    },
+    {
+      "slug": "ban-extended",
+      "title": "Ban extended: Ban user and remove all of their content.",
+      "description": "We all have to manage some flood campaign. It can be tedious to remove each comment by ourselves. This extension is there to help you nuke an user and all of his content!",
+      "icon": "/static/wave2_c/75810aeed660b697c616b522.png",
+      "count": 1966
+    },
+    {
+      "slug": "voice-of-mods",
+      "title": "Voice of mods",
+      "description": "A mod shared account replacement, to reply as a mod team, not as yourself.",
+      "icon": "/static/wave2_c/1b5684ffb5d552fb1d34505a.png",
+      "count": 1573
+    },
+    {
+      "slug": "modqueue-nuke",
+      "title": "Modqueue Nuke",
+      "description": "A tool to purge the modqueue based on age, reports, score, and/or title/body keyword matches. It is accessed via the subreddit context menu.",
+      "icon": "",
+      "count": 1571
+    }
+  ],
+  "comment-nuke": [
+    [
+      "p",
+      [
+        [
+          "text",
+          "A moderation tool used for removing and locking an entire comment tree, starting either with a single comment or at an entire post level."
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "Run Comment Mop using the three-dot menu or mod shield menu (depending on platform) and chose the \"Mop\" option. You can opt to remove and/or lock, and skip mod-distinguished comments if desired."
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "From version 9.2, you can configure the default options for the Mop form in your app settings, which you can find via the Developer Platform app portal."
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "Mopping extremely large chains can fail, if this happens please try again, ensuring that the option to skip already actioned comments is enabled. If some remove/lock operations or subtree fetches fail, mopping will continue and the final message will report what failed."
+        ]
+      ]
+    ],
+    [
+      "h2",
+      [
+        [
+          "text",
+          "Credits"
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "This app was originally written by /u/FlyingLaserTurtle, with contributions from /u/ni5arga."
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "The app icon was designed by u/BravoFive141 - thanks!"
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "For support for Comment Mop, please contact /u/fsv (the current maintainer) rather than either of the above users."
+        ]
+      ]
+    ],
+    [
+      "h2",
+      [
+        [
+          "text",
+          "Source code and license"
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "Comment Mop is open source and licensed under the BSD Three Clause license. The source code is available on GitHub here."
+        ]
+      ]
+    ],
+    [
+      "h2",
+      [
+        [
+          "text",
+          "Change History"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "v9.3.2"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Add more robust error handling in case individual comment removal fails"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Add upgrade notifier feature"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "v9.3.1"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Fixed a bug that could result in comments from deleted users from being skipped"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "v9.3.0"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "\"Success\" message now tells you how many comments were locked/removed"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Add ability to configure a list of mods who may not use Comment Mop, such as for mods during a probationary period"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Update to latest Dev Platform version"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "v9.2.3"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "More reliable mopping of extremely large threads"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "v9.2.0"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Fix an error that causes Comment Mop to fail consistently for certain users"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "The ability to set defaults for the Comment Mop form if the default values don't suit your sub's workflow"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Add new option to skip comments that have already been removed/locked"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Performance and reliability improvements"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Update to latest Dev Platform version"
+        ]
+      ]
+    ]
+  ],
+  "purge-user": [
+    [
+      "h1",
+      [
+        [
+          "text",
+          "Remove Macro"
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "This glorious app (fka Purge User) allows moderators to remove content for a user in your subreddit who is not following the rules. Naughty naughty!"
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "To run it, you simply select \"Purge User's Content\" from the mod menu of a post or comment. A confirmation form will pop up also asking if you want to optionally ban the user. You can Permaban (-1) or select a time in days from 1-999."
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "You can optionally add more details to the reason (limit is less than 300 characters including the automated note)."
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "Remove Macro will check to make sure you have the proper mod perms and will tell you with a toast (Cheers!) how many items were removed."
+        ]
+      ]
+    ]
+  ],
+  "floodassistant": [
+    [
+      "h1",
+      [
+        [
+          "text",
+          "FloodingAssistant"
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "FloodAssistant (or FloodingAssistant) is a Devvit app that allows you to restrict users to a certain number of posts within a certain time frame. View the full documentation on the wiki."
+        ]
+      ]
+    ],
+    [
+      "h2",
+      [
+        [
+          "text",
+          "Change Log"
+        ]
+      ]
+    ],
+    [
+      "p",
+      [
+        [
+          "text",
+          "This section summarizes the changes made for each published version of the app, unpublished versions are not listed, but you can always view the full changes to the code on GitHub."
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.4.0"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Added a fallback to track posts in PostCreate if PostSubmit fails to run first."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Improved tracking of removal timestamps."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "More logging to help diagnose suspected issues with trigger data."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Refactored some of the code to make new features easier to implement (still a WIP on that)."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Upgraded to Devvit 0.12.24"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.3.0"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Fixed an issue where the app was unable to retrieve tracked posts in some subreddits with very high post volume or a very long quota period."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Upgraded to Devvit 0.11"
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.2.0"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Added \"Check User's Quota\" button to the subreddit context menu. This button will open a form that allows moderators to check a specific user's quota state. You will be able to see which posts are counted towards their quota and which are excluded and why."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Added option to lock posts after removal."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Posts that exceed the quota will now be removed on subreddits that have the spam filter set to \"all\"."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Added validation to removal reason ID field to ensure it exists on the subreddit."
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.1.4"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Simplifies the check that was used for avoiding double-actioning posts that were removed by someone else (automod, bot, etc) before we could action them. This was causing Devvit metadata to be lost in some mysterious cases, resulting in the removal failing."
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.1.3"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Upgraded to a newer version of Devvit to resolve an issue where the app would break if the subreddit used the new \"channels\" and \"chat_config\" moderator permissions."
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.1.2"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Fixed an issue where custom date placeholder options were not being properly validated before saving. This could cause the app to crash if an invalid date format was entered. I highly recommend hitting save on the app's settings page again to ensure those settings are valid."
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.1.1"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Minor performance improvements, especially for subreddits with a large number of posts. More specifically, getPostsByAuthor now uses the recently added zScan method."
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "1.1.0"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "The app now uses Devvit's new Redis client for tracking posts instead of the old KV store. Due to serious issues with the KV store, older versions of the apps may no longer work and must update to this version or beyond. For the same reason, it was not possible to migrate existing data to the new system. Updating to this version, all existing quotas will be reset."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "Major rewrite of the FloodAssistant's code. This should improve the app's reliability and maintainability."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "\"Ignore Auto-Removed Posts\" no longer needs to be enabled for posts removed by FloodAssistant to not count towards the quota, they will always be ignored."
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "New placeholders: {{quota_oldest_id}}, {{quota_oldest_url}}, {{quota_newest_id}}, and {{quota_newest_url}}."
+        ]
+      ]
+    ],
+    [
+      "h3",
+      [
+        [
+          "text",
+          "0.3.6"
+        ]
+      ]
+    ],
+    [
+      "ul",
+      [
+        [
+          "text",
+          "The locale field is now a dropdown with all supported locales instead of a text box (previously very long dropdowns had issues). If you previously entered a custom locale, you may need to reselect it."
+        ]
+      ]
+    ]
+  ],
+  "landing": [
+    "/static/wave2_c/d9e60e9f6b87d7ac4e18c289.png",
+    "/static/wave2_c/47ead16a1d4b136b7629542a.gif",
+    "/static/wave2_c/50f07d6e66563da38fd43333.gif",
+    "/static/wave2_c/a386d6da4ab64e92d4809cc0.gif",
+    "/static/wave2_c/e4a734a8cf3c5959416ff055.png",
+    "/static/wave2_c/de8c0d13f18672ac7929d526.png",
+    "/static/wave2_c/7aca963292168e95c2212f8b.png",
+    "/static/wave2_c/3fd85dbedbf4547c79997015.png",
+    "/static/wave2_c/98c06bd12b1f55b732792644.png",
+    "/static/wave2_c/d44994aa2e4a318d46e30b7a.png"
+  ],
+  "copy": [
+    "Build the future of Reddit",
+    "Games for Redditors, by Redditors",
+    "Reddit's most engaging content, built by your favorite communities.",
+    "Honk",
+    "Complete levels to earn loot & climb the leaderboard",
+    "Sword and Supper",
+    "Cook up wild dishes while you battle beasts and beat the nightly rush.",
+    "Riddonkulous",
+    "Solve daily riddles, collect outfits, and help Donk crack the case.",
+    "Powerful tools. Engaged community.",
+    "Create personalized, interactive, and realtime experiences",
+    "Build once, supported on all Reddit devices",
+    "Distribute to millions of users in passionate communities",
+    "Your apps run and automatically scale on Reddit servers",
+    "Leverage the power of r/Devvit for support and inspiration",
+    "Enhance your app's experience by adding in-app purchases"
+  ],
+  "docs": [
+    "Devvit: Reddit's Developer Platform",
+    "Devvit allows you to build interactive games and apps that live on Reddit. Build experiences that can earn up to $167,000 per app with our Reddit Developer Funds.",
+    "Build community games like Hot and Cold, Sword and Supper, and Honk, or create custom mod tools to empower your community.",
+    "More examples: App Showcase",
+    "Questions? Join r/devvit or our Discord."
+  ],
+  "nav": [
+    "Welcome to Devvit",
+    "Devvit Technical Overview",
+    "App Showcase",
+    "Build Games",
+    "Build Mod Tools",
+    "Launch Guide",
+    "Feature Guide",
+    "In-app Catalog Assets",
+    "Developer Funds - Current",
+    "Devvit Setup Overview",
+    "Analytics",
+    "Automation & Triggers",
+    "External Endpoints",
+    "HTTP Fetch",
+    "In-App Purchases",
+    "Notifications",
+    "Post Creation & Navigation",
+    "Realtime Apps",
+    "Reddit API",
+    "Settings & Secrets",
+    "Storing Data",
+    "User Input",
+    "Best Practices",
+    "Development Tools",
+    "Migration Guides",
+    "Building for Logged Out Players",
+    "Template Library",
+    "Using AI Tools",
+    "FAQ",
+    "Changelog",
+    "Devvit Rules",
+    "Discord",
+    "r/Devvit"
+  ],
+  "illustrations": [
+    "/static/wave2_c/8704742c5daa3192257001dd.svg",
+    "/static/wave2_c/2bca7933891462590ff83899.webp",
+    "/static/wave2_c/c0b2bf09ddfbd9203150863f.webp"
+  ],
+  "blog": [
+    {
+      "title": "From Redditor to game developer: How BlockJam found its community on Devvit",
+      "body": [
+        [
+          "p",
+          "u/philosphorous had never made a computer game before. Thanks to a Reddit hackathon, support from the Reddit developer platform team, and encouragement from a community of players, u/philosphorous became the creator of BlockJam, a puzzle game with more than 2 million starts from nearly 60,000 Reddit users."
+        ],
+        [
+          "p",
+          "A media scholar by training and a full-stack web developer by trade, u/philosphorous had spent nearly a decade building web applications, dashboards, and documentation. The creator loves puzzles, competitive Scrabble, and cryptic crosswords, but making a game still felt like a leap."
+        ],
+        [
+          "p",
+          "Then, while transitioning to stay-at-home motherhood, u/philosphorous spotted a Reddit hackathon."
+        ],
+        [
+          "p",
+          "“I already knew web technologies, and Reddit has been the most regularly opened app on my phone for years,” they explain. “The Reddit platform already felt like home, and making a game right on Reddit for Redditors was too inviting a prospect to pass up.”"
+        ],
+        [
+          "p",
+          "The first hackathon entry was an early version of r/BlockJam, built while u/philosphorous was also figuring out Phaser. It earned an honorable mention, and encouragement from the community motivated them to keep iterating."
+        ],
+        [
+          "p",
+          "Since launching on April 28, 2026, BlockJam has grown to more than 395 puzzles, with over 2 million puzzle starts and more than 1.72 million solves from roughly 59,000 different players."
+        ],
+        [
+          "p",
+          "BlockJam started with familiar skills, a small idea, and a willingness to learn alongside a community. Along the way, u/philosphorous also got guidance from Reddit’s developer platform team on game design, user interface, and user experience."
+        ],
+        [
+          "h2",
+          "Start with what you know​"
+        ],
+        [
+          "p",
+          "You don’t need a game studio résumé to begin building on Devvit. Devvit supports interactive games and apps built with familiar web technologies, including React, Three.js, and Phaser, with free hosting on Reddit."
+        ],
+        [
+          "p",
+          "For u/philosphorous, that meant putting web development skills to work while learning game design for Reddit."
+        ],
+        [
+          "p",
+          "“As soon as there was a playable version with the whole loop sorted out, people started playing it and coming back for more.”"
+        ],
+        [
+          "h2",
+          "Give players a reason to come back and somewhere to contribute​"
+        ],
+        [
+          "p",
+          "Reddit is organized around communities, each with its own interests, culture, and conversations. For developers, that structure gives an experience somewhere to grow, with player feedback right beside the thing they’re building."
+        ],
+        [
+          "p",
+          "BlockJam’s creator designed around that behavior, committing to two new levels every day at fixed times. The creator also encouraged Redditors to comment with their score under each puzzle, creating a competitive vibe."
+        ],
+        [
+          "p",
+          "“Reddit isn’t a typical game platform where you play endless levels in one go,” the creator explains. “It’s a social place that’s already part of many people’s daily routine.”"
+        ],
+        [
+          "p",
+          "The puzzle posts became gathering places. Players shared hints, screenshots, spoilers, and jokes. Their posts became part of the game’s feed. Leaderboard positions carried more meaning when the people behind them were also in the comments."
+        ],
+        [
+          "p",
+          "Individual puzzles became shared experiences. Take puzzle #205, a player favorite featuring frozen and wrapped blocks. Only 55% of the 5,530 players who attempted it solved it, compared with the game’s average solve rate of 84% for puzzles with at least 500 players. The median solve took 3 minutes and 5 seconds. The fastest player? Sixteen seconds."
+        ],
+        [
+          "p",
+          "Other days offered a more welcoming win: puzzle #348 attracted 8,353 solvers, with 99% of everyone who tried it reaching the finish."
+        ],
+        [
+          "p",
+          "That range reflects an ongoing design challenge: giving experienced players something to work at while making room for someone opening their first puzzle."
+        ],
+        [
+          "h2",
+          "Let the comments shape what comes next​"
+        ],
+        [
+          "p",
+          "The community also became a direct line into development."
+        ],
+        [
+          "p",
+          "When players encountered an issue on an unexpected device, they could report it in the comments. u/philosphorous could follow up, ship a fix, and hear from those same players about whether it worked."
+        ],
+        [
+          "p",
+          "“Someone would suggest something one day, and the next day there’d be a version in front of them with the thing they’d asked for.”"
+        ],
+        [
+          "p",
+          "Zen mode grew from that process. Some players loved racing the clock; others wanted to solve at their own pace. The creator’s solution preserved the competition while making space for both: only a player’s first solve counts toward the leaderboard, and Zen mode unlocks after 24 hours."
+        ],
+        [
+          "p",
+          "“Users got what they asked for, while the core of the game stayed the same.”"
+        ],
+        [
+          "p",
+          "Other requests informed a level browser sortable by difficulty, accessibility support, and better stats."
+        ],
+        [
+          "p",
+          "Then there were the contributions nobody could have planned. Players made waiting memes when a puzzle arrived late. Someone suggested singing “BlockJam” to the tune of “Roxanne,” giving the creator an earworm that still hasn’t gone away."
+        ],
+        [
+          "p",
+          "Beyond the millions of puzzle starts, what keeps u/philosphorous going is hearing that BlockJam has become a part of someone’s day that they look forward to."
+        ],
+        [
+          "h2",
+          "Monetization and community support​"
+        ],
+        [
+          "p",
+          "u/philosphorous found another community among fellow developers on r/Devvit, the home of developers building apps on Reddit. Reddit featured the game early, helping bring in new players. Advice from the Developer Platform team, office hours, hackathons, and the Devvit Discord helped the creator keep learning."
+        ],
+        [
+          "p",
+          "“You don’t have to feel like you’re figuring it out alone.”"
+        ],
+        [
+          "p",
+          "Financial support can be part of that journey, too. The Reddit Developer Funds H2 2026 program may reward eligible developers whose apps meet qualifying engagement or community install thresholds. The program includes a one-time engagement payout and an application path for recurring monthly payouts, subject to eligibility and program terms."
+        ],
+        [
+          "p",
+          "The creator has also begun experimenting with a BlockJam Club membership and boosters purchased with Reddit Gold. Every booster can also be earned through play and milestones, keeping the core puzzle experience accessible."
+        ],
+        [
+          "h2",
+          "Your first idea can start small​"
+        ],
+        [
+          "p",
+          "BlockJam began with a web developer trying something unfamiliar. Hundreds of puzzles later, it has grown through consistent releases, attention to comments, and changes informed by the people who keep coming back."
+        ],
+        [
+          "p",
+          "u/philosphorous’s advice starts with spending time on Reddit: find what interests you, explore what others have built, and get to know what Devvit makes possible."
+        ],
+        [
+          "p",
+          "Ready to try? Start with the Devvit quickstart, then join r/Devvit to ask questions and share what you’re making."
+        ]
+      ],
+      "date": "December 7, 2026",
+      "image": "/static/wave2_c/d8f354890d9c8cfb5837b203.png"
+    },
+    {
+      "title": "New Platform, New Players: How HG POINT Is Growing Its Audience on Reddit",
+      "body": [
+        [
+          "p",
+          "A great casual game makes it easy to start playing and gives players reasons to come back. For gaming studio HG POINT, Reddit offered a chance to bring its games to a new audience."
+        ],
+        [
+          "p",
+          "HG POINT focuses primarily on HTML5 games alongside mobile development, with titles available on platforms including Facebook Instant Games, MSN, CrazyGames, and Poki. When the studio discovered Reddit’s developer platform, Devvit, the team was eager to reach more players in a new environment."
+        ],
+        [
+          "p",
+          "“Reddit has helped us reach players beyond our existing audiences on other platforms, across different markets and demographics.”"
+        ],
+        [
+          "p",
+          "— Vlad Kuligin, Game Producer at HG POINT"
+        ]
+      ],
+      "date": "November 23, 2026",
+      "image": "/static/wave2_c/cf5bccf6181ec2a32b87c46e.png"
+    },
+    {
+      "title": "A November to Remember - Developer Funds Edition",
+      "body": [
+        [
+          "p",
+          "Last month saw an incredible jump in payouts from Reddit’s Developer Funds! Thanks to a wave of new apps and games driving engagement and installs, our payouts more than doubled from October — yes, you read that right — surpassing $163,000 in qualified rewards."
+        ],
+        [
+          "p",
+          "Here are just some examples of games and apps that made a big splash this month:"
+        ],
+        [
+          "p",
+          "If you’ve read that list and are thinking about creating games or unique experiences on Reddit, now’s the time to dive in. Check out the Reddit Developer Funds and see how your creativity can be rewarded while building for the community."
+        ],
+        [
+          "p",
+          "Oh, so you want in on this and want to learn more?"
+        ],
+        [
+          "p",
+          "Reddit's Developer Funds, powered by Devvit (Reddit's Developer Platform), champions a low barrier to entry. The current program lets eligible developers earn up to $167,500 per app by focusing on user engagement. Monetization can start once your creation hits just 500 qualified daily players maintained for seven days. You should also check out our previous blog post here with more information!"
+        ],
+        [
+          "p",
+          "Happy developing, and we’ll see you next year with more updates and payouts."
+        ]
+      ],
+      "date": "December 18, 2025",
+      "image": ""
+    },
+    {
+      "title": "From Hackathon Win to 300K+ Players: How Honk Took Flight on Reddit",
+      "body": [
+        [
+          "p",
+          "When u/thejohnnyr first started coding, he wasn’t dreaming of millions of players or thriving online communities. He was just trying to make his own version of Pokémon. Years later, after a detour into software engineering, he quit his job to chase game development full-time — and ended up building one of Reddit’s most beloved community games: Honk."
+        ],
+        [
+          "p",
+          "Today, Honk has more than 300,000 subscribers, a passionate community of creators, and players who spend hours designing or conquering levels. We talked with Johnny to learn more about his journey, his experience building for Reddit, and what’s next for Honk."
+        ],
+        [
+          "h2",
+          "From side projects to full-time game development​"
+        ],
+        [
+          "p",
+          "Johnny’s path to game dev wasn’t a straight line. After dabbling in coding games in college, he pursued a more traditional software engineering career. But two years ago, he decided to take the leap:"
+        ],
+        [
+          "p",
+          "That passion for accessibility and optimization laid the foundation for what would become his breakout success."
+        ],
+        [
+          "h2",
+          "Discovering Reddit’s Developer Platform​"
+        ],
+        [
+          "p",
+          "Johnny stumbled across Reddit’s new Developer Platform, Devvit, in his own feed. At the time, he had already been experimenting with web games for two years."
+        ],
+        [
+          "p",
+          "When Reddit announced a hackathon, he decided to give it a shot — and won first prize with Chook, a 3D low-poly multiplayer game where Redditors work together to feed a virtual chicken."
+        ],
+        [
+          "p",
+          "That “something bigger” arrived just days later."
+        ],
+        [
+          "h2",
+          "The birth of Honk​"
+        ],
+        [
+          "p",
+          "Fresh off the hackathon win, Johnny hacked together another game over a weekend. His goal? A simple spin on Honk, designed to feel “Reddit-y,” with a live leaderboard that would draw players in."
+        ],
+        [
+          "p",
+          "What started as a small experiment quickly evolved into a thriving ecosystem:"
+        ],
+        [
+          "p",
+          "User-generated levels: Redditors can design and share their own Honk courses."
+        ],
+        [
+          "p",
+          "Cosmetics and quests: Players can customize their goose and unlock challenges."
+        ],
+        [
+          "p",
+          "Community-driven updates: Feedback from players directly shapes new features."
+        ],
+        [
+          "p",
+          "The numbers speak for themselves: over 300,000 subscribers and countless hours poured into custom levels."
+        ],
+        [
+          "h2",
+          "The power of user-generated content​"
+        ],
+        [
+          "p",
+          "Johnny credits Honk’s explosive growth to one feature: the level builder."
+        ],
+        [
+          "p",
+          "From self-playing “auto levels” to creative story-driven challenges, the ingenuity of Redditors has kept the game fresh and endlessly re-playable."
+        ],
+        [
+          "p",
+          "Check out some of Johnny’s favorite player-made levels:"
+        ],
+        [
+          "p",
+          "The Doom of the Kittens"
+        ],
+        [
+          "p",
+          "Save the Train"
+        ],
+        [
+          "p",
+          "No Swimming"
+        ],
+        [
+          "p",
+          "Let the Clouds Guide You"
+        ],
+        [
+          "h2",
+          "Keeping it free and fun​"
+        ],
+        [
+          "p",
+          "Monetization is always a tricky question for indie developers. For Johnny, the answer was simple:"
+        ],
+        [
+          "p",
+          "That decision has kept the community happy — and growing."
+        ],
+        [
+          "h2",
+          "Building with Reddit​"
+        ],
+        [
+          "p",
+          "Beyond the player community, Johnny highlights Reddit’s Developer Platform team as a key partner in Honk’s success."
+        ],
+        [
+          "p",
+          "That support, paired with Reddit’s built-in network effects, makes the platform a dream for indie developers looking to find an audience."
+        ],
+        [
+          "h2",
+          "Advice for aspiring Reddit game devs​"
+        ],
+        [
+          "p",
+          "For other developers considering Reddit’s Developer Platform, Johnny has some clear advice:"
+        ],
+        [
+          "p",
+          "Embrace UGC: “User Generated Content is your friend.”"
+        ],
+        [
+          "p",
+          "Think mobile-first: Most players will be on phones."
+        ],
+        [
+          "p",
+          "Launch early: Don’t wait for perfection — test ideas quickly and see what sticks."
+        ],
+        [
+          "p",
+          "And above all:"
+        ],
+        [
+          "h2",
+          "Looking ahead​"
+        ],
+        [
+          "p",
+          "With Honk soaring, Johnny’s eyes are on the future — not just for his game, but for Reddit’s developer ecosystem."
+        ],
+        [
+          "p",
+          "Until then, he’ll keep building, updating, and honking forward — one goose at a time."
+        ]
+      ],
+      "date": "October 10, 2025",
+      "image": ""
+    },
+    {
+      "title": "Announcing the Devvit Web Hackathon Winners",
+      "body": [
+        [
+          "p",
+          "After weeks of building, testing, and showcasing creativity, we’re excited to announce the winners of the Fun and Games with Devvit Web Hackathon!"
+        ],
+        [
+          "p",
+          "Our multi-disciplinary panel of judges had their work cut out for them—this was one of our most competitive hackathons yet, with an incredible range of submissions. The level of polish across the board was inspiring, and the scoring was razor-close."
+        ],
+        [
+          "p",
+          "You can browse all of the amazing projects in the Hackathon Project Gallery, but today we’re celebrating the ones that rose to the very top."
+        ],
+        [
+          "h2",
+          "The Winners​"
+        ],
+        [
+          "p",
+          "Beyond the projects themselves, the spirit of collaboration and support in this hackathon was amazing. We had more exceptional helpers and feedback-givers than we could possibly award—thank you to everyone who pitched in."
+        ],
+        [
+          "p",
+          "Helpers Awardees:"
+        ],
+        [
+          "p",
+          "Feedback Awardees:"
+        ],
+        [
+          "p",
+          "A huge congratulations to all the winning developers and honorable mentions."
+        ],
+        [
+          "p",
+          "Thank you for making this hackathon an inspiring showcase of creativity and community. We can’t wait to see what you’ll build next!"
+        ]
+      ],
+      "date": "October 1, 2025",
+      "image": ""
+    },
+    {
+      "title": "$49K Hackathon is Live! Get Inspired by Past Winners + Honorable Mentions",
+      "body": [
+        [
+          "p",
+          "Did you know? Our hackathon is live right now—with over $49,000 in cash prizes up for grabs! Submit your entry by September 17, 2025 for a chance to win."
+        ],
+        [
+          "h2",
+          "What we’re looking for​"
+        ],
+        [
+          "p",
+          "When judging, we go beyond “fun to play.” We also look for:"
+        ],
+        [
+          "h2",
+          "Past winning apps​"
+        ],
+        [
+          "p",
+          "To spark some inspiration, we’re shining a spotlight on winning apps from our Games & Puzzles Hackathon earlier this year. Use these standout projects to get your creative gears turning!"
+        ],
+        [
+          "p",
+          "Emoji Charades by Hayden Woods"
+        ],
+        [
+          "p",
+          "Popped Corn by Bitan Nath and Swati"
+        ],
+        [
+          "p",
+          "Word Trail Game by Mihajlo Nestorović"
+        ],
+        [
+          "p",
+          "Pixel Together by Fan Fang, Mai Hou, and Allison C"
+        ],
+        [
+          "p",
+          "N_0V1 by Abdulla Sogay, Mujtaba Naik, and Ajaay P"
+        ],
+        [
+          "p",
+          "Laddergram by Jenny Ho"
+        ],
+        [
+          "p",
+          "Daily Dungeon by Justin L"
+        ],
+        [
+          "p",
+          "Fingerholers by Drew Anderson"
+        ],
+        [
+          "p",
+          "Suspicious Skyscrapers by Srivats Shankar"
+        ],
+        [
+          "p",
+          "Froggy Flight by u/Due_Analyst_5617"
+        ],
+        [
+          "p",
+          "Grumpy Granny by u/SecurityHappy6608"
+        ],
+        [
+          "p",
+          "Wibbit by u/rum1nas"
+        ],
+        [
+          "p",
+          "Around the World with Snoo by u/tanmayok"
+        ],
+        [
+          "p",
+          "Snoo Pet by u/Used_Gear8871"
+        ],
+        [
+          "h2",
+          "Start coding​"
+        ],
+        [
+          "p",
+          "Check out the Developer Platform docs or jump right in to the App Quickstart to bring your ideas to life. We’d love to see your project on our next winner’s list!"
+        ]
+      ],
+      "date": "September 11, 2025",
+      "image": ""
+    },
+    {
+      "title": "When Building Cross-Platform Developer Apps - Think Mobile-First",
+      "body": [
+        [
+          "p",
+          "As part of our efforts to spotlight developer insights, we interviewed a Staff Engineer on the Developer Platform team, Marcus Wood, about building cross-platform apps on Reddit’s Developer Platform. Marcus has been integral in developing games (like our April Fools day experience, r/Field) and tools for iOS, Android, and web."
+        ],
+        [
+          "p",
+          "Below are the key takeaways from our interview, where he shared his perspective on designing for Reddit’s unique environment—one that rewards mobile-first design and thrives on user-generated content."
+        ],
+        [
+          "p",
+          "Devvit apps work across Reddit platforms to ensure all users can enjoy developer creations, no matter how or where they access our communities. However, this can often pose issues for developers trying to deliver a performant and consistent experience."
+        ],
+        [
+          "p",
+          "A majority of Reddit’s logged-in user base accesses the platform via mobile. For developers building cross-platform experiences, this should be an indicator and a north star for designing. Developers should prioritize touch-first UX, optimize for mobile performance, and design interactive elements — especially around “thumb zones” for games."
+        ],
+        [
+          "p",
+          "Marcus also offered a few go-to mobile UX tips that have seen success across the platform:"
+        ],
+        [
+          "p",
+          "Reddit is a surprised Pikachu meme opinionated ecosystem of communities and users. So Marcus cautioned against spammy tactics like flooding comment threads with things like auto-progress updates with games. Instead, he recommended meeting users “where they are”—for example, prompting subreddit subscriptions within the game or encouraging comments only after an “aha” moment like completing a game level."
+        ],
+        [
+          "p",
+          "User-generated content is a game changer for your game being discovered on Reddit. For instance, Flappy Goose’s level builder and Karma Crunch’s avatar customizer are prime examples of apps that encouraged community creativity. “Apps that lead to more posts are the ones that win.”"
+        ],
+        [
+          "p",
+          "Reddit’s feeds generally reward fresh and engaging content, regardless of platform, and your app can help generate that. Additionally, Reddit’s biggest advantage is community. It's full of creative, engaged users who will run with whatever building blocks you give them."
+        ],
+        [
+          "p",
+          "“Build tools, not just toys,” Marcus advised. “The most magical moments happen when users do the unexpected.”"
+        ],
+        [
+          "p",
+          "Performance on Reddit isn't about smooth animations—it's about efficiency at scale. Apps like our April Fool's r/Field optimized bandwidth through bit-packing rather than device rendering. Knowing that he recommends:"
+        ],
+        [
+          "p",
+          "Make sure you’re doing your best to monitor and test performance across as many devices as possible. If you don’t have access to testing your app on some platforms, we recommend requesting platform-specific feedback as part of Feedback Friday."
+        ],
+        [
+          "p",
+          "Some important things to be mindful of when testing:"
+        ],
+        [
+          "p",
+          "For developers looking to get started:"
+        ]
+      ],
+      "date": "August 28, 2025",
+      "image": ""
+    },
+    {
+      "title": "Developer Studio Spotlight: How Cabbage Systems Brought a Sword-Fighting Frog to Life on Reddit",
+      "body": [
+        [
+          "p",
+          "Tokyo-based game studio Cabbage Systems (キャベツ・システムズ合同会社) is no stranger to experimentation. Originally formed from a desire to build games in new places online — Reddit turned out to be a perfect fit. We caught up with their team to hear how they approached building their latest game on Reddit, how they leaned into the platform's unique culture, and what they learned along the way."
+        ],
+        [
+          "h2",
+          "A Gourmet Frog, Reddit-Style​"
+        ],
+        [
+          "p",
+          "Cabbage began experimenting with Reddit games during a small prototype project, r/DarkDungeonGame, and saw potential for something bigger."
+        ],
+        [
+          "p",
+          "\"We knew we wanted to go a lot bigger this time—something with the potential to sustain itself through monetization but that would also really work with the grain of how Redditors use Reddit.\""
+        ],
+        [
+          "p",
+          "After researching what types of games resonated with Reddit’s communities, they landed on an idle RPG format, with bite-sized gameplay loops that users could engage with throughout their feed."
+        ],
+        [
+          "p",
+          "That’s when the team asked a game-changing question: “Why are characters in these games always walking to the right? Where are they going?”"
+        ],
+        [
+          "p",
+          "Their answer: Dinner of course!"
+        ],
+        [
+          "p",
+          "Enter: a sword-fighting gourmet frog, battling through monsters on a mission for his next meal → r/SwordAndSupperGame."
+        ],
+        [
+          "p",
+          "Cabbage leaned fully into Reddit’s developer platform and the new webview-powered interactive posts. Their tech stack includes React for UI and Phaser for the game viewport, all built on top of Devvit."
+        ],
+        [
+          "p",
+          "\"We were very happy with the way these pieces fit together.\""
+        ],
+        [
+          "p",
+          "They also invested early in developer infrastructure, setting up a smooth continuous integration pipeline with GitHub and a private subreddit for QA testing. This attention to tooling paid off — and now the Cabbage team ships with confidence."
+        ],
+        [
+          "p",
+          "Cabbage wasn’t just building a game on Reddit — they built a game for Reddit."
+        ],
+        [
+          "p",
+          "Their design centers on interactive posts: each mission in the game is its own post, created by a user and discoverable anywhere across the platform. In the Sword and Supper game your character persists across missions, gaining XP, loot, and abilities."
+        ],
+        [
+          "p",
+          "\"We believed intuitively that our game should live everywhere throughout a user's feed.\""
+        ],
+        [
+          "p",
+          "User-generated content is opt-in but highly encouraged, especially for discovery and growth of the community on Reddit. Mission creators can write short story intros and taunts for their enemies — with results ranging from witty burns to a full copy-paste of the Bee Movie script."
+        ],
+        [
+          "p",
+          "Cabbage’s launch strategy was as much about building a player community as it was about shipping the game."
+        ],
+        [
+          "p",
+          "They started with a small closed beta subreddit of a few hundred players who understood the game was in active development. Once ready, those beta testers seeded the early access subreddit, helping onboard waves of new users organically."
+        ],
+        [
+          "p",
+          "\"Once post discovery turned on, new users started streaming in and found an already active community.\""
+        ],
+        [
+          "p",
+          "This phased approach paid off. As the game scaled, so did its player base and content ecosystem. Cabbage was also active in their community – posting updates and interacting with the redditors who loved their game."
+        ],
+        [
+          "p",
+          "Cabbage integrated Reddit’s Payments API shortly after Early Access for it began. But rather than push aggressive monetization, they took a community-first approach."
+        ],
+        [
+          "p",
+          "Players can buy premium maps that create special missions — but everyone can play them."
+        ],
+        [
+          "p",
+          "\"Generosity is a deep part of the Reddit ethos… and we took that into mind with Sword and Supper. With payments it's been a real win-win for us, the community, and players.\""
+        ],
+        [
+          "p",
+          "They were pleased to find the API integration itself was smooth, and players appreciated the ability to give back in a way that benefited the whole community."
+        ],
+        [
+          "p",
+          "To studios considering Reddit as a platform, Cabbage says:"
+        ],
+        [
+          "p",
+          "\"It's the perfect time to experiment with new ways to get your stuff in front of players.\""
+        ],
+        [
+          "p",
+          "With traditional funding and distribution models in flux, Reddit offers a new way to launch games and build community-driven momentum from day one."
+        ],
+        [
+          "p",
+          "As for what they’re hoping for next?"
+        ],
+        [
+          "p",
+          "\"The biggest thing we're excited for is for more Redditors to know that games, including ours, are on Reddit and to give them a try!\""
+        ]
+      ],
+      "date": "August 11, 2025",
+      "image": ""
+    },
+    {
+      "title": "Skyboard Wins Reddit's \"Silly Sh!t Challenge\" at the World's Largest Hackathon",
+      "body": [
+        [
+          "p",
+          "What happens when you combine Reddit's developer platform, a massive online hackathon, and a challenge to build the weirdest thing possible? You get Skyboard — a pixel-based MMO city-builder that lives entirely on Reddit. And it just took home the win in the Silly Sh!t Challenge at the World's Largest Hackathon presented by Bolt."
+        ],
+        [
+          "p",
+          "Runner up winners to the Silly Sh!t Challenge include:"
+        ],
+        [
+          "p",
+          "Skyboard is a collaborative, city-builder game powered by Reddit’s developer platform and built using Bolt. This app transforms the r/Skyboard subreddit into a living, breathing digital landscape — where Redditors drop tiles, construct buildings, and shape the world together."
+        ],
+        [
+          "p",
+          "The result? A minimalist, endlessly scrolling MMO where your subreddit is the game world. There’s no download, no launcher — just your browser and your imagination."
+        ],
+        [
+          "p",
+          "Play it today: r/Skyboard"
+        ],
+        [
+          "p",
+          "The Silly Sh!t Challenge within the hackathon asked developers to embrace the weird and wonderful:"
+        ],
+        [
+          "p",
+          "Skyboard nailed it by taking something familiar — the city-builder genre — and reimagining it in a Reddit way. It's a game built entirely out of community, creativity, and a bit of chaos."
+        ],
+        [
+          "p",
+          "The World's Largest Hackathon, presented by Bolt, brought together thousands of developers to build with AI and Bolt for a shot at $1M+ in prizes. From tools to games to complete absurdities, the event celebrated boundary-pushing builds. Additionally, Reddit runs a ton of hackathons throughout the year with cash prizes and if you're interested in keeping up with the latest you should join our developer community on r/devvit."
+        ],
+        [
+          "p",
+          "Reddit's Developer Platform + Bolt makes it easy to bring games, tools, and weird experiments to life — all within Reddit where online communities thrive. So whether you want to build the next big tower defense game or just something fun for your community, now's the time."
+        ],
+        [
+          "p",
+          "Check out developers.reddit.com to get started."
+        ]
+      ],
+      "date": "July 30, 2025",
+      "image": ""
+    },
+    {
+      "title": "Inside Pixelary: A Designer’s Take on Building Games at Reddit",
+      "body": [
+        [
+          "p",
+          "In November 2023, I launched the first version of Pixelary, a simple drawing and guessing game built using Reddit’s developer platform."
+        ],
+        [
+          "p",
+          "As a designer, I’m particularly interested in how the developer platform can foster new experiences for Reddit’s users. The platform enables the creation of everything from interactive games in post units to sophisticated moderation tools, allowing communities to personalize their spaces through code—and turning code itself into content."
+        ],
+        [
+          "p",
+          "What began as a hackathon project has evolved into a thriving game, attracting more than 65,000 subscribers. The insights gained from building Pixelary extend beyond game design, offering valuable lessons for creating engaging, scalable experiences in any context."
+        ],
+        [
+          "p",
+          "Guess what the drawing is on r/pixelary."
+        ],
+        [
+          "p",
+          "Posts on Reddit fade away from the feed after a few days. If a game’s lifespan is longer, it needs to continuously produce content to maintain engagement."
+        ],
+        [
+          "p",
+          "In Pixelary, every interaction creates new content: drawing produces new posts and guessing generates comments, which boosts visibility across Reddit. This “content flywheel” ensures that Pixelary remains visible and engaging—more content means more interaction, and more interaction leads to more content."
+        ],
+        [
+          "p",
+          "In a feed, user attention is fleeting. If your post looks the same every time, it risks being ignored as a repost."
+        ],
+        [
+          "p",
+          "For Pixelary, I focused on showcasing the drawings. The first screen changes with every post, which offers users a new visual to engage with and prevents the sense of repetition. The more unique and intriguing the first screen, the more likely it is that users will stop scrolling and start playing."
+        ],
+        [
+          "p",
+          "A game is only as good as its ability to get users to take an action. In Pixelary, I narrowed the focus to just a few key actions: submitting drawings and commenting. This simplicity helps reduce decision fatigue and encourages players to engage with the game on a deeper level. The game was designed to direct attention toward the most valuable interactions—those that contributed to the game’s ongoing content creation and distribution."
+        ],
+        [
+          "p",
+          "Pixelary is an asynchronous game. Players don’t need to be online at the same time to enjoy it."
+        ],
+        [
+          "p",
+          "This flexibility allows for a scalable experience. As the user base grows, we don’t want the game to be limited by the number of people playing at any given moment."
+        ],
+        [
+          "p",
+          "Asynchronous mechanics reduce the commitment threshold—players can hop in, contribute a guess, and leave. The increased volume of guesses and drawings only improves the overall game experience, as it increases the variety and quality of posts."
+        ],
+        [
+          "p",
+          "This approach also means that players don’t need to dedicate large chunks of time to enjoy the game, making it easier for the user base to expand."
+        ],
+        [
+          "p",
+          "In any community, moderation is key to maintaining a healthy, engaging experience. By pairing usernames with their actions—whether drawing or commenting—Pixelary encourages accountability and helps reduce trolling, creating a safer space for users to interact."
+        ],
+        [
+          "p",
+          "As Pixelary grew, I quickly realized that the way data was stored couldn’t keep up with the increased traffic. Initially, I stored all post data in a single object, but this approach became too slow. To fix it, I broke the data into smaller, more efficient pieces, optimizing how we queried the system. This change allowed Pixelary to scale and handle the growing user base more effectively."
+        ],
+        [
+          "p",
+          "Another challenge was the performance of Reddit’s legacy APIs. Some calls were slow, especially for international users, which led to slow load times and increased unsubscribe rates. Caching responses helped speed up the system, but it was a constant balancing act between performance and user experience."
+        ],
+        [
+          "p",
+          "Reddit's design system (RPL) presented challenges and opportunities. For example, RPL didn’t support a custom typeface, so I built a tool to convert text strings into a pixel font. It wasn’t a major change, but it helped reinforce Pixelary’s identity and gave it a unique feel."
+        ],
+        [
+          "p",
+          "Constraints—whether technical, design, or platform-based—force us to think more creatively and push the boundaries of what’s possible."
+        ],
+        [
+          "p",
+          "Pixelary is far from finished. There’s still much to explore, including:"
+        ],
+        [
+          "p",
+          "These ideas are just the beginning, and I’m excited to keep improving the game. You can dive into the open-source code for Pixelary here."
+        ],
+        [
+          "p",
+          "If you’re interested in building community games, I encourage you to explore Reddit’s developer platform documentation."
+        ]
+      ],
+      "date": "July 15, 2025",
+      "image": ""
+    }
+  ],
+  "terms": "/static/wave2_c/ee75712493baae85e734561e.png"
+}

@@ -1,0 +1,53 @@
+<article class="rd-post {{ 'promoted' if post.promoted }}" data-id="{{ post.id }}" data-community="{{ post.community }}">
+  <div class="rd-credit">
+    {% set personal = post.promoted or post.url.startswith('/user/') %}
+    <a href="{{ '/user/' ~ post.author ~ '/' if personal else '/r/' ~ post.community ~ '/' }}">
+      {% if post.promoted or post.icon %}<img alt="" src="{{ '/static/captured/606fedb97187d4239c9205f7.webp' if post.promoted else post.icon }}">{% else %}{{ icon('community-fill',24) }}{% endif %}
+      {{ 'u/' if personal else 'r/' }}{{ post.community }}
+    </a>
+    <span>•</span><time>{{ post.age }}</time>
+    {% if not personal %}<button class="rd-join" data-action="join" aria-pressed="{{ 'true' if post.joined else 'false' }}">{{ '已加入' if post.joined else '加入' }}</button>{% endif %}
+    <button class="rd-more" data-menu="more-{{ post.id }}" aria-label="打开用户操作">{{ icon('overflow-horizontal') }}</button>
+    <div class="rd-popup" id="more-{{ post.id }}" hidden>
+      {% if not post.promoted %}
+      <button data-action="followed">{{ icon('notifications') }}<span>{{ '取消关注帖子' if post.followed else '关注帖子' }}</span></button>
+      <button data-action="awarded">{{ icon('award') }}<span>{{ '撤销奖励' if post.awarded else '奖励' }}</span></button>
+      <button data-action="saved">{{ icon('save') }}<span>{{ '取消保存' if post.saved else '保存' }}</span></button>
+      {% endif %}
+      <button data-action="hidden">{{ icon('hide') }} {{ '取消隐藏' if post.hidden else '隐藏' }}</button>
+      <button data-dialog="report-dialog">{{ icon('report') }} 举报</button>
+      {% if post.promoted %}<a href="/out/advertising">{{ icon('info') }} 关于此广告</a><a href="/out/premium">{{ icon('premium') }} 厌倦了广告？</a>{% endif %}
+    </div>
+  </div>
+  <a class="rd-title" href="{{ post.url }}" data-visit="{{ post.id }}">{{ post.title }}{% if post.body %}<span class="rd-copy">{{ post.body }}</span>{% endif %}</a>
+  {% if post.image %}<div class="rd-media"><img class="blur" src="{{ post.image }}" alt=""><img class="picture" src="{{ post.image }}" alt="{{ post.title }}"></div>{% endif %}
+  {% if post.promoted %}<div class="rd-sponsor">dev.meta.ai <a href="{{ post.url }}">了解更多信息</a></div>{% endif %}
+  <div class="rd-tools">
+    <div class="rd-vote" data-vote="{{ post.vote }}">
+      <button data-action="upvote" aria-label="赞同" aria-pressed="{{ 'true' if post.vote==1 else 'false' }}">{{ icon('upvote') }}{{ icon('upvote-fill') }}</button>
+      {% set score=post.score+post.vote %}<span>{{ '投票' if post.promoted and not post.vote else (('%.1f' % (score/10000)) ~ '万' if score>=10000 else score) }}</span>
+      <button data-action="downvote" aria-label="反对" aria-pressed="{{ 'true' if post.vote==-1 else 'false' }}">{{ icon('downvote') }}{{ icon('downvote-fill') }}</button>
+    </div>
+    {% if post.promoted %}
+    <button data-dialog="ad-comments-{{ post.id }}" aria-label="转到评论">{{ icon('comment') }}{{ post.comment_count }}</button>
+    {% else %}
+    <a href="{{ post.url }}#comments" data-visit="{{ post.id }}" aria-label="转到评论">{{ icon('comment') }}{{ post.comment_count }}</a>
+    {% endif %}
+    {% if not post.promoted %}<button data-menu="repost-{{ post.id }}" aria-label="转载">{{ icon('rotate') }}{{ post.reposts or '' }}</button>{% endif %}
+    <button data-menu="share-{{ post.id }}">{{ icon('share') }}共享</button>
+    {% for action in ['repost','share'] %}
+    <div id="{{ action }}-{{ post.id }}" class="rd-popup" hidden>
+      {% if action=='share' %}<button data-copy>{{ icon('link') }} 复制链接</button>{% endif %}
+      {% if not post.promoted %}<a href="/submit?source_id=t3_{{ post.id }}">{{ icon('rotate') }} 转载</a>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  {% if post.promoted %}
+  <dialog class="rd-dialog" id="ad-comments-{{ post.id }}">
+    <button data-dismiss aria-label="关闭">{{ icon('close',20) }}</button>
+    <h2>评论 ({{ post.comment_count }})</h2>
+    <strong>{{ post.title }}</strong><p>暂无评论</p>
+    <a class="rd-primary" href="/user/{{ post.author }}/">u/{{ post.author }}</a>
+  </dialog>
+  {% endif %}
+</article>

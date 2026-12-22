@@ -1,0 +1,11 @@
+{% extends 'markets_base.html' %}
+{% block surface %}
+<link rel="stylesheet" href="/static/wave2_b/regions.css">
+<div class="wc-bread"><a href="/markets/">Markets</a><span>/</span><a href="/markets/world-economy/">Economy</a><span>/</span>Charts</div>
+<div class="wc-quotehead"><b>Economy</b><button data-menu="markets">Charts<span class="wc-down"></span></button></div>
+<nav class="wc-pills"><a class="wc-pill is-on" href="/markets/world-economy/charts-global-trends/">Global trends</a>{% for title,category in [('Inflation',1),('Employment',2),('Consumption',0),('Business and industrial production',3),('Government debt and budget',4),('Economic growth',5),('Banks and financial system',6),('Real estate and housing',0),('Trade and capital movements',0)] %}<a class="wc-pill" href="{{ '#trend-' ~ category if category and category<=trends|length else '/search/?q=' ~ (title|urlencode) }}">{{ title }}</a>{% endfor %}</nav>
+<style>.wc .wb-trend h2{font-size:28px;line-height:36px}.wc .wb-trend .wb-map{margin-top:87px}.wc .wb-trend>p{color:var(--ink)}</style>
+{% for trend in trends %}<section class="wc-group wb-trend" id="trend-{{ loop.index }}"><h2>{{ trend.title }}</h2><p>{{ trend.description }}</p>
+<img class="wb-map" src="{{ trend.image }}" alt="{{ trend.title }}"><h3>{{ trend.heading }}</h3><div class="wb-leaders">
+{% for row in trend['items'] %}<div>{% if row.logo %}<img src="{{ row.logo }}" alt="">{% endif %}{{ row.name }}<strong>{{ row.value }}</strong></div>{% endfor %}</div></section>{% endfor %}
+{% endblock %}

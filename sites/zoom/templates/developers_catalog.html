@@ -1,0 +1,30 @@
+{% extends 'developers_shell.html' %}
+{% block documentation %}
+<link rel="stylesheet" href="/static/developer-library.css">
+{% if path=='blueprints' %}{% include '_blueprints.html' %}{% else %}
+<main class="dev-collection {{path.split('?')[0]}}">
+{% if path=='blog' %}{% include '_developer_blog_masthead.html' %}
+{% if items and not topic and not request.args.get('q') %}
+{% set featured=items[0] %}
+<a class="blog-feature dev-card" href="{{featured.url}}"><div><small>{{featured.category}}</small><h2>{{featured.title}}</h2>
+{% if featured.body %}<p>{{featured.body[0][1]}}</p>{% endif %}
+<div class="post-author"><span>EA</span> Ekaansh Arora · Oct 27, 2025 · 6 min read</div></div></a>
+{% endif %}
+<nav class="post-topics" aria-label="Category"><strong>Category</strong><a href="/developers/blog" {% if not topic %}aria-current="page"{% endif %}>All</a>
+{% for name in categories|sort if 'Featured' not in name %}<a href="?topic={{name|urlencode}}" {% if topic==name %}aria-current="page"{% endif %}>{{name}}</a>{% endfor %}</nav>
+{% elif path.startswith('changelog') %}<header class="release-header"><small>Product updates</small><h1>Developer Changelog</h1><p>Keep track of changes and upgrades to the Zoom Developer platform.</p></header>
+<p class="release-notice">Have any questions about Changelogs? Discuss them with Zoom Developer Advocates on the <a href="/c/developers">Zoom Developer Forum</a>!</p>
+{% else %}<h1>{{entry.title}}</h1>{% endif %}
+<form class="dev-filters">
+{% if path.startswith('changelog') %}
+<select name="product" aria-label="Product" onchange="this.form.submit()"><option value="">All products</option><option {{'selected' if '?' in path}}>Meeting SDK</option></select>
+{% endif %}
+<select name="topic" aria-label="Filter by topic" onchange="this.form.submit()"><option value="">All topics</option>{% for name in categories %}<option {{'selected' if name==topic}}>{{name}}</option>{% endfor %}</select>
+<input type="search" name="q" value="{{request.args.get('q','')}}" placeholder="Search" aria-label="Search {{entry.title}}"><button>Search</button></form>
+<div class="dev-list">{% for row in items if not featured or row.position!=featured.position %}
+<a class="dev-card" href="{{row.url}}">
+{% if row.image %}<img src="/static/wave2_a/{{row.image}}" alt="">{% endif %}
+<div><small>{{row.category}}</small><h2>{{row.title}}</h2>{% if row.body %}<p>{{row.body[0][1]}}</p>{% endif %}</div></a>
+{% else %}<p>No results</p>{% endfor %}</div></main>
+{% endif %}
+{% endblock %}

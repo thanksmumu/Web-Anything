@@ -1,0 +1,34 @@
+{% extends 'markets_base.html' %}
+{% block surface %}
+{% if group=='futures' %}{% set linked=dict(linked,Energy='quotes-energy',Currencies='quotes-currencies',Metals='quotes-metals') %}{% endif %}
+{% if page.slug=='rates-long-term' %}{% set quotes=market_data.long_term.rows %}{% elif page.slug=='rates-investment-grade' %}{% set quotes=market_data.investment_g.rows %}{% endif %}
+{% set dominance=page.slug=='dominance' %}
+{% if group=='currencies' %}
+<style>
+.wc:has(#wb-filters) .wc-intro p{margin-bottom:36px}
+.wc .wc-scroll .wc-table{width:100%;min-width:1120px}
+.wc .wc-table :is(th,td){box-sizing:border-box;height:49px;padding:0 12px}
+.wc .wc-table :is(th,td):first-child{width:33%;text-align:left}
+.wc .wc-table :is(th,td):last-child{text-align:left;width:10%}
+.wc .wc-table td:first-child>span:first-child{vertical-align:middle}
+.wc .wc-table td:first-child>span:first-child img:first-child{right:0;bottom:0;top:auto!important;left:auto!important}
+.wc .wc-table td:first-child>span:first-child img:nth-child(2){left:0;top:0;right:auto!important;bottom:auto!important}
+</style>
+{% endif %}
+{% set crumbs=['Markets','Crypto market','Dominance chart'] if dominance else meta.crumbs %}
+<div class="wc-bread"><a href="/markets/">Markets</a><span>/</span><a href="/markets/{{ page.path.split('/')[2] }}/">{{ crumbs[1] }}</a><span>/</span>{% if group=='currencies' %}<a href="/markets/currencies/rates-major/">Rates</a><span>/</span>{% elif page.slug=='rates-long-term' %}<a href='/markets/corporate-bonds/rates-investment-grade/'>Rates</a><span>/</span>{% elif group=='futures' and page.slug!='quotes-all' %}<a href='/markets/futures/quotes-all/'>Quotes</a><span>/</span>{% endif %}{{ crumbs[2] }}</div>
+<div class="wc-quotehead"><b>{{ crumbs[1] }}</b><button data-menu="markets">{{ 'Dominance chart' if dominance else meta.heading }}<span class="wc-down"></span></button></div>
+{% set choice=request.args.get('list') if request.args.get('list') in meta.pills|default([]) else none %}
+{% if choice and choice not in linked %}{% set quotes=wb_list(group,choice) %}{% endif %}
+{% if not dominance %}<div class="wc-pills" id="wb-filters">{% for label in meta.pills %}{% if label.startswith('Create more') %}<a class="wc-box" href="{{ '/crypto-coins-screener/' if group=='cryptocurrencies' else '/bond-screener/' }}">{{ label }} {{ ico('markets0') }}</a>{% elif label in linked %}<a class="wc-pill {{ 'is-on' if not choice and page.path.endswith('/'+linked[label]) }}" href="/markets/{{ group }}/{{ linked[label] }}/">{{ label }}</a>{% else %}<button type="submit" form="wb-list" name="list" value="{{ label }}" class="wc-pill {{ 'is-on' if label==choice }}" aria-pressed="{{ 'true' if label==choice else 'false' }}">{{ label }}</button>{% endif %}{% endfor %}{% if group=='currencies' and not meta.pills|select('in',['Create more lists in Screener'])|list %}<a class="wc-box" href="/screener/">Create more lists in Screener {{ ico('markets0') }}</a>{% endif %}</div><form id="wb-list" method="get" hidden></form>{% endif %}
+<div class="wc-intro"><h1>{{ choice or page.title }}</h1>{% if not choice %}<p>{{ meta.description }}</p>{% endif %}</div>
+{% if dominance %}
+<div class="wc-values">{% for title,value,symbol in [('Bitcoin dominance','55.12%','BTC.D'),('Bitcoin market cap','919.05 B','BTC'),('Total market cap','1.67 T','TOTAL'),('Total value locked','','TOTAL_TVL')] %}<div><a href="/symbols/{{ symbol }}/?exchange={{ 'DEFILLAMA' if loop.last else 'CRYPTOCAP' }}">{{ title }}<strong>{{ value }}{% if loop.index in [2,3] %}<small> USD</small>{% endif %}</strong></a></div>{% endfor %}</div>
+<div class="wc-coins">{% for coin in meta.coins %}<button style="--accent:{{ ['#2962ff','#00c853','#ff9800','#00cfe8','#e40061','#43567f','#5333e1','#c34','#279185','#5976ca','#f00'][loop.index0] }}" aria-pressed="{{ 'true' if loop.index<6 or loop.last else 'false' }}"><i></i>{{ coin }}</button>{% endfor %}</div><canvas class="wc-dominance" hidden></canvas>
+{% else %}
+{% if meta.tabs %}<div id="wc-columns" class="wc-squares">{% for label in meta.tabs %}<button class="{{ 'is-on' if loop.first }}">{{ label }}</button>{% endfor %}</div>{% endif %}
+<div class="wc-scroll"><table class="wc-table"><thead><tr>{% for label in meta.heads %}<th><button data-col="{{ loop.index0 }}">{{ label }}{% if loop.first %}<small>{{ quotes|length if choice else {'quotes-all':497,'prices-all':2369,'rates-investment-grade':100,'rates-long-term':100}.get(page.slug,quotes|length) }}</small>{% endif %}</button></th>{% endfor %}</tr></thead>
+<tbody>{% for row in quotes %}<tr tabindex="0" data-link="{{ row.link }}"><td>{% if row.pair %}<span style="position:relative;display:inline-block;width:24px;height:24px;margin-right:12px"><img style="position:absolute;right:0;bottom:0;width:16px;height:16px;margin:0" src="{{ row.logo }}" alt=""><img style="position:absolute;left:0;top:0;width:16px;height:16px;margin:0" src="{{ row.pair }}" alt=""></span>{% elif row.logo %}<img src="{{ row.logo }}" alt="">{% else %}<span class="wc-letter">{{ row.ticker[:1] }}</span>{% endif %}<a href="{{ row.link }}">{{ row.ticker }}</a><span>{{ {'AUDUSD':'Australian Dollar / U.S. Dollar','USDCAD':'U.S. Dollar / Canadian Dollar'}.get(row.ticker,row.label) if group=='currencies' else row.label }}</span></td>{% for val in row.metrics %}<td class="{{ 'wc-up' if val.startswith('+') or 'buy' in val.lower() else 'wc-red' if val.startswith('−') or 'sell' in val.lower() }}">{% if loop.index==2 and row.flag %}<img class="wb-country" src="{{ row.flag }}" alt="">{% endif %}{% if val in ['Buy','Sell','Neutral','Strong sell'] %}{{ ico('quotes-major'+{'Buy':'10','Sell':'8','Neutral':'9','Strong sell':'11'}[val]) }}{% endif %}{{ val }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+<p class="wc-none" style="--ghost:url('{{ market_data.empty }}')" {% if quotes %}hidden{% endif %}>No symbols match your filters</p>
+{% endif %}
+{% endblock %}

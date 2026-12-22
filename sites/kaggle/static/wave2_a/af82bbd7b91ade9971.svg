@@ -1,0 +1,26 @@
+<svg width="70" height="70" viewBox="35 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Learn &#226;&#128;&#148; Icon Tiles (Slate)">
+
+<g id="Guides (15)">
+<g id="Guides (15)-grid">
+<g id="tile-intro-nlp-guide" clip-path="url(#clip0_0_1)">
+<g id="slate">
+<rect x="35" width="70" height="70" rx="8" fill="#DBF5E4"/>
+<g id="icon" clip-path="url(#clip1_0_1)">
+<path id="icon_2" d="M69.8 52.4L78.45 31H79.75L88.4 52.4H87.15L84.65 46.35H73.5L71.05 52.4H69.8ZM54.1 46.7L53.3 45.9L63 36.15C61.7 34.8167 60.4167 33.2167 59.15 31.35C57.9167 29.4833 57.1 27.9333 56.7 26.7H57.95C58.35 27.8 59.1167 29.2167 60.25 30.95C61.4167 32.6833 62.6 34.15 63.8 35.35C65.8667 33.25 67.6167 31.0667 69.05 28.8C70.4833 26.5333 71.3833 24.5 71.75 22.7H51.6V21.6H63.45V19.6H64.55V21.6H76.4V22.7H73C72.4667 24.7667 71.45 27 69.95 29.4C68.4833 31.7667 66.6833 34.0167 64.55 36.15L69.8 41.55L69.35 42.7L63.75 36.95L54.1 46.7ZM73.95 45.3H84.2L79.1 32.6L73.95 45.3Z" fill="#444746"/>
+</g>
+</g>
+
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect x="35" width="70" height="70" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="48" height="48" fill="white" transform="translate(46 11)"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,80 @@
+{% extends 'merchants_base.html' %}
+{% block title %}{{'Become an Uber Eats Partner' if signup else 'Become an Uber Eats Merchant Partner'}} | Uber Eats{% endblock %}
+{% block body_class %}wb-merchant {{'wb-signup' if signup}}{% endblock %}
+{% block merchant_header %}
+{% include '_merchant_header.html' %}
+{% endblock %}
+{% block content %}
+<section class="wb-partner"><div class="wb-split">
+  <h1>Take the next step with Uber Eats</h1>
+  <div class="wb-estimate">
+    {% if signup %}<h2>Restaurants in Los Angeles could earn <span>$36,000–$142,500</span> per year on Uber Eats</h2>
+    <button class="wb-link" data-open="wb-earn">How earnings are estimated</button>
+    {% else %}<h2>Unlock a new revenue stream</h2>{% endif %}
+    <label for="wb-search">Store name or address</label>
+    <div class="wb-search">{{graphic('search',16)}}<input id="wb-search" placeholder="{{'Main' if signup else 'Store name or address'}}" value="{{saved.store if saved}}" maxlength="120" list="wb-local-stores"></div>
+    <datalist id="wb-local-stores">{% for store in stores %}<option value="{{store.title}}">{% endfor %}</datalist>
+    <button class="dark action" data-open="wb-apply">{{'Continue a saved application' if saved else 'Get started'}}</button>
+    <details class="wb-ownership"><summary><u>Have an account or changing store ownership?</u>{{graphic('drop',14)}}</summary>
+      <div><b>Choose how to continue</b>
+      <button data-open="wb-apply">{{graphic('contact',24)}}<span>Continue a saved application<small>Pick up where you left off</small></span></button>
+      <a href="{{manager_path}}#access">{{graphic('profile',24)}}<span>Sign in to your account<small>Manage your existing stores</small></span></a>
+      <a href="/merchants/partner/manager/public/change-of-ownership/store-selection">{{graphic('store',24)}}<span>Start change of ownership<small>Buying or selling a store already on Uber Eats?</small></span></a></div>
+    </details>
+  </div>
+</div></section>
+{% if signup %}
+<section class="wb-ready"><strong>Ready to partner with Uber Eats?</strong><p>Get started online or by calling <button data-open="wb-help"><u>833-ASK-EATS</u></button></p></section>
+{% else %}
+<section class="wb-solutions"><div class="wb-wide"><h1>Find the right delivery solution</h1>
+  <p>Whether you want to reach more customers with Uber, use your own channels, or build an online storefront from scratch, there’s a solution for you.</p>
+  <div class="wb-pair">{% for item in solutions %}<article id="{{item.slug}}"><img src="/static/wave2_b/{{item.slug}}.webp" alt=""><h2>{{item.title}}</h2><p>{{item.summary}}</p><a class="pill dark" href="/merchants/us/en/services/{{'delivery-pickup' if item.slug=='listed' else 'uber-direct'}}">{{item.action}}</a></article>{% endfor %}</div>
+</div></section>
+{% endif %}
+<section class="wb-wide wb-why" id="why">
+{% if signup %}
+  <h2>Why Uber Eats</h2>
+  <div class="wb-trio">{% for image,title,copy in [('grow.svg','Expand your reach','Increase your visibility and gain new customers by featuring your restaurant on the Uber Eats app.'),('bag.webp','Deliver with confidence','Offer customers reliable and flexible delivery options with Uber’s powerful network of couriers behind you.'),('support.svg','Integrate seamlessly','Connect your POS system to streamline operations—fewer tools, more control.')] %}
+  <article><img src="/static/wave2_b/{{image}}" width="48" alt=""><h3>{{title}}</h3><p>{{copy}}</p></article>{% endfor %}</div>
+  </section><section class="wb-yellow"><div class="wb-wide wb-why"><h2>Customer success stories</h2><div class="wb-trio">
+  {% for story in stories %}<article><img src="/static/wave2_b/{{story.image}}" alt="{{story.name}}"><h3>{{story.name}}</h3><p>{{story.quote}}</p><p>{{story.author}}</p></article>{% endfor %}</div></div></section>
+  <section class="wb-wide wb-why"><h1 id="how">How it works</h1><div class="wb-timeline">{% for image,title,copy in [('start','Sign up for Uber Eats','Then share a few business details, like your location and license, so we can verify your account and get you set up.'),('plan','Choose the right plan for you','Select your preferred delivery option: connect with delivery people on the Uber platform or use your own staff. Want to offer customer pickup? Contact us or your account manager, and we’ll handle the rest.'),('sell','Start taking orders','Upload your menu or catalog and start reaching new customers.')] %}
+  <article><img src="/static/wave2_b/{{image}}.webp" alt=""><div><b>Step {{loop.index}}: {{title}}</b><p>{% if loop.first %}When you’re ready, fill out our <a href="#wb-search"><u>signup form</u></a>. {% endif %}{{copy}}{% if loop.last %} If you still have questions, you can find answers in the <a href="/merchants/partner/us/en/academy"><u>Uber Eats Merchant Academy</u></a>.{% endif %}</p></div></article>{% endfor %}</div>
+  <h2 id="faq">Questions? We've got answers.</h2>
+  {% for faq in faqs %}<details><summary>{{faq.question}}{{graphic('down',16)}}</summary>{{faq.answer}}</details>{% endfor %}
+{% else %}
+  <h1>From day one to peak demand—Uber helps you deliver with confidence</h1>
+  <div class="wb-trio">{% for image,title in [('insights','Make smarter decisions with global and local insights'),('connections','Build stronger customer connections'),('tools','Move faster with flexible, easy-to-integrate tools')] %}<article><img width="48" src="/static/wave2_b/{{image}}.webp" alt=""><h3>{{title}}</h3></article>{% endfor %}</div>
+  <a class="pill dark" href="/merchants/us/en/why-uber">Check out the Uber advantage</a></section>
+  <section class="wb-yellow"><div class="wb-pair wb-wide"><div><h2>Discover how businesses are delivering with Uber</h2><p>From big chains to local favorites, businesses across industries and sizes trust Uber to help them serve customers and scale delivery—on their own terms.</p><a class="pill dark" href="/merchants/partner/us/en/resources/success-stories">Explore all success stories</a></div><img src="/static/wave2_b/advantage.webp" alt=""></div></section>
+  <section class="wb-why wb-wide"><h1>Built for every kind of business</h1><p>No matter what you sell or how you operate, Uber has solutions that make delivery work for you.</p>
+  <div class="wb-kinds">{% for card in businesses %}<a href="{{card.path|partner_link}}"><img src="/static/wave2_b/{{card.image}}" alt=""><h3>{{card.title}} {{graphic('arrow',24)}}</h3></a>{% endfor %}</div>
+  <nav class="wb-business-nav"><button data-scroll="-1" disabled class="round" aria-label="Previous">{{graphic('right',24)}}</button><button data-scroll="1" class="round" aria-label="Next">{{graphic('right',24)}}</button></nav></section>
+  <section class="wb-resources"><div class="wb-wide wb-why"><h1>More than a platform—a partner</h1><p>With delivery insights, support tools, and resources built for merchants, Uber helps you deliver smarter, adapt faster, and keep your business moving forward.</p><div class="wb-trio">
+    <a href="/merchants/us/en/resources/learning-center"><img width="24" src="/static/wave2_b/4903bc5c713f8e3e24.png" alt=""><h3>Resource Library</h3><u>Browse tools and tips</u></a>
+    <button data-open="wb-help"><img width="24" src="/static/wave2_b/467af5ed2182f83155.webp" alt=""><h3>Merchant Support</h3><u>Call our team for help</u></button>
+    <a href="/merchants/us/en/resources/articles"><img width="24" src="/static/wave2_b/5b45eb6d2299c8ed9f.webp" alt=""><h3>Insights Hub</h3><u>Explore marketing strategies</u></a></div></div></section>
+  <section class="wb-why wb-cta"><h1>Ready to deliver your way?</h1><p>Get started with Uber’s flexible merchant platform and reach customers on your terms.</p><a class="pill dark" href="{{signup_path}}">Sign up for Uber Eats</a>
+{% endif %}
+</section>
+<dialog id="wb-earn" class="sheet"><button data-close aria-label="Close">{{icon('cross')}}</button><h2>How earnings are estimated</h2><p>Estimates are based on annual earnings for restaurants in Los Angeles on Uber Eats. Actual earnings vary by store.</p><button class="action dark" data-close>Done</button></dialog>
+<dialog id="wb-apply">
+  <form class="wb-form" method="post">
+    <h2><button type="button" data-close aria-label="Close form">{{graphic('arrow',24)}}</button>Let's set up your store</h2>
+    <fieldset><legend>Primary contact info</legend><p>Enter business email and phone to set up store</p><p>Add you business email to set up your store account</p>
+      <div class="wb-fields"><label>First name<input name="first" value="{{details.get('first','Alex')}}" required></label><label>Last name<input name="last" value="{{details.get('last','Morgan')}}" required></label>
+      <label>Business email<input name="email" type="email" value="{{details.get('email','alex.morgan@example.com')}}" required></label><label>Contact phone<input name="phone" type="tel" value="{{details.get('phone','')}}" placeholder="+1"></label></div>
+    </fieldset>
+    <fieldset><legend>Store details</legend>
+      <label>Store name<input name="store" maxlength="120" placeholder="Sam's Pizza (123 Main Street)" required></label>
+      <div class="wb-fields">{% for key,label in [('business','Business type'),('cuisine','Cuisine type')] %}<label>{{label}}<select name="{{key}}">{% if key=='cuisine' %}<option value="">Select...</option>{% endif %}{% for entry in choices if entry.kind==key %}<option {{'selected' if entry.label==details.get(key)}}>{{entry.label}}</option>{% endfor %}</select></label>{% endfor %}</div>
+      <label>Store address<input name="address" list="wb-address-options" maxlength="200" value="{{details.get('address','')}}" placeholder="Store address" required></label>
+      <datalist id="wb-address-options">{% for row in addresses %}<option value="{{row.address}}">{% endfor %}</datalist>
+      <label class="wb-sms"><input name="sms" type="checkbox" {{'checked' if not saved or details.sms}}> Opt in to SMS text messages</label><small>You’ll receive important account updates regarding your store which you represent on Uber Eats.</small>
+    </fieldset>
+    <p>By clicking "Get started", you agree to <a href="{{destination('/terms')}}">Uber Eats Merchant Terms and Conditions</a> and acknowledge you have read the <a href="{{destination('/privacy')}}">Privacy Notice</a>.</p>
+    <footer><button class="dark">Get started</button></footer>
+  </form>
+  <aside><h1>Restaurants in Los Angeles could earn $36,000–$142,500 per year on Uber Eats</h1><button class="wb-link" data-open="wb-earn">How earnings are estimated</button></aside>
+</dialog>
+{% endblock %}

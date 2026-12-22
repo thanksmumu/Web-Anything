@@ -1,0 +1,15 @@
+{% extends 'work_shared.html' %}
+{% block title %}Notebooks | Kaggle{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_a.css">{% endblock %}
+{% block panel %}
+<h1 class="wc-doc-title">How to Use Kaggle</h1>
+<div class="wc-doc ca-manual"><article><button class="wc-btn plain" data-markdown>{{ symbol('content_copy',18) }}Copy as Markdown</button>
+{% for block in page.blocks %}
+{% if block.tag in ['h2','h3','h4','h5'] %}<{{ block.tag }} id="section-{{ block.position }}">{{ block.body }}</{{ block.tag }}>
+{% if loop.first %}<p class="manual-summary"><strong>Explore and run machine learning code with Kaggle Notebooks, a cloud computational environment that enables reproducible and collaborative analysis</strong></p>{% endif %}
+{% elif block.tag=='li' %}{% if loop.first or loop.previtem.tag!='li' %}<ul>{% endif %}<li>{{ block.body }}</li>{% if loop.last or loop.nextitem.tag!='li' %}</ul>{% endif %}
+{% elif block.tag=='pre' %}<pre>{{ block.body }}</pre>{% else %}<p>{{ block.body|e|replace('Create &gt; New Notebook .', '<code>Create &gt; New Notebook</code>.'|safe)|replace('File &gt; Language','<code>File &gt; Language</code>'|safe)|replace('File &gt; Editor Type .','<code>File &gt; Editor Type</code>.'|safe)|replace('under the File menu','under the <code>File</code> menu'|safe) }}</p>{% endif %}
+{% endfor %}</article>
+<aside>{% for href,label in page.nav if href!='/docs/notebooks' %}<a href="{{ href }}">{{ symbol('chevron_right',16) }}{{ label }}</a>{% endfor %}
+<details open><summary>{{ symbol('expand_more',18) }} Notebooks</summary>{% for block in page.blocks if block.tag=='h3' %}<a href="#section-{{ block.position }}">{{ symbol('chevron_right',14) }}<span>{{ block.body }}</span></a>{% endfor %}</details></aside></div>
+{% endblock %}

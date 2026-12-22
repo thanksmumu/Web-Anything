@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% from '_address.html' import address with context %}
+{% block title %}Find Eats In Your City | All Cities | Uber Eats{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_a.css">{% if selected %}<script defer src="/static/wave2_a.js"></script>{% endif %}{% endblock %}
+{% block body_class %}wa-location{% endblock %}
+{% block content %}
+<section class="wa-hero" {% if selected %}data-place="{{selected.name}}{{', ' ~ selected.region if selected.region != selected.name else ''}}"{% endif %}>
+  <img src="/static/wave2_a/left.svg" alt=""><img src="/static/wave2_a/right.svg" alt="">
+  <div><h2>{{'Food delivery in ' ~ country.name if country else 'Food delivery in ' ~ selected.name if selected else 'Order your favorites with Uber Eats'}}</h2>{{ address() }}</div>
+</section>
+<section class="wa-directory">
+  {% if selected %}<a href="/location">All Cities in United States</a>{% endif %}
+  {% if regions %}<h1>{{ selected.region if selected else 'All Cities in United States' }}</h1>{% endif %}
+  {% for name, region in regions.items() %}
+    <h2><a href="{{region.path}}">{{region.name}}</a></h2>
+    <div>{% for city in region.cities %}<a href="{{city.path if city.path.startswith('/city/') else '/location?place=' ~ city.path|urlencode}}">{{city.name}}</a>{% endfor %}</div>
+  {% endfor %}
+  {% if not selected %}<h2 id="all-countries">{{country.name if country else 'All Countries'}}</h2>
+  <div>{% for entry in countries %}<a href="{{entry.path.split('#')[0]}}">{{entry.name}}</a>{% endfor %}</div>{% endif %}
+</section>
+{% endblock %}

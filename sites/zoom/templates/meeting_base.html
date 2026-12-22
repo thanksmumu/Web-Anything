@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_b.css">{% if meeting is defined %}<link rel="stylesheet" href="/static/schedule.css">{% endif %}{% endblock %}
+{% block scripts %}<script src="/static/wave2_b.js"></script>{% if request.path.startswith('/meeting') or request.path=='/wc/meetings' %}<link rel="stylesheet" href="/static/meeting_picker.css"><script src="/static/meeting_picker.js" data-today="{{today}}"></script>{% endif %}{% endblock %}
+{% macro vector(name,size=16) %}<span class="z-icon" style="width:{{size}}px;height:{{size}}px" aria-hidden="true">{{vectors[name]|safe}}</span>{% endmacro %}
+{% macro account() %}<a class="avatar" href="/profile" aria-label="我的账户">{{current_user.last_name[0]|lower}}</a>{% endmacro %}
+{% macro rangebox() %}<div class="b-range"><input aria-label="开始日期" data-date="start" value="{{range_start}}" placeholder="开始日期"><span>-</span><input aria-label="结束日期" data-date="end" value="{{range_end}}" placeholder="结束日期"></div>{% endmacro %}

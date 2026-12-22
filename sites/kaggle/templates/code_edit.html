@@ -1,0 +1,29 @@
+{% extends 'code_base.html' %}
+{% block title %}{{ book.title }} | Kaggle{% endblock %}
+{% block content %}
+<div class="nb nb-editor" data-path="{{ book.path }}" data-parent="{{ book.parent or '' }}">
+  <div class="nb-row"><a href="{{ book.path or book.parent or '/code' }}" aria-label="Back" class="kg-round">{{ sym('arrow_back') }}</a>
+    <input aria-label="Notebook title" class="nb-title" maxlength="150" value="{{ book.title }}">
+    <button class="nb-btn" data-tool="Share">{{ sym('share',18) }} Share</button><button class="nb-btn nb-black" data-save>Save Version</button></div>
+  <nav class="editor-menus">{% for name,options in [('File',['Import Notebook','Save Version']),('Edit',['Undo','Redo','Select All']),('View',['Notebook','Table of Contents']),('Run',['Run All','Run cell']),('Settings',['Show output','Hide output']),('Add-ons',['Add Input','Upload']),('Help',['Documentation'])] %}<details><summary>{{ name }}</summary><div>{% for label in options %}<button data-tool="{{ label }}">{{ label }}</button>{% endfor %}</div></details>{% endfor %}</nav>
+  <aside class="editor-panel"><h3>Notebook</h3><div class="nb-row"><button class="nb-btn" data-tool="Add Input">{{ sym('add',18) }} Add Input</button><button class="nb-btn" data-tool="Upload">Upload</button></div>
+    <details open><summary>Input</summary><div id="editor-inputs">{% for title,path in book.sources %}<a href="{{ path }}">{{ title }}</a>{% endfor %}</div>
+      <div class="editor-empty"><img src="/static/wave2_b/notebook/no-results-light.svg" alt=""><strong>No input attached</strong>Attach a Kaggle dataset, model, or competition</div></details>
+    <details open><summary>Output</summary><div id="editor-output">/kaggle/working</div></details>
+    <details open><summary>Table of Contents</summary><div id="editor-toc"></div>
+      <div class="editor-empty"><img src="/static/wave2_b/notebook/notepad-light.svg" alt=""><strong>No sections detected</strong>Add markdown headers to add a section</div></details>
+  </aside>
+  <div class="nb-row nb-tools"><button class="kg-round" data-tool="Undo" aria-label="Undo">{{ sym('undo',20) }}</button><button class="kg-round" data-tool="Redo" aria-label="Redo">{{ sym('redo',20) }}</button><button class="kg-round" data-tool="Run cell" aria-label="Run selected cell">{{ sym('play_arrow',22) }}</button><button class="nb-btn" data-all>{{ sym('fast_forward',18) }}Run All</button><button class="nb-btn" data-add="code">{{ sym('add',18) }}Code</button><button class="nb-btn" data-add="markdown">{{ sym('add',18) }}Markdown</button>
+    {% for action,icon in [('Cut','content_cut'),('Copy','content_copy'),('Paste','content_paste')] %}<button class="kg-round" data-tool="{{ action }}" aria-label="{{ action }}">{{ sym(icon,18) }}</button>{% endfor %}
+    <span class="nb-end" id="session-state" role="status">Draft Session</span>
+    <button class="kg-round" aria-label="Start Session" data-tool="Power">{{ sym('power_settings_new',20) }}</button>
+    <button class="kg-round" aria-label="Restart Session" data-tool="Restart">{{ sym('loop',20) }}</button>
+    <button class="kg-round" data-tool="Notebook" aria-label="Toggle Notebook panel">{{ sym('vertical_split',20) }}</button>
+    <label class="kg-round" title="Import Notebook">{{ sym('upload',18) }}<input type="file" accept=".ipynb,.py" hidden></label></div>
+  <section class="nb-cells">{% for item in book.cells %}{{ cell(item,true) }}{% endfor %}</section>
+  {% for kind in ['code','markdown'] %}<template id="nb-{{ kind }}">{{ cell({'kind':kind,'text':''},true) }}</template>{% endfor %}
+  <dialog class="nb-dialog"><form method="dialog"><h2>Save Version</h2><label>Version name<input name="note" maxlength="200" placeholder="Version {{ book.version+1 }}"></label><div class="nb-row"><button value="cancel">Cancel</button><button value="save" class="nb-btn nb-black nb-end">Save</button></div></form></dialog>
+  <dialog class="nb-dialog" id="editor-picker"><form method="dialog"><button class="nb-end nb-btn">Close</button></form><h2>Add Input</h2><input type="search" aria-label="Search datasets" placeholder="Search datasets">{% for title in editor_sources %}<button class="nb-source" data-source>{{ title }}</button>{% endfor %}</dialog>
+  <input type="file" hidden id="editor-upload" multiple>
+</div>
+{% endblock %}

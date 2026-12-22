@@ -1,0 +1,11 @@
+{% extends 'markets_base.html' %}
+{% block surface %}
+<div class="wc-bread"><a href="/markets/">Markets</a><span>/</span>{{ 'USA' if page.slug=='usa' else country.name }}</div>
+<h1 class="wc-quotehead wb-region" style="margin-block:0;font:inherit"><button data-menu="markets">{% if country.flag %}<img src="{{ country.flag }}" alt="">{% endif %}{{ country.name }}<span class="wc-down"></span></button></h1>
+{% for section in country.groups %}
+<section class="wc-group"><h2><a href="{{ section.link or ['/markets/indices/quotes-major/','/markets/stocks-usa/','/markets/world-economy/'][0 if loop.first else 2 if loop.last else 1] }}">{{ section.title }}{{ ico('markets0') }}</a></h2>
+<div class="wc-film"><div class="wc-tickers">{% for card in section.cards %}
+<div class="wc-tick {{ 'is-on' if loop.first }}"><button aria-label="Show {{ card.label }} chart" data-symbol="{{ card.link.split('/')[2] }}"></button>{% if card.logo %}<img src="{{ card.logo }}" alt="">{% endif %}<a href="{{ card.link }}">{{ card.label }}</a></div>{% endfor %}</div><button class="wc-next" aria-label="Scroll to the right">{{ ico('markets0') }}</button></div>
+<div class="wc-graph"><canvas hidden></canvas><div class="wc-tools"><button class="wc-box" title="Get widget" data-widget>{{ ico('markets11') }}</button><div class="wc-switch"><button class="is-on" aria-label="Chart style area" data-style="area">{{ ico('markets12') }}</button><button aria-label="Chart style candles" data-style="candles">{{ ico('markets13') }}</button></div><a class="wc-box" aria-label="Launch full chart" href="/chart/?symbol={{ section.cards[0].link.split('/')[2] }}">{{ ico('markets14') }}</a></div></div></section>
+{% endfor %}
+{% endblock %}

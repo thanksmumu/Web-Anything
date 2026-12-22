@@ -1,0 +1,14 @@
+{% from '_icons.html' import symbol %}
+{% from 'work_shared.html' import vote with context %}
+{% macro grid(items) %}
+<div class="wc-grid">{% for item in items %}
+<article class="wc-card" data-item data-votes="{{ item.votes }}" data-tags="{{ 'Kaggler' if item.section=='Community Benchmarks' or item.source=='mine' else 'Organization' }} {{ item.section }}" data-creator="{{ item.info[1] }}" data-models="{{ item.rankings|map('first')|join('|') }}">
+  <a href="{{ item.href }}" class="{{ 'wc-competition' if item.section=='Competitions' }}">
+  {% if item.section in ['Competitions','Datasets'] and item.pics %}<img src="{{ item.pics[0] }}" class="wc-cover" alt="">{% endif %}
+  <div class="wc-card-intro"><h3>{{ item.title }}{% if item.sourced %}<small>Sourced</small>{% endif %}</h3><p>{{ item.info[0] }}</p>
+  <div class="wc-brand">{% if item.icon %}<img src="{{ item.icon }}" alt="">{% endif %}{{ item.info[1] }}</div></div>
+  {% if item.rankings %}<div class="wc-ranks">{% for model,score in item.rankings %}<div><span>#{{ loop.index }} &nbsp;{{ model }}</span><b>{{ score }}</b>{% if item.pics[loop.index0] %}<img src="{{ item.pics[loop.index0] }}" alt="">{% endif %}<i style="width:{{ [100,score.rstrip('%')|float]|min }}%"></i></div>{% endfor %}<p>{{ item.info[-1] }}</p></div>
+  {% else %}<p class="wc-sub">{{ item.info[2:]|join(' · ') }}</p>{% endif %}</a>
+  <div class="wc-line">{% if 'arrow_drop_up' in item.footer %}{{ item.footer[:-2]|join(' ') }}{{ vote(item,'vote') }}{% else %}{{ item.footer|join(' · ') }}{% endif %}</div>
+</article>{% endfor %}</div>
+{% endmacro %}

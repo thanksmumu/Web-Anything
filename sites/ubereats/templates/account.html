@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Account | Uber Eats{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/commerce.css">{% endblock %}
+{% block content %}<article class="receipt purchase"><h1>{{profile.name}}</h1>
+<form method="post"><button class="pill" name="logout">Sign out</button></form>
+<nav class="categories"><a class="pill" href="/orders">Orders</a><a class="pill" href="/favorites">Favorites</a><a class="pill" href="/meal-plan">Meal plan</a></nav>
+<form method="post"><h2>Saved addresses</h2><label>Home<input type="text" name="address" value="{{profile.address}}" required maxlength="150"></label>
+<h2>Payment methods</h2>{% for method in methods %}<p><label><input type="radio" name="method" value="{{method.method}}" {{'checked' if method.selected}}> {{method.method}}</label></p>{% endfor %}<button class="action dark">Save changes</button></form>
+<form method="post"><h2>Uber One</h2><p>{{'Membership active' if member else '$0 Delivery Fee on eligible orders'}}</p><button class="action" name="membership">{{'Cancel membership' if member else 'Join Uber One'}}</button></form></article>{% endblock %}

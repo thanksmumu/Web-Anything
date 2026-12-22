@@ -1,0 +1,12 @@
+{% extends 'near_me_layout.html' %}
+{% block title %}Uber Eats{% endblock %}
+{% block content %}
+<div class="wc-shopping">
+  <h2>All categories</h2><p>10220 categories</p>
+  <nav class="wc-directory" aria-label="All categories">
+  {% for column in categories|batch(2555) %}
+    <div>{% for category in column %}<a href="{{category.path}}">{{category.name}}</a>{% endfor %}</div>
+  {% endfor %}
+  </nav>
+</div>
+{% endblock %}

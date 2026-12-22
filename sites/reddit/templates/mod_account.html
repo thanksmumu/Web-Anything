@@ -1,0 +1,7 @@
+{% if session.get('signed_out') %}
+<header class="wc-guest"><a href="/">{{ icon('reddit',76) }}</a><a href="/login/">登录</a></header>
+{% else %}
+{% include '_header.html' %}
+<dialog id="mod-avatar" class="rd-dialog"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>编辑虚拟形象</h2><a href="/user/me/">{{ icon('profile-fill',48) }} u/{{ current_user.username }}</a></dialog>
+<dialog id="mod-achievements" class="rd-dialog"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>成就</h2><a href="/user/me/">{{ icon('award',32) }} u/{{ current_user.username }}</a></dialog>
+{% endif %}

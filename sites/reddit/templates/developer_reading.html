@@ -1,0 +1,46 @@
+{% from '_captured_icons.html' import captured_icon %}
+<header>
+  <a href="/developers"><img src="{{ portal.illustrations[0] }}" alt="Reddit for Developers"></a>
+  <button class="wc-version" data-menu="docs-version">0.15 {{ icon('caret-down',14) }}</button>
+  <div class="rd-popup" id="docs-version" hidden><a href="/developers/docs">0.15</a><a href="/developers/docs/blog">Changelog</a></div>
+  <button data-pref="theme" data-value="{{ 'light' if shell_preferences.theme=='dark' else 'dark' }}" aria-label="Toggle theme">{{ captured_icon('theme') }}</button>
+  <label class="wc-doc-search">{{ icon('search',18) }}<input type="search" placeholder="Search" aria-label="Search"><kbd>⌘</kbd><kbd>K</kbd></label>
+</header>
+<div class="wc-reading">
+  {% if page=='docs' %}
+  <aside>
+    {% set groups={0:'Introduction',3:'Build your app',5:'Launch your app',9:'Capabilities',22:'Resources'} %}
+    {% for label in portal.nav %}
+      {% if loop.index0 in groups %}<h3>{{ groups[loop.index0] }}</h3>{% endif %}
+      {% if loop.index0 in [3,4,9,10,11,14,16,17,18,20,21] %}
+        <details><summary>{{ label }}{{ icon('caret-right',18) }}</summary>
+          <a href="{{ '/developers/new/terms?track=games' if loop.index0==3 else '/developers/new/terms?track=moderation' if loop.index0==4 else '/developers/docs?section='~loop.index0 }}">{{ label }}</a>
+        </details>
+      {% else %}
+        <a class="{{ 'selected' if section_id==loop.index0 }}" href="{{ guide_links.get(label, '/developers/docs' if loop.first else '/developers/docs/blog' if label=='Changelog' else '/developers/docs?section=' ~ loop.index0) }}">{{ label }}{% if loop.index0==8 %} {{ captured_icon('external') }}{% endif %}</a>
+      {% endif %}
+    {% endfor %}
+  </aside>
+  <article>
+    {% set current=portal.nav[section_id] if 0<section_id<portal.nav|length else portal.nav[0] %}
+    <nav class="wc-crumb"><a href="/developers/docs" aria-label="Home">{{ captured_icon('breadcrumb') }}</a>{{ icon('caret-right',12) }}<span>{{ current }}</span></nav>
+    {% if section_id and current!=portal.nav[0] %}
+      <h1>{{ current }}</h1>
+      {% for tag,text in portal.get('sections',{}).get(current,[]) %}<{{ tag }}>{{ text }}</{{ tag }}>{% else %}<a href="/developers/docs">Welcome to Devvit</a>{% endfor %}
+    {% else %}
+      <h1>{{ portal.docs[0] }}</h1>
+      <p>Devvit allows you to build interactive games and apps that live on Reddit. Build experiences that can earn up to $167,000 per app with our <a href="?section=8">Reddit Developer Funds</a>.</p>
+      <p>Build community games like <a href="/developers/apps?q=Hot+and+Cold">Hot and Cold</a>, <a href="/developers/apps?q=Sword+and+Supper">Sword and Supper</a>, and <a href="/developers/apps?q=Honk">Honk</a>, or create <a href="/developers/new/terms?track=moderation">custom mod tools</a> to empower your community.</p>
+      <p><b>More examples:</b> <a href="{{ guide_links['App Showcase'] }}">App Showcase</a></p>
+      <p><b>Questions?</b> Join <a href="/r/Devvit/">r/devvit</a> or our <a href="?destination=Discord">Discord</a>.</p>
+      {% for label in ['Build Games','Create Mod Tools'] %}<a id="{{ 'games' if loop.first else 'moderation' }}" class="wc-doc-tile" href="/developers/new/terms?track={{ 'games' if loop.first else 'moderation' }}"><img src="{{ portal.illustrations[loop.index] }}" alt="">{{ label }}</a>{% endfor %}
+      <a class="wc-next" href="?section=1"><small>Next</small><b>Devvit Technical Overview »</b></a>
+    {% endif %}
+  </article>
+  {% else %}
+  <aside><h3>Recent posts</h3>{% for entry in portal.blog %}{% if loop.changed(entry.date[-4:]) %}<h2>{{ entry.date[-4:] }}</h2>{% endif %}<a href="?post={{ loop.index0 }}">{{ entry.title }}</a>{% endfor %}</aside>
+  <article>{% set post=portal.blog[selected] if 0<=selected<portal.blog|length else portal.blog[0] %}<h1>{{ post.title }}</h1><small>{{ post.date }} · {{ post.read_time }} min read</small>{% if post.image %}<img src="{{ post.image }}" alt="">{% endif %}{% for tag,text in post.body %}<{{ tag }}>{{ text }}</{{ tag }}>{% endfor %}</article>
+  {% endif %}
+</div>
+<button class="wc-ask" data-dialog="docs-help">{{ icon('snoo',24) }}Ask AI</button>
+<dialog class="rd-dialog" id="docs-help"><button data-dismiss aria-label="Close">{{ icon('close',18) }}</button><h2>Ask AI</h2><form action="/developers/docs"><input type="search" name="q" placeholder="Search" required><button class="rd-primary">Search</button></form></dialog>

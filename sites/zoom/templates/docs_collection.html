@@ -1,0 +1,5 @@
+{% extends 'docs_workspace.html' %}
+{% block collection_header %}
+<h1>{{{'mine':'我的文档','shared':'共享文件夹','starred':'已加星标','trash':'废纸篓'}[view]}}</h1>
+{% if view in ['mine','shared'] %}<div class="canvas-create"><button data-dialog="create" aria-label="创建">{{artwork('docs0',28)}}</button><button data-new="docs">{{artwork('docs1',18)}}新建文档</button><button data-dialog="templates">使用模板</button></div>{% endif %}
+{% endblock %}

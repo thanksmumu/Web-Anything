@@ -1,0 +1,14 @@
+{% extends 'markets_base.html' %}
+{% block header %}{% with active_nav='broker-profile' %}{% include '_header.html' %}{% endwith %}{% endblock %}
+{% block surface %}
+<link rel="stylesheet" href="/static/wave2_b/regions.css">
+{% if profile.banner %}<div class="broker-banner wb-provider-banner">{% if profile.warning %}<small>{{ profile.warning }}</small>{% endif %}<img src="{{ profile.banner }}" alt="{{ broker.name }}"></div>{% endif %}
+<div class="wc-bread"><a href="/brokers/">Brokers</a><span>/</span>{{ broker.name }}</div>
+<div class="wc-identity"><img src="{{ profile.logo or broker.image }}" alt=""><div><h1>{{ broker.name }} <small>{{ 'Exchange' if broker.name=='OKX' else 'Broker' }}</small></h1>
+<div class="wc-rating"><button data-rating aria-label="Genuine rating by TradingView">{{ ico('Pepperstone6') }} {{ broker.rating }} {{ ico('Pepperstone7') }}</button><button data-awards>Best 2025</button></div>
+<div class="wc-stats"><a href="#reviews"><strong>Ratings</strong>{{ broker.reviews }}</a>{% for label,count in profile.stats %}<span><strong>{{ label }}</strong>{{ count }}</span>{% endfor %}</div></div>
+<a class="wc-box wc-end" href="/chart/?trade-now={{ broker.name }}">Trade</a><a class="wc-black" href="{{ broker.href.rstrip('/') }}/open-account/">Open account {{ ico('Pepperstone13') }}</a></div>
+<div class="wc-tabs"><a class="is-on" href="{{ broker.href }}">Overview</a>{% if broker.name=='OKX' %}<a href="/broker/OKX/reviews/">Reviews</a><a href="/broker/OKX/publications-ideas/">Publications</a>{% else %}<a href="#reviews">Reviews</a>{% endif %}</div>
+{% if broker.promotion %}<section class="wb-promo"><div><h2>{{ broker.promotion }}</h2><p>{{ profile.promotion }}</p></div><a class="wc-black" href="{{ broker.href.rstrip('/') }}/open-account/">Learn more</a></section>{% endif %}
+<section class="wc-broker" id="reviews"><h2>Reviews</h2><div class="wc-film"><div class="wc-reviews">{% for text in profile.reviews %}<button class="wc-review"><p>{{ text }}</p></button>{% endfor %}</div><button class="wc-next" aria-label="Scroll to the right">{{ ico('markets0') }}</button></div></section>
+{% endblock %}

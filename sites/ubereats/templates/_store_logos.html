@@ -1,0 +1,4 @@
+<div class="wc-rail wc-brands">{% for store in stores %}
+  <a href="{{store.href}}{% if selected %}?product={{selected.path.split('/')[-1]}}{% endif %}"><img src="/static/wave2_c/{{store.image}}" alt="">
+    {% if store.deal %}<b>{{store.deal}}</b>{% endif %}{{store.title}}<small>{{store.eta}}</small></a>
+{% endfor %}</div>

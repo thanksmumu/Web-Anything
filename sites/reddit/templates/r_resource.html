@@ -1,0 +1,9 @@
+{% extends 'r_layout.html' %}
+{% block community %}
+<main class="r-reference">
+  <a class="r-pill" data-back href="/r/{{ sub.name }}/">{{ icon('arrow-back') }} 返回</a>
+  <h1>{{ domain or label }}</h1>
+  {% if domain %}<label>链接<input readonly value="{{ label }}" aria-label="链接"></label>
+  <button class="r-pill r-solid" data-copy-reference>{{ icon('link') }}复制链接</button>{% endif %}
+</main>
+{% endblock %}

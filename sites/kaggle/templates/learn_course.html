@@ -1,0 +1,27 @@
+{% extends 'code_base.html' %}
+{% block title %}{{ course.title }} | Kaggle Learn{% endblock %}
+{% block content %}
+{% set done=lessons|sum(attribute='done') %}
+<div class="nb nb-course" data-course="{{ course.path }}" {% if not current_user %}data-learn-guest{% endif %}>
+  {% if course.path in ['/learn/python','/learn/pandas'] and not lesson %}
+  {% include 'learn_overview.html' %}
+  {% else %}
+  <div class="nb-row"><a class="nb-link" href="/learn#{{ 'guides' if course.path.startswith('/learn-guide') else 'courses' }}">Learn</a> {{ sym('chevron_right',16) }} <a href="{{ course.path }}">{{ course.title }}</a></div>
+  <header class="nb-course-head"><img src="{{ course.image }}" width="80" height="80" alt=""><div><h1>{{ course.title }}</h1><p>{{ course.description }}</p></div></header>
+  <div class="nb-row nb-progress"><progress max="{{ lessons|length }}" value="{{ done }}"></progress>{{ done }} of {{ lessons|length }} completed
+    {% if not lesson %}<button class="nb-btn nb-black nb-end" data-start="{{ upcoming }}">{% if done==lessons|length %}Review{% elif course.started %}Continue{% elif course.path.startswith('/learn-guide') %}Get Started{% else %}Start Course{% endif %}</button>{% endif %}
+  </div>
+  {% if lesson %}<article class="nb-lesson" data-position="{{ lesson.position }}">
+    <h2>{{ lesson.position }}. {{ lesson.title }}</h2>
+    {% if course.path=='/learn/python' and lesson.position==1 %}<p>Python can be used as a calculator. Try changing the value of <code>diameter</code> and running the cell again. What happens to the area when the diameter doubles?</p>
+      {{ cell({'kind':'code','text':'diameter = 6\nradius = diameter / 2\narea = 3.14159 * radius ** 2\nprint(area)'},true) }}
+    {% elif course.path=='/learn/intro-to-programming' and lesson.position==1 %}<p>Use a variable to store a value. Change the number of hours and run the cell to calculate the number of seconds.</p>{{ cell({'kind':'code','text':'hours = 4\nseconds = hours * 60 * 60\nprint(seconds)'},true) }}
+    {% else %}<p>{{ lesson.practice }}</p><a class="nb-btn" href="/code/new?course={{ course.path|urlencode }}&lesson={{ lesson.position }}">{{ sym('code',18) }}New Notebook</a> <a class="nb-link" href="/code?q={{ course.title|urlencode }}">Explore notebooks</a>{% endif %}
+    <div class="nb-row">{% if lesson.position>1 %}<a href="?lesson={{ lesson.position-1 }}">Previous lesson</a>{% endif %}
+    {% if lesson.done %}<button data-complete="undo">Mark incomplete</button><a class="nb-btn nb-black nb-end" href="{{ course.path }}{% if lesson.position<lessons|length %}?lesson={{ lesson.position+1 }}{% endif %}">Continue</a>{% else %}<button class="nb-btn nb-black nb-end" data-complete="complete">Mark as complete</button>{% endif %}</div>
+  </article>{% endif %}
+  <h2>Lessons</h2>
+  {% for item in lessons %}<a class="nb-course-row" href="{{ course.path }}?lesson={{ item.position }}" {% if item==lesson %}aria-current="page"{% endif %}>{{ sym('check_circle' if item.done else 'circle',20) }}<h3>{{ item.position }}. {{ item.title }}</h3><span class="nb-end">{{ sym('chevron_right',18) }}</span></a>{% endfor %}
+  {% endif %}
+</div>
+{% endblock %}

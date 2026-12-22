@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_config.display_name or site_id }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/account.css">
+  {% block extra_head %}{% endblock %}
+  <link rel="stylesheet" href="/static/repair.css">
+</head>
+<body class="{% if prefs.rail %}kg-rail{% endif %}" data-active-nav="{{ active_nav or '' }}" data-baseline-clock="{{ baseline_clock }}">
+  {% from '_icons.html' import icon, symbol, logo, sprite %}
+  {{ sprite() }}
+  <a class="kg-skip" href="#site-content">Skip to content</a>
+  {% include "_header.html" %}
+  <div class="wa-shell">
+    {% include "_sidebar.html" %}
+    <main class="wa-main" id="site-content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% include "_footer.html" %}
+  <script defer src="/static/shell.js"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

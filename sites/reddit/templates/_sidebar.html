@@ -1,0 +1,24 @@
+<aside class="rd-rail">
+  <button class="rd-rail-toggle" data-rail aria-label="{{ '展开' if rail=='collapsed' else '折叠' }}“导航”">{{ icon('menu') }}</button>
+  <nav aria-label="导航">
+    {% for entry in nav_items %}<a href="{{ entry.href }}">{{ icon(entry.icon,20) }}{{ entry.label }}</a>{% endfor %}
+    <details open><summary>自定义信息流 {{ icon('caret-down') }}</summary>
+      {% for custom in shell_feeds %}<a href="/?feed={{ custom.id }}">{{ icon('card',20) }}{{ custom.name }}</a>{% endfor %}
+      {% if session.get('signed_out') %}<a href="/login/">{{ icon('add',20) }} 创建自定义信息流</a>
+      {% else %}<button data-dialog="custom-dialog">{{ icon('add',20) }} 创建自定义信息流</button>{% endif %}
+    </details>
+    <details open><summary>社区 {{ icon('caret-down') }}</summary>
+      {% for entry in shell_communities %}<a href="/r/{{ entry.name }}/">{% if entry.icon %}<img src="{{ entry.icon }}" alt="">{% else %}{{ icon('community-fill',16) }}{% endif %}r/{{ entry.name }}{% if entry.joined %}{{ icon('checkmark') }}{% endif %}</a>{% endfor %}
+    </details>
+    {% include '_footer.html' %}
+  </nav>
+</aside>
+<dialog class="rd-dialog" id="custom-dialog">
+  <button data-dismiss aria-label="关闭">{{ icon('close',20) }}</button>
+  <h2>创建自定义信息流</h2>
+  <form id="custom-form">
+    <input name="name" required maxlength="50" placeholder="名称">
+    {% for entry in shell_communities %}<label><input type="checkbox" name="community" value="{{ entry.name }}"> r/{{ entry.name }}</label>{% endfor %}
+    <button class="rd-primary" type="submit">创建</button>
+  </form>
+</dialog>

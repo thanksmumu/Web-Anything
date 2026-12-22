@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Checkout | Uber Eats{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/commerce.css"><script defer src="/static/checkout.js"></script>{% endblock %}
+{% block content %}<article class="receipt purchase"><h1>Checkout</h1>
+{% if not shop %}<h2>Your cart is empty</h2><a class="action dark" href="/search">Find food</a>{% else %}
+{% for other in shops if other.id!=shop.id %}<a class="pill" href="/checkout?shop={{other.id}}">{{other.name}}</a>{% endfor %}
+<form method="post" action="/checkout?shop={{shop.id}}"><h2>{{shop.name}}</h2><a href="{{shop.path}}?mod=cart" class="pill">Edit cart</a>
+{% for line in lines %}<p>{{line.quantity}} × {{line.name}} <b>${{'%.2f'|format(line.quantity*line.cents/100)}}</b><br>{{line.instructions}}</p>{% endfor %}
+<h3>{{prefs.mode}} details</h3><input type="text" name="address" aria-label="Delivery address" required maxlength="150" value="{{address}}"><textarea name="instructions" maxlength="250" placeholder="Delivery instructions">{{request.form.get('instructions','')}}</textarea>
+<p>Payment <a class="pill" href="/account">{{method}}</a></p><h3>Tip</h3><div class="categories">{% for amount in [0,10,15,20] %}<label class="pill"><input type="radio" name="tip" value="{{amount}}" {{'checked' if tip==amount}}>{{amount}}%</label>{% endfor %}</div>
+<div class="market-nav"><input type="text" name="promo" value="{{promo}}" placeholder="Enter promo code"><button class="pill" name="action" value="apply">Apply</button></div>
+{% if error %}<p role="alert">{{error}}</p>{% elif promo %}<p>Promotion applied</p>{% endif %}
+<p>Subtotal <b>${{'%.2f'|format(subtotal/100)}}</b></p><p>Delivery Fee <b>${{'%.2f'|format(fee/100)}}</b></p>{% if discount %}<p>{{'Promotion' if promo else 'Uber One'}} <b>−${{'%.2f'|format(discount/100)}}</b></p>{% endif %}
+<p>Tip <b id="tip">${{'%.2f'|format(gratuity/100)}}</b></p><p>Total <b id="total" data-subtotal="{{subtotal}}" data-base="{{subtotal+fee-discount}}">${{'%.2f'|format((subtotal+fee-discount+gratuity)/100)}}</b></p>
+<button class="action dark" name="action" value="place">Place order</button></form>{% endif %}</article>{% endblock %}

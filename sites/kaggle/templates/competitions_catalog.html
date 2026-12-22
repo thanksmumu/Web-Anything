@@ -1,0 +1,64 @@
+{% extends 'competitions_base.html' %}
+{% set comp=kind=='competitions' %}
+{% set label=kind.capitalize() %}
+{% set filtered=request.args.get('hostSegmentIdFilter') in ('1','2','5','8','10') %}
+{% block title %}Kaggle {{ label }}{% endblock %}
+{% block screen %}
+{% if comp %}{% include 'competitions_controls.html' %}{% endif %}
+<section class="wb-hero">
+ <div><h1>{{ 'Competitions and Hackathons' if comp else label }}</h1>
+ <p>{% if comp %}The world's most important AI problems, open to anyone. Compete alongside millions of builders and researchers to advance the state of the art. Find help in the <button data-boundary="Documentation">documentation</button>.
+ {% elif kind=='datasets' %}Explore, analyze, and share quality data. <button data-boundary="Datasets">Learn more</button> about data types, creating, and collaborating.
+ {% elif kind=='models' %}Discover and use thousands of machine learning models, including the most popular diffusion models and LLMs. <button data-boundary="Models">Learn how</button> to share with the community and use the <button data-boundary="KaggleHub">kagglehub library</button>.
+ {% else %}Judge AI by what it makes. Compare side-by-side, anonymous outputs for the same prompt—whether it’s a video, web page, or text. Pick the winner to directly update the global leaderboard.{% endif %}</p>
+ {% if kind!='arenas' and not filtered %}<div class="wb-actions"><button class="wb-btn dark" data-open="wb-create">{{ sym('add',18) }}New {{ label[:-1] }}</button><a class="wb-btn" href="/work/{{ kind }}">Your Work</a>{% if comp %}<button class="wb-btn" data-boundary="Partner with us">Partner with us</button>{% endif %}</div>{% endif %}</div>
+ <img src="{{ hero }}" alt="">
+</section>
+{% if kind=='arenas' %}
+<div class="wb-arena-tabs">{% for name in ['Racing Arena','FPS Arena','AI Slop Slides','Code2Video Arena','MineBench Arena','Explode Arena'] %}<button data-arena="{{ name }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>{% endfor %}</div>
+{% set prompts=public_data('arena_prompts') %}
+<div class="wb-prompt" data-prompts='{{ prompts|tojson }}'><strong>Prompt:</strong> <span>{{ prompts['Racing Arena'] }}</span></div>
+<div class="wb-match" aria-live="polite"><h3>Couldn't load a matchup</h3><p>Try again later.</p></div>
+{% else %}
+<div class="wb-search">{{ sym('search',24) }}<input type="search" placeholder="Search {{ label if kind=='models' else kind }}" aria-label="Search {{ kind }}" value="{{ request.args.get('q','') }}">{% if kind!='models' %}<button data-open="wb-filters">{{ sym('filter_list',18) }} Filters</button>{% endif %}</div>
+<div class="wb-strip"><div class="wb-chips">
+{% if comp %}{% for name,description,glyph in [('All Competitions','Everything, past & present','list'),('Featured','Premier challenges with prizes','star'),('Hackathons','Open-ended explorations','rocket_launch'),('Getting Started','Approachable ML fundamentals','flag'),('Research','Scientific and scholarly challenges','science'),('Community','Created by Kagglers','groups'),('Playground','Practice your skills','sports_esports')] %}
+<button data-filter="{{ name }}"><b>{{ name }}</b>{{ sym(glyph,20) }}<small>{{ description }}</small></button>{% endfor %}
+{% elif kind=='datasets' %}{% for name in ['All datasets','Computer Science','Education','Classification','Computer Vision','NLP','Data Visualization','Pre-Trained Model'] %}<button data-filter="{{ name }}">{{ name }}</button>{% endfor %}
+{% else %}{% for name,glyph in [('All Filters','tune'),('All Models','list_alt'),('Task','task'),('Data Type','category'),('Framework','code'),('Publisher','person'),('Language','translate'),('License','gavel')] %}<button {% if name=='All Models' %}data-filter="All Models"{% else %}data-open="wb-filters" data-field="{{ name }}"{% endif %}>{{ sym(glyph,18) }}{{ name }}{% if loop.index>2 %}{{ sym('keyboard_arrow_down',18) }}{% endif %}</button>{% endfor %}{% endif %}
+</div>{% if kind!='datasets' %}<button class="wb-next" aria-label="Scroll right">{{ sym('chevron_right') }}</button>{% endif %}</div>
+<section id="wb-results" hidden>
+<button class="wb-chip" data-clear><b></b>{{ sym('close',18) }}</button>
+<div class="wb-result-head"><h2>Results</h2><select aria-label="Sort by">{% if comp %}<option>Hotness</option><option selected>Recently Launched</option><option>Closing Soon</option><option>Recently Completed</option><option>Reward</option><option>Total Teams</option>{% else %}<option>Hotness</option><option>Recently Launched</option><option>Most Votes</option><option>Title</option>{% endif %}</select><button data-layout aria-label="Change layout">{{ sym('grid_on',20) }}</button></div>
+{% if comp %}<script type="application/json" id="ca-metadata">{{ competition_filters|tojson }}</script><script type="application/json" id="ca-order">{{ segment_order|tojson }}</script>{% endif %}
+<div class="wb-results-list">{% for row in rows %}
+<article data-usability="{{ row.usability }}" data-search="{{ row.title }} {{ row.description }} {{ row.owner }} {{ row.section }} {{ row.category }} {{ row.byline }} {{ row.framework }} {{ row.meta }} {{ row.href }}" data-section="{{ row.section }}" data-featured="{{ row.featured or 0 }}" data-votes="{{ row.votes }}" data-index="{{ loop.index }}" data-time="{{ row.time }}" data-teams="{{ row.teams }}" data-prize="{{ row.prize }}" data-joined="{{ row.joined }}" data-created="{{ row.created }}" data-type="{{ row.category }}">
+{% set card=segment_cards.get(row.href,{}) if comp else {} %}{% set thumb=card.thumb or row.thumb or row.image or row.icon %}
+<a href="{{ row.href }}">{% if thumb %}<img src="{{ thumb }}" alt="">{% endif %}<div><strong>{{ row.title }}</strong><small>{{ card.description or row.description or row.owner }}</small><small>{{ card.meta or row.meta or row.teams or row.section }}</small></div></a><div><strong>{{ row.prize if comp else row.votes + row.voted }}</strong>{{ more(row,true) }}</div></article>{% endfor %}</div>
+<p class="wb-empty" hidden>No results found</p></section>
+<dialog id="wb-filters">{{ close() }}<h2>Filters</h2>{% if kind=='datasets' %}
+<form id="dataset-facets"><h3>Size</h3><div class="wb-actions">{% for bound in ['Min','Max'] %}<label>{{ bound }}<input name="{{ bound }}" type="number" min="0" step="any"></label><select name="{{ bound }}Unit" aria-label="{{ bound }} unit">{% for unit in ['KB','MB','GB','TB'] %}<option>{{ unit }}</option>{% endfor %}</select>{% endfor %}</div>
+<h3>File Types</h3><div class="wb-filter-list">{% for ext in ['CSV','JSON','SQLite','BigQuery','Parquet'] %}<label><input type="checkbox" name="extension" value="{{ ext }}"> {{ ext }}</label>{% endfor %}</div>
+<label>Usability<select name="usability"><option value="0">All</option>{% for score in [5,7,8,9,10] %}<option value="{{ score }}">{{ score }}+</option>{% endfor %}</select></label><div class="wb-actions"><button type="reset" class="wb-btn">Clear</button><button class="wb-btn dark">Apply</button></div></form>
+{% else %}<div class="wb-filter-list">
+{% if comp %}{% set choices=['Featured','Hackathons','Getting Started','Research','Community','Playground','Ongoing'] %}{% elif kind=='datasets' %}{% set choices=['Computer Science','Education','Classification','Music','Business','Standardized Testing','CSV','JSON','NLP'] %}{% else %}{% set choices=['PyTorch','TensorFlow','Keras','API','Image Classification','Audio Classification','Text-To-Text Generation','Google','Keras','OpenAI','Hugging Face Models'] %}{% endif %}
+{% for name in choices %}<button class="wb-chip" data-filter="{{ name }}">{{ name }}</button>{% endfor %}</div><button class="wb-btn" data-clear>Clear filters</button>{% endif %}</dialog>
+<dialog id="wb-create">{{ close() }}<h2>New {{ label[:-1] }}</h2><form data-action="create"><input type="hidden" name="kind" value="{{ kind }}"><label>{{ label[:-1] }} title<input name="title" placeholder="Enter a title" required maxlength="150"></label><label>Description<textarea name="body"></textarea></label>{% if kind=='datasets' %}<label>Upload CSV<input type="file" name="file" accept=".csv"></label>{% elif kind=='models' %}<label>Framework<select name="framework"><option>PyTorch</option><option>Keras</option><option>TensorFlow</option></select></label>{% endif %}<label>Visibility<select name="visibility"><option>Private</option><option>Public</option></select></label><button class="wb-btn dark">Create</button></form></dialog>
+{% endif %}
+<div class="wb-sections">
+{% for section, cards in groups.items() %}
+<section class="wb-group"><div class="wb-heading">{{ sym('flag' if section=='Getting Started' else 'trophy' if comp else 'insights') }}<h2>{{ section }}</h2>{% if kind!='arenas' %}<button data-filter="{{ section }}">{{ 'See all' if comp else 'See All' }}</button>{% endif %}</div>
+{% if section=='Getting Started' %}<p>Competitions with approachable ML fundamentals.</p>{% endif %}
+<div class="wb-grid">{% for row in cards %}<article class="wb-card">
+<a href="{{ row.href }}">
+{% if row.image %}<div class="wb-cover"><img src="{{ row.image }}" alt="">{% if comp and row.icon %}<img class="wb-org" src="{{ row.icon }}" alt="">{% endif %}</div>{% endif %}
+<div class="wb-info">{% if comp %}<small>{{ sym('rocket_launch' if row.category=='Hackathon' else 'trophy',16) }} {{ row.category }}</small>{% endif %}
+{% if kind=='models' and row.icon %}<img class="wb-model-icon" alt="" src="{{ row.icon }}">{% endif %}<strong>{{ row.title }}</strong>
+{% if kind=='datasets' %}<small><u>{{ row.owner }}</u></small><small>Usability {{ row.usability }} · Updated {{ row.time }}</small><small>{{ row.meta }}</small>
+{% elif kind=='models' %}<small>{{ row.owner }}</small><small>{{ row.meta }}</small><small>{{ row.description }}</small>
+{% else %}<small>{{ row.description }}</small><small>{{ row.teams or row.meta }}</small>{% endif %}</div></a>
+{% if kind in ['datasets','competitions'] %}{{ more(row) }}{% endif %}
+{% if kind!='arenas' %}<div class="wb-card-foot">{% if comp %}<strong>{{ row.prize }}</strong><small>{{ row.time }}</small>{% else %}{{ vote(row) }}{% endif %}</div>{% endif %}
+</article>{% endfor %}</div></section>{% endfor %}
+</div>
+{% endblock %}

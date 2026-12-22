@@ -1,0 +1,38 @@
+{% extends 'ideas_base.html' %}
+{% from 'ideas_cards.html' import boost with context %}
+{% block extra_head %}{{ super() }}{% include 'chart_community_assets.html' %}{% endblock %}
+{% block header %}<div hidden>{% include '_header.html' %}</div>{% endblock %}
+{% block footer %}{% endblock %}
+{% block title %}{{ current.code }} — TradingView{% endblock %}
+{% macro tool(number,label,action,caption='') %}<button data-tool="{{ action }}" title="{{ label }}" aria-label="{{ label }}">{{ wb_icon('chart'+number|string) }}{{ caption }}</button>{% endmacro %}
+{% block body %}
+<div data-wb-signed="{{ 1 if wb_signed else 0 }}" class="wb-work">
+<header class="wb-top wb-row"><button data-tool="menu" aria-label="Menu"><span class="wb-hamb"></span></button><button class="wb-ticker" data-tool="search" aria-label="Symbol search">{{ current.code }}</button><button class="cc-data" aria-label="Switch data type" title="Switch data type" popovertarget="cc-data-types">{{ wb_icon('chart13') }}</button>
+{{ tool(1,'Compare symbols','compare') }}<i></i><button data-tool="interval" aria-label="1 day">D</button><i></i>{{ tool(2,'Candles','type') }}<i></i>{{ tool(3,'Indicators, metrics, and strategies','indicators','Indicators') }}<button data-tool="indicators" aria-label="Favorite indicators">{{ wb_icon('idea9') }}</button><i></i>{% if current.bars %}{{ tool(4,'Create alert','alert','Alert') }}{{ tool(5,'Bar replay','replay','Replay') }}{% endif %}<i></i>{{ tool(6,'Undo','undo') }}{{ tool(7,'Redo','redo') }}<span class="wb-space"></span>{{ tool(12,'Layout setup','layout') }}<button data-tool="save">Save</button><button data-tool="menu" aria-label="Manage layouts">{{ wb_icon('idea9') }}</button><i></i>{{ tool(8,'Take a snapshot','snapshot') }}{{ tool(9,'Share your idea with the community','publish') }}<button class="wb-btn" data-tool="trade">Trade</button><a class="wb-dark" href="{{ destination('/pricing/','Upgrade') }}">Upgrade</a></header>
+<aside class="wb-left" id="drawing-tools" tabindex="-1">{% for label in ['Cross','Trendline','Fib retracement','XABCD pattern','Long position','Brush','Text','Icon','AI range','Measure','Zoom in','Magnet mode','Keep drawing','Lock drawings','Hide all drawings','Remove objects'] %}{% if loop.index in [9,12,16] %}<hr>{% endif %}{{ tool(loop.index0+28,label,label) }}{% endfor %}</aside>
+<div class="wb-center"><div class="wb-chart">{% if current.bars %}<canvas id="wb-plot"></canvas>{% endif %}<div class="wb-ohlc"><button data-tool="search"><span class="wb-avatar">{{ current.code[:1] }}</span> {{ current.meta.exchange }}{{ ':' if current.meta.exchange }}{{ current.code }}</button> · <button data-tool="interval" id="wb-period">1D</button> <small id="wb-prices">O∅ H∅ L∅ C∅ ∅ (∅%)</small><div class="wb-orders"><button aria-label="Sell" data-order="Sell">{{ '%.2f'|format(current.bars[-1][3] - 0.04) if current.bars else '—' }}</button><button aria-label="Buy" data-order="Buy">{{ '%.2f'|format(current.bars[-1][3] + 0.04) if current.bars else '—' }}</button></div><div id="wb-indicator-labels"></div></div><button class="wb-settings" data-tool="layout" aria-label="Settings">{{ wb_icon('yield6') }}</button></div>
+<div class="wb-row wb-periods">{% for period in ['1D','1W','1M','3M','6M','1Y','5Y','All'] %}<button data-period="{{ period }}">{{ period }}</button>{% endfor %}{{ tool(8,'Go to','goto') }}<span class="wb-space"></span><button data-tool="zone" aria-label="Timezone">UTC+8</button></div></div>
+<div id="cc-data-types" popover><b>Switch data type</b><button data-chart-type>{{ wb_icon('chart13') }}Chart</button></div>
+<section class="cc-panel" hidden>
+  <header><button data-split aria-label="Move overlay to split-view">{{ community_icon('Move overlay to split-view') }}</button>Community<span class="wb-space"></span>
+    <button data-collapse aria-label="Collapse panel">{{ community_icon('Collapse panel') }}</button><button data-dismiss aria-label="Close">{{ community_icon('Close') }}</button></header>
+  <nav>{% for label in ['Recommended','Following','Notifications','Chats','My posts','Discussions','Ideas','Indicators','Contests'] %}
+    {% if label=='Discussions' %}<hr>{% endif %}<button title="{{ label }}" aria-label="{{ label }}" data-channel="{{ label }}">{{ community_icon(label) if label!='Discussions' else wb_icon('story24') }}</button>
+  {% endfor %}</nav>
+  <div class="cc-feed" data-channel-view="Recommended">
+  {% for item in recommendations %}<article><b>{{ item.author }}</b> <button data-act="following" data-post="{{ item.id }}">{{ 'Following' if wb_signed and item.following else 'Follow' }}</button><time>{{ item.stamp }}</time>
+    <a href="{{ item.href }}"><b>{{ item.symbol }} · {{ item.title }}</b><p>{{ item.description|truncate(295) }}</p><img loading="lazy" src="{{ item.photo or item.cover }}" alt="{{ item.title }}"></a>
+    {{ boost(item) }} <a href="{{ item.href }}#comments">{{ wb_icon('story24') }} {{ item.comments }}</a></article>{% endfor %}
+  </div>
+  <div class="cc-empty" data-channel-view="Notifications" hidden>{{ community_icon('notification-art') }}<b>Log in to see your notifications</b><p>If you have any — you will see them here.</p><button data-login class="wb-dark">Log in</button></div>
+  <div class="cc-empty" data-channel-view="Following" hidden>{{ community_icon('following-art') }}<b>Follow your favorite authors</b><p>Explore the content of millions of talented authors and follow the ones that inspire you most.</p><button data-login class="wb-dark">Log in and explore</button></div>
+  <div class="cc-feed" data-channel-view="Discussions" hidden>
+    {% if current.code=='AAPL' %}{% for entry in discussions %}<article><a href="{{ destination('/u/'+entry.author+'/',entry.author) }}"><b>{{ entry.author }}</b></a><p><a href="/symbols/NASDAQ-AAPL/">AAPL</a> {{ entry.body }}</p></article>{% endfor %}{% endif %}
+    <a class="wb-list" href="/symbols/{{ current.slug }}/community/">{{ current.code }} · Discussions</a>
+  </div>
+  <div class="cc-empty" data-channel-view="login" hidden><b></b><button data-login class="wb-dark">Log in</button></div>
+</section>
+<aside class="wb-drawer"><div class="wb-row wb-drawer-head"><button data-tool="drawerMenu" id="wb-drawer-title">Watchlist {{ wb_icon('idea9') }}</button><span class="wb-space"></span>{{ tool(10,'Add symbol','add') }}{{ tool(11,'Advanced view','layout') }}<button data-tool="drawerMenu" aria-label="More">{{ wb_icon('story25') }}</button></div><div id="wb-rows"></div><div class="wb-info"><div class="wb-row"><span class="wb-avatar">{{ current.code[:1] }}</span><b>{{ current.code }}</b><span class="wb-space"></span>{{ tool(51,'Add note','note') }}<button data-tool="details" aria-label="Symbol details">{{ wb_icon('story25') }}</button></div><div class="wb-data"><h3>{{ current.name }}</h3>{% if current.bars %}<h2>{{ current.bars[-1][3] }}</h2>{% endif %}<button class="wb-btn" data-tool="watch">Add to watchlist</button><div id="wb-notes"></div></div></div></aside>
+<aside class="wb-right">{% for label in ['Watchlist','Alerts','Object tree','AI Copilot','Screeners','Pine Screener','Pine Editor','Calendars','Community','Notifications','Chats','Products','Help'] %}{% if loop.index==4 %}<span class="wb-space"></span>{% endif %}{{ tool(loop.index0+15,label,label) }}{% endfor %}</aside>
+</div>
+{% endblock %}

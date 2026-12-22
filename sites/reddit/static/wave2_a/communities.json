@@ -1,0 +1,1744 @@
+{
+  "subs": {
+    "Devvit": {
+      "name": "Devvit",
+      "icon": "/static/wave2_a/f9689f3bd87c59fbe4aec45f.webp",
+      "badge": "/static/wave2_a/3c06c43f0831e369f55dea32.png",
+      "banner": "/static/wave2_a/bd111f65b3121230decc407b.webp",
+      "title": "Developer Platform",
+      "description": "Devvit allows you to build interactive games and apps that live on Reddit. Earn up to $167,000 per app with Reddit Developer Funds. View the pinned posts to get started!",
+      "date": "2022年2月22日",
+      "stats": [
+        [
+          "2842",
+          "Weekly Devvitors"
+        ],
+        [
+          "408",
+          "Weekly Contributors"
+        ]
+      ],
+      "rules": [
+        [
+          "Remember the human",
+          "Be respectful of others and check your insults at the door. Assume good faith of those participating here and be supportive of all skill levels, including complete beginners."
+        ],
+        [
+          "Detailed requests",
+          "Search to see if your question has been addressed in a previous post. Remember to include necessary context (code, screenshots, steps to reproduce) when reporting issues or asking for help."
+        ],
+        [
+          "Relevant contributions",
+          "This subreddit is to discuss Reddit’s Developer Platform. General discussions related to engineering, cs careers, or skill-building are considered relevant. However, reports, requests, or feedback unrelated to the Developer Platform will be ignored or removed."
+        ],
+        [
+          "Devvit users come first",
+          "The purpose of this space is to help developers using our platform. If you are not interested in developing with devvit or supporting the developers that do, we ask that you limit participation and spend your time here lurking. We welcome good faith debate and disagreement that serves devvit users."
+        ],
+        [
+          "No overpromotion",
+          "Be mindful of the r/Devvit community by only sharing your apps or work-in-progress once per week. Use the Feedback Friday option from the ... menu to get focused feedback."
+        ]
+      ],
+      "links": [],
+      "pins": [
+        "1yl1hqj",
+        "1yigmtv",
+        "1yfa3jc"
+      ],
+      "mods": [
+        [
+          "u/The1RBadmin",
+          "/user/The1RBadmin/"
+        ],
+        [
+          "u/pl00h",
+          "/user/pl00h/"
+        ],
+        [
+          "u/unavailable4coffee",
+          "/user/unavailable4coffee/"
+        ],
+        [
+          "u/Oppdager",
+          "/user/Oppdager/"
+        ],
+        [
+          "u/cedaraspen",
+          "/user/cedaraspen/"
+        ],
+        [
+          "u/SnooSnek",
+          "/user/SnooSnek/"
+        ],
+        [
+          "u/FlyingLaserTurtle",
+          "/user/FlyingLaserTurtle/"
+        ],
+        [
+          "u/CosmicCrisp11",
+          "/user/CosmicCrisp11/"
+        ],
+        [
+          "u/undefined-variable-x",
+          "/user/undefined-variable-x/"
+        ],
+        [
+          "u/neuralspikes",
+          "/user/neuralspikes/"
+        ]
+      ],
+      "widgets": [],
+      "related": [
+        [
+          "Build a Daily Game - $35,000 in prizes!",
+          "/r/Devvit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FDevvit%2Fcomments%2F1xtnnc6%2Fbuild_a_daily_game_for_reddits_last_hackathon_of%2F"
+        ],
+        [
+          "Devvit docs",
+          "/developers/docs"
+        ],
+        [
+          "r/Devvit",
+          "/r/Devvit/"
+        ],
+        [
+          "r/Devvit",
+          "/r/Devvit/"
+        ],
+        [
+          "contact the Devvit admin team",
+          "/message/compose?to=r/Devvit"
+        ],
+        [
+          "r/Devvit",
+          "/r/Devvit/"
+        ],
+        [
+          "View #outages on Discord View #outages on Discord",
+          "/r/Devvit/reference?url=http%3A%2F%2Fdevelopers.reddit.com%2Fdiscord"
+        ],
+        [
+          "Getting Help Getting Help",
+          "/r/Devvit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fmod%2FDevvit%2Fwiki%2Findex%2Fhelp"
+        ],
+        [
+          "App Directory App Directory",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2F"
+        ],
+        [
+          "Documentation Documentation",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fdocs"
+        ],
+        [
+          "Discord Chat Discord Chat",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdiscord.gg%2FCd43ExtEFS"
+        ],
+        [
+          "developers.reddit.com developers.reddit.com",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2F"
+        ],
+        [
+          "Announcement",
+          "/r/Devvit/"
+        ],
+        [
+          "Update",
+          "/r/Devvit/"
+        ],
+        [
+          "Event",
+          "/r/Devvit/"
+        ],
+        [
+          "Admin Replied",
+          "/r/Devvit/"
+        ],
+        [
+          "Duck Answered",
+          "/r/Devvit/"
+        ],
+        [
+          "Bug",
+          "/r/Devvit/"
+        ],
+        [
+          "Help",
+          "/r/Devvit/"
+        ],
+        [
+          "Resolved",
+          "/r/Devvit/"
+        ],
+        [
+          "Feature Request",
+          "/r/Devvit/"
+        ],
+        [
+          "App Idea",
+          "/r/Devvit/"
+        ],
+        [
+          "Game Idea",
+          "/r/Devvit/"
+        ],
+        [
+          "Documentation",
+          "/r/Devvit/"
+        ],
+        [
+          "Discussion",
+          "/r/Devvit/"
+        ],
+        [
+          "Feedback Request",
+          "/r/Devvit/"
+        ],
+        [
+          "App Spotlight",
+          "/r/Devvit/"
+        ],
+        [
+          "r/GamesOnReddit",
+          "/r/GamesOnReddit"
+        ],
+        [
+          "Modmail Automator",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fauto-modmail"
+        ],
+        [
+          "🚀 ​​Community Home",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fcommunity-home"
+        ],
+        [
+          "r/Devvit Feedback Requester",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fr-devvit"
+        ],
+        [
+          "Etched Oracle",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fetched-oracle"
+        ],
+        [
+          "ci-icons-gallery",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fci-icons-gallery"
+        ],
+        [
+          "devvit-sync",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fdevvit-sync"
+        ],
+        [
+          "devvit-approve",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fdevvit-approve"
+        ],
+        [
+          "daily-boggle",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fdaily-boggle"
+        ],
+        [
+          "Comment Mop",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fcomment-nuke"
+        ],
+        [
+          "vip-bot 🕺",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fvip-bot"
+        ],
+        [
+          "Discord Verify",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fdiscord-verify"
+        ],
+        [
+          "App Adoption Board",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fadopt-an-app"
+        ],
+        [
+          "Community Hub",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fcommunity-hub"
+        ],
+        [
+          "Flair Fixer",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fflair-fixer"
+        ],
+        [
+          "Interactive Posts by Qkiya",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Franker-app"
+        ],
+        [
+          "devvit-alerts",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fdevvit-alerts"
+        ],
+        [
+          "🚦 ​​​​​​​​​​​​​Subreddit Status",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fsubreddit-status"
+        ],
+        [
+          "Add Reddit Admins",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fdr-admin-approve"
+        ],
+        [
+          "obsid-blk-gal",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fobsid-blk-gal"
+        ],
+        [
+          "Flair Auto-Responder",
+          "/r/Devvit/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fflair-auto-responder"
+        ]
+      ],
+      "event": "/static/wave2_a/da93410734133a8f5775cbab.png",
+      "branded": true
+    },
+    "hexaword": {
+      "name": "hexaword",
+      "icon": "/static/wave2_a/82f906153ffedae8735c1b7d.webp",
+      "badge": "",
+      "banner": "/static/wave2_a/6224374adb05193767bcd5cb.webp",
+      "title": "Hexaword",
+      "description": "A daily word game, right here on reddit!",
+      "date": "2025年9月12日",
+      "stats": [
+        [
+          "2416",
+          ""
+        ],
+        [
+          "76",
+          ""
+        ]
+      ],
+      "rules": [],
+      "links": [],
+      "pins": [],
+      "mods": [
+        [
+          "u/Another_moose",
+          "/user/Another_moose/"
+        ],
+        [
+          "u/hexaword-game",
+          "/user/hexaword-game/"
+        ]
+      ],
+      "widgets": [],
+      "related": [
+        [
+          "Hexaword",
+          "/r/hexaword/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fhexaword-game"
+        ]
+      ],
+      "event": "",
+      "branded": true
+    },
+    "MadeWithDevvit": {
+      "name": "MadeWithDevvit",
+      "icon": "/static/wave2_a/37172a8a1546e2e1bef003b8.webp",
+      "badge": "",
+      "banner": "/static/wave2_a/6f68218a011379b0e14d0228.webp",
+      "title": "MadeWithDevvit",
+      "description": "Discover and share games, apps, and interactive experiences built with Devvit. Playtest new creations, give feedback, and see what developers are building right inside Reddit.",
+      "date": "2026年12月17日",
+      "stats": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "0",
+          ""
+        ]
+      ],
+      "rules": [
+        [
+          "Respect others and be civil",
+          "No harassment, hate speech, or toxic behavior. Treat all contributors and members with kindness."
+        ],
+        [
+          "No excessive spam",
+          "Self-promotion is ok and this is the space to do it. But overly excessive spam (e.g. posting daily games every day), should be limited."
+        ],
+        [
+          "Only r/Devvit Apps or Games",
+          "No exception. App or Game must be built with r/Devvit and published on Reddit. Any links to Steam or other websites will be removed."
+        ]
+      ],
+      "links": [],
+      "pins": [
+        "1yn1gdm",
+        "1yn18zg"
+      ],
+      "mods": [
+        [
+          "u/touuuuhhhny",
+          "/user/touuuuhhhny/"
+        ]
+      ],
+      "widgets": [],
+      "related": [
+        [
+          "r/Devvit",
+          "/r/Devvit/"
+        ]
+      ],
+      "event": "",
+      "branded": true
+    },
+    "syllo": {
+      "name": "syllo",
+      "icon": "/static/wave2_a/bf7f7efb5a9179c10915a5cc.webp",
+      "badge": "",
+      "banner": "/static/wave2_a/afb879003056f26f3e6cfb4c.webp",
+      "title": "Syllo",
+      "description": "Merge syllables to solve clues.",
+      "date": "2025年7月8日",
+      "stats": [
+        [
+          "1.8万",
+          ""
+        ],
+        [
+          "1021",
+          ""
+        ]
+      ],
+      "rules": [],
+      "links": [],
+      "pins": [
+        "1x40zfe",
+        "1x0vm8h"
+      ],
+      "mods": [
+        [
+          "u/FlyingLaserTurtle",
+          "/user/FlyingLaserTurtle/"
+        ],
+        [
+          "u/dr-admin-approve",
+          "/user/dr-admin-approve/"
+        ],
+        [
+          "u/cedaraspen",
+          "/user/cedaraspen/"
+        ],
+        [
+          "u/Signedinusingh0tmail",
+          "/user/Signedinusingh0tmail/"
+        ],
+        [
+          "u/Oppdager",
+          "/user/Oppdager/"
+        ],
+        [
+          "u/syllo-app",
+          "/user/syllo-app/"
+        ],
+        [
+          "u/fuzzypercentage",
+          "/user/fuzzypercentage/"
+        ],
+        [
+          "u/CosmicCrisp11",
+          "/user/CosmicCrisp11/"
+        ],
+        [
+          "u/subscriber-count",
+          "/user/subscriber-count/"
+        ],
+        [
+          "u/the-spoiler-tool",
+          "/user/the-spoiler-tool/"
+        ]
+      ],
+      "widgets": [
+        [
+          "How it works",
+          "You get 5 clues to piece together 5 words from a jumble of discombobulated syllables. Puzzles start easy on Monday and get tougher each day, building to the trickiest challenge on Sunday. Race against the clock to climb the leaderboard, show off your brainpower in the comments, and come back tomorrow for a fresh puzzle!"
+        ]
+      ],
+      "related": [
+        [
+          "r/GamesOnReddit",
+          "/r/GamesOnReddit"
+        ],
+        [
+          "r/Pixelary",
+          "/r/syllo/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FPixelary"
+        ],
+        [
+          "r/riddonkulous",
+          "/r/syllo/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Friddonkulous"
+        ],
+        [
+          "r/HotAndCold",
+          "/r/syllo/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FHotAndCold"
+        ],
+        [
+          "r/honk",
+          "/r/syllo/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fhonk"
+        ],
+        [
+          "r/chessquiz",
+          "/r/syllo/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fchessquiz"
+        ],
+        [
+          "📈 ​Subscriber Sidebar",
+          "/r/syllo/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fsubscriber-count"
+        ],
+        [
+          "Syllo",
+          "/r/syllo/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fsyllo-app"
+        ],
+        [
+          "Add Reddit Admins",
+          "/r/syllo/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fdr-admin-approve"
+        ],
+        [
+          "Snake Pit",
+          "/r/syllo/reference?url=https%3A%2F%2Fdevelopers.reddit.com%2Fapps%2Fthe-spoiler-tool"
+        ]
+      ],
+      "event": "",
+      "branded": true
+    }
+  },
+  "posts": [
+    {
+      "id": "1yl1hqj",
+      "title": "Release 0.15.8: Navigation & Engagement Analytics Improvements",
+      "url": "/r/Devvit/comments/1yl1hqj/release_0158_navigation_engagement_analytics/",
+      "author": "",
+      "body": "",
+      "score": 7,
+      "comment_count": 2,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "/static/wave2_a/7e621146b91e195ae39e4036.png",
+      "flair": "Update",
+      "color": "",
+      "position": 0,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1yigmtv",
+      "title": "Update: Reddit’s Game of the Day Hackathon Judging Has Started",
+      "url": "/r/Devvit/comments/1yigmtv/update_reddits_game_of_the_day_hackathon_judging/",
+      "author": "",
+      "body": "",
+      "score": 23,
+      "comment_count": 26,
+      "age": "",
+      "created": "",
+      "image": "/static/wave2_a/042287ff6ea6d00a4d7d79d8.webp",
+      "avatar": "/static/wave2_a/d2e452fc65508ff65d778b9e.png",
+      "flair": "Announcement",
+      "color": "",
+      "position": 1,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1yfa3jc",
+      "title": "Release 0.15.7: Redis Storage Metrics, Bundle Size Validation, and a Game Score Commenting Guide",
+      "url": "/r/Devvit/comments/1yfa3jc/release_0157_redis_storage_metrics_bundle_size/",
+      "author": "",
+      "body": "",
+      "score": 20,
+      "comment_count": 19,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "/static/wave2_a/7e621146b91e195ae39e4036.png",
+      "flair": "Update",
+      "color": "",
+      "position": 2,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1ygu37t",
+      "title": "Apps Seeking Developers:  12/09/2026",
+      "url": "/r/Devvit/comments/1ygu37t/apps_seeking_developers_12092026/",
+      "author": "adopt-an-app",
+      "body": "",
+      "score": 1,
+      "comment_count": 1,
+      "age": "7天前",
+      "created": "2026-12-09T16:24:59.179000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/a9da2b6acdc18f7a2d7599e7.webp",
+      "flair": "",
+      "color": "",
+      "position": 0,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1yknl2j",
+      "title": "In-line scroll trap restrictions for sideways scroll?",
+      "url": "/r/Devvit/comments/1yknl2j/inline_scroll_trap_restrictions_for_sideways/",
+      "author": "EastVillageBot",
+      "body": "",
+      "score": 0,
+      "comment_count": 8,
+      "age": "3天前",
+      "created": "2026-12-14T13:59:44.032000+0000",
+      "image": "/static/wave2_a/1aaad4a6392cad29ddcacdcc.webp",
+      "avatar": "/static/wave2_a/f67e06efc7a6d5a180414993.webp",
+      "flair": "",
+      "color": "",
+      "position": 1,
+      "kind": "video",
+      "gallery": []
+    },
+    {
+      "id": "1y0f6ip",
+      "title": "Announcing a new Review Status view in Portal",
+      "url": "/r/Devvit/comments/1y0f6ip/announcing_a_new_review_status_view_in_portal/",
+      "author": "pl00h",
+      "body": "Hi folks!\n\nWe’re excited to announce a new Review Status tab in our Portal, which gives developers a clearer view of where an app stands in the app review process. This tab is located on the app details page next to the Developer Settings tab.\n\nYou will now be able to see a per-version app publishing status with clear indication of when an app has successfully been submitted for review, as well as its progress from submission → approval. You can toggle between app versions on the upper righthand corner of this view.\n\nIf your app does not pass app review, you can also now see rejection notes directly in the portal. These notes include feedback, critical warnings, and tooltips about the submitted app.\n\nFor the time being, rejection notes will also continue to be sent to your developer accounts via modmail.\n\nThe Review Status tab also includes a table of historic data related to your app’s review history and publish state.",
+      "score": 54,
+      "comment_count": 32,
+      "age": "27天前",
+      "created": "2026-11-19T17:23:36.226000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 2,
+      "kind": "multi_media",
+      "gallery": []
+    },
+    {
+      "id": "1ym5986",
+      "title": "Developer Funds payouts in Kenya?",
+      "url": "/r/Devvit/comments/1ym5986/developer_funds_payouts_in_kenya/",
+      "author": "Forgotten_Memory68",
+      "body": "Hey, so I want to participate in Reddit Developer Funds next year, but I saw that certain regions are supported while others are not. I am based in Kenya and I am curious whether payouts are available there and if not, are there any plans for future expansion?\n\nI searched the sub and checked Reddit's supported countries list, and Kenya isn't on it, so I wanted to confirm directly before I start building. Thanks in advance!",
+      "score": 1,
+      "comment_count": 3,
+      "age": "1天前",
+      "created": "2026-12-16T09:07:53.754000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 3,
+      "kind": "text",
+      "gallery": []
+    },
+    {
+      "id": "1ykjbon",
+      "title": "Hexaword #454",
+      "url": "/r/hexaword/comments/1ykjbon/hexaword_454/",
+      "author": "hexaword-game",
+      "body": "",
+      "score": 24,
+      "comment_count": 8,
+      "age": "3天前",
+      "created": "2026-12-14T10:00:08.144000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "flair": "",
+      "color": "",
+      "position": 0,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1ylcqbv",
+      "title": "Hexaword #455",
+      "url": "/r/hexaword/comments/1ylcqbv/hexaword_455/",
+      "author": "hexaword-game",
+      "body": "",
+      "score": 21,
+      "comment_count": 10,
+      "age": "2天前",
+      "created": "2026-12-15T10:00:10.310000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "flair": "",
+      "color": "",
+      "position": 1,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1yhf596",
+      "title": "Hexaword #450",
+      "url": "/r/hexaword/comments/1yhf596/hexaword_450/",
+      "author": "hexaword-game",
+      "body": "",
+      "score": 21,
+      "comment_count": 11,
+      "age": "7天前",
+      "created": "2026-12-10T10:00:10.406000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "flair": "",
+      "color": "",
+      "position": 2,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1yn1gdm",
+      "title": "How to build your own Reddit game!",
+      "url": "/r/MadeWithDevvit/comments/1yn1gdm/how_to_build_your_own_reddit_game/",
+      "author": "",
+      "body": "",
+      "score": 1,
+      "comment_count": 0,
+      "age": "",
+      "created": "",
+      "image": "/static/wave2_a/2474b102974d24b75a0d4787.webp",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 0,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1yn18zg",
+      "title": "Welcome to r/MadeWithDevvit",
+      "url": "/r/MadeWithDevvit/comments/1yn18zg/welcome_to_rmadewithdevvit/",
+      "author": "",
+      "body": "",
+      "score": 2,
+      "comment_count": 0,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 1,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1yn1h8r",
+      "title": "Mini Racer",
+      "url": "/r/MadeWithDevvit/comments/1yn1h8r/mini_racer/",
+      "author": "touuuuhhhny",
+      "body": "",
+      "score": 2,
+      "comment_count": 0,
+      "age": "2小时前",
+      "created": "2026-12-17T12:26:27.909000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 0,
+      "kind": "crosspost",
+      "gallery": []
+    },
+    {
+      "id": "1yn21wi",
+      "title": "3D Game! Wok Hei: cook a dish, chase the perfect plate.",
+      "url": "/r/MadeWithDevvit/comments/1yn21wi/3d_game_wok_hei_cook_a_dish_chase_the_perfect/",
+      "author": "touuuuhhhny",
+      "body": "",
+      "score": 1,
+      "comment_count": 0,
+      "age": "2小时前",
+      "created": "2026-12-17T12:57:39.374000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 1,
+      "kind": "crosspost",
+      "gallery": []
+    },
+    {
+      "id": "1yn2ony",
+      "title": "Bot Spotter - How good can you identify bot comments?",
+      "url": "/r/MadeWithDevvit/comments/1yn2ony/bot_spotter_how_good_can_you_identify_bot_comments/",
+      "author": "touuuuhhhny",
+      "body": "",
+      "score": 1,
+      "comment_count": 0,
+      "age": "1小时前",
+      "created": "2026-12-17T13:28:50.098000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 2,
+      "kind": "crosspost",
+      "gallery": []
+    },
+    {
+      "id": "1x40zfe",
+      "title": "⏰ Puzzle Drop Schedule Change",
+      "url": "/r/syllo/comments/1x40zfe/puzzle_drop_schedule_change/",
+      "author": "",
+      "body": "",
+      "score": 117,
+      "comment_count": 29,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 0,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1x0vm8h",
+      "title": "🛠️ October Updates & Feedback",
+      "url": "/r/syllo/comments/1x0vm8h/october_updates_feedback/",
+      "author": "",
+      "body": "",
+      "score": 48,
+      "comment_count": 16,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "大型综合帖",
+      "color": "",
+      "position": 1,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1ymp7cb",
+      "title": "syllo #525",
+      "url": "/r/syllo/comments/1ymp7cb/syllo_525/",
+      "author": "syllo-app",
+      "body": "",
+      "score": 204,
+      "comment_count": 99,
+      "age": "14小时前",
+      "created": "2026-12-17T00:30:15.866000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/c9840d15392cd395aee03fcd.webp",
+      "flair": "",
+      "color": "",
+      "position": 0,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1ylvyaj",
+      "title": "syllo #524",
+      "url": "/r/syllo/comments/1ylvyaj/syllo_524/",
+      "author": "syllo-app",
+      "body": "",
+      "score": 233,
+      "comment_count": 145,
+      "age": "1天前",
+      "created": "2026-12-16T00:30:15.554000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/c9840d15392cd395aee03fcd.webp",
+      "flair": "",
+      "color": "",
+      "position": 1,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1yca6il",
+      "title": "syllo #512",
+      "url": "/r/syllo/comments/1yca6il/syllo_512/",
+      "author": "syllo-app",
+      "body": "",
+      "score": 251,
+      "comment_count": 125,
+      "age": "13天前",
+      "created": "2026-12-04T00:30:16.515000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/c9840d15392cd395aee03fcd.webp",
+      "flair": "",
+      "color": "",
+      "position": 2,
+      "kind": "customPost",
+      "gallery": []
+    }
+  ],
+  "docs": {
+    "thread/1p4r9x4": {
+      "ids": [
+        "19u9c983yr4f9",
+        "19u5fi2vfagiq",
+        "19u0dqpdri90g",
+        "19tktfmvjsp44",
+        "19td7iqdktyqt",
+        "19rr26egtg5k0",
+        "phn9nsl",
+        "phnhn91",
+        "phnlzu0",
+        "pereu1n",
+        "peono86",
+        "ped1vy5",
+        "pe4b76k",
+        "pdshyeu",
+        "pdjcba9",
+        "pd70n38",
+        "p9ncl68",
+        "p9d79hk",
+        "p8r68ee",
+        "p7p3ao7",
+        "p6e03gl",
+        "p4t8ljk",
+        "p3bdwlk",
+        "p33w3sd",
+        "p12ziuk",
+        "p0mtzqr",
+        "oyfdjnd",
+        "owutwh4",
+        "ovzc2e3",
+        "oupls3p",
+        "ou95c38",
+        "ou4muc1",
+        "ott2m2q",
+        "op8f7pc",
+        "oo78rlo",
+        "olgtdbq",
+        "osydizr",
+        "olhuq81",
+        "oj5eik0"
+      ],
+      "more": []
+    },
+    "tiles/1p4r9x4": [
+      "/static/wave2_a/6ea84d2e8ffc2c43eb2431e4.webp",
+      "/static/wave2_a/63f32a8738eba6aa4253aaba.webp",
+      "/static/wave2_a/1cd8fcc8f462a7a809a707fa.webp"
+    ],
+    "thread/oyzq6n8": {
+      "ids": [
+        "oyzq6n8",
+        "p5zp9ox",
+        "p2gg4e8",
+        "p3t4u7r",
+        "p523nqe",
+        "p52ag4t",
+        "p52xfe7",
+        "p56rgut",
+        "p57pabb",
+        "p2lrugx",
+        "oypurus",
+        "oyzppt7",
+        "owo4tbx",
+        "ox7279n",
+        "ox94zfc",
+        "ov88590",
+        "osq5jjq",
+        "opwd49b",
+        "opl0vlw",
+        "oqm48x3",
+        "or5wvpj",
+        "ovqwnu8",
+        "oqezya5",
+        "omulrqk"
+      ],
+      "more": []
+    },
+    "thread/p2lrugx": {
+      "ids": [
+        "p2lrugx",
+        "oyzq6n8",
+        "p5zp9ox",
+        "p2gg4e8",
+        "p3t4u7r",
+        "p523nqe",
+        "p52ag4t",
+        "p52xfe7",
+        "p56rgut",
+        "p57pabb",
+        "oypurus",
+        "oyzppt7",
+        "owo4tbx",
+        "ox7279n",
+        "ox94zfc",
+        "ov88590",
+        "osq5jjq",
+        "opwd49b",
+        "opl0vlw",
+        "oqm48x3",
+        "or5wvpj",
+        "ovqwnu8",
+        "oqezya5",
+        "omulrqk"
+      ],
+      "more": []
+    },
+    "thread/1qw60vu": {
+      "ids": [
+        "p2lrugx",
+        "oyzq6n8",
+        "p5zp9ox",
+        "p2gg4e8",
+        "p3t4u7r",
+        "p523nqe",
+        "p52ag4t",
+        "p52xfe7",
+        "p56rgut",
+        "p57pabb",
+        "oypurus",
+        "oyzppt7",
+        "owo4tbx",
+        "ox7279n",
+        "ox94zfc",
+        "ov88590",
+        "osq5jjq",
+        "opwd49b",
+        "opl0vlw",
+        "oqm48x3",
+        "or5wvpj",
+        "ovqwnu8",
+        "oqezya5",
+        "omulrqk",
+        "omumr96",
+        "orvi1yu",
+        "om7vb76",
+        "opl21y8",
+        "oqrbtp3",
+        "owe1uu8",
+        "oxh0vyd",
+        "olibgxs",
+        "oksljlp",
+        "okanxxg",
+        "ok9kqwg",
+        "okoizp7",
+        "ojxsaa0"
+      ],
+      "more": []
+    },
+    "history/avatar": "/static/wave2_a/d2009f2b7c554d767f0f3e7c.webp",
+    "community/apps": {
+      "1ygu37t": "/static/wave2_a/a9da2b6acdc18f7a2d7599e7.webp",
+      "1ykjbon": "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "1ylcqbv": "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "1yhf596": "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "1ymp7cb": "/static/wave2_a/c9840d15392cd395aee03fcd.webp",
+      "1ylvyaj": "/static/wave2_a/c9840d15392cd395aee03fcd.webp",
+      "1yca6il": "/static/wave2_a/c9840d15392cd395aee03fcd.webp"
+    }
+  },
+  "comments": {
+    "19u9c983yr4f9": [
+      "1p4r9x4",
+      "",
+      "touuuuhhhny",
+      "I just created r/MadeWithDevvit, where you can freely self-promote your app or game 👋",
+      1,
+      "2026-12-17T12:36:50.562000+0000",
+      "",
+      "\n      <p>\n      I just created <a href=\"/r/MadeWithDevvit/\">r/MadeWithDevvit</a>, where you can freely self-promote your app or game 👋\n    </p>\n    "
+    ],
+    "19u5fi2vfagiq": [
+      "1p4r9x4",
+      "",
+      "Working-Rain-4376",
+      "Launched today! r/SQUM_DailySQUM is puzzle game on mobile devices and now we've introduced it as daily puzzle for Reddit! :)",
+      1,
+      "2026-12-15T08:01:06.813000+0000",
+      "",
+      "\n      <p>\n      Launched today! <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FSQUM_Daily%2F\">r/SQUM_Daily</a><br>SQUM is puzzle game on mobile devices and now we&#x27;ve introduced it as daily puzzle for Reddit!  :)\n    </p>\n    "
+    ],
+    "19u0dqpdri90g": [
+      "1p4r9x4",
+      "",
+      "Special-Animator3812",
+      "Thanks for putting this list together! Would you consider adding r/NBlockDaily? I made N block, a puzzle where you draw a straight line through fractions that add up to a whole number. That clears matching blocks across the board, so the order matters. There are three new puzzles every day (Easy, Medium and Hard), all playable right here on Reddit.",
+      1,
+      "2026-12-12T12:06:00.888000+0000",
+      "",
+      "\n      <p>\n      Thanks for putting this list together! Would you consider adding <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FNBlockDaily%2F\">r/NBlockDaily</a>? I made N block, a puzzle where you draw a straight line through fractions that add up to a whole number. That clears matching blocks across the board, so the order matters. There are three new puzzles every day (Easy, Medium and Hard), all playable right here on Reddit.\n    </p>\n    "
+    ],
+    "19tktfmvjsp44": [
+      "1p4r9x4",
+      "",
+      "Impaktado_",
+      "Here is a non-word daily puzzle for the list: r/FathomDaily (Fathom). It is a daily sonar deduction game with a snorkeling otter. Drop colored pings to see how many steps away the nearest hidden pearl sits (🔴 1, 🟠 2, 🟢 3, 🔵 4+). Cross two ripples to trap each pearl in the fewest pings, then hide one pearl for tomorrow's community bay.",
+      1,
+      "2026-12-03T18:43:49.632000+0000",
+      "",
+      "\n      <p>\n      Here is a non-word daily puzzle for the list: <strong></strong><a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FFathomDaily%2F\">r/FathomDaily</a><strong></strong> (Fathom).\n    </p><p>\n      It is a daily sonar deduction game with a snorkeling otter. Drop colored pings to see how many steps away the nearest hidden pearl sits (🔴 1, 🟠 2, 🟢 3, 🔵 4+). Cross two ripples to trap each pearl in the fewest pings, then hide one pearl for tomorrow&#x27;s community bay.\n    </p>\n    "
+    ],
+    "19td7iqdktyqt": [
+      "1p4r9x4",
+      "",
+      "shila666233",
+      "¡Gran colección! Me encantaría sugerir una nueva incorporación de nuestro estudio independiente, BURNMOS STUDIOS. COLECCIÓN DE JUEGOS DE PALABRAS — Cuatro juegos. Cuatro retos diarios. PLEATWORDS: Cambia y voltea columnas para formar tres palabras a la vez. LETTER BANK: Resuelve acertijos de palabras usando un banco compartido de letras. TWIST PAIRS: Resuelve pares de palabras mediante transformaciones únicas de letras. WORD HEAT: Descubre rutas ocultas de palabras usando pistas de proximidad espacial y un Escáner Térmico. Cuatro rompecabezas nuevos cada día, tablas de posiciones individuales y generales, soporte en inglés y español, y juego gratis directamente en Reddit. 🎮 Juega aquí: https://www.reddit.com/r/BurnmosWordGames/ 🎬 Tráiler del gameplay: https://youtu.be/IyPsi9w0f78 Nos encantaría que nos incluyeran en tu colección. ¡Cualquier comentario de otros amantes de los rompecabezas sería muy apreciado! ¡Gracias por armar esta lista! 🔥",
+      1,
+      "2026-11-29T12:22:37.818000+0000",
+      "/static/wave2_a/86ab1b9968456d72e1b3a6bd.png",
+      "\n      <p>\n      ¡Gran colección! Me encantaría sugerir una nueva incorporación de nuestro estudio independiente, BURNMOS STUDIOS.\n    </p><p>\n      <strong>COLECCIÓN DE JUEGOS DE PALABRAS — Cuatro juegos. Cuatro retos diarios.</strong>\n    </p><ul>\n        <li>\n      <p>\n      <strong>PLEATWORDS:</strong> Cambia y voltea columnas para formar tres palabras a la vez.\n    </p>\n    </li><li>\n      <p>\n      <strong>LETTER BANK:</strong> Resuelve acertijos de palabras usando un banco compartido de letras.\n    </p>\n    </li><li>\n      <p>\n      <strong>TWIST PAIRS:</strong> Resuelve pares de palabras mediante transformaciones únicas de letras.\n    </p>\n    </li><li>\n      <p>\n      <strong>WORD HEAT:</strong> Descubre rutas ocultas de palabras usando pistas de proximidad espacial y un Escáner Térmico.\n    </p>\n    </li>\n      </ul><p>\n      Cuatro rompecabezas nuevos cada día, tablas de posiciones individuales y generales, soporte en inglés y español, y juego gratis directamente en Reddit.\n    </p><p>\n      🎮 <strong>Juega aquí:</strong> <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FBurnmosWordGames%2F\"> https://www.reddit.com/r/BurnmosWordGames/ </a>\n    </p><p>\n      🎬 <strong>Tráiler del gameplay:</strong> <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fyoutu.be%2FIyPsi9w0f78\"> https://youtu.be/IyPsi9w0f78 </a>\n    </p><p>\n      Nos encantaría que nos incluyeran en tu colección. ¡Cualquier comentario de otros amantes de los rompecabezas sería muy apreciado!\n    </p><p>\n      ¡Gracias por armar esta lista! 🔥\n    </p> \n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fpreview.redd.it%2Fcollection-of-nyt-style-daily-mini-games-on-reddit-devvit-v0-p8dpzmnfoj4i1.png%3Fwidth%3D3200%26format%3Dpng%26auto%3Dwebp%26s%3D1d331a1fb4db1f8ea2c43f3a56bf5823bd6c29e5\">\n      <img alt=\"\" src=\"/static/wave2_a/28102aea5b44195a65f4e0df.webp\">\n    </a>\n      \n    \n    "
+    ],
+    "19rr26egtg5k0": [
+      "1p4r9x4",
+      "",
+      "ecxp_games",
+      "I made a daily number puzzle called r/Cardino. Feels like word puzzles outnumber number puzzles 100:1 on this platform.",
+      1,
+      "2026-10-27T22:09:32.458000+0000",
+      "/static/wave2_a/e1ec755c0031deaaee1e7611.webp",
+      "\n      <p>\n      I made a daily number puzzle called <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FCardino%2F\">r/Cardino</a>. Feels like word puzzles outnumber number puzzles 100:1 on this platform.\n    </p>\n    "
+    ],
+    "phnhn91": [
+      "1p4r9x4",
+      "phn9nsl",
+      "GamesOnReddit-ModTeam",
+      "Posts in r/GamesOnReddit must be related to playing or discussing games created on Reddit’s Developer Platform. Check out the Games Launchpad to learn more!",
+      1,
+      "2026-10-19T07:30:02.465000+0000",
+      "/static/wave2_a/93663ee9dcf899166de2f3cf.png",
+      "\n      <p>\n      Posts in <a href=\"/r/GamesOnReddit/\">r/GamesOnReddit</a> must be related to playing or discussing games created on <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fdevelopers.reddit.com\">Reddit’s Developer Platform</a>. Check out the <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FGamesOnReddit%2Fcomments%2F1rydlny%2Fgames_launchpad%2F\">Games Launchpad</a> to learn more!\n    </p>\n    "
+    ],
+    "phnlzu0": [
+      "1p4r9x4",
+      "phnhn91",
+      "MedClips",
+      "Thanks sorry about that",
+      1,
+      "2026-10-19T08:07:11.944000+0000",
+      "",
+      "\n      <p>\n      Thanks sorry about that\n    </p>\n    "
+    ],
+    "pereu1n": [
+      "1p4r9x4",
+      "",
+      "Easy_Focus9937",
+      "floridahangman.com is pretty funny, based on the florida man headlines",
+      1,
+      "2026-10-09T01:34:35.398000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=http%3A%2F%2Ffloridahangman.com\">floridahangman.com</a> is pretty funny, based on the florida man headlines\n    </p>\n    "
+    ],
+    "peono86": [
+      "1p4r9x4",
+      "",
+      "MiamiSlice",
+      "r/PopAnswers is a daily gameshow-style guessing game",
+      1,
+      "2026-10-08T17:57:07.381000+0000",
+      "",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FPopAnswers%2F\">r/PopAnswers</a> is a daily gameshow-style guessing game\n    </p>\n    "
+    ],
+    "ped1vy5": [
+      "1p4r9x4",
+      "",
+      "OTB_Games",
+      "I made a daily word game called CRAMBLD where you solve five connected 5-letter words. It only takes a few minutes to play, but trying to nail a perfect solve can get pretty addictive. R/CRAMBLD I also made LOOP5, a quick little word puzzle where you rotate rows and columns to unscramble five words. It’s really easy to learn, but getting the board solved in 5 moves is a lot harder than it looks. R/LOOP5",
+      1,
+      "2026-10-07T03:52:41.469000+0000",
+      "/static/wave2_a/4cf79781b78c50294fb29c87.webp",
+      "\n      <p>\n      I made a daily word game called <strong>CRAMBLD</strong> where you solve five connected 5-letter words. It only takes a few minutes to play, but trying to nail a perfect solve can get pretty addictive.\n    </p><p>\n      R/CRAMBLD\n    </p><p>\n      I also made <strong>LOOP5</strong>, a quick little word puzzle where you rotate rows and columns to unscramble five words. It’s really easy to learn, but getting the board solved in 5 moves is a lot harder than it looks.\n    </p><p>\n      R/LOOP5\n    </p>\n    "
+    ],
+    "pe4b76k": [
+      "1p4r9x4",
+      "",
+      "Overtake_Game",
+      "I recently created a new logic puzzle game called r/RallySleuth. It's designed as a daily puzzle challenge with a community leaderboard. Background, if you're interested: My dad has early-onset dementia, and I invented a printed version of this puzzle so he had something to do at the home where he is being looked after. He had two passions: car racing and puzzles, and I wanted to create something that merged those two passions together. Difficulty changes on weekdays. Mondays are an easy warm-up, and then it gets progressively harder during the week, with hardest levels on the weekend. It would be awesome to add this to the list. I've made every effort to support screens of all dimensions and, as best I can, comply with WCAG 2.2 Level AA standards (e.g., provide as much accessibility as I can meaningfully provide). Most games on Reddit offer limited accessibility coverage. There's a lot to be added to the game over time. Each driver will have one or more mini-games leveraging their unique personalities or skill sets. But I do need your support to justify the expense and time involved. Also, always happy for feedback. As it's a new puzzle type, optimising the tutorials is key, and just in general, any issues with the game happy to receive.",
+      1,
+      "2026-10-05T23:46:06.257000+0000",
+      "/static/wave2_a/ebcbc4dca2d799b1c03c0f9f.webp",
+      "\n      <p>\n      I recently created a new logic puzzle game called <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FRallySleuth%2F\">r/RallySleuth</a>. It&#x27;s designed as a daily puzzle challenge with a community leaderboard.\n    </p><p>\n      Background, if you&#x27;re interested: My dad has early-onset dementia, and I invented a printed version of this puzzle so he had something to do at the home where he is being looked after. He had two passions: car racing and puzzles, and I wanted to create something that merged those two passions together.\n    </p><p>\n      Difficulty changes on weekdays. Mondays are an easy warm-up, and then it gets progressively harder during the week, with hardest levels on the weekend.\n    </p><p>\n      It would be awesome to add this to the list. I&#x27;ve made every effort to support screens of all dimensions and, as best I can, comply with WCAG 2.2 Level AA standards (e.g., provide as much accessibility as I can meaningfully provide). Most games on Reddit offer limited accessibility coverage.\n    </p><p>\n      There&#x27;s a lot to be added to the game over time. Each driver will have one or more mini-games leveraging their unique personalities or skill sets. But I do need your support to justify the expense and time involved.\n    </p><p>\n      Also, always happy for feedback. As it&#x27;s a new puzzle type, optimising the tutorials is key, and just in general, any issues with the game happy to receive.\n    </p> \n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fpreview.redd.it%2Fcollection-of-nyt-style-daily-mini-games-on-reddit-devvit-v0-6omfz2vwjqth1.png%3Fwidth%3D1500%26format%3Dpng%26auto%3Dwebp%26s%3D0edc1c09aa66920b0d5f609e419c140ade0fee5f\">\n      <img alt=\"\" src=\"/static/wave2_a/bb9f2147e1e6c0dce5f303e2.webp\">\n    </a>\n      \n    \n    "
+    ],
+    "pdshyeu": [
+      "1p4r9x4",
+      "",
+      "E-land",
+      "I've got one to add to this list too. verbatimpuzzle.com",
+      1,
+      "2026-10-04T11:50:03.305000+0000",
+      "",
+      "\n      <p>\n      I&#x27;ve got one to add to this list too. <a href=\"/r/GamesOnReddit/reference?url=http%3A%2F%2Fverbatimpuzzle.com\">verbatimpuzzle.com</a>\n    </p>\n    "
+    ],
+    "pdjcba9": [
+      "1p4r9x4",
+      "",
+      "Rough-Interest60",
+      "r/petals doesnt seem to be working",
+      1,
+      "2026-10-03T02:29:50.823000+0000",
+      "",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fpetals%2F\">r/petals</a> doesnt seem to be working\n    </p>\n    "
+    ],
+    "pd70n38": [
+      "1p4r9x4",
+      "",
+      "Dampfnoodle007",
+      "I'm not sure if it's the right fit, but please feel free to check out my puzzle game, r/FollyGame",
+      1,
+      "2026-10-01T12:19:44.260000+0000",
+      "",
+      "\n      <p>\n      I&#x27;m not sure if it&#x27;s the right fit, but please feel free to check out my puzzle game, <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FFollyGame%2F\">r/FollyGame</a>\n    </p>\n    "
+    ],
+    "p9ncl68": [
+      "1p4r9x4",
+      "",
+      "Supertimegames",
+      "We just added 3 games that fit the daily puzzle format, made specifically for Reddit/Devvit on r/supertimeapp Daily 1A, a daily micro crossword (word) Barter, a daily trading puzzle (strategy) Seam, a daily spacial puzzle (logic)",
+      1,
+      "2026-09-13T23:10:05.616000+0000",
+      "/static/wave2_a/aa747663661140dfaa6c2624.webp",
+      "\n      <p>\n      We just added 3 games that fit the daily puzzle format, made specifically for Reddit/Devvit on <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fsupertimeapp%2F\">r/supertimeapp</a>\n    </p><p>\n      Daily 1A, a daily micro crossword (word)\n    </p><p>\n      Barter, a daily trading puzzle (strategy)\n    </p><p>\n      Seam, a daily spacial puzzle (logic)\n    </p>\n    "
+    ],
+    "p9d79hk": [
+      "1p4r9x4",
+      "",
+      "Reasonable_Damage_18",
+      "You’re missing r/pawdoku_mystery 🙂 It’s a daily logic puzzle inspired by Sudoku and Minesweeper. Find the hidden bandits using deduction, with daily challenges and streaks. Playable directly on Reddit:r/pawdoku_mysteryhttps://www.reddit.com/r/pawdoku_mystery/comments/1w5u1vz/pawdoku_mystery_play_now/",
+      1,
+      "2026-09-12T15:24:59.313000+0000",
+      "",
+      "\n      <p>\n      You’re missing <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fpawdoku_mystery%2F\">r/pawdoku_mystery</a> 🙂\n    </p><p>\n      It’s a daily logic puzzle inspired by Sudoku and Minesweeper. Find the hidden bandits using deduction, with daily challenges and streaks.\n    </p><p>\n      Playable directly on Reddit:<br><a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fpawdoku_mystery%2F\">r/pawdoku_mystery</a><br><a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fpawdoku_mystery%2Fcomments%2F1w5u1vz%2Fpawdoku_mystery_play_now%2F\">https://www.reddit.com/r/pawdoku_mystery/comments/1w5u1vz/pawdoku_mystery_play_now/</a>\n    </p>\n    "
+    ],
+    "p8r68ee": [
+      "1p4r9x4",
+      "",
+      "shimroot",
+      "I'd be honored if my racing game would make it here: r/MiniRacerGame",
+      1,
+      "2026-09-09T14:37:56.951000+0000",
+      "",
+      "\n      <p>\n      I&#x27;d be honored if my racing game would make it here: <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FMiniRacerGame%2F\">r/MiniRacerGame</a>\n    </p>\n    "
+    ],
+    "p7p3ao7": [
+      "1p4r9x4",
+      "",
+      "MiamiSlice",
+      "r/ScoresGame a daily word-scoring guessing game",
+      1,
+      "2026-09-04T01:44:42.130000+0000",
+      "",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FScoresGame%2F\">r/ScoresGame</a> a daily word-scoring guessing game\n    </p>\n    "
+    ],
+    "p6e03gl": [
+      "1p4r9x4",
+      "",
+      "CaroZoroark",
+      "r/SingerDex an iOS-6 inspired Daily Singer guessing game!",
+      1,
+      "2026-08-28T10:14:29.122000+0000",
+      "",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FSingerDex%2F\">r/SingerDex</a> an iOS-6 inspired Daily Singer guessing game!\n    </p>\n    "
+    ],
+    "p4t8ljk": [
+      "1p4r9x4",
+      "",
+      "NoBullGames",
+      "r/PigmentPourDaily liquid color sort with community leaderboards and stats r/BlockGame Final Fit Block Game (inspired by Block Blast) with a daily challenge and unlimited mode",
+      1,
+      "2026-08-20T12:33:37.593000+0000",
+      "",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FPigmentPourDaily%2F\">r/PigmentPourDaily</a> liquid color sort with community leaderboards and stats\n    </p><p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FBlockGame%2F\">r/BlockGame</a> Final Fit Block Game (inspired by Block Blast) with a daily challenge and unlimited mode\n    </p>\n    "
+    ],
+    "p3bdwlk": [
+      "1p4r9x4",
+      "",
+      "ExampLLC",
+      "r/sudokusprint for sudoku lovers of all skill levels",
+      1,
+      "2026-08-12T20:44:38.020000+0000",
+      "/static/wave2_a/28ef2f25aa5ada81bef3ee1e.webp",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fsudokusprint%2F\">r/sudokusprint</a> for sudoku lovers of all skill levels\n    </p>\n    "
+    ],
+    "p33w3sd": [
+      "1p4r9x4",
+      "",
+      "Vivid_Temporary_1155",
+      "I have made r/sevenns_game a word-game combining the best of crosswords, Scrabble and Venn Diagrams - check it out if you like any of these - let alone all",
+      1,
+      "2026-08-11T20:18:18.223000+0000",
+      "",
+      "\n      <p>\n      I have made <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fsevenns_game%2F\">r/sevenns_game</a> a word-game combining the best of crosswords, Scrabble and Venn Diagrams - check it out if you like any of these - let alone all\n    </p>\n    "
+    ],
+    "p12ziuk": [
+      "1p4r9x4",
+      "",
+      "Practical-Eye-8189",
+      "i don't play video gamegames",
+      1,
+      "2026-08-01T15:13:34.991000+0000",
+      "",
+      "\n      <p>\n      i don&#x27;t play video gamegames\n    </p>\n    "
+    ],
+    "p0mtzqr": [
+      "1p4r9x4",
+      "",
+      "Acceptable_Boat5305",
+      "I have created r/PlayDecrypt, a cryptogram based puzzle game.We have daily puzzles, Community created puzzles (you can create your own), leaderboard etc. Please check it out!!",
+      1,
+      "2026-07-30T08:54:09.102000+0000",
+      "",
+      "\n      <p>\n      I have created <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FPlayDecrypt%2F\">r/PlayDecrypt</a>, a cryptogram based puzzle game.<br>We have daily puzzles, Community created puzzles (you can create your own), leaderboard etc. Please check it out!!\n    </p>\n    "
+    ],
+    "oyfdjnd": [
+      "1p4r9x4",
+      "",
+      "Dawezzy",
+      "I recently created a jersey guessing game inspired by NYT game: https://kitle.app/ Just launched yesterday!",
+      1,
+      "2026-07-19T05:44:44.749000+0000",
+      "",
+      "\n      <p>\n      I recently created a jersey guessing game inspired by NYT game: <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fkitle.app%2F\">https://kitle.app/</a>\n    </p><p>\n      Just launched yesterday!\n    </p>\n    "
+    ],
+    "owutwh4": [
+      "1p4r9x4",
+      "",
+      "farber72",
+      "Nice list! I love word games and have just created one myself as part of the ongoing Reddit Hackaton: r/WordsByFarber (I generate daily puzzles there out of real user moves)",
+      3,
+      "2026-07-11T07:50:57.746000+0000",
+      "",
+      "\n      <p>\n      Nice list! I love word games and have just created one myself as part of the ongoing Reddit Hackaton:\n    </p><p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FWordsByFarber%2F\">r/WordsByFarber</a> (I generate daily puzzles there out of real user moves)\n    </p>\n    "
+    ],
+    "ovzc2e3": [
+      "1p4r9x4",
+      "",
+      "Dry-Royal7707",
+      "nice list. one you're missing: r/WordyBunch, a daily boggle-style grid you play right in the post, two minutes to make as many words as you can out of the day's letters. i'm the dev so take it with a pinch of salt, but it's exactly the category you've got here.",
+      1,
+      "2026-07-06T23:33:02.083000+0000",
+      "",
+      "\n      <p>\n      nice list. one you&#x27;re missing: <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FWordyBunch%2F\">r/WordyBunch</a>, a daily boggle-style grid you play right in the post, two minutes to make as many words as you can out of the day&#x27;s letters. i&#x27;m the dev so take it with a pinch of salt, but it&#x27;s exactly the category you&#x27;ve got here.\n    </p>\n    "
+    ],
+    "oupls3p": [
+      "1p4r9x4",
+      "",
+      "AbilityRelevant2603",
+      "gotta add DUOFLIP! https://www.duoflip.app/",
+      2,
+      "2026-06-30T14:17:17.708000+0000",
+      "/static/wave2_a/86ab1b9968456d72e1b3a6bd.png",
+      "\n      <p>\n      gotta add DUOFLIP!  <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.duoflip.app%2F\">https://www.duoflip.app/</a>\n    </p>\n    "
+    ],
+    "ou95c38": [
+      "1p4r9x4",
+      "",
+      "314kachu",
+      "I've been building a daily word game called Detective: The Daily Suspect. https://detective.0w1n.com/ Same puzzle for everyone each day, and an easy copy-to-clipboard export to share how many accusations and clues it took you. You start with one known fact and five random clues to reveal one at a time. Each clue gives you one guess accusation, but beware, one clue is a planted lie. Figure out which to ignore and name the word before the case goes cold.",
+      2,
+      "2026-06-28T04:15:32.024000+0000",
+      "",
+      "\n      <p>\n      I&#x27;ve been building a daily word game called Detective: The Daily Suspect.\n    </p><p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fdetective.0w1n.com%2F\">https://detective.0w1n.com/</a>\n    </p><p>\n      Same puzzle for everyone each day, and an easy copy-to-clipboard export to share how many accusations and clues it took you.\n    </p><p>\n      You start with one known fact and five random clues to reveal one at a time. Each clue gives you one guess accusation, but beware, one clue is a planted lie. Figure out which to ignore and name the word before the case goes cold.\n    </p>\n    "
+    ],
+    "ou4muc1": [
+      "1p4r9x4",
+      "",
+      "hexicword",
+      "r/hexicword really fits here, it’s like Spelling bee but with a timer",
+      2,
+      "2026-06-27T13:54:31.458000+0000",
+      "",
+      "\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fhexicword%2F\">r/hexicword</a> really fits here, it’s like Spelling bee but with a timer\n    </p>\n    "
+    ],
+    "ott2m2q": [
+      "1p4r9x4",
+      "",
+      "YellowAdventurous366",
+      "I have something like letterboxed r/stringwords",
+      3,
+      "2026-06-25T21:15:42.839000+0000",
+      "",
+      "\n      <p>\n      I have something like letterboxed\n    </p><p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fstringwords%2F\">r/stringwords</a>\n    </p>\n    "
+    ],
+    "op8f7pc": [
+      "1p4r9x4",
+      "",
+      "FermenterGames",
+      "I think my r/Sneakle game fits the bill - deduce the daily SECRET word, like Boggle meets Battleship : )",
+      1,
+      "2026-06-02T01:08:04.896000+0000",
+      "/static/wave2_a/dc87230e83a789dd89076cf7.webp",
+      "\n      <p>\n      I think my <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FSneakle%2F\">r/Sneakle</a> game fits the bill - deduce the daily SECRET word, like Boggle meets Battleship : )\n    </p>\n    "
+    ],
+    "oo78rlo": [
+      "1p4r9x4",
+      "",
+      "Agitated_Explorer863",
+      "amongus",
+      1,
+      "2026-05-27T16:31:16.764000+0000",
+      "/static/wave2_a/0ac0e4d4cb66abcfe8acaec2.png",
+      "\n      <p>\n      amongus\n    </p>\n    "
+    ],
+    "olgtdbq": [
+      "1p4r9x4",
+      "",
+      "Ninja-Magne",
+      "Would love to add mine: https://moatle.com, a daily brand guessing game.",
+      1,
+      "2026-05-12T23:20:23.839000+0000",
+      "",
+      "\n      <p>\n      Would love to add mine: <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fmoatle.com\">https://moatle.com</a>, a daily brand guessing game.\n    </p>\n    "
+    ],
+    "osydizr": [
+      "1p4r9x4",
+      "olgtdbq",
+      "Bonomytiresareded",
+      "icl this is confusing i understand its a certain niche for buisness interested people but you should have a tutorial section to get a bit familiar",
+      1,
+      "2026-06-21T15:11:23.956000+0000",
+      "",
+      "\n      <p>\n      icl this is confusing i understand its a certain niche for buisness interested people but you should have a tutorial section to get a bit familiar\n    </p>\n    "
+    ],
+    "olhuq81": [
+      "1p4r9x4",
+      "olgtdbq",
+      "touuuuhhhny",
+      "Can't as it's about games published through r/devvit",
+      1,
+      "2026-05-13T02:49:24.397000+0000",
+      "",
+      "\n      <p>\n      Can&#x27;t as it&#x27;s about games published through <a href=\"/r/Devvit/\">r/devvit</a>\n    </p>\n    "
+    ],
+    "oyzq6n8": [
+      "1qw60vu",
+      "",
+      "Blink-182__Nirvana__",
+      "What the actual hell is this comment section? It's worse than FaceBook comments...",
+      4,
+      "2026-07-22T01:38:31.604000+0000",
+      "/static/wave2_a/6ad32c50bbb3e6a3c1736c45.webp",
+      "\n      <p>\n      What the actual hell is this comment section? It&#x27;s worse than FaceBook comments...\n    </p> \n      \n      \n        <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fi.redd.it%2Fb6u2a4ppqoeh1.gif\">\n      \n    \n    \n    \n    \n    \n        \n        \n          \n          \n          \n        \n        \n      \n      \n  \n  \n    </a>\n      \n    \n      \n    \n    "
+    ],
+    "p5zp9ox": [
+      "1qw60vu",
+      "oyzq6n8",
+      "No-Limit-342",
+      "yes",
+      2,
+      "2026-08-26T11:58:18.743000+0000",
+      "",
+      "\n      <p>\n      yes\n    </p>\n    "
+    ],
+    "p2gg4e8": [
+      "1qw60vu",
+      "oyzq6n8",
+      "Nice_Location8261",
+      "you",
+      2,
+      "2026-08-08T13:20:13.365000+0000",
+      "/static/wave2_a/696c30741b721a010a578ec4.png",
+      "\n      <p>\n      you\n    </p>\n    "
+    ],
+    "p3t4u7r": [
+      "1qw60vu",
+      "p2gg4e8",
+      "FlippyHTF3",
+      "\"you\"",
+      2,
+      "2026-08-15T08:59:44.860000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "\n      <p>\n      &quot;you&quot;\n    </p>\n    "
+    ],
+    "p523nqe": [
+      "1qw60vu",
+      "p3t4u7r",
+      "Nice_Location8261",
+      "you",
+      2,
+      "2026-08-21T16:55:19.985000+0000",
+      "/static/wave2_a/696c30741b721a010a578ec4.png",
+      "\n      <p>\n      you\n    </p>\n    "
+    ],
+    "p52ag4t": [
+      "1qw60vu",
+      "p523nqe",
+      "FlippyHTF3",
+      "\"you\"",
+      2,
+      "2026-08-21T17:24:26.055000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "\n      <p>\n      &quot;you&quot;\n    </p>\n    "
+    ],
+    "p52xfe7": [
+      "1qw60vu",
+      "p52ag4t",
+      "Blink-182__Nirvana__",
+      "''you''",
+      2,
+      "2026-08-21T19:04:23.976000+0000",
+      "/static/wave2_a/6ad32c50bbb3e6a3c1736c45.webp",
+      "\n      <p>\n      &#x27;&#x27;you&#x27;&#x27;\n    </p>\n    "
+    ],
+    "p56rgut": [
+      "1qw60vu",
+      "p52xfe7",
+      "SwallowtailDragon24",
+      "you",
+      2,
+      "2026-08-22T08:57:41.525000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      "\n      <p>\n      you\n    </p>\n    "
+    ],
+    "p57pabb": [
+      "1qw60vu",
+      "p56rgut",
+      "Blink-182__Nirvana__",
+      "you",
+      2,
+      "2026-08-22T13:03:03.906000+0000",
+      "/static/wave2_a/6ad32c50bbb3e6a3c1736c45.webp",
+      "\n      <p>\n      you\n    </p>\n    "
+    ],
+    "p2lrugx": [
+      "1qw60vu",
+      "",
+      "JoeyThePummel55",
+      "The comments section is basically like YouTube shorts",
+      6,
+      "2026-08-09T07:17:07.923000+0000",
+      "/static/wave2_a/c5fccd2df4cfae3caa7700b1.webp",
+      "\n      <p>\n      The comments section is basically like YouTube shorts\n    </p>\n    "
+    ],
+    "oypurus": [
+      "1qw60vu",
+      "",
+      "Electrical_Gain_2227",
+      "ugh ai shit",
+      5,
+      "2026-07-20T18:06:09.436000+0000",
+      "",
+      "\n      <p>\n      ugh ai shit\n    </p>\n    "
+    ],
+    "oyzppt7": [
+      "1qw60vu",
+      "oypurus",
+      "Blink-182__Nirvana__",
+      "Thought the same thing.",
+      1,
+      "2026-07-22T01:35:55.908000+0000",
+      "/static/wave2_a/6ad32c50bbb3e6a3c1736c45.webp",
+      "\n      <p>\n      Thought the same thing.\n    </p>\n    "
+    ],
+    "owo4tbx": [
+      "1qw60vu",
+      "",
+      "distacart",
+      "Any suggestions for a game an e-commerce business could build? Also, is this something someone here could build for us?",
+      2,
+      "2026-07-10T10:18:05.939000+0000",
+      "",
+      "\n      <p>\n      Any suggestions for a game an e-commerce business could build?\n    </p><p>\n      Also, is this something someone here could build for us?\n    </p>\n    "
+    ],
+    "ox94zfc": [
+      "1qw60vu",
+      "ox7279n",
+      "distacart",
+      "😂 Thankfully, we don't do that at Dista. But if you've got a genuinely fun e-commerce game idea, we'd love to explore it!",
+      1,
+      "2026-07-13T11:25:34.746000+0000",
+      "",
+      "\n      <p>\n      😂 Thankfully, we don&#x27;t do that at Dista. But if you&#x27;ve got a genuinely fun e-commerce game idea, we&#x27;d love to explore it!\n    </p>\n    "
+    ],
+    "ov88590": [
+      "1qw60vu",
+      "",
+      "kotiro4",
+      "thanks for tutorial",
+      1,
+      "2026-07-03T00:47:23.413000+0000",
+      "",
+      "\n      <p>\n      thanks for tutorial\n    </p>\n    "
+    ],
+    "osq5jjq": [
+      "1qw60vu",
+      "",
+      "Mountain_Barnacle160",
+      "Girl crusher a girl finds a crush and tries to make it work",
+      1,
+      "2026-06-20T07:38:56.349000+0000",
+      "",
+      "\n      <p>\n      Girl crusher a girl finds a crush and tries to make it work\n    </p><p>\n       </p>\n      \n      \n        <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fexternal-preview.redd.it%2FLwuqPWwBbWnSGV92riT-bBDMDc6Ew7wF6MZCgDYtS2s.gif%3Fauto%3Dwebp%26s%3D318754f0d76cabe9226825fe57433e262a84c897\">\n      \n    \n    \n    \n    \n    \n        \n        \n          \n          \n          \n        \n        \n      \n      \n  \n  \n    </a>\n      \n    \n      \n    \n    <p></p>\n    "
+    ],
+    "opwd49b": [
+      "1qw60vu",
+      "",
+      "thinking_brain123",
+      "i want to make a reddit game! tell us! im also new!",
+      1,
+      "2026-06-05T13:15:35.083000+0000",
+      "/static/wave2_a/d622c2a00a315a8c51a965d8.webp",
+      "\n      <p>\n      i want to make a reddit game! tell us! im also new!\n    </p>\n    "
+    ],
+    "ovqwnu8": [
+      "1qw60vu",
+      "or5wvpj",
+      "Loud_Salary_8718",
+      "im also new",
+      1,
+      "2026-07-05T20:09:11.250000+0000",
+      "",
+      "\n      <p>\n      im also new\n    </p>\n    "
+    ],
+    "oqezya5": [
+      "1qw60vu",
+      "opl0vlw",
+      "Senior_Sun_8801",
+      "Hello new person.",
+      1,
+      "2026-06-08T08:57:31.513000+0000",
+      "/static/wave2_a/921372c89dc383038aaead93.webp",
+      "\n      <p>\n      Hello new person.\n    </p>\n    "
+    ],
+    "orvi1yu": [
+      "1qw60vu",
+      "omumr96",
+      "Bananafarmer7483",
+      "obv you cared enough to Click on it.",
+      1,
+      "2026-06-15T22:11:29.432000+0000",
+      "",
+      "\n      <p>\n      obv you cared enough to Click on it.\n    </p>\n    "
+    ],
+    "om7vb76": [
+      "1qw60vu",
+      "",
+      "Adventurous-Bus7093",
+      "can you make me a arcade-style baseball game, please, complete with world series teams(but ripoff, e.g yaneks, meets, etc so I don't get in trouble) please? Also, can you add fake pictures for the teams?",
+      1,
+      "2026-05-16T23:44:56.103000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "\n      <p>\n      can you make me a arcade-style baseball game, please, complete with world series teams(but ripoff, e.g yaneks, meets, etc so I don&#x27;t get in trouble) please? Also, can you add fake pictures for the teams?\n    </p>\n    "
+    ],
+    "opl21y8": [
+      "1qw60vu",
+      "om7vb76",
+      "Quick-Requirement236",
+      "i think that game might be cool",
+      1,
+      "2026-06-03T20:31:09.119000+0000",
+      "",
+      "\n      <p>\n      i think that game might be cool\n    </p>\n    "
+    ],
+    "oqrbtp3": [
+      "1qw60vu",
+      "opl21y8",
+      "Adventurous-Bus7093",
+      "Thanks mate. Just dont know how to turn it into an actual game😞",
+      1,
+      "2026-06-10T01:58:29.482000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "\n      <p>\n      Thanks mate. Just dont know how to turn it into an actual game😞\n    </p>\n    "
+    ],
+    "oxh0vyd": [
+      "1qw60vu",
+      "owe1uu8",
+      "Adventurous-Bus7093",
+      "Oh, no I haven't. I'll give that a try though. Thank you!",
+      1,
+      "2026-07-14T13:32:50.087000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      "\n      <p>\n      Oh, no I haven&#x27;t. I&#x27;ll give that a try though. Thank you!\n    </p>\n    "
+    ],
+    "olibgxs": [
+      "1qw60vu",
+      "",
+      "Impossible-Sound1133",
+      "I want you build a game about lego cars and if they break while you drive em means you got busted by the police, add a blue mclaren w1 lego speed champions car 1nd make it endless",
+      1,
+      "2026-05-13T04:42:04.761000+0000",
+      "",
+      "\n      <p>\n      I want you build a game about lego cars and if they break while you drive em means you got busted by the police, add a blue mclaren w1 lego speed champions car 1nd make it endless\n    </p>\n    "
+    ],
+    "oksljlp": [
+      "1qw60vu",
+      "",
+      "Training-Sandwich206",
+      "pop bubbles",
+      1,
+      "2026-05-09T09:26:26.165000+0000",
+      "",
+      "\n      <p>\n      pop bubbles\n    </p>\n    "
+    ],
+    "okanxxg": [
+      "1qw60vu",
+      "",
+      "Igisenderek",
+      "reddit",
+      2,
+      "2026-05-06T18:04:48.172000+0000",
+      "",
+      "\n      <p>\n      reddit\n    </p>\n    "
+    ],
+    "ok9kqwg": [
+      "1qw60vu",
+      "",
+      "Dependent_War_946",
+      "qpom]ey55hjcki",
+      2,
+      "2026-05-06T15:13:50.353000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      "\n      <p>\n      qpom]ey55hjcki\n    </p>\n    "
+    ],
+    "okoizp7": [
+      "1qw60vu",
+      "ok9kqwg",
+      "very_cool_name1",
+      "drgnfdgd",
+      1,
+      "2026-05-08T17:51:02.049000+0000",
+      "/static/wave2_a/041042f6110e9661a9d8caf8.webp",
+      "\n      <p>\n      drgnfdgd\n    </p>\n    "
+    ],
+    "ojxsaa0": [
+      "1qw60vu",
+      "",
+      "glazingernegy",
+      "i cant, send the multilink for the vid why yt kids WHY",
+      2,
+      "2026-05-04T20:53:46.913000+0000",
+      "",
+      "\n      <p>\n      i cant, send the multilink for the vid\n    </p><p>\n      why yt kids WHY\n    </p>\n    "
+    ]
+  },
+  "rich": {
+    "1p4r9x4": "\n      <p>\n      ℹ️ You can also freely self-promote over at <a href=\"/r/MadeWithDevvit/\">r/MadeWithDevvit</a> 👋\n    </p><hr><p>\n      Hi, many of us probably play New York Times daily games. Here on reddit similar games are now available via the <a href=\"/r/Devvit/\">r/devvit</a> platform INCLUDING a handy &quot;remind me tomorrow&quot; feature to get your streak going on a daily basis.\n    </p><p>\n      My current list:\n    </p><ul>\n        <li>\n      <p>\n      <a href=\"/r/syllo/\">r/syllo</a> (syllables, fresh concept)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/hexaword/\">r/hexaword</a> (align syllables to form a grid)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FDailyGuess%2F\">r/DailyGuess</a> (wordle)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FPocketGrids%2F\">r/PocketGrids</a> (mini crossword)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FWordDash%2F\">r/WordDash</a> (spelling bee ft. strands)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FDailyGrid%2F\">r/DailyGrid</a> (strands)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2F2word%2F\">r/2word</a> (word clue guess)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FCrosswordChef%2F\">r/CrosswordChef</a> (daily mini crossword)\n    </p>\n    </li>\n      </ul><p>\n      Extended:\n    </p><ul>\n        <li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FHotandCold%2F\">r/HotandCold</a> (word family)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FWordSeekr%2F\">r/WordSeekr</a> (quotes)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FPetals%2F\">r/Petals</a> (hangman)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FDailyWordSnacks%2F\">r/DailyWordSnacks</a> (collection)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FBlokkit%2F\">r/Blokkit</a> (shuffle pieces)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2Fpick_a_partridge%2F\">r/pick_a_partridge</a> (memory)\n    </p>\n    </li><li>\n      <p>\n      <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fr%2FBinarygrid%2F\">r/Binarygrid</a> (number logic)\n    </p>\n    </li>\n      </ul><p>\n      Anything I&#x27;m missing? Thank you\n    </p><p>\n      PS: now shows up in searches and <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.reddit.com%2Fanswers%2F8e9c50a7-ede3-49a3-9b53-88302290a18c%3Futm_source%3Dshare%26utm_medium%3Dandroid_app%26utm_name%3Dandroidcss%26utm_term%3D1%26utm_content%3D1%26q%3Dany%2520nyt%2520style%2520games%2520on%2520reddit%253F\">Answers</a>\n    </p>\n    ",
+    "1qw60vu": "\n      <p>\n      We&#x27;ve seen some posts lately asking about how to get started! Sharing a couple of ways to get started:\n    </p><p>\n      - Check out this <a href=\"/r/GamesOnReddit/reference?url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D1ZM1tKI4SnU\">semi-recent video</a> walkthrough\n    </p><p>\n      - Read more in our <a href=\"/developers/docs/introduction/intro-games\">developer docs</a>\n    </p><p>\n      If you have questions as you&#x27;re getting going, visit <a href=\"/r/Devvit/\">r/devvit</a> or our <a href=\"/r/GamesOnReddit/reference?url=http%3A%2F%2Fdevelopers.reddit.com%2Fdiscord\">Discord</a>!\n    </p><p>\n      Excited to see what you all build!\n    </p>\n    "
+  },
+  "metadata": {
+    "1p4r9x4": {
+      "author": "touuuuhhhny",
+      "body": "ℹ️ You can also freely self-promote over at r/MadeWithDevvit 👋 Hi, many of us probably play New York Times daily games. Here on reddit similar games are now available via the r/devvit platform INCLUDING a handy \"remind me tomorrow\" feature to get your streak going on a daily basis. My current list: r/syllo (syllables, fresh concept) r/hexaword (align syllables to form a grid) r/DailyGuess (wordle) r/PocketGrids (mini crossword) r/WordDash (spelling bee ft. strands) r/DailyGrid (strands) r/2word (word clue guess) r/CrosswordChef (daily mini crossword) Extended: r/HotandCold (word family) r/WordSeekr (quotes) r/Petals (hangman) r/DailyWordSnacks (collection) r/Blokkit (shuffle pieces) r/pick_a_partridge (memory) r/Binarygrid (number logic) Anything I'm missing? Thank you PS: now shows up in searches and Answers",
+      "age": "1年前",
+      "created": "2025-11-23T16:40:26.023000+0000",
+      "flair": "Feedback",
+      "color": "#5BA4A2"
+    },
+    "1qw60vu": {
+      "author": "cozy__sheets",
+      "body": "We've seen some posts lately asking about how to get started! Sharing a couple of ways to get started: - Check out this semi-recent video walkthrough - Read more in our developer docs If you have questions as you're getting going, visit r/devvit or our Discord! Excited to see what you all build!",
+      "age": "10个月前",
+      "created": "2026-02-05T00:23:36.385000+0000",
+      "flair": "Announcement",
+      "color": "#32CD8F"
+    }
+  },
+  "ads": {
+    "1p4r9x4": [
+      "PainGamePlan",
+      "A Pain Game Plan helps put your recovery on track. Take the steps to prepare for acute pain relief.",
+      "/static/wave2_a/6ea84d2e8ffc2c43eb2431e4.webp",
+      "/static/wave2_a/d32b48464f2408f8d6cfe2d8.webp"
+    ],
+    "oyzq6n8": [
+      "upsun",
+      "3-minute assessment of your team’s agent workflows, code review and AI spend, plus a 90-day plan.",
+      "/static/wave2_a/f7751bd1761f16724acd265d.webp",
+      "/static/wave2_a/ae8017d77d0d4557933bd3e6.webp"
+    ],
+    "p2lrugx": [
+      "upwork",
+      "Build a website. Design your brand. Automate that workflow. Find specialized talent to get it done.",
+      "/static/wave2_a/25262ecfa13061b13e7a040f.webp",
+      "/static/wave2_a/1cbbb1b7d9d187735d5377b3.webp"
+    ],
+    "1qw60vu": [
+      "Diligent_Inside6746",
+      "Skip feature engineering, training and tuning. TabPFN-4 takes your table and returns predictions, on up to 10M rows.",
+      "/static/wave2_a/643a1d198012a852c94e2b57.webp",
+      "/static/wave2_a/317f245f5910ff32c67e50c8.webp"
+    ]
+  }
+}

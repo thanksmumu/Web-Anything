@@ -1,0 +1,264 @@
+{
+  "frankypatel": {
+    "Badge-62.svg": "/static/wave2_c/c8a443ecb31bc0d0a02da495.svg",
+    "default-avatar.png": "/static/wave2_c/3262a44077a83878aebb36f2.png",
+    "Background_01_Light.svg": "/static/wave2_c/4672742a1c0d0bcadd5724fe.svg"
+  },
+  "ridham0512": {
+    "Badge-62.svg": "/static/wave2_c/c8a443ecb31bc0d0a02da495.svg",
+    "Badge-5.svg": "/static/wave2_c/852b6546ca8e9a1e4b85872d.svg",
+    "default-avatar.png": "/static/wave2_c/3262a44077a83878aebb36f2.png",
+    "Background_06_Light.svg": "/static/wave2_c/3a7b4e2abebd60a8a4875d60.svg"
+  },
+  "alexchilton": {
+    "21308324-kg.jpg": "/static/wave2_c/6e46de5fdf47eade85b70c35.jpg",
+    "Badge-62.svg": "/static/wave2_c/c8a443ecb31bc0d0a02da495.svg",
+    "Badge-5.svg": "/static/wave2_c/852b6546ca8e9a1e4b85872d.svg",
+    "Background_03_Light.svg": "/static/wave2_c/f03a492d64f82930088f1f53.svg",
+    "expert_new.svg": "/static/wave2_c/7941fb717c49af35bf03f121.svg",
+    "master_new.svg": "/static/wave2_c/7933ad71498490f37db825d5.svg"
+  },
+  "discussion": {},
+  "guide": [
+    [
+      "5-Day AI Agents: Intensive Vibe Coding Course With Google",
+      "www.kaggle.com",
+      "/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google"
+    ],
+    [
+      "Kaggle Account",
+      "www.kaggle.com",
+      "/"
+    ],
+    [
+      "AI Studio Account",
+      "aistudio.google.com",
+      ""
+    ],
+    [
+      "API key",
+      "aistudio.google.com",
+      "/app/apikey"
+    ],
+    [
+      "Antigravity 2.0",
+      "antigravity.google",
+      "/product/antigravity-2"
+    ],
+    [
+      "Antigravity IDE",
+      "antigravity.google",
+      "/product/antigravity-ide"
+    ],
+    [
+      "Antigravity CLI",
+      "antigravity.google",
+      "/product/antigravity-cli"
+    ],
+    [
+      "Kaggle Discord",
+      "discord.gg",
+      "/kaggle"
+    ],
+    [
+      "summary podcast",
+      "www.youtube.com",
+      "/watch"
+    ],
+    [
+      "The New SDLC with Vibe Coding",
+      "www.kaggle.com",
+      "/whitepaper-the-new-SDLC-with-vibe-coding"
+    ],
+    [
+      "Get started",
+      "codelabs.developers.google.com",
+      "/getting-started-google-antigravity"
+    ],
+    [
+      "Build",
+      "codelabs.developers.google.com",
+      "/deploy-from-aistudio-to-run"
+    ],
+    [
+      "YouTube livestream",
+      "youtube.com",
+      "/live/7iic3Zj427M"
+    ],
+    [
+      "Anant Nawalgaria",
+      "www.linkedin.com",
+      "/in/anant-nawalgaria/"
+    ],
+    [
+      "Smitha Kolan",
+      "www.linkedin.com",
+      "/in/smithakolan/"
+    ],
+    [
+      "Fran Hinkelmann",
+      "www.linkedin.com",
+      "/in/fhinkel/"
+    ],
+    [
+      "summary podcast",
+      "www.youtube.com",
+      "/watch"
+    ],
+    [
+      "Agent Tools & Interoperability",
+      "www.kaggle.com",
+      "/whitepaper-agent-tools-and-interoperability"
+    ],
+    [
+      "Get started",
+      "codelabs.developers.google.com",
+      "/antigravity-cli-hands-on"
+    ],
+    [
+      "Explore",
+      "codelabs.developers.google.com",
+      "/developer-knowledge-mcp-antigravity"
+    ],
+    [
+      "Youtube livestream",
+      "www.youtube.com",
+      "/live/PGI_S59EoRA"
+    ],
+    [
+      "Anant Nawalgaria",
+      "www.linkedin.com",
+      "/in/anant-nawalgaria/"
+    ],
+    [
+      "Smitha Kolan",
+      "www.linkedin.com",
+      "/in/smithakolan/"
+    ],
+    [
+      "Fran Hinkelmann",
+      "www.linkedin.com",
+      "/in/fhinkel/"
+    ],
+    [
+      "summary podcast",
+      "www.youtube.com",
+      "/watch"
+    ],
+    [
+      "Agent Skills",
+      "www.kaggle.com",
+      "/whitepaper-agent-skills"
+    ],
+    [
+      "Explore",
+      "codelabs.developers.google.com",
+      "/getting-started-with-antigravity-skills"
+    ],
+    [
+      "Build",
+      "codelabs.developers.google.com",
+      "/agents-cli-adk-lifecycle"
+    ],
+    [
+      "YouTube livestream",
+      "www.youtube.com",
+      "/live/1T2mxYZkqL0"
+    ],
+    [
+      "Anant Nawalgaria",
+      "www.linkedin.com",
+      "/in/anant-nawalgaria/"
+    ],
+    [
+      "Smitha Kolan",
+      "www.linkedin.com",
+      "/in/smithakolan/"
+    ],
+    [
+      "Polong Lin",
+      "www.linkedin.com",
+      "/in/polonglin/"
+    ],
+    [
+      "summary podcast",
+      "www.youtube.com",
+      "/watch"
+    ],
+    [
+      "Vibe Coding Agent Security and Evaluation",
+      "www.kaggle.com",
+      "/whitepaper-vibe-coding-agent-security-and-evaluation"
+    ],
+    [
+      "Build",
+      "codelabs.developers.google.com",
+      "/vibecode-ambient-expense-agent"
+    ],
+    [
+      "Write",
+      "codelabs.developers.google.com",
+      "/secure-agentic-coding"
+    ],
+    [
+      "YouTube livestream",
+      "www.youtube.com",
+      "/live/suWoYLD7uGY"
+    ],
+    [
+      "Anant Nawalgaria",
+      "www.linkedin.com",
+      "/in/anant-nawalgaria/"
+    ],
+    [
+      "Smitha Kolan",
+      "www.linkedin.com",
+      "/in/smithakolan/"
+    ],
+    [
+      "Toni Klopfenstein",
+      "www.linkedin.com",
+      "/in/tonicorinne/"
+    ],
+    [
+      "summary podcast",
+      "www.youtube.com",
+      "/watch"
+    ],
+    [
+      "Spec-Driven Production Grade Development in the Age of Vibe Coding",
+      "www.kaggle.com",
+      "/whitepaper-spec-driven-production-grade-development-in-the-age-of-vibe-coding"
+    ],
+    [
+      "Deploy",
+      "codelabs.developers.google.com",
+      "/enterprise-cloud-scale-deploying-the-expense-agent-to-agent-runtime-on-google-cloud"
+    ],
+    [
+      "Build",
+      "codelabs.developers.google.com",
+      "/vibecode-frontend-with-antigravity"
+    ],
+    [
+      "YouTube livestream",
+      "www.youtube.com",
+      "/live/Y3HfV4IroCU"
+    ],
+    [
+      "Anant Nawalgaria",
+      "www.linkedin.com",
+      "/in/anant-nawalgaria/"
+    ],
+    [
+      "Smitha Kolan",
+      "www.linkedin.com",
+      "/in/smithakolan/"
+    ],
+    [
+      "Lavi Nigam",
+      "www.linkedin.com",
+      "/in/lavinigam/"
+    ]
+  ]
+}

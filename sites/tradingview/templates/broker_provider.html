@@ -1,0 +1,10 @@
+{% extends 'u_layout.html' %}
+{% block title %}Open account — {{ broker.name }}{% endblock %}
+{% block surface %}
+<section class="ua-brokers"><article class="ua-broker"><div class="ua-offer">
+  <h1>Open account with {{ broker.name }}</h1><p>Tradable assets: {{ broker.assets }}</p>
+  {% if broker.promotion %}<div class="ua-promotion">{{ broker.promotion }}<small>Promotion</small></div>{% endif %}
+  <p>Account applications are handled on {{ broker.name }}’s website.</p>
+  <div class="ua-brokerlinks"><a href="{{ broker.href }}">About {{ broker.name }}</a><a href="/brokers/">All brokers</a></div>
+</div><img src="{{ broker.image }}" alt="{{ broker.name }}"></article></section>
+{% endblock %}

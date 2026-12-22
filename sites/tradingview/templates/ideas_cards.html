@@ -1,0 +1,18 @@
+{% macro boost(post) %}<button class="wb-btn wb-boost" data-post="{{ post.id }}" data-act="boosted" aria-pressed="{{ 'true' if post.boosted else 'false' }}" title="Boost" aria-label="Boost">{{ wb_icon('idea13') }}<span>{{ ((post.boosts+post.boosted)/1000)|round(1)|string + 'K' if post.boosts>=1000 else post.boosts+post.boosted }}</span></button>{% endmacro %}
+{% macro cards(posts) %}
+<div class="wb-grid">
+{% for post in posts %}
+<article class="wb-card">
+  <a class="wb-preview" href="{{ post.href }}" aria-label="{{ post.title }}">
+  {% if post.photo %}<img class="wb-photo" src="{{ post.photo }}" alt="" loading="lazy">{% else %}<canvas data-preview="{{ post.symbol }}"></canvas>{% endif %}
+  {% if post.picked %}<span class="wb-ribbon" title="Editors' picks">{{ wb_icon('idea2') }}</span>{% endif %}
+  {% if post.family=='scripts' %}<span class="wb-script-type">{{ post.kind }}</span>{% endif %}
+  {% if post.video %}<span class="wb-play">{{ wb_icon('pick15') }}</span>{% endif %}
+  <span class="wb-symbadge">{% if post.logo %}<img src="{{ post.logo }}" alt="{{ post.symbol }}">{% endif %}{% if post.kind in ['Short','Long','Education'] %}<i class="{{ post.kind }}" title="{{ post.kind }}">{{ wb_icon({'Short':'idea14','Long':'idea15','Education':'idea16'}[post.kind]) }}</i>{% endif %}</span></a>
+  <a href="{{ post.href }}" class="wb-card-content"><span class="wb-card-title">{{ post.title }}</span><span class="wb-copy">{{ post.description|truncate(500) }}</span></a>
+  <div class="wb-row wb-card-meta"><div class="wb-by"><a href="{{ destination('/u/'+post.author+'/',post.author) }}">by {{ post.author }}</a><time>{{ post.stamp }}</time></div>
+  <a class="wb-comment" href="{{ post.href }}#comments" title="Comment" aria-label="{{ post.comments }} comments">{{ wb_icon('idea12') }}{{ post.comments or '' }}</a>{{ boost(post) }}</div>
+</article>
+{% else %}<p>No results found</p>{% endfor %}
+</div>
+{% endmacro %}

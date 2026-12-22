@@ -1,0 +1,6 @@
+{% extends 'client.html' %}{% block content %}
+
+<div class="tools"><h1>{{month.strftime('%B %Y')}}</h1><a href="?month={{previous}}">Previous</a><a href="/wc/calendar">Today</a><a href="?month={{following}}">Next</a><a href="/meeting" >Meetings</a><a href="/meeting/schedule" class="primary">Schedule</a></div>
+<section class="calendar">{% for day in ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'] %}<b>{{day}}</b>{% endfor %}{% for week in weeks %}{% for day in week %}<div class="{{'muted' if day.month!=month.month}} {{'today' if day==today}}">{% if day>=today %}<a href="/meeting/schedule?day={{day}}">{{day.day}}</a>{% else %}{{day.day}}{% endif %}{% for item in meetings if item.day==day.isoformat() %}<a href="/meeting/{{item.id}}">{{item.start}} {{item.topic}}</a>{% endfor %}</div>{% endfor %}{% endfor %}</section>
+
+{% endblock %}

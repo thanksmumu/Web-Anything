@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Kaggle: The World's AI Proving Ground{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/home.css">{% endblock %}
+{% block content %}
+<div class="kg-home">
+  <section class="welcome">
+    <div><h1>Welcome, {{ current_user.display_name }}!</h1><p>You're on a roll! Jump back in, or start something new.</p></div>
+    <div class="metrics">
+      <div><h3>Login streak</h3><div class="metric"><b>1</b>day<br>a new record!</div></div>
+      <div><h3>Tier progress</h3><div class="metric">{{ icon('tier-ring',128) }}<b>0%</b><a href="/progression">to Expert</a></div></div>
+      <div><h3>Public activity</h3><div class="calendar">{% for day in 'MTWTFSS' %}<span>{{ day }}</span>{% endfor %}{% for day in days %}<span tabindex="0" aria-label="{{ day }}" title="{{ day }}" class="day{% if loop.index==18 %} today{% endif %}"></span>{% endfor %}</div></div>
+    </div>
+  </section>
+  <section class="activity-stats" id="kg-stats" {% if not prefs.stats %}hidden{% endif %}>
+    {% for stat in stats %}
+    <a href="{{ stat.href }}"><h2><span class="stat-icon">{% if loop.index<=3 %}{{ icon('stat-ring',32) }}{% endif %}{{ symbol(stat.icon,18) }}</span>{{ stat.title }}</h2>
+      <div class="count"><strong>{{ stat.total }}</strong>total {{ stat.verb }}</div></a>
+    {% endfor %}
+  </section>
+  <div class="toggle-stats"><button id="kg-stats-toggle" aria-controls="kg-stats">{{ 'Hide' if prefs.stats else 'Show' }} stats</button></div>
+  {% if prefs.focus %}
+  <section id="kg-focus" class="home-section">
+    <button class="kg-round" id="kg-dismiss" aria-label="Close">{{ icon('close') }}</button>
+    <h2>How to start: Choose a focus for today</h2><p>Help us make relevant suggestions for you</p>
+    <form class="focus-grid" action="/api/home/focus" method="post">
+      {% for card in focus %}<button class="focus-card" name="choice" value="{{ card.id }}">
+        <div class="focus-art" style="background-image:url('/static/shared/liquid_{{ card.id }}.png')"><span>{{ symbol(card.icon,34) }}</span></div>
+        <div class="focus-copy"><h3>{{ card.title }}</h3><p>{{ card.description }}</p><div>Get started{{ icon('arrow_right_alt',20) }}</div></div>
+      </button>{% endfor %}
+    </form>
+  </section>
+  {% endif %}
+  <section class="home-section next-steps">
+    <h2>{{ symbol('trending_up') }}Next Steps</h2><h3>Things to do</h3>
+    {% for step in steps %}<div class="step">
+      <span>{{ symbol(step.icon) }}</span><div><a href="{{ step.href }}">{{ step.title }}</a><p>{{ step.description|step_links }}</p></div>{{ icon('unchecked') }}
+    </div>{% endfor %}
+  </section>
+  <section class="home-section challenge-block">
+    <h2>{{ symbol('star') }}Join Top AI Challenges<a href="/competitions?hostSegmentIdFilter=1">See all</a></h2>
+    <p>Build solutions to solve the industry's hardest AI problems and reveal the true state-of-the-art.</p>
+    <div class="challenge-layout"><div>
+      <div class="challenge-numbers">{% for glyph,title,total,label in [('trophy','Open Challenges','6','active'),('paid','Prize Pool','$750K','total'),('file_upload','Submissions','548K','total')] %}
+        <div><h3>{{ symbol(glyph) }}{{ title }}</h3><div class="count"><strong>{{ total }}</strong>{{ label }}</div></div>{% endfor %}</div>
+      <div class="challenge-list">{% for card in challenges %}
+        <article><a href="{{ card.href }}"><img src="/static/shared/{{ card.image }}" alt=""><img class="host" src="/static/shared/{{ card.host }}" alt="">
+          <div><small>{{ symbol(card.icon,18) }}{{ card.kind }}</small><h3>{{ card.title }}</h3><p>{{ card.description }}</p>{{ card.teams }}</div>
+          <footer><strong>$50,000</strong>{{ '1mo' if loop.last else '2mo' }} to go</footer></a>
+          <button aria-label="More options for {{ card.title }}" data-popup="options-{{ loop.index }}">{{ symbol('more_vert',18) }}</button>
+          <div class="kg-popup" hidden id="options-{{ loop.index }}"><button data-save="{{ card.href }}">{{ symbol('bookmark') }}{{ 'Remove bookmark' if card.href in saved_links|map(attribute='href') else 'Bookmark' }}</button><button data-copy="{{ card.href }}">{{ symbol('link') }}Copy link</button></div>
+        </article>{% endfor %}</div>
+    </div>
+    <aside><h3>Community Pulse</h3><div class="pulse-feed">{% for post in pulse %}<a href="{{ post.href }}"><span>{{ post.kind }}</span><time>{{ post.age }}</time><p>{{ post.title }}</p></a>{% endfor %}</div></aside></div>
+    <div>New to Kaggle? Build your skills and learn by doing in our monthly low-stakes <a href="/competitions?hostSegmentIdFilter=8">Playground Series</a>.</div>
+  </section>
+  <section class="home-section"><h2>{{ symbol('local_fire_department') }}New and Exciting</h2><div class="kg-news">{% for story in news %}<a href="{{ story.href }}"><strong>{{ story.kind }}</strong><h3>{{ story.title }}</h3>{{ story.description }}</a>{% endfor %}</div></section>
+  <section class="home-section"><h2>{{ symbol('newspaper') }}New from Kagglers you follow</h2><p>The newsfeed is now in an experimental state! Now you will see new content from only users you follow, and announcements from Kaggle.</p></section>
+</div>
+{% endblock %}

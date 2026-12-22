@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 421 237" role="img">
+  <title>{{ title|e }}</title>
+  <rect width="421" height="237" fill="{{ background|default('white') }}"/>
+  <g stroke="{{ '#33373e' if background else '#f1f3f6' }}" stroke-width=".5" fill="none">
+    {% for tick in range(12,226,18) %}<path d="M0 {{ tick }}H397"/>{% endfor %}
+    <path d="M397 0V225H0"/>
+  </g>
+  {% for x,y,w,h,color in zones %}<rect x="{{ x }}" y="{{ y }}" width="{{ w }}" height="{{ h }}" fill="{{ color }}"/>{% endfor %}
+  <path d="{% for x,high,low,close in bars %}{% set previous=bars[loop.index0-1] %}{% set gap=x-previous[0] %}{% set delta=(close-previous[3])|abs %}{% if loop.first or gap>80 or gap<=0 %}M{{ x }} {{ close }}{% elif gap>4 or delta>14 %}C{{ previous[0]+gap*0.5 }} {{ previous[3] }} {{ x-gap*0.5 }} {{ close }} {{ x }} {{ close }}{% else %}L{{ x }} {{ close }}{% endif %} {% endfor %}" fill="none" stroke="{{ rising }}" stroke-width="1.15" stroke-linejoin="round"/>
+  {% for x,high,low,close in bars %}
+    {% set previous=bars[loop.index0-1] if not loop.first else bars[0] %}
+    {% set open=previous[3] if x-previous[0]<6 and (previous[3]-close)|abs<18 else close %}
+    <path stroke="{{ rising if close<open else falling|default('#24252d') }}" stroke-width="1.35" d="M{{ x }} {{ high }}V{{ low+1 }} M{{ x }} {{ open }}V{{ close }}"/>
+  {% endfor %}
+  {% if bars %}<g stroke="{{ '#8a8e99' if not background else '#777' }}" stroke-width=".5">{% for index in range(10,224,10) %}<path d="M397 {{ index }}h3"/>{% endfor %}</g>{% endif %}
+  <g font-family="Arial,sans-serif" font-size="4.7" fill="{{ '#eee' if background else '#535961' }}">
+  {% if axis is defined %}{% for price in axis %}<text x="419" y="{{ 11+loop.index0*9 }}" text-anchor="end">{{ price }}</text>{% endfor %}{% endif %}
+  {% for label in notes|default([]) %}<text x="{{ label[0] }}" y="{{ label[1] }}" font-weight="bold">{{ label[2] }}</text>{% endfor %}
+  </g>
+  {% if projection is defined %}<defs><marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2" orient="auto"><path d="M0 0L4 2L0 4" stroke="#484a50" fill="none"/></marker></defs>
+  {% for path in projection %}<path d="{{ path }}" stroke="#484a50" stroke-width=".85" fill="none" marker-end="url(#arrow)"/>{% endfor %}{% endif %}
+  {% if direction %}
+  <g transform="translate(52 217)">
+    <circle r="12" fill="{{ '#f7525f' if direction=='short' else '#22ab94' }}"/>
+    <path d="M-5 5L5 -5M-3 -5H5V3" fill="none" stroke="white" stroke-width="1.8" transform="scale(1 {{ -1 if direction=='short' else 1 }})"/>
+  </g>
+  {% endif %}
+</svg>

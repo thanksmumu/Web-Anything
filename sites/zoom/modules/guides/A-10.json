@@ -1,0 +1,142 @@
+[
+ [
+  "h1",
+  "Zoom Meeting SDK for macOS"
+ ],
+ [
+  "p",
+  "Meeting SDK usage policy"
+ ],
+ [
+  "p",
+  "The Meeting SDK is designed for human use cases and does not support bots or AI notetakers. To build an AI notetaker application or access realtime media, use Zoom RTMS (Real-time media streams)."
+ ],
+ [
+  "p",
+  "The Zoom Meeting Software Development Kit (SDK) for macOS lets you integrate the Zoom meeting and webinar experience with your app. This gives users a familiar Zoom meeting and webinar experience - the Meeting SDK is the same as the Zoom client, except that it lives inside your own app. Just import the library, call a few methods, and we'll take care of the rest."
+ ],
+ [
+  "h2",
+  "Feature parity with the Zoom client"
+ ],
+ [
+  "p",
+  "The Meeting SDK for macOS strives for feature parity with the Zoom client for macOS's meeting UI, and naturally supports over a dozen major languages. Some core features are described in this developer doc, and additional features are described in the Meeting SDK reference guides \n."
+ ],
+ [
+  "h2",
+  "Enhance the users' experience"
+ ],
+ [
+  "p",
+  "The Meeting SDK for macOS has both the default UI, which looks like the Zoom client's meeting UI, and a custom UI, which lets you customize the meeting experience. The custom UI is an all-or-nothing proposal: if something is customizable, you must customize it, even if you make it look exactly like the Zoom client's default UI. While the custom UI is quite complex, not every aspect of the Meeting experience is customizable via the custom UI. To personalize even more of your users' in-app Zoom experience, consider using the Zoom Video SDK."
+ ],
+ [
+  "p",
+  "Use the Meeting APIs to get data from current, past, or future meetings to enhance the SDK's meeting experience. To use specific API endpoints with your SDK app, choose the endpoints' scopes on your app configuration page."
+ ],
+ [
+  "p",
+  "See UI legal notices for Zoom Meeting SDK's legal notices and how to display them in your app."
+ ],
+ [
+  "li",
+  "Android"
+ ],
+ [
+  "li",
+  "iOS"
+ ],
+ [
+  "li",
+  "Linux"
+ ],
+ [
+  "li",
+  "macOS"
+ ],
+ [
+  "li",
+  "Windows"
+ ],
+ [
+  "p",
+  "We enforce a required minimum version of the Meeting SDK. See our SDK minimum version policy for details."
+ ],
+ [
+  "p",
+  "The Meeting SDK follows the Zoom license model. See Zoom Meetings \n, Zoom Webinars \n, and the Zoom ISV Partner Program \n for details."
+ ],
+ [
+  "p",
+  "In the next section, we'll walk you through setting up a development environment for Meeting SDK for macOS platform, and give you some hands-on experience."
+ ],
+ [
+  "h3",
+  "Resources"
+ ],
+ [
+  "li",
+  "API References"
+ ],
+ [
+  "li",
+  "SDK References"
+ ],
+ [
+  "li",
+  "Read llms.txt"
+ ],
+ [
+  "h3",
+  "Updates"
+ ],
+ [
+  "li",
+  "Changelog"
+ ],
+ [
+  "li",
+  "Developer blog"
+ ],
+ [
+  "h3",
+  "Community"
+ ],
+ [
+  "li",
+  "MVP program"
+ ],
+ [
+  "li",
+  "Github"
+ ],
+ [
+  "li",
+  "Developer forum"
+ ],
+ [
+  "li",
+  "YouTube"
+ ],
+ [
+  "h3",
+  "Support"
+ ],
+ [
+  "li",
+  "Premier Developer Support"
+ ],
+ [
+  "li",
+  "Zoom Support"
+ ],
+ [
+  "p",
+  "Copyright ©2026 Zoom Communications, Inc. All rights reserved."
+ ],
+ [
+  "p",
+  "Terms\n·\nPrivacy Policy\n·\nAPI Terms of Use\n·\nMarketplace Developer Agreement\n·\nDo Not Sell My Personal Information\n·\nCookie Preferences"
+ ]
+]

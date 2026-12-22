@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% from 'merchants_icons.html' import graphic, graphics %}
+{% set manager_path='/merchants/manager/auth-error/no-active-location' %}
+{% set signup_path='/merchants/partner/us/en/s/signup' %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_b.css">{% endblock %}
+{% block header %}{{graphics()}}{% block merchant_header %}{% endblock %}{% endblock %}
+{% block footer %}{% if not request.path.startswith('/merchants/manager/') %}
+<footer class="wb-footer"><div class="wb-wide"><a href="/privacy/choices">Do not sell or share my personal information</a>
+<a href="/merchants/us/en/google-disclosure">Google Data Policy</a>
+<div class="wb-trio"><div><h3>Solutions</h3>{% for slug,title in [('delivery-pickup','Marketplace'),('uber-direct','Uber Direct'),('online-ordering','Online ordering')] %}<a href="/merchants/us/en/services/{{slug}}#service-overview">{{title}}</a>{% endfor %}</div>
+<div><h3>Business types</h3>{% for link in links if link.section=='Business types' %}<a href="{{link.path|partner_link}}">{{link.title}}</a>{% endfor %}</div>
+<div><h3>More options</h3><a href="/deliver">Sign up to deliver</a><a href="{{signup_path}}#faq">FAQ</a><a href="/gift-cards">Gift cards</a></div></div>
+<nav class="wb-social">{% for name in ['linkedin','youtube','instagram','twitter'] %}<a href="/merchants/us/en/{{name}}" aria-label="{{name}}">{{graphic(name,16)}}</a>{% endfor %}
+<button data-open="languages">{{graphic('world',16)}} {{prefs.language}}</button><button data-open="ue-address">{{graphic('location',16)}} {{prefs.address or 'Los Angeles'}}</button></nav>
+<div class="wb-apps"><a href="/merchants/us/en/download/android"><img src="/static/wave2_b/32626fbd6808122d47.svg" alt="Download Uber Eats for Android"></a><a href="/merchants/us/en/download/ios"><img src="/static/wave2_b/0cc17cb0362eada2c3.svg" alt="Download Uber Eats for iOS"></a></div>
+<nav class="wb-policy"><span>© 2026 Uber Technologies Inc.</span><a href="/privacy">Privacy</a><a href="/merchants/us/en/accessibility">Accessibility</a><a href="/terms">Terms</a></nav></div></footer>
+{% else %}{{super()}}{% endif %}{% endblock %}
+{% block scripts %}
+<dialog class="sheet wb-help" id="wb-help"><button data-close aria-label="Close">{{icon('cross')}}</button>
+<h2>Merchant Support</h2><p>Contact us for assistance with your account.</p><p>833-ASK-EATS</p>
+<a href="{{manager_path}}" class="action dark">Uber Eats Manager</a><a href="{{signup_path}}" class="action">Get started</a></dialog>
+<dialog class="sheet" id="wb-transfer"><button data-close aria-label="Close">{{icon('cross')}}</button><h2>Change of ownership</h2>
+<p>Buying or selling a store already on Uber Eats? Contact Merchant Support to start your store transfer process.</p><button class="action dark" data-open="wb-help">Get help</button></dialog>
+<script src="/static/wave2_b.js"></script>
+{% endblock %}

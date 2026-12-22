@@ -1,0 +1,19 @@
+<header class="portal-header">
+{% if copy %}
+{% set nav=copy.nav %}
+<div class="utility"><button data-menu="site-search">{{icon('search',20)}} {{copy.search}}</button><button data-open="support">{{nav[1]}}</button><a href="/service/电话支持">1.888.799.9666</a><i></i>
+{% if not public_error %}<a href="/contact-sales">{{nav[3]}}</a>{% endif %}<a href="/service/申请演示">{{nav[4]}}</a>
+{% if public_error %}<i></i><a href="/join">{{nav[12]}}</a><button data-menu="host">{{nav[13]}} {{icon('arrow',8)}}</button><a href="/myhome">{{'登录' if locale=='zh-cn' else 'Sign In'}}</a>{% endif %}</div>
+<nav class="mast"><a href="/" aria-label="Zoom Home Page"><img src="/static/Zoom_logo.svg" alt="Zoom" width="109"></a>
+<button data-menu="products">{{nav[6]}}</button><button data-menu="solutions">{{nav[7]}}</button><button data-menu="resources">{{nav[8]}}</button><a href="/pricing">{{nav[9]}}</a>
+{% if public_error %}<div class="quick"><a href="/contact-sales">{{nav[3]}}</a><a href="/{{locale}}/signup">{{'免费注册' if locale=='zh-cn' else 'Sign Up Free'}}</a></div>
+{% else %}<div class="quick"><a href="/meeting/schedule">{{nav[11]}}</a><a href="/{{locale}}/join">{{nav[12]}}</a><button data-menu="host">{{nav[13]}} {{icon('arrow',10)}}</button><button data-menu="apps">{{nav[14]}} {{icon('arrow',10)}}</button><button class="avatar" aria-label="Profile" data-menu="user-menu">{{current_user.last_name[0]|lower}}</button></div>{% endif %}</nav>
+{% else %}
+<div class="utility"><button data-menu="site-search">{{icon('search',20)}} 搜索</button><button data-open="support">支持</button><a href="/service/电话支持">1.888.799.9666</a><i></i><a href="/service/联系销售人员">联系销售人员</a><a href="/service/申请演示">申请演示</a></div>
+<nav class="mast"><a href="/zh-cn" aria-label="Zoom Home Page"><img src="/static/Zoom_logo.svg" alt="Zoom" width="109"></a>
+<button data-menu="products">产品</button><button data-menu="solutions">解决方案</button><button data-menu="resources">资源</button><a href="/pricing">套餐和定价</a>
+<div class="quick"><a href="/meeting/schedule">安排</a><a href="/zh-cn/join">加入</a><button data-menu="host">主持 {{icon('arrow',10)}}</button><button data-menu="apps">Web应用 {{icon('arrow',10)}}</button><button class="avatar" aria-label="我的账户" data-menu="user-menu">{{current_user.last_name[0]|lower}}</button></div></nav>
+{% endif %}
+<form class="popover" id="site-search" action="/search" hidden><input type="search" name="q" placeholder="{{copy.search if copy else '搜索'}}" required><button class="primary">{{copy.search if copy else '搜索'}}</button></form>
+{% for name,links in [('products',[('Meetings','/meeting'),('Chat','/wc/chat'),('Scheduler','/scheduler/me/welcome'),('Canvas','/docs/recent'),('Whiteboard','/us05whiteboard/wb/dashboard'),('Clips','/clips/library'),('App Marketplace','/marketplace'),('了解所有产品','/billing/discover_more_products')]),('solutions',[('教育','/service/教育'),('金融服务','/service/金融服务'),('政府','/service/政府')]),('resources',[('下载中心','/zh-cn/download'),('Zoom学习中心','/learning/learn'),('开发人员','/developers'),('活动','/events')]),('host',[('视频关闭','/start/webmeeting'),('视频开启','/start/videomeeting?video=on'),('仅限屏幕共享','/start/sharemeeting')]),('apps',[('Zoom Workplace','/wc/home'),('团队聊天','/wc/chat'),('日历','/wc/calendar'),('联系人','/wc/contacts'),('会议','/meeting'),('剪辑','/clips/library'),('白板','/us05whiteboard/wb/dashboard'),('Zoom AI','/ai')]),('user-menu',site_config.account_nav)] %}
+<div class="popover" id="{{name}}" hidden>{% if name=='user-menu' %}<b>{{current_user.display_name}}</b><p>{{current_user.email}}</p>{% endif %}{% for text,url in links %}<a href="{{url}}">{{text}}</a>{% endfor %}{% if name=='user-menu' %}<form method="post" action="/account/logout"><button>退出登录</button></form>{% endif %}</div>{% endfor %}</header>

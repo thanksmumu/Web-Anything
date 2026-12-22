@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from '_facts.html' import questions %}
+{% block title %}Economic Calendar — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/discovery.css">{% endblock %}
+{% block content %}
+<div class="econ"><h1>Calendar</h1><nav><a href="/economic-calendar/">Economic</a><a href="/ipo-calendar/">IPOs</a></nav>
+<div class="econ-tools"><a href="/economic-calendar/">Today</a><strong>Dec 14 — Dec 20, 2026</strong><details><summary>{{ selected|join(', ') or 'Top 20 Economies' }}</summary><nav>{% for country in countries %}<a href="?country={{ country|urlencode }}">{{ country }}</a>{% endfor %}</nav></details><span>UTC+8</span></div>
+<div class="econ-head"><strong>Thursday, December 17</strong><span>Actual</span><span>Forecast</span><span>Prior</span></div>
+{% set flags={'Russia':'RU','European Union':'EU','Canada':'CA','USA':'US'} %}
+{% for event in events if not selected|join(', ') or event.country==request.args.country %}<details class="econ-row"><summary><span>{{ event.time if loop.changed(event.time) }}</span><span>{% if not loop.previtem or event.country!=loop.previtem.country %}<img src="/static/shared/flag-{{ flags[event.country] }}.svg" alt="">{{ event.country }}{% endif %}</span><span>{{ event.event }}</span><span>{{ 'Coming in 24:59' if event.id==1 }}</span><span>{{ event.forecast }}</span><span>{{ event.prior }}</span></summary><p>{{ event.country }} · {{ event.event }} · {{ event.time }} UTC+8</p><a href="/markets/world-economy/">Economic trends</a></details>{% endfor %}
+<section class="tv-facts"><h2>How to use Economic Calendar</h2><p>{{ guide.guide }}</p></section>{{ questions(guide) }}</div>
+{% endblock %}

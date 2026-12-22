@@ -1,0 +1,434 @@
+[
+ [
+  "/widget-docs/getting-started",
+  "Get started",
+  0,
+  0
+ ],
+ [
+  "/widget-docs/whats-new",
+  "What's new",
+  0,
+  0
+ ],
+ [
+  "/widget-docs/widget-formats",
+  "Widget formats",
+  0,
+  0
+ ],
+ [
+  "/widget-docs/widgets",
+  "Widgets",
+  0,
+  1
+ ],
+ [
+  "/widget-docs/widgets/charts",
+  "Charts",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/charts/advanced-chart",
+  "Advanced Chart",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/charts/symbol-overview",
+  "Symbol Overview",
+  2,
+  1
+ ],
+ [
+  "/widget-docs/widgets/charts/symbol-overview/demos/indices-overview",
+  "Indices overview",
+  4,
+  0
+ ],
+ [
+  "/widget-docs/widgets/charts/symbol-overview/demos/vertical-chart",
+  "Vertical chart",
+  4,
+  0
+ ],
+ [
+  "/widget-docs/widgets/charts/symbol-overview/demos/technical-chart",
+  "Technical analysis chart",
+  4,
+  0
+ ],
+ [
+  "/widget-docs/widgets/charts/symbol-overview/demos/compare",
+  "Comparison chart",
+  4,
+  0
+ ],
+ [
+  "/widget-docs/widgets/charts/mini-chart",
+  "Mini Chart",
+  2,
+  1
+ ],
+ [
+  "/widget-docs/widgets/charts/mini-chart/gallery",
+  "Gallery",
+  3,
+  0
+ ],
+ [
+  "/widget-docs/widgets/charts/seasonal-chart",
+  "Seasonal Chart",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/watchlists",
+  "Watchlists",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/watchlists/market-summary",
+  "Market Summary",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/watchlists/market-overview",
+  "Market Overview",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/watchlists/market-data",
+  "Market Data",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/watchlists/world-market-summary",
+  "World Market Summary",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/tickers",
+  "Tickers",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/tickers/ticker-tape",
+  "Ticker Tape",
+  2,
+  1
+ ],
+ [
+  "/widget-docs/widgets/tickers/ticker-tape/gallery",
+  "Gallery",
+  3,
+  0
+ ],
+ [
+  "/widget-docs/widgets/tickers/ticker-tag",
+  "Ticker Tag",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/tickers/single-ticker",
+  "Single Ticker",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/tickers/tickers",
+  "Tickers",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/heatmaps",
+  "Heatmaps",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/heatmaps/heatmap",
+  "Heatmap",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/heatmaps/forex-table",
+  "Forex Table",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/screeners",
+  "Screeners",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/screeners/screener",
+  "Screener",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/symbol-details",
+  "Symbol Details",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/symbol-details/symbol-info",
+  "Symbol Info",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/symbol-details/technical-analysis",
+  "Technical Analysis",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/symbol-details/fundamental-data",
+  "Fundamental Data",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/symbol-details/company-profile",
+  "Company Profile",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/news",
+  "News",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/news/news-feed",
+  "News Feed",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/calendars",
+  "Calendars",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/calendars/economic-calendar",
+  "Economic Calendar",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/brokers/rating",
+  "Broker Rating",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/brokers/reviews",
+  "Broker Reviews",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/widgets/economics",
+  "Economics",
+  1,
+  1
+ ],
+ [
+  "/widget-docs/widgets/economics/economic-map",
+  "Economic Map",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/theme-builder",
+  "Widgets theme builder",
+  0,
+  0
+ ],
+ [
+  "/widget-docs/solutions",
+  "Solutions",
+  0,
+  0
+ ],
+ [
+  "/widget-docs/tutorials",
+  "Tutorials",
+  0,
+  1
+ ],
+ [
+  "/widget-docs/tutorials/iframe/build-page",
+  "Build a page",
+  2,
+  1
+ ],
+ [
+  "/widget-docs/tutorials/iframe/build-page/getting-started",
+  "Getting started",
+  3,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/iframe/build-page/widget-integration",
+  "Widget integration",
+  3,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/iframe/build-page/dynamic-symbols",
+  "Dynamic symbols",
+  3,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/iframe/build-page/navigation",
+  "Navigation",
+  3,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/iframe/build-page/conclusion",
+  "Conclusion",
+  3,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/iframe/lazy-loading",
+  "Configure lazy loading",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/iframe/set-widget-size",
+  "Set widget size",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/web-components/configuring",
+  "Set up widget",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/web-components/layout-and-sizing",
+  "Manage layout and size",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/web-components/styling-and-themes",
+  "Set styles and themes",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/tutorials/web-components/custom-links",
+  "Customize links",
+  2,
+  0
+ ],
+ [
+  "/widget-docs/build-with-ai",
+  "Build with AI",
+  0,
+  0
+ ],
+ [
+  "/widget-docs/markets",
+  "Available markets",
+  0,
+  1
+ ],
+ [
+  "/widget-docs/markets/north-america",
+  "North America",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/markets/europe",
+  "Europe",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/markets/mea",
+  "Middle East / Africa",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/markets/mexico-south-america",
+  "Mexico and South America",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/markets/asia-pacific",
+  "Asia / Pacific",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/markets/worldwide",
+  "Worldwide",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/accessibility",
+  "Accessibility",
+  0,
+  0
+ ],
+ [
+  "/widget-docs/faq/general",
+  "General",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/faq/data",
+  "Data",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/faq/languages",
+  "Languages",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/faq/many-widgets",
+  "Adding many widgets",
+  1,
+  0
+ ],
+ [
+  "/widget-docs/contact",
+  "Contact us",
+  0,
+  0
+ ]
+]

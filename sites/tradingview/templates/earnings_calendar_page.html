@@ -1,0 +1,12 @@
+{% extends 'markets_base.html' %}
+{% block title %}Earnings Calendar This Week — Upcoming Reports — TradingView{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_c/products.css"><script defer src="/static/wave2_c/products.js"></script>{% endblock %}
+{% block surface %}
+<section class="wc-cal wc-dividends wb-earnings"><h1>Calendar</h1>
+<nav class="wc-pills">{% for slug,label in [('economic','Economic'),('earnings','Earnings'),('dividend','Dividends'),('ipo','IPOs')] %}<a class="wc-pill {{ 'is-on' if slug=='earnings' }}" href="/{{ slug }}-calendar/">{{ label }}</a>{% endfor %}</nav>
+<div id="events" class="wc-row"><button class="wc-box" data-today>Today</button><button class="wc-box" data-pick-date aria-label="Select week">{{ vectors[1]|safe }}</button><input type="date" hidden>
+<button aria-label="Previous week" data-offset="-1">{{ vectors[2]|safe }}</button><button aria-label="Next week" data-offset="1">{{ vectors[3]|safe }}</button><strong data-week-label></strong>
+<div class="wc-black wc-end"><button data-country>{{ vectors[4]|safe }}<span>{{ 'USA' if request.args.get('countries')=='us' else 'Top 20 Economies' }}</span></button><button data-clear-country aria-label="Clear country filter">{{ vectors[5]|safe }}</button></div><button data-zone>{{ vectors[6]|safe }}<span>UTC+8</span>{{ vectors[7]|safe }}</button></div>
+<div class="wc-error">{{ vectors[9]|safe }}<strong>Oops, something went wrong</strong><span>Refresh the page or come back later to keep reading.</span><a class="wc-black" href="/earnings-calendar/">Retry</a></div>
+<section class="wc-faq"><h2>How to use the Earnings Calendar?</h2><p>{{ intro }}</p></section></section>
+{% endblock %}

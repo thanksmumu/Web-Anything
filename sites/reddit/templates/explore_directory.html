@@ -1,0 +1,22 @@
+{% extends 'discovery.html' %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><script defer src="/static/wave2_c.js"></script>{% endblock %}
+{% block header %}{% include 'mod_account.html' %}{% endblock %}
+{% block content %}
+<main class="ds-explore{% if staged %} wc-topic{% endif %}"><h1>浏览社区</h1>
+  <div class="ds-topic-strip">
+    <button class="rd-circle" data-advance="-1" aria-label="向左滚动" hidden>{{ icon('caret-left',20) }}</button>
+    <nav class="ds-tabs"><a href="/explore/" class="{{ 'selected' if not category }}">全部</a>{% for topic,path in categories.items() %}<a href="{{ path }}" class="{{ 'selected' if category==topic }}">{{ topic }}</a>{% endfor %}</nav>
+    <button class="rd-circle" data-advance="1" aria-label="向右滚动">{{ icon('caret-right',20) }}</button>
+  </div>
+  {% for group,items in groups.items() if items %}
+    {% set limit=4 if staged else 6 if not category else items|length %}
+    <section><h2>{{ group }}</h2>
+      <div class="ds-cards" id="recommendations-{{ loop.index }}">
+        {% for entry in items[:limit] %}{{ card(entry) }}{% endfor %}
+        {% if items|length>limit %}<template>{% for entry in items[limit:] %}{{ card(entry) }}{% endfor %}</template>{% endif %}
+      </div>
+      {% if items|length>limit %}<button class="ds-more" aria-controls="recommendations-{{ loop.index }}" aria-expanded="false">显示更多推荐</button>{% endif %}
+    </section>
+  {% else %}<section><h2>{{ category }}</h2><p>未找到社区</p><a class="ds-more" href="/explore/">浏览所有社区</a></section>{% endfor %}
+</main>
+{% endblock %}

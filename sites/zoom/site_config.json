@@ -1,0 +1,25 @@
+{
+ "schema_version":1,"site_id":"zoom","display_name":"Zoom","primary_table":"portal_settings",
+ "baseline_clock":"2026-12-17T09:00:00+08:00",
+ "portal_languages":["English","Español","Deutsch","简体中文","繁體中文","Français","Português","日本語","Русский","한국어","Italiano","Tiếng Việt","Polski","Türkçe","Bahasa Indonesia","Nederlands","Svenska","Dansk (udarbejdelse)"],
+ "default_auth":{"signed_in":true,"display_name":"Jordan Taylor","email":"jordan.taylor@acme-demo.org","first_name":"Jordan","last_name":"Taylor"},
+ "nav_items":[
+ {"label":"AI","href":"/ai","new":true,"external":true},
+ {"label":"会议","href":"/meeting"},
+ {"label":"录制文件","href":"/recording"},
+ {"label":"摘要","href":"/user/meeting/summary"},
+ {"label":"中心","href":"/hub/home?from=web_portal","new":true,"external":true},
+ {"label":"白板","href":"/us05whiteboard/wb/dashboard","external":true},
+ {"label":"笔记","href":"/notes"},
+ {"label":"剪辑","href":"/clips/library","external":true},
+ {"label":"Canvas","href":"/docs/recent?from=web_portal","external":true},
+ {"label":"文稿","href":"/paper","external":true},
+ {"label":"Sheets","href":"/sheets","external":true},
+ {"label":"幻灯片","href":"/slides","external":true},
+ {"label":"任务","href":"/service/任务","external":true},
+ {"label":"预约","href":"/scheduler/me/welcome","external":true},
+ {"label":"了解更多产品","href":"/billing/discover_more_products"}],
+ "account_nav":[["个人信息","/profile"],["设置","/profile/setting"],["个人设备","/personal-devices"],["个人联系人","/user/personalContact"],["数据与隐私","/profile/privacy"]],
+ "admin_nav":{"套餐和计费":[["套餐管理","/billing"],["计费管理","/billing/payment"],["付款历史记录","/billing/report"]],"用户管理":[["用户","/account/user"]],"账户管理":[["账户信息","/account"],["报告","/account/report"]],"高级":[["应用市场","/marketplace"],["数据与隐私","/account/privacy"],["集成","/account/integration"]]},
+ "settings_tabs":["Zoom AI","常规","会议","录制","Mail & Calendar","Scheduler","音频会议","Zoom Apps","白板","My Notes","Canvas","Paper","Sheets","Slides","Tasks","Hub","Clips"]
+}

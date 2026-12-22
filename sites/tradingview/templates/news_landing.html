@@ -1,0 +1,36 @@
+{% extends 'u_layout.html' %}
+{% from 'u_art.html' import art %}
+{% from '_icons.html' import icon %}
+{% block title %}{{ article.title if article else listing or 'Financial News & Top Stories' }} — TradingView{% endblock %}
+{% macro logos(item) %}<span class="an-logos">{% for src in (item.logos or item.image or '').split(',') if src %}<img src="{{ src }}" alt="">{% else %}<i>{{ item.title[0] }}</i>{% endfor %}</span>{% endmacro %}
+{% macro headline(item) %}<a class="an-card" href="{{ item.href }}"><small>{{ logos(item) }}<span>{{ item.age or item.stamp }}{% if item.age or item.stamp %} · {% endif %}{{ item.provider or item.author }}</span></small>{{ item.title }}</a>{% endmacro %}
+{% block surface %}
+<div class="an-page {{ 'an-story' if article }}">
+{% if article or listing %}<div class="an-crumb"><a href="/news/">News</a> / {% if article %}<a href="/news/top-stories/all/">{{ article.provider or article.author }}</a> / {{ article.title }}{% else %}{{ listing }}{% endif %}</div>{% endif %}
+{% if article %}
+  {% set symbol=article.title.split(':')[0] if ':' in article.title else '' %}
+  <div class="an-brand">{{ icon('brand') }}</div>
+  <h1>{{ article.title }}</h1><div class="an-meta">{{ article.stamp or article.age }} · 2 min read<button title="Copy link" data-copy-url>{{ art('story9') }}</button></div>
+  <div class="an-columns"><article>
+    {% if symbol %}<a class="an-chip" href="/chart/?symbol={{ symbol|urlencode }}">{{ logos(article) }} {{ symbol }}</a>{% endif %}
+    {% set paragraphs=(article.description or '').split('\n\n') %}
+    {% if paragraphs|length>4 %}<h4>KEY POINTS:</h4>{% for point in paragraphs[:3] %}<strong class="an-point">{{ point }}</strong>{% endfor %}{% endif %}
+    {% for text in paragraphs[3:] if text %}<p class="{{ 'an-bullet' if loop.index>2 and text|length>65 }}">{% if text|length<65 %}<strong>{{ text }}</strong>{% else %}{{ text }}{% endif %}</p>{% endfor %}
+    {% if paragraphs|length<=4 %}<p>{{ paragraphs|join(' ') }}</p>{% endif %}
+    <form method="post"><button class="an-outline">{{ 'Remove from saved' if article.href in saved else 'Save' }}</button></form>
+  </article><aside>{% if symbol %}<h2>{{ symbol }} chart {{ art('news7') }}</h2><div class="an-chart">{{ art('story7') }}</div><a class="an-outline" href="/chart/?symbol={{ symbol|urlencode }}">Analyze on Supercharts</a>{% endif %}
+  <h2>Latest news {{ art('news7') }}</h2>{% for item in groups.get('Markets',[])[:6] if item.href!=article.href %}{{ headline(item) }}{% endfor %}</aside></div>
+{% elif listing %}
+  <header><h1>{{ listing }}</h1>{% if listing=='Top stories' %}<p>All the most important headlines.</p>{% endif %}</header>
+  <div class="an-table"><div>Time<span>Instrument</span><span>Headline</span><span>Provider</span></div>
+  {% for item in groups.get(listing,[]) %}<a href="{{ item.href }}"><span>{{ '7 hours ago' if item.age=='6 hours ago' else item.age or item.stamp }}</span>{{ logos(item) }}<b>{{ item.title }}</b><span>{{ item.provider or item.author }}</span></a>{% else %}<p>No saved news</p>{% endfor %}</div>
+{% else %}
+  <header><h1>News</h1><p>Don't miss a trick with global real-time updates.</p></header>
+  {% for label,items in groups.items() %}
+  {% set href='/news/top-stories/all/' if loop.first else '/news/?section='+label|urlencode %}
+  <section><h2><a href="{{ href }}">{{ label }}{{ art('news7') }}</a></h2>
+    <div class="an-grid">{% for item in items[:15] %}{{ headline(item) }}{% endfor %}</div>
+    <a class="an-more" href="{{ href }}">Keep reading {{ art('news7') }}</a></section>
+  {% endfor %}
+{% endif %}</div>
+{% endblock %}

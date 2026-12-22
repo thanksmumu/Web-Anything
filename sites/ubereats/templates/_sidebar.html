@@ -1,0 +1,16 @@
+{% from '_address.html' import address with context %}
+<dialog id="ue-menu" class="sheet"><button class="round" data-close aria-label="Close">{{icon('cross')}}</button>
+<a class="dark action" href="{{destination('/signup')}}">Sign up</a><a class="action" href="{{destination('/signin')}}">Log in</a>
+<nav>{% for label,url in nav_items %}<a href="{{destination(url)}}">{{label}}</a>{% endfor %}</nav>
+<nav>{% for label,url in site_config.footer_left %}<a href="{{destination(url)}}">{{label}}</a>{% endfor %}</nav></dialog>
+<dialog id="languages" class="sheet {{'empty-language' if empty}}"><button class="round" data-close aria-label="Close">{{icon('cross')}}</button><h2>{{'Selecciona un idioma' if spanish else 'Select a language'}}</h2>
+{% for language in ['English','Español'] + (['中文'] if not empty and request.path.startswith('/merchants') else []) %}<button data-language="{{language}}" class="action {{'dark' if not empty and prefs.language==language}}">{{language}}{% if empty and (language=='Español')==spanish %}{{icon('check',16)}}{% endif %}</button>{% endfor %}</dialog>
+<dialog id="ue-address" class="sheet"><button class="round" data-close aria-label="Close">{{icon('cross')}}</button><h2>Delivery details</h2>
+<div class="mode">{% for mode in ['Delivery','Pickup'] %}<button data-mode="{{mode}}" class="pill {{'dark' if prefs.mode==mode}}">{{mode}}</button>{% endfor %}</div>
+{{address('regular','Done')}}</dialog>
+{% if availability or shop %}
+<dialog id="availability" {% if (availability or product) and not prefs.address %}data-initial{% endif %}>
+  <button class="round" data-close aria-label="Close">{{icon('cross',24)}}</button>
+  <h2>Enter your address to check availability</h2>{{address('availability','Done')}}
+</dialog>
+{% endif %}

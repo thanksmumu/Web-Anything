@@ -1,0 +1,92 @@
+{% from '_icons.html' import icon %}
+{% macro avatar(src,size=24) %}{% if src %}<img width="{{ size }}" height="{{ size }}" class="r-avatar" alt="" src="{{ src }}">{% else %}{{ icon('profile-fill',size) }}{% endif %}{% endmacro %}
+{% macro menu(post) %}
+<button class="rd-more" data-menu="r-more-{{ post.id }}" aria-label="打开用户操作">{{ icon('overflow-horizontal') }}</button>
+<div class="rd-popup" id="r-more-{{ post.id }}" hidden>
+  <button data-action="followed">{{ icon('notifications') }}<span>{{ '取消关注帖子' if post.followed else '关注帖子' }}</span></button>
+  <button data-action="awarded">{{ icon('award') }}<span>{{ '撤销奖励' if post.awarded else '奖励' }}</span></button>
+  <button data-action="saved">{{ icon('save') }}<span>{{ '取消保存' if post.saved else '保存' }}</span></button>
+  <button data-action="hidden">{{ icon('hide') }}隐藏</button>
+  <button data-dialog="report-dialog">{{ icon('report') }} 举报</button>
+</div>
+{% endmacro %}
+{% macro tools(post,detail=false) %}
+<div class="rd-tools">
+  <div class="rd-vote" data-vote="{{ post.vote }}">
+    <button data-action="upvote" aria-label="赞同" aria-pressed="{{ 'true' if post.vote==1 else 'false' }}">{{ icon('upvote') }}{{ icon('upvote-fill') }}</button>
+    {% set points=post.score+post.vote %}<span>{{ ('%.1f' % (points/10000)) ~ '万' if points>=10000 else points }}</span>
+    <button data-action="downvote" aria-label="反对" aria-pressed="{{ 'true' if post.vote==-1 else 'false' }}">{{ icon('downvote') }}{{ icon('downvote-fill') }}</button>
+  </div>
+  <a href="{{ '' if detail else post.url }}#comments" aria-label="转到评论">{{ icon('comment') }}{{ post.comment_count }}</a>
+  <a href="/submit?source_id=t3_{{ post.id }}" aria-label="转载">{{ icon('rotate') }}{{ post.reposts or '' }}</a>
+  <button data-menu="share-{{ post.id }}">{{ icon('share') }}共享</button>
+  <div id="share-{{ post.id }}" class="rd-popup" hidden><button data-copy>{{ icon('link') }}复制链接</button><a href="/submit?source_id=t3_{{ post.id }}">{{ icon('rotate') }}转载</a></div>
+</div>
+{% endmacro %}
+{% macro flairlink(post) %}{% if post.flair %}<a href="/r/{{ post.community }}/?f=flair_name%3A%22{{ post.flair|urlencode }}%22" class="r-flair" style="background:{{ post.color or 'var(--pill)' }}">{{ post.flair }}</a>{% endif %}{% endmacro %}
+{% macro stage(src,title,gallery=[]) %}
+<div class="rd-media r-media" data-gallery='{{ gallery|tojson }}'>
+  <img class="blur" src="{{ src }}" alt=""><img class="picture" src="{{ src }}" alt="{{ title }}">
+  {% if gallery|length>1 %}<button data-slide="-1" aria-label="上一个">{{ icon('caret-left') }}</button><button data-slide="1" aria-label="下一个">{{ icon('caret-right') }}</button>{% endif %}
+</div>
+{% endmacro %}
+{% macro benchmark(post) %}
+<a class="r-embed" href="{{ post.url if page=='feed' else '/r/LocalLLaMA/reference?url=' ~ (post.content|urlencode) }}" aria-label="{{ post.title }}"><img src="{{ benchmark_cover }}" alt="{{ post.title }}">{{ icon('play-fill',28) }}</a>
+{% endmacro %}
+{% macro sponsor(ad, compact=false) %}
+<div class="r-ad {{ 'r-small-ad' if compact }}">
+  <div class="rd-credit"><a href="/user/{{ ad.author }}/">{{ avatar(ad.avatar) }}u/{{ ad.author }}</a> • <time>广告</time><button class="rd-more" data-menu="ad-menu" aria-label="广告选项">{{ icon('overflow-horizontal') }}</button><div class="rd-popup" id="ad-menu" hidden><a href="/out/advertising">关于此广告</a><a href="/out/premium">厌倦了广告？</a></div></div>
+  {% set domains={'Roblox':'roblox.com','the_un_encrypted':'generate-partnerships.us','venice_ai':'venice.ai','OpenAI':'chatgpt.com','AmazonWebServices':'aws.amazon.com','adobe':'firefly.adobe.com','tavily-30':'tavily.com','braintrustdata':'braintrust.dev','salesforce':'salesforce.com','Superlinked-IE':'superlinked.com','monday_com':'monday.com','Official_Klaviyo':'klaviyo.com','amnesty_usa':'donate.amnestyusa.org'} %}
+  {% set ctas={'Roblox':'立即游玩','the_un_encrypted':'注册','tavily-30':'阅读更多内容','amnesty_usa':'立即捐款','kiloCode':'安装'} %}
+  {% set extra_domains={'shopify':'shopify.com','azure':'azure.microsoft.com','Meshyai':'meshy.ai','Hello_Go_AI':'go.ai'} %}
+  <div class="r-ad-body"><span><a href="/out/advertising">{{ ad.title }}</a>{% if compact %}
+    {% if tiles %}<div class="r-tiles">{% for tile in tiles %}<button data-enlarge="{{ tile }}"><img src="{{ tile }}" alt="{{ ad.author }} {{ loop.index }}"></button>{% endfor %}</div>{% endif %}
+    <a class="r-ad-cta" href="/out/advertising"><strong>{{ ctas.get(ad.author,'了解更多信息') }}</strong><small>{{ domains.get(ad.author,extra_domains.get(ad.author,{'kiloCode':'kilo.ai','Quadient-Official':'quadient.com'}.get(ad.author,''))) }}</small></a>{% endif %}</span>
+    {% set videos={'Roblox':'ou9ern3w88hh1','the_un_encrypted':'tfan1cqotq7i1','venice_ai':'1jxvlj8kbm5i1','adobe':'u37iizsyp81i1'} %}
+    {% if ad.image and not tiles %}{% if compact and ad.author in videos %}<div class="r-video-preview"><video preload="none" playsinline muted poster="{{ ad.image }}" src="/static/wave2_a/{{ videos[ad.author] }}.mp4"></video><button data-play aria-label="播放视频">{{ icon('play-fill',28) }}</button><button hidden data-pause aria-label="暂停视频">{{ icon('pause-fill',22) }}</button><progress max="1" value="0" hidden></progress></div>{% elif ad.gallery and ad.gallery|length>1 %}{{ stage(ad.image,ad.title,ad.gallery) }}{% else %}<a href="/out/advertising">{{ stage(ad.image,ad.title) }}</a>{% endif %}{% endif %}
+  </div>
+</div>
+{% endmacro %}
+{% macro join(sub) %}<button class="r-pill r-join" data-community-action="join" aria-pressed="{{ 'true' if sub.joined else 'false' }}">{{ '已加入' if sub.joined else '加入' }}</button>{% endmacro %}
+{% macro sidebar(sub,page) %}
+<aside class="r-aside">
+  {% if sub.name=='LocalLLaMA' and page=='wiki' %}<section class="r-mod"><img src="{{ sub.shield }}" width="32" height="32" alt=""><div><b>帮助引领社区</b><small>申请成为版主</small></div><button data-hide-recruit>取消</button><a href="/r/LocalLLaMA/application/">应用</a></section>{% endif %}
+  <div class="r-panel">
+    {% if page=='submit' %}<a href="/r/{{ sub.name }}/" class="r-submit-banner" style="{% if sub.banner %}background-image:url('{{ sub.banner }}'){% endif %}">{{ avatar(sub.icon,44) }}</a>{% endif %}
+    <section class="r-description"><a href="/r/{{ sub.name }}/"><b>{{ 'r/' ~ sub.name if page=='submit' else sub.title }}</b></a><div>{{ sub.description }}</div>
+      {% if page!='submit' %}<small>{{ icon('cake') }} 创建于 {{ sub.date }}</small><small>{{ icon('browser') }} 公共</small>
+        {% if sub.name not in ['buildapc','Business_in_China','DailyGrid'] %}<button class="r-wide" data-dialog="guide">{{ icon('book') }} 社区指南</button>{% endif %}
+      {% endif %}
+      <div class="r-stats">{% for count,label in sub.stats %}<div>{% if page!='submit' %}<b>{{ count }}</b>{% endif %}<small>{{ label if page!='submit' and label else ('个周访客' if loop.first else '个周贡献') }}</small></div>{% endfor %}</div>
+    </section>
+    {% if page=='submit' and sub.name=='LocalLLaMA' %}<section><h4>来自以下社区的版主 R/LOCALLLAMA</h4><div>Please read the subreddit rules before posting.</div></section>{% endif %}
+    {% if page=='submit' and sub.name=='buildapc' %}<section><h4>来自以下社区的版主 R/BUILDAPC</h4><div>Titles must not be all-caps and cannot contain emoji. Use descriptive titles! "PLEASE HELP", "URGENT" or a "PRODUCTID#" are not descriptive.</div></section>{% endif %}
+    {% if page=='wiki' %}<section><details class="r-outline" open><summary>页面板块 {{ icon('caret-up') }}</summary>{% for anchor,label in sub.outline %}<a class="r-anchor" href="#{{ anchor }}">{{ label }}</a>{% endfor %}</details></section>
+    {% elif page!='submit' %}
+      {% if sub.name in ['LocalLLaMA','GenerationX','Devvit'] %}<section><h4>用户标识</h4><a class="r-user" href="/user/me/">{{ avatar('',28) }} demo_redditor</a></section>{% endif %}
+      {% if sub.event %}<section><h4>Build a Daily Game Hackathon!</h4><a href="{{ sub.related[0][1] }}"><img class="r-event-art" src="{{ sub.event }}" alt="{{ sub.related[0][0] }}"></a></section>
+      <section><h4>Getting Help With Devvit</h4><strong><em>Need guidance building or using a Devvit app? Here's where to start.</em></strong><a href="/developers/docs" class="r-wide">Devvit docs</a><a href="/message/compose?to=r%2FDevvit" class="r-wide">Contact the Devvit admin team</a></section>{% endif %}
+      {% if not sub.game_feed %}{% for title,body in sub.widgets %}<section><h4>{{ title }}</h4><p>{{ body }}</p></section>{% endfor %}{% endif %}
+      {% if sub.name=='syllo' %}<section><h4>More Games</h4>{% for label,url in sub.related if label.startswith('r/') %}<a class="r-anchor" href="{{ url }}">{{ label }}</a>{% endfor %}</section>{% endif %}
+      {% if sub.branded and sub.mods %}<section><h4>版主</h4><a class="r-wide" href="/message/compose?to=r%2F{{ sub.name }}">{{ icon('message') }}向版主发送消息</a>{% for label,url in sub.mods %}<a class="r-user r-moderator" href="{{ url }}">{{ avatar('',28) }}{{ label }}</a>{% endfor %}</section>{% endif %}
+      {% if sub.name=='hexaword' %}<section><h4>已安装的应用</h4><a class="r-user" href="{{ sub.related[0][1] }}">{{ avatar(sub.icon,32) }}Hexaword</a></section>{% endif %}
+      {% if (sub.links|length>2 or sub.resources) and sub.name!='MetaGlassesforDevs' %}<section><h4>社区书签</h4>{% for label in sub.links if label not in ['向版主发送消息','查看所有版主'] %}
+        <a class="r-wide" href="{{ sub.bookmarks.get(label,'/r/' ~ sub.name ~ '/resources/' ~ loop.index) }}">{{ label }}</a>{% endfor %}</section>{% endif %}
+      {% if sub.name=='buildapc' %}<section><h4>A COMMUNITY OF :</h4><b>8,568,507</b> PC Builders.</section>{% endif %}
+    {% endif %}
+    {% if sub.rules and page!='wiki' %}<section class="r-rules"><h4>r/{{ sub.name }} 规则</h4>{% for title,description in sub.rules %}<details><summary><span>{{ loop.index }}</span>{{ title }}{{ icon('caret-down') }}</summary><p>{{ description }}</p></details>{% endfor %}</section>{% endif %}
+    {% if sub.game_feed and page=='feed' %}
+      {% for title,body in sub.widgets %}<section><h4>{{ title }}</h4><p>{{ body }}</p></section>{% endfor %}
+      {% if sub.related %}<section><h4>On the internet</h4>{% for label,url in sub.related %}<a class="r-wide" href="{{ url }}">{{ label }}</a>{% endfor %}</section>{% endif %}
+      <section><h4>版主</h4><a class="r-wide" href="/message/compose?to=r%2F{{ sub.name }}">{{ icon('message') }}向版主发送消息</a>
+      {% for user,portrait in sub.game_mods %}<a class="r-user r-moderator" href="/user/{{ user }}/">{{ avatar(portrait,32) }}u/{{ user }}</a>{% endfor %}</section>
+    {% endif %}
+    {% if page=='feed' and sub.name=='MetaGlassesforDevs' %}<section><h4>Official Resources</h4>{% for label in sub.links[:4] %}<a class="r-wide" href="/r/{{ sub.name }}/resources/{{ loop.index }}">{{ label }}</a>{% if loop.first %}<a class="r-wide" href="/r/{{ sub.name }}/reference?url=Developer%20Documentation">Developer Documentation</a>{% endif %}{% endfor %}</section>{% endif %}
+    {% if page=='feed' and sub.name=='LocalLLaMA' %}<section><h4>Socials</h4><a class="r-anchor" href="/r/{{ sub.name }}/reference?url=https%3A%2F%2Fx.com%2Flocalllamasub">https://x.com/localllamasub</a></section>{% endif %}
+    {% if page=='feed' and sub.flairs and sub.name!='MetaGlassesforDevs' %}<section><h4>按标记筛选</h4>{% for label in sub.flairs %}<a class="r-flair" href="/r/{{ sub.name }}/?f=flair_name%3A%22{{ label|urlencode }}%22">{{ label }}</a> {% endfor %}</section>{% endif %}
+    {% if page=='feed' and sub.name=='Business_in_China' %}<section><h4>版主</h4><a class="r-wide" href="/message/compose?to=r%2FBusiness_in_China">{{ icon('message') }}向版主发送消息</a><a class="r-user r-moderator" href="/user/Great-Beautiful-6383/"><img class="r-avatar" src="/static/wave2_c/mod.png" width="32" height="32" alt=""><span>u/Great-Beautiful-6383<small>Tarbagan</small></span></a><a class="r-wide" href="/mod/Business_in_China/moderators">查看所有版主</a></section>{% endif %}
+  </div>
+  <dialog id="guide" class="rd-dialog"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>r/{{ sub.name }}</h2><p>{{ sub.description }}</p>{% for title,description in sub.rules %}<details><summary>{{ title }}</summary><p>{{ description }}</p></details>{% endfor %}</dialog>
+  {% if page!='submit' %}{% include '_footer.html' %}{% elif sub.name=='LocalLLaMA' %}<section class="r-panel r-user-flair"><h4>设置用户标识</h4><a class="r-user" href="/user/me/">{{ avatar('',32) }} demo_redditor</a></section>{% endif %}
+</aside>
+{% endmacro %}

@@ -1,0 +1,762 @@
+{
+  "books": {
+    "/code/pablodiegoo/petfinder-ai-fur-good-pawpledge": {
+      "avatar": "/static/public/repairs/fedf7b714022b351af2d2f.jpg",
+      "runtime": "3m 27s",
+      "tags": [
+        "Computer Vision",
+        "Data Visualization"
+      ],
+      "version": 2,
+      "scores": [],
+      "related": {},
+      "logo": "/static/public/repairs/0defd6e78fd92aa6ca7013.png",
+      "comments": 0,
+      "views": "287",
+      "competition": "PetFinder.my - AI Fur Good",
+      "sources": [
+        [
+          "PetFinder.my - AI Fur Good",
+          "/competitions/petfinder-ai-fur-good"
+        ]
+      ]
+    },
+    "/code/nina2025/fibre-optic-vehicle-detection-h-blend": {
+      "avatar": "/static/public/repairs/572be7e5abb740d6062e66.png",
+      "runtime": "25s",
+      "tags": [],
+      "version": 7,
+      "scores": [
+        [
+          "Public Score",
+          "0.19479"
+        ],
+        [
+          "Best Score",
+          "0.19479 V7"
+        ]
+      ],
+      "related": {
+        "Datasets": [
+          [
+            "Fibre-Optic Vehicle Detection",
+            "/static/public/repairs/e8130e840d1df13dcbab80.png"
+          ]
+        ]
+      },
+      "logo": "/static/public/repairs/d3a0a6a371d87b1b26a6c7.png",
+      "comments": 3,
+      "views": "192",
+      "competition": "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+      "sources": [
+        [
+          "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+          "/competitions/ofc-2027-ml-challenge-fibre-optic-vehicle-detection"
+        ]
+      ]
+    },
+    "/code/shadab80k/indian-railways-delay-prediction-lightgbm": {
+      "avatar": "/static/public/repairs/735019c6ea6dd895269b0e.jpg",
+      "runtime": "10m 31s · GPU T4 x2",
+      "tags": [
+        "Beginner",
+        "Intermediate",
+        "Advanced"
+      ],
+      "version": 2,
+      "scores": [],
+      "related": {},
+      "logo": "/static/public/repairs/7b5e6c88d1555fd3e986a6.png",
+      "comments": 0,
+      "views": "43",
+      "competition": "Indian Railways: Predict Train Delay",
+      "sources": [
+        [
+          "Indian Railways: Predict Train Delay",
+          "/competitions/indian-railways-predict-train-delay"
+        ]
+      ]
+    },
+    "/code/cosmorin/0-744-name-that-llm-calibration-deep-dive": {
+      "avatar": "/static/public/repairs/40c678cde9b03e3c0e56f0.jpg",
+      "runtime": "11s",
+      "tags": [],
+      "version": 6,
+      "scores": [],
+      "related": {
+        "Datasets": [
+          [
+            "GLM-5.3 User-Prefix Likelihood: NTL Train",
+            "/static/public/repairs/1b96e25dea8aba7b21a87d.png"
+          ],
+          [
+            "Name That LLM Artifacts",
+            "/static/public/repairs/458fa611d7a674407f5720.png"
+          ],
+          [
+            "Name That LLM: pipeline code, configs, OOF",
+            "/static/public/repairs/218547459203476d1202b1.png"
+          ],
+          [
+            "Name That LLM: pipeline reader weights",
+            "/static/public/repairs/218547459203476d1202b1.png"
+          ]
+        ],
+        "Notebooks": [
+          [
+            "ntl-glm-prefix-ab",
+            "/static/public/repairs/af0a30bdb917d76e236eda.png"
+          ]
+        ],
+        "Models": [
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+            "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+          ],
+          [
+            "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V2",
+            "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+          ]
+        ]
+      },
+      "logo": "/static/public/repairs/b304fdf4fd840983d9fb8d.png",
+      "comments": 0,
+      "views": "1,140",
+      "competition": "Name That LLM",
+      "sources": [
+        [
+          "Name That LLM",
+          "/competitions/name-that-llm"
+        ]
+      ]
+    },
+    "/code/varianceofx/vqcc-seven-controls-quadratic-filter": {
+      "avatar": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "runtime": "56s",
+      "tags": [],
+      "version": 1,
+      "scores": [
+        [
+          "Public Score",
+          "33.63887"
+        ],
+        [
+          "Best Score",
+          "33.63887 V1"
+        ]
+      ],
+      "related": {
+        "Notebooks": [
+          [
+            "VQCC Eight Control Inverse Shift",
+            "/static/public/repairs/a75e5ca12a9eecbf300298.png"
+          ]
+        ]
+      },
+      "logo": "/static/public/repairs/59818691268c98640d6db1.png",
+      "comments": 0,
+      "views": "182",
+      "competition": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "sources": [
+        [
+          "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+          "/competitions/google-verifiable-quantum-circuit-compilation"
+        ]
+      ]
+    }
+  },
+  "topics": [
+    {
+      "href": "/competitions/titanic/discussion/429948",
+      "parent": "/competitions/titanic",
+      "title": "This Competition has an Official Discord Channel",
+      "author": "Myles O'Neill",
+      "age": "Last comment 6d ago by Aung Zay Myo",
+      "icon": "/static/public/repairs/6406340ac6f8128725b4a9.jpg",
+      "votes": 909,
+      "comments": "965 comments",
+      "pinned": true
+    },
+    {
+      "href": "/competitions/titanic/discussion/163366",
+      "parent": "/competitions/titanic",
+      "title": "Getting Started Competitions - 100% Public Leaderboard",
+      "author": "Will Cukierski",
+      "age": "Last comment 5y ago by Alaa Nagy",
+      "icon": "/static/public/repairs/19f9edfad5aeabb4e6a2ca.png",
+      "votes": 3980,
+      "comments": "1056 comments",
+      "pinned": true
+    },
+    {
+      "href": "/competitions/titanic/discussion/6240",
+      "parent": "/competitions/titanic",
+      "title": "Rolling Leaderboards",
+      "author": "Will Cukierski",
+      "age": "Last comment 10y ago by Shuang Mo",
+      "icon": "/static/public/repairs/19f9edfad5aeabb4e6a2ca.png",
+      "votes": 683,
+      "comments": "43 comments",
+      "pinned": true
+    },
+    {
+      "href": "/competitions/titanic/discussion/768411",
+      "parent": "/competitions/titanic",
+      "title": "Lesson learned: best CV model was not best on public leaderboard",
+      "author": "Muhammad Rizwan",
+      "age": "Last comment 1d ago by Muhammad Rizwan",
+      "icon": "/static/public/repairs/ae4a6dbcf2bad41bff754c.jpg",
+      "votes": 0,
+      "comments": "2 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/749956",
+      "parent": "/competitions/titanic",
+      "title": "I gone from Basic to the advance of my knowledge",
+      "author": "Dhiman_85",
+      "age": "Last comment 5d ago by Anurag_Anand802302",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 3,
+      "comments": "2 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/766159",
+      "parent": "/competitions/titanic",
+      "title": "Beyond the Leaderboard: Independent Measurement for AI Models",
+      "author": "Larry Brader",
+      "age": "Posted 9d ago",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 0,
+      "comments": "more_horiz",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/756624",
+      "parent": "/competitions/titanic",
+      "title": "Feature Engineering Experiments: Why FamilySize beat Title on Titanic (0.782)",
+      "author": "Zeeshan Saeed Paracha",
+      "age": "Last comment 11d ago by Tabs",
+      "icon": "/static/public/repairs/f957fcbb8f3b72e5e2bff9.jpg",
+      "votes": 0,
+      "comments": "1 comment",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/744536",
+      "parent": "/competitions/titanic",
+      "title": "How do I make my first submission?",
+      "author": "Mariam Tonni",
+      "age": "Last comment 12d ago by Tabs",
+      "icon": "/static/public/repairs/114dc357620435b41f4a68.png",
+      "votes": 2,
+      "comments": "1 comment",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/749507",
+      "parent": "/competitions/titanic",
+      "title": "Adding Age with Median Imputation Decreased My Titanic Score",
+      "author": "Sora",
+      "age": "Last comment 12d ago by Shiboshree Roy (ROR DEV)",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 2,
+      "comments": "2 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/761019",
+      "parent": "/competitions/titanic",
+      "title": "Just joined - starting with Titanic as my first competition",
+      "author": "Nycthyra",
+      "age": "Last comment 12d ago by Shiboshree Roy (ROR DEV)",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 1,
+      "comments": "3 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/761158",
+      "parent": "/competitions/titanic",
+      "title": "about input",
+      "author": "tony880403",
+      "age": "Last comment 12d ago by Shiboshree Roy (ROR DEV)",
+      "icon": "/static/public/repairs/e9bbbc1d01abf480f21956.jpg",
+      "votes": 0,
+      "comments": "1 comment",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/763993",
+      "parent": "/competitions/titanic",
+      "title": "My first submission: 0.785 accuracy — approach & lessons",
+      "author": "Amine Ziani",
+      "age": "Last comment 15d ago by Tabs",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 3,
+      "comments": "2 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/741625",
+      "parent": "/competitions/titanic",
+      "title": "My best validation score (83.84%) was actually my worst submission. Here's why.",
+      "author": "Tushar",
+      "age": "Last comment 18d ago by Soumit Ghosh",
+      "icon": "/static/public/repairs/2017692b8955ad2e71e4a5.jpg",
+      "votes": 3,
+      "comments": "7 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/761809",
+      "parent": "/competitions/titanic",
+      "title": "Why does my model miss surviving men? (Titanic error analysis)",
+      "author": "farhan agil al munzid",
+      "age": "Last comment 19d ago by tukikmuse",
+      "icon": "/static/public/repairs/1ed9f4fc2f38b21f86ca9d.jpg",
+      "votes": 2,
+      "comments": "7 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/751837",
+      "parent": "/competitions/titanic",
+      "title": "What steps should a beginner take when exploring a new dataset?",
+      "author": "Umme Habiba",
+      "age": "Last comment 24d ago by Tabs",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 2,
+      "comments": "2 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/761034",
+      "parent": "/competitions/titanic",
+      "title": "First submission done — hello from a beginner",
+      "author": "Egirsyd",
+      "age": "Last comment 24d ago by ISHIMWE Benjamin",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 1,
+      "comments": "1 comment",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/760330",
+      "parent": "/competitions/titanic",
+      "title": "Thanks for the challange",
+      "author": "Ghazi Zulava",
+      "age": "Posted 1mo ago",
+      "icon": "/static/public/repairs/c9489f77e5029231b2b7c8.jpg",
+      "votes": 0,
+      "comments": "more_horiz",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/756934",
+      "parent": "/competitions/titanic",
+      "title": "k-NN from Scratch: when the whole model is just a similarity measure (series finale)",
+      "author": "Muhammad Aslam Javed",
+      "age": "Last comment 1mo ago by Fletcher.Badger",
+      "icon": "/static/public/repairs/a382bce3ed98ca0d04783c.jpg",
+      "votes": 2,
+      "comments": "1 comment",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/756931",
+      "parent": "/competitions/titanic",
+      "title": "From-Scratch Series: Logistic Regression & Decision Trees — the full mathematics, built in pure Python",
+      "author": "Muhammad Aslam Javed",
+      "age": "Posted 1mo ago",
+      "icon": "/static/public/repairs/a382bce3ed98ca0d04783c.jpg",
+      "votes": 0,
+      "comments": "more_horiz",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/titanic/discussion/745660",
+      "parent": "/competitions/titanic",
+      "title": "My first Kaggle competition",
+      "author": "Nataliia 2026",
+      "age": "Last comment 1mo ago by Shakkir Pp",
+      "icon": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+      "votes": 4,
+      "comments": "2 comments",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/hack-ieee-ml-challenge/discussion/769065",
+      "parent": "/competitions/hack-ieee-ml-challenge",
+      "title": "Question about eligibility & registration",
+      "author": "Musliadi",
+      "age": "Last comment 5h ago by DeepLumiere",
+      "icon": "/static/public/repairs/3dee002561ba237b7fe57d.jpg",
+      "votes": 0,
+      "comments": "1 comment",
+      "pinned": false
+    },
+    {
+      "href": "/competitions/hack-ieee-ml-challenge/discussion/769145",
+      "parent": "/competitions/hack-ieee-ml-challenge",
+      "title": "Clarifications: evaluation metric, test set release, raw tables, team size",
+      "author": "Kunal Desale",
+      "age": "Posted 10h ago",
+      "icon": "/static/public/repairs/47706fcf527bc8f82b21ea.png",
+      "votes": 0,
+      "comments": "more_horiz",
+      "pinned": false
+    }
+  ],
+  "datasets": {
+    "/datasets/ieee-cs-nirma/automobile-market-analytics-dataset": {
+      "about": [
+        [
+          "h1",
+          "Automobile Market Analytics Dataset: Vehicle Specifications, History & Pricing"
+        ],
+        [
+          "h3",
+          "A synthetic automobile dataset containing vehicle specifications, ownership history, maintenance records, and selling prices for machine learning, automotive analytics, and predictive modeling."
+        ],
+        [
+          "h1",
+          "Overview"
+        ],
+        [
+          "p",
+          "The Automobile Market Analytics Dataset is a synthetic dataset designed to simulate realistic used car listings. It contains 5,500 vehicle records with detailed information about automobile specifications, ownership history, maintenance records, geographical location, and estimated selling prices."
+        ],
+        [
+          "p",
+          "The dataset incorporates realistic relationships between vehicle age, mileage, technical specifications, condition, and market value, making it suitable for machine learning, exploratory data analysis, and automotive research."
+        ],
+        [
+          "h1",
+          "Dataset Features"
+        ],
+        [
+          "table",
+          "Feature\tDescription\nMake\tVehicle manufacturer (Toyota, Honda, BMW, Mercedes-Benz, Audi, etc.)\nModel\tVehicle model name\nYear\tManufacturing year\nFuel_Type\tFuel category (Petrol, Diesel, Hybrid, Electric)\nTransmission\tManual or Automatic transmission\nEngine_Size\tEngine displacement in liters\nMileage\tTotal distance driven (miles)\nHorsepower\tEngine power output\nTorque\tEngine torque\nOwners\tNumber of previous owners\nAccident_History\tPrevious accident record (0 = No, 1 = Yes)\nService_History\tMaintenance history (Full Service, Partial Service, No Service)\nColor\tExterior color\nBody_Type\tSedan, SUV, Truck, Coupe, Hatchback\nDrivetrain\tFWD, AWD, RWD, or 4WD\nFuel_Efficiency\tEstimated fuel economy (MPG/MPGe)\nLocation\tVehicle location (US state abbreviation)\nSelling_Price\tEstimated resale price (Target Variable)"
+        ],
+        [
+          "h1",
+          "Dataset Characteristics"
+        ],
+        [
+          "table",
+          "Property\tValue\nRows\t5,500\nColumns\t18\nFormat\tCSV\nData Type\tStructured Tabular Data\nMissing Values\tApproximately 8% intentionally introduced\nDuplicate Records\tRemoved\nOutliers\tApproximately 1% simulated price anomalies"
+        ],
+        [
+          "h1",
+          "Data Generation Methodology"
+        ],
+        [
+          "p",
+          "This dataset was synthetically generated using Python, NumPy, and Pandas with statistically modeled relationships to resemble real-world used automobile markets."
+        ],
+        [
+          "p",
+          "Key characteristics include:"
+        ],
+        [
+          "li",
+          "Realistic vehicle depreciation based on age and mileage"
+        ],
+        [
+          "li",
+          "Engine specifications correlated with body type and fuel type"
+        ],
+        [
+          "li",
+          "Ownership history affecting resale value"
+        ],
+        [
+          "li",
+          "Accident history reducing market price"
+        ],
+        [
+          "li",
+          "Service records influencing vehicle valuation"
+        ],
+        [
+          "li",
+          "Fuel efficiency estimated from engine characteristics"
+        ],
+        [
+          "li",
+          "Random market noise to simulate pricing variability"
+        ],
+        [
+          "li",
+          "Controlled outliers representing premium or undervalued listings"
+        ],
+        [
+          "li",
+          "Intentionally injected missing values for data cleaning practice"
+        ],
+        [
+          "h1",
+          "Potential Applications"
+        ],
+        [
+          "p",
+          "This dataset is suitable for a variety of machine learning and data science tasks, including:"
+        ],
+        [
+          "li",
+          "Used car price prediction"
+        ],
+        [
+          "li",
+          "Regression modeling"
+        ],
+        [
+          "li",
+          "Feature engineering"
+        ],
+        [
+          "li",
+          "Exploratory Data Analysis (EDA)"
+        ],
+        [
+          "li",
+          "Missing value imputation"
+        ],
+        [
+          "li",
+          "Outlier detection"
+        ],
+        [
+          "li",
+          "Data visualization"
+        ],
+        [
+          "li",
+          "Automotive market analytics"
+        ],
+        [
+          "li",
+          "Predictive modeling tutorials"
+        ],
+        [
+          "li",
+          "Educational assignments and research"
+        ],
+        [
+          "h1",
+          "Target Variable"
+        ],
+        [
+          "p",
+          "Selling_Price"
+        ],
+        [
+          "p",
+          "The target variable represents the estimated resale value of a vehicle after considering depreciation, mileage, ownership history, service records, accident history, and market variability."
+        ],
+        [
+          "h1",
+          "Notes"
+        ],
+        [
+          "li",
+          "This is a synthetic dataset generated for educational and research purposes."
+        ],
+        [
+          "li",
+          "Values are statistically modeled and do not correspond to actual vehicle listings."
+        ],
+        [
+          "li",
+          "Missing values and pricing anomalies are intentionally included to simulate real-world datasets and support robust data preprocessing workflows."
+        ]
+      ],
+      "image": "/static/public/repairs/99c29195bbc60a84125918.png",
+      "cover": "/static/public/repairs/99c29195bbc60a84125918.png",
+      "owner": "IEEE Computer Society Nirma and 1 collaborator",
+      "tags": [],
+      "synthetic": true,
+      "code_count": 13,
+      "discussion_count": 0
+    },
+    "/datasets/ieee-cs-nirma/superimagenet": {
+      "about": [
+        [
+          "h1",
+          "Dataset Overview"
+        ],
+        [
+          "p",
+          "This dataset contains two standardized subsets of the ILSVRC 2012 (ImageNet) object localization challenge. It is specifically curated for benchmarking high-efficiency neural architectures, such as Mixture-of-Experts (MoE) and Vision Transformers (ViTs), with a focus on models under 10M parameters."
+        ],
+        [
+          "h2",
+          "Dataset Components at a Glance"
+        ],
+        [
+          "table",
+          "Feature\tImageNet-100\tTinyImageNet\nClasses\t100 (First 100 WNIDs)\t200 (First 200 WNIDs)\nResolution\t224 x 224 pixels\t64 x 64 pixels\nPrimary Use\tScaling laws & Innovation\tTinyML & Edge AI\nInput Channels\t3 (RGB)\t3 (RGB)"
+        ],
+        [
+          "h2",
+          "Detailed Components"
+        ],
+        [
+          "h3",
+          "1. ImageNet-100"
+        ],
+        [
+          "li",
+          "Selection: Includes the first 100 synsets alphabetically by WordNet ID (WNID)."
+        ],
+        [
+          "li",
+          "Resolution: $224 \\times 224$ pixels."
+        ],
+        [
+          "li",
+          "Purpose: Serves as a standard benchmark for evaluating model scaling laws and architectural innovations. It allows for rapid iteration without the prohibitive training time required for the full 1.2M image set."
+        ],
+        [
+          "h3",
+          "2. TinyImageNet"
+        ],
+        [
+          "li",
+          "Selection: Includes the first 200 synsets alphabetically by WNID."
+        ],
+        [
+          "li",
+          "Resolution: $64 \\times 64$ pixels."
+        ],
+        [
+          "li",
+          "Purpose: Optimized for TinyML, Edge AI, and testing low-resolution robustness in constrained environments."
+        ],
+        [
+          "li",
+          "Preprocessing: * All images were downsampled using Lanczos resampling to preserve high-frequency spatial features. Applied RGB conversion to ensure a consistent 3-channel input across the entire subset."
+        ],
+        [
+          "p",
+          "Note: These subsets are designed to lower the barrier to entry for research in efficient deep learning while maintaining the categorical complexity of the original ImageNet challenge."
+        ]
+      ],
+      "image": "/static/public/repairs/620f6a140d3355c70f9e74.png",
+      "cover": "/static/public/repairs/620f6a140d3355c70f9e74.png",
+      "owner": "IEEE Computer Society Nirma and 1 collaborator",
+      "tags": [],
+      "synthetic": false,
+      "code_count": 1,
+      "discussion_count": 1
+    }
+  },
+  "directory": {
+    "/datasets/ieee-cs-nirma/automobile-market-analytics-dataset": {
+      "thumb": "/static/public/repairs/fa60012a9eed111b842a91.png",
+      "labels": [
+        "table_chart",
+        "Automobile Market Analytics Dataset",
+        "IEEE Computer Society Nirma",
+        "· Updated",
+        "5 months ago",
+        "Usability",
+        "10.0",
+        "· 550 kB"
+      ]
+    },
+    "/datasets/ieee-cs-nirma/superimagenet": {
+      "thumb": "/static/public/repairs/a9cebcc2d2c2d7dbe889bd.png",
+      "labels": [
+        "table_chart",
+        "Super Image Net",
+        "IEEE Computer Society Nirma",
+        "· Updated",
+        "a year ago",
+        "Usability",
+        "7.5",
+        "· 3 GB"
+      ]
+    },
+    "/competitions/hack-ieee-ml-challenge": {
+      "thumb": "/static/public/repairs/1f84e3f9e3b8c882cd9622.png",
+      "labels": [
+        "emoji_events",
+        "HackIEEE ML Challenge",
+        "HackIEEE ML Challenge Track, Register on: https://hack.ieeenirma.org/register",
+        "Community",
+        "·",
+        "2 Teams",
+        "·",
+        "16 days to go"
+      ]
+    }
+  },
+  "art": {
+    "goose": "/static/public/repairs/a8f97f7290c33627255d44.svg",
+    "ship": "",
+    "host": "/static/public/repairs/e43b1419d76139fc43737d.png"
+  },
+  "members": [
+    "/static/public/repairs/e43b1419d76139fc43737d.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/46b611879ec128354fb8fe.jpg",
+    "/static/public/repairs/92c470ce1fa519769667eb.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/c110d9b1af67e5b7c23426.jpg",
+    "/static/public/repairs/31cddb538fb8ca854e1a1e.jpg",
+    "/static/public/repairs/24899b8df09d5a9c070f01.png",
+    "/static/public/repairs/b9d8ba0a9aaeff784fdbae.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/89752308974fe5e20c1ea0.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/3e92f4076569828fd9cad9.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/28a6189c3ff11428cdd954.jpg",
+    "/static/public/repairs/6fbe711762b1c3108f5bf6.png",
+    "/static/public/repairs/bd44f4e66a3b5e89241c07.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/db1f679c5bb2cbf619ef6b.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/8f5100ec31375b0735623c.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/fe1c14a04f08e6bcf275f7.jpg",
+    "/static/public/repairs/ba9cdd4830d8b694e480b0.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/9c95139568c21d49f8c2a9.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/f6966512250a1636c74d3b.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/f826efaed6338becd3847e.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/3c8ff946447703fcc82d52.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/ed93fec8eb97ed97072caf.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/1d0c1f541384df71823f08.png",
+    "/static/public/repairs/463041370679f6b2c4d0c0.jpg",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "/static/public/repairs/a75e5ca12a9eecbf300298.png"
+  ]
+}

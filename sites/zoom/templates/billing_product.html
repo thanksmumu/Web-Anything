@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block content %}<h1>{{title}}</h1><div class="tabline"></div>
+{% if assistant %}<img src="/static/wave2_c/companion.svg" width="48" alt=""><h2>AI Companion Basic</h2><p>Summarize meetings with AI Companion</p><a class="primary" href="/user/meeting/summary">会议摘要</a>　<a href="/ai">ZoomMate</a>
+{% else %}<h2>{{product.name}}</h2><p>{{product.description}}</p><p>{{product.info}}</p><p>{{'试用 14 天' if request.args.get('trial') else '起售价 $'~product.price~' /月'}}</p><p>请联系销售人员以了解套餐和购买选项。</p><a href="/contact-sales" class="primary">联系销售人员</a>　<a href="/billing/discover_more_products">返回</a>{% endif %}{% endblock %}

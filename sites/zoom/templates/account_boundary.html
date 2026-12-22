@@ -1,0 +1,4 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Zoom</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><main style="margin:15vh auto;max-width:480px;text-align:center"><a href="/"><img alt="Zoom" width="110" src="/static/Zoom_logo.svg"></a>
+{% if confirm %}<form method="post"><h2>将我从所有会话退出登录？</h2><a href="/profile">取消</a>　<button class="primary">退出登录</button></form>
+{% else %}<h2>请登录以继续</h2><a href="/">返回主页</a>{% endif %}</main></body></html>

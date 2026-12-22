@@ -1,0 +1,11 @@
+{% extends 'r_layout.html' %}
+{% block sidebar %}{% endblock %}
+{% block community %}
+<div class="r-private-backdrop" inert style="background-image:url('{{ background }}')"></div>
+<dialog class="r-private" id="request" aria-labelledby="private-title">
+  <h1 id="private-title">{{ icon('community-fill',80) }}r/{{ sub.name }}</h1>
+  <p>Test subreddit for stylome-ai-detection</p><p>这是私人社区。仅获批成员可浏览和贡献内容。</p>
+  {% if requested %}<b>已发送请求</b>{% else %}<label>请求加入<span>*</span><textarea maxlength="500" required autofocus></textarea></label>{% endif %}
+  <div class="r-end"><a class="r-pill" href="/">转到主页</a>{% if not requested %}<button class="r-pill r-solid" data-community-action="request" disabled>发送请求</button>{% endif %}</div>
+</dialog>
+{% endblock %}

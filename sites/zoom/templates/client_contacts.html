@@ -1,0 +1,8 @@
+{% extends 'client.html' %}{% block content %}
+<div class="contact-browser"><nav><div><input type="search" placeholder="搜索" aria-label="Search contacts"><button class="primary" aria-label="Add a contact" data-dialog="new-contact">{{glyph(14)}}</button></div>
+{% for person in people %}<a href="?id={{person.id}}" class="{{'active' if selected and selected.id==person.id}}">{{person.name}}</a>{% endfor %}</nav>
+<article>{% if selected %}<h1>{{selected.name}}</h1><p>{{selected.company}}</p><p>{{selected.email}}</p><p>{{selected.phone or ''}}</p><button data-act="favorite" data-id="{{selected.id}}">{{'Unstar' if selected.starred else 'Star'}}</button>　<a href="/wc/chat?thread=dm{{selected.id}}">Chat</a>　<a href="/start/videomeeting?contact={{selected.id}}">Meet</a>
+{% else %}<img src="/static/client/address-book.png" width="200" alt=""><p>在左侧面板中点击联系人即可查看联系人信息</p>{% endif %}</article></div>
+<dialog id="new-contact"><h2>Add a contact</h2><form data-workplace data-endpoint="contact"><label>Name<input name="name" required autofocus></label><label>Email<input type="email" name="email"></label><div class="buttons"><button type="button" data-wclose>Cancel</button><button class="primary">Save</button></div></form></dialog>
+<script src="/static/wave2_c.js"></script><script>document.querySelector('.contact-browser input').oninput=event=>{for(const link of document.querySelectorAll('.contact-browser nav a'))link.hidden=!link.textContent.toLowerCase().includes(event.target.value.toLowerCase())}</script>
+{% endblock %}

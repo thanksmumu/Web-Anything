@@ -1,0 +1,5 @@
+<footer class="rd-legal">
+  {% for key,label in site_config.legal.items() %}
+    {% if loop.last %}<span>•</span>{% endif %}<a href="/out/{{ key }}">{{ label }}</a>
+  {% endfor %}
+</footer>

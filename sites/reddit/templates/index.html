@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="rd-grid">
+  <main class="rd-home {{ shell_preferences.view }}">
+    <nav class="rd-tabs {{ 'popular-tabs' if feed=='popular' }}">
+      {% if feed=='popular' %}
+      {% elif query or feed not in ['home','following'] %}
+        <a class="rd-circle" href="/" aria-label="返回主页">{{ icon('arrow-back') }}</a><strong>{{ query or heading }}</strong>
+      {% else %}
+        <a href="/" class="rd-tab {{ 'active' if feed=='home' }}">为你精选</a>
+        <a href="/?feed=following" class="rd-tab {{ 'active' if feed=='following' }}">当前关注</a>
+      {% endif %}
+      <div class="rd-display">
+        {% if feed!='home' or query or sort!='best' %}<button data-menu="sort-menu">{{ sorts[sort] }} {{ icon('caret-down',12) }}</button>{% endif %}
+        {% if feed=='popular' %}<button data-menu="region-menu">{{ request.args.get('region') or '全球' }} {{ icon('caret-down',12) }}</button><div class="rd-popup" id="region-menu" style="max-height:55vh;overflow:auto" hidden>{% for region in regions %}<a href="{{ url_for('popular',sort=sort,region=region) }}">{{ region }}</a>{% endfor %}</div>{% endif %}
+        <button aria-label="视图选项" data-menu="view-menu">{{ icon(shell_preferences.view) }}{{ icon('caret-down',12) }}</button>
+        <div id="view-menu" class="rd-popup" hidden>
+          <button data-pref="view" data-value="card">{{ icon('card') }} 卡片</button>
+          <button data-pref="view" data-value="classic">{{ icon('classic') }} 紧凑</button>
+          <button data-menu="sort-menu">{{ icon('filter') }} 排序 {{ icon('caret-right',12) }}</button>
+        </div>
+        <div id="sort-menu" class="rd-popup" hidden>{% for key,label in sorts.items() %}<a href="{{ url_for('popular',sort=key,region=request.args.get('region')) if feed=='popular' else url_for('home',feed=feed,q=query,sort=key) }}">{{ icon(key) }} {{ label }}{% if key==sort %}{{ icon('checkmark') }}{% endif %}</a>{% endfor %}</div>
+      </div>
+    </nav>
+    {% for post in posts %}{% include '_post.html' %}
+    {% else %}<div class="rd-empty">{{ icon('loader',64) }}<h2>{{ '未找到搜索结果' if query else '暂无帖子' }}</h2><a href="/" class="rd-primary">为你精选</a></div>{% endfor %}
+    {% if posts %}<div class="rd-loading">{{ icon('loader',64) }}</div>{% endif %}
+  </main>
+  <aside class="rd-right">
+    {% if recent %}<section class="rd-recent">
+      <div class="recent-label">近期帖子<button data-clear>清除</button></div>
+      {% for entry in recent %}
+      <a href="{{ entry.url }}" class="rd-preview" data-visit="{{ entry.id }}">
+        {% if entry.image %}<img class="recent-thumb" src="{{ entry.image }}" alt="">{% endif %}
+        <div class="rd-byline"><img src="{{ entry.icon }}" alt=""><strong>r/{{ entry.community }}</strong> • {{ entry.age }}</div>
+        <div class="recent-title">{{ entry.title }}</div>
+        <div class="recent-stats">{{ entry.score+entry.vote }} 个赞同 ・ {{ entry.comment_count }} 条评论</div>
+      </a>
+      {% endfor %}
+    </section>{% endif %}
+    {% include '_footer.html' %}
+  </aside>
+</div>
+<dialog class="rd-dialog" id="report-dialog">
+  <button data-dismiss aria-label="关闭">{{ icon('close',20) }}</button>
+  <h2>举报帖子</h2>
+  <form id="report-form">{% for reason in ['垃圾信息','骚扰','仇恨','违反社区规则'] %}<label><input required type="radio" name="reason" value="{{ reason }}"> {{ reason }}</label>{% endfor %}<button class="rd-primary">提交</button></form>
+</dialog>
+{% endblock %}
+{% block footer %}{% endblock %}

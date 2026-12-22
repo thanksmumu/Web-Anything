@@ -1,0 +1,4 @@
+{% extends 'code_base.html' %}
+{% block content %}<section class="nb"><div class="nb-row"><img width="88" height="88" style="border-radius:50%" src="{{ public_data('staff' if staff else 'udon') }}" alt=""><div><h1>{{ 'Hanwen Zhang' if staff else 'udon' }}</h1>{{ request.path[1:] }}</div><button class="nb-btn nb-black nb-end" data-read="follow">{{ 'Following' if ('follow',0) in read_actions else 'Follow' }}</button></div>
+{% if not staff %}<p>{{ sym('date_range') }} Joined 2 days ago · last seen in the past day</p><h2>About</h2><h3>Bio</h3><p>No bio yet...</p><h2>Code</h2>{% else %}<h2>Kaggle Staff</h2>{% endif %}
+{% for book in books %}<a class="nb-comp" href="{{ book.path }}">{{ book.title }}</a>{% endfor %}{% for topic in topics %}<a class="nb-comp" href="/discussions/{{ topic.forum }}/{{ topic.id }}">{{ topic.title }}</a>{% endfor %}</section>{% endblock %}

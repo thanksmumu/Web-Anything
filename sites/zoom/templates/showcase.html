@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{'Zoom Workplace定价 - Zoom' if pricing else 'Zoom: 单一平台，连接无碍'}}</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/showcase.css"></head>
+<body class="{{'pricing' if pricing else 'public'}}">{% from '_icons.html' import icon,product_icon %}
+<header><a href="/"><img width="{{100 if pricing else 114}}" alt="Zoom" src="{{'/static/Zoom_logo.svg' if pricing else '/static/showcase/logo-zoom-white@2x.png'}}"></a>
+{% for name,links in [('产品',[('Zoom Workplace','/wc/home'),('Meetings','/meeting'),('Chat','/chat'),('My Notes','/notes'),('Zoom Canvas','/docs'),('更多产品','/billing/discover_more_products')]),('AI',[('ZoomMate','/ai'),('AI Companion','/user/meeting/summary')]),('解决方案',[('教育','/service/教育'),('医疗保健','/service/医疗保健'),('金融服务','/service/金融服务')])] %}
+<details><summary>{% if name=='AI' %}{{product_icon('aic',18)}}{% endif %}{{name}} {{icon('arrow',10)}}</summary><nav>{% for label,path in links %}<a href="{{path}}">{{label}}</a>{% endfor %}</nav></details>{% endfor %}
+<a href="/pricing" {% if pricing %}aria-current="page"{% endif %}>定价</a><span class="spacer"></span><button aria-label="搜索" onclick="document.querySelector('#search').showModal()">{{icon('search',18)}}</button>
+<details class="locale"><summary aria-label="语言">{{product_icon('globe',20)}}</summary><nav>{% for lang in ['简体中文','繁體中文','English','日本語','Deutsch','Français'] %}<button data-language="{{lang}}" aria-pressed="{{'true' if prefs.language==lang else 'false'}}">{{lang}}</button>{% endfor %}</nav></details>
+<details><summary>{{'Meet' if pricing else '召开会议'}} {{icon('arrow',10)}}</summary><nav><a href="/join">加入会议</a><a href="/start/videomeeting">主持会议</a><a href="/meeting/schedule">安排会议</a></nav></details>
+{% if not pricing %}<a href="/myhome">登录</a>{% endif %}<a href="/learning/learn">支持</a><a class="light" href="/service/联系销售人员">联系销售人员</a><a class="blue" href="{{'/service/预订演示' if pricing else '/service/免费注册'}}">{{'预订演示' if pricing else '免费注册'}}</a>{% if pricing %}<a class="avatar" href="/myhome">{{current_user.first_name[0]}}{{current_user.last_name[0]}}</a>{% endif %}</header>
+<dialog id="search"><form action="/search"><input required type="search" name="q" placeholder="搜索"><button class="primary">搜索</button> <button type="button" onclick="this.closest('dialog').close()">关闭</button></form></dialog>
+{% if pricing %}
+{% include '_plans.html' %}
+{% else %}
+<div class="promo">跨平台 AI 笔记功能，安全可靠、高度个性化、全程由您掌控。　<a href="/notes">探索 My Notes</a><button aria-label="关闭" onclick="this.parentElement.remove()">×</button></div>
+<main class="hero"><h1>了解工作互联的可能性</h1><p>无论您是与团队成员聊天还是为客户提供支持，Zoom 都能让您更轻松地互联、协作和达成目标，一切均依托于内置 AI 功能。</p>
+<a href="/billing/discover_more_products">探索产品</a> <a class="light" href="/pricing">查找适合您的套餐</a>
+<div class="carousel">{% for product in products %}<a href="{{product.destination}}"><img src="/static/showcase/{{product.image}}" alt="{{product.title}}"></a>{% endfor %}</div>
+<div class="pagination"><button aria-label="上一个" data-step="-1">←</button><div>{% for product in products %}<button data-slide="{{loop.index0}}" aria-label="{{product.title}}"></button>{% endfor %}</div><button aria-label="下一个" data-step="1">→</button></div></main>
+{% if prefs.cookies|length!=3 %}<aside class="cookies">Zoom uses cookies and similar technologies as described in our <a href="/service/Cookie Statement">cookie statement</a>. You can manage your cookie settings or exercise your rights related to cookies through our Cookies Settings.<button class="dismiss" aria-label="关闭" data-decline>×</button><button class="settings" onclick="document.querySelector('#cookie-options').showModal()">Cookies Settings</button></aside>{% endif %}
+{% include '_consent.html' %}
+{% endif %}<script src="/static/showcase.js"></script></body></html>

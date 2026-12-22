@@ -1,0 +1,988 @@
+{
+  "schema_version": 1,
+  "site_id": "tradingview",
+  "display_name": "TradingView",
+  "primary_table": "home_items",
+  "baseline_clock": "2026-12-17T19:24:00+08:00",
+  "default_auth": {
+    "signed_in": false,
+    "display_name": "Alex Rivera",
+    "username": "demo_trader"
+  },
+  "nav_items": [
+    {
+      "key": "products",
+      "label": "Products",
+      "href": "/chart/",
+      "links": [
+        {
+          "label": "Supercharts",
+          "subtitle": "The one terminal to rule them all",
+          "href": "/chart/",
+          "icon": "n0_0",
+          "children": []
+        },
+        {
+          "label": "Screeners",
+          "subtitle": "",
+          "href": "/screener/",
+          "icon": "n0_1",
+          "children": [
+            [
+              "Stocks",
+              "/screener/"
+            ],
+            [
+              "ETFs",
+              "/etf-screener/"
+            ],
+            [
+              "Bonds",
+              "/bond-screener/"
+            ],
+            [
+              "Crypto coins",
+              "/crypto-coins-screener/"
+            ],
+            [
+              "CEX pairs",
+              "/cex-screener/"
+            ],
+            [
+              "DEX pairs",
+              "/dex-screener/"
+            ],
+            [
+              "Pine",
+              "/pine-screener/"
+            ],
+            [
+              "Stocks",
+              "/heatmap/stock/"
+            ],
+            [
+              "ETFs",
+              "/heatmap/etf/"
+            ],
+            [
+              "Crypto coins",
+              "/heatmap/crypto/"
+            ]
+          ]
+        },
+        {
+          "label": "Calendars",
+          "subtitle": "",
+          "href": "/economic-calendar/",
+          "icon": "n0_2",
+          "children": [
+            [
+              "Economic",
+              "/economic-calendar/"
+            ],
+            [
+              "Earnings",
+              "/earnings-calendar/"
+            ],
+            [
+              "Dividends",
+              "/dividend-calendar/"
+            ],
+            [
+              "IPOs",
+              "/ipo-calendar/"
+            ]
+          ]
+        },
+        {
+          "label": "News Flow",
+          "subtitle": "",
+          "href": "/news-flow/",
+          "icon": "n0_3",
+          "children": []
+        },
+        {
+          "label": "Portfolios",
+          "subtitle": "",
+          "href": "/portfolios/",
+          "icon": "n0_4",
+          "children": []
+        },
+        {
+          "label": "Yield Curves",
+          "subtitle": "",
+          "href": "/yield-curves/",
+          "icon": "n0_5",
+          "children": []
+        },
+        {
+          "label": "Options",
+          "subtitle": "",
+          "href": "/options/",
+          "icon": "n0_6",
+          "children": []
+        },
+        {
+          "label": "Macro Maps",
+          "subtitle": "",
+          "href": "/macro-maps/",
+          "icon": "n0_7",
+          "children": []
+        },
+        {
+          "label": "Pricing",
+          "subtitle": "",
+          "href": "/pricing/?source=main_menu&feature=pricing",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Features",
+          "subtitle": "",
+          "href": "/features/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "What's new",
+          "subtitle": "",
+          "href": "/support/whats-new/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Market data",
+          "subtitle": "",
+          "href": "/data-coverage/",
+          "icon": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "community",
+      "label": "Community",
+      "href": "/ideas/",
+      "links": [
+        {
+          "label": "The Leap",
+          "subtitle": "Compete for real-money prizes",
+          "href": "/the-leap/?source=community",
+          "icon": "n1_0",
+          "children": []
+        },
+        {
+          "label": "Indicator marketplace",
+          "subtitle": "Get scripts by verified authors",
+          "href": "/scripts/marketplace/",
+          "icon": "n1_1",
+          "children": []
+        },
+        {
+          "label": "Trading ideas",
+          "subtitle": "",
+          "href": "/ideas/",
+          "icon": "n1_2",
+          "children": []
+        },
+        {
+          "label": "Indicators and strategies",
+          "subtitle": "",
+          "href": "/scripts/",
+          "icon": "n1_3",
+          "children": []
+        },
+        {
+          "label": "Community contests",
+          "subtitle": "",
+          "href": "/community-competitions/?source=community",
+          "icon": "n1_4",
+          "children": []
+        },
+        {
+          "label": "Power of community",
+          "subtitle": "",
+          "href": "/social-network/",
+          "icon": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "markets",
+      "label": "Markets",
+      "href": "/markets/",
+      "links": [
+        {
+          "label": "Entire world",
+          "subtitle": "",
+          "href": "/markets/",
+          "icon": "n2_0",
+          "children": []
+        },
+        {
+          "label": "Countries",
+          "subtitle": "",
+          "href": "/markets/usa/",
+          "icon": "n2_1",
+          "children": []
+        },
+        {
+          "label": "News",
+          "subtitle": "",
+          "href": "/news/",
+          "icon": "n2_2",
+          "children": []
+        },
+        {
+          "label": "Indices",
+          "subtitle": "",
+          "href": "/markets/indices/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Stocks",
+          "subtitle": "",
+          "href": "/markets/stocks-usa/",
+          "icon": "",
+          "children": [
+            [
+              "Overview",
+              "/markets/stocks-usa/"
+            ],
+            [
+              "Sectors and industries",
+              "/markets/stocks-usa/sectorandindustry-sector/"
+            ],
+            [
+              "All stocks",
+              "/markets/stocks-usa/market-movers-all-stocks/"
+            ],
+            [
+              "Large-cap",
+              "/markets/stocks-usa/market-movers-large-cap/"
+            ],
+            [
+              "Top gainers",
+              "/markets/stocks-usa/market-movers-gainers/"
+            ],
+            [
+              "Top losers",
+              "/markets/stocks-usa/market-movers-losers/"
+            ],
+            [
+              "Pre-market gainers",
+              "/markets/stocks-usa/market-movers-pre-market-gainers/"
+            ],
+            [
+              "After-hours gainers",
+              "/markets/stocks-usa/market-movers-after-hours-gainers/"
+            ],
+            [
+              "World biggest companies",
+              "/markets/world-stocks/worlds-largest-companies/"
+            ],
+            [
+              "Largest non-US companies",
+              "/markets/world-stocks/worlds-non-us-companies/"
+            ],
+            [
+              "World largest employers",
+              "/markets/world-stocks/worlds-largest-employers/"
+            ],
+            [
+              "NVIDIA",
+              "/symbols/NASDAQ-NVDA/"
+            ],
+            [
+              "Apple",
+              "/symbols/NASDAQ-AAPL/"
+            ],
+            [
+              "Amazon",
+              "/symbols/NASDAQ-AMZN/"
+            ],
+            [
+              "Alphabet",
+              "/symbols/NASDAQ-GOOGL/"
+            ],
+            [
+              "Tesla",
+              "/symbols/NASDAQ-TSLA/"
+            ],
+            [
+              "Microsoft",
+              "/symbols/NASDAQ-MSFT/"
+            ],
+            [
+              "Screen all stocks",
+              "/screener/"
+            ]
+          ]
+        },
+        {
+          "label": "Crypto",
+          "subtitle": "",
+          "href": "/markets/cryptocurrencies/",
+          "icon": "",
+          "children": [
+            [
+              "Overview",
+              "/markets/cryptocurrencies/"
+            ],
+            [
+              "Market cap charts",
+              "/markets/cryptocurrencies/global-charts/"
+            ],
+            [
+              "Dominance chart",
+              "/markets/cryptocurrencies/dominance/"
+            ],
+            [
+              "All coins",
+              "/markets/cryptocurrencies/prices-all/"
+            ],
+            [
+              "DeFi coins",
+              "/markets/cryptocurrencies/prices-defi/"
+            ],
+            [
+              "Most value locked",
+              "/markets/cryptocurrencies/prices-highest-total-value-locked/"
+            ],
+            [
+              "Top gainers",
+              "/markets/cryptocurrencies/prices-gainers/"
+            ],
+            [
+              "Top losers",
+              "/markets/cryptocurrencies/prices-losers/"
+            ],
+            [
+              "Large-cap",
+              "/markets/cryptocurrencies/prices-large-cap/"
+            ],
+            [
+              "Most traded",
+              "/markets/cryptocurrencies/prices-most-traded/"
+            ],
+            [
+              "Most transactions",
+              "/markets/cryptocurrencies/prices-most-transactions/"
+            ],
+            [
+              "Highest supply",
+              "/markets/cryptocurrencies/prices-highest-supply/"
+            ],
+            [
+              "Lowest supply",
+              "/markets/cryptocurrencies/prices-lowest-supply/"
+            ],
+            [
+              "Bitcoin",
+              "/symbols/BTCUSD/"
+            ],
+            [
+              "Ethereum",
+              "/symbols/ETHUSD/"
+            ],
+            [
+              "Tether",
+              "/symbols/USDTUSD/"
+            ],
+            [
+              "Binance Coin",
+              "/symbols/BNBUSD/"
+            ],
+            [
+              "USD Coin",
+              "/symbols/USDCUSD/"
+            ],
+            [
+              "XRP",
+              "/symbols/XRPUSD/"
+            ],
+            [
+              "Screen all crypto",
+              "/crypto-coins-screener/"
+            ]
+          ]
+        },
+        {
+          "label": "Futures",
+          "subtitle": "",
+          "href": "/markets/futures/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Forex",
+          "subtitle": "",
+          "href": "/markets/currencies/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Fixed income",
+          "subtitle": "",
+          "href": "/markets/bonds/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "ETFs",
+          "subtitle": "",
+          "href": "/markets/etfs/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Economy",
+          "subtitle": "",
+          "href": "/markets/world-economy/",
+          "icon": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "brokers",
+      "label": "Brokers",
+      "href": "/brokers/",
+      "links": [
+        {
+          "label": "Top brokers",
+          "subtitle": "",
+          "href": "/brokers/",
+          "icon": "n3_0",
+          "children": []
+        },
+        {
+          "label": "Compare brokers",
+          "subtitle": "",
+          "href": "/brokers/compare/",
+          "icon": "n3_1",
+          "children": []
+        },
+        {
+          "label": "Open an account",
+          "subtitle": "",
+          "href": "/brokers/?with_open_account=true",
+          "icon": "n3_2",
+          "children": []
+        },
+        {
+          "label": "Awarded brokers",
+          "subtitle": "VOTE",
+          "href": "/broker-awards/",
+          "icon": "n3_3",
+          "children": []
+        },
+        {
+          "label": "OANDA",
+          "subtitle": "4.5",
+          "href": "/broker/OANDA/",
+          "icon": "n3_4",
+          "children": []
+        },
+        {
+          "label": "NinjaTrader",
+          "subtitle": "4.5",
+          "href": "/broker/NinjaTrader/",
+          "icon": "n3_5",
+          "children": []
+        },
+        {
+          "label": "FOREX.com",
+          "subtitle": "4.4",
+          "href": "/broker/FOREXcom/",
+          "icon": "n3_6",
+          "children": []
+        },
+        {
+          "label": "TradeStation",
+          "subtitle": "4.4",
+          "href": "/broker/TradeStation/",
+          "icon": "n3_7",
+          "children": []
+        },
+        {
+          "label": "OKX",
+          "subtitle": "4.4",
+          "href": "/broker/OKX/",
+          "icon": "n3_8",
+          "children": []
+        },
+        {
+          "label": "Trading space",
+          "subtitle": "",
+          "href": "/trading/",
+          "icon": "",
+          "children": []
+        }
+      ]
+    },
+    {
+      "key": "more",
+      "label": "More",
+      "href": "/support/knowledge-base/",
+      "links": [
+        {
+          "label": "Knowledge base",
+          "subtitle": "",
+          "href": "/support/knowledge-base/",
+          "icon": "n4_0",
+          "children": []
+        },
+        {
+          "label": "Downloads",
+          "subtitle": "",
+          "href": "/desktop/",
+          "icon": "n4_1",
+          "children": [
+            [
+              "Mobile apps",
+              "/mobile/"
+            ],
+            [
+              "Desktop app",
+              "/desktop/"
+            ]
+          ]
+        },
+        {
+          "label": "For business",
+          "subtitle": "",
+          "href": "/free-charting-libraries/",
+          "icon": "n4_2",
+          "children": [
+            [
+              "Widgets",
+              "/widget/"
+            ],
+            [
+              "Charting libraries",
+              "/free-charting-libraries/"
+            ]
+          ]
+        },
+        {
+          "label": "About",
+          "subtitle": "",
+          "href": "/about/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "‎#TradingView",
+          "subtitle": "",
+          "href": "/wall-of-love/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Space mission",
+          "subtitle": "",
+          "href": "/space-mission/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Careers",
+          "subtitle": "",
+          "href": "/careers/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Blog and news",
+          "subtitle": "",
+          "href": "/blog/en/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Media kit",
+          "subtitle": "",
+          "href": "/media-kit/",
+          "icon": "",
+          "children": []
+        },
+        {
+          "label": "Accessibility statement",
+          "subtitle": "",
+          "href": "/accessibility/",
+          "icon": "",
+          "children": []
+        }
+      ]
+    }
+  ],
+  "footer": [
+    [
+      "Supercharts",
+      "/chart/"
+    ],
+    [
+      "Stocks",
+      "/screener/"
+    ],
+    [
+      "ETFs",
+      "/etf-screener/"
+    ],
+    [
+      "Bonds",
+      "/bond-screener/"
+    ],
+    [
+      "Crypto coins",
+      "/crypto-coins-screener/"
+    ],
+    [
+      "CEX pairs",
+      "/cex-screener/"
+    ],
+    [
+      "DEX pairs",
+      "/dex-screener/"
+    ],
+    [
+      "Pine",
+      "/pine-screener/"
+    ],
+    [
+      "Stocks",
+      "/heatmap/stock/"
+    ],
+    [
+      "ETFs",
+      "/heatmap/etf/"
+    ],
+    [
+      "Crypto coins",
+      "/heatmap/crypto/"
+    ],
+    [
+      "Economic",
+      "/economic-calendar/"
+    ],
+    [
+      "Earnings",
+      "/earnings-calendar/"
+    ],
+    [
+      "Dividends",
+      "/dividend-calendar/"
+    ],
+    [
+      "IPOs",
+      "/ipo-calendar/"
+    ],
+    [
+      "News Flow",
+      "/news-flow/"
+    ],
+    [
+      "Portfolios",
+      "/portfolios/"
+    ],
+    [
+      "Yield Curves",
+      "/yield-curves/"
+    ],
+    [
+      "Options",
+      "/options/"
+    ],
+    [
+      "Macro Maps",
+      "/macro-maps/"
+    ],
+    [
+      "Mobile",
+      "/mobile/"
+    ],
+    [
+      "Desktop",
+      "/desktop/"
+    ],
+    [
+      "Social network",
+      "/social-network/"
+    ],
+    [
+      "Wall of Love",
+      "/wall-of-love/"
+    ],
+    [
+      "Refer a friend",
+      "/share-your-love/?source=footer&feature=refer_friend"
+    ],
+    [
+      "Creator program",
+      "/creator-program/"
+    ],
+    [
+      "House Rules",
+      "/house-rules/"
+    ],
+    [
+      "Moderators",
+      "/moderators/"
+    ],
+    [
+      "Trading",
+      "/ideas/"
+    ],
+    [
+      "Education",
+      "/ideas/?type=education"
+    ],
+    [
+      "Editors' picks",
+      "/ideas/editors-picks/"
+    ],
+    [
+      "Indicators & strategies",
+      "/scripts/"
+    ],
+    [
+      "Wizards",
+      "/wizards/"
+    ],
+    [
+      "Freelancers",
+      "/pine-script-freelancers/"
+    ],
+    [
+      "Marketplace",
+      "/scripts/marketplace/"
+    ],
+    [
+      "Features",
+      "/features/"
+    ],
+    [
+      "Pricing",
+      "/pricing/?source=footer&feature=pricing"
+    ],
+    [
+      "Market data",
+      "/data-coverage/"
+    ],
+    [
+      "Gift plans",
+      "/gifts/"
+    ],
+    [
+      "Overview",
+      "/trading/"
+    ],
+    [
+      "Brokers",
+      "/brokers/"
+    ],
+    [
+      "Brokers comparison",
+      "/brokers/compare/"
+    ],
+    [
+      "The Leap",
+      "/the-leap/?source=footer"
+    ],
+    [
+      "CME Group futures",
+      "/cme/"
+    ],
+    [
+      "Eurex futures",
+      "/eurex/"
+    ],
+    [
+      "US stocks bundle",
+      "/us-markets-bundle/"
+    ],
+    [
+      "Who we are",
+      "/about/"
+    ],
+    [
+      "Space mission",
+      "/space-mission/"
+    ],
+    [
+      "Help Center",
+      "/support/"
+    ],
+    [
+      "Careers",
+      "/careers/"
+    ],
+    [
+      "Media kit",
+      "/media-kit/"
+    ],
+    [
+      "Tarot cards for traders",
+      "/tarot-reading/"
+    ],
+    [
+      "The C63 TradeTime",
+      "/tradetime/"
+    ],
+    [
+      "Terms of Use",
+      "/policies/"
+    ],
+    [
+      "Disclaimer",
+      "/disclaimer/"
+    ],
+    [
+      "Privacy Policy",
+      "/privacy-policy/"
+    ],
+    [
+      "Cookies Policy",
+      "/cookies-policy/"
+    ],
+    [
+      "Accessibility Statement",
+      "/accessibility/"
+    ],
+    [
+      "Security tips",
+      "/security/"
+    ],
+    [
+      "Bug Bounty program",
+      "/bounty/"
+    ],
+    [
+      "Widgets",
+      "/widget/"
+    ],
+    [
+      "Charting libraries",
+      "/free-charting-libraries/"
+    ],
+    [
+      "Lightweight Charts™",
+      "/lightweight-charts/"
+    ],
+    [
+      "Advanced Charts",
+      "/advanced-charts/"
+    ],
+    [
+      "Trading Platform",
+      "/trading-platform/"
+    ],
+    [
+      "Advertising",
+      "/advertising-info/"
+    ],
+    [
+      "Brokerage integration",
+      "/brokerage-integration/"
+    ],
+    [
+      "Partner program",
+      "/partner-program/"
+    ],
+    [
+      "Education program",
+      "/students/"
+    ],
+    [
+      "Social network",
+      "/social-network/"
+    ],
+    [
+      "Wall of Love",
+      "/wall-of-love/"
+    ],
+    [
+      "Refer a friend",
+      "/share-your-love/?source=footer&feature=refer_friend"
+    ],
+    [
+      "Creator program",
+      "/creator-program/"
+    ],
+    [
+      "House Rules",
+      "/house-rules/"
+    ],
+    [
+      "Moderators",
+      "/moderators/"
+    ],
+    [
+      "Trading",
+      "/ideas/"
+    ],
+    [
+      "Education",
+      "/ideas/?type=education"
+    ],
+    [
+      "Editors' picks",
+      "/ideas/editors-picks/"
+    ],
+    [
+      "Indicators & strategies",
+      "/scripts/"
+    ],
+    [
+      "Wizards",
+      "/wizards/"
+    ],
+    [
+      "Freelancers",
+      "/pine-script-freelancers/"
+    ],
+    [
+      "Marketplace",
+      "/scripts/marketplace/"
+    ],
+    [
+      "Widgets",
+      "/widget/"
+    ],
+    [
+      "Charting libraries",
+      "/free-charting-libraries/"
+    ],
+    [
+      "Lightweight Charts™",
+      "/lightweight-charts/"
+    ],
+    [
+      "Advanced Charts",
+      "/advanced-charts/"
+    ],
+    [
+      "Trading Platform",
+      "/trading-platform/"
+    ],
+    [
+      "Advertising",
+      "/advertising-info/"
+    ],
+    [
+      "Brokerage integration",
+      "/brokerage-integration/"
+    ],
+    [
+      "Partner program",
+      "/partner-program/"
+    ],
+    [
+      "Education program",
+      "/students/"
+    ]
+  ]
+}

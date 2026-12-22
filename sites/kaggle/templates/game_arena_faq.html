@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Game Arena FAQ | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css">{% endblock %}
+{% block content %}
+<article class="ca-faq"><h1>{{ paragraphs[0] }}</h1>
+<img src="/static/wave2_a/game-arena-hero.png" width="480" height="240" alt="">
+<p><a href="/game-arena">Kaggle Game Arena</a>{{ paragraphs[1].split('Kaggle Game Arena')[1].split('Kaggle Benchmarks')[0] }}<a href="/benchmarks">Kaggle Benchmarks</a>.</p>
+{% for paragraph in paragraphs[2:] %}
+{% if paragraph.startswith('Go to Game Arena') %}
+<nav><a href="/game-arena">Go to Game Arena</a><button data-boundary="Read the Blog">Read the Blog</button></nav>
+<h2>{{ paragraph.split('\n')[-1] }}</h2>
+{% elif paragraph|length<100 %}<h2>{{ paragraph }}</h2>
+{% elif 'discord.gg/kaggle' in paragraph %}<p>{{ paragraph.split('discord.gg/kaggle')[0] }}<button data-boundary="Discord">discord.gg/kaggle</button>{{ paragraph.split('discord.gg/kaggle')[1] }}</p>
+{% else %}<p>{{ paragraph }}</p>{% endif %}{% endfor %}</article>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'social_network_landing.html' %}
+{% block media %}
+<div class="ua-library-gallery" aria-label="Charting libraries">
+  {% for item in items %}
+  <input type="radio" name="library" id="library-{{ item.position }}" {% if loop.first %}checked{% endif %}>
+  <label for="library-{{ item.position }}">{{ item.title }}</label>
+  <figure>
+    <img src="{{ item.target }}" alt="{{ item.title }}">
+    <figcaption>{{ item.description }}</figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block offerings %}{% endblock %}

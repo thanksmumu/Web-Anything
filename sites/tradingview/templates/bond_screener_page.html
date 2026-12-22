@@ -1,0 +1,13 @@
+{% extends 'markets_base.html' %}
+{% block footer %}{% endblock %}
+{% block surface %}
+<style>@media(min-width:1360px){.wc-screen.wc-bond-view>.wc-presets{display:none}}</style>
+<div class="wc-screen wc-bond-view" data-screens='{{ screens|tojson }}' data-bonds='{{ bonds|tojson }}'>
+<button data-control="tools">Bond Screener {{ ico('bond-screener15') }}</button>
+<div class="wc-row wc-screen-title"><button data-control="saved"><span>All bonds</span> {{ ico('bond-screener10') }}</button><button data-control="save" hidden>Save</button><button class="wc-end" data-control="undo" aria-label="Undo last action" disabled>{{ ico('bond-screener11') }}</button><button data-control="redo" aria-label="Redo last action" disabled>{{ ico('bond-screener12') }}</button><button class="wc-box" aria-label="Screener settings" data-control="settings">{{ ico('bond-screener7') }}</button></div>
+<div class="wc-pills wc-presets">{% for label,tip in [('US Treasuries','US govt bonds, maturity ≥1y'),('US T-Bills','US govt bills, maturity ≤1y'),('Euro Bonds','Eurozone sovereign bonds'),('UK Gilts','UK government bonds in GBP'),('IG Corporates','Corporate bonds BBB- or above'),('HY Corporates','Corporate bonds below BBB-')] %}<button class="wc-box" title="{{ tip }}" data-preset="{{ label }}">{{ label }}</button>{% endfor %}</div>
+<div class="wc-pills wc-filters"><button class="wc-box" data-control="ai">{{ ico('bond-screener14') }}AI</button><button class="wc-box" data-control="watchlist">Watchlist {{ ico('bond-screener15') }}</button><i></i><button class="wc-box" aria-label="Add new filter" data-control="filter">{{ ico('bond-screener1') }} Add filter</button></div>
+<div class="wc-row"><div class="wc-squares" id="wc-views">{% for tab in ['Overview','Security info','Interest rate risk','Spreads','Amounts','Bond terms','Coupon','Issuer','Ratings'] %}<button class="{{ 'is-on' if loop.first }}">{{ tab }}</button>{% endfor %}</div><button class="wc-box wc-end" data-control="refresh" aria-label="Refresh">{{ ico('bond-screener8') }}</button><button class="wc-box" data-control="maximize" aria-label="Maximize">{{ ico('bond-screener9') }}</button></div>
+<div class="wc-scroll"><div class="wc-fields"><button aria-label="Search" data-control="search">{{ ico('bond-screener16') }}</button><div></div><button data-control="columns" aria-label="Add column">{{ ico('bond-screener1') }}</button></div><div id="wc-results"></div></div>
+<div class="wc-empty"><div class="illustration-Y4e0XrWD"></div><strong>No symbols match your filters</strong><span>Adjust the filters or reset them to see results.</span></div></div>
+{% endblock %}

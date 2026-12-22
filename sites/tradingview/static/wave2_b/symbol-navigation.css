@@ -1,0 +1,25 @@
+body:has(.symbol-dock) .tv-bar{position:sticky;top:0}
+.symbol-dock:not([hidden]){display:flex;position:fixed;top:64px;inset-inline:0;align-items:center;justify-content:space-between;background:var(--paper);padding:8px var(--gutter);height:52px;border-bottom:1px solid var(--line);z-index:40}
+.symbol-dock a{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.symbol-dock img{width:24px;height:24px;border-radius:50%}
+.symbol-dock .wb-dark{padding:6px 14px;border-radius:18px;font-size:14px}
+.wb-symbol .symbol-news .wb-headlines a{border:0;padding:0;font-weight:500}
+.wb-symbol .symbol-news .wb-headlines small img+img{margin-left:-16px}
+.wb-symbol[data-section="news"]:has(.wb-exchange) .wb-identity{margin-block:40px 46px}
+.wb-symbol[data-section="news"]:has(.wb-exchange) .wb-identity:has(img[alt=""]) {align-items:flex-start}
+.wb-symbol[data-section="news"]:has(.symbol-dock a[href="/symbols/SSE-000001/"]) .wb-identity{margin-block:20px 24px}
+.wb-symbol .symbol-news .wb-headlines{row-gap:48px;margin-bottom:40px}
+.wb-symbol .symbol-news .wb-headlines a{font-size:18px;line-height:26px}
+.wb-symbol .symbol-news .wb-headlines small{font-weight:400;font-size:14px;line-height:20px;margin-bottom:10px}
+.wb-symbol .symbol-news .wb-headlines small img{width:20px;height:20px;margin:0;border:1px solid var(--paper)}
+.wb-symbol .symbol-news .wb-headlines small img+img{margin-left:-12px}
+.wb-symbol .symbol-news>a.wb-btn{padding:0;border:0;color:#2962ff}
+.wb-symbol[data-section="news"] .wc-headline{grid-template-columns:118px 84px minmax(0,1fr) auto}
+@media(max-width:780px){.wb-symbol[data-section="news"] .wc-headline{grid-template-columns:70px 42px minmax(0,1fr)}}
+.tv-footer .symbol-networks{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:20px 0}
+.tv-footer .symbol-networks>button{display:grid;place-items:center;width:22px;height:24px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.symbol-networks svg{width:20px;height:20px;fill:currentColor}
+.symbol-social-note{max-width:min(320px,80vw);border:1px solid var(--line);padding:24px;border-radius:12px;box-shadow:0 6px 24px #0002;background:var(--paper);color:var(--ink)}
+.tv-footer .symbol-social-note a{display:inline-block;color:#2962ff;margin-right:16px}
+.tv-footer .symbol-trust{display:flex;gap:6px;align-items:center;font-size:13px;margin-top:22px}
+.symbol-trust svg{width:24px;height:24px}

@@ -1,0 +1,68 @@
+{% extends 'ideas_base.html' %}
+{% from 'ideas_cards.html' import boost with context %}
+{% block extra_head %}{{ super() }}{% include 'chart_community_assets.html' %}<link rel="stylesheet" href="/static/wave2_c/surfaces.css">{% endblock %}
+{% block title %}{{ post.title }} — TradingView{% endblock %}
+{% block body %}
+{% if surface and post.id in ['OnpsZufw','EormPnIs'] %}{% set publication=surface %}{% endif %}
+<div data-wb-signed="{{ 1 if wb_signed else 0 }}" class="wb-wrap wb-story">
+<div class="wb-row wb-storyhead"><a href="{{ '/symbols/'+post.symbol+'/' if post.symbol else '/scripts/' }}">{% if post.logo or (post.id=='OnpsZufw' and current.logo) %}<img src="{{ post.logo or current.logo }}" alt="">{% endif %}{{ 'S&P 500 Index' if post.id=='OnpsZufw' else post.label or post.kind }}</a>{% if post.picked %}<a class="wb-pick" href="/{{ post.family }}/editors-picks/">{{ wb_icon('idea2') }} Editors' picks</a>{% endif %}{% if post.id in ['9Es1eM8l','KUH2mlSj','l74qkPBC'] %}<span class="direction {{ 'short' if post.id=='9Es1eM8l' }}">{{ 'Short' if post.id=='9Es1eM8l' else 'Long' }}</span>{% endif %}<time>{{ post.stamp }}</time></div>
+{% if post.cover and post.cover.startswith('/publications/') %}
+<style>.wb-story .wb-stage [data-legend]{opacity:0}.wb-story .wb-stage:hover [data-legend],.wb-story .wb-stage [data-legend]:focus{opacity:1}.wb-story .wb-stage .wb-brand{color:{{ '#fff' if post.id=='Ook8Lnnb' else '#111' }}}.wb-storyhead .direction{font-size:12px;line-height:20px;border-radius:3px;padding:0 6px;background:#ddf4eb;color:#087657;text-transform:uppercase;font-weight:600}.wb-storyhead .short{background:#ffebec;color:#b22833}</style>
+{% endif %}
+<h1>{{ post.title }}</h1>
+{% if post.id=='VBC9Qh1b' %}
+<div class="wb-video"><video playsinline preload="metadata" poster="{{ post.cover }}" src="/static/wave2_b/nifty.mp4"></video><button class="wb-play" aria-label="Play Video">{{ wb_icon('pick15') }}</button>
+<div class="wb-player" hidden><button data-video="play">Pause</button><button data-video="mute">Mute</button><span>0:00</span><input type="range" aria-label="Seek" min="0" max="236" step="0.1" value="0"><button data-video="speed">1x</button><button data-video="full" aria-label="Fullscreen">{{ wb_icon('yield8') }}</button></div></div>
+{% elif post.cover or post.photo or (surface and surface.preview) %}
+<div class="wb-stage {{ 'wb-small' if not post.cover and not (surface and surface.preview) and post.id not in ('vURSwYaT','grhnBaLY') }}" {% if post.id=='3rg7KNcs' %}style="width:100%;aspect-ratio:1360/730;height:auto;overflow:hidden;background:var(--soft)"{% elif post.id=='grhnBaLY' %}style="width:100%;aspect-ratio:1360/730;height:auto;overflow:hidden"{% endif %}><img decoding="sync" fetchpriority="high" class="wb-plate" src="{{ post.cover or (surface.preview if surface and surface.preview else post.photo) }}" alt="{{ post.title }}">
+{% if readout %}
+<div class="wb-readout {{ 'wb-readout-negative' if readout[5].startswith('−') }}">
+  <div><strong>{{ readout[0] }}</strong> {% for label in 'OHLC' %}{{ label }}<span>{{ readout[loop.index] }}</span> {% endfor %}<span>{{ readout[5] }}</span>{% if readout[6] %} Vol <span>{{ readout[6] }}</span>{% endif %}</div>
+  {% if readout[7] %}<div class="wb-studies"><div>Vol <span>{{ readout[6] }}</span></div>{% for value in readout[7:] %}<div>SMA <b>{{ value }}</b></div>{% endfor %}</div>{% endif %}
+</div>
+{% endif %}
+{% if post.cover %}<button data-legend aria-label="Hide indicator legend">{{ wb_icon('idea9') }}</button><div class="wb-brand">{{ wb_icon('yield15') }}{{ wb_icon('yield14') }}</div>
+<button class="wb-load" aria-label="Load new bars">{{ wb_icon('story4') }}</button>{% endif %}
+<div class="wb-zoom">{% for label in ['Zoom out','Zoom in','Reset chart view'] %}<button aria-label="{{ label }}" data-zoom="{{ loop.index }}">{{ wb_icon('story'+(loop.index+10)|string) }}</button>{% endfor %}</div></div>
+{% else %}<div class="wb-chart" style="height:min(73vh,55vw);position:relative"><canvas id="wb-plot"></canvas></div>{% endif %}
+{% set public_replies=publication.comments if publication and publication.comments else replies|rejectattr('author','equalto','demo_trader')|list %}
+{% set personal_replies=replies|selectattr('author','equalto','demo_trader')|list %}
+{% set total=(public_replies|length + personal_replies|length) if public_replies else post.comments %}
+<div class="publication-columns cc-story"><div class="wb-prose">
+<div class="wb-story-actions wb-row">{{ boost(post) }}<a href="/chart/?symbol={{ current.slug }}">{{ wb_icon('story23') }}Grab this chart</a><a href="#comments" title="Comment">{{ wb_icon('story24') }}{{ total }}</a>
+<div class="wb-relative"><button aria-label="More" data-toggle="more">{{ wb_icon('story25') }}</button><div class="wb-menu" id="more" hidden><button data-act="saved" data-post="{{ post.id }}">{{ 'Remove bookmark' if post.saved else 'Bookmark' }}</button><button data-copy>Copy link</button></div></div>
+<span class="wb-views">{{ wb_icon('story26') }}{{ post.views or '' }}</span></div>
+{% if blocks %}<div>{% for kind,value in blocks %}{% if kind=='img' %}<img src="{{ value }}" alt="{{ post.symbol }} chart">{% elif kind=='br' %}<br>{% elif kind=='strong' %}<strong>{{ value }}</strong>{% elif kind=='pine' %}
+{% from '_pine_icons.html' import pine_icon %}<section class="wb-snippet"><header>{{ pine_icon('pine') }} Pine Script®<button type="button" data-copy-snippet title="Copy source code" aria-label="Copy source code">{{ pine_icon('copy') }}</button></header><pre><code>{{ value }}</code></pre></section>
+{% else %}{{ value }}{% endif %}{% endfor %}</div>{% else %}<p>{{ post.description }}</p>{% endif %}
+<section id="comments">
+  <header><h2>{{ total }} comments</h2><div>{% for label in ['Newest','Popular'] %}<button data-sort-replies="{{ label }}" aria-label="{{ label }}" title="{{ label }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ community_icon(label) }}</button>{% endfor %}</div></header>
+  <form data-reply="{{ post.id }}"><textarea name="body" required placeholder="Leave a comment that is helpful or encouraging. Let's master the markets together" rows="3"></textarea><button class="wb-dark">Post</button></form>
+  <div class="cc-thread">
+  {% for reply in personal_replies + public_replies %}
+    <article id="reply-{{ loop.index }}" class="{{ 'nested' if reply.nested }}" data-rank="{{ loop.index }}" data-score="{{ reply.boosts or 0 }}" {{ 'hidden' if loop.index>10 }}>
+      <header>{% if reply.avatar %}<img src="{{ reply.avatar }}" alt="" loading="lazy">{% endif %}<div><a href="{{ destination('/u/'+reply.author+'/',reply.author) }}">{{ reply.author }}</a>{% if reply.badge %}<small title="{{ reply.badge }}"> {{ reply.badge }}</small>{% endif %}<time>{{ reply.stamp }}</time></div></header>
+      {% set mention=reply.mention or (reply.body.split(',')[0] if reply.nested and ',' in reply.body and reply.body.split(',')[0]|length<30 else '') %}
+      <p>{% if mention and reply.body.startswith(mention) %}<a style="color:var(--blue)" href="{{ destination('/u/'+mention+'/',mention) }}">{{ mention }}</a>{{ reply.body[mention|length:] }}{% else %}{{ reply.body }}{% endif %}</p>
+      <div class="cc-actions">
+        {% if reply.position is defined %}<button class="wb-btn" data-react="{{ reply.position }}" {% if not wb_signed %}data-login{% endif %} aria-label="Boost comment" aria-pressed="{{ 'true' if reply.boosted else 'false' }}">{{ wb_icon('idea13') }}<span>{{ reply.boosts + reply.boosted }}</span></button>{% endif %}
+        <button data-mention="{{ reply.author }}">{{ wb_icon('story24') }} Reply</button>
+        <details><summary aria-label="More">{{ wb_icon('story25') }}</summary><button data-reply-link="reply-{{ loop.index }}">Copy link</button></details>
+      </div>
+    </article>
+  {% endfor %}</div>
+  {% if public_replies|length + personal_replies|length > 10 %}<button class="wb-btn" data-more-replies>{{ total-10 }} more replies</button>{% endif %}
+</section></div>
+<aside>
+  <header><a href="{{ publication.profile if publication else '/u/'+post.author+'/' }}">{% if publication and publication.avatar %}<img src="{{ publication.avatar }}" alt="">{% endif %}{{ post.author }}</a>
+  {% if publication and publication.badge %}<small class="{{ 'exchange' if publication.badge=='Exchange' }}">{{ publication.badge }}</small>{% endif %}
+  <button class="wb-dark" data-act="following" data-post="{{ post.id }}">{{ 'Following' if post.following else 'Follow' }}</button></header>
+  {% if publication %}
+    {% if publication.signature or (surface and surface.signature) %}<p class="cc-signature">{{ surface.signature if surface and surface.signature else publication.signature }}</p>{% endif %}
+    {% if publication.social %}<div class="cc-social">Also on: {% for label,title in publication.social %}<button title="{{ title }}" aria-label="{{ label }}" data-social="{{ title }}">{{ community_icon(label) }}</button>{% endfor %}</div>{% endif %}
+    <div class="cc-tags">{% for tag in publication.tags %}<button data-topic="{{ tag }}">{{ tag }}</button>{% endfor %}</div>
+    {% if surface and surface.related %}<h3>Related publications</h3>{% for link,title in surface.related %}<a class="wc-related-publication" href="{{ destination(link,title) }}">{{ title }}</a>{% endfor %}{% endif %}
+  {% endif %}
+  <h3>Disclaimer</h3><p>The information and publications are not meant to be, and do not constitute, financial, investment, trading, or other types of advice or recommendations supplied or endorsed by TradingView. Read more in the <a href="{{ destination('/policies/','Terms of Use') }}">Terms of Use</a>.</p>
+</aside></div></div>
+{% endblock %}

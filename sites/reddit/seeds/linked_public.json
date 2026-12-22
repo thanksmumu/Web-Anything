@@ -1,0 +1,201 @@
+{
+  "docs": {
+    "examples/app-showcase": 2,
+    "introduction/intro-games": 3,
+    "guides/launch/launch-guide": 5,
+    "guides/launch/feature-guide": 6,
+    "guides/launch/in-app-assets": 7,
+    "capabilities/server/external-endpoints": 12,
+    "capabilities/devvit-web/devvit_web_overview": 9
+  },
+  "communities": [
+    {
+      "name": "syllo",
+      "icon": "/static/captured/016140581e164f727a37bb4c.webp",
+      "banner": "",
+      "description": "",
+      "posts": [
+        {
+          "id": "1ymp7cb",
+          "title": "syllo #525",
+          "author": "syllo-app",
+          "body": "",
+          "community": "syllo",
+          "url": "/r/syllo/comments/1ymp7cb/syllo_525/",
+          "created": "2026-12-17T00:30:15.866000+0000",
+          "score": 204,
+          "count": 99,
+          "image": ""
+        },
+        {
+          "id": "1ylvyaj",
+          "title": "syllo #524",
+          "author": "syllo-app",
+          "body": "",
+          "community": "syllo",
+          "url": "/r/syllo/comments/1ylvyaj/syllo_524/",
+          "created": "2026-12-16T00:30:15.554000+0000",
+          "score": 233,
+          "count": 145,
+          "image": ""
+        },
+        {
+          "id": "1yca6il",
+          "title": "syllo #512",
+          "author": "syllo-app",
+          "body": "",
+          "community": "syllo",
+          "url": "/r/syllo/comments/1yca6il/syllo_512/",
+          "created": "2026-12-04T00:30:16.515000+0000",
+          "score": 251,
+          "count": 125,
+          "image": ""
+        }
+      ]
+    },
+    {
+      "name": "Devvit",
+      "icon": "/static/captured/f9689f3bd87c59fbe4aec45f.webp",
+      "banner": "",
+      "description": "",
+      "posts": [
+        {
+          "id": "1ygu37t",
+          "title": "Apps Seeking Developers:  12/09/2026",
+          "author": "adopt-an-app",
+          "body": "",
+          "community": "Devvit",
+          "url": "/r/Devvit/comments/1ygu37t/apps_seeking_developers_12092026/",
+          "created": "2026-12-09T16:24:59.179000+0000",
+          "score": 1,
+          "count": 1,
+          "image": ""
+        },
+        {
+          "id": "1yknl2j",
+          "title": "In-line scroll trap restrictions for sideways scroll?",
+          "author": "EastVillageBot",
+          "body": "抱歉，加载此视频时出错了。",
+          "community": "Devvit",
+          "url": "/r/Devvit/comments/1yknl2j/inline_scroll_trap_restrictions_for_sideways/",
+          "created": "2026-12-14T13:59:44.032000+0000",
+          "score": 0,
+          "count": 8,
+          "image": "/static/captured/1aaad4a6392cad29ddcacdcc.webp"
+        },
+        {
+          "id": "1y0f6ip",
+          "title": "Announcing a new Review Status view in Portal",
+          "author": "pl00h",
+          "body": "Hi folks!\n\nWe’re excited to announce a new Review Status tab in our Portal, which gives developers a clearer view of where an app stands in the app review process. This tab is located on the app details page next to the Developer Settings tab.\n\nYou will now be able to see a per-version app publishing status with clear indication of when an app has successfully been submitted for review, as well as its progress from submission → approval. You can toggle between app versions on the upper righthand corner of this view.\n\nIf your app does not pass app review, you can also now see rejection notes directly in the portal. These notes include feedback, critical warnings, and tooltips about the submitted app.\n\nFor the time being, rejection notes will also continue to be sent to your developer accounts via modmail.\n\nThe Review Status tab also includes a table of historic data related to your app’s review history and publish state.",
+          "community": "Devvit",
+          "url": "/r/Devvit/comments/1y0f6ip/announcing_a_new_review_status_view_in_portal/",
+          "created": "2026-11-19T17:23:36.226000+0000",
+          "score": 54,
+          "count": 32,
+          "image": ""
+        },
+        {
+          "id": "1ym5986",
+          "title": "Developer Funds payouts in Kenya?",
+          "author": "Forgotten_Memory68",
+          "body": "Hey, so I want to participate in Reddit Developer Funds next year, but I saw that certain regions are supported while others are not. I am based in Kenya and I am curious whether payouts are available there and if not, are there any plans for future expansion?\n\nI searched the sub and checked Reddit's supported countries list, and Kenya isn't on it, so I wanted to confirm directly before I start building. Thanks in advance!",
+          "community": "Devvit",
+          "url": "/r/Devvit/comments/1ym5986/developer_funds_payouts_in_kenya/",
+          "created": "2026-12-16T09:07:53.754000+0000",
+          "score": 1,
+          "count": 3,
+          "image": ""
+        }
+      ]
+    },
+    {
+      "name": "hexaword",
+      "icon": "/static/captured/82f906153ffedae8735c1b7d.webp",
+      "banner": "",
+      "description": "",
+      "posts": [
+        {
+          "id": "1ykjbon",
+          "title": "Hexaword #454",
+          "author": "hexaword-game",
+          "body": "",
+          "community": "hexaword",
+          "url": "/r/hexaword/comments/1ykjbon/hexaword_454/",
+          "created": "2026-12-14T10:00:08.144000+0000",
+          "score": 24,
+          "count": 8,
+          "image": ""
+        },
+        {
+          "id": "1ylcqbv",
+          "title": "Hexaword #455",
+          "author": "hexaword-game",
+          "body": "",
+          "community": "hexaword",
+          "url": "/r/hexaword/comments/1ylcqbv/hexaword_455/",
+          "created": "2026-12-15T10:00:10.310000+0000",
+          "score": 21,
+          "count": 10,
+          "image": ""
+        },
+        {
+          "id": "1yhf596",
+          "title": "Hexaword #450",
+          "author": "hexaword-game",
+          "body": "",
+          "community": "hexaword",
+          "url": "/r/hexaword/comments/1yhf596/hexaword_450/",
+          "created": "2026-12-10T10:00:10.406000+0000",
+          "score": 21,
+          "count": 11,
+          "image": ""
+        }
+      ]
+    },
+    {
+      "name": "MadeWithDevvit",
+      "icon": "/static/captured/37172a8a1546e2e1bef003b8.webp",
+      "banner": "",
+      "description": "",
+      "posts": [
+        {
+          "id": "1yn1h8r",
+          "title": "Mini Racer",
+          "author": "touuuuhhhny",
+          "body": "",
+          "community": "MadeWithDevvit",
+          "url": "/r/MadeWithDevvit/comments/1yn1h8r/mini_racer/",
+          "created": "2026-12-17T12:26:27.909000+0000",
+          "score": 2,
+          "count": 0,
+          "image": ""
+        },
+        {
+          "id": "1yn21wi",
+          "title": "3D Game! Wok Hei: cook a dish, chase the perfect plate.",
+          "author": "touuuuhhhny",
+          "body": "",
+          "community": "MadeWithDevvit",
+          "url": "/r/MadeWithDevvit/comments/1yn21wi/3d_game_wok_hei_cook_a_dish_chase_the_perfect/",
+          "created": "2026-12-17T12:57:39.374000+0000",
+          "score": 1,
+          "count": 0,
+          "image": ""
+        },
+        {
+          "id": "1yn2ony",
+          "title": "Bot Spotter - How good can you identify bot comments?",
+          "author": "touuuuhhhny",
+          "body": "",
+          "community": "MadeWithDevvit",
+          "url": "/r/MadeWithDevvit/comments/1yn2ony/bot_spotter_how_good_can_you_identify_bot_comments/",
+          "created": "2026-12-17T13:28:50.098000+0000",
+          "score": 1,
+          "count": 0,
+          "image": ""
+        }
+      ]
+    }
+  ]
+}

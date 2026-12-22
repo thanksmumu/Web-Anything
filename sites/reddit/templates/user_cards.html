@@ -1,0 +1,42 @@
+{% from '_icons.html' import icon %}
+{% macro body(post) %}
+ {% for section in post.sections %}
+ {% if section.list %}<ul>{% for line in section.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+ {% else %}{% for line in section.lines %}<p>{{ line }}</p>{% endfor %}{% endif %}
+ {% endfor %}
+{% endmacro %}
+{% macro reply(item,thread=false) %}
+<article class="u-comment" id="comment-{{ item.id }}" data-cid="{{ item.id }}" data-pid="{{ item.post_id }}" data-shared="{{ item.shared or 0 }}">
+ {% if thread %}<a class="u-author" href="/user/{{ item.author }}/" aria-label="{{ item.author }}">{% if item.icon %}<img src="{{ item.icon }}" alt="">{% else %}{{ icon('profile-fill',32) }}{% endif %}</a><button class="u-collapse" aria-label="折叠评论" aria-expanded="true">{{ icon('subtract-circle') }}</button>{% else %}
+ <div class="u-context">{% if item.icon %}<img src="{{ item.icon }}" alt="">{% else %}{{ icon('community-fill',24) }}{% endif %}<div><a href="/{{ 'user' if item.url.startswith('/user/') else 'r' }}/{{ item.community }}/">{{ 'u' if item.url.startswith('/user/') else 'r' }}/{{ item.community }}</a> • <a class="u-target" href="{{ item.post_url or item.url }}">{{ item.title }}</a></div></div>
+ {% endif %}
+ <div class="u-by"><a href="/user/{{ item.author }}/">{{ item.author }}{% if item.author==user.name and user.verified %} {{ icon('usr-verified-fill',12) }}{% endif %}</a> {% if not thread %}{% if item.responding %}回复了 <b>{{ item.responding }}</b>{% else %}发表了评论{% endif %}{% endif %} {{ item.age }}</div>
+ <div class="u-text">{% for line in item.body.split('\n\n') %}<p>{{ line|user_links }}</p>{% endfor %}</div>
+ <div class="u-actions"><div class="rd-vote" data-vote="{{ item.vote }}">{% for a in ['upvote','downvote'] %}<button data-comment="{{ a }}" aria-label="{{ '赞同' if loop.first else '反对' }}" aria-pressed="{{ 'true' if item.vote==(1 if loop.first else -1) else 'false' }}">{{ icon(a) }}{{ icon(a+'-fill') }}</button>{% if loop.first %}<span>{{ item.score+item.vote }}</span>{% endif %}{% endfor %}</div>
+ {% if thread %}<button data-reply>{{ icon('comment') }}回复</button>{% else %}<a href="{{ item.url }}">{{ icon('comment') }}回复</a>{% endif %}<button data-url="{{ item.url }}">{{ icon('share') }}共享</button>
+ <button data-menu="u-c-{{ item.id }}" aria-label="更多选项">{{ icon('overflow-horizontal',12) }}</button><div class="rd-popup" hidden id="u-c-{{ item.id }}"><button data-comment="saved">{{ '取消保存' if item.saved else '保存' }}</button><button data-url="{{ item.url }}">复制链接</button></div></div>
+ {% if thread %}<div class="u-children">{% for child in children.get(item.id,[]) %}{{ reply(child,true) }}{% endfor %}</div>{% endif %}
+</article>
+{% endmacro %}
+{% macro card(post,detail=false) %}
+<article class="rd-post {{ 'u-detail' if detail }} {{ 'u-removed' if post.kind=='removed' }}" data-id="{{ post.id }}" data-community="{{ post.community }}">
+ <div class="rd-credit">
+ {% if detail %}<a class="u-back" href="/user/{{ post.author }}/" aria-label="返回">{{ icon('chevron-left',20) }}</a>{% endif %}
+ <a href="{{ '/user/'+post.author+'/' if post.community==post.author else '/r/'+post.community+'/' }}">{% if post.icon %}<img src="{{ post.icon }}" alt="">{% else %}{{ icon('profile-fill',24) }}{% endif %}<span>{{ 'u/' if post.community==post.author else 'r/' }}{{ post.community }}{% if detail %}<small> {{ post.age }}前</small><br><small>u/{{ post.author }} {{ icon('usr-verified-fill',12) if user.verified }}</small>{% endif %}</span></a>
+ {% if not detail %}{% if post.community!=post.author and post.joined is not none %}<button class="rd-join" data-action="join" aria-pressed="{{ 'true' if post.joined else 'false' }}">{{ '已加入' if post.joined else '加入' }}</button>{% endif %}• {{ post.age }} {% if post.pinned %} • {{ icon('usr-pin-fill',12) }}已固定{% endif %}{% endif %}
+ <button class="rd-more" data-menu="post-{{ post.id }}" aria-label="更多选项">{{ icon('overflow-horizontal') }}</button>
+ <div class="rd-popup" id="post-{{ post.id }}" hidden>{% for action,label in [('saved','保存'),('followed','关注帖子'),('awarded','奖励'),('hidden','隐藏')] %}<button data-action="{{ action }}"><span>{{ '取消' if post[action] }}{{ label }}</span></button>{% endfor %}<button data-dialog="report-dialog">举报</button></div>
+ </div>
+ {% if detail and original %}<div class="u-original"><a href="/r/{{ original.community }}/"><b>r/{{ original.community }}</b> • {{ post.age }}前</a><a class="rd-title" href="{{ original.url }}">{{ original.title }}</a>{% else %}<a class="rd-title" href="{{ post.url }}">{{ post.title }}</a>{% endif %}
+ {% if post.kind=='removed' %}<div class="rd-copy">[已移除]</div><div class="u-moderation">{{ icon('usr-ban-fill',20) }} 抱歉，此帖子已被 r/{{ post.community }} 的版主移除。</div>
+ {% elif post.kind=='multi_media' or not post.image %}{% if detail %}{{ body(post) }}{% elif post.kind=='multi_media' %}<div class="rd-copy u-excerpt">{{ post.paragraphs|join(' ') }}</div>{% else %}<div class="rd-copy">{{ post.body }}</div>{% endif %}{% endif %}
+ {% if post.image and (detail or post.kind!='multi_media') %}
+ {% if post.kind=='video' and detail %}<div class="u-video"><span role="status">无法播放此视频。</span><div class="u-player"><button data-media="play" aria-label="播放">{{ icon('play-fill',20) }}</button><button class="u-rail" data-media="seek" aria-label="进度"></button><span>0:00 / 0:00</span>{% for key,label,symbol in [('cc','字幕','closed-caption'),('settings','设置','settings-fill'),('full','全屏','expand-left'),('volume','取消静音','volume-off-fill')] %}<button data-media="{{ key }}" aria-label="{{ label }}">{{ icon(symbol,20) }}</button>{% endfor %}</div><section hidden class="u-settings">播放速度 <button data-media="speed">1×</button></section></div>
+ {% elif post.kind=='crosspost' and detail %}<div class="u-gallery">{% for img in post.gallery %}<img src="{{ img }}" alt="{{ post.title }}" data-zoom {% if not loop.first %}hidden{% endif %}>{% endfor %}<span class="u-dots">{% for img in post.gallery %}<button type="button" data-page="{{ loop.index0 }}" aria-label="第 {{ loop.index }} 页" aria-pressed="{{ 'true' if loop.first else 'false' }}" class="{{ 'current' if loop.first }}"></button>{% endfor %}</span><button data-slide="-1" aria-label="上一张">{{ icon('usr-caret-left') }}</button><button data-slide="1" aria-label="下一张">{{ icon('usr-caret-right') }}</button></div>{% if original %}<a href="{{ original.url }}">{{ original.score+original.vote }} 个赞同 ・ {{ original.comment_count }} 条评论</a></div>{% endif %}
+ {% else %}<img class="u-photo {{ post.kind }} {{ 'square' if post.id=='1xzq4ve' }}" src="{{ post.image }}" alt="{{ post.title }}" {% if detail %}data-zoom{% endif %}>{% endif %}{% endif %}
+ {% if detail and post.image and post.kind!='multi_media' %}{{ body(post) }}{% endif %}
+ <div class="rd-tools"><div class="rd-vote" data-vote="{{ post.vote }}">{% for a in ['upvote','downvote'] %}<button data-action="{{ a }}" aria-label="{{ '赞同' if loop.first else '反对' }}" aria-pressed="{{ 'true' if post.vote==(1 if loop.first else -1) else 'false' }}">{{ icon(a) }}{{ icon(a+'-fill') }}</button>{% if loop.first %}<span>{{ post.score+post.vote }}</span>{% endif %}{% endfor %}</div>
+ <a href="{{ post.url }}#comments" aria-label="转到评论">{{ icon('comment') }}{{ post.comment_count }}</a>{% if post.kind!='removed' %}<button data-menu="repost-{{ post.id }}" aria-label="转载">{{ icon('rotate') }}{{ post.reposts or '' }}</button>{% endif %}<button data-menu="share-{{ post.id }}">{{ icon('share') }}共享</button>
+ <div class="rd-popup" id="share-{{ post.id }}" hidden><button data-copy>复制链接</button><a href="/chat">通过聊天发送</a></div><div class="rd-popup" id="repost-{{ post.id }}" hidden><a href="/submit?url={{ post.url|urlencode }}&title={{ post.title|urlencode }}">转发到社区</a></div></div>
+</article>
+{% endmacro %}

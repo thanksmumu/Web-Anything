@@ -1,0 +1,188 @@
+{
+  "free_charting_libraries": {
+    "title": "Free Charting Library by TradingView",
+    "lines": [
+      "Pulse of the",
+      "financial web"
+    ],
+    "subtitle": "Power up your apps and websites using our charting libraries.",
+    "cards": [
+      [
+        "Lightweight Charts™",
+        "Jaw-dropping usability in a 35 KB package.",
+        "Learn more",
+        "/static/wave2_a/db0e0c5fd892ffe0648e6ea5.svg"
+      ],
+      [
+        "Advanced Charts",
+        "Fully-packed with features for technical analysis pros.",
+        "Learn more",
+        "/static/wave2_a/3b68a4b8faeb82212a2ebc3e.svg"
+      ]
+    ]
+  },
+  "social_network": {
+    "title": "TradingView Community & Social Network: Connecting Traders",
+    "lines": [
+      "Trading,",
+      "never alone"
+    ],
+    "subtitle": "Join the social network of 100M+ globally-minded traders.",
+    "cards": [
+      [
+        "Trading ideas",
+        "Share your market analysis helping others learn and get feedback from traders and investors across all trading disciplines.",
+        "Explore ideas",
+        "/ideas/"
+      ],
+      [
+        "Community scripts",
+        "Explore the hundreds of built-in indicators we've made, and the 100,000+ free ones the community has created. These scripts are all there, waiting for you to incorporate them into your strategies.",
+        "Explore community scripts",
+        "/scripts/"
+      ]
+    ]
+  },
+  "widget": {
+    "title": "Free Financial Widgets: Stocks, Crypto & More — TradingView",
+    "lines": [
+      "Take our best",
+      "parts for yourself"
+    ],
+    "subtitle": "Copy and paste your way to a stunning financial UX with our free widgets.",
+    "cards": [
+      [
+        "Advanced Chart",
+        "Here's a free and powerful chart for you to easily embed onto any website. Make it yours with a ton of different customization options.",
+        "Get widget",
+        "/widget-docs/widgets/charts/advanced-chart/"
+      ],
+      [
+        "Symbol Overview",
+        "Embed the latest quotes, plus a simple chart of a single symbol of your choice. A great option for any web or mobile-geared pages.",
+        "Get widget",
+        "/widget-docs/widgets/charts/symbol-overview/"
+      ],
+      [
+        "Mini Chart",
+        "This little one lets you see a symbol's price and change percentages, alongside a more stripped-back chart view.",
+        "Get widget",
+        "/widget-docs/widgets/charts/mini-chart/"
+      ],
+      [
+        "Market Overview",
+        "Built for when you need to take a macro look at the markets. This widget works particularly well on homepages.",
+        "Get widget",
+        "/widget-docs/widgets/watchlists/market-overview/"
+      ],
+      [
+        "Stock Market",
+        "See the top five gaining, losing, and most active stocks for the day. It updates based on current market activity – so you'll always see the most relevant stocks.",
+        "Get widget",
+        "/widget-docs/widgets/watchlists/stock-market/"
+      ],
+      [
+        "Market Data",
+        "Grab an overview of global markets including price changes, open, high, low, and close values for selected instruments.",
+        "Get widget",
+        "/widget-docs/widgets/watchlists/market-quotes/"
+      ],
+      [
+        "Ticker Tape",
+        "Go all vintage Wall Street with our scrolling ticker tape. Embed this stock exchange-style running ticker in just a few clicks. Power suit and expensive watch, not required.",
+        "Get widget",
+        "/widget-docs/widgets/tickers/ticker-tape/"
+      ],
+      [
+        "Ticker",
+        "Grab a horizontal glance at important instrument stats. You can display up to 15 different symbols with their latest price, plus daily change.",
+        "Get widget",
+        "/widget-docs/widgets/tickers/ticker/"
+      ],
+      [
+        "Single Ticker",
+        "See the price and change percentage of your preferred symbol. Nothing else.",
+        "Get widget",
+        "/widget-docs/widgets/tickers/single-ticker/"
+      ],
+      [
+        "Stock Heatmap",
+        "This widget shows a macro view of global stocks. Perfect for segmenting by sector, country or market cap.",
+        "Get widget",
+        "/widget-docs/widgets/heatmaps/stock-heatmap/"
+      ],
+      [
+        "Crypto Coins Heatmap",
+        "This widget gives you a birds-eye view of crypto. Segment by type of coin, market cap, recent performance and more.",
+        "Get widget",
+        "/widget-docs/widgets/heatmaps/crypto-heatmap/"
+      ],
+      [
+        "ETF Heatmap",
+        "Our ETF Heatmap widget provides a comprehensive view of exchange-traded funds. Easily filter by AUM, performance, dividend yield, volume, country, and more.",
+        "Get widget",
+        "/widget-docs/widgets/heatmaps/etf-heatmap/"
+      ],
+      [
+        "Forex Cross Rates",
+        "This one allows you to display real-time quotes of selected currencies in comparison to other major currencies.",
+        "Get widget",
+        "/widget-docs/widgets/heatmaps/forex-cross-rates/"
+      ],
+      [
+        "Forex Heatmap",
+        "Showcase a snapshot of currency market action. This widget lets you spot strong and weak currencies and see how they compare to each other, all in real-time.",
+        "Get widget",
+        "/widget-docs/widgets/heatmaps/forex-heatmap/"
+      ],
+      [
+        "Screener",
+        "Separate the wheat from the chaff with this embeddable Screener – handy for sorting symbols both by fundamental and technical indicators.",
+        "Get widget",
+        "/widget-docs/widgets/screeners/screener/"
+      ],
+      [
+        "Cryptocurrency Market",
+        "This widget displays crypto assets and then sorts them by their market capitalization.",
+        "Get widget",
+        "/widget-docs/widgets/screeners/crypto-mkt-screener/"
+      ],
+      [
+        "Symbol Info",
+        "Scan key symbol info in an easy-to-read format. Company financials and quotes are also available at a glance.",
+        "Get widget",
+        "/widget-docs/widgets/symbol-details/symbol-info/"
+      ],
+      [
+        "Technical Analysis",
+        "See what the technical analysis says about a given symbol with our display ratings, made for easy viewing.",
+        "Get widget",
+        "/widget-docs/widgets/symbol-details/technical-analysis/"
+      ],
+      [
+        "Fundamental Data",
+        "Kick the tires on the fundamentals with this deep dive into how a company is doing beyond simply its stock price.",
+        "Get widget",
+        "/widget-docs/widgets/symbol-details/fundamental-data/"
+      ],
+      [
+        "Company Profile",
+        "This handy little widget shows a company description along with key categories - sector & industry.",
+        "Get widget",
+        "/widget-docs/widgets/symbol-details/company-profile/"
+      ],
+      [
+        "Top Stories",
+        "Help your audience keep track of what's happening in the crypto and stock markets with our daily symbol snapshots – designed to be read in 20 seconds or less.",
+        "Get widget",
+        "/widget-docs/widgets/news/top-stories/"
+      ],
+      [
+        "Economic Calendar",
+        "Keep an eye on key upcoming economic events, announcements, and news. Plus, set up filters in a few clicks, selecting for event importance and affected currencies.",
+        "Get widget",
+        "/widget-docs/widgets/calendars/economic-calendar/"
+      ]
+    ]
+  }
+}

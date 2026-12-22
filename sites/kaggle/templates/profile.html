@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ current_user.display_name }} | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/profile.css">{% endblock %}
+{% block content %}
+<div class="profile">
+  <section class="profile-head">
+    <div><img src="/static/shared/avatar.svg" width="238" height="238" alt=""><a href="/progression">{{ symbol('workspace_premium') }} Novice</a></div>
+    <div><p>{{ current_user.handle }}</p><h1>{{ current_user.display_name }}</h1><p>{{ symbol('date_range',20) }} Joined recently · last seen just now</p></div>
+  </section>
+  <nav>{% for label in tabs %}{% set key=label.lower() %}<a href="/{{ current_user.handle }}{{ '' if loop.first else '/'+key }}" {% if key==tab %}aria-current="page"{% endif %}>{{ label }}{% if key not in ('about','activity') %} ({{ groups[key]|length }}){% endif %}</a>{% endfor %}</nav>
+  {% if tab=='about' %}
+  <div class="profile-title"><h2>Kaggle Achievements</h2><a href="/work">Your Work</a></div>
+  <div class="profile-grid">{% for label in ['Datasets','Notebooks','Competitions','Discussions'] %}
+    <a href="/progression"><h3>{{ label }}<br>Novice</h3><strong>Medals</strong><p>{{ symbol('military_tech',18) }} 0</p><hr><strong>Rank</strong><h2>Unranked</h2><p>{{ totals[label] }} {{ label.lower() }}</p></a>
+  {% endfor %}</div>
+  {% endif %}
+  <h2>{{ 'Activity' if tab=='about' else tab|capitalize }}</h2>
+  {% for record in entries %}<a class="profile-item" href="{{ record.href }}"><h3>{{ record.title }}</h3><p>{{ record.kind|capitalize }}</p></a>{% else %}<p>No {{ 'activity' if tab=='about' else tab }} yet</p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{
+  "neha447": {
+    "default-thumb.png": "/static/wave2_c/b2-a75e5ca12a9eecbf300298e7.png",
+    "Background_10_Light.svg": "/static/wave2_c/b2-2e8c0c2b086b2a4054dc6427.svg"
+  },
+  "katsudonchan": {
+    "38712693-kg.jpeg": "/static/wave2_c/b2-f0dcbc24ef0c723d5b82f536.jpg",
+    "default-thumb.png": "/static/wave2_c/b2-a75e5ca12a9eecbf300298e7.png",
+    "Background_06_Light.svg": "/static/wave2_c/b2-3a7b4e2abebd60a8a4875d60.svg"
+  },
+  "sarveshchhetri": {
+    "20582919-kg.png": "/static/wave2_c/b2-65e7bc32dea4cf24d0b59622.png",
+    "default-thumb.png": "/static/wave2_c/b2-a75e5ca12a9eecbf300298e7.png",
+    "dataset-thumbnail.png": "/static/wave2_c/b2-0292b2b435ae1c0a71ad39eb.png",
+    "bronzel@2x.png": "/static/wave2_c/b2-a0a9fca1b0f7adee922c49dc.png",
+    "silverl@2x.png": "/static/wave2_c/b2-1a32c3e0521cd34ff3b49ae9.png",
+    "Background_08_Light.svg": "/static/wave2_c/b2-75aa013f7a166c9a2a977b64.svg",
+    "expert_new.svg": "/static/wave2_c/b2-7941fb717c49af35bf03f121.svg"
+  },
+  "organizations_ieee_cs_nirma": {
+    "24280729-kg.png": "/static/wave2_c/b2-30c208173b9b45088641bb1d.png",
+    "default-thumb.png": "/static/wave2_c/b2-a75e5ca12a9eecbf300298e7.png",
+    "dataset-thumbnail.png": "/static/wave2_c/b2-a9cebcc2d2c2d7dbe889bd2e.png",
+    "thumbnail.png": "/static/wave2_c/b2-bdf9b4cb1518d680b998131e.png",
+    "molnar-4-header-bright-05.png": "/static/wave2_c/b2-7ca3976f9d8214acbfac1a4f.png",
+    "bronzel@2x.png": "/static/wave2_c/b2-a0a9fca1b0f7adee922c49dc.png"
+  },
+  "organizations_ieee_cs_nirma_members": {
+    "24280729-kg.png": "/static/wave2_c/b2-30c208173b9b45088641bb1d.png",
+    "default-thumb.png": "/static/wave2_c/b2-a75e5ca12a9eecbf300298e7.png",
+    "thumbnail.png": "/static/wave2_c/b2-bdf9b4cb1518d680b998131e.png"
+  },
+  "organizations_ieee_cs_nirma_models": {
+    "24280729-kg.png": "/static/wave2_c/b2-30c208173b9b45088641bb1d.png",
+    "default-thumb.png": "/static/wave2_c/b2-a75e5ca12a9eecbf300298e7.png",
+    "thumbnail.png": "/static/wave2_c/b2-bdf9b4cb1518d680b998131e.png",
+    "no-data-light.svg": "/static/wave2_c/b2-ab36d5e1824abeafcd25f9cf.svg"
+  },
+  "datasets_demo_kaggler_wv2_datasets_sample_": {
+    "lost-goose-light.svg": "/static/wave2_c/b2-a8f97f7290c33627255d44b8.svg"
+  }
+}

@@ -1,0 +1,56 @@
+{% from '_blueprint_art.html' import blueprint_grid,blueprint_tiles,blueprint_icon %}
+<link rel="stylesheet" href="/static/blueprints.css">
+{% set query=request.args.get('q','') %}
+{% set filtering=topic or query or request.args.get('all') %}
+<main><section class="bp-hero">
+  {{blueprint_grid()}}
+  <div class="bp-layout">
+    <div>
+      <h1>Blueprints</h1>
+      <p class="bp-intro">Context for agents. Inspiration for humans.</p>
+      <p>Reference solutions you can build and deploy. Designed for AI, ready for enterprise.</p>
+      <form role="search" action="/developers/blueprints#results" method="get">
+        {{blueprint_icon('search')}}
+        <input type="search" name="q" value="{{query}}" aria-label="Search blueprints" placeholder="Search blueprints">
+        {% if topic %}<input type="hidden" name="topic" value="{{topic}}">{% endif %}
+      </form>
+      <nav aria-label="Blueprint categories">
+        {% for name in categories %}<a href="{{'/developers/blueprints' if filtering}}#section-{{name|lower}}">{{name}}</a>{% endfor %}
+        <a class="bp-link" href="/developers/blueprints?media=videos#videos">Explore videos →</a>
+      </nav>
+    </div>
+    <div>
+      <div class="bp-art" aria-hidden="true">{{blueprint_tiles()}}</div>
+      <a class="bp-link bp-all" href="/developers/blueprints?all=1#results">Browse all blueprints →</a>
+    </div>
+  </div>
+</section>
+<div class="bp-content" id="results">
+  {% if request.args.get('media')=='videos' %}
+    <section id="videos"><h2>Explore videos</h2><p>This playlist is available on YouTube.</p><a class="bp-link" href="/developers/blueprints">Back to Blueprints</a></section>
+  {% elif filtering %}
+    <h2>{{topic or 'All blueprints'}}</h2><a class="bp-link" href="/developers/blueprints">Clear filters</a>
+  {% else %}
+    <h2>Browse by collections</h2><p>Curated collections around common use cases and industries.</p>
+    <nav class="bp-groups" aria-label="Collections">
+      {% for name in collections %}
+        <a href="?topic={{name|urlencode}}#results">
+          <span>{{blueprint_icon(name)}}</span>
+          <div><h3>{{name}}</h3><p>{{description[name]}}</p>
+          <strong>{{items|selectattr('category','equalto',name)|list|length}} blueprints {{blueprint_icon('arrow')}}</strong></div>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+  {% for name in categories if not topic or topic==name %}
+    {% set matches=items|selectattr('category','equalto',name)|list %}
+    {% if matches %}<section id="section-{{name|lower}}">
+      {% if not topic %}<h2>{{name}}</h2>{% endif %}
+      <div class="dev-list">{% for row in matches %}
+        <a class="dev-card" href="{{row.url}}"><img loading="lazy" src="/static/wave2_a/{{row.image}}" alt="">
+        <div><h3>{{row.title}}</h3>{% if row.body %}<p>{{row.body[0][1]}}</p>{% endif %}</div></a>
+      {% endfor %}</div>
+    </section>{% endif %}
+  {% endfor %}
+  {% if not items %}<p role="status">No results</p>{% endif %}
+</div></main>

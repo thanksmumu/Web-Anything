@@ -1,0 +1,33 @@
+{% extends 'developers_shell.html' %}
+{% block documentation %}
+<link rel="stylesheet" href="/static/developer-library.css">
+{% if path=='blog/announcing-agent-skills' %}
+<main class="dev-collection blog-post">
+{% include '_developer_blog_masthead.html' %}
+<a href="/developers/blog">All posts</a> / Developer Platform
+<div class="post-layout"><article><small>Developer Platform</small><h2>{{entry.title}}</h2>
+<div class="post-author"><span>CST</span> Chun Siong Tan · 03-17-2026 · 2 min read</div>
+<img src="/static/wave2_a/agent-skills-cover.webp" alt="Announcing Agent Skills" width="828" height="461">
+{% for tag,text in blocks if text!=entry.title %}
+{% if tag in ['h2','h3','h4','pre','blockquote'] %}<{{tag}} id="part-{{loop.index}}">{{text}}</{{tag}}>{% elif tag=='li' %}<ul><li>{{text}}</li></ul>{% else %}<p>{{text}}</p>{% endif %}
+{% endfor %}</article><aside><strong>On this page</strong>
+{% for tag,text in blocks if text!=entry.title %}{% if tag in ['h2','h3'] %}<a href="#part-{{loop.index}}">{{text}}</a>{% endif %}{% endfor %}
+<a href="?format=markdown">View as Markdown</a></aside></div></main>
+{% else %}
+<main class="dev-article {{'product-guide' if path.startswith('docs/') else ''}}">
+<nav>{% if path.startswith('docs/meeting-sdk') %}<strong>Meeting SDK</strong><a href="/developers/docs/meeting-sdk">Introduction</a>
+{% for key,name in [('jwt','Start or join internal meetings (JWT)'),('zak','Start or join external meetings (ZAK)'),('obf','Join external meetings as a bot (OBF)')] %}<a href="/developers/docs/meeting-sdk/auth/{{key}}" {% if path.endswith(key) %}aria-current="page"{% endif %}>{{name}}</a>{% endfor %}
+{% elif path.startswith('docs/') %}<strong>{{{'docs/ai-services':'AI Services','docs/mcp':'MCP','docs/rtms':'Realtime Media Streams'}[path]}}</strong><a href="/developers/{{path}}" aria-current="page">Introduction</a>
+{% else %}<a href="/developers/{{path.split('/')[0]}}">{{path.split('/')[0]|capitalize}}</a>{% endif %}
+{% for tag,text in blocks if tag=='h2' %}<a href="#{{text|urlencode}}">{{text}}</a>{% endfor %}</nav>
+<article>{% if entry.image %}<img src="/static/wave2_a/{{entry.image}}" alt="{{entry.title}}" style="max-width:100%;border-radius:16px">{% endif %}{% if not blocks or blocks[0][0]!='h1' %}<h1>{{entry.title}}</h1>{% endif %}
+{% for tag,text in blocks %}
+{% if 'KB0086051' in text %}<p><a href="/developers/support">{{text}}</a></p>
+{% elif 'Use the Users API' in text or "Use the Get a user's token API" in text %}<p><a href="/developers/docs/api">{{text}}</a></p>
+{% elif tag in ['h1' ,'h2','h3','h4','pre','p','blockquote'] %}<{{tag}} id="{{text if tag=='h2' else 'block-'~loop.index}}">{{text}}</{{tag}}>{% elif tag=='li' %}<ul><li>{{text}}</li></ul>{% else %}<p>{{text}}</p>{% endif %}
+{% endfor %}</article><aside><a href="?format=markdown{% if request.args.get('item') %}&item={{request.args.get('item')}}{% endif %}{% if product %}&product={{product|urlencode}}{% endif %}">View as Markdown</a>
+{% if path in ['docs/ai-services','docs/mcp'] %}<strong>On this page</strong>{% for tag,text in blocks if tag=='h2' %}<a href="#{{text|urlencode}}">{{text}}</a>{% endfor %}
+{% elif path=='docs/rtms' %}<strong>Resources</strong><a href="/developers/reference/72">Getting started with Realtime Media Streams</a><a href="/developers/docs/api/meetings/events">Event reference</a><a href="/developers/docs/api/rest/webhook-reference">Webhook reference</a>{% endif %}</aside></main>
+
+{% endif %}
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Settings | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b/notebook/reading.css">{% endblock %}
+{% block content %}
+<article class="wb-settings">
+  <h1>Settings</h1>
+  <p>Control over your Kaggle account and all communications</p>
+  <nav><a href="/settings" aria-current="page">Account</a><a href="/settings?tab=api">API Tokens</a><a href="/settings?tab=notifications">Notifications</a></nav>
+  <div class="wb-settings-columns">
+    <section><img alt="" src="/static/wave2_b/a8f97f7290c33627255d44b8.svg"><h2>Oh no! Something went wrong!</h2><p>If the issue persists, it's likely a problem on our side.</p><a class="wb-refresh" href="/settings?tab=preferences">Refresh</a></section>
+    <aside><h3>Your username</h3><p>{{ current_user.handle }} (not editable)</p><h3>Your account number</h3><p>40571628</p></aside>
+  </div>
+</article>
+{% endblock %}

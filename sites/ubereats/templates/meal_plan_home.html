@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% from 'merchants_icons.html' import graphic, graphics %}
+{% block title %}Meal plan | Uber Eats{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_b.css">{% endblock %}
+{% block content %}
+{{ graphics() }}
+<div class="wb-meal">
+  {% for plan in plans %}
+  <section class="wb-existing"><div><h2>{{plan.name}}</h2><p>{{plan.address}}</p><p>{{plan.guests}}</p></div>
+    <form method="post"><button class="pill" name="remove" value="{{plan.id}}">Delete meal plan</button></form>
+  </section>
+  {% endfor %}
+  <section class="wb-meal-hero">
+    <div><h1>Create a meal plan with Uber Eats</h1>
+      <p>Meal plans let you manage all your recurring group orders in one convenient place. Choose from a wide variety of restaurants, schedule the week’s meals ahead of time, and manage it all with speed and ease.</p>
+      {% if create and not current_user.signed_in %}<a class="pill" href="/signin">Sign in</a>{% else %}<a class="pill" href="/meal-plan/create/new">Create a meal plan {{graphic('arrow',24)}}</a>{% endif %}
+    </div><img src="/static/wave2_b/team.png" alt="">
+  </section>
+  <section class="wb-step"><div><h2>One-time setup</h2><p>Name your meal plan, add your delivery details, and invite your employees to join.</p></div>
+    <figure><img src="/static/wave2_b/setup.png" alt=""><h3>Office Lunch Orders</h3></figure></section>
+  <section class="wb-step wb-recurring"><div><h2>All your recurring group orders in one place</h2><p>Set up orders and let your employees choose which ones they want to join.</p></div>
+    <figure><img src="/static/wave2_b/orders.png" alt=""><h3>Office Lunch Orders</h3><strong>Today</strong><div>Pizza Palace<br>34 people joined<br><span>Deliver at 1:00 PM</span></div></figure></section>
+  <section class="wb-step"><div><h2>Customize each group order</h2><p>Organize orders from a wide variety of restaurants. Decide how to split the bill, schedule repeat orders, and more.</p></div>
+    <figure class="wb-custom"><img src="/static/wave2_b/custom.png" alt=""><div>Mona’s Cafe<br>21 people joined<br><span>Delivery at 1:00PM • Repeats Weekly</span></div><b>Join order</b></figure></section>
+</div>
+{% if create %}
+<dialog id="wb-create"><a href="/meal-plan" aria-label="Close">{{icon('cross')}}</a>
+  <form method="post" action="/meal-plan">
+    <div class="wb-progress"><i></i><i></i><i></i></div>
+    <section><h2>Name your meal plan</h2><label>Meal plan name<input name="name" required maxlength="80" placeholder="Office Lunch Orders" autofocus></label></section>
+    <section hidden><h2>Delivery details</h2><label>Delivery address<input name="address" required maxlength="150" list="wb-addresses" placeholder="Enter delivery address" value="{{prefs.address}}"></label>
+    <datalist id="wb-addresses">{% for row in addresses %}<option value="{{row.address}}">{% endfor %}</datalist></section>
+    <section hidden><h2>Invite your employees</h2><label>Email addresses (optional)<input name="guests" type="email" multiple maxlength="250"></label></section>
+    <button class="action dark">Next</button><button type="button" class="action" hidden>Back</button>
+  </form>
+</dialog>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/wave2_b.js"></script>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ label }}{% endblock %}
+{% block content %}
+<main class="rd-external">{{ icon('external',32) }}<h1>{{ label }}</h1><p>此链接指向外部网站。</p><a class="rd-primary" href="/">返回主页</a></main>
+{% endblock %}

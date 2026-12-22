@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% from '_publication_icons.html' import capture %}
+{% block title %}{{ article.title }} — TradingView News{% endblock %}
+{% block extra_head %}
+<style>
+.djn{max-width:1168px;padding:40px 20px 194px;margin:auto}.djn nav,.djn-meta{display:flex;align-items:center;gap:14px;color:#787878;font-size:14px;line-height:20px}.djn nav span{opacity:.58;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.djn img{display:block;height:32px;margin:43px 0 22px}.djn h1{font:700 48px/56px var(--display,inherit);font-size:48px;line-height:56px;margin:0 0 20px;letter-spacing:-.9px}.djn-meta{justify-content:space-between;height:40px}.djn-meta button{display:grid;place-items:center;width:40px;height:40px;border-radius:8px}.djn-meta button:hover{background:#eee}.djn-gate{margin:30px auto 0;max-width:680px;text-align:center;border:1px solid #eee;border-radius:14px;padding:39px 32px 47px;font-size:16px;line-height:24px}.djn-gate h2{font-size:18px;line-height:24px;margin:0 0 8px}.djn-gate p{margin:0 auto 20px}.djn-gate a{display:inline-grid;place-items:center;min-width:130px;height:40px;color:white;background:#232323;border-radius:8px}@media(max-width:800px){.djn h1{font-size:32px;line-height:38px}.djn{padding-bottom:70px}}
+.djn,.djn *{box-sizing:border-box}.djn h1{font-family:EuclidCircularSemibold,sans-serif;font-weight:600;letter-spacing:0}.djn-gate{margin-top:32px}.djn-meta button{border:1px solid var(--line)}
+</style><script defer src="/static/publications/share.js"></script>{% endblock %}
+{% block content %}<article class="djn">
+<nav><a href="/news/">News</a> / <a href="/news/providers/dow-jones/">Dow Jones Newswires</a> / <span>{{ article.title }}</span></nav>
+<a href="/news/providers/dow-jones/"><img src="/static/publications/dow-jones.svg" alt="Dow Jones Newswires"></a>
+<h1>{{ article.title }}</h1><div class="djn-meta"><time datetime="2026-12-17T13:42:00Z">Dec 17, 2026, 21:42 GMT+8</time><span role="status"></span><button aria-label="Copy link">{{ capture('news_djn6') }}</button></div>
+<section class="djn-gate"><h2>Read the full article</h2><p>Get unlimited access to articles from Dow Jones Newswires and every other news source on TradingView.</p><a href="/pricing/">Keep reading</a></section></article>{% endblock %}

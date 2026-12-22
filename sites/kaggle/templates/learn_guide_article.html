@@ -1,0 +1,16 @@
+{% extends 'code_base.html' %}
+{% block title %}{{ resource.label if resource else guide_title or course.title }} | Kaggle{% endblock %}
+{% block content %}
+<article class="wb-article wb-guide">
+{% if resource %}
+<h1>{{ resource.label }}</h1><p>{{ resource.host }}{{ resource.path }}</p>
+<p>This resource opens outside Kaggle and isn’t available offline.</p>
+<a class="nb-link" href="/learn-guide/5-day-agents-vibecoding">Back to the guide</a>
+{% else %}
+<h1>{{ guide_title or course.title }}</h1><img class="guide-art" src="/static/wave2_b/reading/agents.png" alt="">
+{% for block in blocks %}
+{% if block.tag=='IMG' %}<h2 id="unit-{{ loop.index }}"><img width="60" height="60" src="/static/wave2_b/reading/{{ block.image }}.svg" alt="">{{ block.parts[0][0] }}</h2>
+{% elif block.tag=='H4' %}<h3>{{ block.parts[0][0] }}</h3>
+{% else %}<p class="{{ 'guide-item' if block.tag=='LI' }}">{% for text,href in block.parts %}{% if href %}<a class="guide-link" href="{{ href }}">{{ text }}</a>{% else %}{{ text }}{% endif %}{% endfor %}</p>{% endif %}
+{% endfor %}{% endif %}</article>
+{% endblock %}

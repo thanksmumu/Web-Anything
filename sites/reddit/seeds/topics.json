@@ -1,0 +1,4797 @@
+{
+  "topics": {
+    "访问量最多": "/explore/most_visited/",
+    "游戏": "/explore/2q2no54/games/",
+    "互联网文化": "/explore/2unn29s/internet_culture/",
+    "问答与故事": "/explore/2c5m807/qandas_and_stories/",
+    "影视": "/explore/2tqlmon/movies_and_tv/",
+    "科技": "/explore/29m4k39/technology/",
+    "流行文化": "/explore/27gnd6h/pop_culture/",
+    "胜地与旅行": "/explore/2t17kco/places_and_travel/",
+    "商业与金融": "/explore/2l5tuqe/business_and_finance/",
+    "体育": "/explore/2m7jbm2/sports/",
+    "教育与职业": "/explore/2f40btm/education_and_career/",
+    "新闻与政治": "/explore/21o00g3/news_and_politics/",
+    "时尚与美容": "/explore/2ro27h6/fashion_and_beauty/",
+    "食品与饮料": "/explore/2a54n1t/food_and_drinks/",
+    "交通工具": "/explore/2092nqc/vehicles/",
+    "音乐": "/explore/2aivecg/music/",
+    "人文与法律": "/explore/27k2lsl/humanities_and_law/",
+    "阅读与写作": "/explore/20vugk3/reading_and_writing/",
+    "家居与园艺": "/explore/27c1m1l/home_and_garden/",
+    "动漫与角色扮演": "/explore/2l65al7/anime_and_cosplay/",
+    "科学": "/explore/2s448hc/sciences/",
+    "可收藏品与其他爱好": "/explore/2a16gvf/collectibles_and_other_hobbies/",
+    "艺术": "/explore/26o987o/art/",
+    "健康与幸福": "/explore/2g1qnei/wellness/",
+    "灵异": "/explore/2guqld6/spooky/",
+    "自然与户外": "/explore/27340bu/nature_and_outdoors/"
+  },
+  "groups": {
+    "流行文化": {
+      "播客": [
+        "JBTVCommunity",
+        "TwoHotTakes",
+        "AITApod",
+        "blankies",
+        "billsimmons",
+        "FantasyFootballers",
+        "nfrpodcast",
+        "Killtony",
+        "TheBigPicture",
+        "JoeRogan"
+      ],
+      "创作者与网红": [
+        "JBTVCommunity",
+        "InstaCelebsGossip",
+        "KafkaFPS",
+        "fantanoforever",
+        "Ishowspeed",
+        "InfluencerChika",
+        "LinusTechTips",
+        "smosh",
+        "WAGtalk",
+        "PinoyVloggers"
+      ],
+      "流媒体主播": [
+        "LivestreamFail",
+        "Ishowspeed",
+        "DSPGaming",
+        "PedroPeepos",
+        "PaymoneyWubby",
+        "gta6_gameplay",
+        "StanleyMOV",
+        "tommynfg_",
+        "Twitch",
+        "Smallafro"
+      ],
+      "名人": [
+        "popculturechat",
+        "Fauxmoi",
+        "entertainment",
+        "popculture",
+        "BollyBlindsNGossip",
+        "PopCultureNewsUSA",
+        "uInterview",
+        "celebritytattler",
+        "DramaLlamaHQ",
+        "bollynewsandgossips"
+      ],
+      "年代与怀旧": [
+        "TwentiesIndia",
+        "GenerationX",
+        "Millennials",
+        "20sIndiaReal",
+        "OldSchoolCool",
+        "nostalgiai",
+        "IndiaVibes",
+        "teenagers",
+        "Xennials",
+        "TeenIndia"
+      ],
+      "塔罗与占星": [
+        "astrologymemes",
+        "tarot",
+        "Nakshatras",
+        "AstrologyCharts",
+        "psychics",
+        "Sagittarians",
+        "piscesastrology",
+        "vedicastrology",
+        "Zodiac",
+        "BabyWitch"
+      ]
+    },
+    "科技": {
+      "3D 打印": [
+        "3Dprinting",
+        "BambuLab",
+        "functionalprint",
+        "3DprintingHelp",
+        "prusa3d",
+        "FixMyPrint",
+        "3dprinter",
+        "resinprinting",
+        "BambuLabX2D",
+        "3DDruck"
+      ],
+      "编程": [
+        "ProgrammerHumor",
+        "ClaudeCode",
+        "vibecoding",
+        "gamedev",
+        "developersIndia",
+        "webdev",
+        "SideProject",
+        "godot",
+        "claudeskills",
+        "DeepSeek"
+      ],
+      "电脑与硬件": [
+        "pcmasterrace",
+        "buildapc",
+        "sysadmin",
+        "pcgaming",
+        "LocalLLM",
+        "pchelp",
+        "DLSS",
+        "PcBuild",
+        "DataHoarder",
+        "homelab"
+      ],
+      "科技资讯与讨论": [
+        "technology",
+        "accelerate",
+        "Scams",
+        "techsupport",
+        "Futurology",
+        "TechNook",
+        "privacy",
+        "apple",
+        "cybersecurity",
+        "IndiaTech"
+      ],
+      "流媒体服务": [
+        "youtube",
+        "netflix",
+        "dropout",
+        "youtubeindia",
+        "appletv",
+        "Twitch",
+        "PleX",
+        "AppleMusic",
+        "truespotify",
+        "netflixindia"
+      ],
+      "人工智能与机器学习": [
+        "ChatGPT",
+        "ClaudeAI",
+        "isitAI",
+        "singularity",
+        "antiai",
+        "isthisAI",
+        "aislop",
+        "OpenAI",
+        "AIdaily_news",
+        "accelerate"
+      ],
+      "软件与应用": [
+        "Bumble",
+        "datalounge",
+        "LocalLLM",
+        "Instagram",
+        "GMail",
+        "discordapp",
+        "uber",
+        "ios",
+        "claude",
+        "computerviruses"
+      ],
+      "消费类电子产品": [
+        "iphone",
+        "spicypillows",
+        "apple",
+        "homeassistant",
+        "iPhoneDuo",
+        "airpods",
+        "AppleWatch",
+        "hometheater",
+        "samsunggalaxy",
+        "Appliances"
+      ],
+      "虚拟与增强现实": [
+        "virtualreality",
+        "OculusQuest",
+        "SteamFrame",
+        "PSVR",
+        "oculus",
+        "VRGaming",
+        "MetaQuestVR",
+        "augmentedreality",
+        "Xreal",
+        "VITURE"
+      ],
+      "自制电子物品": [
+        "AskElectricians",
+        "electrical",
+        "AskElectronics",
+        "Haustechnik",
+        "esp32",
+        "batteries",
+        "soldering",
+        "embedded",
+        "arduino",
+        "raspberry_pi"
+      ],
+      "科技": [
+        "pcgaming",
+        "AskElectricians",
+        "discordapp",
+        "OpenAI",
+        "pchelp",
+        "ArtificialInteligence"
+      ]
+    },
+    "问答与故事": {
+      "故事与坦白": [
+        "GirlDinnerDiaries",
+        "AmItheAsshole",
+        "Advice",
+        "confession",
+        "BestofRedditorUpdates",
+        "unpopularopinion",
+        "AITAH",
+        "luftablassen",
+        "AIO",
+        "Regrets"
+      ],
+      "问答": [
+        "whatisit",
+        "AskReddit",
+        "whatdoIdo",
+        "NoStupidQuestions",
+        "PeterExplainsTheJoke",
+        "explainitpeter",
+        "CATHELP",
+        "askanything",
+        "explainlikeimfive",
+        "AmItheAsshole"
+      ]
+    },
+    "游戏": {
+      "策略游戏": [
+        "leagueoflegends",
+        "slaythespire",
+        "RogueTraderCRPG",
+        "ClashRoyale",
+        "ClashOfClans",
+        "totalwar",
+        "TeamfightTactics",
+        "hoi4",
+        "CrusaderKings",
+        "dawnofwar"
+      ],
+      "电子竞技": [
+        "ValorantCompetitive",
+        "Competitiveoverwatch",
+        "CompetitiveTFT",
+        "RocketLeagueEsports",
+        "lolesports",
+        "FACEITcom",
+        "SKTT1",
+        "FortniteCompetitive",
+        "LeagueClassic",
+        "G2eSports"
+      ],
+      "动作游戏": [
+        "GTA6",
+        "GTAVI",
+        "GTA",
+        "PathOfExile2",
+        "grandtheftauto",
+        "GTA6_playbook",
+        "FortniteBR",
+        "DeadlockTheGame",
+        "leagueoflegends",
+        "gtaonlinecommunity"
+      ],
+      "角色扮演游戏": [
+        "wowforever",
+        "PathOfExile2",
+        "classicwow",
+        "witcher",
+        "wow",
+        "pokemon",
+        "2007scape",
+        "Eldenring",
+        "Genshin_Impact",
+        "skyrim"
+      ],
+      "冒险游戏": [
+        "GTA6",
+        "GTAVI",
+        "GTA",
+        "grandtheftauto",
+        "GTA6_playbook",
+        "gtaonlinecommunity",
+        "GirlsGTA",
+        "Silksong",
+        "GTAV",
+        "reddeadredemption"
+      ],
+      "模拟游戏": [
+        "StardewValley",
+        "PetitPlanet",
+        "DrunkenGoddessReflux",
+        "RimWorld",
+        "starcitizen",
+        "simracing",
+        "Sims4",
+        "factorio",
+        "footballmanagergames",
+        "AnimalCrossing"
+      ],
+      "其他游戏": [
+        "AlignmentChartFills",
+        "BlindRankings",
+        "DiagramFills",
+        "gachagaming",
+        "Krillion",
+        "feedthebeast",
+        "BunnyTrials",
+        "stagetourgame",
+        "trolleyproblemgame",
+        "IdleObeliskMiner"
+      ],
+      "手机游戏": [
+        "ClashRoyale",
+        "ClashOfClans",
+        "Brawlstars",
+        "PTCGP",
+        "geometrydash",
+        "EmulationOnAndroid",
+        "AndroidGaming",
+        "MobileLegendsGame",
+        "UmamusumeGame",
+        "BestPlayOfficial"
+      ],
+      "体育与竞速游戏": [
+        "UmaMusume",
+        "RocketLeague",
+        "fut",
+        "simracing",
+        "footballmanagergames",
+        "ForzaHorizon",
+        "NBA2k",
+        "EASportsFC",
+        "FifaCareers",
+        "iRacing"
+      ],
+      "游戏主机与装备": [
+        "PS5",
+        "xbox",
+        "playstation",
+        "SteamDeck",
+        "NintendoSwitch",
+        "OLED_Gaming",
+        "switch2",
+        "Switch",
+        "NintendoSwitch2",
+        "Trophies"
+      ],
+      "游戏资讯与讨论": [
+        "TopCharacterTropes",
+        "FitGirlRepack",
+        "gaming",
+        "lovethissmug",
+        "videogames",
+        "GTA6_playbook",
+        "Steam",
+        "PS5",
+        "xbox",
+        "TheGameAwards"
+      ],
+      "桌面游戏": [
+        "PokemonTCG",
+        "chess",
+        "magicTCG",
+        "mtg",
+        "DnD",
+        "boardgames",
+        "EDH",
+        "Grimdank",
+        "Warhammer40k",
+        "chessbeginners"
+      ]
+    },
+    "胜地与旅行": {
+      "澳大利亚和大洋洲地点": [
+        "australia",
+        "melbourne",
+        "aussie",
+        "newzealand",
+        "australian",
+        "perth",
+        "auckland",
+        "sydney",
+        "OpenAussie",
+        "brisbane"
+      ],
+      "北美洲地点": [
+        "chinatown_nyc",
+        "canada",
+        "sanfrancisco",
+        "mexico",
+        "bayarea",
+        "Seattle",
+        "toronto",
+        "astoria",
+        "Austin",
+        "LosAngeles"
+      ],
+      "非洲地点": [
+        "capetown",
+        "Morocco",
+        "south_africa",
+        "southafrica",
+        "Kenya",
+        "Nigeria",
+        "algeria",
+        "Somalia",
+        "Ethiopia",
+        "Algeria_213"
+      ],
+      "旅行与度假": [
+        "howislivingthere",
+        "delta",
+        "travel",
+        "unitedairlines",
+        "WaltDisneyWorld",
+        "ThailandTourism",
+        "qatarairways",
+        "JapanTravelTips",
+        "commutersph",
+        "solotravel"
+      ],
+      "南美洲地点": [
+        "brasil",
+        "argentina",
+        "BuenosAires",
+        "chile",
+        "Colombia",
+        "saopaulo",
+        "riodejaneiro",
+        "RepublicadeChile",
+        "RepublicaArgentina",
+        "Lima_Peru"
+      ],
+      "欧洲地点": [
+        "unitedkingdom",
+        "europe",
+        "CasualUK",
+        "de",
+        "nederlands",
+        "london",
+        "ireland",
+        "sweden",
+        "germany",
+        "Polska"
+      ],
+      "亚洲地点": [
+        "delhi",
+        "Philippines",
+        "indiasocial",
+        "IndianFocus",
+        "india",
+        "VietNam",
+        "SipsTeaIndia",
+        "pinoy",
+        "singapore",
+        "bihar"
+      ],
+      "中东地点": [
+        "AlexandriaEgy",
+        "dubai",
+        "Turkey",
+        "CAIRO",
+        "UAE",
+        "Israel",
+        "Egypt",
+        "Nortya",
+        "SaudiForSaudis",
+        "qatar"
+      ]
+    },
+    "影视": {
+      "爱情电影与剧集": [
+        "sexandthecity",
+        "GossipGirl",
+        "heatedrivalry",
+        "romancemovies",
+        "twilight",
+        "heatedrivalryfanfics",
+        "HeatedRivalryTVShow",
+        "Outlander",
+        "BridgertonNetflix",
+        "offcampustv"
+      ],
+      "超级英雄电影与剧集": [
+        "MarvelCave",
+        "MCUTheories",
+        "Marvel",
+        "xmen",
+        "MarvelStudiosSpoilers",
+        "DC_Cinematic",
+        "CosmicBookNews",
+        "marvelmemes",
+        "Spiderman",
+        "batman"
+      ],
+      "电视新闻与讨论": [
+        "TopCharacterTropes",
+        "powerscales",
+        "entertainment",
+        "television",
+        "PowerScaling",
+        "netflix",
+        "TopCharacterDesigns",
+        "tvshow",
+        "NotMySnape",
+        "CDLEntertainmentTV"
+      ],
+      "电影资讯与讨论": [
+        "okbuddycinephile",
+        "movies",
+        "TopCharacterTropes",
+        "powerscales",
+        "entertainment",
+        "BollyBlindsNGossip",
+        "shittymoviedetails",
+        "Letterboxd",
+        "FavoriteCharacter",
+        "CinephilesClub"
+      ],
+      "动画电影与剧集": [
+        "hatethissmug",
+        "Multifandom",
+        "cartoons",
+        "BikiniBottomTwitter",
+        "TheSimpsons",
+        "TheLastAirbender",
+        "TheDigitalCircus",
+        "okbuddyviltrum",
+        "SmilingFriends",
+        "rickandmorty"
+      ],
+      "动作电影与剧集": [
+        "JamesBond",
+        "TheBoys",
+        "transformers",
+        "Ben10",
+        "ActionMovies",
+        "legendofkorra",
+        "007",
+        "Terminator",
+        "AvatarSevenHavens",
+        "rockybalboa"
+      ],
+      "犯罪、悬疑、惊悚电影与剧集": [
+        "obsessionmovie",
+        "okbuddychicanery",
+        "breakingbad",
+        "thesopranos",
+        "Yellowjackets",
+        "twinpeaks",
+        "Dexter",
+        "stephenking",
+        "betterCallSaul",
+        "TheMentalist"
+      ],
+      "纪录片电影与剧集": [
+        "youcanseeeverything",
+        "Documentaries",
+        "NetflixDocumentaries",
+        "WarMovies",
+        "crimedocumentaries",
+        "mealtimevideos",
+        "RadarAVROTROS",
+        "DCCAmericasSweetheart",
+        "TheRestIsScience",
+        "DocumentaryReviews"
+      ],
+      "剧情电影与剧集": [
+        "Vertical_Dramas",
+        "breakingbad",
+        "thesopranos",
+        "madmen",
+        "greysanatomy",
+        "kdramas",
+        "SuccessionTV",
+        "PeriodDramas",
+        "euphoria",
+        "twinpeaks"
+      ],
+      "科幻电影与剧集": [
+        "Hungergames",
+        "StarWars",
+        "dune",
+        "GODZILLA",
+        "StarWarsCirclejerk",
+        "PrequelMemes",
+        "SciFiQueens",
+        "AskScienceFiction",
+        "transformers",
+        "startrek"
+      ],
+      "恐怖电影与剧集": [
+        "horror",
+        "thewalkingdead",
+        "obsessionmovie",
+        "FromSeries",
+        "Yellowjackets",
+        "TWD",
+        "roberteggers",
+        "horrorfilms",
+        "thebodynetflix",
+        "TheBodyTVSeries"
+      ],
+      "奇幻电影与剧集": [
+        "witcher",
+        "lotr",
+        "harrypotter",
+        "gameofthrones",
+        "freefolk",
+        "lotrmemes",
+        "HarryPotteronHBO",
+        "Monsterverse",
+        "lordoftherings",
+        "Fantasy"
+      ],
+      "喜剧电影与剧集": [
+        "DunderMifflin",
+        "LiveFromNewYork",
+        "howyoudoin",
+        "TheSimpsons",
+        "seinfeld",
+        "Modern_Family",
+        "IASIP",
+        "SmilingFriends",
+        "rickandmorty",
+        "sitcoms"
+      ],
+      "真人秀": [
+        "biggboss",
+        "pinoybigbrother",
+        "MormonWivesHulu",
+        "survivor",
+        "rupaulsdragrace",
+        "SellingSunset",
+        "BravoRealHousewives",
+        "LoveIslandAus",
+        "1000lbsisters",
+        "LoveIslandUSA"
+      ]
+    },
+    "互联网文化": {
+      "Reddit Meta": [
+        "Caldruki",
+        "foundcynnahbun",
+        "BestofRedditorUpdates",
+        "countbackwardswithme",
+        "BORUpdates",
+        "WouldIBeTheAhole",
+        "AITAH_unfiltered",
+        "SubredditDrama",
+        "help",
+        "PopularOpinions"
+      ],
+      "动物与宠物": [
+        "cats",
+        "CATHELP",
+        "DogAdvice",
+        "BeardedDragons",
+        "OneOrangeBraincell",
+        "badassanimals",
+        "Awww",
+        "aww",
+        "CatAdvice",
+        "Opossums"
+      ],
+      "尴尬与无语瞬间": [
+        "mildlyinfuriating",
+        "TikTokCringe",
+        "cringereels",
+        "stupidpeoplefacebook",
+        "LinkedInLunatics",
+        "ShitAmericansSay",
+        "rs_x",
+        "EntitledPeople",
+        "im14andthisisdeep",
+        "confidentlyincorrect"
+      ],
+      "梗图": [
+        "PeterExplainsTheJoke",
+        "okbuddycinephile",
+        "explainitpeter",
+        "meirl",
+        "whenthe",
+        "memes",
+        "sadposting",
+        "antimeme",
+        "confusedbythissmug",
+        "ExplainTheJoke"
+      ],
+      "莫名的满足感": [
+        "oddlysatisfying",
+        "Satisfyingasfuck",
+        "satisfying",
+        "asmr",
+        "SatisfyingForMe",
+        "powerwashingporn",
+        "Simulated",
+        "mildlysatisfying",
+        "calm",
+        "Perfectfit"
+      ],
+      "奇妙世界": [
+        "nextfuckinglevel",
+        "AbsoluteUnits",
+        "BeAmazed",
+        "Amazing",
+        "justgalsbeingchicks",
+        "AnythingFascinating",
+        "soartistic",
+        "blackmagicfuckery",
+        "ifihadmoney",
+        "ImpressiveStuff"
+      ],
+      "趣味天地": [
+        "thatescalatedquickly",
+        "SipsTea",
+        "ihatethissmug",
+        "notinteresting",
+        "funny",
+        "LoveTrash",
+        "Unexpected",
+        "Wellthatsucks",
+        "NonPoliticalTwitter",
+        "BrandNewSentence"
+      ],
+      "趣闻集锦": [
+        "interestingasfuck",
+        "interesting",
+        "whoathatsinteresting",
+        "todayilearned",
+        "mildlyinteresting",
+        "Damnthatsinteresting",
+        "videos",
+        "thatsdamninteresting",
+        "mildyinteresting",
+        "GotMeHooked"
+      ],
+      "温馨与暖心": [
+        "MadeMeSmile",
+        "justgalsbeingchicks",
+        "aww",
+        "MakeMeSmile",
+        "WhitePillBharat",
+        "WholesomeAFK",
+        "heartwarming",
+        "dailydoseofaww",
+        "OperationSanta",
+        "Erinnerungen"
+      ]
+    },
+    "访问量最多": {
+      "访问量最多的社区": [
+        "whatisit",
+        "AskReddit",
+        "mildlyinfuriating",
+        "NoStupidQuestions",
+        "GTA6",
+        "whatdoIdo",
+        "interestingasfuck",
+        "PeterExplainsTheJoke",
+        "SipsTea",
+        "sachintendulkar",
+        "GTA",
+        "interesting",
+        "BoyDinnerDiaries",
+        "popculturechat",
+        "pcmasterrace",
+        "wallstreetbets",
+        "GirlDinnerDiaries",
+        "movies",
+        "technology",
+        "okbuddycinephile",
+        "mildlyinteresting",
+        "texts",
+        "todayilearned",
+        "news",
+        "MadeMeSmile",
+        "hatethissmug",
+        "Tinder",
+        "GTAVI",
+        "cats",
+        "LivestreamFail"
+      ]
+    },
+    "交通工具": {
+      "交通工具": [
+        "delta",
+        "CarTalkUK",
+        "whatcarshouldIbuy",
+        "qatarairways",
+        "CarsIndia",
+        "A_Premium_Auto_Parts"
+      ]
+    },
+    "科学": {
+      "科学": [
+        "Astronomy",
+        "GeographyTrivia",
+        "immortalists",
+        "chemistry",
+        "fossilid",
+        "mapporncirclejerk"
+      ]
+    },
+    "阅读与写作": {
+      "阅读与写作": [
+        "SeverusSnape",
+        "xmen",
+        "whowouldwin",
+        "lotr",
+        "camphalfblood",
+        "suggestmeabook"
+      ]
+    },
+    "艺术": {
+      "艺术": [
+        "characterdesign",
+        "wherewasthistaken",
+        "ImaginaryWarhammer",
+        "ArchiveOfHumanity",
+        "photographycirclejerk",
+        "ArtMarketingTalk"
+      ]
+    },
+    "食品与饮料": {
+      "食品与饮料": [
+        "foodquestions",
+        "Breadit",
+        "Baking",
+        "BBQ",
+        "LeCreuset",
+        "cookingforbeginners"
+      ]
+    },
+    "商业与金融": {
+      "商业与金融": [
+        "wallstreetbets",
+        "Bitcoin",
+        "personalfinance",
+        "stocks",
+        "Gold",
+        "NvidiaStock"
+      ]
+    },
+    "体育": {
+      "体育": [
+        "nfl",
+        "soccer",
+        "nba",
+        "formula1",
+        "CFB",
+        "ufc"
+      ]
+    },
+    "教育与职业": {
+      "教育与职业": [
+        "jobs",
+        "Salary",
+        "recruitinghell"
+      ]
+    },
+    "新闻与政治": {
+      "新闻与政治": [
+        "news",
+        "worldnews",
+        "politics",
+        "NewsThread"
+      ]
+    },
+    "时尚与美容": {
+      "时尚与美容": [
+        "fashion",
+        "OUTFITS",
+        "nailcare",
+        "malefashionadvice",
+        "lookyourbest"
+      ]
+    },
+    "音乐": {
+      "音乐": [
+        "Music"
+      ]
+    },
+    "人文与法律": {
+      "人文与法律": [
+        "legaladvice",
+        "law",
+        "AskHistorians",
+        "LegalAdviceUK"
+      ]
+    },
+    "家居与园艺": {
+      "家居与园艺": [
+        "CleaningTips",
+        "Apartmentliving",
+        "FirstTimeHomeBuyer"
+      ]
+    },
+    "动漫与角色扮演": {
+      "动漫与角色扮演": [
+        "anime",
+        "comics"
+      ]
+    },
+    "可收藏品与其他爱好": {
+      "可收藏品与其他爱好": [
+        "CURRENCY",
+        "chess",
+        "whatsthisrock"
+      ]
+    },
+    "健康与幸福": {
+      "健康与幸福": [
+        "relationship_advice",
+        "Advice",
+        "Parenting"
+      ]
+    },
+    "灵异": {
+      "灵异": [
+        "HighStrangeness",
+        "Weird"
+      ]
+    },
+    "自然与户外": {
+      "自然与户外": [
+        "NatureIsFuckingLit",
+        "mycology",
+        "geography"
+      ]
+    }
+  },
+  "records": [
+    {
+      "name": "007",
+      "weekly": "23万",
+      "description": "The world of Commander James Bond CMG RNVR.",
+      "icon": ""
+    },
+    {
+      "name": "1000lbsisters",
+      "weekly": "38万",
+      "description": "Follow the Slaton sisters' weight loss journey and connect with fans.",
+      "icon": ""
+    },
+    {
+      "name": "2007scape",
+      "weekly": "65万",
+      "description": "Take a nostalgia trip and explore the Old School RuneScape world.",
+      "icon": "/static/captured/43d476bdb07dfe85e0356a04.png"
+    },
+    {
+      "name": "20sIndiaReal",
+      "weekly": "179万",
+      "description": "Twenties People...No strict rules or delete of posts without any reason.. Speak your heart out.Our daily life, struggles, achievements, relationship,work. Infact anything and everything",
+      "icon": "/static/captured/721b196ed586f95eb20811c0.webp"
+    },
+    {
+      "name": "3DDruck",
+      "weekly": "4.9万",
+      "description": "Designs & Ausdrucke, Rat & Fragen, Austausch & Diskurs: Alles über Addi(k)tive Fertigung",
+      "icon": ""
+    },
+    {
+      "name": "3Dprinting",
+      "weekly": "102万",
+      "description": "From models to figurines, explore the possibilities of 3D printing.",
+      "icon": "/static/captured/c0734a84c080c7ba238f09e8.webp"
+    },
+    {
+      "name": "3DprintingHelp",
+      "weekly": "6.8万",
+      "description": "3D printing help and troubleshooting.",
+      "icon": ""
+    },
+    {
+      "name": "3dprinter",
+      "weekly": "9.5万",
+      "description": "Anything about 3d printing and 3d printers",
+      "icon": ""
+    },
+    {
+      "name": "AIO",
+      "weekly": "191万",
+      "description": "A sub to ask \"Am I overreacting?\"",
+      "icon": "/static/captured/378d761d890102c0adc53f50.webp"
+    },
+    {
+      "name": "AITAH",
+      "weekly": "136万",
+      "description": "Discuss and debate interpersonal conflicts. See what others think.",
+      "icon": "/static/captured/2dbe544f9ea174cc95f8da06.webp"
+    },
+    {
+      "name": "AITAH_unfiltered",
+      "weekly": "17万",
+      "description": "This is a space for discussions that may not be permitted on AITAH or AITA. Relationship issues, personal dilemmas or inner conflicts that don’t involve another person-all welcome. If it doesn’t fit within the rules of those communities, it may fit here. To keep this community productive and enjoyable, we do not allow AI-generated content, fake or fictional posts, excessive rudeness, harassment, or advertising. Please help us maintain an authentic, respectful environment for everyone",
+      "icon": "/static/captured/232ecd7ae39e402f6af5727d.webp"
+    },
+    {
+      "name": "AITApod",
+      "weekly": "55万",
+      "description": "AITApod discusses AITA stories, dating, and relationships on the weekly . Post stuff from other subreddits, personal experiences, discussion, banter, takes, and memes. Listen to AITApod everywhere pods are found. All our links at AITApod.com",
+      "icon": "/static/captured/3c7093c5494e9267b934d6a5.webp"
+    },
+    {
+      "name": "AIdaily_news",
+      "weekly": "83万",
+      "description": "AI daily news",
+      "icon": ""
+    },
+    {
+      "name": "A_Premium_Auto_Parts",
+      "weekly": "20万",
+      "description": "Auto Parts & Vehicles — questions, reviews, install tips, and everything related.",
+      "icon": "/static/captured/c0916d54c0be912faef2139e.webp"
+    },
+    {
+      "name": "AbsoluteUnits",
+      "weekly": "282万",
+      "description": "Gawk at the size of these lads. Come share and admire absolute units.",
+      "icon": "/static/captured/83c54198a32ce9ac63162f50.webp"
+    },
+    {
+      "name": "ActionMovies",
+      "weekly": "14万",
+      "description": "Welcome to Action Movies! This is your place for the latest news and quality discussion about action movies (& TV shows).",
+      "icon": ""
+    },
+    {
+      "name": "Advice",
+      "weekly": "303万",
+      "description": "This is a place where you can ask for advice on many subjects. Everybody has issues that they run into, and everyone needs advice every now and again. This is Reddit's very own solution-hub.",
+      "icon": "/static/captured/96637ded44beaae85718f7f3.webp"
+    },
+    {
+      "name": "AlexandriaEgy",
+      "weekly": "19万",
+      "description": "r/AlexandriaEgy is a subreddit for the city of Alexandria, Egypt and its residents, visitors and admirers. Whether you want to share your photos, stories, news, events, questions or tips about this ancient and beautiful city. You are welcome to join our community and celebrate its rich history and culture. أهلًا بيكم في أجمد مدينة ف حوض المتوسط",
+      "icon": "/static/captured/d978d9c90f0d865a7ded9b2b.webp"
+    },
+    {
+      "name": "Algeria_213",
+      "weekly": "3.6万",
+      "description": "A relaxed community for Algerians and anyone interested in Algeria. Culture, daily life, news, memes, and open discussion.",
+      "icon": ""
+    },
+    {
+      "name": "AlignmentChartFills",
+      "weekly": "182万",
+      "description": "Fill and Create Alignment Charts. Answers to questions you've never thought to ask",
+      "icon": "/static/captured/30db3380a9d3b4a8320bc37d.webp"
+    },
+    {
+      "name": "AmItheAsshole",
+      "weekly": "241万",
+      "description": "Get perspective on conflicts in your life. Are you in the right, or are you the asshole?",
+      "icon": "/static/captured/323546da9bc978bfffca63dc.webp"
+    },
+    {
+      "name": "Amazing",
+      "weekly": "224万",
+      "description": "Amazing, awesome, cool, uplifting, extraordinary, refreshing, breathtaking, supercalifragilisticexpialidocious!",
+      "icon": "/static/captured/30ffdeb073f549b71f8b5a29.webp"
+    },
+    {
+      "name": "AndroidGaming",
+      "weekly": "27万",
+      "description": "Connect with other mobile gamers and discover new titles for your Android device.",
+      "icon": "/static/captured/faab6e6b830f18be9e083f54.webp"
+    },
+    {
+      "name": "AnimalCrossing",
+      "weekly": "24万",
+      "description": "Experience the joy of relaxation and creativity in the world of Animal Crossing.",
+      "icon": ""
+    },
+    {
+      "name": "AnythingFascinating",
+      "weekly": "28万",
+      "description": "Interesting videos, fascinating discoveries, clever inventions, unusual gadgets, and anything that makes you stop scrolling.",
+      "icon": "/static/captured/7e6eee7f5ecec0efd93954b9.webp"
+    },
+    {
+      "name": "Apartmentliving",
+      "weekly": "161万",
+      "description": "Share tips, experiences, and advice on apartment living—decor, space-saving, and more for renters and owners alike! Apartment memes are allowed.",
+      "icon": ""
+    },
+    {
+      "name": "AppleMusic",
+      "weekly": "20万",
+      "description": "Stay up to date on everything Apple Music. Discuss new releases, features, and more.",
+      "icon": ""
+    },
+    {
+      "name": "AppleWatch",
+      "weekly": "39万",
+      "description": "Discover the latest news and discussions about Apple's smartwatch.",
+      "icon": ""
+    },
+    {
+      "name": "Appliances",
+      "weekly": "43万",
+      "description": "Seek troubleshooting help and maintenance tips for your appliances.",
+      "icon": ""
+    },
+    {
+      "name": "ArchiveOfHumanity",
+      "weekly": "8.5万",
+      "description": "ArchiveOfHumanity is a curated space dedicated to preserving the visual legacy of our species. Share and discuss informative historical content from pivotal moments in human history to major breakthroughs in space exploration, science, and technology",
+      "icon": "/static/captured/78a536f0431a0f3da215a1d1.webp"
+    },
+    {
+      "name": "ArtMarketingTalk",
+      "weekly": "5.4万",
+      "description": "This is a hub for artists who want to market their art on social media, or offline. It's a place to discuss social media marketing strategies, visibility, and growth. With a focus on artists helping artists and building a supportive community where we can all help each other thrive.",
+      "icon": "/static/captured/8123e010c8aaeefdf2a8ff5f.webp"
+    },
+    {
+      "name": "ArtificialInteligence",
+      "weekly": "80万",
+      "description": "Discuss the future of AI and its impact on society with experts and enthusiasts.",
+      "icon": "/static/captured/0c07d1b98ac8080ea5da428e.webp"
+    },
+    {
+      "name": "AskElectricians",
+      "weekly": "97万",
+      "description": "Ask questions about electrical codes, safety measures, and best practices in the industry.",
+      "icon": "/static/captured/c31578c86c21b5b833123525.webp"
+    },
+    {
+      "name": "AskElectronics",
+      "weekly": "73万",
+      "description": "Get expert advice and troubleshooting tips for all your electronic projects.",
+      "icon": "/static/captured/dea6bfc04d611499231fa457.webp"
+    },
+    {
+      "name": "AskHistorians",
+      "weekly": "155万",
+      "description": "The Portal for Public History. Please read the rules before participating, as we remove all comments which break the rules. Answers must be in-depth and comprehensive, or they will be removed.",
+      "icon": ""
+    },
+    {
+      "name": "AskReddit",
+      "weekly": "1340万",
+      "description": "The go-to subreddit to ask and answer thought-provoking questions.",
+      "icon": "/static/captured/227a8eeb31c66751adb095a2.webp"
+    },
+    {
+      "name": "AskScienceFiction",
+      "weekly": "36万",
+      "description": "Delve into the scientific possibilities of your favorite fictional worlds.",
+      "icon": ""
+    },
+    {
+      "name": "AstrologyCharts",
+      "weekly": "3.4万",
+      "description": "Feel free to post your birth/rashi charts, and be advised. You can ask questions about your birth chart. Don't promote your business. Sidereal or tropical charts, both are accepted. Placidus, whole sign charts, wheel, north, south indian charts are also accepted. please thank or upvote others if they took the time to give you free information, about your situation. IF NOT YOU WILL BE BANNED",
+      "icon": "/static/captured/95440256c2caed2c84d81ab1.webp"
+    },
+    {
+      "name": "Astronomy",
+      "weekly": "13万",
+      "description": "Discover the wonders of the universe with the astronomy community.",
+      "icon": "/static/captured/3b070f7513d537d7d489359c.webp"
+    },
+    {
+      "name": "Austin",
+      "weekly": "47万",
+      "description": "Get the latest on local events, festivals, and happenings in Austin, Texas.",
+      "icon": ""
+    },
+    {
+      "name": "AvatarSevenHavens",
+      "weekly": "17万",
+      "description": "The subreddit for the 2D animated series Avatar: Seven Havens. Set in the universe of Avatar: The Last Airbender, Pavi and her twin sister Nisha discover they are the Avatar after Korra. Book 1: Survival now out on Paramount+. Book 2: Discovery Coming May 21st, 2027 .",
+      "icon": ""
+    },
+    {
+      "name": "Awww",
+      "weekly": "57万",
+      "description": "Share your love for all things cute and cuddly on the Awww subreddit.",
+      "icon": "/static/captured/783b6605e7f59624276d8d98.webp"
+    },
+    {
+      "name": "BBQ",
+      "weekly": "20万",
+      "description": "A place for BBQ enthusiasts to share tips, recipes & experiences.",
+      "icon": "/static/captured/b9535c1a143057dab4ed18db.webp"
+    },
+    {
+      "name": "BORUpdates",
+      "weekly": "67万",
+      "description": "Welcome to BORUpdates! This is your one stop shop to find closure on all your favourite Reddit drama. From the short updates to the long sagas, we've got you covered!",
+      "icon": ""
+    },
+    {
+      "name": "BabyWitch",
+      "weekly": "4.8万",
+      "description": "A community for newbies and beginners of witchcraft, wicca and the metaphysical.",
+      "icon": ""
+    },
+    {
+      "name": "Baking",
+      "weekly": "178万",
+      "description": "Bring out your inner pastry chef. Share recipes, tips, and more!",
+      "icon": "/static/captured/bfd6e64290ae60bbdd50c7b6.webp"
+    },
+    {
+      "name": "BambuLab",
+      "weekly": "62万",
+      "description": "Join the conversation on BambuLab 3D printers, their technology, and applications.",
+      "icon": "/static/captured/e0d0355659bf4b855bceaca5.webp"
+    },
+    {
+      "name": "BambuLabX2D",
+      "weekly": "3.2万",
+      "description": "An independent community for Bambu Lab X2D owners and curious makers. Share prints, troubleshoot issues, compare settings and upgrades, and follow verified news. Honest reviews and constructive criticism are welcome. Community-run; not official Bambu Lab support.",
+      "icon": "/static/captured/6c3a9bbde52924c94af5a9ce.webp"
+    },
+    {
+      "name": "BeAmazed",
+      "weekly": "266万",
+      "description": "Witness human skill and the marvels of nature in this subreddit for amazing things.",
+      "icon": "/static/captured/6b493a18bcc82376d8edd7c5.webp"
+    },
+    {
+      "name": "BeardedDragons",
+      "weekly": "59万",
+      "description": "Share your passion and learn more about these awesome reptiles.",
+      "icon": "/static/captured/bdee337b2b80e048c5e1f737.webp"
+    },
+    {
+      "name": "Ben10",
+      "weekly": "13万",
+      "description": "Share your favorite episodes, characters, and moments from the Ben 10 universe.",
+      "icon": "/static/captured/59bbcf68c119382b9d4180c5.webp"
+    },
+    {
+      "name": "BestPlayOfficial",
+      "weekly": "18万",
+      "description": "r/BestPlay is the official subreddit for BestPlay, the mobile app that rewards you for playing games. 🎉💸",
+      "icon": ""
+    },
+    {
+      "name": "BestofRedditorUpdates",
+      "weekly": "120万",
+      "description": "Follow up on the most intriguing Reddit stories and see how they turned out.",
+      "icon": ""
+    },
+    {
+      "name": "BikiniBottomTwitter",
+      "weekly": "58万",
+      "description": "Discover the latest and greatest Spongebob memes, fan art, and pop culture references.",
+      "icon": "/static/captured/b413de26b181079e82e58a57.webp"
+    },
+    {
+      "name": "Bitcoin",
+      "weekly": "185万",
+      "description": "Join the global conversation about the revolutionary world of cryptocurrency.",
+      "icon": ""
+    },
+    {
+      "name": "BlindRankings",
+      "weekly": "47万",
+      "description": "Blind Rankings, Team Builder, Tier Lists, Category Polls, Map choices, and 15+ more fun modes. Guess the X game including cricket, pokemon, football, NBA, country, element etc. Competitions & Prediction. This is official subreddit for apps developed by u/0xeno",
+      "icon": "/static/captured/88835310d981f209d6ab604a.webp"
+    },
+    {
+      "name": "BollyBlindsNGossip",
+      "weekly": "162万",
+      "description": "The go-to place for Bollywood enthusiasts to indulge in juicy gossip.",
+      "icon": "/static/captured/4c1310dccdda27939ec05686.webp"
+    },
+    {
+      "name": "BoyDinnerDiaries",
+      "weekly": "580万",
+      "description": "BoyDinnerDiaries is a place to share a meal and the story behind it. Whether you're eating a five-course dinner or gas station snacks after a long shift, every plate has a story. Come as you are, share your meal, tell us about your day, and support one another.",
+      "icon": "/static/captured/7984b2daab5b5fffe820fc2b.webp"
+    },
+    {
+      "name": "BrandNewSentence",
+      "weekly": "236万",
+      "description": "A community dedicated to the most unusual sentences that you'll ever read.",
+      "icon": "/static/captured/60162cf34656104ff31225c7.webp"
+    },
+    {
+      "name": "BravoRealHousewives",
+      "weekly": "43万",
+      "description": "Discuss all the Real Housewives franchises by Bravo TV with us!",
+      "icon": ""
+    },
+    {
+      "name": "Brawlstars",
+      "weekly": "21万",
+      "description": "Dive into the fast-paced world of Brawl Stars, Supercell's mobile arena fighter.",
+      "icon": "/static/captured/d0d2f52e461d50977106e0d0.webp"
+    },
+    {
+      "name": "Breadit",
+      "weekly": "31万",
+      "description": "For home bakers and bread enthusiasts - share recipes, tips, and more.",
+      "icon": "/static/captured/1804e56029f0c2b737451e4c.webp"
+    },
+    {
+      "name": "BridgertonNetflix",
+      "weekly": "5.6万",
+      "description": "Discover the best scenes, quotes, and memes from the Bridgerton TV show.",
+      "icon": "/static/captured/94286c13ff3738794bfd990c.webp"
+    },
+    {
+      "name": "BuenosAires",
+      "weekly": "26万",
+      "description": "Discover the unique and rich culture of Argentina's Capital, Buenos Aires.",
+      "icon": "/static/captured/33d3b248a44a3f229779fa3c.webp"
+    },
+    {
+      "name": "Bumble",
+      "weekly": "201万",
+      "description": "Subreddit for the dating app Bumble. Users are welcomed to discuss usage of the app as well as dating in general!",
+      "icon": "/static/captured/04a071e881cc75a7ee125ec4.webp"
+    },
+    {
+      "name": "BunnyTrials",
+      "weekly": "63万",
+      "description": "Vote in the Trials, make tough choices, and be judged by the fluffy Law Lord. Then create your own Trial, using the endless possibilities of our editor. We have nearly 1,000 icons to choose from, and you can add your own text to each one. Be creative and ruthless. The harder the decision, the more fun it is.",
+      "icon": "/static/captured/a6fe2eef82dc1cbe5032eb07.webp"
+    },
+    {
+      "name": "CAIRO",
+      "weekly": "5.6万",
+      "description": "r/Cairo is where the city speaks for itself—from ancient alleyways and koshary joints to Metro rides and midnight chaos. We talk culture, history, daily life, the good, the bad, and the “ya rab!”—nothing’s off the table as long as you keep it respectful. We’re all about free speech, diverse opinions, and Cairo’s beautiful mess. Love the city? Hate it sometimes? You’re still one of us. Pull up a chair.",
+      "icon": "/static/captured/edb69a3058c9104358512779.webp"
+    },
+    {
+      "name": "CATHELP",
+      "weekly": "221万",
+      "description": "Discover the answers to all your cat-related questions and dilemmas.",
+      "icon": "/static/captured/5ae572be5244e1ad7cd44422.webp"
+    },
+    {
+      "name": "CDLEntertainmentTV",
+      "weekly": "34万",
+      "description": "Dive into the wild world of soap operas, reality TV, crime, Royal Family, celeb gossip, entertainment, and more. Sister Sites: 🌐 Celeb Dirty Laundry 🍼 Celeb Baby Laundry 📺 Soap Opera Spy 🎭 General Hospital Tea ✨ Celebrating the Soaps * Soap Spoilers * K-Pop News * Travel News",
+      "icon": ""
+    },
+    {
+      "name": "CFB",
+      "weekly": "125万",
+      "description": "Share your love for college football and connect with other fans.",
+      "icon": "/static/captured/d9f06bd46b586ac97f74de61.webp"
+    },
+    {
+      "name": "CURRENCY",
+      "weekly": "138万",
+      "description": "r/CURRENCY focuses on paper money and coin identification, discussion and displaying of your awesome currency. This community is moderated by very, very experienced collectors with a lifetime of \"REAL WORLD EXPERIENCE\"!!! All collectors from Beginners to the very Experienced are welcome here. All posts are welcomed from Errors (Minor, Medium, Major) on coins and paper to all Fancy Serials and all Star Notes!! If you have questions on \"Pocket Money\" or \"Damaged\" coins and paper money, ask us.",
+      "icon": ""
+    },
+    {
+      "name": "Caldruki",
+      "weekly": "302万",
+      "description": "Adrian, explain Our Caldruki subreddit (no, we're not the official Caldruki subreddit.)",
+      "icon": "/static/captured/45874bcfddfacd65667ef09b.webp"
+    },
+    {
+      "name": "CarTalkUK",
+      "weekly": "58万",
+      "description": "Engage with fellow UK car enthusiasts and get expert advice on all things automotive.",
+      "icon": "/static/captured/f4e23ade650a84d097e92b55.webp"
+    },
+    {
+      "name": "CarsIndia",
+      "weekly": "72万",
+      "description": "Stay up to speed on everything related to Indian cars and motorsports.",
+      "icon": "/static/captured/72c44cf231ce3cf601fe9877.webp"
+    },
+    {
+      "name": "CasualUK",
+      "weekly": "117万",
+      "description": "A UK-focused subreddit for casual conversation and lighthearted banter.",
+      "icon": "/static/captured/4919e145bfbf7b14dfb2c5b1.webp"
+    },
+    {
+      "name": "CatAdvice",
+      "weekly": "81万",
+      "description": "Find solutions to your feline woes. Discuss and learn with fellow cat lovers.",
+      "icon": ""
+    },
+    {
+      "name": "ChatGPT",
+      "weekly": "245万",
+      "description": "Discuss the power of artificial intelligence in natural language processing.",
+      "icon": "/static/captured/93bb9276d7167382dfc6215f.webp"
+    },
+    {
+      "name": "CinephilesClub",
+      "weekly": "117万",
+      "description": "Welcome to Movie News, your one-stop source for all the latest updates on your favorite films and filmmakers. From trailers and reviews to interviews and behind-the-scenes coverage, we have everything you need to stay informed about the world of cinema. Whether you're a casual moviegoer or a dedicated cinephile, we have something for everyone. So bookmark our site and check back often for the latest in movie news and analysis.",
+      "icon": ""
+    },
+    {
+      "name": "ClashOfClans",
+      "weekly": "30万",
+      "description": "Strategize, share, and discuss the mobile strategy game Clash of Clans.",
+      "icon": "/static/captured/70fd524adc786a92644d6715.webp"
+    },
+    {
+      "name": "ClashRoyale",
+      "weekly": "33万",
+      "description": "Share your best decks, strategies, and tips for achieving victory in Clash Royale.",
+      "icon": "/static/captured/3c1a8bd3248e482ac97a5786.webp"
+    },
+    {
+      "name": "ClaudeAI",
+      "weekly": "243万",
+      "description": "This is a Claude and Claude Code discussion subreddit to help you make a fully informed decision about using Claude and Claude Code to best effect for your own purposes. ¹⌉ Anthropic does not control or operate this subreddit or endorse views expressed here. ²⌉ If your problem requires Anthropic's help, visit https://support.anthropic.com/ This subreddit is not the right place to fix your account issues. ³⌉ For more help, check the resources below. ⁴⌉ Please read the rules before posting.",
+      "icon": "/static/captured/5f2cb69d56a5351679c94186.webp"
+    },
+    {
+      "name": "ClaudeCode",
+      "weekly": "112万",
+      "description": "a community for building, learning, and sharing with claude code.",
+      "icon": "/static/captured/c1964653090ca868a9eb2a7f.webp"
+    },
+    {
+      "name": "CleaningTips",
+      "weekly": "288万",
+      "description": "Connect with other clean freaks and learn new ways to keep your living space spotless.",
+      "icon": "/static/captured/d6b0fbea00677200ae113ac1.png"
+    },
+    {
+      "name": "Colombia",
+      "weekly": "13万",
+      "description": "Explore Colombia's culture, history, and natural beauty with locals.",
+      "icon": ""
+    },
+    {
+      "name": "CompetitiveTFT",
+      "weekly": "5.8万",
+      "description": "Strategize and discuss all things about competitive Teamfight Tactics.",
+      "icon": "/static/captured/a2b2b77dc6e0ca8853596a4b.webp"
+    },
+    {
+      "name": "Competitiveoverwatch",
+      "weekly": "9.7万",
+      "description": "Master the team-based shooter Overwatch. Strategy, meta, and esports news.",
+      "icon": "/static/captured/9d62e3efb1e11218e341b45f.webp"
+    },
+    {
+      "name": "CosmicBookNews",
+      "weekly": "81万",
+      "description": "DC, Marvel, Star Wars and Hollywood news, including exclusives from our own insiders that the trades don't have. Debate is welcome. https://cosmicbook.news/ Visit our other subs: r/Marvel_Movie_News r/DC_Movies r/StarWarsNewsRumors",
+      "icon": ""
+    },
+    {
+      "name": "CrusaderKings",
+      "weekly": "29万",
+      "description": "Delve into a medieval world of politics, war, and betrayal with Crusader Kings.",
+      "icon": "/static/captured/8e96dee41e2e7abb04dc58cd.webp"
+    },
+    {
+      "name": "DCCAmericasSweetheart",
+      "weekly": "1.3万",
+      "description": "Fans of Netflix’s “America’s Sweethearts: Dallas Cowboys Cheerleaders”",
+      "icon": ""
+    },
+    {
+      "name": "DC_Cinematic",
+      "weekly": "59万",
+      "description": "Stay up to date with the latest news and discussions surrounding DC's cinematic universe.",
+      "icon": "/static/captured/8f79b1ae3e06e5c308b5a2f9.webp"
+    },
+    {
+      "name": "DLSS",
+      "weekly": "54万",
+      "description": "Subreddit to News and Discussion about Nvidia's technology \"DLSS\".",
+      "icon": "/static/captured/eb886ce2df1285c527578af3.webp"
+    },
+    {
+      "name": "DSPGaming",
+      "weekly": "12万",
+      "description": "Everything DSP only. Keep it clean and let's not do anything that could get the sub taken down",
+      "icon": "/static/captured/dcc2b85c777ba5615926da4a.webp"
+    },
+    {
+      "name": "Damnthatsinteresting",
+      "weekly": "316万",
+      "description": "Prepare to be amazed by the most fascinating things in the world.",
+      "icon": "/static/captured/6f5f7e8d02c1b15736f8441f.png"
+    },
+    {
+      "name": "DataHoarder",
+      "weekly": "48万",
+      "description": "Connect with fellow digital librarians and archive enthusiasts.",
+      "icon": ""
+    },
+    {
+      "name": "DeadlockTheGame",
+      "weekly": "91万",
+      "description": "The go-to community for Deadlock, a 3rd-person MOBA-Shooter currently in development by Valve Corporation. At this point in time, Deadlock is an Early Dev Build in Limited Testing and features experimental gameplay and placeholders.",
+      "icon": "/static/captured/90f9395b7afa601c1b06121b.webp"
+    },
+    {
+      "name": "DeepSeek",
+      "weekly": "19万",
+      "description": "Unravel the mystery of AGI with curiosity. Answer the essential question with long-termism. We are an unofficial community.",
+      "icon": "/static/captured/5c1a5cf22407486d9a5b7f31.webp"
+    },
+    {
+      "name": "Dexter",
+      "weekly": "24万",
+      "description": "Witness the evolution of Dexter's character and his pursuit of justice.",
+      "icon": ""
+    },
+    {
+      "name": "DiagramFills",
+      "weekly": "38万",
+      "description": "Fill & Discuss diagram charts. What's the connection?",
+      "icon": "/static/captured/2a6267088d9ce00f035d8445.webp"
+    },
+    {
+      "name": "DnD",
+      "weekly": "67万",
+      "description": "Get immersed in the world of Dungeons & Dragons. Share tips, stories, and more.",
+      "icon": ""
+    },
+    {
+      "name": "Documentaries",
+      "weekly": "15万",
+      "description": "Explore real-life events and people through compelling documentaries.",
+      "icon": "/static/captured/156697c3230bbd8e5a85c447.webp"
+    },
+    {
+      "name": "DocumentaryReviews",
+      "weekly": "9955",
+      "description": "It's hard to know what documentaries are best and most accurate ones to watch. You can come here and we'll help you figure that out.",
+      "icon": ""
+    },
+    {
+      "name": "DogAdvice",
+      "weekly": "154万",
+      "description": "Get tips and tricks for keeping your furry friend happy and healthy.",
+      "icon": "/static/captured/9fe61c23164142ed987aabb4.webp"
+    },
+    {
+      "name": "DramaLlamaHQ",
+      "weekly": "114万",
+      "description": "# **Welcome to DramaLlamaHQ** 🦙 Your go-to space for all celebrity PR gossip and *behind-the-scenes* chaos. We share the latest tea, speculate on the drama, and discuss the antics of celebs, influencers, and the media machine. It’s a place to chat, laugh, and keep it light without any **extreme** fandoms or *harmfully toxic* takes. **Join the conversation, share the absurdity & enjoy the wild ride of celebrity culture!**",
+      "icon": "/static/captured/fa74b0c4bf8150f9e68ae8b0.webp"
+    },
+    {
+      "name": "DrunkenGoddessReflux",
+      "weekly": "12万",
+      "description": "Subreddit for the game \"Drunken Goddess Reflux\" by Alliance Arts and WHO YOU/Fuyuki Hayashi. Face off in a Russian roulette drinking survival with a demon who'd kill for you—or kill you—where it's puke or be puked on for your soul. The more you drink, the more the rules break down, until it all spills into one hell of a night you'll never forget.",
+      "icon": "/static/captured/27ff420a3dc99d338e037500.webp"
+    },
+    {
+      "name": "DunderMifflin",
+      "weekly": "112万",
+      "description": "For fans of The Office: discuss the show, share memes, and more.",
+      "icon": "/static/captured/1ffc9be7d2dfa5814bbe8afa.webp"
+    },
+    {
+      "name": "EASportsFC",
+      "weekly": "15万",
+      "description": "Stay on top of everything EA Sports FIFA. Share, learn and compete.",
+      "icon": ""
+    },
+    {
+      "name": "EDH",
+      "weekly": "42万",
+      "description": "Dive into the world of Elder Dragon Highlander, the premiere Commander format.",
+      "icon": ""
+    },
+    {
+      "name": "Egypt",
+      "weekly": "9.2万",
+      "description": "Delve into the history, culture, and politics of this ancient land.",
+      "icon": ""
+    },
+    {
+      "name": "Eldenring",
+      "weekly": "86万",
+      "description": "Join the discussion on the massive open-world action RPG by FromSoftware.",
+      "icon": "/static/captured/d916f90f30742040a9016cae.webp"
+    },
+    {
+      "name": "EmulationOnAndroid",
+      "weekly": "31万",
+      "description": "Stay up to date on all things video game emulation for Android devices.",
+      "icon": "/static/captured/a70cad47633a9a7ba0a5c1da.webp"
+    },
+    {
+      "name": "EntitledPeople",
+      "weekly": "19万",
+      "description": "Read and share stories about those who think the world revolves around them.",
+      "icon": ""
+    },
+    {
+      "name": "Erinnerungen",
+      "weekly": "12万",
+      "description": "Hallo ihr lieben, kennt ihr noch, wisst ihr noch? Hier können wir Sachen von früher reinstellen, wie sind eure Erinnerungen an Telefonzellen, Kaugummizigeretten ?? Hier können wir diskutieren, erinnern, lachen, mitfühlen und vieles mehr. Lasst uns erinnern😊",
+      "icon": "/static/captured/284a5134a3d7bd62f150cc98.webp"
+    },
+    {
+      "name": "Ethiopia",
+      "weekly": "3.5万",
+      "description": "For anything related to Ethiopia, including history, politics, culture, and more!",
+      "icon": ""
+    },
+    {
+      "name": "ExplainTheJoke",
+      "weekly": "248万",
+      "description": "Clueless about a joke? Get it explained by fellow Redditors here.",
+      "icon": "/static/captured/a17cb3f76f18d6b7ba7f3714.webp"
+    },
+    {
+      "name": "FACEITcom",
+      "weekly": "4.8万",
+      "description": "Find your perfect match and play your favorite games with FACEIT.",
+      "icon": "/static/captured/9af9a980e4b9d6d3aeeb2ffa.webp"
+    },
+    {
+      "name": "Fantasy",
+      "weekly": "40万",
+      "description": "Engage with fellow fans of speculative fiction across literature, games, and film.",
+      "icon": ""
+    },
+    {
+      "name": "FantasyFootballers",
+      "weekly": "28万",
+      "description": "The red-headed step-children of the #1 Fantasy Football Podcast and their hosts Andy, Mike and Jason. Team up with other members of the FootClan to talk all things Fantasy Football! (This is an un-official, fan-moderated sub. The Ballers themselves are not involved.)",
+      "icon": "/static/captured/a413ca4f8247eff9826c01b2.webp"
+    },
+    {
+      "name": "Fauxmoi",
+      "weekly": "296万",
+      "description": "Stay up-to-date with the hottest news and scandals from the world of fame.",
+      "icon": "/static/captured/b4070c374b0d91f39631458c.webp"
+    },
+    {
+      "name": "FavoriteCharacter",
+      "weekly": "134万",
+      "description": "Share opinions, make polls, collages, and vote for your favorite characters!",
+      "icon": ""
+    },
+    {
+      "name": "FifaCareers",
+      "weekly": "12万",
+      "description": "Share your experiences and strategies for career mode in FIFA.",
+      "icon": ""
+    },
+    {
+      "name": "FirstTimeHomeBuyer",
+      "weekly": "127万",
+      "description": "Navigate the complexities of buying a home for the first time.",
+      "icon": ""
+    },
+    {
+      "name": "FitGirlRepack",
+      "weekly": "385万",
+      "description": "A community for discussing and sharing FitGirl's game repacks, updates, and releases.",
+      "icon": "/static/captured/b63ac0e242faf92d71c8022e.webp"
+    },
+    {
+      "name": "FixMyPrint",
+      "weekly": "5.8万",
+      "description": "Get expert help to troubleshoot and fix your 3D print problems.",
+      "icon": "/static/captured/4ffe522d7dd64f7d059ef943.webp"
+    },
+    {
+      "name": "FortniteBR",
+      "weekly": "115万",
+      "description": "Join the discussion on the popular Battle Royale game, Fortnite.",
+      "icon": "/static/captured/5b8ec0bb9c265245789a3a60.webp"
+    },
+    {
+      "name": "FortniteCompetitive",
+      "weekly": "4.5万",
+      "description": "Stay up to date on the pro scene and improve your skills in Fortnite.",
+      "icon": "/static/captured/e633148334cb892df54edb4f.webp"
+    },
+    {
+      "name": "ForzaHorizon",
+      "weekly": "16万",
+      "description": "Share your racing and tuning tips with other Forza Horizon players.",
+      "icon": ""
+    },
+    {
+      "name": "FromSeries",
+      "weekly": "34万",
+      "description": "The fan community for FROM, the MGM+ horror series from John Griffin. A town in middle America traps everyone who enters, and when night falls, the creatures come out. Discuss episodes, theories and the show's mysteries with other fans. New viewers welcome: please mark spoilers.",
+      "icon": "/static/captured/cc8722953e00e80320b24d8e.webp"
+    },
+    {
+      "name": "Futurology",
+      "weekly": "97万",
+      "description": "Envision the future with fellow futurists and stay ahead of the curve.",
+      "icon": "/static/captured/cc285c69e5dafe4cdeb374fa.webp"
+    },
+    {
+      "name": "G2eSports",
+      "weekly": "4.6万",
+      "description": "Follow G2 eSports for thrilling gameplay, fierce competition, and esports insights.",
+      "icon": "/static/captured/65e2f8908e09b9841c4fb748.webp"
+    },
+    {
+      "name": "GMail",
+      "weekly": "42万",
+      "description": "Get the latest news and tips on Google's popular email service.",
+      "icon": ""
+    },
+    {
+      "name": "GODZILLA",
+      "weekly": "45万",
+      "description": "Discover the world of the King of Monsters and share your thoughts on all things Godzilla.",
+      "icon": "/static/captured/5b5f0586b0a457baef3ac2fb.webp"
+    },
+    {
+      "name": "GTA",
+      "weekly": "694万",
+      "description": "Reddit’s premier GTA community.",
+      "icon": "/static/captured/1488c8550659a7260a58c382.webp"
+    },
+    {
+      "name": "GTA6",
+      "weekly": "958万",
+      "description": "Get excited about the next Grand Theft Auto game. Discuss and speculate.",
+      "icon": "/static/captured/03101359d5c5359dac48646b.webp"
+    },
+    {
+      "name": "GTA6_playbook",
+      "weekly": "145万",
+      "description": "Your all-in-one hub for GTA 6. Leaks, news, glitches, walkthroughs, map finds, and everything in between. If it's about GTA 6, it belongs here.",
+      "icon": "/static/captured/dee64d14ed755e27bc815e65.webp"
+    },
+    {
+      "name": "GTAV",
+      "weekly": "90万",
+      "description": "Join the chaotic world of crime and mayhem in GTA, where anything is possible.",
+      "icon": "/static/captured/1411cd275c4b41f8d12f65f1.webp"
+    },
+    {
+      "name": "GTAVI",
+      "weekly": "433万",
+      "description": "Since 2011, this community has been waiting, speculating, and keeping the excitement alive. Now, with the game finally released, it's time to bask in thesun on the beaches of Leonida! Whether you're here to analyze every detail, share your excitement, or connect with fellow fans, Vice City awaits—and this is the place to be! Welcome to r/GTAVI!",
+      "icon": "/static/captured/89ecb52e6b7f4dcda26d0e2b.webp"
+    },
+    {
+      "name": "GenerationX",
+      "weekly": "100万",
+      "description": "A community for Generation X to discuss all things Generation X, or not, whatever. Be excellent to each other and party on dudes.",
+      "icon": "/static/captured/2aac38de7dab438d2c3cbe5b.webp"
+    },
+    {
+      "name": "Genshin_Impact",
+      "weekly": "68万",
+      "description": "The official community for Genshin Impact, the open-world action RPG from HoYoverse.",
+      "icon": "/static/captured/8a6d5d301c4d749879db2344.webp"
+    },
+    {
+      "name": "GeographyTrivia",
+      "weekly": "5.5万",
+      "description": "For all of your random geography related trivia.",
+      "icon": "/static/captured/01e7cd86d16430dbb5f5f61b.webp"
+    },
+    {
+      "name": "GirlDinnerDiaries",
+      "weekly": "530万",
+      "description": "For the feral plates and the feral thoughts. Post your unhinged meals, relationship spirals, late-night thoughts, soft moments, braggy moments, your messy moments. 🍝💔",
+      "icon": "/static/captured/b73a0af98fb33d81c3b9a7c7.webp"
+    },
+    {
+      "name": "GirlsGTA",
+      "weekly": "79万",
+      "description": "A subreddit dedicated to girls who play GTA. Come and find other girls to play with! 🙋‍♀️",
+      "icon": "/static/captured/b0ddd08045d27761098ed3dd.webp"
+    },
+    {
+      "name": "Gold",
+      "weekly": "225万",
+      "description": "Dive into the fascinating world of gold, its history, uses, and market trends.",
+      "icon": ""
+    },
+    {
+      "name": "GossipGirl",
+      "weekly": "13万",
+      "description": "Talk all things Gossip Girl- from the original CW series to the HBO reboot.",
+      "icon": "/static/captured/3ffa84c78df1f86aab2f71c7.webp"
+    },
+    {
+      "name": "GotMeHooked",
+      "weekly": "236万",
+      "description": "The internet's best rabbit holes, served in tiny bites that get you hooked fast.",
+      "icon": "/static/captured/a5b48a429bf2e566f2c8c767.webp"
+    },
+    {
+      "name": "Grimdank",
+      "weekly": "45万",
+      "description": "Take a break from the bleakness of Warhammer 40k with hilarious memes and shitposts.",
+      "icon": ""
+    },
+    {
+      "name": "HarryPotteronHBO",
+      "weekly": "42万",
+      "description": "The largest subreddit for fans of the upcoming HBO original ‘Harry Potter’ TV show, set to premiere on Christmas 2026. Featuring instant news, lively discussions, speculation, and fan art; all focused on the upcoming TV adaptation of the beloved fantasy series.",
+      "icon": ""
+    },
+    {
+      "name": "Haustechnik",
+      "weekly": "11万",
+      "description": "Ein deutschsprachiger Sub in dem alles rund um Sanitär-, Heizungs-, Klimatechnik und Elektrik gepostet werden kann",
+      "icon": "/static/captured/f60ede703ceddd31c5c943af.webp"
+    },
+    {
+      "name": "HeatedRivalryTVShow",
+      "weekly": "5.4万",
+      "description": "A fan subreddit for news, discussions, and updates on Heated Rivalry, a Canadian TV series starring Hudson Williams and Connor Storrie, based on the Game Changers book series by Rachel Reid. Join the community to talk episodes, characters, and all things Ilya x Shane & Co.",
+      "icon": "/static/captured/5c97a053ba1c989bdf3f3a6b.webp"
+    },
+    {
+      "name": "HighStrangeness",
+      "weekly": "144万",
+      "description": "Delve into the mysteries of the paranormal, fringe science, and more.",
+      "icon": ""
+    },
+    {
+      "name": "Hungergames",
+      "weekly": "192万",
+      "description": "Engage in discussions, theories, and insights within the Hunger Games community.",
+      "icon": "/static/captured/adf671f4c3397d9fe48f1f24.png"
+    },
+    {
+      "name": "IASIP",
+      "weekly": "44万",
+      "description": "Join fellow fans of \"It's Always Sunny in Philadelphia\" for lively discussions.",
+      "icon": ""
+    },
+    {
+      "name": "IdleObeliskMiner",
+      "weekly": "9万",
+      "description": "Official Subreddit for Idle Obelisk Miner! Our Discord (80k+ Members!): https://discord.gg/rB4kBfWtKd",
+      "icon": "/static/captured/a4b6c7d572bc91e0fc6dd155.webp"
+    },
+    {
+      "name": "ImaginaryWarhammer",
+      "weekly": "13万",
+      "description": "Discover and appreciate the stunning Warhammer art in all its forms.",
+      "icon": "/static/captured/44747cbe78423e37d47782ee.webp"
+    },
+    {
+      "name": "ImpressiveStuff",
+      "weekly": "6.1万",
+      "description": "Impressive GIFs, Videos, Images and Articles. All the amazing stuff in one Impressive Sub.",
+      "icon": "/static/captured/9f957aad2c6056b992f27794.png"
+    },
+    {
+      "name": "IndiaTech",
+      "weekly": "37万",
+      "description": "India’s Largest Tech Subreddit.",
+      "icon": ""
+    },
+    {
+      "name": "IndiaVibes",
+      "weekly": "78万",
+      "description": "Welcome to r/IndiaVibes 🇮🇳 a chill place where India talks, laughs, and vibes together! From chai to chaos, college memories to crush confessions everything’s welcome here. The Vibing corner of Indian Reddit",
+      "icon": ""
+    },
+    {
+      "name": "IndianFocus",
+      "weekly": "66万",
+      "description": "India’s Most active & Largest CENTRIST SUBREDDIT that encompasses all aspects of India and International news. 🇮🇳",
+      "icon": "/static/captured/f72429d9669bd602cf4f85e9.webp"
+    },
+    {
+      "name": "InfluencerChika",
+      "weekly": "28万",
+      "description": "What are your thoughts on the top Influencers these days? 💭 Just thoughts - no bashing please. 💅",
+      "icon": ""
+    },
+    {
+      "name": "InstaCelebsGossip",
+      "weekly": "72万",
+      "description": "Indian celebrity gossip, scandals, and news from social media platforms.",
+      "icon": "/static/captured/9672c9c349f607181f41d190.webp"
+    },
+    {
+      "name": "Instagram",
+      "weekly": "96万",
+      "description": "Share tips and discuss the world's most popular photo-sharing app.",
+      "icon": "/static/captured/fbfb56996885ae1cfa689ae0.webp"
+    },
+    {
+      "name": "Ishowspeed",
+      "weekly": "58万",
+      "description": "Join the fun with IShowSpeed memes and fan art in our Reddit community!",
+      "icon": "/static/captured/f609cc7948f7b4e3df3b5d72.png"
+    },
+    {
+      "name": "Israel",
+      "weekly": "9.4万",
+      "description": "A community for Israelis and visitors to connect and share information about Israel.",
+      "icon": ""
+    },
+    {
+      "name": "JBTVCommunity",
+      "weekly": "75万",
+      "description": "The JBTV you know and love - but on Reddit! Still a safe place for Joe Budden fans to discuss music, sports, news, life and bullshit. Oh, and the podcast as well.",
+      "icon": "/static/captured/b340c191aa557451ccbe6294.webp"
+    },
+    {
+      "name": "JamesBond",
+      "weekly": "156万",
+      "description": "Join the thrilling world of James Bond and discuss everything 007!",
+      "icon": "/static/captured/663e6d282de3f3c2ee3afe2c.webp"
+    },
+    {
+      "name": "JapanTravelTips",
+      "weekly": "47万",
+      "description": "Discover the best of Japan with tips and recommendations from fellow travelers.",
+      "icon": ""
+    },
+    {
+      "name": "JoeRogan",
+      "weekly": "16万",
+      "description": "Join the tribe and dive into discussions about all things Joe Rogan, MMA, and more.",
+      "icon": "/static/captured/1eeb7d1e588e7c04d519074e.webp"
+    },
+    {
+      "name": "KafkaFPS",
+      "weekly": "37万",
+      "description": "Вольная Цитадель Кафка главный мем хаб рунета. Игровая кузница и мать всех гиков. Мем-архитектура контр-культуры современности, отобранная вручную. Новости, Игры, кино, сериалы и возможно другие виды современной медийной прозы. Мощность Щитов цитадели: 33% Мощность портала: 33%",
+      "icon": "/static/captured/72993b21243b6a223db8ba11.webp"
+    },
+    {
+      "name": "Kenya",
+      "weekly": "6.8万",
+      "description": "An online community that discusses all things related to Kenya.",
+      "icon": ""
+    },
+    {
+      "name": "Killtony",
+      "weekly": "23万",
+      "description": "Dedicated to the discussion of the podcast Kill Tony Hosted by Tony Hinchcliffe.",
+      "icon": "/static/captured/f04236eb6abda4e2008afb5d.webp"
+    },
+    {
+      "name": "Krillion",
+      "weekly": "33万",
+      "description": "Subreddit for Divers to brag, rant, or question the great game of Krillion.io",
+      "icon": ""
+    },
+    {
+      "name": "LeCreuset",
+      "weekly": "29万",
+      "description": "Discover the world of Le Creuset cookware and join the conversation.",
+      "icon": "/static/captured/8834e78cacfa2c67d09be735.webp"
+    },
+    {
+      "name": "LeagueClassic",
+      "weekly": "4.1万",
+      "description": "Subreddit dedicated to the Classic League of Legends game.",
+      "icon": "/static/captured/b8bd7b5e2d3c3ccae81b619b.webp"
+    },
+    {
+      "name": "LegalAdviceUK",
+      "weekly": "124万",
+      "description": "Find the help and support you need to navigate the complexities of the UK legal system.",
+      "icon": ""
+    },
+    {
+      "name": "Letterboxd",
+      "weekly": "158万",
+      "description": "Discuss and share your thoughts on all things film and Letterboxd!",
+      "icon": ""
+    },
+    {
+      "name": "Lima_Peru",
+      "weekly": "5.6万",
+      "description": "🇵🇪 Lima, Peru subreddit 🗣️ Español & English 🚫 No se permiten posts Políticos",
+      "icon": ""
+    },
+    {
+      "name": "LinkedInLunatics",
+      "weekly": "102万",
+      "description": "Laugh at cringeworthy LinkedIn content and discuss the platform's characters.",
+      "icon": ""
+    },
+    {
+      "name": "LinusTechTips",
+      "weekly": "36万",
+      "description": "Discuss the latest from Linus Media Group and geek out about tech.",
+      "icon": "/static/captured/5dd33081ef7d3a16de5aefb5.webp"
+    },
+    {
+      "name": "LiveFromNewYork",
+      "weekly": "70万",
+      "description": "Share your favorite sketches, moments, and memories from SNL with other fans.",
+      "icon": "/static/captured/3a5f8f9a9af59bda0c0bef08.webp"
+    },
+    {
+      "name": "LivestreamFail",
+      "weekly": "374万",
+      "description": "Stay entertained with the best and worst of livestreaming fails.",
+      "icon": "/static/captured/00fed136491c95d1a98e8e28.webp"
+    },
+    {
+      "name": "LocalLLM",
+      "weekly": "49万",
+      "description": "Subreddit to discuss locally run large language models.",
+      "icon": "/static/captured/f2ae49aaa243458a9f76d8b5.webp"
+    },
+    {
+      "name": "LosAngeles",
+      "weekly": "78万",
+      "description": "A place to talk about Los Angeles. Be nice.",
+      "icon": ""
+    },
+    {
+      "name": "LoveIslandAus",
+      "weekly": "35万",
+      "description": "Join the Love Island Australia community for drama, dating, and more.",
+      "icon": ""
+    },
+    {
+      "name": "LoveIslandUSA",
+      "weekly": "18万",
+      "description": "Get all the latest drama from the American dating reality show Love Island.",
+      "icon": ""
+    },
+    {
+      "name": "LoveTrash",
+      "weekly": "284万",
+      "description": "What is Trash? Trash is Trash. For some, it is the banana peel from breakfast, an old resume no longer needed, a bill for something that you've already paid online, soup cans from dinner, a broken car missing a wheel, or that chipped wine glass. But for others, that trash is a treasure. Trash is everything, and everything is trash. And what's trashier than trash? A trashyard. A royal junk-heap to celebrate everything trashy in this world. A repository of everything trashy online.",
+      "icon": "/static/captured/92a4c971ca98cb98fa75e8ca.webp"
+    },
+    {
+      "name": "MCUTheories",
+      "weekly": "140万",
+      "description": "Get an in-depth analysis of the Marvel Cinematic Universe from fellow enthusiasts.",
+      "icon": "/static/captured/ec4502b46bf4a38e9580cb33.webp"
+    },
+    {
+      "name": "MadeMeSmile",
+      "weekly": "425万",
+      "description": "A place to spread positivity with content that brings a smile to your face.",
+      "icon": "/static/captured/95c27ee0764d02477b8851c4.webp"
+    },
+    {
+      "name": "MakeMeSmile",
+      "weekly": "39万",
+      "description": "Not every day is easy. That's why this place exists: to fight for the smile anyway! Post what can break through a bad day and make someone smile - uncontrollably. Part of the Reddit Safe Community Network. \"The light must always win. Even if all we've ever known is dark.\"",
+      "icon": "/static/captured/d3733021e1e5246e7fbde8f6.webp"
+    },
+    {
+      "name": "Marvel",
+      "weekly": "156万",
+      "description": "Dive into the expansive Marvel universe. Discuss comics, movies, and more.",
+      "icon": "/static/captured/06eca65d0a678633ab37802e.webp"
+    },
+    {
+      "name": "MarvelCave",
+      "weekly": "191万",
+      "description": "The ultimate spot for Marvel fans. Discuss the latest updates. Share your theories, fan art, and news. From the Avengers to the X-Men, we talk about it all. Join a friendly community of True Believers. Assemble today!",
+      "icon": "/static/captured/c0773917fe51db044e37d42e.webp"
+    },
+    {
+      "name": "MarvelStudiosSpoilers",
+      "weekly": "44万",
+      "description": "Production leaks, spoilers and news from future releases of Marvel Studios' MCU.",
+      "icon": "/static/captured/3e45e45835d7affddb0492f6.webp"
+    },
+    {
+      "name": "MetaQuestVR",
+      "weekly": "5.1万",
+      "description": "Welcome to METAQUEST! A new name for the same mission - To Create, Play, Explore and Make Friends in the World of Virtual Reality.",
+      "icon": ""
+    },
+    {
+      "name": "Millennials",
+      "weekly": "213万",
+      "description": "Connect with your generational peers and discuss everything related to being a Millennial.",
+      "icon": "/static/captured/228a2348b6c0f3be6dc56ca8.webp"
+    },
+    {
+      "name": "MobileLegendsGame",
+      "weekly": "17万",
+      "description": "Discuss everything on the Official Subreddit by Moonton for Mobile Legends: Bang Bang.",
+      "icon": "/static/captured/7e98136f028902b75fb44597.webp"
+    },
+    {
+      "name": "Modern_Family",
+      "weekly": "60万",
+      "description": "Discuss your favorite moments from ABC's hit show Modern Family.",
+      "icon": ""
+    },
+    {
+      "name": "Monsterverse",
+      "weekly": "26万",
+      "description": "Discuss the shared universe of monster films produced by Legendary Pictures.",
+      "icon": ""
+    },
+    {
+      "name": "MormonWivesHulu",
+      "weekly": "43万",
+      "description": "Welcome to the unofficial hangout for all things Secret Lives of Mormon Wives! 💋 We’re here for the drama, receipts, hot takes, theories, and a healthy dose of snark. Love them, hate them, or just can’t look away? You’re in the right place! Bring your opinions and receipts, but leave personal attacks at the door. The tea is better when we spill it together! 🫖 Disclaimer: The show covers mature themes, so expect discussions and commentary on mature topics. Please engage respectfully.",
+      "icon": "/static/captured/94f492e814ca0704fcb3ff98.webp"
+    },
+    {
+      "name": "Morocco",
+      "weekly": "13万",
+      "description": "Get a taste of Moroccan life with discussions on food, music, traditions, and more.",
+      "icon": "/static/captured/bfb2c19489b025710170007b.webp"
+    },
+    {
+      "name": "Multifandom",
+      "weekly": "93万",
+      "description": "I don't label myself as Multifandom. This sub is supposed to be \"a place for all fandoms\". THANKS. Holaaa! This sub is made for people to discuss, post and talk about their interests and various fandoms! You can make friends here too, ig. But remember, no hating on eachother>:(",
+      "icon": "/static/captured/b0993097bc78b6dd768a505a.webp"
+    },
+    {
+      "name": "Music",
+      "weekly": "215万",
+      "description": "Share your favorite tunes and discover new ones with music lovers worldwide.",
+      "icon": "/static/captured/1630cbf2e23c87c9d8a0f704.webp"
+    },
+    {
+      "name": "NBA2k",
+      "weekly": "17万",
+      "description": "From dribbling to dunking, discuss everything related to the NBA 2K video game series.",
+      "icon": ""
+    },
+    {
+      "name": "Nakshatras",
+      "weekly": "5.9万",
+      "description": "https://www.reddit.com/r/Nakshatras/wiki/index/ This is not a place for personal chart readings. This is a space where we can discuss the many traditions and techniques of Vedic Astrology. My hope is that we can connect with our research and ideas of nakshatras, amsas, navamsas, etc. and the depth and multitude of knowledge this tradition gives us.",
+      "icon": "/static/captured/8b86020e44b061dd7e902bfe.webp"
+    },
+    {
+      "name": "NatureIsFuckingLit",
+      "weekly": "116万",
+      "description": "Share the most incredible, jaw-dropping examples of the power and beauty of nature.",
+      "icon": ""
+    },
+    {
+      "name": "NetflixDocumentaries",
+      "weekly": "18万",
+      "description": "A place to share favorite documentaries that can be found on Netflix (or other streaming services) so that the rest of us obsessed with documentaries can enjoy. Further, it is a place to discuss documentaries and ask for recommendations.",
+      "icon": "/static/captured/32c4bbac87e87ba997efdfff.webp"
+    },
+    {
+      "name": "NewsThread",
+      "weekly": "120万",
+      "description": "/r/NewsThread is a Simple News Subreddit for all.",
+      "icon": ""
+    },
+    {
+      "name": "Nigeria",
+      "weekly": "6.1万",
+      "description": "A community dedicated to discussing all things related to Nigeria.",
+      "icon": ""
+    },
+    {
+      "name": "NintendoSwitch",
+      "weekly": "69万",
+      "description": "The central hub for all news, updates, rumors, and topics relating to the Nintendo Switch.",
+      "icon": ""
+    },
+    {
+      "name": "NintendoSwitch2",
+      "weekly": "67万",
+      "description": "The #1 discussion board on the internet for the Nintendo Switch 2 family of systems. Where we discuss, speculate, and share the latest news about the first 10th generation game system, Mario Kart World, Donkey Kong Bananza, and whatever else is coming next for Nintendo's new system. Our Discord server: https://discord.gg/GyFJzb8MNM [THIS COMMUNITY IS NOT AUTHORIZED NOR AFFILIATED WITH NINTENDO]",
+      "icon": ""
+    },
+    {
+      "name": "NoStupidQuestions",
+      "weekly": "960万",
+      "description": "A judgment-free zone for those curious about anything and everything.",
+      "icon": "/static/captured/295e5e913b4137dd50e86ded.webp"
+    },
+    {
+      "name": "NonPoliticalTwitter",
+      "weekly": "180万",
+      "description": "Experience Twitter without the politics, highlighting the platform's lighter side.",
+      "icon": ""
+    },
+    {
+      "name": "Nortya",
+      "weekly": "12万",
+      "description": "Hoşgeldin brom. Bu subredditin amacı ise eğlence, tartışma, yardımlaşma. Kafana göre takılabilirsin.",
+      "icon": ""
+    },
+    {
+      "name": "NotMySnape",
+      "weekly": "19万",
+      "description": "A community for fans opposed to Paapa Essiedu’s casting as Severus Snape in HBO’s Harry Potter series, broader discussion of Snape & criticism of the HBO adaptation, including its other characters & creative choices. Discuss, debate & analyse Snape, his character & relationships, the books, Alan Rickman & the films, fancasts, fanfiction, fanart, edits, AI images, theories & more. Criticism, disappointment, discussion & differing opinions are welcome. We don’t embrace Paapa Essiedu as Snape here.",
+      "icon": ""
+    },
+    {
+      "name": "NvidiaStock",
+      "weekly": "169万",
+      "description": "Nvidia Corporation (Stock Ticker NVDA) is an American technology company based in Santa Clara, California. Nvidia designs graphics processing units (GPUs) for the gaming market, as well as system on a chip units (SOCs) for the mobile computing and automotive market and is the largest manufacturer of chips used for AI (Artificial Intelligence). Come join us for discussion of the stock and the latest news! This is not a casino. Not investment advice.",
+      "icon": ""
+    },
+    {
+      "name": "OLED_Gaming",
+      "weekly": "59万",
+      "description": "All things related to gaming on OLED TV or monitor.",
+      "icon": ""
+    },
+    {
+      "name": "OUTFITS",
+      "weekly": "154万",
+      "description": "Find new fashion inspiration and share your unique style with others.",
+      "icon": ""
+    },
+    {
+      "name": "OculusQuest",
+      "weekly": "18万",
+      "description": "Be the first to know about the latest games, apps, and updates for the Oculus Quest.",
+      "icon": "/static/captured/382c3fea7271addf775d92da.webp"
+    },
+    {
+      "name": "OldSchoolCool",
+      "weekly": "153万",
+      "description": "A blast from the past! Share and admire vintage fashion, technology and pop culture.",
+      "icon": ""
+    },
+    {
+      "name": "OneOrangeBraincell",
+      "weekly": "77万",
+      "description": "Celebrating the single brain cell that unites all orange feline friends.",
+      "icon": ""
+    },
+    {
+      "name": "OpenAI",
+      "weekly": "75万",
+      "description": "Discuss the latest in artificial intelligence and learn about OpenAI.",
+      "icon": "/static/captured/085094760296dc8a985a5347.webp"
+    },
+    {
+      "name": "OpenAussie",
+      "weekly": "26万",
+      "description": "Australia-focused, politically neutral sub, for open, civil discourse on all things 'Straya, and related world events. Fair dinkum.",
+      "icon": ""
+    },
+    {
+      "name": "OperationSanta",
+      "weekly": "9.6万",
+      "description": "Anything involving Operation Santa. Questions, concerns, crazy posts.",
+      "icon": ""
+    },
+    {
+      "name": "Opossums",
+      "weekly": "23万",
+      "description": "Everything about opossums!",
+      "icon": "/static/captured/de78ca264aa400483b8b4d72.webp"
+    },
+    {
+      "name": "Outlander",
+      "weekly": "6.9万",
+      "description": "Join a community of like-minded fans to discuss, dissect, and debate all things Outlander.",
+      "icon": "/static/captured/e1c5b99e9e2201fb745106f0.webp"
+    },
+    {
+      "name": "PS5",
+      "weekly": "170万",
+      "description": "Stay up-to-date on the latest PlayStation 5 news, games, and discussion.",
+      "icon": "/static/captured/1d2ec4a97cd1882cd6588c0c.webp"
+    },
+    {
+      "name": "PSVR",
+      "weekly": "6.8万",
+      "description": "Share your experiences and recommendations for PSVR games and apps.",
+      "icon": "/static/captured/9b58f7aa1fa2261bb7721b97.webp"
+    },
+    {
+      "name": "PTCGP",
+      "weekly": "18万",
+      "description": "The largest subreddit for players of the Pokemon Trading Card Game Pocket app!",
+      "icon": "/static/captured/e38fbf5de27809871b00570c.webp"
+    },
+    {
+      "name": "Parenting",
+      "weekly": "119万",
+      "description": "Please go over the rules before posting! r/Parenting is a place to discuss the ins and out as well as ups and downs of child-rearing. From the early stages of pregnancy to when your teenagers are finally ready to leave the nest (even if they don't want to) we're here to help you through this crazy thing called parenting. Get advice on potty training, talk about breastfeeding, discuss how to get your baby to sleep, or ask if that one weird thing your kid does is normal.",
+      "icon": ""
+    },
+    {
+      "name": "PathOfExile2",
+      "weekly": "81万",
+      "description": "Path of Exile 2 is a next generation Action RPG created by Grinding Gear Games. Set years after the original Path of Exile, you will return to the dark world of Wraeclast and seek to end the corruption that is spreading. Path of Exile 2 is a free-to-play online multiplayer game with co-op for up to six players.",
+      "icon": "/static/captured/b600c5d4199239d20c76c6c7.webp"
+    },
+    {
+      "name": "PaymoneyWubby",
+      "weekly": "17万",
+      "description": "no boost or apollo no reddit (we will ignore your join requests dipshits)",
+      "icon": "/static/captured/12cf79ca2b6a8e2315978f60.png"
+    },
+    {
+      "name": "PcBuild",
+      "weekly": "62万",
+      "description": "Build your dream PC with the help of a knowledgeable and supportive community.",
+      "icon": "/static/captured/cfbfe92f504a1eee93a6f567.webp"
+    },
+    {
+      "name": "PedroPeepos",
+      "weekly": "25万",
+      "description": "A home for all things Pedro related. https://www.twitch.tv/caedrel",
+      "icon": "/static/captured/60edfa9c53949de5bbea344d.webp"
+    },
+    {
+      "name": "Perfectfit",
+      "weekly": "1.3万",
+      "description": "Appreciate the satisfying simplicity of things that fit together perfectly.",
+      "icon": "/static/captured/d6942c1993016a124413fbc0.webp"
+    },
+    {
+      "name": "PeriodDramas",
+      "weekly": "28万",
+      "description": "A place to discuss any kinds of period pieces. Also feel free to post about news, trailers, costumes, classical music, memes, or even anything history related!",
+      "icon": ""
+    },
+    {
+      "name": "PeterExplainsTheJoke",
+      "weekly": "814万",
+      "description": "Have a meme or joke you can't figure out? This community has got you covered.",
+      "icon": "/static/captured/7c4b082a940ab291101b2b89.webp"
+    },
+    {
+      "name": "PetitPlanet",
+      "weekly": "20万",
+      "description": "Your Little Planet. Your Own Universe. Petit Planet is HoYoverse's cozy galactic life sim, available as a free download on multiple platforms. Make a little planet your own, live alongside fuzzy Neighbors, and discover cozy wonders beneath the stars. The game officially launches on December 4, 2026!",
+      "icon": "/static/captured/32552a387721fb74696ef0f4.webp"
+    },
+    {
+      "name": "Philippines",
+      "weekly": "71万",
+      "description": "Join a welcoming community of travelers and locals and explore all things Filipino.",
+      "icon": "/static/captured/789d146fc9dd6e4b7b166a36.webp"
+    },
+    {
+      "name": "PinoyVloggers",
+      "weekly": "24万",
+      "description": "A subreddit for the discussion of Filipino Vloggers and Influencers.",
+      "icon": "/static/captured/4f7e68499ab9c883abde9476.webp"
+    },
+    {
+      "name": "PleX",
+      "weekly": "21万",
+      "description": "Make media streaming simple. Discuss the Plex Media Server with fellow fans.",
+      "icon": ""
+    },
+    {
+      "name": "PokemonTCG",
+      "weekly": "95万",
+      "description": "Connect with fellow fans and discuss the Pokemon Trading Card Game.",
+      "icon": "/static/captured/7abc4089ddfeed8439868e33.webp"
+    },
+    {
+      "name": "Polska",
+      "weekly": "38万",
+      "description": "Join the discussion and discover what makes Poland such a unique and beloved country.",
+      "icon": ""
+    },
+    {
+      "name": "PopCultureNewsUSA",
+      "weekly": "45万",
+      "description": "Celebrity drama, Hollywood gossip, viral trends, fashion moments, dating buzz, and breaking entertainment news from across the USA, all in one place.",
+      "icon": "/static/captured/3f5603e6b7a761791ffd832c.webp"
+    },
+    {
+      "name": "PopularOpinions",
+      "weekly": "25万",
+      "description": "On many large communities that involve submitting 'unpopular opinions', the top submissions are often not actually unpopular. Popular opinions belong here instead and can be posted here.",
+      "icon": ""
+    },
+    {
+      "name": "PowerScaling",
+      "weekly": "145万",
+      "description": "Explore the limits of fictional abilities and strengths in PowerScaling.",
+      "icon": ""
+    },
+    {
+      "name": "PrequelMemes",
+      "weekly": "21万",
+      "description": "Relive the best (and worst) of the Star Wars prequels through memes.",
+      "icon": ""
+    },
+    {
+      "name": "ProgrammerHumor",
+      "weekly": "76万",
+      "description": "From syntax errors to infinite loops, find humor in the coding chaos.",
+      "icon": "/static/captured/bfe2f9772b42f28b88ae6b78.webp"
+    },
+    {
+      "name": "RadarAVROTROS",
+      "weekly": "2.8万",
+      "description": "Meld hier consumentenkwesties aan de redactie van Radar 📩 Wij zijn de waakhond voor de Nederlandse consument. Officiële subreddit van Radar.",
+      "icon": ""
+    },
+    {
+      "name": "Regrets",
+      "weekly": "70万",
+      "description": "Share any of your regrets. Getting your story out there can help.",
+      "icon": "/static/captured/8fc0acf17c09a7330d8d6ef7.webp"
+    },
+    {
+      "name": "RepublicaArgentina",
+      "weekly": "6.5万",
+      "description": "From tango to mate, share your love for everything Argentina with our welcoming community.",
+      "icon": ""
+    },
+    {
+      "name": "RepublicadeChile",
+      "weekly": "10万",
+      "description": "A Spanish-speaking community to explore and celebrate Chile's rich culture.",
+      "icon": ""
+    },
+    {
+      "name": "RimWorld",
+      "weekly": "31万",
+      "description": "Connect with RimWorld players and share your stories and insights.",
+      "icon": "/static/captured/7a1a7fa019b4d601120772cd.webp"
+    },
+    {
+      "name": "RocketLeague",
+      "weekly": "35万",
+      "description": "Rocket-powered cars meet soccer in this popular game from Psyonix.",
+      "icon": "/static/captured/6815b4ec7db6924700748a81.webp"
+    },
+    {
+      "name": "RocketLeagueEsports",
+      "weekly": "3.8万",
+      "description": "Keep up with the thrilling world of competitive Rocket League.",
+      "icon": "/static/captured/e577523d3027dbdd9377beb5.webp"
+    },
+    {
+      "name": "RogueTraderCRPG",
+      "weekly": "19万",
+      "description": "The official subreddit for Warhammer 40,000: Dark Heresy and Warhammer 40,000: Rogue Trader by Owlcat Games. Wishlist Warhammer 40,000: Dark Heresy on Steam!",
+      "icon": "/static/captured/c942555652c86fae541b3881.webp"
+    },
+    {
+      "name": "SKTT1",
+      "weekly": "10万",
+      "description": "Founded in 2004 after SK Telecom acquired StarCraft team 4U, T1 (formerly SKT) is one of the world’s most iconic esports organizations. Led first by StarCraft legend BoxeR, T1’s legacy continues with Faker and teams in League of Legends. T1 also fields professional teams across Valorant, Tekken, Overwatch, TFT and many more! Do check the sidebar for the rules, match schedules, player's details and more!",
+      "icon": "/static/captured/abafd0e245657ddc234b3b6d.webp"
+    },
+    {
+      "name": "Sagittarians",
+      "weekly": "3.1万",
+      "description": "Explore the wonders of the zodiac sign of Sagittarius with fellow travelers.",
+      "icon": "/static/captured/9ea3260f7a367c7dcf5a69cb.webp"
+    },
+    {
+      "name": "Salary",
+      "weekly": "139万",
+      "description": "This subreddit is meant to help encourage discussions related to salaries, promotions, negotiations, relocation, and market research based on title, location, education, and experience. Submit your anonymous salary data and explore verified compensation at: https://salaries.net",
+      "icon": ""
+    },
+    {
+      "name": "SatisfyingForMe",
+      "weekly": "6.3万",
+      "description": "A place to share videos or images that are satisfying for an individual, irrespective of others’ opinions or disagreements.",
+      "icon": "/static/captured/2579b192fd072825e1092823.webp"
+    },
+    {
+      "name": "Satisfyingasfuck",
+      "weekly": "26万",
+      "description": "Relish in the most satisfying videos, GIFs, and images around.",
+      "icon": ""
+    },
+    {
+      "name": "SaudiForSaudis",
+      "weekly": "6.6万",
+      "description": "مجتمع يختص بكل المواضيع المتعلقة بالمملكة العربية السعودية.",
+      "icon": ""
+    },
+    {
+      "name": "Scams",
+      "weekly": "112万",
+      "description": "Keep yourself safe from scams by learning about the latest fraudulent tactics.",
+      "icon": "/static/captured/890ea6a6f89882a192974a0b.webp"
+    },
+    {
+      "name": "SciFiQueens",
+      "weekly": "22万",
+      "description": "Community dedicated to photos of beautiful actresses from science fiction movies and television series. No NSFW content. No DM requests or external links! No videos or animated GIFs (you will be banned). TAKE NOTE: Science fiction (sci-fi) is the genre of speculative fiction that imagines advanced and futuristic scientific or technological progress. So no fantasy or other genre!",
+      "icon": ""
+    },
+    {
+      "name": "Seattle",
+      "weekly": "66万",
+      "description": "The Seattle Reddit community - news, current events, meetups, and sunset pictures",
+      "icon": ""
+    },
+    {
+      "name": "SellingSunset",
+      "weekly": "25万",
+      "description": "A reality show that follows the personal and professional lives of real estate agents.",
+      "icon": ""
+    },
+    {
+      "name": "SeverusSnape",
+      "weekly": "13万",
+      "description": "“I can teach you how to bottle fame, brew glory, even put a stopper in death.”",
+      "icon": "/static/captured/897e6129235c76796899b006.webp"
+    },
+    {
+      "name": "ShitAmericansSay",
+      "weekly": "63万",
+      "description": "Laugh at the quirks and absurdities unique to American culture.",
+      "icon": ""
+    },
+    {
+      "name": "SideProject",
+      "weekly": "31万",
+      "description": "Share your side hustles and passion projects with like-minded creators.",
+      "icon": "/static/captured/c16028f6c8f47ffdf871c494.webp"
+    },
+    {
+      "name": "Silksong",
+      "weekly": "55万",
+      "description": "Discuss gameplay, lore, and news related to Team Cherry's Hollow Knight: Silksong.",
+      "icon": "/static/captured/c3fe5cb14876cd455393ab9e.webp"
+    },
+    {
+      "name": "Sims4",
+      "weekly": "53万",
+      "description": "Create and control the lives of your Sims in the ultimate life simulation game.",
+      "icon": "/static/captured/796727fe52d432efa50df378.webp"
+    },
+    {
+      "name": "Simulated",
+      "weekly": "1.8万",
+      "description": "Simulated worlds, cities, and environments created by talented artists and designers.",
+      "icon": "/static/captured/9c158f3cc6dbeeeef4445766.webp"
+    },
+    {
+      "name": "SipsTea",
+      "weekly": "691万",
+      "description": "Sip some tea and enjoy the internet's hottest viral videos and memes.",
+      "icon": "/static/captured/94751a9c1184a942d6eefc37.webp"
+    },
+    {
+      "name": "SipsTeaIndia",
+      "weekly": "21万",
+      "description": "India's internet, served hot. ☕ An Indian spinoff of r/Sipstea for funny videos, memes, hilarious moments, and everyday absurdity. Grab a cup of chai, enjoy the laughs, and share something that makes everyone stop scrolling and smile.",
+      "icon": ""
+    },
+    {
+      "name": "Smallafro",
+      "weekly": "10万",
+      "description": "The Official Place To Post Smallafro & WWE Memes",
+      "icon": "/static/captured/b7c895d851d2c952beb805b9.webp"
+    },
+    {
+      "name": "SmilingFriends",
+      "weekly": "16万",
+      "description": "Season 3 on [adult swim] and HBO Max.",
+      "icon": ""
+    },
+    {
+      "name": "Somalia",
+      "weekly": "3.2万",
+      "description": "A welcoming community for the Somali people, culture, and language.",
+      "icon": ""
+    },
+    {
+      "name": "Spiderman",
+      "weekly": "56万",
+      "description": "Join the friendly neighborhood of Spider-Man fans and share your passion.",
+      "icon": ""
+    },
+    {
+      "name": "StanleyMOV",
+      "weekly": "18万",
+      "description": "The official StanleyMOV subreddit! Submit your content for reddit review NOW!",
+      "icon": "/static/captured/85d5705173af9bc2c4f33b50.webp"
+    },
+    {
+      "name": "StarWars",
+      "weekly": "123万",
+      "description": "Get the latest news, theories, and discussions about the Star Wars universe.",
+      "icon": "/static/captured/6002fce4949b86615c327845.webp"
+    },
+    {
+      "name": "StarWarsCirclejerk",
+      "weekly": "30万",
+      "description": "You will never find a more wretched hive of unoriginal tier lists and vaguely horny glup shitto-posting.",
+      "icon": ""
+    },
+    {
+      "name": "StardewValley",
+      "weekly": "68万",
+      "description": "Immerse yourself in the charming world of this open-ended country-life RPG.",
+      "icon": "/static/captured/358bfaf181ddd4088cfaa176.webp"
+    },
+    {
+      "name": "Steam",
+      "weekly": "154万",
+      "description": "Connect with fellow gamers and stay up to date on all things Steam.",
+      "icon": ""
+    },
+    {
+      "name": "SteamDeck",
+      "weekly": "91万",
+      "description": "Indulge in handheld gaming and computing power with the Valve Steam Deck.",
+      "icon": "/static/captured/d994a9bce2a1a017c016d9ab.webp"
+    },
+    {
+      "name": "SteamFrame",
+      "weekly": "9.8万",
+      "description": "The community for Valve’s Steam Frame. News, games, support & discussion. discord.gg/steamframe • contact: scott@steamframehub.com",
+      "icon": "/static/captured/1001f6fce406cdf67ce87935.webp"
+    },
+    {
+      "name": "SubredditDrama",
+      "weekly": "45万",
+      "description": "Witness the drama unfold on Reddit and join the conversation with other onlookers.",
+      "icon": "/static/captured/38ccedd153b720ca420df671.webp"
+    },
+    {
+      "name": "SuccessionTV",
+      "weekly": "20万",
+      "description": "Stay up-to-date on HBO's hit series \"Succession.\" Discuss the show with fellow fans.",
+      "icon": ""
+    },
+    {
+      "name": "Switch",
+      "weekly": "68万",
+      "description": "For all and everything Nintendo Switch: games, news, and discussions.",
+      "icon": ""
+    },
+    {
+      "name": "TWD",
+      "weekly": "20万",
+      "description": "Discuss the latest episodes, characters, and storylines of The Walking Dead.",
+      "icon": ""
+    },
+    {
+      "name": "TeamfightTactics",
+      "weekly": "19万",
+      "description": "Talk strategies, builds, and more for the popular auto battler game.",
+      "icon": "/static/captured/f7696b9f0eceae14bc6cdcf8.webp"
+    },
+    {
+      "name": "TechNook",
+      "weekly": "54万",
+      "description": "Welcome to TechNook - your cozy corner of the internet for all things tech! This is a community where we dive into the latest innovations, industry trends, and breaking news from the world of technology. Whether you’re a developer, gadget fan, or just curious about what’s next, join the discussion and share your insights on the ever-evolving tech landscape.",
+      "icon": "/static/captured/be3889b7617c77d345d79769.webp"
+    },
+    {
+      "name": "TeenIndia",
+      "weekly": "126万",
+      "description": "For Indian teens to connect, share experiences, seek advice, and discuss life and culture.",
+      "icon": ""
+    },
+    {
+      "name": "Terminator",
+      "weekly": "11万",
+      "description": "A forum for Terminator fans.",
+      "icon": ""
+    },
+    {
+      "name": "ThailandTourism",
+      "weekly": "37万",
+      "description": "Plan the perfect Thailand trip with tips and advice from fellow travelers.",
+      "icon": ""
+    },
+    {
+      "name": "TheBigPicture",
+      "weekly": "16万",
+      "description": "Join the discussion on all things related to The Big Picture podcast.",
+      "icon": "/static/captured/a0a88c4d0c047834865a7d4f.webp"
+    },
+    {
+      "name": "TheBodyTVSeries",
+      "weekly": "17万",
+      "description": "This subreddit has merged with r/thebodynetflix. Please continue posting there!",
+      "icon": ""
+    },
+    {
+      "name": "TheBoys",
+      "weekly": "40万",
+      "description": "Follow the hit TV show, discuss theories, and appreciate the irreverence.",
+      "icon": "/static/captured/8117826b6d2a6f56a74aee9a.webp"
+    },
+    {
+      "name": "TheDigitalCircus",
+      "weekly": "21万",
+      "description": "The unofficial subreddit for The Amazing Digital Circus, an indie animated series created by Gooseworx and Glitch Productions! This subreddit has no affiliation with Glitch Productions or Gooseworx what so ever. Subreddit icon designed by: super_musselman2299 https://www.instagram.com/super_musselman2299",
+      "icon": ""
+    },
+    {
+      "name": "TheGameAwards",
+      "weekly": "51万",
+      "description": "The Game Awards recognizes and upholds creative and technical excellence in the global video game industry. We bring together a diverse group of game developers, game players, and notable names from popular culture to celebrate and advance gaming's position as the most immersive, challenging and inspiring form of entertainment. We strive to recognize those who improve the wellbeing of the community and elevate voices that represent the future of the medium.",
+      "icon": ""
+    },
+    {
+      "name": "TheLastAirbender",
+      "weekly": "41万",
+      "description": "For fans of Avatar: The Last Airbender, The Legend of Korra, and all related content.",
+      "icon": ""
+    },
+    {
+      "name": "TheMentalist",
+      "weekly": "17万",
+      "description": "For devoted fans of \"The Mentalist\" to share their thoughts, opinions, and theories!",
+      "icon": ""
+    },
+    {
+      "name": "TheRestIsScience",
+      "weekly": "8.2万",
+      "description": "Community for fans of The Rest is Science, with Hannah Fry and Michael Stevens (aka Vsauce) \"Whether you’re a lifelong science fan or just naturally curious, join mathematician Professor Hannah Fry and science creator Michael Stevens (aka Vsauce) as they dig into the scientific questions that often go unexplored!\", a show created by GoalHanger Join here for discussion about the show episodes, and science.",
+      "icon": ""
+    },
+    {
+      "name": "TheSimpsons",
+      "weekly": "33万",
+      "description": "Celebrate the humor, and heart of The Simpsons with a community of passionate fans.",
+      "icon": "/static/captured/e1a0116452b48898729dbeb1.png"
+    },
+    {
+      "name": "TikTokCringe",
+      "weekly": "358万",
+      "description": "Laugh out loud at cringy and hilarious TikTok videos and memes.",
+      "icon": "/static/captured/2623f643cadcc777fce705c0.webp"
+    },
+    {
+      "name": "Tinder",
+      "weekly": "362万",
+      "description": "A community for discussing the online dating app Tinder. Sharing conversations, reviewing profiles and more.",
+      "icon": "/static/captured/adab92e899daccf28a5a7d64.webp"
+    },
+    {
+      "name": "TopCharacterDesigns",
+      "weekly": "64万",
+      "description": "A community to share and appreciate your favorite designs from throughout fiction. This can include characters, vehicles, weapons, environments or whatever, feel free to post what you love and or hate.",
+      "icon": ""
+    },
+    {
+      "name": "TopCharacterTropes",
+      "weekly": "311万",
+      "description": "A community to share your favourite character tropes with the community. From characters with similar themes, to weapons with matching vibes. This subreddit requires a 10 day old account and 100 karma.",
+      "icon": "/static/captured/4232e14ea92863ac8b8258db.webp"
+    },
+    {
+      "name": "Trophies",
+      "weekly": "47万",
+      "description": "Fine-tune your trophy-hunting skills on PlayStation platforms.",
+      "icon": ""
+    },
+    {
+      "name": "Turkey",
+      "weekly": "17万",
+      "description": "Stay up-to-date with current events and social issues in Turkey, from Istanbul to Ankara.",
+      "icon": "/static/captured/65c66ac0e4d929652b5697f5.webp"
+    },
+    {
+      "name": "TwentiesIndia",
+      "weekly": "225万",
+      "description": "A social welcoming space for everyone.",
+      "icon": "/static/captured/ef9e27c5e77e968065ea9328.webp"
+    },
+    {
+      "name": "Twitch",
+      "weekly": "29万",
+      "description": "Explore streamers, connect with viewers, and enhance your content with Twitch's tools.",
+      "icon": "/static/captured/0d1af46bf818fcc662e0eb45.webp"
+    },
+    {
+      "name": "TwoHotTakes",
+      "weekly": "93万",
+      "description": "Get sizzling takes on dating, relationships & more with the Two Hot Takes podcast.",
+      "icon": "/static/captured/8d2310457a2652cad9865f02.webp"
+    },
+    {
+      "name": "UAE",
+      "weekly": "14万",
+      "description": "Share your United Arab Emirates experiences, from travel to everyday living.",
+      "icon": ""
+    },
+    {
+      "name": "UmaMusume",
+      "weekly": "39万",
+      "description": "Subreddit for all things Umamusume, an anime and gacha game about horse girls! Unaffiliated with Cygames.",
+      "icon": "/static/captured/93b4391109d7aa35bba727e0.webp"
+    },
+    {
+      "name": "UmamusumeGame",
+      "weekly": "12万",
+      "description": "Welcome to the Uma Musume Game Discussion Hub! r/UmaMusumeGame is a dedicated space for gameplay-focused discussion related to Uma Musume Pretty Derby. Topics like: training builds, PvP/Meta, spark farming, inheritance, and event planning. While the main sub focuses more on fanart and memes, this sub exists for those who want to engage with the gameplay of Uma Musume Pretty Derby. If you’re looking to dive into game mechanics, ask for help, or share your progress, this is the place!",
+      "icon": ""
+    },
+    {
+      "name": "Unexpected",
+      "weekly": "200万",
+      "description": "Unpredictable videos and gifs. Brace yourself for twists and surprises.",
+      "icon": "/static/captured/4e5c0292edcfbeb7bcd8beae.webp"
+    },
+    {
+      "name": "VITURE",
+      "weekly": "2.4万",
+      "description": "Your Reddit hub for all things VITURE, a better way to enjoy all your favorite games, movies, and shows anywhere, anytime. 😎 Swap tips and tricks, share ideas, and talk about your favorite games and movies with a community of fellow XR enthusiasts — here, The Future Is On View.",
+      "icon": ""
+    },
+    {
+      "name": "VRGaming",
+      "weekly": "5.3万",
+      "description": "Immerse yourself in a world of limitless possibilities with VR gaming.",
+      "icon": ""
+    },
+    {
+      "name": "ValorantCompetitive",
+      "weekly": "15万",
+      "description": "Delve into the competitive side of VALORANT, Riot Games' tactical shooter.",
+      "icon": "/static/captured/7db70ef6c6f6e2b560a15fc2.webp"
+    },
+    {
+      "name": "Vertical_Dramas",
+      "weekly": "50万",
+      "description": "This is a sub for Vertical Dramas! /DreameShort /ReelShort /DramaBox /DramaShorts /GoodShort /ShortMax /JoyReels - reviews - recommendations - how to's - LF: looking for Please be polite to each other.",
+      "icon": "/static/captured/d2381b0d2cd6ebb8ef37283a.webp"
+    },
+    {
+      "name": "VietNam",
+      "weekly": "48万",
+      "description": "Share and discuss anything about Vietnam in both Vietnamese and English.",
+      "icon": ""
+    },
+    {
+      "name": "WAGtalk",
+      "weekly": "30万",
+      "description": "All WAGs, all sports. Keep it respectful.",
+      "icon": "/static/captured/cdcb504efbf7a5e90f8c9ce4.webp"
+    },
+    {
+      "name": "WaltDisneyWorld",
+      "weekly": "31万",
+      "description": "Experience the magic of Disney World and plan your next adventure.",
+      "icon": "/static/captured/3e7cb31257a7c55b63433288.png"
+    },
+    {
+      "name": "WarMovies",
+      "weekly": "4.9万",
+      "description": "The place for films, tv series, and documentaries about war",
+      "icon": "/static/captured/0356702a6310fafdde3a4925.webp"
+    },
+    {
+      "name": "Warhammer40k",
+      "weekly": "49万",
+      "description": "Praise the Emperor and discuss the latest news from the Warhammer 40k community.",
+      "icon": ""
+    },
+    {
+      "name": "Weird",
+      "weekly": "159万",
+      "description": "A place for all things strange, unusual, and everything in between.",
+      "icon": ""
+    },
+    {
+      "name": "Wellthatsucks",
+      "weekly": "238万",
+      "description": "Share life's unfortunate moments with others who can commiserate.",
+      "icon": "/static/captured/29b867d0a476223c60c48733.png"
+    },
+    {
+      "name": "WhitePillBharat",
+      "weekly": "22万",
+      "description": "A community dedicated to sharing positive news, heartwarming stories, and uplifting information about India. Let's spread good vibes and brighten each other's feeds!",
+      "icon": "/static/captured/ce60ce204b15e7f99f687ad1.webp"
+    },
+    {
+      "name": "WholesomeAFK",
+      "weekly": "17万",
+      "description": "WholesomeAFK is your digital exhale. A cozy little corner of the internet for good vibes, kind words, and serotonin boosts. Whether you're recharging offline or just need a break from the chaos, this is where joy logs in and cynicism logs out. Share what makes life feel warm, weirdly great, or just plain human. No drama. No edge. Just dopamine in its purest form.",
+      "icon": "/static/captured/ac0becdfb66543bea985857b.webp"
+    },
+    {
+      "name": "WouldIBeTheAhole",
+      "weekly": "57万",
+      "description": "",
+      "icon": "/static/captured/a5d27cab670a0d4a5bf9bc7f.webp"
+    },
+    {
+      "name": "Xennials",
+      "weekly": "80万",
+      "description": "Share and learn from Xennials, a unique microgeneration spanning from 1977 to 1983.",
+      "icon": "/static/captured/2cc5e2cc1d24c29caa115cc0.webp"
+    },
+    {
+      "name": "Xreal",
+      "weekly": "3.3万",
+      "description": "A tech community for AR/XR enthusiasts built by XREAL. Feel free to discuss anything related to AR/XR. For official customer support, please email support@xreal.com.",
+      "icon": ""
+    },
+    {
+      "name": "Yellowjackets",
+      "weekly": "24万",
+      "description": "A new episode of Yellowjackets is available on Paramount+ with Showtime.",
+      "icon": ""
+    },
+    {
+      "name": "Zodiac",
+      "weekly": "3.4万",
+      "description": "Discuss and learn about the zodiac signs and astrology with this dedicated community.",
+      "icon": ""
+    },
+    {
+      "name": "accelerate",
+      "weekly": "85万",
+      "description": "Luddites, Decels, & Anti-AIs aren't welcome! We're an AI-Positive, Techno-Accelerationist Belief-Gated Epistemic Community. We exclude anyone who supports suppressing, slowing, stopping, or reversing tech progress, AGI/ASI development, The Singularity, or humanity's growth. We're the uncompromisingly Pro-AI alternative to r/singularity, r/futurology, r/artificial & r/technology which are becoming increasingly filled with Luddites, Techno-Decelerationists, Techno-Reactionaries, & Anti-AIs.",
+      "icon": "/static/captured/4412f89ee639aa5cf47dabd4.webp"
+    },
+    {
+      "name": "airpods",
+      "weekly": "48万",
+      "description": "Stay up to date on Apple's AirPods, AirPods Pro, and Max headphones.",
+      "icon": ""
+    },
+    {
+      "name": "aislop",
+      "weekly": "109万",
+      "description": "This subreddit is for AI fails, craziness, disgusting moments and AI doesn’t seems to work",
+      "icon": ""
+    },
+    {
+      "name": "algeria",
+      "weekly": "5.8万",
+      "description": "A community to discuss Algeria's culture, news, history, and more.",
+      "icon": ""
+    },
+    {
+      "name": "anime",
+      "weekly": "153万",
+      "description": "Whether you're a casual viewer or an otaku, this is the subreddit for all things anime.",
+      "icon": ""
+    },
+    {
+      "name": "antiai",
+      "weekly": "239万",
+      "description": "A recently resurrected and growing community for critical discussion on advancements in artificial intelligence. Now reopened to the public.",
+      "icon": "/static/captured/08b40bffd01abd7235feb993.webp"
+    },
+    {
+      "name": "antimeme",
+      "weekly": "184万",
+      "description": "Tired of seeing the same old memes? Come discover the world of anti-memes.",
+      "icon": "/static/captured/f62cfa4d19543461c3a07239.webp"
+    },
+    {
+      "name": "apple",
+      "weekly": "67万",
+      "description": "Get the latest on all things Apple - from news and rumors to analysis.",
+      "icon": "/static/captured/5786a27a2d1ff7b5058f3d83.webp"
+    },
+    {
+      "name": "appletv",
+      "weekly": "28万",
+      "description": "Stay up to date on everything Apple TV. Chat, discover, and connect.",
+      "icon": ""
+    },
+    {
+      "name": "arduino",
+      "weekly": "9.8万",
+      "description": "Teach others or educate yourself about the world of open-source electronics.",
+      "icon": ""
+    },
+    {
+      "name": "argentina",
+      "weekly": "23万",
+      "description": "Discover the magic of a land of tango, football, and amazing landscapes.",
+      "icon": "/static/captured/9879f6637a9a1586efaac99b.webp"
+    },
+    {
+      "name": "askanything",
+      "weekly": "309万",
+      "description": "Have a question but not sure where to ask? You’ve come to the right place!",
+      "icon": "/static/captured/d67a75a07a75e3615d7d1284.webp"
+    },
+    {
+      "name": "asmr",
+      "weekly": "7.9万",
+      "description": "Find videos and discussions that elicit the tingling sensation of ASMR.",
+      "icon": "/static/captured/c27d107035372da47cbd3707.png"
+    },
+    {
+      "name": "astoria",
+      "weekly": "30万",
+      "description": "Share local news, events, and happenings in the Astoria community.",
+      "icon": ""
+    },
+    {
+      "name": "astrologymemes",
+      "weekly": "17万",
+      "description": "Explore the intersection of astrology and humor through an endless stream of memes.",
+      "icon": "/static/captured/ae6a540e64c6521085459629.webp"
+    },
+    {
+      "name": "auckland",
+      "weekly": "22万",
+      "description": "Stay up-to-date with the latest happenings in Auckland and connect with other locals.",
+      "icon": ""
+    },
+    {
+      "name": "augmentedreality",
+      "weekly": "2.5万",
+      "description": "AR is a display technology that overlays dynamic digital elements onto a realtime view of the physical world. From simple Head-Up Displays to Full AR with tracking and anchoring of content.",
+      "icon": ""
+    },
+    {
+      "name": "aussie",
+      "weekly": "56万",
+      "description": "We are an Australian focussed sub where diverse views and discussions on Australian news, politics and culture are encouraged and welcomed.",
+      "icon": "/static/captured/0e8d82bdfa938fe1a3cf8447.webp"
+    },
+    {
+      "name": "australia",
+      "weekly": "67万",
+      "description": "Stay up to date on all things Australia, from news to culture.",
+      "icon": "/static/captured/195b3e51bcb7770e7647a381.png"
+    },
+    {
+      "name": "australian",
+      "weekly": "43万",
+      "description": "Connect with like-minded individuals who share your passion for all things Australian.",
+      "icon": "/static/captured/187650def97ecc0d6a609a58.webp"
+    },
+    {
+      "name": "aww",
+      "weekly": "58万",
+      "description": "The cutest corner of the internet. Share and enjoy heartwarming pictures and videos.",
+      "icon": "/static/captured/ee8523b308b1fa81360162c5.webp"
+    },
+    {
+      "name": "badassanimals",
+      "weekly": "67万",
+      "description": "This is a place to appreciate the beauty of animals across all spectrums.",
+      "icon": ""
+    },
+    {
+      "name": "batman",
+      "weekly": "58万",
+      "description": "Discuss the Dark Knight, the Caped Crusader, and all things Batman related.",
+      "icon": ""
+    },
+    {
+      "name": "batteries",
+      "weekly": "26万",
+      "description": "Power up your knowledge of batteries and learn about their use, care, and maintenance.",
+      "icon": ""
+    },
+    {
+      "name": "bayarea",
+      "weekly": "60万",
+      "description": "Discover the culture, events, and people of the San Francisco Bay Area.",
+      "icon": "/static/captured/f6e3eb60706efc950be21831.webp"
+    },
+    {
+      "name": "betterCallSaul",
+      "weekly": "21万",
+      "description": "Discuss everything related to the Breaking Bad spinoff show - Better Call Saul.",
+      "icon": ""
+    },
+    {
+      "name": "biggboss",
+      "weekly": "39万",
+      "description": "A community for fans to discuss episodes, events, and all things Bigg Boss-related.",
+      "icon": "/static/captured/42178b601700f4e451cec39f.webp"
+    },
+    {
+      "name": "bihar",
+      "weekly": "30万",
+      "description": "Sub dedicated to bringing Biharis across the globe together and having fun. Jai Bihar!",
+      "icon": ""
+    },
+    {
+      "name": "billsimmons",
+      "weekly": "38万",
+      "description": "Follow the career of sports writer and podcaster Bill Simmons.",
+      "icon": "/static/captured/b712df7cea2f3dd5acbf5f86.webp"
+    },
+    {
+      "name": "blackmagicfuckery",
+      "weekly": "50万",
+      "description": "Experience the magic of optical illusions and impossible feats of physics.",
+      "icon": ""
+    },
+    {
+      "name": "blankies",
+      "weekly": "57万",
+      "description": "For fans of the Blank Check Podcast, with Griffin Newman, David Sims, and Ben Hosley. Is Ben \"Professor Crispy\"? Will Griffin and David ever get the premise of the show down to 30 seconds or under? Let's listen together and find out! #thetwofriends",
+      "icon": "/static/captured/45c28921086edd419adccd3e.webp"
+    },
+    {
+      "name": "boardgames",
+      "weekly": "59万",
+      "description": "Keep up with the latest in board game culture and discuss your favorites.",
+      "icon": ""
+    },
+    {
+      "name": "bollynewsandgossips",
+      "weekly": "56万",
+      "description": "The community for all bollywood and entertainment related news and gossip. Insta - bollynewsngossips",
+      "icon": ""
+    },
+    {
+      "name": "brasil",
+      "weekly": "36万",
+      "description": "Compartilhe, discuta e conecte-se com a comunidade brasileira no Reddit!",
+      "icon": "/static/captured/8581e4b167c6b0426654da81.webp"
+    },
+    {
+      "name": "breakingbad",
+      "weekly": "56万",
+      "description": "Delve into the gritty world of Breaking Bad and connect with fans.",
+      "icon": "/static/captured/02c41eda027f9d216bd41ff7.png"
+    },
+    {
+      "name": "brisbane",
+      "weekly": "29万",
+      "description": "Connect with fellow Brisbanites and share your favourite local hotspots, events, and news.",
+      "icon": "/static/captured/474c4fbcdbd5aa48081a63ae.webp"
+    },
+    {
+      "name": "buildapc",
+      "weekly": "131万",
+      "description": "Build the PC of your dreams with our community's expertise and support.",
+      "icon": "/static/captured/602d6282f99dd0addbd9041a.webp"
+    },
+    {
+      "name": "calm",
+      "weekly": "9792",
+      "description": "Calm photos, videos, sounds—anything calm/relaxing!",
+      "icon": "/static/captured/484cf97df7003aa54ab24333.webp"
+    },
+    {
+      "name": "camphalfblood",
+      "weekly": "20万",
+      "description": "A place for all demigods and fans of Rick Riordan's books and media.",
+      "icon": "/static/captured/96fdfcfad8204048d74637c3.webp"
+    },
+    {
+      "name": "canada",
+      "weekly": "80万",
+      "description": "Stay up to date on all things Canada: news, politics, culture, and more.",
+      "icon": "/static/captured/6ff53cd2f052b5ed29219a5f.webp"
+    },
+    {
+      "name": "capetown",
+      "weekly": "19万",
+      "description": "Discover the rich history and everything related to the city of Cape Town, South Africa.",
+      "icon": "/static/captured/36e8fd368ef8f55e175c13b7.webp"
+    },
+    {
+      "name": "cartoons",
+      "weekly": "75万",
+      "description": "Explore the world of cartoons, from classic series to modern masterpieces.",
+      "icon": "/static/captured/8b10e33394770342d471fe74.webp"
+    },
+    {
+      "name": "cats",
+      "weekly": "386万",
+      "description": "From kittens to seniors, celebrate the furry friends that make our hearts purr.",
+      "icon": "/static/captured/db4fa3fdb8f0651adf1e817a.webp"
+    },
+    {
+      "name": "celebritytattler",
+      "weekly": "74万",
+      "description": "Celeb Tattler is a portal dedicated to everything about Sports, Movies, Games, Gossip, Celebrities. We strive to provide our readers with daily news updates from around the world.",
+      "icon": "/static/captured/d84379fa86fe0228c0e0bcf4.webp"
+    },
+    {
+      "name": "characterdesign",
+      "weekly": "14万",
+      "description": "Welcome to r/characterdesign! This subreddit is all about sharing and learning character design. Join us if you love creating characters for animations, games, and more. It's a place to showcase your work, get tips, and connect with fellow character design enthusiasts!",
+      "icon": "/static/captured/9dd5c9167f2a564e70b444b5.webp"
+    },
+    {
+      "name": "chemistry",
+      "weekly": "23万",
+      "description": "Share your love for the periodic table and chemical compounds with fellow chemists.",
+      "icon": "/static/captured/f6f3f3c5645121f1de34fea7.png"
+    },
+    {
+      "name": "chess",
+      "weekly": "111万",
+      "description": "Join the ultimate intellectual sport and connect with players worldwide.",
+      "icon": "/static/captured/a2d5d60397fb07fa32ef2efc.webp"
+    },
+    {
+      "name": "chessbeginners",
+      "weekly": "41万",
+      "description": "Master the game of chess. Discuss tactics, learn from others, and hone your skills.",
+      "icon": ""
+    },
+    {
+      "name": "chile",
+      "weekly": "19万",
+      "description": "Immerse yourself in Chilean culture and connect with its people.",
+      "icon": "/static/captured/b78fc5a088e7826afe391a16.webp"
+    },
+    {
+      "name": "chinatown_nyc",
+      "weekly": "46万",
+      "description": "a place for residents, neighbors and friends of new york city's manhattan chinatown",
+      "icon": "/static/captured/6ad7f7a348c7df4d987d91bf.webp"
+    },
+    {
+      "name": "classicwow",
+      "weekly": "183万",
+      "description": "Relive the glory days of Azeroth and share your classic WoW experiences.",
+      "icon": "/static/captured/218b8710a0e47e3b2eff7e70.webp"
+    },
+    {
+      "name": "claude",
+      "weekly": "52万",
+      "description": "Community for Anthropic's generative AI model, Claude.",
+      "icon": ""
+    },
+    {
+      "name": "claudeskills",
+      "weekly": "17万",
+      "description": "Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks. You no longer need a folder full on prompts, you upload once and simply ask Claude to use that skill whenever you need it.",
+      "icon": "/static/captured/89121c4cce35902bfd668d08.webp"
+    },
+    {
+      "name": "comics",
+      "weekly": "130万",
+      "description": "Discover and appreciate the work of comic artists, or share your own creations.",
+      "icon": ""
+    },
+    {
+      "name": "commutersph",
+      "weekly": "29万",
+      "description": "A PH community addressing all your commuting needs.",
+      "icon": ""
+    },
+    {
+      "name": "computerviruses",
+      "weekly": "37万",
+      "description": "Get answers to your computer virus questions and discuss the latest threats.",
+      "icon": ""
+    },
+    {
+      "name": "confession",
+      "weekly": "189万",
+      "description": "/r/Confession is a place to admit your wrongdoings, acknowledge your guilt, and alleviate your conscience.",
+      "icon": ""
+    },
+    {
+      "name": "confidentlyincorrect",
+      "weekly": "16万",
+      "description": "Enjoy the hilarity of people who are absolutely certain they're right...when they're not.",
+      "icon": "/static/captured/75f8777ba8046334fb03d6da.webp"
+    },
+    {
+      "name": "confusedbythissmug",
+      "weekly": "149万",
+      "description": "Your safe space to get confused over anything.",
+      "icon": "/static/captured/7760326886c306c2b6bd6d6a.webp"
+    },
+    {
+      "name": "cookingforbeginners",
+      "weekly": "55万",
+      "description": "Jumpstart your cooking journey with simple recipes and tips from the community.",
+      "icon": "/static/captured/d1ba72780081383ee0ee0300.webp"
+    },
+    {
+      "name": "countbackwardswithme",
+      "weekly": "42万",
+      "description": "We aren't like other counting subs... we're trying to reach 0! Count backwards with us! There's no daily limit, you can count as many times per day as you want :p I need help to reach 0!",
+      "icon": "/static/captured/ade0652ca148d4f79649486c.webp"
+    },
+    {
+      "name": "crimedocumentaries",
+      "weekly": "7.2万",
+      "description": "Anything from kidnapping to serial killers. See the dark side of humanity as real life villains prey on the people around them.",
+      "icon": ""
+    },
+    {
+      "name": "cringereels",
+      "weekly": "263万",
+      "description": "🚨‼️21st century fools in reel form w/ Ad free Alpha content‼️🚨 Want your post featured on our Instagram? 👀 Share your content here in r/cringereels and message the mods for a chance to be featured on our page! 🔥 Feel free to add to the community by posting! 😏 🚨ANY HARMFUL COMMENTS OR POSTS WILL RESULT IN AN IMMEDIATE BAN🚨",
+      "icon": "/static/captured/ed2dc209a2ceef25580a8a25.webp"
+    },
+    {
+      "name": "cybersecurity",
+      "weekly": "54万",
+      "description": "Get expert advice on how to safeguard your digital presence and avoid online threats.",
+      "icon": "/static/captured/10ff4df0cedfd84454298c7b.webp"
+    },
+    {
+      "name": "dailydoseofaww",
+      "weekly": "27万",
+      "description": "this place will be blessing your day with wholesome content daily. Your happy place <33",
+      "icon": "/static/captured/edf41e938e04f64363f8f983.webp"
+    },
+    {
+      "name": "datalounge",
+      "weekly": "103万",
+      "description": "Not Affiliated with Mediapolis or Datalounge.com",
+      "icon": "/static/captured/385715940886ffdc3de7d3ca.webp"
+    },
+    {
+      "name": "dawnofwar",
+      "weekly": "21万",
+      "description": "Explore the world of Warhammer 40k's Dawn of War: discuss strategies, news, and more.",
+      "icon": "/static/captured/19e14f0e724974e70f887d2d.webp"
+    },
+    {
+      "name": "de",
+      "weekly": "66万",
+      "description": "Finde Deutschsprachige und diskutiere über News, Kultur und den Alltag.",
+      "icon": "/static/captured/d83731c1a5233fe806a76421.webp"
+    },
+    {
+      "name": "delhi",
+      "weekly": "78万",
+      "description": "Discover and discuss everything happening in the Capital city of India.",
+      "icon": "/static/captured/1accf61ef0a126a3500d7483.webp"
+    },
+    {
+      "name": "delta",
+      "weekly": "237万",
+      "description": "Connect with fellow Delta flyers to share tips and experiences.",
+      "icon": "/static/captured/8e401354f833a80aa4bbecf7.png"
+    },
+    {
+      "name": "developersIndia",
+      "weekly": "36万",
+      "description": "Exchange tips and tricks for programming and software development with Indian peers.",
+      "icon": "/static/captured/94b7dcaa2a4c7df2acbb4b53.webp"
+    },
+    {
+      "name": "discordapp",
+      "weekly": "72万",
+      "description": "Communicate with other Discord users and find help and support.",
+      "icon": "/static/captured/a66746baf8e3c1b895796bcd.webp"
+    },
+    {
+      "name": "dropout",
+      "weekly": "20万",
+      "description": "Enjoy CollegeHumor's Dropout: discuss episodes, share laughs, and meet fans.",
+      "icon": "/static/captured/047af272f8d9fda5d735d883.webp"
+    },
+    {
+      "name": "dubai",
+      "weekly": "19万",
+      "description": "Explore the city's stunning architecture, incredible landmarks, and luxurious lifestyle.",
+      "icon": "/static/captured/e99ee3e6e6fd9dab1fe54bdd.webp"
+    },
+    {
+      "name": "dune",
+      "weekly": "44万",
+      "description": "Dive into the sprawling sci-fi universe of Frank Herbert's Dune.",
+      "icon": "/static/captured/68ba45835b63299d597767bc.webp"
+    },
+    {
+      "name": "electrical",
+      "weekly": "47万",
+      "description": "Connect with professionals and enthusiasts on all things electrical.",
+      "icon": ""
+    },
+    {
+      "name": "embedded",
+      "weekly": "8万",
+      "description": "Discover the world of embedded systems in this community dedicated to all things embedded.",
+      "icon": ""
+    },
+    {
+      "name": "entertainment",
+      "weekly": "254万",
+      "description": "Stay up to date on the latest happenings in the entertainment industry.",
+      "icon": "/static/captured/09737dd681f41829e766ca83.webp"
+    },
+    {
+      "name": "esp32",
+      "weekly": "11万",
+      "description": "Join the conversation on this subreddit dedicated to the popular ESP32 microcontroller.",
+      "icon": ""
+    },
+    {
+      "name": "euphoria",
+      "weekly": "55万",
+      "description": "Step into the world of Euphoria: a gritty and gripping teenage drama.",
+      "icon": ""
+    },
+    {
+      "name": "europe",
+      "weekly": "108万",
+      "description": "Join the conversation about culture, politics, history, and life across Europe.",
+      "icon": "/static/captured/1ff44550b0ca4fcf1256de56.webp"
+    },
+    {
+      "name": "explainitpeter",
+      "weekly": "289万",
+      "description": "r/explainitpeter is a subreddit for the purpose of users to share images of things they don’t understand. Once the submission is submitted, commenters will then explain it in the first-person view of Family Guy’s Peter Griffin.",
+      "icon": "/static/captured/53ae8ce640a44178079d94ae.webp"
+    },
+    {
+      "name": "explainlikeimfive",
+      "weekly": "324万",
+      "description": "Ask and answer complex topics in a way that even a five-year-old would understand.",
+      "icon": "/static/captured/299112ce017dd5c3f7284011.png"
+    },
+    {
+      "name": "factorio",
+      "weekly": "20万",
+      "description": "Dive into the exhilarating world of factory building and automation.",
+      "icon": "/static/captured/8014ada14cc995b1310518c1.webp"
+    },
+    {
+      "name": "fantanoforever",
+      "weekly": "38万",
+      "description": "Celebrate music and nerd out with the Internet's busiest music nerd.",
+      "icon": "/static/captured/f2152b79eec199118860e9e5.webp"
+    },
+    {
+      "name": "fashion",
+      "weekly": "115万",
+      "description": "Stay stylish and on-trend with the latest fashion trends and tips.",
+      "icon": ""
+    },
+    {
+      "name": "feedthebeast",
+      "weekly": "39万",
+      "description": "Get the most out of your Minecraft experience with custom mods and tools.",
+      "icon": "/static/captured/c3f652d841a3cb109d69743f.webp"
+    },
+    {
+      "name": "foodquestions",
+      "weekly": "144万",
+      "description": "A place to ask questions about food (i.e cooking, baking, preparing etc.)",
+      "icon": ""
+    },
+    {
+      "name": "footballmanagergames",
+      "weekly": "20万",
+      "description": "Engage with one of the largest Football Manager communities online.",
+      "icon": "/static/captured/1e3930d27f627a6f65b2f99e.webp"
+    },
+    {
+      "name": "formula1",
+      "weekly": "150万",
+      "description": "Gear up for the latest in Formula 1 racing. Discuss teams, drivers, and races.",
+      "icon": ""
+    },
+    {
+      "name": "fossilid",
+      "weekly": "13万",
+      "description": "Get help identifying mysterious fossils from a community of experts.",
+      "icon": ""
+    },
+    {
+      "name": "foundcynnahbun",
+      "weekly": "129万",
+      "description": "when you find the famous cynnahbun :DD (or just wanna send and trade memes/reacts) i made this on a whim ngl 😭 -JunetheJewel1",
+      "icon": "/static/captured/b4296dbb57936d2fbb265487.webp"
+    },
+    {
+      "name": "freefolk",
+      "weekly": "70万",
+      "description": "Delve into the world of Game of Thrones with fellow aficionados.",
+      "icon": ""
+    },
+    {
+      "name": "functionalprint",
+      "weekly": "19万",
+      "description": "Find inspiration for 3D-printed parts that are both useful and unique.",
+      "icon": ""
+    },
+    {
+      "name": "funny",
+      "weekly": "320万",
+      "description": "Get your daily fix of humor with posts that will have you laughing out loud.",
+      "icon": "/static/captured/908a41a1447ccc92cc42517c.png"
+    },
+    {
+      "name": "fut",
+      "weekly": "15万",
+      "description": "Master the art of FIFA Ultimate Team. Get tips, advice, and more.",
+      "icon": "/static/captured/00fb2d956340fe1b70a4b1f3.webp"
+    },
+    {
+      "name": "gachagaming",
+      "weekly": "32万",
+      "description": "Celebrate all sorts of gacha games with fellow fans and players.",
+      "icon": "/static/captured/b9ac0329f9316ac59ffd4373.webp"
+    },
+    {
+      "name": "gamedev",
+      "weekly": "46万",
+      "description": "Forge the next great game. Dive into development, art, and design.",
+      "icon": "/static/captured/770dfdceab84fd0982fcaefb.webp"
+    },
+    {
+      "name": "gameofthrones",
+      "weekly": "70万",
+      "description": "Dive into the Seven Kingdoms, everything from the HBO show to the book series.",
+      "icon": "/static/captured/43b57844bb4d297fdf3f8a96.webp"
+    },
+    {
+      "name": "gaming",
+      "weekly": "226万",
+      "description": "The ultimate gaming community for passionate gamers from all around the world.",
+      "icon": "/static/captured/ca1fb67872c69dc8276dba68.webp"
+    },
+    {
+      "name": "geography",
+      "weekly": "303万",
+      "description": "Dig into the study of Earth, its features, and its inhabitants.",
+      "icon": "/static/captured/f9f7c055458cfead6de78c99.webp"
+    },
+    {
+      "name": "geometrydash",
+      "weekly": "30万",
+      "description": "Jump into the fast-paced musical platforming game and its community.",
+      "icon": "/static/captured/319b43ef85dbf6cfe932e652.webp"
+    },
+    {
+      "name": "germany",
+      "weekly": "59万",
+      "description": "Englischsprachige Diskussionen und News rund um Deutschland und die deutsche Kultur.",
+      "icon": ""
+    },
+    {
+      "name": "godot",
+      "weekly": "22万",
+      "description": "Get support and discuss development with the Godot game engine.",
+      "icon": "/static/captured/4659fa8fce11a45682e84402.webp"
+    },
+    {
+      "name": "grandtheftauto",
+      "weekly": "261万",
+      "description": "The original main subreddit for everything Grand Theft Auto",
+      "icon": "/static/captured/ef9b6a56169ad35c4316b5cd.webp"
+    },
+    {
+      "name": "greysanatomy",
+      "weekly": "23万",
+      "description": "Delve into the drama, heartbreak, and humor of Grey's Anatomy.",
+      "icon": ""
+    },
+    {
+      "name": "gta6_gameplay",
+      "weekly": "7.1万",
+      "description": "Best GTA6 game play an highlight",
+      "icon": "/static/captured/a26f23d3519786b8da918ea2.webp"
+    },
+    {
+      "name": "gtaonlinecommunity",
+      "weekly": "186万",
+      "description": "GTA Online Community.",
+      "icon": "/static/captured/145a80f63c69c4d3c9f3e7c1.webp"
+    },
+    {
+      "name": "harrypotter",
+      "weekly": "120万",
+      "description": "Celebrate the enchanting world of Harry Potter with a global community of fans.",
+      "icon": "/static/captured/c52434c67db6e0be9bae6c11.webp"
+    },
+    {
+      "name": "hatethissmug",
+      "weekly": "405万",
+      "description": "Your safe space to hate anything made by someone.",
+      "icon": "/static/captured/54e941a1443557fffa27167d.webp"
+    },
+    {
+      "name": "heartwarming",
+      "weekly": "23万",
+      "description": "/r/heartwarming is a place where you can post things that you come across that bring you joy and make you feel a little better. Submissions can be videos or images, or even stories of good experiences. We hope that this is also a place where you can come to find some of that joy when you need it. Sharing our gratitude and happiness with each other can be one of the best things we can do for ourselves and others. Thanks for joining us!",
+      "icon": "/static/captured/02fa104ab93ac5753f5ad2f4.webp"
+    },
+    {
+      "name": "heatedrivalry",
+      "weekly": "10万",
+      "description": "Welcome to your unofficial zone for all things Heated Rivalry, from Rachel Reid’s beloved Game Changers book series and the TV show it inspired. Whether you’re here for the pining, the power plays, or the very personal penalties, this is the space to cheer, swoon, and scream (lovingly) about all things Shane and Ilya. Before posting, please review our Community Rules to understand how we keep the space safe and collaborative. Use the \"search\" feature to find answers to FAQs. Enjoy! 🔥 🏒",
+      "icon": "/static/captured/950730098b8b6004fee78f3e.webp"
+    },
+    {
+      "name": "heatedrivalryfanfics",
+      "weekly": "6万",
+      "description": "Unofficial Subreddit for all Heated Rivalry, Game Changer, and Rachel Reid Expanded Universe Fan Fictions! Please remember while we talk about fics here always leave love directly for the authors!",
+      "icon": "/static/captured/361a165b46f0f6131b864c4a.webp"
+    },
+    {
+      "name": "help",
+      "weekly": "33万",
+      "description": "A place to ask questions (and get answers) about Reddit Tech Support.",
+      "icon": ""
+    },
+    {
+      "name": "hoi4",
+      "weekly": "24万",
+      "description": "Unleash your inner strategist with the historical World War II game, Hearts of Iron IV.",
+      "icon": "/static/captured/4d6e0ee59408787475e91a2f.webp"
+    },
+    {
+      "name": "homeassistant",
+      "weekly": "51万",
+      "description": "Transform your home into a smart home with a community of experts.",
+      "icon": "/static/captured/6a8bb89bc480fe18c2ff8cf2.webp"
+    },
+    {
+      "name": "homelab",
+      "weekly": "50万",
+      "description": "Build your own tech paradise and tinker with the latest hardware and software.",
+      "icon": "/static/captured/16569cfb24a6b25cd8d12139.png"
+    },
+    {
+      "name": "hometheater",
+      "weekly": "39万",
+      "description": "Elevate your home cinema and gaming experiences with expert tips and advice.",
+      "icon": ""
+    },
+    {
+      "name": "horror",
+      "weekly": "94万",
+      "description": "Delve into the dark and macabre. All things horror, all in one place.",
+      "icon": "/static/captured/298b6162a0d893c5f4f20738.webp"
+    },
+    {
+      "name": "horrorfilms",
+      "weekly": "12万",
+      "description": "Welcome to /r/horrorfilms - a place where all horror movies from the Silent Era, Golden Era, New Hollywood Era and Modern Era can be discussed.",
+      "icon": ""
+    },
+    {
+      "name": "howislivingthere",
+      "weekly": "230万",
+      "description": "Explore life across the globe",
+      "icon": "/static/captured/ff92c2ca0959b0dd2542568b.webp"
+    },
+    {
+      "name": "howyoudoin",
+      "weekly": "61万",
+      "description": "Hang out with other fans of the insanely popular hit TV sitcom, Friends.",
+      "icon": "/static/captured/f4ed1fd3de689e81be17b765.webp"
+    },
+    {
+      "name": "iPhoneDuo",
+      "weekly": "52万",
+      "description": "Subreddit for the new iPhone Duo!",
+      "icon": ""
+    },
+    {
+      "name": "iRacing",
+      "weekly": "7.7万",
+      "description": "A subreddit run by fans of the world's leading motorsport simulation game.",
+      "icon": ""
+    },
+    {
+      "name": "ifihadmoney",
+      "weekly": "10万",
+      "description": "Things we might buy if we had money",
+      "icon": "/static/captured/44604f030d36214bd6e915ad.webp"
+    },
+    {
+      "name": "ihatethissmug",
+      "weekly": "287万",
+      "description": "A place for hating almost everything! We just ask that you follow the rules listed.",
+      "icon": "/static/captured/25c87eb7f683d96eff148e37.webp"
+    },
+    {
+      "name": "im14andthisisdeep",
+      "weekly": "22万",
+      "description": "Laugh at all the over-the-top \"deep\" thoughts people just love to share.",
+      "icon": "/static/captured/1a9983cc4bad26b1a2cb9890.webp"
+    },
+    {
+      "name": "immortalists",
+      "weekly": "17万",
+      "description": "Everything about longevity and related topics like: Health, AI, human enhancements, Anti-Aging, Longevity, Robotics, Faith in Jesus Christ, Genetic Editing, Biotechnology, immortality... Our Goal is: Make everyone live forever young and make ourselves live forever young, Revive all the people from the dead, make born all the people that could be born and find the true consciousness of ourselves and save it forever. Time is change, so if you don't change your quantum data you control time.",
+      "icon": "/static/captured/fc68bcf392527f781ff35c27.webp"
+    },
+    {
+      "name": "india",
+      "weekly": "64万",
+      "description": "Discover India through discussions on culture, travel, news, and more.",
+      "icon": ""
+    },
+    {
+      "name": "indiasocial",
+      "weekly": "68万",
+      "description": "Casual corner for socializing, sharing stories, and learning from each other.",
+      "icon": "/static/captured/a73ec918f809cd08569086b7.webp"
+    },
+    {
+      "name": "interesting",
+      "weekly": "624万",
+      "description": "Satisfy your curiosity with a diverse range of fascinating and thought-provoking content.",
+      "icon": "/static/captured/a9d6f4d1b499e17a180d85a1.webp"
+    },
+    {
+      "name": "interestingasfuck",
+      "weekly": "864万",
+      "description": "Get lost in an incredible world of interesting and awe-inspiring content.",
+      "icon": "/static/captured/d526bf7505dae564202145c8.webp"
+    },
+    {
+      "name": "ios",
+      "weekly": "63万",
+      "description": "Stay up to date with the latest Apple iOS & iPadOS news and discussion.",
+      "icon": ""
+    },
+    {
+      "name": "iphone",
+      "weekly": "145万",
+      "description": "Stay ahead of the curve with the latest iPhone updates and releases.",
+      "icon": "/static/captured/0662f5acc72adb7692236096.webp"
+    },
+    {
+      "name": "ireland",
+      "weekly": "54万",
+      "description": "Discover the best of the Emerald Isle and connect with fellow Irishmen.",
+      "icon": ""
+    },
+    {
+      "name": "isitAI",
+      "weekly": "342万",
+      "description": "For when you can’t tell if it’s AI generated or not. For shitposting, please visit r/isthisAIcirclejerk.",
+      "icon": "/static/captured/dc4d1427c3a1cf21e1f1d23c.webp"
+    },
+    {
+      "name": "isthisAI",
+      "weekly": "240万",
+      "description": "Welcome to r/isthisAI. This is the Reddit community to ask whether or not a picture, video or anything is AI-generated.",
+      "icon": "/static/captured/42edd24ba07a4c640861c561.webp"
+    },
+    {
+      "name": "jobs",
+      "weekly": "152万",
+      "description": "Get expert advice from career professionals and fellow job seekers.",
+      "icon": ""
+    },
+    {
+      "name": "justgalsbeingchicks",
+      "weekly": "109万",
+      "description": "Welcome to r/justgalsbeingchicks, a community celebrating women (and young ladies), whether they’re accomplishing impressive feats or simply having fun and being themselves. We want to foster a safe and inclusive environment where everyone can feel comfortable expressing themselves.",
+      "icon": "/static/captured/83ca787b8fa36d81b7c04062.webp"
+    },
+    {
+      "name": "kdramas",
+      "weekly": "30万",
+      "description": "A welcoming place for fans of kdramas. We are your online destination for all things kdrama. Come on in, take your shoes off and let's enjoy some Korean dramas together!",
+      "icon": ""
+    },
+    {
+      "name": "law",
+      "weekly": "162万",
+      "description": "Stay up to date on legal developments and engage in thoughtful discussion.",
+      "icon": ""
+    },
+    {
+      "name": "leagueoflegends",
+      "weekly": "106万",
+      "description": "Engage with players and fans of the popular online battle arena game.",
+      "icon": "/static/captured/6b62d7cb64e6d890c39b4eaf.webp"
+    },
+    {
+      "name": "legaladvice",
+      "weekly": "178万",
+      "description": "Get simple legal advice and answers to common legal questions.",
+      "icon": ""
+    },
+    {
+      "name": "legendofkorra",
+      "weekly": "21万",
+      "description": "Discuss all things related to the Avatar: The Legend of Korra series.",
+      "icon": ""
+    },
+    {
+      "name": "lolesports",
+      "weekly": "14万",
+      "description": "Stay up to date on League of Legends esports. Discuss teams, players, and more.",
+      "icon": "/static/captured/361ae02cd6492632e67a26c1.webp"
+    },
+    {
+      "name": "london",
+      "weekly": "78万",
+      "description": "Experience the best of London, England. Explore the city, and ask questions.",
+      "icon": ""
+    },
+    {
+      "name": "lookyourbest",
+      "weekly": "171万",
+      "description": "Discover new ways to enhance your natural beauty and boost your confidence.",
+      "icon": ""
+    },
+    {
+      "name": "lordoftherings",
+      "weekly": "42万",
+      "description": "A place to freely discuss all things Tolkien or Middle-Earth related!",
+      "icon": ""
+    },
+    {
+      "name": "lotr",
+      "weekly": "112万",
+      "description": "Dive into the expansive world of J.R.R. Tolkien's The Lord of the Rings.",
+      "icon": "/static/captured/38c7dbc5efe1153204b5c87e.webp"
+    },
+    {
+      "name": "lotrmemes",
+      "weekly": "92万",
+      "description": "The one subreddit to rule them all - for hilarious Lord of the Rings memes.",
+      "icon": ""
+    },
+    {
+      "name": "lovethissmug",
+      "weekly": "289万",
+      "description": "Your safe space to gush over your favorite characters, shows, movies, and more! Icon inspired by u/wide-hall-397",
+      "icon": "/static/captured/f72fafb8f78e4255df0f1354.webp"
+    },
+    {
+      "name": "luftablassen",
+      "weekly": "71万",
+      "description": "Teile Frustrationen und persönliche Probleme.",
+      "icon": "/static/captured/153f221f3ed7d6e79052984f.webp"
+    },
+    {
+      "name": "madmen",
+      "weekly": "32万",
+      "description": "Discuss the iconic TV series that captured the 1960s advertising world.",
+      "icon": "/static/captured/29741110845af52565c204c4.webp"
+    },
+    {
+      "name": "magicTCG",
+      "weekly": "72万",
+      "description": "Explore the rich lore and mechanics of the world's most popular trading card game.",
+      "icon": "/static/captured/7cd4a05203ddb21532274e35.webp"
+    },
+    {
+      "name": "malefashionadvice",
+      "weekly": "135万",
+      "description": "Develop your unique style with support from fashion-savvy Redditors.",
+      "icon": ""
+    },
+    {
+      "name": "mapporncirclejerk",
+      "weekly": "161万",
+      "description": "Home to the cartographer's community poking fun at r/mapporn on Reddit.",
+      "icon": "/static/captured/e4963f2e871e6fd5786e2fe7.webp"
+    },
+    {
+      "name": "marvelmemes",
+      "weekly": "81万",
+      "description": "Get your daily dose of superhero humor with the latest Marvel memes!",
+      "icon": ""
+    },
+    {
+      "name": "mealtimevideos",
+      "weekly": "2.7万",
+      "description": "Let mealtime become your favorite time of the day with engaging and informative videos.",
+      "icon": ""
+    },
+    {
+      "name": "meirl",
+      "weekly": "259万",
+      "description": "Me in real life. A community for humorous self-deprecation and relatable content.",
+      "icon": "/static/captured/e000d19eed9cc0a224a50b74.png"
+    },
+    {
+      "name": "melbourne",
+      "weekly": "97万",
+      "description": "From the beaches to the coffee shops, share your favourite Melbourne moments.",
+      "icon": "/static/captured/969e49c28972b6b5fc49e3db.webp"
+    },
+    {
+      "name": "memes",
+      "weekly": "242万",
+      "description": "Laugh and forget about your worries with the world's best memes.",
+      "icon": "/static/captured/a72a4297d3b7b769bdf70bd6.webp"
+    },
+    {
+      "name": "mexico",
+      "weekly": "78万",
+      "description": "Descubre y habla de todo lo que pasa en México: la cultura, la política y mucho más.",
+      "icon": "/static/captured/2ad60b4af0776fd97b376f6f.webp"
+    },
+    {
+      "name": "mildlyinfuriating",
+      "weekly": "1083万",
+      "description": "Find comfort in knowing you're not alone in life's minor irritations.",
+      "icon": "/static/captured/1fd11e0209ada660d2755908.webp"
+    },
+    {
+      "name": "mildlyinteresting",
+      "weekly": "439万",
+      "description": "Appreciate the small things in life that are just a little bit interesting.",
+      "icon": "/static/captured/953833ed8c7fea7f1565e9a3.png"
+    },
+    {
+      "name": "mildlysatisfying",
+      "weekly": "8842",
+      "description": "Delight in the simple pleasures in life. Share those little wins.",
+      "icon": "/static/captured/0990476d34dd7598ae910fd2.webp"
+    },
+    {
+      "name": "mildyinteresting",
+      "weekly": "245万",
+      "description": "Not quite fascinating, not quite dull, but always mildly interesting.",
+      "icon": "/static/captured/b934fa4ca1d62b502f4c4b5f.webp"
+    },
+    {
+      "name": "movies",
+      "weekly": "511万",
+      "description": "Film enthusiasts unite! Discuss, review, and share your favorite movies.",
+      "icon": "/static/captured/2168447242a0d7cc5dee5f14.webp"
+    },
+    {
+      "name": "mtg",
+      "weekly": "60万",
+      "description": "Summon creatures and cast spells in our Magic: The Gathering player community.",
+      "icon": "/static/captured/915bd1bf188a2f0ad438c4a5.webp"
+    },
+    {
+      "name": "mycology",
+      "weekly": "162万",
+      "description": "Share your love of mushrooms and learn from fellow mycologists.",
+      "icon": ""
+    },
+    {
+      "name": "nailcare",
+      "weekly": "149万",
+      "description": "A place for questions or concerns about your nails! Please use the NSFW toggle if you have a real injury. And BE KIND or get banned.",
+      "icon": ""
+    },
+    {
+      "name": "nba",
+      "weekly": "210万",
+      "description": "Stay up to date with the latest basketball news, discussion, and analysis.",
+      "icon": "/static/captured/961dd761d6b20e77c5e3be00.png"
+    },
+    {
+      "name": "nederlands",
+      "weekly": "43万",
+      "description": "Explore the Dutch language and culture through articles and discussions.",
+      "icon": ""
+    },
+    {
+      "name": "netflix",
+      "weekly": "84万",
+      "description": "Discuss your favorite shows, movies, and documentaries on Netflix.",
+      "icon": "/static/captured/3548f2d293040eb4803bbd48.webp"
+    },
+    {
+      "name": "netflixindia",
+      "weekly": "11万",
+      "description": "🎬 Welcome to r/NetflixIndia - a community for everyone who loves Netflix, cinema and storytelling. Discover new releases, hidden gems, reviews, recommendations, trailers, memes, news and discussions. From Indian originals to global favourites, join fellow binge-watchers, earn community flairs, participate in trivia, AMAs and more. 🍿 Watch. Discuss. Discover. Repeat.",
+      "icon": ""
+    },
+    {
+      "name": "news",
+      "weekly": "423万",
+      "description": "Stay ahead of the news cycle and join the discussion on breaking news.",
+      "icon": "/static/captured/8a78145d82d937a4eb284fd8.webp"
+    },
+    {
+      "name": "newzealand",
+      "weekly": "42万",
+      "description": "Explore the unique culture and politics of Aotearoa New Zealand.",
+      "icon": "/static/captured/2dcaee1c1501e25eab8e712b.webp"
+    },
+    {
+      "name": "nextfuckinglevel",
+      "weekly": "313万",
+      "description": "Witness the most impressive feats, skills, and moments around.",
+      "icon": "/static/captured/937e8938afae41d98a48b6ce.webp"
+    },
+    {
+      "name": "nfl",
+      "weekly": "240万",
+      "description": "Talk about everything related to the National Football League - news, analysis, and more.",
+      "icon": "/static/captured/de93d1854e32afa784e8b33c.webp"
+    },
+    {
+      "name": "nfrpodcast",
+      "weekly": "26万",
+      "description": "The Official Subreddit for NFR Podcast! Home to hip-hop debates, the latest music discussions, and new music coverage from Instagram, YouTube, TikTok, X & more 🔥",
+      "icon": "/static/captured/2a86cf9436f48d2fffcaf216.webp"
+    },
+    {
+      "name": "nostalgiai",
+      "weekly": "89万",
+      "description": "Welcome to r/nostalgiai-the ultimate time machine for 90s, 2000s and 2010s kids. Whether you grew up playing street games, collecting retro candies, or watching classic cartoons before the era of smartphones, this is your home. While we celebrate the unique 'Desi' flavors of India, we invite everyone to share the universal joy of a simpler time. Join us to relive the core memories, vintage tech, and legendary pop culture that defined our generation. Let’s take a trip down memory lane together!",
+      "icon": ""
+    },
+    {
+      "name": "notinteresting",
+      "weekly": "324万",
+      "description": "For when you're feeling apathetic. Enjoy some intentionally unremarkable content.",
+      "icon": "/static/captured/a33cffeeed8cd29ad6186b65.webp"
+    },
+    {
+      "name": "obsessionmovie",
+      "weekly": "40万",
+      "description": "Welcome to the community where we discuss Obsession (2026) dir. Curry Barker! Please note, there will be SPOILERS for the film throughout!",
+      "icon": "/static/captured/88d0ab121a766c164e5aac16.webp"
+    },
+    {
+      "name": "oculus",
+      "weekly": "6.9万",
+      "description": "Discover the latest virtual reality games and apps with Oculus.",
+      "icon": ""
+    },
+    {
+      "name": "oddlysatisfying",
+      "weekly": "171万",
+      "description": "Share and enjoy videos and images that are pleasing to the eye and soul.",
+      "icon": "/static/captured/fc403592b1d926c82b58eb3c.webp"
+    },
+    {
+      "name": "offcampustv",
+      "weekly": "6.5万",
+      "description": "Community for the contemporary romance series Off-Campus by Elle Kennedy, that has been adapted into a tv show by Amazon Prime.",
+      "icon": "/static/captured/449642127c8c43bdf20070f9.webp"
+    },
+    {
+      "name": "okbuddychicanery",
+      "weekly": "52万",
+      "description": "Breaking Bad memes that'll make you laugh and question your own sense of humor.",
+      "icon": "/static/captured/5615dc526a6cf5fb080f202f.webp"
+    },
+    {
+      "name": "okbuddycinephile",
+      "weekly": "479万",
+      "description": "Where cinephiles can come together to share laughs and appreciate the art of film.",
+      "icon": "/static/captured/a601a37b1ead32e9a44904c9.webp"
+    },
+    {
+      "name": "okbuddyviltrum",
+      "weekly": "38万",
+      "description": "A Sub-Reddit dedicated to making “circle-jerk” memes about the comics or show “Invincible”.",
+      "icon": ""
+    },
+    {
+      "name": "pcgaming",
+      "weekly": "81万",
+      "description": "Stay up-to-date on the latest PC games, hardware, and gaming news.",
+      "icon": "/static/captured/270482e68b387b2b77baca51.webp"
+    },
+    {
+      "name": "pchelp",
+      "weekly": "68万",
+      "description": "Troubleshoot your PC issues and optimize its performance with us.",
+      "icon": ""
+    },
+    {
+      "name": "pcmasterrace",
+      "weekly": "520万",
+      "description": "The ultimate destination for PC enthusiasts to discuss and showcase their setups.",
+      "icon": "/static/captured/3ded978997811c9e54e6c604.webp"
+    },
+    {
+      "name": "personalfinance",
+      "weekly": "152万",
+      "description": "Manage your money like a pro. Get tips on budgeting, saving, investing, and more.",
+      "icon": ""
+    },
+    {
+      "name": "perth",
+      "weekly": "26万",
+      "description": "Connect with locals and explore one of the most isolated cities in the world.",
+      "icon": "/static/captured/90d8b2e356295128571ed480.webp"
+    },
+    {
+      "name": "photographycirclejerk",
+      "weekly": "8.4万",
+      "description": "A place to talk about how great your Leica is, share incredible pics and pixel peep shitty pictures. Feel free to post your own photos for brutal review as well. Just make sure to include ALL the irrelevant technical specs in the subject line.",
+      "icon": "/static/captured/c69c0ad26c0b48bdd47e688d.webp"
+    },
+    {
+      "name": "pinoy",
+      "weekly": "38万",
+      "description": "Welcome sa r/pinoy! Ang subreddit na puro pinoy. Kahit ano pwede dito basta sumunod lang sa rules. Chill lang kayo dito.",
+      "icon": ""
+    },
+    {
+      "name": "pinoybigbrother",
+      "weekly": "35万",
+      "description": "The Filipinos' favorite show to hate-watch.",
+      "icon": "/static/captured/2451f42f6cddea4907a1d946.webp"
+    },
+    {
+      "name": "piscesastrology",
+      "weekly": "3.4万",
+      "description": "For all the Pisces suns, moons, risings (and admirers!) who vibe with intuition, astrology chats, emotional deep dives, and a sprinkle of cosmic chaos. Come float with us!",
+      "icon": ""
+    },
+    {
+      "name": "playstation",
+      "weekly": "145万",
+      "description": "From classic titles to new releases, immerse yourself in the world of PlayStation.",
+      "icon": "/static/captured/cd3a3c15f2907b7ab8769149.webp"
+    },
+    {
+      "name": "pokemon",
+      "weekly": "99万",
+      "description": "Join the community of trainers on their journey to catch 'em all.",
+      "icon": "/static/captured/3dea231bbff616786663469c.webp"
+    },
+    {
+      "name": "politics",
+      "weekly": "281万",
+      "description": "/r/Politics is for news and discussion about U.S. politics.",
+      "icon": "/static/captured/bfaf8381f2e9e5aa83aafa77.webp"
+    },
+    {
+      "name": "popculture",
+      "weekly": "218万",
+      "description": "Welcome to /r/popculture, a subreddit for current pop culture news",
+      "icon": "/static/captured/f34085bc07df47ce9aa29018.webp"
+    },
+    {
+      "name": "popculturechat",
+      "weekly": "581万",
+      "description": "Dive into discussions about movies, music, celebrity gossip, and more.",
+      "icon": "/static/captured/247c6bf772daf1926440cdf4.webp"
+    },
+    {
+      "name": "powerscales",
+      "weekly": "292万",
+      "description": "A community for powerscales and creative powerscaling discussion. discord.gg/powerscaling",
+      "icon": "/static/captured/a29f1a52516189ce1d06b3a5.webp"
+    },
+    {
+      "name": "powerwashingporn",
+      "weekly": "2.9万",
+      "description": "Discover the beauty of deep cleaning with high-pressure water hoses.",
+      "icon": "/static/captured/26a663cdf1a286eb38bb4d5e.webp"
+    },
+    {
+      "name": "privacy",
+      "weekly": "73万",
+      "description": "Privacy in the digital age (this is not a SECURITY subreddit, and PUBLIC data, closed source, etc is off-topic)",
+      "icon": "/static/captured/418d528682c72bb0a8fcf015.webp"
+    },
+    {
+      "name": "prusa3d",
+      "weekly": "7.1万",
+      "description": "All things related to Prusa 3D printers, Share prints, tips, and more.",
+      "icon": "/static/captured/e011d03c23984375fc822d51.webp"
+    },
+    {
+      "name": "psychics",
+      "weekly": "5.6万",
+      "description": "Welcome to r/Psychics! This subreddit is a supportive community for psychics, intuitives, and spiritual seekers to connect, share experiences, and explore their gifts. Whether you're a seasoned professional, just starting your journey, or simply curious about the psychic world, you'll find insightful discussions and valuable resources here.",
+      "icon": ""
+    },
+    {
+      "name": "qatar",
+      "weekly": "5.8万",
+      "description": "Join the lively discussion about Qatar, its culture, people, and current events.",
+      "icon": ""
+    },
+    {
+      "name": "qatarairways",
+      "weekly": "22万",
+      "description": "Qatar Airways is the world’s best airline for 2025. Please use this subreddit for anything related to Qatar Airways. This subreddit is not affiliated in any way with Qatar Airways. For assistance from the airline, visit the Qatar Airways website.",
+      "icon": "/static/captured/0626385c8cab51f4da654fc3.webp"
+    },
+    {
+      "name": "raspberry_pi",
+      "weekly": "7万",
+      "description": "Discover the powerful Raspberry Pi computer and everything that comes with it.",
+      "icon": ""
+    },
+    {
+      "name": "recruitinghell",
+      "weekly": "117万",
+      "description": "Vent your frustrations and laugh (or cry) at absurd job postings.",
+      "icon": ""
+    },
+    {
+      "name": "reddeadredemption",
+      "weekly": "108万",
+      "description": "Explore the wild west and share your love for the Red Dead Redemption game series.",
+      "icon": "/static/captured/349ba04f5800dc61c7d1f853.webp"
+    },
+    {
+      "name": "relationship_advice",
+      "weekly": "191万",
+      "description": "Need help with your relationship? Whether it's romance, friendship, family, co-workers, or basic human interaction: we're here to help!",
+      "icon": ""
+    },
+    {
+      "name": "resinprinting",
+      "weekly": "5.2万",
+      "description": "Dive into the world of resin printing and bring your designs to life.",
+      "icon": "/static/captured/e44d067bc930daa10e951e3e.webp"
+    },
+    {
+      "name": "rickandmorty",
+      "weekly": "30万",
+      "description": "Join the Rick and Morty fandom and discuss the wild and hilarious adventures of the duo.",
+      "icon": ""
+    },
+    {
+      "name": "riodejaneiro",
+      "weekly": "8.7万",
+      "description": "Una-se a uma comunidade que celebra o charme, a diversidade e a atmosfera do Rio.",
+      "icon": ""
+    },
+    {
+      "name": "roberteggers",
+      "weekly": "9.6万",
+      "description": "Robert Eggers is an American filmmaker. He is best known for writing and directing the films The Witch, The Lighthouse, The Northman, and Nosferatu. His films are all set before the 20th century and noted for their historical authenticity, as well as blending elements of horror, folklore, and mythology. 𝑻𝒉𝒆 𝒔𝒖𝒃 𝒊𝒔 𝒐𝒏 𝒍𝒐𝒄𝒌𝒅𝒐𝒘𝒏. 𝑨𝒍𝒍 𝒑𝒐𝒔𝒕𝒔 𝒎𝒖𝒔𝒕 𝒃𝒆 𝒎𝒂𝒏𝒖𝒂𝒍𝒍𝒚 𝒂𝒄𝒄𝒆𝒑𝒕𝒆𝒅 𝒃𝒚 𝒎𝒐𝒅𝒆𝒓𝒂𝒕𝒐𝒓𝒔 𝒊𝒏 𝒐𝒓𝒅𝒆𝒓 𝒕𝒐 𝒂𝒗𝒐𝒊𝒅 𝒔𝒑𝒐𝒊𝒍𝒆𝒓𝒔/𝒍𝒆𝒂𝒌𝒔.",
+      "icon": ""
+    },
+    {
+      "name": "rockybalboa",
+      "weekly": "8.2万",
+      "description": "\"Yo Adrian!\" A subreddit dedicated to the Rocky movie series, a series about a boxer named Rocky Balboa and his life. For just rocky memes go to r/rockymemes.",
+      "icon": ""
+    },
+    {
+      "name": "romancemovies",
+      "weekly": "15万",
+      "description": "r/romancemovies is a sub for the discussion of romance movies. And sometimes tv too! We watch a new movie every week based on themes selected by our community. Feel free to ask for recommendations, discuss your favorite tropes, or just chat about what you have watched lately.",
+      "icon": "/static/captured/38de289952f93d96dfaeb76d.png"
+    },
+    {
+      "name": "rs_x",
+      "weekly": "71万",
+      "description": "post-Brooklyn podcast sub",
+      "icon": "/static/captured/322f941aca12419b00f5bff4.webp"
+    },
+    {
+      "name": "rupaulsdragrace",
+      "weekly": "31万",
+      "description": "Celebrate the art of drag. Discuss contestants, episodes, and more.",
+      "icon": ""
+    },
+    {
+      "name": "sachintendulkar",
+      "weekly": "643万",
+      "description": "A place to celebrate timeless moments, memories, and all things Sachin Tendulkar.",
+      "icon": "/static/captured/e713c9c69d72b2acad23860f.webp"
+    },
+    {
+      "name": "sadposting",
+      "weekly": "251万",
+      "description": "Post content that captures the essence of 2am thoughts and emotions.",
+      "icon": "/static/captured/b1f2b912fd4f3bb976ee00c2.webp"
+    },
+    {
+      "name": "samsunggalaxy",
+      "weekly": "35万",
+      "description": "Discover new features, discuss issues, and explore the world of Samsung Galaxy.",
+      "icon": ""
+    },
+    {
+      "name": "sanfrancisco",
+      "weekly": "64万",
+      "description": "Immerse yourself in the vibrant culture and beauty of the City by the Bay.",
+      "icon": "/static/captured/a99e6081abbefb8fdd8be882.webp"
+    },
+    {
+      "name": "saopaulo",
+      "weekly": "15万",
+      "description": "Conecte-se com as pessoas e lugares que fazem de São Paulo uma cidade única e fascinante.",
+      "icon": ""
+    },
+    {
+      "name": "satisfying",
+      "weekly": "9万",
+      "description": "Media that evokes a sense of satisfaction, whether it's visual, auditory, or otherwise.",
+      "icon": ""
+    },
+    {
+      "name": "seinfeld",
+      "weekly": "33万",
+      "description": "Discuss the \"show about nothing\" and its memorable characters.",
+      "icon": ""
+    },
+    {
+      "name": "sexandthecity",
+      "weekly": "26万",
+      "description": "The subreddit to discuss anything related to the TV show Sex and the City.",
+      "icon": "/static/captured/4f7ca7f03a9fca829dcafd23.webp"
+    },
+    {
+      "name": "shittymoviedetails",
+      "weekly": "201万",
+      "description": "Laugh at the terrible and nonsensical movie details in this quirky community.",
+      "icon": ""
+    },
+    {
+      "name": "simracing",
+      "weekly": "25万",
+      "description": "Buckle up and join the simulation racing community - from tips to gear.",
+      "icon": "/static/captured/f28b6e8f3c98916ce75c2e9d.webp"
+    },
+    {
+      "name": "singapore",
+      "weekly": "31万",
+      "description": "Learn about the vibrant city-state of Singapore and connect with locals.",
+      "icon": ""
+    },
+    {
+      "name": "singularity",
+      "weekly": "170万",
+      "description": "Explore the complexities of AI and the Singularity Movement. AI, human enhancement, etc.",
+      "icon": "/static/captured/61e12d873ed2f9aae19ea57b.webp"
+    },
+    {
+      "name": "sitcoms",
+      "weekly": "22万",
+      "description": "For the love of the situation comedy aka sitcoms, this is the sub.",
+      "icon": ""
+    },
+    {
+      "name": "skyrim",
+      "weekly": "80万",
+      "description": "Embark on epic quests and battle fearsome dragons in the legendary game of Skyrim.",
+      "icon": "/static/captured/ac39a47239dd1d610fa6c41d.webp"
+    },
+    {
+      "name": "slaythespire",
+      "weekly": "40万",
+      "description": "Immerse yourself in the world of Slay the Spire, the addictive roguelike game.",
+      "icon": "/static/captured/5f40560a490082eda8e24b67.png"
+    },
+    {
+      "name": "smosh",
+      "weekly": "22万",
+      "description": "From sketches to games, join the community and experience the best of Smosh.",
+      "icon": "/static/captured/b31f95e3f30f3d38d7c35950.webp"
+    },
+    {
+      "name": "soartistic",
+      "weekly": "56万",
+      "description": "things that you find otherworldly, creative or surreal.",
+      "icon": "/static/captured/b6be88c5157c6aa014c32e12.webp"
+    },
+    {
+      "name": "soccer",
+      "weekly": "213万",
+      "description": "Share your passion for the beautiful game with a welcoming community.",
+      "icon": ""
+    },
+    {
+      "name": "soldering",
+      "weekly": "10万",
+      "description": "Explore the world of soldering: share projects, learn tips, and connect with others.",
+      "icon": ""
+    },
+    {
+      "name": "solotravel",
+      "weekly": "30万",
+      "description": "Discover the thrill of solo travel with planning advice, packing, and staying safe.",
+      "icon": ""
+    },
+    {
+      "name": "south_africa",
+      "weekly": "9.2万",
+      "description": "A community for all things South Africa. News, culture, history, travel, and discussion.",
+      "icon": "/static/captured/e815f2c6def2341c899a49f7.webp"
+    },
+    {
+      "name": "southafrica",
+      "weekly": "7.2万",
+      "description": "Get the latest news and discussions about life in South Africa.",
+      "icon": "/static/captured/99146e69e707bf7a5c13dd8b.webp"
+    },
+    {
+      "name": "spicypillows",
+      "weekly": "28万",
+      "description": "Share pictures, videos, and stories of your own encounters with these hazardous devices.",
+      "icon": "/static/captured/344e21e155aa4ee1936a13ca.webp"
+    },
+    {
+      "name": "stagetourgame",
+      "weekly": "9.8万",
+      "description": "stagetourgame",
+      "icon": ""
+    },
+    {
+      "name": "starcitizen",
+      "weekly": "21万",
+      "description": "Explore the vast universe of Star Citizen with a devoted community.",
+      "icon": "/static/captured/8bc4e9cc16f6c2200b9ce83b.webp"
+    },
+    {
+      "name": "startrek",
+      "weekly": "19万",
+      "description": "Boldly go where no one has gone before. Discuss all things Star Trek.",
+      "icon": ""
+    },
+    {
+      "name": "stephenking",
+      "weekly": "18万",
+      "description": "Enter the world of Stephen King and share your love for his books and adaptations.",
+      "icon": ""
+    },
+    {
+      "name": "stocks",
+      "weekly": "134万",
+      "description": "Get investing and trading insights from a community of experts.",
+      "icon": ""
+    },
+    {
+      "name": "stupidpeoplefacebook",
+      "weekly": "142万",
+      "description": "Dedicated to stupid posts that people put on Facebook!",
+      "icon": "/static/captured/bf912676eb5b2d1b1d56b190.webp"
+    },
+    {
+      "name": "suggestmeabook",
+      "weekly": "44万",
+      "description": "Find your next great read with recommendations from fellow book lovers.",
+      "icon": "/static/captured/f5301cd1c3fd678adf508b81.webp"
+    },
+    {
+      "name": "survivor",
+      "weekly": "30万",
+      "description": "Dive into discussions about the greatest reality show on television.",
+      "icon": "/static/captured/80e2015d9622d557910a8173.webp"
+    },
+    {
+      "name": "sweden",
+      "weekly": "42万",
+      "description": "Join a community of Swedes and Sweden enthusiasts from around the world.",
+      "icon": ""
+    },
+    {
+      "name": "switch2",
+      "weekly": "79万",
+      "description": "A casual community for the Nintendo Switch 2 system.",
+      "icon": ""
+    },
+    {
+      "name": "sydney",
+      "weekly": "31万",
+      "description": "Discover the best of Sydney: events, activities, and local hotspots.",
+      "icon": "/static/captured/3e34d0c734c3a9f537c5e4b8.webp"
+    },
+    {
+      "name": "sysadmin",
+      "weekly": "82万",
+      "description": "Connect with fellow IT professionals and stay on top of the latest tech.",
+      "icon": "/static/captured/56e9cf14fa62b42196048be0.webp"
+    },
+    {
+      "name": "tarot",
+      "weekly": "10万",
+      "description": "Connect with tarot enthusiasts of all levels to learn, discuss, and explore.",
+      "icon": "/static/captured/fbdd640fee727b5ccafbcb3e.webp"
+    },
+    {
+      "name": "technology",
+      "weekly": "475万",
+      "description": "Stay up to speed on the latest innovations and breakthroughs in technology!",
+      "icon": "/static/captured/27f7c2c1360992833ec1acbe.png"
+    },
+    {
+      "name": "techsupport",
+      "weekly": "129万",
+      "description": "Get help with tech problems and share your troubleshooting expertise.",
+      "icon": "/static/captured/c686662e42cd313ccb9c2a94.webp"
+    },
+    {
+      "name": "teenagers",
+      "weekly": "217万",
+      "description": "The biggest community run by teenagers for teenagers. Memes, support and discussions.",
+      "icon": "/static/captured/a429590acf2419e33a0d642f.webp"
+    },
+    {
+      "name": "television",
+      "weekly": "196万",
+      "description": "A subreddit for television enthusiasts to discuss TV shows, movies, and documentaries.",
+      "icon": "/static/captured/736d166799b3f3563faec5fb.webp"
+    },
+    {
+      "name": "texts",
+      "weekly": "415万",
+      "description": "Discover the funniest and weirdest text messages from around the world.",
+      "icon": "/static/captured/4d686b2ff2745a5925276f4a.webp"
+    },
+    {
+      "name": "thatescalatedquickly",
+      "weekly": "169万",
+      "description": "For all things going from mild to extreme! Our aim is to be primarily humorous rather than a call-out sub.",
+      "icon": "/static/captured/35434ecd98d622c252e40694.webp"
+    },
+    {
+      "name": "thatsdamninteresting",
+      "weekly": "270万",
+      "description": "This subreddit is for the interesting content that is shown everyday on the internet. It can be anything from interesting videos or images to fascinating events. Get in and enjoy the interesting things you learn each day.",
+      "icon": "/static/captured/ddd55bc3b5d6e1ba62b31fa7.webp"
+    },
+    {
+      "name": "thebodynetflix",
+      "weekly": "18万",
+      "description": "A community dedicated to all talk of Netflix’s new series by Quinn Shepard!",
+      "icon": ""
+    },
+    {
+      "name": "thesopranos",
+      "weekly": "31万",
+      "description": "Dive into discussions about the groundbreaking HBO series, The Sopranos.",
+      "icon": "/static/captured/7923ddb45f42240a79b37874.png"
+    },
+    {
+      "name": "thewalkingdead",
+      "weekly": "46万",
+      "description": "Discuss the popular TV series and comic book universe with fellow fans.",
+      "icon": "/static/captured/18258c396d6f13e79c971990.webp"
+    },
+    {
+      "name": "todayilearned",
+      "weekly": "427万",
+      "description": "Fascinating, weird, and wonderful facts you never knew you needed to know.",
+      "icon": "/static/captured/07b22947c3f5984b10223762.png"
+    },
+    {
+      "name": "tommynfg_",
+      "weekly": "27万",
+      "description": "This sub reddit is the Official TommyNFG reddit. Tommy uses this reddit for stream/video content. This reddit is for stream topics, art, NFG memes, etc.",
+      "icon": "/static/captured/bd34470f6b4e6b1ea21ba99c.webp"
+    },
+    {
+      "name": "toronto",
+      "weekly": "41万",
+      "description": "Stay up to date on everything happening in Canada's largest city.",
+      "icon": ""
+    },
+    {
+      "name": "totalwar",
+      "weekly": "27万",
+      "description": "Talk strategy, stories, and more from the Total War game series.",
+      "icon": "/static/captured/10558a6caa0297416dec78b7.webp"
+    },
+    {
+      "name": "transformers",
+      "weekly": "19万",
+      "description": "Delve into the world of Transformers, from toys to movies and beyond.",
+      "icon": "/static/captured/24262dd08ae188ad4b8252c6.webp"
+    },
+    {
+      "name": "travel",
+      "weekly": "120万",
+      "description": "Embark on global adventures by experiencing destinations near and far.",
+      "icon": "/static/captured/12396e5748f82123cd953a33.webp"
+    },
+    {
+      "name": "trolleyproblemgame",
+      "weekly": "21万",
+      "description": "Create your own trolley problems and see where the community's sentiments lie! Do you intervene and make yourself culpable by pulling the lever, or let fate take it's course?",
+      "icon": "/static/captured/fcc5328b8ae87c564c33fd71.webp"
+    },
+    {
+      "name": "truespotify",
+      "weekly": "43万",
+      "description": "All about Spotify: a space for users to connect, share, and learn more about the platform.",
+      "icon": ""
+    },
+    {
+      "name": "tvshow",
+      "weekly": "50万",
+      "description": "All discussion topics related to TV Shows & News!",
+      "icon": ""
+    },
+    {
+      "name": "twilight",
+      "weekly": "15万",
+      "description": "Dive into the world of the Twilight Saga. Discuss books, movies, and more.",
+      "icon": "/static/captured/e5b58ece1950bfa31b5101e1.webp"
+    },
+    {
+      "name": "twinpeaks",
+      "weekly": "17万",
+      "description": "Dive into the strange and wonderful world of David Lynch's Twin Peaks.",
+      "icon": ""
+    },
+    {
+      "name": "uInterview",
+      "weekly": "82万",
+      "description": "Get the latest news, exclusive celebrity interviews & viral videos from the editors of uInterview.com.",
+      "icon": "/static/captured/32056ec002d6621b8a6a4160.webp"
+    },
+    {
+      "name": "uber",
+      "weekly": "57万",
+      "description": "Discuss experiences, news, and advice relating to the rideshare company.",
+      "icon": ""
+    },
+    {
+      "name": "ufc",
+      "weekly": "147万",
+      "description": "Get your MMA fix. Discuss fights, fighters, and all things UFC.",
+      "icon": ""
+    },
+    {
+      "name": "unitedairlines",
+      "weekly": "92万",
+      "description": "Discuss the airline and its issues, and stay up to date on news and stories.",
+      "icon": "/static/captured/fb525abf4ca732f4a7e31b3b.webp"
+    },
+    {
+      "name": "unitedkingdom",
+      "weekly": "120万",
+      "description": "A community for those who live in, care about, or just enjoy the UK.",
+      "icon": "/static/captured/ca985b57929f57a715ad9826.webp"
+    },
+    {
+      "name": "unpopularopinion",
+      "weekly": "159万",
+      "description": "A place to voice your unpopular opinions without the fear of being judged or ridiculed.",
+      "icon": "/static/captured/9d0694305199548585cb58bc.webp"
+    },
+    {
+      "name": "vedicastrology",
+      "weekly": "3.1万",
+      "description": "Discover the secrets of vedic astrology and connect with fellow enthusiasts.",
+      "icon": ""
+    },
+    {
+      "name": "vibecoding",
+      "weekly": "46万",
+      "description": "fully give in to the vibes. forget that the code even exists.",
+      "icon": "/static/captured/b503ad0024ba171e1ecccc08.webp"
+    },
+    {
+      "name": "videogames",
+      "weekly": "255万",
+      "description": "Level up your gaming experience with the latest news, reviews, and discussions.",
+      "icon": "/static/captured/c7ddfb17b00c7c4a9ce23a7c.webp"
+    },
+    {
+      "name": "videos",
+      "weekly": "216万",
+      "description": "Experience the best online videos. From the viral to the obscure.",
+      "icon": "/static/captured/92373d4108b3c78426dd3c23.webp"
+    },
+    {
+      "name": "virtualreality",
+      "weekly": "22万",
+      "description": "The latest advancements and breakthroughs in the exciting world of VR technology.",
+      "icon": "/static/captured/4cb92a9072079e7d8c644111.webp"
+    },
+    {
+      "name": "wallstreetbets",
+      "weekly": "513万",
+      "description": "Join the stock market circus and find your voice among the bulls and bears.",
+      "icon": "/static/captured/5e0feece7353179eedc0993b.webp"
+    },
+    {
+      "name": "webdev",
+      "weekly": "31万",
+      "description": "Enhance your coding knowledge and take your web development career to new heights.",
+      "icon": "/static/captured/efe844f9193c81934616457e.webp"
+    },
+    {
+      "name": "whatcarshouldIbuy",
+      "weekly": "57万",
+      "description": "Car buying made simple. Get expert advice and find the perfect ride.",
+      "icon": ""
+    },
+    {
+      "name": "whatdoIdo",
+      "weekly": "907万",
+      "description": "Need to know what to do? This is the place. No issue too big or too small. No medical questions: Go to a doctor. You might be pointed in the direction of a subreddit that could offer more expertise for the answer to your question. No AI posts or comments. Please report AI posts or comments. Good faith questions and answers! Don't be an asshole when you ask questions or answer them.",
+      "icon": ""
+    },
+    {
+      "name": "whatisit",
+      "weekly": "1698万",
+      "description": "A community dedicated to identifying mysterious objects, plants, animals, and more.",
+      "icon": "/static/captured/20e392b1ea25206d8884868f.webp"
+    },
+    {
+      "name": "whatsthisrock",
+      "weekly": "119万",
+      "description": "Where you can get help identifying unknown rocks and minerals.",
+      "icon": ""
+    },
+    {
+      "name": "whenthe",
+      "weekly": "230万",
+      "description": "The go-to destination for hilarious and entertaining GIF caption memes.",
+      "icon": "/static/captured/e7b8e59a20d1c740a520976f.webp"
+    },
+    {
+      "name": "wherewasthistaken",
+      "weekly": "9.4万",
+      "description": "Got an old photo and want to know where it was taken? Post your pic here and let the power of the internet work for you to find out where your picture was taken!",
+      "icon": ""
+    },
+    {
+      "name": "whoathatsinteresting",
+      "weekly": "274万",
+      "description": "discover interesting",
+      "icon": "/static/captured/fe392a0770a9d801b179745c.webp"
+    },
+    {
+      "name": "whowouldwin",
+      "weekly": "34万",
+      "description": "Debate fictional battles and compare characters across universes.",
+      "icon": "/static/captured/738b6a9c434e69f248603fbd.webp"
+    },
+    {
+      "name": "witcher",
+      "weekly": "79万",
+      "description": "Immerse yourself in the world of The Witcher. Books, games, TV, and more.",
+      "icon": "/static/captured/fd311751b13ff58d801c7900.webp"
+    },
+    {
+      "name": "worldnews",
+      "weekly": "335万",
+      "description": "A place for major news from around the world, excluding US-internal news.",
+      "icon": "/static/captured/03c28d4efa872025284bf8b1.webp"
+    },
+    {
+      "name": "wow",
+      "weekly": "125万",
+      "description": "Get lost in the rich lore and addictive gameplay of World of Warcraft.",
+      "icon": "/static/captured/292c21f1aeb080e51aea2aec.webp"
+    },
+    {
+      "name": "wowforever",
+      "weekly": "225万",
+      "description": "World of Warcraft: Forever, on Reddit!",
+      "icon": "/static/captured/ec5732f93230b66d8550c7b0.webp"
+    },
+    {
+      "name": "xbox",
+      "weekly": "113万",
+      "description": "Connect with fellow gamers & stay up to date on all things Xbox.",
+      "icon": "/static/captured/841a02dc31ac9bda909706f8.webp"
+    },
+    {
+      "name": "xmen",
+      "weekly": "59万",
+      "description": "The home of all things X-Men on Reddit, Dive into the world of Marvel's mutants.",
+      "icon": "/static/captured/7ddee8316989483177fbbdf0.webp"
+    },
+    {
+      "name": "youcanseeeverything",
+      "weekly": "48万",
+      "description": "Discussion of You Can See Everything, Nathan Fielder and Lance Oppenheim's documentary about Elizabeth Holmes. Spoilers must be tagged. Be decent about the real people in it.",
+      "icon": "/static/captured/5891bc530be40a8fc6230b44.webp"
+    },
+    {
+      "name": "youtube",
+      "weekly": "147万",
+      "description": "Discover new creators, videos, and trends on the world's largest video-sharing platform.",
+      "icon": "/static/captured/28752dee4133f74dacc63939.webp"
+    },
+    {
+      "name": "youtubeindia",
+      "weekly": "50万",
+      "description": "Your go-to community for all things YouTube India! From trending videos and creator discussions to platform updates and policy changes - stay informed and share your thoughts with fellow enthusiasts.",
+      "icon": "/static/captured/c5bba0801cee6643a5742e75.webp"
+    }
+  ]
+}

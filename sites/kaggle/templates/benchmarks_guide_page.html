@@ -1,0 +1,25 @@
+{% extends 'work_shared.html' %}
+{% block title %}Benchmarks | Kaggle Documentation{% endblock %}
+{% block panel %}
+<h1 class="wc-doc-title">{{ title }}</h1>
+<div class="wc-doc">
+  <article>
+    <button type="button" class="wc-btn plain" data-markdown>{{ symbol('content_copy',18) }}Copy as Markdown</button>
+    <h2>Kaggle Benchmarks</h2>
+    <p>{{ guide.description }}</p>
+    {% for section in sections %}
+    <h3 id="{{ section.anchor }}">{{ section.heading }}</h3>
+    <p>{{ section.body }}</p>
+    <p><a class="wc-link" href="{{ section.link }}">{{ section.label }}</a></p>
+    {% endfor %}
+  </article>
+  <aside>
+    <details open><summary>{{ title }}</summary>
+      {% for section in sections %}<a href="#{{ section.anchor }}">{{ section.heading }}</a>{% endfor %}
+    </details>
+    {% for entry in guides if entry.slug!='benchmarks' %}
+    <a href="/docs/{{ entry.slug }}">{{ symbol('chevron_right',16) }}{{ entry.title }}</a>
+    {% endfor %}
+  </aside>
+</div>
+{% endblock %}

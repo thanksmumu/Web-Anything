@@ -1,0 +1,15 @@
+{% extends 'u_layout.html' %}
+{% block title %}{{ broker.name }} — TradingView{% endblock %}
+{% block surface %}
+<div class="ua-page"><a href="/brokers/">Brokers</a> / {{ broker.name }}
+  <section class="ua-broker featured" style="margin-top:32px">
+    <div class="ua-offer"><h1>{{ broker.name }}</h1>
+      <p>Tradable assets: {{ broker.assets }}</p>
+      <div class="ua-rating"><div>{{ broker.rating }} · {{ broker.quality }} {{ mark('verified') }}</div>
+        <div>{{ broker.reviews }}<small>Reviews</small></div><div>{{ broker.accounts }}<small>Accounts</small></div></div>
+      {% if broker.promotion %}<div class="ua-promotion">{{ broker.promotion }}<small>Promotion</small></div>{% endif %}
+      <div class="ua-brokerlinks"><a href="/brokers/">All brokers</a>{% if broker.account %}<a href="{{ broker.href.rstrip('/') }}/open-account/">Open account {{ mark('external') }}</a>{% endif %}</div>
+    </div><img src="{{ broker.image }}" alt="{{ broker.name }}">
+  </section>
+</div>
+{% endblock %}

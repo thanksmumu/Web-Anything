@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b.css"><link rel="stylesheet" href="/static/symbols.css"><script src="/static/wave2_b.js" defer></script>{% endblock %}
+{% block content %}
+<section class="wb" data-wb-signed="{{ 1 if wb_signed else 0 }}" {% if current %}data-current='{{ current|tojson }}'{% endif %} {% if symbols %}data-symbols='{{ symbols|tojson }}' data-objects='{{ objects|tojson }}'{% endif %}>
+{% block body %}{% endblock %}
+<dialog id="wb-dialog"><button class="wb-close" aria-label="Close" data-close>{{ wb_icon('chart52') }}</button><div id="wb-dialog-body"></div></dialog>
+<dialog id="wb-publish"><button class="wb-close" data-close aria-label="Close">{{ wb_icon('chart52') }}</button>
+<h2>Publish {{ 'script' if family=='scripts' else 'idea' }}</h2>
+<form id="wb-publish-form"><input type="hidden" name="family" value="{{ family or 'ideas' }}"><label>Title<input name="title" required maxlength="150"></label>
+<label>Symbol<input name="symbol" required value="{{ current.code if current else 'AAPL' }}"></label>
+<label>Description<textarea name="description" required rows="6"></textarea></label>
+{% if family=='scripts' %}<label>Type<select name="kind"><option>Indicator</option><option>Strategy</option><option>Library</option></select></label>{% else %}<label>Direction<select name="kind"><option>Long</option><option>Short</option><option>Education</option></select></label>{% endif %}
+<output></output><button class="wb-dark">Publish</button></form></dialog>
+<div id="wb-toast" role="status" hidden></div>
+</section>
+{% endblock %}

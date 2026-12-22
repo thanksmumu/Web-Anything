@@ -1,0 +1,10 @@
+<footer class="ue-footer"><div class="foot-inner">
+<div class="foot-cols"><div class="downloads"><a href="/"><img alt="Uber Eats" width="{{99 if modern else 134}}" src="/static/base/logo.svg"></a>
+<div>{% for file,name in [('apple.svg','Download on the App Store'),('google.png','Get it on Google Play')] %}<a href="{{destination('/download')}}"><img src="/static/base/{{file}}" height="{{36 if modern else 40}}" alt="{{name}}"></a>{% endfor %}</div></div>
+{% set translated=['Obtén ayuda','Compra tarjetas de regalo','Agrega tu restaurante','Regístrate para realizar entregas','Crear una cuenta de negocios','Restaurantes cerca de mí','Conoce todas las ciudades','Ver todos los países','Pedidos para llevar cerca de mí','Acerca de Uber Eats','Compras del súper'] %}
+{% for column in [site_config.footer_left,site_config.footer_right] %}{% set offset=0 if loop.first else 5 %}<nav>{% for label,url in column %}<a href="{{destination(url)}}">{{translated[offset+loop.index0] if spanish else label}}</a>{% endfor %}
+{% if loop.last %}<button data-open="languages">{{icon('language' if modern else 'globe',16)}} {{'Español' if spanish else prefs.language}}</button>{% elif modern or empty or shop or kind or catalog %}<a href="/?mod=promos">{{'Promociones' if spanish else 'Promotions'}}</a>{% endif %}</nav>{% endfor %}</div>
+<div class="legal"><div>{% for name in ['facebook','twitter','instagram'] %}<a href="{{destination('/'+name)}}" aria-label="{{name|title}}">{{icon(name,16)}}</a>{% endfor %}</div>
+{% for name,url in site_config.legal %}<a href="{{destination(url)}}">{{name}}</a>{% endfor %}</div>
+<div class="copyright">{% if modern %}<span>This site is protected by reCAPTCHA and the Google Privacy Policy and Terms of Service apply.</span>{% endif %} © {{baseline_clock[:4]}} Uber Technologies Inc.</div>
+</div></footer>

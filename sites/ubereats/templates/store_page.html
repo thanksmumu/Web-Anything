@@ -1,0 +1,104 @@
+{% extends 'base.html' %}{% from '_address.html' import address with context %}
+{% from 'store_icons.html' import symbols as store_symbols, glyph %}
+{% set media='/static/wave2_a/' %}
+{% set listing=category or query %}
+{% block title %}{{product.name ~ ' | ' if product else ''}}{{shop.name}} Delivery | Uber Eats{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_a.css"><script defer src="/static/wave2_a.js"></script>{% endblock %}
+{% block body_class %}wa-store{% endblock %}
+{% macro price(item) %}<span class="wa-price">${{'%.2f'|format(item.cents/100)}} {% if item.original %}<s>{{item.original}}</s>{% endif %}</span>{% endmacro %}
+{% macro controls() %}<div class="wa-arrows"><button aria-label="Previous" data-step="-1">{{glyph('prev',16)}}</button><button aria-label="Next" data-step="1">{{glyph('next',16)}}</button></div>{% endmacro %}
+{% macro card(item) %}
+<article class="wa-card{{' wa-text-card' if not item.pictures}}" data-cents="{{item.cents}}" data-name="{{item.name}}">
+  <a href="{{item.path}}">
+    <div class="wa-photo">{% if item.pictures %}<img src="{{media}}{{item.pictures[0]}}" alt="{{item.name}}">{% endif %}
+      {% set strip = shop.name in ('7-Eleven','Speedway') and ' for ' in item.badge %}
+      {% if item.badge and not strip %}<small>{{item.badge}}</small>{% endif %}</div>
+    {{price(item)}}<div class="wa-caption">{{item.name}}</div>
+    {% for tag in item.stock.split(' • ') if tag %}<span class="{{'wa-stock' if 'stock' in tag else 'wa-unit'}}">{{tag}}</span>{% endfor %}
+    {% if strip %}<span class="wa-multibuy">{{item.badge}}</span>{% endif %}
+  </a>
+  <button data-add="{{item.id}}" aria-label="Quick Add" title="Add {{item.name}}">{{glyph('add')}}</button>
+  <button class="wa-preview" data-preview="{{item.path}}">Quick view</button>
+</article>
+{% endmacro %}
+{% block content %}
+{{store_symbols()}}
+<div id="wa" data-shop="{{shop.id}}" data-title="{{shop.name}}" data-address="{{prefs.address}}" data-modal="{{panel}}" data-detail="{{'yes' if product}}" data-path="{{shop.path}}" data-one="{{destination('/uber-one')}}">
+{% set dining=venue and not product and not listing %}
+{% if dining %}<section class="wa-venue"><img class="wa-cover" src="{{media}}{{venue.cover}}" alt="{{venue.name}}">{% endif %}
+<div class="wa-strip" style="background-color:{{'transparent' if dining else shop.color}}">
+  <button data-open="wa-cart" class="pill dark" id="wa-count" {% if not basket.count %}hidden{% endif %}>Cart • {{basket.count}}</button>
+  <button id="wa-save" aria-label="{{'Remove from favorites' if saved else 'Add to favorites'}}" aria-pressed="{{'true' if saved else 'false'}}">{{glyph('heart',16)}}</button>
+  <button data-open="wa-more" aria-label="View more options">{{glyph('more',16)}}</button>
+</div>
+{% if dining %}<h1>{{venue.name}}</h1><div class="wa-summary"><div><b>{{shop.rating}}</b> (4,000+) • Mexican • Latin American • New Mexican • Exclusive to Eats • Burritos • Tacos • $$ • <button data-open="wa-info"><u>Info</u></button><br>{{shop.address}}</div>
+<div><a href="/login-redirect/?{{ {'next': shop.path ~ '/start-group-order?ps=1'}|urlencode }}" class="pill">{{glyph('add',16)}} Group order</a></div></div>
+<div class="wa-venue-grid"><div><section class="wa-deliver"><a href="/signin?next={{shop.path|urlencode}}" class="pill">Log in for saved address</a><h3>Get it delivered to your door.</h3>{{address()}}</section>
+<h2>Rating and reviews</h2><div class="wa-reviews"><div><h2>{{shop.rating}}</h2><div class="wa-stars" aria-label="{{shop.rating}} out of 5 stars">★★★★<span class="wa-star-dim">★</span></div>4000+ Ratings</div><div>{% for review in reviews %}<div class="wa-review-text"><p id="review-{{loop.index}}">“{{review.strip()}}”</p>{% if review.strip()|length>90 %}<button aria-expanded="false" aria-controls="review-{{loop.index}}" data-expand-review>Show more</button>{% endif %}</div>{% endfor %}</div></div></div>
+<div class="wa-venue-side"><div class="wa-venue-offer"><button type="button" data-open="wa-fees"><strong class="wa-fee-green">$0 delivery fee (new users)</strong><span>Other fees {{glyph('info',14)}}</span></button><button type="button" data-open="wa-address"><strong>Enter address</strong><span>Earliest arrival {{glyph('info',14)}}</span></button></div><aside><strong><span>{{venue.name}}</span></strong><button id="wa-copy" aria-label="Copy address">{{glyph('location',24)}}<span>{{shop.address}}</span>{{glyph('copy',20)}}</button><button data-open="wa-info">{{glyph('time')}} {{shop.hours}}</button></aside></div></div>
+<form action="{{shop.path}}" class="wa-search"><input name="q" type="search" placeholder="Search in {{venue.name}}" required><button class="pill">Search</button></form><h3>Menu</h3><small>{{shop.hours}}</small>
+<nav>{% for shelf,items in sections if items %}<a href="#shelf-{{loop.index}}">{{shelf.title}}</a>{% endfor %}</nav></section>{% endif %}
+<div class="wa-layout {{'wa-dining' if dining}} {{'wa-department' if storefront or recovery or bare_target or shop.name=='MaiSon Flowers LA'}} {{'wa-recovery' if recovery}}">
+<aside class="wa-aside">
+  <a href="{{shop.path}}">{% if shop.logo %}<img src="{{media}}{{shop.logo}}" alt="" width="80" height="80">{% endif %}<h1>{{shop.name}}</h1></a>
+  {% if restaurant %}<p>{{restaurant.category}} · {{shop.rating}} · {{'$'*restaurant.price}}</p>{% endif %}
+  {% if storefront or recovery or (shop.name=='Gopuff' and not product and not listing) %}<div class="wa-details">{{'Opens 10:00 AM • Schedule ahead' if shop.name=='Gopuff' else shop.hours}} • <button data-open="wa-info">Info</button><br>{{shop.address}} • <button data-open="wa-fees">Fees apply</button> {{glyph('info',14)}}
+  {% else %}<div class="wa-details">{{shop.hours}}{% if shop.fee %} • {{shop.fee}} Delivery Fee • <button data-open="wa-fees">Other fees apply</button> {{glyph('info',14)}} • <span>{{glyph('one',14)}}</span>{% endif %} • <button data-open="wa-info">Info</button>
+    {% if product and shop.rating %}<br>{{shop.rating}}{% endif %}
+    {% if shop.name=='CVS' or (shop.name=='Gopuff' and (product or listing)) %}<br>{{glyph('clock',14)}} Age-restricted items available at 06:00 AM{% endif %}
+    <br>{{shop.address}}{% if not shop.fee and not restaurant %} • <button data-open="wa-fees">Fees apply</button> {{glyph('info',14)}}{% endif %}{% if shop.name in ('CVS','Dollar Tree','Vons','Sprouts Farmers Market') %} • In-store prices{% elif shop.name=='Ralphs' %}<br>Save with More Rewards{% endif %}
+  {% endif %}</div>
+  <nav><a class="{{'selected' if not listing}}" href="{{shop.path}}#shop">{{glyph('shop')}}Shop</a>
+  {% if shop.name not in ('Ralphs','Food 4 Less') and not restaurant %}<div class="wa-deal-row {{'selected' if category=='Deals'}}"><a href="{{shop.path}}?category=Deals">{{glyph('deals')}}Deals</a>
+  {% if (bare_target or shop.name not in ('Target','Smart & Final','Sprouts Farmers Market')) and (not product or product.variants) and not listing and settings.notice %}<div class="wa-hint"><a href="{{shop.path}}?category=Deals">Explore top deals</a><button aria-label="Dismiss tip">{{icon('cross',18)}}</button></div>{% endif %}</div>{% endif %}
+  <button data-open="wa-list">{{glyph('list')}}Shop your list</button></nav>
+  {% if recovery %}<a class="wa-back" href="{{parent_path}}">{{glyph('prev',16)}} Back to all items</a>
+    {% for shelf,items in sections if shelf.title in ('Frozen','Beverages','Snacks & Candy','Produce') %}<a class="wa-side-link" href="{{shelf.path}}">{{shelf.title}}</a>{% endfor %}
+  {% elif listing %}<a class="wa-back" href="{{parent_path if collection else shop.path}}">{{glyph('prev',16)}} Back to all items</a><p>{{category or query}}</p>
+  {% elif product %}{% for dept in departments %}<a href="{{dept.path}}" class="wa-side-link">{{dept.name}}</a>{% endfor %}
+  {% else %}{% for shelf, items in sections %}
+    {% set visible = loop.index>=3 or shop.name in ('MaiSon Flowers LA','Food 4 Less') or ((bare_target or shop.name in ('Ralphs','7-Eleven','Walgreens')) and loop.index==2) %}
+    {% if shop.name=='Gopuff' %}{% set visible = shelf.title in ('Frozen','Beverages') %}{% endif %}
+    {% if shop.name=='MaiSon Flowers LA' %}{% set visible = shelf.title in ('Dates and Nuts','Classic French House of Roses') %}{% endif %}
+    {% if shop.name=='Dollar Tree' %}{% set visible = false %}{% endif %}
+    {% if items and (visible or (shop.name=='CVS' and shelf.title=='Dietary & Lifestyle') or (shop.name=='Vons' and shelf.title=='Fresh Fruit')) %}<a class="wa-side-link" href="#shelf-{{loop.index}}">{{shelf.title}}</a>{% endif %}
+  {% endfor %}{% endif %}
+</aside>
+<div class="wa-main {{'wa-delivery' if request.args.get('diningMode')=='DELIVERY'}}" id="shop">
+{% if selected and not product %}<section class="wa-selected">{% if selected.image %}<img src="/static/wave2_c/{{selected.image}}" width="90" height="90" alt="">{% endif %}<div><a href="{{selected.path}}"><b>{{selected.name}}</b></a><p>Currently unavailable</p></div></section>{% endif %}
+{% if product %}{% include 'store_item.html' %}
+{% elif restaurant and not listing %}
+  {% if not dining %}<img class="menu-cover" src="{{restaurant.image}}" alt="{{shop.name}}">{% endif %}
+  {% for shelf,items in sections %}<section class="menu-group" id="shelf-{{loop.index}}"><h2>{{shelf.title}}</h2>
+  {% for item in items %}<button data-preview="{{item.path}}">{% if item.pictures %}<img width="92" height="80" src="{{media}}{{item.pictures[0]}}" alt="">{% endif %}<strong>{{item.name}}</strong>{{price(item)}}{{glyph('add')}}</button>{% endfor %}</section>{% endfor %}
+{% elif recovery %}
+  <nav class="wa-crumb"><a href="{{parent_path}}">All items</a>{{glyph('next',14)}}{{glyph('next',14)}}<b>All</b></nav>
+  <section class="wa-retry"><img src="/static/base/cone.svg" width="226" height="159" alt="">
+    <h2>Oops, something went wrong</h2><p>We’re working on it, though. Come back later.</p><a href="/" class="action dark">Find food</a>
+  </section>
+{% elif listing %}
+  <nav class="wa-crumb"><a href="{{shop.path}}#shelf-1">All items</a> / {{category or query}} / All</nav>
+  <div class="wa-results"><h2>{{category or query}}</h2><button class="pill" id="wa-sort">Sort by</button></div>
+  <form action="{{shop.path}}" class="wa-search"><input type="search" name="q" value="{{query}}" placeholder="Search {{shop.name}}" required><button class="pill dark">Search</button></form>
+  <div class="wa-grid">{% for item in results %}{{card(item)}}{% else %}<div><h3>No items found</h3><a href="{{shop.path}}">Back to all items</a></div>{% endfor %}</div>
+{% else %}
+{% if offers %}  <section class="wa-offers" data-rail><div class="wa-row"><h3>Savings and more</h3>{% if offers|length>2 %}{{controls()}}{% endif %}</div>
+    <div class="wa-track">{% for offer in offers %}
+      {% set kind='member' if offer.action=='Link account' else 'snap' if 'EBT' in offer.title else 'one' if 'Uber One' in offer.title else 'return' if 'returns' in offer.title else 'fees' if 'lowest' in offer.title else 'alcohol' if 'Alcohol' in offer.action else 'sale' %}
+      <button class="wa-offer {{kind}}" data-offer="{{kind}}"><img src="{{media}}{{offer.image}}" alt=""><strong>{{offer.title}}</strong><span>{{offer.action}}</span></button>
+    {% endfor %}</div>
+  </section>
+{% endif %}{% if departments %}  <section class="wa-depts" data-rail><div class="wa-track">{% for dept in departments %}<a href="{{dept.path}}">{% if dept.image %}<img alt="" src="{{media}}{{dept.image}}">{% endif %}<span>{{dept.name}}</span></a>{% endfor %}</div>{{controls()}}</section>{% endif %}
+  {% for shelf,items in sections %}
+  <section class="wa-shelf" data-rail id="shelf-{{loop.index}}">
+    {% set unlabeled = (shop.name in ('Smart & Final','MaiSon Flowers LA') and loop.first) or (shop.name in ('7-Eleven','Sprouts Farmers Market','Speedway','Vons') and shelf.title=='Deals') %}
+    <div class="wa-row"><h3>{{shelf.title if not unlabeled}}</h3><a href="{{shelf.path}}" aria-label="See all {{shelf.title}}">See all</a>{{controls()}}</div>
+    <div class="wa-track">{% for item in items %}{{card(item)}}{% endfor %}</div>
+  </section>
+  {% endfor %}
+{% endif %}
+</div></div>
+{% if settings.notice and not listing and not recovery and not bare_target and not product and shop.name in ('Target','CVS','Smart & Final','Ralphs') %}<div class="wa-notice" role="status">There was an error updating your cart.<button aria-label="Close" id="wa-dismiss">{{icon('cross',24)}}</button></div>{% endif %}
+{% include 'store_dialogs.html' %}
+</div>
+{% endblock %}

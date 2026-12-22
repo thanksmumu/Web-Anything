@@ -1,0 +1,8 @@
+{% macro facts(meta) %}
+{% for heading,values,paragraphs in meta.blocks %}<section class="tv-facts"><h2>{{ heading }}</h2>
+<div>{% for label,value in values if label!='Identifiers' %}<div><b>{{ label }}</b><span>{{ value }}</span></div>{% endfor %}</div>
+{% if paragraphs %}<details><summary>{{ paragraphs[0][:232] }}{% if paragraphs|join|length>232 %}… <span>Read more</span>{% endif %}</summary><p>{{ paragraphs[0][232:] }} {{ paragraphs[1:]|join(' ') }}</p></details>{% endif %}</section>{% endfor %}
+{% endmacro %}
+{% macro questions(meta) %}
+{% if meta.faq %}<section class="tv-questions"><h2>Frequently asked questions</h2><div>{% for question,answer in meta.faq %}<details><summary>{{ question }}</summary><p>{{ answer }}</p></details>{% endfor %}</div></section>{% endif %}
+{% endmacro %}

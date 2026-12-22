@@ -1,0 +1,6 @@
+{% extends 'meeting_standalone.html' %}{% block surface %}
+<header class="b-top"><a href="/myhome"><img width="88" src="/static/wave2_b/brand0.svg" alt="Zoom"></a><img src="/static/wave2_b/brand1.svg" alt="Zoom Clips"><span class="spacer"></span><a href="/billing" class="primary">升级</a>{{account()}}</header>
+<div class="b-clips"><aside><strong>剪辑</strong>{% for label in labels %}<a class="{{'active' if tab==loop.index0}}" href="?tab={{loop.index0}}">{{vector('clips'~(loop.index+1))}}{{label}}</a>{% endfor %}<a class="b-gear" href="/profile/setting?tab=Clips" aria-label="设置">{{vector('clips9')}}</a></aside>
+<section><div class="b-inline"><h2>{{title}}</h2><span class="spacer"></span><button data-open="b-feedback">反馈</button><button data-retry aria-label="刷新">{{vector('clips1')}}</button></div>
+<div class="b-clips-error"><img width="200" src="/static/wave2_b/error.svg" alt=""><h4>Network Error</h4><p class="muted">发生错误。请稍后再试</p><button class="primary" data-retry>重试</button></div></section></div>
+<dialog id="b-feedback"><form method="post"><h2>反馈</h2><textarea required name="feedback" aria-label="反馈" rows="5"></textarea><div class="buttons"><button type="button" data-close>取消</button><button class="primary">提交</button></div></form></dialog>{% if request.args.get('sent') %}<div role="status" class="b-toast">感谢你的反馈</div>{% endif %}{% endblock %}

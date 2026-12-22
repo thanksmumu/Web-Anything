@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}{{ '探索 Reddit 上最受欢迎的社区' if explore else query ~ ' - Reddit 搜索！' }}{% endblock %}
+{% macro card(entry,compact=false) %}
+<article class="ds-community">
+  <a href="/r/{{ entry.name }}/">{% if entry.icon %}<img src="{{ entry.icon }}" alt="">{% else %}{{ icon('community-fill',36) }}{% endif %}<span><strong>{{ '' if explore else 'r/' }}{{ entry.name }}</strong><small>{{ entry.weekly }} {{ '个每周访客' if explore else '个周访客' }}</small></span></a>
+  <button class="rd-join" data-discover="{{ entry.name }}" aria-pressed="{{ 'true' if entry.joined else 'false' }}">{{ '已加入' if entry.joined else '加入' }}</button>
+  {% if not compact %}<p>{{ entry.description }}</p>{% endif %}
+</article>
+{% endmacro %}
+{% block content %}
+{% if explore %}
+<main class="ds-explore"><h1>浏览社区</h1>
+  <div class="ds-topic-strip">
+    <button class="rd-circle" data-advance="-1" aria-label="向左滚动" hidden>{{ icon('caret-left',20) }}</button>
+    <nav class="ds-tabs"><a href="/explore/" class="{{ 'selected' if not category }}">全部</a>{% for topic,path in categories.items() %}<a href="{{ path }}" class="{{ 'selected' if category==topic }}">{{ topic }}</a>{% endfor %}</nav>
+    <button class="rd-circle" data-advance="1" aria-label="向右滚动">{{ icon('caret-right',20) }}</button>
+  </div>
+  {% if category and category in groups and not groups[category] %}<section><h2>{{ category }}</h2><p>未找到社区</p><a class="ds-more" href="/explore/">浏览所有社区</a></section>{% endif %}
+  {% for group,items in groups.items() if items %}<section><h2>{{ group }}</h2><div class="ds-cards">{% for entry in items %}{{ card(entry) }}{% endfor %}</div>
+  {% if group=='为你推荐' and not request.args.get('more') %}<a class="ds-more" href="?more=1">显示更多推荐</a>{% endif %}</section>{% endfor %}
+</main>
+{% else %}
+<nav class="ds-tabs">{% for key,label in filters.items() %}<a class="{{ 'selected' if key==tab }}" href="{{ url_for('search_results',q=query,type=key,community=scope or none) }}">{{ label }}</a>{% endfor %}</nav>
+<div class="rd-grid ds-search"><main>
+{% if tab in ['all','communities'] and communities %}<h2>社区<a href="{{ url_for('search_results',q=query,type='communities') }}">查看更多内容 {{ icon('caret-right') }}</a></h2>
+{% for entry in communities[:1] if tab=='all' %}{{ card(entry) }}{% endfor %}{% if tab=='communities' %}{% for entry in communities %}{{ card(entry) }}{% endfor %}{% endif %}{% endif %}
+{% if tab in ['all','posts','media'] and posts %}<h2>帖子<a href="{{ url_for('search_results',q=query,type='posts',community=scope or none) }}">查看更多内容 {{ icon('caret-right') }}</a></h2>
+{% for post in posts %}<a class="ds-result" href="{{ post.url }}" data-visit="{{ post.id }}">
+{% if post.image %}<img class="ds-thumb" src="{{ post.image }}" alt="">{% endif %}<small>{% if post.icon %}<img src="{{ post.icon }}" alt="">{% endif %}{{ 'u/' if post.url.startswith('/user/') else 'r/' }}{{ post.community }} · {{ post.age }}</small><strong><span>{{ post.title }}</span></strong><p>{{ post.body }}</p><small>{{ post.score+post.vote }} 票 · {{ post.comment_count }} 条评论</small></a>{% endfor %}{% endif %}
+{% if tab in ['comments','all'] and comments %}<h2>评论</h2>{% for item in (comments[:5] if tab=='all' else comments) %}<a class="ds-result" href="/r/{{ item.community }}/comments/{{ item.post_id }}/comment/{{ item.id }}/"><small>u/{{ item.author }} · {{ item.age }}</small><strong>{{ item.title }}</strong><p>{{ item.body }}</p></a>{% endfor %}{% endif %}
+{% if tab in ['users','all'] and users %}<h2>个人资料</h2>{% for user in users %}<a class="ds-result" href="/user/{{ user.name }}/"><strong>u/{{ user.name }}</strong><p>{{ user.bio }}</p></a>{% endfor %}{% endif %}
+<p class="ds-none">未找到搜索结果</p></main>
+<aside><section>{% if communities %}<small>社区</small>{% for entry in communities[:5] %}{{ card(entry,true) }}{% endfor %}{% endif %}<a href="/explore/">查看更多社区</a></section>{% include '_footer.html' %}</aside></div>
+{% endif %}
+{% endblock %}

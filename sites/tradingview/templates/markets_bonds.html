@@ -1,0 +1,14 @@
+<h2 class="category-heading"><a href="/markets/corporate-bonds/rates-investment-grade/">Investment grade bonds{{ ico('markets0') }}</a></h2>
+<div class="wb-plot"><div class="wb-axes">
+{% for level in range(7) %}<div class="wb-gridline" style="top:{{ 38+level*58 }}px"><span>{{ '%.2f'|format(9.9-level/10) }}%</span></div>{% endfor %}
+{% for year in [1,4,7,10,13,16,19,22,25,28,31,33] %}<span class="wb-year" style="left:{{ 4.8+(year-1)*2.82 }}%">{{ year }}Y</span>{% endfor %}
+{% for item in market_data.investment_g.rows %}
+{% set date=item.metrics[5] %}{% set term=date[:4]|int-2026+(date[5:7]|int-12)/12 %}
+<a class="wb-point" href="{{ item.link }}" title="{{ item.label }} · {{ item.metrics[0] }}" style="left:{{ 4.8+(term-1)*2.82 }}%;top:{{ 38+(9.90-item.metrics[0][:-1]|float)*580 }}px">
+{% if item.logo %}<img src="{{ item.logo }}" alt="">{% else %}<i>{{ item.label[0] }}</i>{% endif %}
+{{ item.label.split(' '+item.metrics[4].rstrip('%').rstrip('0').rstrip('.')+'%')[0]|replace('Oracle Corporation','Oracle Corp.') }}</a>
+{% endfor %}</div></div>
+<h2 class="category-heading">Community trends</h2><div class="wc-grid">{% for card in cards[:10] %}<a href="{{ card.link }}">{% if card.logo %}<img src="{{ card.logo }}" alt="">{% endif %}<div>{{ card.link.split('-')[-1].strip('/') }}<small>{{ card.label }}</small></div></a>{% endfor %}</div>
+<div class="market-lists">{% for group in market_data.bonds %}<article><h3>{{ group.heading }} {{ ico('markets0') }}</h3>
+{% for item in group.rows %}{% set code=item.link.split('-')[-1].strip('/') %}<div class="market-item">{% if item.logo %}<img src="{{ item.logo }}" alt="">{% else %}<span class="wc-letter">{{ item.label[0] }}</span>{% endif %}<a href="{{ item.link }}">{{ item.label }}<small>{{ code }}</small></a><span>{{ item.summary.split(code)[-1]|replace('%','%　') }}</span></div>{% endfor %}</article>{% endfor %}</div>
+<h3>Corporate bond collections</h3><div class="wc-pills"><a class="wc-pill" href="/markets/corporate-bonds/rates-investment-grade/">Investment grade</a><a class="wc-pill" href="/markets/corporate-bonds/rates-long-term/">Long-term</a></div>

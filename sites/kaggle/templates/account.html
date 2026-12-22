@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | Kaggle{% endblock %}
+{% block extra_scripts %}{% if request.path=='/settings' %}<script defer src="/static/public/dialogs.js"></script>{% endif %}{% endblock %}
+{% block content %}
+<article class="kg-doc{% if tab %} kg-settings{% endif %}">
+  {% if tab %}<div class="account-links"><a href="/work">Your Work</a><a href="/demo_kaggler">Your Profile</a><a href="/progression">Progression</a></div>{% endif %}
+  <h1>{{ title }}</h1>
+  {% if article %}
+    {% for paragraph in article.body.split('\n\n') if paragraph.strip() %}
+      {% if paragraph|length < 84 and '\n' not in paragraph %}<h2>{{ paragraph }}</h2>{% else %}<p>{{ paragraph }}</p>{% endif %}
+    {% endfor %}
+    {% if request.path.startswith('/learn-') %}<a href="/learn"><u>Kaggle Learn Courses</u></a>{% endif %}
+  {% else %}
+    <nav>{% for label,href in [('Account','/settings'),('API Tokens','/settings?tab=api'),('Notifications','/settings?tab=notifications')] %}<a href="{{ href }}" {% if tab==label %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+    {% if tab=='API Tokens' %}<h2>API Tokens</h2><p>No API tokens.</p><a href="/docs/api"><u>API documentation</u></a>
+    {% elif value is none %}<h2>Something went wrong</h2><a href="/settings"><u>Try again</u></a>
+    {% else %}
+    {% if tab=='Account' %}<section class="account-summary"><h2>Account</h2><p>Jordan Chen<br><a href="/demo_kaggler">demo_kaggler</a></p></section><h2>Phone verification</h2><button data-boundary="Phone verification">Phone verification</button>{% endif %}
+    <form method="post"><h2>{{ name }}</h2><select name="value" aria-label="{{ name }}">{% for choice in choices %}<option {% if choice==value %}selected{% endif %}>{{ choice }}</option>{% endfor %}</select><button>Save</button></form>
+    {% if tab=='Account' %}
+    <section><h2>Delete account</h2><button type="button" data-public-dialog="account-removal">Delete account</button></section>
+    <dialog id="account-removal" style="margin:auto;border:1px solid #ddd;border-radius:20px;padding:32px;max-width:min(480px,90vw)"><h2>Delete account</h2><p>Are you sure you want to delete your account?</p><form method="post" action="/settings/delete-account"><button type="button" data-public-cancel>Cancel</button> <button name="confirm" value="delete">Delete account</button></form></dialog>
+    {% endif %}
+    {% endif %}
+  {% endif %}
+</article>
+{% endblock %}

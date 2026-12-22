@@ -1,0 +1,31 @@
+{% extends 'merchants_base.html' %}
+{% block title %}Uber Eats Manager{% endblock %}
+{% block body_class %}wb-manager{% endblock %}
+{% block merchant_header %}
+<header class="wb-admin"><a href="/merchants" aria-label="Uber Eats Manager">{{graphic('manager',28,215)}}</a><button data-open="wb-help" aria-label="Help">{{graphic('help',22)}}</button></header>
+{% endblock %}
+{% block content %}
+<div class="wb-access" id="access">
+  <h1>You don’t have access to any store</h1>
+  <div class="wb-warning">{{graphic('warning',36)}}<div><b>alex.morgan@example.com seems to be incorrect</b><p>Enter the email linked to your Uber Eats Manager account.</p></div></div>
+  <h2>How to get access?</h2>
+  <div class="wb-options">
+    <button data-open="wb-request"><h3>Get access</h3><p>{{'Access requested for '+saved.store if saved else 'Request admin to add you as user on Uber Eats Manager.'}}</p><span class="pill dark">Request access</span></button>
+    <a href="{{destination('/signin')}}"><h3>Check email</h3><p>Look for an email with the subject “You’re invited to help manage”</p><span class="pill">Try another email</span></a>
+  </div>
+  <a class="wb-row" href="{{signup_path}}">{{graphic('store',28)}}<span><b>Your store not on Uber Eats?</b>Onboard your store in just 10 minutes</span>{{graphic('right',28)}}</a>
+  <a class="wb-row" href="/merchants/manager/public/change-of-ownership/store-selection">{{graphic('profile',28)}}<span><b>Change of ownership</b>See all ongoing or initiate your store transfer process</span>{{graphic('right',28)}}</a>
+  <div class="wb-row wb-assist">{{graphic('chat',28)}}<b>Contact us for assistance with your account.</b><button data-open="wb-help" class="pill">Get help</button></div>
+</div>
+<button class="wb-chat round dark" data-open="wb-help" aria-label="Speech bubble">{{graphic('bubble',25)}}</button>
+<div class="wb-tip">{{graphic('contact',14)}}<button data-open="wb-help">Have a question? We'd love to chat with you!</button><button aria-label="Dismiss" id="wb-dismiss">{{graphic('dismiss',14)}}</button></div>
+<dialog id="wb-request">
+  <button data-close aria-label="Close">{{graphic('dismiss',14)}}</button>
+  <form method="post" class="wb-form"><h2>Request access</h2><p>You are requesting as ‘alex.morgan@example.com’</p>
+  <label>Select country <em>*</em><select name="country" required autofocus><option value="">Select the country</option><option>United States</option></select></label>
+  <label>Select store <em>*</em><select name="store" required><option value="">Select the store you need access to</option>{% for row in stores %}<option>{{row.title}}</option>{% endfor %}</select></label>
+  <small>This site is protected by reCAPTCHA and terms of service apply</small>
+  <footer><button type="button" data-close>Cancel</button><button class="dark">Submit</button></footer></form>
+</dialog>
+{% endblock %}
+{% block footer %}{% endblock %}

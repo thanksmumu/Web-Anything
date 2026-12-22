@@ -1,0 +1,13 @@
+{
+  "schema_version": 1, "site_id": "kaggle", "display_name": "Kaggle",
+  "baseline_clock": "2026-12-17T19:25:47+08:00", "primary_table": "home_focus",
+  "default_auth": {"signed_in":true,"display_name":"Jordan Chen","username":"demo_kaggler","handle":"demo_kaggler"},
+  "nav_items": [
+    {"key":"home","label":"Home","href":"/"},
+    {"key":"competitions","label":"Competitions","href":"/competitions"},
+    {"key":"benchmarks","label":"Benchmarks","href":"/benchmarks"},
+    {"key":"arenas","label":"Arenas","href":"/arenas"},
+    {"key":"game-arena","label":"Game Arena","href":"/game-arena"}
+  ],
+  "more": [["Kaggle Rankings","/rankings"],["Progression","/progression"],["Documentation","/docs"],["Host a Competition","/c/about/host"],["Research Grants","/research-grants"],["Educator Resources","/edu"],["Support/Contact","/contact"],["Community Guidelines","/community-guidelines"],["Team","/about/team"],["Blog","/blog"],["Terms","/terms"],["Privacy","/privacy"]]
+}

@@ -1,0 +1,474 @@
+.r-area { --accent:#000; overflow-wrap:anywhere; color:var(--text) }
+.r-area[data-sub=Devvit] { --accent:#862100 }
+.r-area[data-sub="2word"] { --accent:#204d17 }
+.r-area[data-sub=CrosswordChef] { --accent:#5300ad }
+:root:not([data-theme=dark]) body:has(.r-area[data-sub=CrosswordChef]) .wa-shell { background:#fafafa; --soft:#f3f3f3; --pill:#e6e6e8 }
+@media(min-width:1350px) {
+  body[data-sidebar=collapsed]:has(.r-area:is([data-sub="2word"],[data-sub=DailyGrid],[data-sub=CrosswordChef])) { --rail:272px }
+}
+.r-area:is([data-sub="2word"],[data-sub=DailyGrid],[data-sub=CrosswordChef]) .r-welcome { height:512px; margin-top:10px; border-radius:16px }
+.r-area:is([data-sub="2word"],[data-sub=CrosswordChef]) .r-carousel a { height:160px; padding:12px }
+.r-area:is([data-sub="2word"],[data-sub=CrosswordChef]) .r-carousel a strong { -webkit-line-clamp:5; line-height:20px }
+.r-area:is([data-sub="2word"],[data-sub=CrosswordChef]) .r-carousel small { margin-top:auto }
+.r-area[data-sub=CrosswordChef] .r-carousel a { flex:0 0 calc((100% - 24px)/4) }
+.r-area .r-pins .r-leader { padding:10px 0 4px; border:0; margin:0 }
+.r-area .r-carousel + .r-leader { padding-top:16px }
+.r-area .r-leader .rd-title { margin:0 }
+.r-area .r-full .r-welcome + .r-launch-privacy { margin:10px 8px 32px }
+#r-preview-slot:empty { display:none }
+.r-area[data-sub=hexaword] { --accent:#005787 }
+.r-area[data-sub=MadeWithDevvit] { --accent:#064792 }
+.r-area[data-sub=syllo] { --accent:#793900 }
+.r-event-art { display:block; width:100%; height:auto; margin:12px 0 20px }
+.r-area:is([data-sub=Devvit],[data-sub=syllo],[data-sub=MadeWithDevvit]) .r-carousel a { height:160px; padding:12px }
+.r-area:is([data-sub=Devvit],[data-sub=syllo],[data-sub=MadeWithDevvit]) .r-carousel strong { -webkit-line-clamp:5; line-height:20px }
+.r-area:is([data-sub=Devvit],[data-sub=syllo],[data-sub=MadeWithDevvit]) .r-carousel small { margin-top:auto }
+.r-area[data-sub=Devvit] .r-carousel small { background:#ff4500; color:white; border-radius:12px; padding:0 8px; align-self:flex-start }
+.r-area:is([data-sub=Devvit],[data-sub=hexaword],[data-sub=syllo]) .r-welcome { height:520px; margin-top:10px; border-radius:16px }
+.r-area[data-sub=GamesOnReddit] .r-content a,.r-area[data-sub=GamesOnReddit] .r-comment-body a { color:#006400!important }
+:root:not([data-theme=dark]) body:has(.r-area[data-sub=GamesOnReddit] .r-discussion) .wa-shell { background:#f7fbf6; --pill:#d0eeca; --soft:#e9f5e7; --ink:#131a12; --text:#273624 }
+:root:not([data-theme=dark]) body:has(.r-area[data-sub=hexaword]) .wa-shell { background:#f6fbfe; --pill:#cde9fe; --soft:#e9f5fe }
+:root:not([data-theme=dark]) body:has(.r-area[data-sub=MadeWithDevvit]) .wa-shell { background:#f8faff; --pill:#dae6ff; --soft:#eef3ff }
+:root:not([data-theme=dark]) body:has(.r-area[data-sub=syllo]) .wa-shell { background:#fef9f4; --pill:#ffe5c2; --soft:#fef1e1 }
+@media(min-width:1350px) {
+  body[data-sidebar=collapsed]:has(.r-area:is([data-sub=Devvit],[data-sub=syllo],[data-sub=hexaword],[data-sub=MadeWithDevvit]) .r-feed,.r-area[data-sub=GamesOnReddit] .r-discussion) { --rail:272px }
+}
+.r-history .r-revision-nav { display:flex; position:relative; gap:12px; align-items:center; margin:36px 0 12px }
+.r-area .r-revision-nav button { margin:0 }
+.r-revision-nav>span { margin-left:auto; font-size:12px }
+.r-revision-nav>button:last-child { transform:rotate(180deg) }
+.r-revision-nav button:disabled { opacity:.45; cursor:default }
+.r-revision-nav .rd-popup { top:44px; left:0 }
+.r-area .r-history { display:flex; flex-direction:column; min-height:calc(100vh - 92px) }
+.r-history .rd-legal { margin-top:auto; align-self:center; text-align:center }
+.r-area [hidden] { display:none!important }
+.r-area :is(.r-wiki-page,.r-application main p,#r-application,.r-content,.r-comment-body,.r-preview,.r-pc-wiki main) a { color:var(--link); text-decoration:underline }
+.r-area[data-sub=LocalLLaMA] :is(.r-wiki-page,.r-application main p,#r-application,.r-content,.r-comment-body,.r-preview,.r-outline) a { color:#a73a81 }
+.r-area :is(.r-content,.r-comment-body,.r-wiki-page) img,.r-area video { max-width:100%; max-height:540px; object-fit:contain }
+.r-area :is(.r-content,.r-comment-body,.r-wiki-page) { white-space:normal; line-height:21px }
+.r-area :is(.r-content,.r-comment-body,.r-wiki-page) pre,#wiki-source pre { white-space:pre-wrap; overflow-wrap:anywhere }
+.r-area table { display:block; overflow:auto; border-collapse:collapse }
+.r-area :is(td,th) { border:1px solid var(--line); padding:6px }
+.r-area .r-wiki-nav { position:relative; height:96px; padding:0 8px 16px 16px; gap:20px; font-size:14px }
+.r-wiki-nav>button { width:40px; height:40px; margin-left:auto }
+.r-wiki-nav .rd-popup { top:62px }
+.r-area .r-wiki-page { border-radius:16px; padding:32px 24px }
+.r-wiki-page :is(h1,h2,h3) { scroll-margin-top:76px; font-size:20px; font-weight:400; line-height:28px; margin:12px 0 }
+.r-wiki-page h1:first-child { margin-top:0 }
+.r-wiki-page :is(ol,ul),.r-pc-wiki :is(ol,ul) { padding-left:32px; margin:4px 0 12px }
+.r-area .r-wiki-page li { margin:4px 0 }
+.r-wiki-page li>p { margin:0 }
+.r-wiki-page li :is(ul,ol) { margin:4px 0 }
+.r-outline summary { display:flex; justify-content:space-between; font-size:12px; margin-bottom:32px }
+.r-outline:not([open]) svg { transform:rotate(180deg) }
+.r-area .r-mod { display:grid; grid-template-columns:32px 1fr auto auto; align-items:center; gap:8px; padding:12px; margin-bottom:8px; min-height:96px }
+.r-mod>div { grid-column:2/-1; line-height:18px; color:var(--text) }
+.r-area .r-mod a,.r-mod button { min-height:32px; border-radius:24px; padding:0 10px; font-size:12px; font-weight:600 }
+.r-mod button { grid-column:3 }
+.r-area .r-mod a { color:white; background:var(--accent) }
+.r-moderator { margin:16px 0 24px; font-size:12px }
+.r-panel .r-description:has(.r-wide) .r-stats { padding-top:24px }
+.r-area .r-application main { margin-top:16px; padding:16px; line-height:21px }
+.r-area .r-application h3 { margin:40px 0 8px; font-size:16px }
+.r-area .r-application h3:first-of-type { margin-top:32px }
+.r-area .r-application h3:last-of-type { margin-top:52px }
+.r-area .r-application #r-application label { margin-bottom:6px }
+.r-area .r-application .r-identity { color:var(--text); text-decoration:none }
+.r-area .r-application main>small { line-height:16px }
+.r-application main p { margin:0 }
+.r-area .r-identity { padding:8px; margin:4px 0 }
+#r-application { font-size:16px; padding-top:10px }
+#r-application label { display:block; margin-bottom:4px }
+#r-application textarea { padding:16px; resize:vertical; border:0; border-radius:22px; background:var(--pill); min-height:56px; height:56px; margin:4px 0; color:var(--ink) }
+#r-application small { justify-content:flex-end; padding-right:16px; font-size:12px }
+.r-area .r-pins { position:relative }
+.r-pins>[data-scroll] { position:absolute; top:calc(50% + 2px); right:24px; background:#0009; color:white; border-radius:50%; width:32px; height:32px }
+.r-pins>[data-scroll='-1'] { left:24px }
+.r-area[data-sub=MetaGlassesforDevs] .r-carousel { gap:12px }
+.r-area[data-sub=MetaGlassesforDevs] .r-carousel a { flex:0 0 174px; height:160px }
+.r-area[data-sub=MetaGlassesforDevs] .r-carousel strong { -webkit-line-clamp:5; line-height:20px }
+.r-area[data-sub=MetaGlassesforDevs] .r-carousel small { margin-top:auto }
+.r-area .r-goal { padding:8px 0 0; border:0 }
+.r-goal .r-user { float:right; height:26px; font-weight:600; font-size:12px }
+.r-goal .r-welcome { height:320px; margin-top:10px }
+.r-goal .rd-tools { clear:both; padding-top:8px }
+.r-terminal { text-align:center; padding:48px 0 }
+.r-preview a { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.r-area .r-preview:has(a) { margin:12px 0; display:block }
+.r-area[data-sub=buildapc] .r-feed[data-flair-filter]:not([data-flair-filter='']) .r-preview { max-height:120px; margin-top:12px; line-height:20px }
+.r-area[data-sub=buildapc] .r-feed:not([data-flair-filter='']) .r-preview :is(p,a) { display:inline; margin:0; white-space:normal }
+.r-area[data-sub=buildapc] .r-feed:not([data-flair-filter='']) .r-preview p:after { content:' ' }
+.r-area .r-tiles+.r-ad-cta { flex-direction:row-reverse }
+.r-area .rd-post:has(.r-link-img) .r-preview { margin-right:140px; font-weight:500 }
+.r-area .rd-post:has(.r-link-img) .r-link-img { height:100px; margin-top:6px }
+.r-area .rd-post[data-id='1ymwgcj'] .r-preview p { margin:0 }
+.r-area .rd-post[data-id='1ymwgcj'] .r-preview { max-height:120px }
+.r-area .r-permalink .r-video-preview { width:176px }
+.r-area .r-permalink .r-small-ad { padding-left:38px; margin-top:32px; margin-bottom:22px }
+.r-area .r-permalink .r-focus .r-more-replies { margin-block:0; min-height:30px }
+.r-area .r-permalink .r-focus>.r-branch>.r-comment { margin-bottom:0 }
+.r-area .r-permalink .r-focus .r-comment-body { margin-top:0 }
+.r-area .r-permalink .r-focus .r-actions { height:32px }
+.r-area .r-permalink .r-comment-body { line-height:21px; padding-right:8px }
+.r-area .r-permalink .r-focus { padding-right:0 }
+.r-area .r-permalink .r-small-ad .rd-credit { margin-left:-38px }
+.r-area .r-full[data-id='1yn03mn']+.r-small-ad { padding-bottom:48px; border-bottom:1px solid var(--line) }
+.r-area .r-comment-body img { display:block; max-width:min(100%,540px); max-height:440px; margin-top:12px }
+.r-area .r-ad-cta { display:flex; align-items:center; justify-content:space-between; margin-top:10px }
+.r-area .r-ad-cta strong { margin:0; line-height:20px }
+.r-area .r-small-ad .r-ad-body>span { flex:1; line-height:20px }
+.r-area .r-small-ad { padding-bottom:16px; margin-bottom:16px }
+.r-area .r-small-ad .rd-credit img { width:32px; height:32px }
+.r-tiles { display:flex; gap:8px; margin:12px 0 16px }
+.r-tiles img { width:84px; max-width:100%; border-radius:8px }
+.r-video-preview { position:relative; flex:none; width:min(256px,44%); height:144px; border-radius:8px; overflow:hidden }
+.r-video-preview video { display:block; object-fit:contain; width:100%; height:100% }
+.r-video-preview button { position:absolute; inset:0; display:grid; place-items:center; color:white }
+.r-video-preview button svg { background:#0008; padding:6px; border-radius:50% }
+.r-video-preview progress { position:absolute; left:5%; width:90%; bottom:8px; height:4px; accent-color:white; cursor:pointer }
+.r-area .r-comment-body { padding-top:0; margin-bottom:4px; line-height:20px }
+.r-area .r-comment-body p { margin-top:0 }
+.r-area .r-comment .r-comment { margin-top:8px; margin-bottom:12px }
+.r-more-replies { display:flex; align-items:center; gap:8px; font-weight:600; font-size:12px; min-height:40px; margin-left:-8px }
+.r-comment { scroll-margin-top:70px }
+.r-reference { max-width:730px; margin:48px auto; padding:0 16px }
+.r-reference input { width:100%; display:block; border:1px solid var(--edge); border-radius:20px; padding:12px; margin:8px 0 16px; background:var(--soft); color:inherit }
+.r-private-backdrop { position:fixed; inset:56px 0 0; background-position:top center; background-size:cover; background-repeat:no-repeat }
+.r-branch>.r-comment:before { content:''; position:absolute; width:15px; height:22px; border:solid var(--edge); border-width:0 0 1px 1px; left:-15px; top:-6px; border-radius:0 0 0 12px }
+.r-replies summary { display:flex; gap:8px; font-weight:600; font-size:12px; align-items:center; padding:10px 0 }
+.r-area .r-comment-sort { gap:8px }
+.r-area .r-cvote { gap:4px }
+.r-area .r-actions { gap:8px }
+.r-area .r-actions>button { gap:6px }
+.r-area #r-media-picker>div { display:flex; justify-content:center; gap:12px; margin-top:8px }
+#r-link-panel button { float:right }
+#r-publish #r-link-panel input { padding:8px 16px; margin-top:14px; min-height:48px; background:var(--pill); border-radius:16px }
+#r-publish .r-format { gap:4px; position:relative }
+#r-publish .r-format button { width:32px; height:32px; border-radius:24px; display:grid; place-items:center }
+#r-publish .r-format [data-menu] { margin-left:auto }
+#r-publish #r-more-tools { left:auto; right:0; top:42px }
+#r-publish #r-more-tools button { width:auto; display:block }
+#r-publish .r-upload { margin-top:12px; padding:18px }
+#r-publish .r-upload:has(#r-link-panel:not([hidden])) { border-style:solid }
+#r-publish .r-end button:disabled { opacity:.55 }
+.r-area .r-private { margin:auto; border:0; padding:0 16px 16px; border-radius:20px; width:min(338px,95vw); color:var(--ink); background:var(--bg); font-size:14px }
+.r-private::backdrop { background:#0009; backdrop-filter:blur(4px) }
+.r-private h1 { display:flex; align-items:end; gap:12px; font-size:18px; white-space:nowrap; background:linear-gradient(var(--pill) 88px,transparent 88px); margin:0 -16px; padding:58px 24px 0; line-height:48px }
+.r-private h1 svg { background:var(--bg); border:4px solid var(--bg); border-radius:50%; flex:none }
+.r-private p { margin:14px 0 }
+.r-private label { display:block; background:var(--pill); border-radius:20px; padding:10px 16px; font-size:12px }
+.r-private label:focus-within { outline:1px solid #4285ff }
+.r-private label span { color:#c00 }
+.r-private textarea { width:100%; height:62px; resize:none; border:0; outline:0; display:block; background:transparent; color:inherit }
+.r-private .r-end { margin-top:12px }
+.r-private .r-pill { border:0; background:var(--pill) }
+.r-private button:disabled { background:#eee; color:#bbb }
+body:has(.r-private) { overflow:hidden; --rail:272px }
+body:has(.r-private) .rd-rail nav { display:block }
+.r-embed { display:grid; position:relative; aspect-ratio:16/9; border-radius:16px; overflow:hidden; place-items:center; margin-top:12px }
+.r-embed img { position:absolute; width:100%; height:100%; object-fit:cover }
+.r-embed svg { z-index:1; width:68px; height:48px; padding:10px; background:#303030; color:white; border-radius:12px }
+.r-embed:hover svg { background:#c00 }
+.r-area .r-full[data-id='1yn0kx4'] .r-media { height:auto; aspect-ratio:16/9; margin:4px 0 0 }
+.r-full .r-embed { margin-top:4px }
+.r-full :is(.r-media,.r-embed)+.r-content>p:first-child { margin-top:0 }
+.r-content blockquote,.r-pc-wiki blockquote { margin:16px 8px; border-left:4px solid var(--line); padding:8px 16px }
+.r-content blockquote p:only-child,.r-pc-wiki li p { margin:0 }
+.r-area .r-pc-wiki main a { color:inherit!important }
+.r-pc-wiki main :is(h1,h2,h3) { scroll-margin-top:72px }
+.r-pc-wiki main>h1:first-child { gap:12px; padding-bottom:16px }
+.r-pc-wiki main h1 .r-pill { border:0; background:var(--pill); height:32px; font-size:12px; padding:0 12px }
+.r-pc-wiki main h1 a.r-pill { margin-left:auto; width:32px; padding:0 }
+.r-pc-wiki main hr { border:0; border-top:1px solid var(--edge); margin:14px 0 }
+.r-pc-wiki main p { margin:8px 0 }
+.r-pc-wiki main li p { margin:0 }
+.r-pc-wiki main blockquote { margin:12px 8px; padding:8px 16px }
+.r-pc-wiki main blockquote ul { margin:0 }
+.r-pc-wiki .r-aside h4 { border-top:1px solid var(--line); margin:24px 0 8px; padding-top:8px }
+.r-tree { height:calc(100vh - 220px); overflow:auto; position:relative; scrollbar-width:none }
+.r-tree a,.r-tree summary { display:flex; align-items:center; justify-content:space-between; height:40px; padding:0 16px; border-radius:8px; cursor:pointer }
+.r-tree details a { padding-left:32px }
+.r-tree a:hover,.r-tree summary { background:var(--pill) }
+.r-history { margin:24px auto; max-width:1072px; position:relative }
+.r-history h1,.r-history p { margin:0 0 4px 56px }
+.r-history h1 { font-size:32px }
+.r-history>a { position:absolute; top:12px; left:12px }
+.r-history button { margin:32px 0 12px }
+.r-history table { display:table; width:100%; font-size:12px; text-align:left }
+.r-history th { background:var(--soft) }
+.r-history :is(td,th) { padding:12px; border:0 }
+.r-history th:nth-child(1) { width:144px }
+.r-history th:nth-child(2) { width:288px }
+.r-pc-wiki main h2 { font-weight:500 }
+.r-area[data-sub=buildapc] .r-submit-banner { background-color:#363c3f }
+.r-area[data-sub=buildapc] #r-publish textarea { margin-top:20px }
+.r-area[data-sub=buildapc] .r-upload:has(#r-link-panel[hidden]) { display:none }
+.r-area:is([data-sub=DailyGrid],[data-sub='2word']) #r-publish .r-upload:has(#r-link-panel[hidden]):not(:has(video,img)) {display:none}
+.r-area:is([data-sub=DailyGrid],[data-sub='2word']) #r-publish .r-format {height:44px;gap:2px;color:var(--muted)}
+.r-area:is([data-sub=DailyGrid],[data-sub='2word']) #r-publish .r-format [data-format] {opacity:.68}
+.r-area:is([data-sub=DailyGrid],[data-sub='2word']) #r-publish .r-format [data-format]:hover {opacity:1}
+.r-area[data-sub=GamesOnReddit] #comments:has(.r-focus) .r-comment-sort {height:48px;align-items:flex-start}
+.r-area[data-sub=GamesOnReddit] #comments:has(.r-focus) .r-comment-sort form {margin-top:0}
+.r-area[data-sub=buildapc] #r-publish .r-format :is([data-format='image'],[data-format='video'],[data-format=''],[data-menu]) { display:none }
+.r-area[data-sub=buildapc] #r-publish #r-more-tools { display:block!important; margin-left:auto; position:static; background:none; box-shadow:none; min-width:auto; padding:0; border:0 }
+.r-area[data-sub=buildapc] #r-publish #r-more-tools button { white-space:nowrap }
+.r-pc-wiki { margin-top:48px; font-size:16px; line-height:24px }
+.r-pc-wiki h1 { display:flex; justify-content:space-between; margin:0; font-size:24px; height:72px; align-items:center }
+.r-pc-wiki h1[id],.r-pc-wiki h2 { height:auto; font-size:20px; margin:10px 0 }
+.r-pc-wiki h3 { font-size:18px; margin:12px 0 }
+.r-pc-wiki li { margin:4px 0 }
+.r-pc-wiki main>small { border-block:1px solid var(--line); height:46px }
+.r-pc-wiki aside { padding:16px 24px; font-size:14px }
+.r-area .r-pc-wiki .r-join { position:absolute; right:24px; top:16px; height:32px; background:none; color:inherit; border:1px solid var(--edge); font-size:12px }
+@media(min-width:1350px) {
+  body[data-sidebar=collapsed]:has(.r-discussion [data-post='1xmlwjv'],.r-permalink [data-post='1nw71uz']) { --rail:272px }
+  body[data-sidebar=collapsed]:has(.r-history,.r-area:is([data-sub=BotBouncer],[data-sub=GamesOnReddit]) .r-feed) { --rail:272px }
+}
+:root:not([data-theme=dark]) body:has(.r-pc-wiki,.r-history) .wa-shell { background:#f9f9fb }
+.r-area[data-sub=BotBouncer] { --accent:#882422 }
+.r-area[data-sub=GamesOnReddit] { --accent:#005600 }
+:root:not([data-theme=dark]) body:has(.r-area[data-sub=GamesOnReddit] .r-feed) .wa-shell { background:#f7fbf6; --pill:#cfedca; --soft:#e9f5e7 }
+.r-area[data-sub=GamesOnReddit] .r-carousel a { height:160px }
+.r-area[data-sub=GamesOnReddit] .r-carousel small { margin-top:auto }
+.r-launch-author { float:right; font-size:12px; font-weight:600 }
+.r-launch-privacy { display:block; margin:4px 8px 12px; text-align:right; font-size:12px }
+.r-area[data-sub=GamesOnReddit] #r-publish #r-more-tools { display:block!important; position:static; margin-left:auto; background:none; border:0; box-shadow:none; min-width:auto; padding:0 }
+.r-area[data-sub=GamesOnReddit] #r-publish .r-format :is([data-menu],[data-format='']) { display:none }
+@media(min-width:1350px) {
+  body[data-sidebar=collapsed]:has(.r-pc-wiki,.r-area[data-sub=buildapc] .r-feed,.r-area[data-sub=LocalLLaMA] .r-feed:not([data-flair-filter='New Model']),.r-discussion [data-post]:is([data-post='1xxtivv'],[data-post='1yn0kx4'],[data-post='1yn19t5'],[data-post='1yn1u25'])) { --rail:272px }
+}
+.r-area[data-sub=LocalLLaMA] { --accent:#5e2d50 }
+.r-area[data-sub=buildapc] { --accent:#3f4448 }
+.r-area[data-sub=MetaGlassesforDevs] { --accent:#376ba4 }
+:root:not([data-theme=dark]) body:has(.r-area[data-sub=buildapc] .r-feed) .wa-shell { background:#f9f9fb; --pill:#e3e6e9; --soft:#f1f2f4 }
+.r-area main { min-width:0 }
+.r-area small { display:flex; align-items:center; gap:8px; font-size:12px; line-height:18px; color:var(--muted) }
+.r-avatar { display:block; border-radius:50%;object-fit:cover; flex:none }
+.r-banner { height:64px; margin-top:8px; background:var(--pill) center/cover; border-radius:8px }
+.r-banner.r-tall { height:128px }
+.r-heading,.r-pill,.r-wide,.r-sort,.r-sort>button,.r-by,.r-actions,.r-cvote,.r-actions button,.r-user,.r-identity,.r-wiki-nav { display:flex; align-items:center; gap:8px }
+.r-heading { position:relative; height:64px; padding:0 16px; gap:12px }
+.r-heading img { margin-top:-48px; border:4px solid var(--bg); background:var(--bg) }
+.r-heading .r-badge { border:0; vertical-align:middle; margin:-3px 0 0 12px }
+.r-heading h1 { margin:4px auto 0 -4px; font-size:32px; line-height:38px; color:var(--ink) }
+.r-pill,.r-wide { height:40px; justify-content:center; border-radius:100px; padding:0 13px; border:1px solid #0007; font-weight:600; font-size:14px; color:var(--ink); white-space:nowrap; cursor:pointer }
+.r-pill:hover,.r-wide:hover,.r-sort>button:hover,.r-actions button:hover { background:var(--hover) }
+.r-overflow { width:40px; padding:0 }
+.r-join[aria-pressed=false],.r-solid { background:var(--accent); color:white; border:0 }
+.r-join:hover,.r-solid:hover { filter:brightness(1.3) }
+.r-sort { height:48px; position:relative; color:var(--muted); font-size:12px; font-weight:600; gap:0 }
+.r-sort>button { height:32px; border-radius:100px; padding:0 10px; gap:6px }
+.r-sort .rd-popup { left:0; right:auto; top:40px }
+.r-sort #view-menu { left:60px }
+.r-area summary { list-style:none; cursor:pointer }
+.r-area summary::-webkit-details-marker { display:none }
+.r-pins { padding:0 16px 8px; border-bottom:1px solid var(--line) }
+.r-pins summary { display:flex; height:36px; align-items:center; gap:8px; color:var(--ink); padding-bottom:4px }
+.r-pins summary svg:last-child { margin-left:auto; margin-right:6px }
+.r-pins:not([open]) summary svg:last-child,.r-rules details[open] svg { transform:rotate(180deg) }
+.r-carousel { display:flex; gap:8px; overflow:auto; scrollbar-width:none }
+.r-carousel a { display:flex; flex:1 0 min(156px,100%); flex-direction:column; border-radius:16px; height:120px; border:1px solid var(--line); padding:12px; background-size:cover; background-position:center; color:var(--ink) }
+.r-carousel a[style],.r-carousel a[style] small { color:white }
+.r-carousel a:hover { background-color:var(--pill) }
+.r-carousel strong { font-size:18px;line-height:24px;font-weight:600;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden }
+.r-carousel a:not(:only-child) strong { font-size:14px; line-height:18px }
+.r-carousel img { margin-top:auto }
+.r-link-img { width:128px; max-height:100px; object-fit:cover; border-radius:12px; float:right; margin:0 0 8px 12px }
+.r-link-img+* { clear:right }
+.r-area .rd-home { margin:0 }
+.r-preview { margin:14px 0 12px; line-height:20px; max-height:156px; overflow:hidden; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:6 }
+.rd-post[data-id='1ydbbpl'] .r-preview { display:block; height:156px; margin-top:15px }
+.r-preview p { margin:0 0 14px; white-space:pre-line }
+.r-preview p:last-child { margin-bottom:0 }
+.r-preview:has(p:only-child) { margin-top:8px; max-height:120px }
+.r-preview p:is(:nth-child(2),:nth-child(3),:nth-child(4)) { margin-bottom:4px }
+.rd-post[data-id='1ydbbpl'] .r-preview p:nth-child(n+2):nth-child(-n+4) { display:list-item; margin-left:32px }
+.rd-post[data-id='1ydbbpl'] .r-preview p:nth-child(4) { margin-bottom:14px }
+.r-area .classic .r-preview,.classic .r-ad { display:none }
+.r-flair { border-radius:16px; display:inline-flex; align-items:center; gap:6px; font-size:12px; padding:0 6px; line-height:16px; background:var(--pill); color:var(--ink); vertical-align:top }
+.r-area .rd-post .r-flair { color:white }
+.r-flair:hover { text-decoration:underline }
+.r-welcome { display:block; height:332px; border:1px solid var(--line); border-radius:10px }
+.r-ad { padding:8px 16px; border-bottom:1px solid var(--line) }
+.r-ad-body>span { display:block; font-size:18px; line-height:24px; margin:0 0 8px; font-weight:600; color:var(--ink) }
+.r-ad .rd-media { border-radius:16px 16px 0 0 }
+.r-area .rd-media { margin-top:8px }
+.r-media button,.r-zoom button { position:absolute; background:#0009; color:white; border-radius:50%; padding:10px; top:calc(50% - 18px); z-index:1 }
+.r-media button:first-of-type { left:12px }
+.r-media button:last-of-type { right:12px }
+.r-media .picture { cursor:zoom-in }
+.r-media:after { pointer-events:none }
+.r-zoom { background:none; border:none; padding:0; max-width:96vw; max-height:96vh }
+.r-zoom::backdrop { background:#000e }
+.r-zoom img { display:block; max-width:96vw; max-height:96vh; object-fit:contain }
+.r-zoom button { right:12px; top:12px }
+.r-aside { max-height:calc(100vh - 64px); overflow:auto; scrollbar-width:none; position:sticky; top:64px; align-self:start; color:var(--muted) }
+.r-panel,.r-mod { border-radius:8px; background:var(--soft); overflow:hidden }
+.r-panel>section { padding:16px }
+.r-panel>section+section { border-top:1px solid var(--line) }
+.r-panel .r-description { padding-top:24px }
+.r-description>a { display:block; color:var(--text);line-height:20px }
+.r-description>small { margin-top:4px }
+.r-description>small:first-of-type { margin-top:8px }
+.r-stats { display:flex; gap:10%; padding-top:8px }
+.r-stats>div { flex:1; color:var(--ink) }
+.r-panel h4 { text-transform:uppercase; font-size:12px; margin:0 0 12px; line-height:16px; font-weight:600 }
+.r-wide { background:var(--pill); margin-top:8px; width:100%; border:0; font-size:12px; height:32px }
+.r-rules summary { display:grid; grid-template-columns:32px 1fr 16px; align-items:center; gap:4px; padding:10px 10px 10px 12px; line-height:20px; border-radius:8px }
+.r-rules h4 { margin-bottom:4px }
+.r-rules summary:hover { background:var(--pill) }
+.r-rules summary svg { color:var(--ink) }
+.r-rules summary span { text-align:center; align-self:start }
+.r-rules p { padding:0 16px 8px 48px; margin:0; color:var(--text) }
+.r-mod { margin-bottom:12px; padding:16px }
+.r-mod a { display:flex; align-items:center; gap:12px; min-height:52px }
+.r-mod span { margin-left:auto; background:var(--accent); color:#fff; padding:5px 12px; border-radius:32px }
+.r-discussion { padding-top:32px }
+.r-discussion.r-permalink { padding-top:0 }
+.r-permalink .r-small-ad { margin:32px 0 }
+.r-full.rd-post { padding:0; border:0; cursor:auto }
+.r-full.rd-post:hover:before { display:none }
+.r-full .rd-credit { gap:8px; margin:0 }
+.r-full .rd-credit img { width:32px; height:32px }
+.r-full .rd-credit div a { color:var(--text) }
+.r-full .rd-credit div a:hover,.r-by a:hover { text-decoration:underline }
+.r-full .rd-more { margin-left:auto }
+.r-full .r-back { width:32px; background:var(--pill); justify-content:center; border-radius:50% }
+.r-full h1 { margin:8px 0 12px }
+.r-full .rd-title { font-size:24px; font-weight:700; line-height:28px; margin:0; cursor:text }
+.r-full .r-media { margin:12px 0; height:min(70vh,690px) }
+.r-full[data-id='1vkgsum'] .r-media { height:min(70vh,540px) }
+.r-full[data-id='1vkgsum'] .blur { filter:blur(34px) grayscale(1); opacity:.24 }
+.r-full[data-id='1vkgsum'] .r-media { background:#c1c2c4 }
+.r-full[data-id='1vkgsum'] .r-media button { background:#0008 }
+.r-full[data-id='1xmlwjv'] .r-media { height:auto }
+.r-full[data-id='1xmlwjv'] .blur { display:none }
+.r-content,.r-comment-body { line-height:20px; white-space:pre-line }
+.r-content p { margin:0 0 16px }
+.r-content p:first-child { margin-top:12px }
+.r-full .r-flair+.r-content>p:first-child { margin-top:8px }
+.r-full .r-content li p { margin:0 }
+.r-full .r-content li { margin:4px 0 }
+.r-area .r-content figure:has([data-enlarge]) { margin:16px 0; width:100% }
+.r-area .r-content figure [data-enlarge] { display:block; width:100%; padding:0; cursor:zoom-in; background:transparent; border:0 }
+.r-area .r-content figure [data-enlarge] img { display:block; width:100%; height:auto; max-height:none; border-radius:8px }
+.r-area:is([data-sub="2word"],[data-sub=CrosswordChef]) .r-full .r-content :is(ol,ul) { padding-inline-start:28px; margin:0 0 16px }
+.r-area:is([data-sub="2word"],[data-sub=CrosswordChef]) .r-full .r-content li { margin-block:8px }
+.r-area:is([data-sub="2word"],[data-sub=CrosswordChef]) .r-full .r-content li ul { margin:8px 0 }
+.r-area[data-sub="2word"] .r-content a { color:var(--accent) }
+.r-full[data-id='1xmlwjv'] .r-media { margin-block:4px 0 }
+.r-full[data-id='1xmlwjv'] .r-content>p:first-child { margin-top:0 }
+.r-area .r-full[data-id='1ylrgrq']+.r-small-ad { padding-bottom:0; margin-bottom:12px }
+.r-full .rd-tools { margin:24px 0 12px }
+.r-small-ad { padding:0; border:none; margin:12px 0 16px }
+.r-small-ad .r-ad-body { display:flex; justify-content:space-between; gap:16px; margin-top:8px }
+.r-small-ad .r-ad-body>span { font-size:14px; font-weight:400; color:var(--text) }
+.r-small-ad .rd-media { margin:0; width:192px; height:144px; flex:none; border-radius:8px }
+.r-small-ad .rd-media .picture { object-fit:cover; cursor:pointer }
+.r-small-ad .rd-media .blur { display:none }
+.r-full[data-id='ehuffm']+.r-small-ad .rd-media { width:144px }
+.r-full[data-id='1yn03mn']+.r-small-ad .rd-media,.r-full[data-id='1ygs31b']+.r-small-ad .rd-media { width:256px; max-width:45% }
+.r-small-ad strong { display:table; padding:5px 12px; border-radius:32px; border:1px solid var(--edge); font-size:12px; margin-top:12px }
+#comments,.r-comment,.r-wiki-page h2 { scroll-margin-top:72px }
+.r-start,.r-editor { border:1px solid var(--edge); border-radius:24px; width:100%; padding:0 16px; color:var(--muted); text-align:left; min-height:40px }
+.r-start:hover { border-color:var(--muted) }
+.r-editor { padding:12px; margin:8px 0 }
+.r-editor textarea,#r-publish textarea,#r-publish input { display:block; background:none; border:0; width:100%; outline:0; resize:vertical; color:var(--text); padding:0; min-height:72px }
+.r-end { display:flex; justify-content:flex-end; gap:12px; margin-top:12px }
+.r-end .r-pill:not(.r-solid) { background:var(--pill); border:0 }
+.r-editor .r-pill { height:32px; font-size:12px }
+.r-comment-sort { font-weight:400; height:72px }
+.r-comment-sort form { display:flex; align-items:center; gap:6px; height:40px; border:1px solid var(--line); border-radius:20px; padding:0 16px; margin-left:8px }
+.r-comment-sort>a { margin-left:auto; color:var(--link) }
+.r-comment-sort input { width:68px; border:0; background:none; outline:0 }
+.r-comment-sort input:focus { width:140px }
+.r-comment { margin:0 0 20px; position:relative }
+.r-by { font-size:12px; line-height:16px; min-height:32px; font-weight:600; gap:6px }
+.r-by button { width:32px; height:32px; display:grid; place-items:center; border-radius:50% }
+.r-by .r-time { color:var(--muted); font-weight:400 }
+.r-by b { color:#2475c7 }
+.r-branch { margin-left:16px; padding-left:23px; position:relative; min-width:0 }
+.r-line { position:absolute; top:0; left:-8px; width:16px; bottom:12px; color:var(--muted); background:linear-gradient(var(--edge),var(--edge)) center/1px 100% no-repeat }
+.r-line svg { background:var(--bg); border-radius:50%; position:absolute; top:24px }
+.r-comment-body { margin:4px 0; white-space:pre-wrap }
+.r-comment-body p { margin:0 0 16px }
+.r-comment-body p:last-child { margin-bottom:0 }
+.r-actions { height:36px; position:relative; font-size:12px; font-weight:600; gap:2px; margin-left:-8px }
+.r-actions>button,.r-cvote button { display:flex; justify-content:center; padding:8px; border-radius:20px; gap:4px }
+.r-actions .rd-popup { right:auto; left:120px }
+.r-cvote { gap:1px }
+.r-cvote[data-vote='1'],.r-actions>button[aria-pressed=true] { color:#d93900 }
+.r-cvote[data-vote='-1'] { color:#6556df }
+.r-comment .r-comment { margin:8px 0 0 -8px }
+.r-comment.collapsed>.r-branch { display:none }
+.r-comment.collapsed>.r-by { opacity:.65 }
+.r-focus { background:linear-gradient(to right,transparent 16px,#fff9df 16px); border-radius:10px; padding:4px 8px 4px 0 }
+.r-focus:has(.r-comment) { background:none }
+.r-focus:has(.r-comment)>.r-by { background:linear-gradient(to right,transparent 16px,#fff9df 16px); border-radius:8px 8px 0 0 }
+.r-focus:has(.r-comment)>.r-branch>:is(.r-comment-body,.r-actions) { background:#fff9df; box-shadow:-23px 0 #fff9df; margin-bottom:0 }
+.r-focus:has(.r-comment)>.r-branch>.r-actions { box-shadow:-15px 0 #fff9df; border-radius:0 0 8px 0 }
+.r-branch>.r-line { z-index:1 }
+.r-line svg { left:0 }
+[data-theme=dark] .r-focus:has(.r-comment)>.r-branch>:is(.r-comment-body,.r-actions),[data-theme=dark] .r-focus:has(.r-comment)>.r-by { background:#392e1c; box-shadow:none }
+[data-theme=dark] .r-focus { background:#392e1c }
+.r-thread-aside { margin-top:450px }
+.r-feature-pin {display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:12px;font-size:16px}
+.r-feature-pin:hover {background:var(--soft)}
+.r-feature-pin img {width:68px;height:48px;object-fit:cover;border-radius:8px}
+.r-feature-pin + .r-welcome {display:block;width:100%;min-height:440px}
+.r-thread-aside .rd-legal { padding-inline:0 }
+.r-application main,.r-wiki-page { background:var(--soft); border-radius:12px; padding:24px }
+.r-application h1 { font-size:32px; line-height:40px; margin:0 0 24px }
+.r-application h3 { margin:32px 0 8px }
+.r-identity { border:1px solid var(--line); padding:12px; border-radius:8px; margin:8px 0 }
+.r-application textarea { display:block; width:100%; margin:12px 0 24px; border-radius:12px; border:1px solid var(--edge); min-height:112px; background:var(--bg); padding:12px }
+.r-wiki-nav { height:64px; font-size:12px; font-weight:600; padding:0 16px }
+.r-wiki-nav a { display:flex; align-items:center; gap:8px }
+.r-anchor { display:block; color:var(--accent); margin:12px 0 }
+.r-wiki-page h2 { font-size:20px; font-weight:500; margin:16px 0 }
+.r-wiki-page li { margin-left:24px }
+.r-submit { padding-top:16px; min-height:calc(100vh - 136px) }
+.r-submit-footer { padding-left:99px }
+.r-user-flair { padding:16px; margin-top:16px }
+.r-submit .r-description { padding-top:32px }
+.r-picker { background:#ccdbe1 }
+.r-submit-banner { display:block; height:64px; background:var(--accent) center/cover; position:relative }
+.r-submit-banner img { position:absolute; left:16px; bottom:-16px; border:2px solid var(--soft) }
+#r-publish { margin:0 16px; position:relative }
+#r-publish .rd-popup { top:auto; left:0; right:auto }
+#r-publish input[name=title] { font-size:18px; font-weight:600; margin:6px 0; min-height:56px }
+#r-publish .r-tag { height:32px; font-size:12px }
+.r-upload { padding:18px; border:1px dashed var(--edge); border-radius:12px; margin:12px 0 18px }
+.r-upload small,.r-upload>div { display:flex; justify-content:center; gap:12px }
+.r-upload>div { margin-top:8px }
+.r-upload .r-pill { background:var(--pill); border:0; height:32px; padding:0 10px; font-size:12px }
+#r-preview-image { max-width:100%; max-height:240px }
+#r-publish textarea { min-height:102px; font-size:16px }
+.r-format { display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--line); height:52px; color:var(--muted) }
+.r-format button { padding:6px; font-weight:600; font-size:12px }
+.r-format button:hover { background:var(--pill) }
+.r-format button:last-child { margin-left:auto; color:var(--ink) }
+#r-publish .r-end { margin-top:24px }
+#r-publish .r-end button:disabled { background:#e6e6e6; color:#666 }
+@media(min-width:1061px) {
+  body:has(.r-discussion,.r-submit) .rd-actions .create:after { content:'创建' }
+  body:has(.r-discussion,.r-submit) .rd-actions .create { width:76px }
+}
+@media(max-width:1060px) { .r-aside,.r-thread-aside { display:none }.r-area .rd-grid { grid-template-columns:minmax(0,1fr) } }
+@media(max-width:760px) {
+  .r-heading { padding:0 6px; gap:6px; flex-wrap:wrap; height:auto; min-height:64px }
+  .r-heading h1 { font-size:20px; line-height:26px; flex:1 }
+  .r-heading img { width:54px; height:54px; margin-top:-22px }
+  .r-heading .r-pill { font-size:12px; height:32px; padding:0 8px }
+  .r-heading .r-create { font-size:0; gap:0 }
+  .r-discussion { padding:16px 12px }
+  .r-branch { margin-left:8px; padding-left:14px }
+  .r-actions { flex-wrap:wrap; height:auto; gap:0 }
+  .r-actions>button,.r-cvote button { padding:6px }
+  .r-comment-sort input:focus { width:80px }
+  .r-comment-sort { flex-wrap:wrap }
+  .r-actions .rd-popup { left:auto; right:0 }
+  .r-format { overflow:auto; gap:4px; white-space:nowrap }
+  .r-upload { padding:10px 4px }
+  .r-full .rd-title { font-size:20px }
+}

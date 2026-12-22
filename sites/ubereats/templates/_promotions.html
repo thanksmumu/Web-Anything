@@ -1,0 +1,10 @@
+<dialog class="promos" id="promos" aria-label="Promotions"><button data-close class="round" aria-label="Close">{{icon('cross')}}</button>
+<h2>Promotions</h2><form id="code"><label>{{icon('tag',18)}}<input placeholder="Enter promo code" aria-label="Enter promo code"></label><button disabled>Apply</button></form>
+<div role="status">{{'Promotion applied' if prefs.promo}}</div><h3>Save at eligible stores</h3>
+<article class="coupon"><img src="/static/base/offer.png" alt="" width="56"><h4>Discounted Delivery Fee on us</h4>
+<p>Use by Jan 14, 2027 3 AM<br>For 3 delivery orders • Only redeemable on delivery orders • Restaurant orders only • Alcohol or other regulated items may not be eligible for this promotion • Other local fees/taxes may still apply.</p>
+<a href="/feed" class="pill">Shop now</a><button id="details" class="pill">Details</button></article>
+<div class="offer-track"><a href="{{destination('/uber-one')}}"><strong>$0 Delivery Fee + up to 10% off with Uber One</strong><span>Try free for 4 weeks</span><img alt="" src="/static/base/one.png"></a>
+<a href="/deals"><strong>Deals near you</strong><span>Shop now</span><img alt="" src="/static/base/deals.png"></a></div>
+<button class="advance" aria-label="Next">{{icon('next',16)}}</button><button class="action dark" data-close>Done</button></dialog>
+<dialog class="sheet" id="promo-details"><button class="round" data-close aria-label="Close">{{icon('cross')}}</button><h2>Discounted Delivery Fee on us</h2><p>Use by Jan 14, 2027 3 AM</p><p>For 3 delivery orders • Only redeemable on delivery orders • Restaurant orders only</p><p>Alcohol or other regulated items may not be eligible for this promotion • Other local fees/taxes may still apply.</p><button data-close class="dark action">Done</button></dialog>

@@ -1,0 +1,82 @@
+{
+  "/models/andreipaulavets/titanic-random-forest-0.794-score/ScikitLearn/default": [
+    "Titanic Random Forest  0.794 Score · default",
+    "Andrei Paulavets · Scikit-Learn · Trained Random Forest Model for the Titanic Competition 11 users · Best public score: 0.79425"
+  ],
+  "/models/jek1wantaufik/buddy/Other/titanic": [
+    "ModelBuddy · titanic",
+    "Jeki Wan Taufik · Other · An open machine learning model designed for flexible inference, fine-tuning, and AI experimentation 3 users · Best public score: 1"
+  ],
+  "/models/google/gemini-2.0-flash-api/Api/gemini-2.0-flash": [
+    "Gemini 2.0 Flash API · gemini-2.0-flash",
+    "Google · API-Based · A new family of multimodal models from Google DeepMind 2 users"
+  ],
+  "/models/benshakiba/output/ScikitLearn/default": [
+    "output · default",
+    "Ben Shakiba · Scikit-Learn 1 user · Best public score: 0.78229"
+  ],
+  "/models/waelelghazzawi/synthetic-geometry-classifiers/Other/comparison-bundle": [
+    "Synthetic Geometry Classifiers · comparison-bundle",
+    "Wael El Ghazzawi · Other · Portable linear, quadratic and radial classifiers for a noisy circle task 1 user · Best public score: 0.7799"
+  ],
+  "/models/tyyyyyyz/tatanic-rf-model/ScikitLearn/default": [
+    "Tatanic_RF_Model · default",
+    "tyyyyyyz · Scikit-Learn 1 user · Best public score: 0.76315"
+  ],
+  "/models/samarthpujari/titanic-model/ScikitLearn/default": [
+    "Titanic Model · default",
+    "Samarth Pujari · Scikit-Learn 1 user · Best public score: 0.75598"
+  ],
+  "/models/djskeleton/titanic-random-forest/ScikitLearn/v1": [
+    "Titanic Random Forest · v1",
+    "Prasanna Shakya · Scikit-Learn · Random Forest classifier for Titanic passenger survival prediction 1 user · Best public score: 0.73205"
+  ],
+  "/models/jek1wantaufik/buddy/ScikitLearn/titanic": [
+    "ModelBuddy · titanic",
+    "Jeki Wan Taufik · Scikit-Learn · An open machine learning model designed for flexible inference, fine-tuning, and AI experimentation 1 user · Best public score: 0.6555"
+  ],
+  "/models/parasjadon05/titanic-survival-prediction/ScikitLearn/default": [
+    "Titanic Survival Prediction · default",
+    "Paras Jadon · Scikit-Learn 1 user · Best public score: 0.6555"
+  ],
+  "/models/sid0sid/titanic-manifest-graph-ensemble/Other/v1": [
+    "Titanic Manifest Graph Ensemble · v1",
+    "Siddharth_Tripathi · Other · Graph-augmented XGBoost and CatBoost ensemble for Titanic survival prediction 1 user"
+  ],
+  "/models/ramprasadatluri/titanic-survival-hazard-predictor/Other/default": [
+    "Titanic Survival Hazard Predictor · default",
+    "Ramprasad Atluri · Other · Calibrated logistic ensemble predicting Titanic passenger survival 1 user"
+  ],
+  "/models/tranphunghia233871/titanic-randomforest-baseline/ScikitLearn/rf-small": [
+    "Titanic RandomForest Baseline · rf-small",
+    "Nghia, Tran-Phu · Scikit-Learn · Scikit-learn RandomForest survival classifier for the Kaggle Titanic competition 1 user"
+  ],
+  "/models/alifmallik/titanic-model/ScikitLearn/default": [
+    "Titanic Model · default",
+    "Jacob · Scikit-Learn · Welcome to this beginner-friendly tutorial! In this project, we bridge the gap between theory and practice by predicting survival on the Titanic 1 user"
+  ],
+  "/models/jacobegarcia/titanic-survival-baselines/ScikitLearn/hgb": [
+    "Titanic Survival Baselines · hgb",
+    "JacobEGarcia · Scikit-Learn · Two calibrated scikit-learn baselines for the Titanic competition 1 user"
+  ],
+  "/models/kelbycraft/titanic-rf-model-v1/ScikitLearn/default": [
+    "Titanic-RF-Model-v1 · default",
+    "Kelby Craft · Scikit-Learn 1 user"
+  ],
+  "/models/earnestgomer/visual/TensorFlow1/design-and-style": [
+    "Visual · design-and-style",
+    "Earnest Gomer Jr · TensorFlow 1 · Prediction of Survivors 1 user"
+  ],
+  "/models/zayyan134/image/TfJs/default": [
+    "image · default",
+    "Zayyan134 · TensorFlow.js 1 user"
+  ],
+  "/models/murtadhanajim/titanic-pipeline/ScikitLearn/pickle_file": [
+    "Titanic pipeline · pickle_file",
+    "Murtadha Najem · Scikit-Learn 1 user"
+  ],
+  "/models/metaresearch/llama-3/Transformers/8b-chat-hf": [
+    "Llama 3 · 8b-chat-hf",
+    "Meta · Transformers · Llama 3 is a collection of pretrained and fine-tuned generative text models ranging in scale from 8 billion to 70 billion parameters 1 user"
+  ]
+}

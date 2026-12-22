@@ -1,0 +1,2144 @@
+{
+  "subs": {
+    "2word": {
+      "name": "2word",
+      "title": "2word",
+      "description": "Can you guess the word from just two clues? New challenges daily or submit your own word to the community.",
+      "date": "2025年11月26日",
+      "stats": [
+        [
+          "12",
+          "Clever Fellas"
+        ],
+        [
+          "1",
+          "Guessing Now"
+        ]
+      ],
+      "banner": "/static/wave2_a/d0f9e21b483edf205eb199f5.webp",
+      "icon": "/static/wave2_a/3aa1b41328413a8795c40839.webp",
+      "badge": "/static/wave2_a/5ba74f48f328b9ec5f0a25ad.png",
+      "branded": true,
+      "pins": [
+        "1pazsap",
+        "1p9yg1z",
+        "1p8mf3s"
+      ],
+      "links": [],
+      "rules": [
+        [
+          "One word only",
+          "The guess word is always one word."
+        ],
+        [
+          "No NSFW",
+          "Feel free to report anything that is NSFW or borderline NSFW to mods."
+        ],
+        [
+          "English only",
+          "All words and clues will be English words."
+        ],
+        [
+          "No copycat, no spoiler",
+          "Avoid duplication or similar puzzles. Do not spoiler the word in any form."
+        ]
+      ],
+      "widgets": [
+        [
+          "How it works",
+          "You get a two-word clue and a category to guess a word. Each word is worth 10 points. There's no penalty for revealing letter (8 max). You get unlimited wrong letter attempts, but 1 point is deducted for every 3 wrong attempts."
+        ]
+      ],
+      "related": [],
+      "game_mods": [
+        [
+          "twowordclue",
+          "/static/wave2_a/0ac0e4d4cb66abcfe8acaec2.png"
+        ]
+      ],
+      "game_feed": true,
+      "leaderboard": "1pf8982"
+    },
+    "CrosswordChef": {
+      "name": "CrosswordChef",
+      "title": "Crossword Chef",
+      "description": "A daily 5x5 mini crossword posted at 12PM UTC. Also available on iOS. We ship updates each week.",
+      "date": "2025年11月27日",
+      "stats": [
+        [
+          "2029",
+          "Players"
+        ],
+        [
+          "177",
+          "每周贡献数"
+        ]
+      ],
+      "banner": "/static/wave2_a/bb733f0ab0edc65c607cb8fc.webp",
+      "icon": "/static/wave2_a/1260e841e0790184768c25eb.webp",
+      "badge": "/static/wave2_a/87e13849f97967fc8a95d467.png",
+      "branded": true,
+      "pins": [
+        "1wvka8g",
+        "1vlokv9",
+        "1pqjdxy",
+        "1tmyb5n",
+        "1pr7ol8"
+      ],
+      "links": [],
+      "rules": [],
+      "widgets": [],
+      "related": [
+        [
+          "Download on iOS (free)",
+          "/r/CrosswordChef/reference?url=https%3A%2F%2Fapps.apple.com%2Fus%2Fapp%2Fcrossword-chef-daily-mini%2Fid6504644427"
+        ],
+        [
+          "Website",
+          "/r/CrosswordChef/reference?url=https%3A%2F%2Fwww.crosswordchef.com%2F"
+        ]
+      ],
+      "game_mods": [
+        [
+          "drumcodedesign",
+          "/static/wave2_a/6bea862f23fcdae587ca9256.webp"
+        ],
+        [
+          "simeht",
+          "/static/wave2_a/1756ef616f4b45a7199e4338.webp"
+        ],
+        [
+          "crosswordchef",
+          "/static/wave2_a/1260e841e0790184768c25eb.webp"
+        ]
+      ],
+      "game_feed": true,
+      "leaderboard": false
+    },
+    "DailyGrid": {
+      "name": "DailyGrid",
+      "title": "DailyGrid",
+      "description": "DailyGrid is a daily word puzzle where each game begins with a letter grid and a hidden theme. Your challenge is to trace out words that fit the theme, weaving paths through the grid as you uncover them. Some are obvious, others take a sharp eye and clever thinking. With one new puzzle every day, you’ll keep coming back to test your skills and compare progress with others.",
+      "date": "2025年9月2日",
+      "stats": [
+        [
+          "1.7万",
+          "每周访客数"
+        ],
+        [
+          "3799",
+          "每周贡献数"
+        ]
+      ],
+      "banner": "/static/wave2_a/f9c04710dfc20ad8822151de.webp",
+      "icon": "/static/wave2_a/84d84c417acf5bb8d2cce87c.webp",
+      "badge": "",
+      "branded": true,
+      "pins": [],
+      "links": [],
+      "rules": [
+        [
+          "No Racism or Hate Speech",
+          "We do not tolerate racism, hate speech, slurs, or derogatory comments about any ethnic, national, or religious group. This includes overt attacks, coded language, stereotypes, and “jokes” targeting a group’s identity. Violations will result in removal and may lead to a ban."
+        ],
+        [
+          "No Spoilers",
+          "Do not provide spoilers to other players, no matter how clever you think you are."
+        ],
+        [
+          "No Profanity or Harmful Language",
+          "Do not use profanity, sexual insults, slurs, or other harmful language. Some words may be valid dictionary or game words but are widely used in offensive, demeaning, or abusive ways and are not allowed here. This includes racist or historically derogatory terms. Intent and impact matter. Violations may be removed or result in bans."
+        ],
+        [
+          "No Politics or Personal Attacks",
+          "This community is not a place for political discussion or personal attacks on public figures. Do not post or comment about politics, political ideologies, political parties, or political events. Attacking, insulting, or mocking public figures based on personal dislike is not allowed. Content intended to provoke, inflame, or derail discussion through politics or personal hostility will be removed."
+        ]
+      ],
+      "widgets": [],
+      "related": [],
+      "game_mods": [
+        [
+          "YanTsab",
+          "/static/wave2_a/cbccf211a1cfab3fe4201254.webp"
+        ],
+        [
+          "word-strands",
+          "/static/wave2_a/7442b1f96974c61399b2a223.png"
+        ],
+        [
+          "RedditWordGames",
+          "/static/wave2_a/b92e94e9bbfc4736b9d28be0.webp"
+        ]
+      ],
+      "game_feed": true,
+      "leaderboard": "1qp366e"
+    }
+  },
+  "posts": [
+    {
+      "id": "1pazsap",
+      "url": "/r/2word/comments/1pazsap/welcome_to_r2word_introduce_yourself_and_read/",
+      "title": "👋 Welcome to r/2word - Introduce Yourself and Read First!",
+      "author": "",
+      "body": "",
+      "score": 1,
+      "comment_count": 0,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 0,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1p9yg1z",
+      "url": "/r/2word/comments/1p9yg1z/post_submission_update/",
+      "title": "Post submission update",
+      "author": "",
+      "body": "",
+      "score": 2,
+      "comment_count": 0,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 1,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1p8mf3s",
+      "url": "/r/2word/comments/1p8mf3s/feedback_thread_november_2025/",
+      "title": "Feedback thread - November, 2025",
+      "author": "",
+      "body": "",
+      "score": 1,
+      "comment_count": 5,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "大型综合帖",
+      "color": "",
+      "position": 2,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1pf8982",
+      "title": "2Word - Global Leaderboard",
+      "author": "twowordclue",
+      "body": "",
+      "url": "/r/2word/comments/1pf8982/2word_global_leaderboard/",
+      "score": 2,
+      "comment_count": 0,
+      "age": "1年前",
+      "created": "2025-12-05T22:09:31.106000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 10,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1pm5o09",
+      "title": "Only 2 clues to guess this word - think you can solve it? 2Word #38",
+      "author": "Keen_bit",
+      "body": "",
+      "url": "/r/2word/comments/1pm5o09/only_2_clues_to_guess_this_word_think_you_can/",
+      "score": 3,
+      "comment_count": 588,
+      "age": "1年前",
+      "created": "2025-12-14T04:55:11.673000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 11,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1pl33mg",
+      "title": "Only 2 clues to guess this word - think you can solve it? 2Word #37",
+      "author": "Keen_bit",
+      "body": "",
+      "url": "/r/2word/comments/1pl33mg/only_2_clues_to_guess_this_word_think_you_can/",
+      "score": 3,
+      "comment_count": 225,
+      "age": "1年前",
+      "created": "2025-12-12T21:02:57.490000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 12,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1pk81ph",
+      "title": "Only 2 clues to guess this word - think you can solve it? 2Word #36",
+      "author": "Keen_bit",
+      "body": "",
+      "url": "/r/2word/comments/1pk81ph/only_2_clues_to_guess_this_word_think_you_can/",
+      "score": 1,
+      "comment_count": 31,
+      "age": "1年前",
+      "created": "2025-12-11T20:28:27.791000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 13,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1wvka8g",
+      "url": "/r/CrosswordChef/comments/1wvka8g/new_features_leaderboards_calendars_and_reminders/",
+      "title": "new features: leaderboards, calendars and reminders!",
+      "author": "",
+      "body": "",
+      "score": 11,
+      "comment_count": 0,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 0,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1vlokv9",
+      "url": "/r/CrosswordChef/comments/1vlokv9/introducing_the_midis/",
+      "title": "Introducing the \"Midis\"",
+      "author": "",
+      "body": "",
+      "score": 15,
+      "comment_count": 4,
+      "age": "",
+      "created": "",
+      "image": "/static/wave2_a/29c96416059ef42897d80a03.webp",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 1,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1pqjdxy",
+      "url": "/r/CrosswordChef/comments/1pqjdxy/welcome_to_the_crossword_chef_daily_mini/",
+      "title": "👋 Welcome to the Crossword Chef Daily Mini",
+      "author": "",
+      "body": "",
+      "score": 8,
+      "comment_count": 0,
+      "age": "",
+      "created": "",
+      "image": "/static/wave2_a/e91b46fd460a6ba72b44875a.webp",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 2,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1tmyb5n",
+      "url": "/r/CrosswordChef/comments/1tmyb5n/a_big_upgrade_to_the_crossword_chef_game_150/",
+      "title": "A big upgrade to the Crossword Chef game (150+ improvements)",
+      "author": "",
+      "body": "",
+      "score": 34,
+      "comment_count": 26,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "公告",
+      "color": "",
+      "position": 3,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1pr7ol8",
+      "url": "/r/CrosswordChef/comments/1pr7ol8/feedback_suggestions/",
+      "title": "Feedback & Suggestions",
+      "author": "",
+      "body": "",
+      "score": 4,
+      "comment_count": 63,
+      "age": "",
+      "created": "",
+      "image": "",
+      "avatar": "",
+      "flair": "大型综合帖",
+      "color": "",
+      "position": 4,
+      "kind": "pin",
+      "gallery": []
+    },
+    {
+      "id": "1yn10ba",
+      "title": "Daily Mini - December 17, 2026",
+      "author": "crosswordchef",
+      "body": "",
+      "url": "/r/CrosswordChef/comments/1yn10ba/daily_mini_december_17_2026/",
+      "score": 30,
+      "comment_count": 13,
+      "age": "6小时前",
+      "created": "2026-12-17T12:00:37.394000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/a2501499e5eb757794c1e19d.webp",
+      "flair": "",
+      "color": "",
+      "position": 10,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1ym7y7d",
+      "title": "Daily Mini - December 16, 2026",
+      "author": "crosswordchef",
+      "body": "",
+      "url": "/r/CrosswordChef/comments/1ym7y7d/daily_mini_december_16_2026/",
+      "score": 36,
+      "comment_count": 26,
+      "age": "1天前",
+      "created": "2026-12-16T12:00:37.518000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/a2501499e5eb757794c1e19d.webp",
+      "flair": "",
+      "color": "",
+      "position": 11,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1ylemma",
+      "title": "Daily Mini - December 15, 2026",
+      "author": "crosswordchef",
+      "body": "",
+      "url": "/r/CrosswordChef/comments/1ylemma/daily_mini_december_15_2026/",
+      "score": 45,
+      "comment_count": 20,
+      "age": "2天前",
+      "created": "2026-12-15T12:00:37.147000+0000",
+      "image": "",
+      "avatar": "/static/wave2_a/a2501499e5eb757794c1e19d.webp",
+      "flair": "",
+      "color": "",
+      "position": 12,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1qp366e",
+      "title": "Word Strands - Global Leaderboard",
+      "author": "YanTsab",
+      "body": "",
+      "url": "/r/DailyGrid/comments/1qp366e/word_strands_global_leaderboard/",
+      "score": 182,
+      "comment_count": 231,
+      "age": "1年前",
+      "created": "2026-01-28T05:58:26.225000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 10,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1yn7c9p",
+      "title": "Art supplies - Strands Puzzle by u/FarceMultiplier",
+      "author": "FarceMultiplier",
+      "body": "",
+      "url": "/r/DailyGrid/comments/1yn7c9p/art_supplies_strands_puzzle_by_ufarcemultiplier/",
+      "score": 5,
+      "comment_count": 9,
+      "age": "1小时前",
+      "created": "2026-12-17T16:49:00.224000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 11,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1y0yvu1",
+      "title": "Words that describe themselves in this puzzle - Strands Puzzle by u/ThemeShark",
+      "author": "ThemeShark",
+      "body": "",
+      "url": "/r/DailyGrid/comments/1y0yvu1/words_that_describe_themselves_in_this_puzzle/",
+      "score": 125,
+      "comment_count": 80,
+      "age": "27天前",
+      "created": "2026-11-20T09:13:09.944000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 12,
+      "kind": "customPost",
+      "gallery": []
+    },
+    {
+      "id": "1yn075w",
+      "title": "Things you find in a resort - Strands Puzzle by u/WyvernStardust",
+      "author": "WyvernStardust",
+      "body": "",
+      "url": "/r/DailyGrid/comments/1yn075w/things_you_find_in_a_resort_strands_puzzle_by/",
+      "score": 10,
+      "comment_count": 20,
+      "age": "7小时前",
+      "created": "2026-12-17T11:10:29.774000+0000",
+      "image": "",
+      "avatar": "",
+      "flair": "",
+      "color": "",
+      "position": 13,
+      "kind": "customPost",
+      "gallery": []
+    }
+  ],
+  "comments": {
+    "od88ygq": [
+      "1qp366e",
+      "",
+      "Haunting-Syrup-8308",
+      "How are points awarded",
+      16,
+      "2026-03-30T00:34:40.288000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "ooo4w23": [
+      "1qp366e",
+      "od88ygq",
+      "Adventure_Palace",
+      "I finally figured it out. You get 1350 points for solving a puzzle without any bonus words. You get 30 points for each bonus word. I haven't yet figured out whether points get taken off if you use hints or get wrong answers, so I can test that next.",
+      21,
+      "2026-05-29T23:53:48.227000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "oyrh1my": [
+      "1qp366e",
+      "ooo4w23",
+      "Playful_Event_1737",
+      "I love that you took time to figure this out! Thanks for sharing what you learned!",
+      13,
+      "2026-07-20T22:29:16.627000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "pd3iljh": [
+      "1qp366e",
+      "oyrh1my",
+      "heyits_emily",
+      "Not you being the top on the all-time global leaderboard! Feels like I’m in the presence of royalty!👑",
+      6,
+      "2026-09-30T22:29:09.122000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "pd3peol": [
+      "1qp366e",
+      "pd3iljh",
+      "Playful_Event_1737",
+      "Not at all. I’m simply a person with too much time on her hands after work and on weekends! 😂",
+      5,
+      "2026-09-30T23:05:24.355000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "pe1qv7r": [
+      "1qp366e",
+      "pd3peol",
+      "Dismal_Mail3322",
+      "Ground control to major Tom!",
+      2,
+      "2026-10-05T16:56:23.235000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "pdklpnc": [
+      "1qp366e",
+      "pdhywmx",
+      "heyits_emily",
+      "Heyooo🫶",
+      1,
+      "2026-10-03T08:01:48.219000+0000",
+      "",
+      ""
+    ],
+    "pdfapop": [
+      "1qp366e",
+      "oyrh1my",
+      "ExiledOdin",
+      "How do I play",
+      3,
+      "2026-10-02T14:58:50.075000+0000",
+      "/static/wave2_a/478bd5acc62985807dde8293.png",
+      ""
+    ],
+    "pe6r4m4": [
+      "1qp366e",
+      "pdfapop",
+      "CujoSound",
+      "Same here - first thing I see is a leaderboard and no obvious button to press - UX designer is UX Disappointed (Which I'm not, but still disappointed)",
+      3,
+      "2026-10-06T09:30:26.657000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "ped89f0": [
+      "1qp366e",
+      "pe6r4m4",
+      "hotlou",
+      "I went to a past post in this subreddit and it let me play but I don't know if it was today's",
+      1,
+      "2026-10-07T04:34:18.821000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "pf54fzc": [
+      "1qp366e",
+      "pe6r4m4",
+      "Nametheft",
+      "Its just to Ieft cIick on Ietters",
+      1,
+      "2026-10-10T23:25:18.527000+0000",
+      "",
+      ""
+    ],
+    "pf8wbsj": [
+      "1qp366e",
+      "pf54fzc",
+      "CujoSound",
+      "To the left ??? There is still only a leader board ???",
+      1,
+      "2026-10-11T14:18:11.251000+0000",
+      "",
+      ""
+    ],
+    "pfa4kjx": [
+      "1qp366e",
+      "pf8wbsj",
+      "Nametheft",
+      "If yöu cant see the games, then cIick ön the IittIe r/daiIygrid at the töp",
+      2,
+      "2026-10-11T17:24:41.944000+0000",
+      "",
+      ""
+    ],
+    "pf93rvg": [
+      "1qp366e",
+      "pf8wbsj",
+      "Nametheft",
+      "If you are reading the comments I guess. Dont cIick on the Ieaderboard, just scroII down, the puzzIes are beIow it",
+      1,
+      "2026-10-11T14:52:05.547000+0000",
+      "",
+      ""
+    ],
+    "pf54b16": [
+      "1qp366e",
+      "pdfapop",
+      "Nametheft",
+      "Just choose a game and start cIicking on a row of Ietters that form a word",
+      1,
+      "2026-10-10T23:24:35.518000+0000",
+      "",
+      ""
+    ],
+    "pdq6qlz": [
+      "1qp366e",
+      "oyrh1my",
+      "HotEntertainer1580",
+      "Knock knock",
+      1,
+      "2026-10-04T01:52:58.251000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "pe1rgem": [
+      "1qp366e",
+      "pdq6qlz",
+      "Dismal_Mail3322",
+      "Who’s there",
+      1,
+      "2026-10-05T16:58:47.297000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "pek6css": [
+      "1qp366e",
+      "pegt7iw",
+      "Playful_Event_1737",
+      "This made me giggle! 🤭",
+      1,
+      "2026-10-08T02:31:59.099000+0000",
+      "",
+      ""
+    ],
+    "ooocjs5": [
+      "1qp366e",
+      "ooo4w23",
+      "Haunting-Syrup-8308",
+      "Thank you.",
+      2,
+      "2026-05-30T00:38:11.299000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "ooq9b23": [
+      "1qp366e",
+      "ooocjs5",
+      "Adventure_Palace",
+      "And it turns out you lose 220 points for a wrong answer (I was interested in knowing how the scoring works, so I've been doing tests by checking how much my score would have gone up by and then doing calculations to work out the changes if I do different things). A loss of 220 points per wrong answer is quite harsh!\n\nEdit: and you lose 100 points per hint.",
+      7,
+      "2026-05-30T08:50:59.257000+0000",
+      "/static/wave2_a/478bd5acc62985807dde8293.png",
+      ""
+    ],
+    "opqp719": [
+      "1qp366e",
+      "ooq9b23",
+      "SkullDump",
+      "220 is really harsh! I normally have 2-3 wrong answers just due to mistyping bonus words. Looks like I’ll have slow down my typing if I’m losing that many points each time.",
+      8,
+      "2026-06-04T16:43:58.657000+0000",
+      "/static/wave2_a/478bd5acc62985807dde8293.png",
+      ""
+    ],
+    "19rrbkiacp82q": [
+      "1qp366e",
+      "od88ygq",
+      "Honest_One_6799",
+      "i dont know",
+      1,
+      "2026-10-28T01:40:06.451000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "pdy27dq": [
+      "1qp366e",
+      "od88ygq",
+      "orthoda",
+      "cool",
+      1,
+      "2026-10-05T03:34:41.612000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "pe8fq82": [
+      "1qp366e",
+      "od88ygq",
+      "LaloINT",
+      "Cool",
+      1,
+      "2026-10-06T15:05:15.298000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "pe8tc76": [
+      "1qp366e",
+      "od88ygq",
+      "Husqvarna1969",
+      "It’s all in the mind. N it’s over matter.",
+      1,
+      "2026-10-06T16:01:53.865000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "pd3s0wd": [
+      "1qp366e",
+      "od88ygq",
+      "ezmodex_art",
+      "hello",
+      0,
+      "2026-09-30T23:19:43.061000+0000",
+      "",
+      ""
+    ],
+    "opa2ghw": [
+      "1qp366e",
+      "",
+      "Normal-Shirt-3776",
+      "Anyone else having issues with the leaderboard not loading?",
+      7,
+      "2026-06-02T08:13:32.757000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "pdjkl3l": [
+      "1qp366e",
+      "opa2ghw",
+      "TableTopGamesFanNo1",
+      "Why are you so damn negative",
+      1,
+      "2026-10-03T03:21:35.508000+0000",
+      "/static/wave2_a/696c30741b721a010a578ec4.png",
+      ""
+    ],
+    "pedpjzg": [
+      "1qp366e",
+      "pdjkl3l",
+      "Tough_Spell_588",
+      "i dont understand too, why are some people are so nevative",
+      1,
+      "2026-10-07T06:40:37.624000+0000",
+      "",
+      ""
+    ],
+    "pe05amd": [
+      "1qp366e",
+      "",
+      "DeadStrikes",
+      "Please try to spell correctly in the puzzles otherwise is just annoying. 5 puzzles that I played today had misspelled words for us to find...",
+      4,
+      "2026-10-05T12:43:12.232000+0000",
+      "/static/wave2_a/585708fa3d5da082bb80192b.webp",
+      ""
+    ],
+    "oj08j7w": [
+      "1qp366e",
+      "",
+      "G210221",
+      "Absolutely delighted u/cuntmunchingcunt is top of this leader board",
+      4,
+      "2026-04-29T20:18:58.373000+0000",
+      "/static/wave2_a/c419b5ffc7f0ea613a7907a3.webp",
+      ""
+    ],
+    "oczxeh0": [
+      "1qp366e",
+      "",
+      "n1l3-1983",
+      "Top 20 all time. Whoop",
+      3,
+      "2026-03-28T18:25:20.906000+0000",
+      "",
+      ""
+    ],
+    "ooxgblx": [
+      "1qp366e",
+      "",
+      "Beginning-Rub8349",
+      "Whenever I try to create a puzzle, I can't get past the 1st step! I add all my words, and the grid is completely covered. I see a message that I can proceed to the next step but I can't physically press the Next button!! It won't activate. Can anyone help? Is it because I have an android phone?",
+      3,
+      "2026-05-31T12:02:12.553000+0000",
+      "/static/wave2_a/30c2f5411f47d11e10e8a021.webp",
+      ""
+    ],
+    "opcwfc3": [
+      "1qp366e",
+      "ooxgblx",
+      "Unusual_Excitement_4",
+      "One of the words has to be a spangram, unless you do that you cant proceed to the next step",
+      5,
+      "2026-06-02T17:38:50.915000+0000",
+      "/static/wave2_a/30c2f5411f47d11e10e8a021.webp",
+      ""
+    ],
+    "opdu3mf": [
+      "1qp366e",
+      "opcwfc3",
+      "Beginning-Rub8349",
+      "Thank you, I'll try again.",
+      2,
+      "2026-06-02T20:08:53.405000+0000",
+      "/static/wave2_a/30c2f5411f47d11e10e8a021.webp",
+      ""
+    ],
+    "pgoajmm": [
+      "1qp366e",
+      "",
+      "CrystalMethCurry",
+      "How do I play this? Every time I check, it just shows me the leaderboard",
+      3,
+      "2026-10-14T12:10:58.219000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "pgofc67": [
+      "1qp366e",
+      "pgoajmm",
+      "YanTsab",
+      "Go to the sub. You're currently on the leaderboard post",
+      3,
+      "2026-10-14T12:36:49.050000+0000",
+      "/static/wave2_a/c6a14e965478072655b2a419.webp",
+      ""
+    ],
+    "pgoi42r": [
+      "1qp366e",
+      "pgofc67",
+      "CrystalMethCurry",
+      "Thank you",
+      2,
+      "2026-10-14T12:51:09.557000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "19sorxinea04k": [
+      "1qp366e",
+      "",
+      "RefusePlenty9589",
+      "抱歉，加载此视频时出错了。\n\nI will just leave this here",
+      2,
+      "2026-11-15T19:42:05.474000+0000",
+      "/static/wave2_a/df3d4f7b5666b5d9d5368dd2.webp",
+      ""
+    ],
+    "oooidt9": [
+      "1qp366e",
+      "",
+      "mysticmedley",
+      "How do people post their stats for the games? I can’t figure it out",
+      2,
+      "2026-05-30T01:11:43.526000+0000",
+      "",
+      ""
+    ],
+    "oooj2bo": [
+      "1qp366e",
+      "oooidt9",
+      "mysticmedley",
+      "Never mind. I got it",
+      2,
+      "2026-05-30T01:15:43.922000+0000",
+      "",
+      ""
+    ],
+    "peg5w46": [
+      "1qp366e",
+      "oooj2bo",
+      "emiemifo",
+      "Can you explain please?",
+      2,
+      "2026-10-07T15:30:09.314000+0000",
+      "",
+      ""
+    ],
+    "peg66zv": [
+      "1qp366e",
+      "peg5w46",
+      "emiemifo",
+      "Never mind also got it - for anyone wondering when your stats come up there's a comment button, just click that!",
+      2,
+      "2026-10-07T15:31:24.282000+0000",
+      "",
+      ""
+    ],
+    "19tb6xaimnl7m": [
+      "1qp366e",
+      "",
+      "Dry-Mission-5542",
+      "I saw one person do a hidden word, how do you do this?",
+      1,
+      "2026-11-28T09:15:01.528000+0000",
+      "/static/wave2_a/f1e7ead9e5292b8f81ba7d90.webp",
+      ""
+    ],
+    "pd6itwo": [
+      "1qp366e",
+      "",
+      "Bob_the_Octopus",
+      "Tank your for all help",
+      1,
+      "2026-10-01T10:24:31.630000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "pd6w5t4": [
+      "1qp366e",
+      "",
+      "MyVideoBot_1010",
+      "nice game...",
+      1,
+      "2026-10-01T11:53:35.252000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "pd6yij1": [
+      "1qp366e",
+      "",
+      "hereddit6",
+      "I followed the red dot and clicked on the game. But I don’t see a game anywhere.",
+      1,
+      "2026-10-01T12:07:29.400000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "pd760f3": [
+      "1qp366e",
+      "",
+      "Parking_Zebra1089",
+      "hello",
+      1,
+      "2026-10-01T12:48:58.692000+0000",
+      "/static/wave2_a/93663ee9dcf899166de2f3cf.png",
+      ""
+    ],
+    "pd7qlzr": [
+      "1qp366e",
+      "",
+      "RUSSY09",
+      "Hi",
+      1,
+      "2026-10-01T14:28:47.996000+0000",
+      "/static/wave2_a/0ac0e4d4cb66abcfe8acaec2.png",
+      ""
+    ],
+    "pd7xayk": [
+      "1qp366e",
+      "",
+      "Dismal-Horse-789",
+      "Hi",
+      1,
+      "2026-10-01T14:59:02.574000+0000",
+      "/static/wave2_a/696c30741b721a010a578ec4.png",
+      ""
+    ],
+    "pd81cyt": [
+      "1qp366e",
+      "",
+      "Character-Formal-791",
+      "Workers comp capping officer income",
+      1,
+      "2026-10-01T15:17:09.526000+0000",
+      "",
+      ""
+    ],
+    "pdag9bt": [
+      "1qp366e",
+      "",
+      "Long-Park-4524",
+      "What's all this? I don't get it.",
+      1,
+      "2026-10-01T21:29:50.665000+0000",
+      "/static/wave2_a/0ac0e4d4cb66abcfe8acaec2.png",
+      ""
+    ],
+    "pdbcnd0": [
+      "1qp366e",
+      "",
+      "GoodDeparture9441",
+      "hola",
+      1,
+      "2026-10-02T00:17:59.296000+0000",
+      "/static/wave2_a/478bd5acc62985807dde8293.png",
+      ""
+    ],
+    "pdclxe0": [
+      "1qp366e",
+      "",
+      "activefires",
+      "How to play the game",
+      1,
+      "2026-10-02T04:26:29.407000+0000",
+      "",
+      ""
+    ],
+    "pdepj0l": [
+      "1qp366e",
+      "",
+      "diegosilvasd",
+      "Gera decalque",
+      1,
+      "2026-10-02T13:23:02.934000+0000",
+      "/static/wave2_a/478bd5acc62985807dde8293.png",
+      ""
+    ],
+    "pdqfbtl": [
+      "1qp366e",
+      "pdepj0l",
+      "HippieMe67",
+      "Cool",
+      1,
+      "2026-10-04T02:43:10.612000+0000",
+      "",
+      ""
+    ],
+    "pdfujug": [
+      "1qp366e",
+      "",
+      "Immortal_viking9403",
+      "Yoooo gng first day in reddit",
+      1,
+      "2026-10-02T16:23:49.911000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "19sx1op6yyb5w": [
+      "1y0yvu1",
+      "",
+      "Juaniiico",
+      "bro said double u lmfaaaao. great puzzle honestly",
+      17,
+      "2026-11-20T10:57:48.554000+0000",
+      "",
+      ""
+    ],
+    "19sx1y73n4268": [
+      "1y0yvu1",
+      "19sx1op6yyb5w",
+      "ThemeShark",
+      "Thanks! You need to spolier part of your comment btw.",
+      5,
+      "2026-11-20T11:03:43.443000+0000",
+      "",
+      ""
+    ],
+    "19sxl5c439i4g": [
+      "1y0yvu1",
+      "19sx1y73n4268",
+      "Juaniiico",
+      "idk how to do that",
+      2,
+      "2026-11-20T18:14:09.205000+0000",
+      "",
+      ""
+    ],
+    "19sxov86vexac": [
+      "1y0yvu1",
+      "19sxl5c439i4g",
+      "Hatsjekidee",
+      "Put your text between >! and the reverse on the other side",
+      2,
+      "2026-11-20T19:37:32.305000+0000",
+      "",
+      ""
+    ],
+    "19sx1xhozak1s": [
+      "1y0yvu1",
+      "",
+      "MuchNefariousness285",
+      "Quite enjoyed this theme mate, best idea in a while\n\nDefinitely had a \"What the hells a doubleu...oh you mfer\"\n\nLovely work",
+      13,
+      "2026-11-20T11:03:17.072000+0000",
+      "/static/wave2_a/696c30741b721a010a578ec4.png",
+      ""
+    ],
+    "19swxi5vfh0ck": [
+      "1y0yvu1",
+      "",
+      "Boaby1",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 14\n\n🔍 Hints used: 2\n\n📈 Success rate: 100% (22/22)\n\nHaha 😂 that was quite fun! I didn't get the title at first, then got one of the words and it clicked!",
+      5,
+      "2026-11-20T09:24:03.459000+0000",
+      "",
+      ""
+    ],
+    "19swzb8jv8uf6": [
+      "1y0yvu1",
+      "",
+      "Agreeable_Falcon1044",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 9\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 3\n\n📈 Success rate: 94% (17/18)\n\nDoubleu?",
+      3,
+      "2026-11-20T10:04:35.090000+0000",
+      "",
+      ""
+    ],
+    "19swzea02ku10": [
+      "1y0yvu1",
+      "19swzb8jv8uf6",
+      "ThemeShark",
+      "Also known as w. Just a bit of sillyness",
+      5,
+      "2026-11-20T10:06:28.695000+0000",
+      "",
+      ""
+    ],
+    "19sx19onxp91g": [
+      "1y0yvu1",
+      "19swzea02ku10",
+      "Agreeable_Falcon1044",
+      "I’m slow lol",
+      1,
+      "2026-11-20T10:48:27.499000+0000",
+      "",
+      ""
+    ],
+    "19swxvz1reyv5": [
+      "1y0yvu1",
+      "",
+      "Fittlesnapper94",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 39\n\n📈 Success rate: 100% (47/47)\n\n🏆 Solved without hints!",
+      2,
+      "2026-11-20T09:32:39.512000+0000",
+      "/static/wave2_a/830182dc1755411a205b9737.webp",
+      ""
+    ],
+    "19sx0wk6pd79f": [
+      "1y0yvu1",
+      "",
+      "EgglyBagelFace721",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 9\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 3\n\n📈 Success rate: 94% (17/18)\n\nWe're certainly taking some creative liberties here lol",
+      2,
+      "2026-11-20T10:40:17.083000+0000",
+      "",
+      ""
+    ],
+    "19swyj01u9rsw": [
+      "1y0yvu1",
+      "",
+      "daveoxford",
+      "Wrench?",
+      3,
+      "2026-11-20T09:46:59.991000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "19swz61m6axok": [
+      "1y0yvu1",
+      "19swyj01u9rsw",
+      "ThemeShark",
+      "You need to spoiler your comment btw I admit wrench is a bit awkward, but I think the shape looks enough like a wrench to get away with it. Your free to disagree of course.",
+      4,
+      "2026-11-20T10:01:21.055000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "19swzabohcl4w": [
+      "1y0yvu1",
+      "19swz61m6axok",
+      "daveoxford",
+      "Fair play!",
+      2,
+      "2026-11-20T10:04:00.968000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "19swx0ok7n6de": [
+      "1y0yvu1",
+      "",
+      "word-strands",
+      "Welcome to Daily Grid, the word-finding game!\n\nFind all the themed words by tracing paths through adjacent letters in the grid (you can move horizontally, vertically, or diagonally).\n\nThe spangram is a special word that must span from one edge of the board to the opposing edge, and splits the board in two!\n\nYou can also collect hints by finding extra valid words that aren’t part of the puzzle’s themed words - every three of these bonus words earns you one hint.\n\nGood luck!",
+      1,
+      "2026-11-20T09:13:10.252000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "19swxq8mai0w0": [
+      "1y0yvu1",
+      "",
+      "FrostyFlamingo973",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 26\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 8\n\n📈 Success rate: 97% (34/35)",
+      1,
+      "2026-11-20T09:29:05.245000+0000",
+      "",
+      ""
+    ],
+    "19swy2b1i9xc4": [
+      "1y0yvu1",
+      "",
+      "AdKindly8814",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 6\n\n🔍 Hints used: 2\n\n📈 Success rate: 100% (14/14)",
+      1,
+      "2026-11-20T09:36:36.163000+0000",
+      "/static/wave2_a/cbae368fb9b80450aef6365e.webp",
+      ""
+    ],
+    "19swy3g8b90qo": [
+      "1y0yvu1",
+      "",
+      "DAN_MASTER101",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 24\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 4\n\n📈 Success rate: 97% (32/33)",
+      1,
+      "2026-11-20T09:37:18.914000+0000",
+      "/static/wave2_a/42ef1ff73a8ceb638eab77bb.webp",
+      ""
+    ],
+    "19swyb06w0p39": [
+      "1y0yvu1",
+      "",
+      "cindybubbles",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 13\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 4\n\n📈 Success rate: 95% (21/22)",
+      1,
+      "2026-11-20T09:42:01.202000+0000",
+      "",
+      ""
+    ],
+    "19swz4b3cjqx0": [
+      "1y0yvu1",
+      "",
+      "maxence0801",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 1\n\n📈 Success rate: 100% (9/9)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T10:00:16.159000+0000",
+      "",
+      ""
+    ],
+    "19swzeu4pdf5s": [
+      "1y0yvu1",
+      "",
+      "StrangeGrass9878",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 13\n\n📈 Success rate: 100% (21/21)\n\n🏆 Solved without hints!\n\nHonestly so fun and creative, my favorite of these quizzes I’ve played in recent months",
+      1,
+      "2026-11-20T10:06:49.589000+0000",
+      "/static/wave2_a/4b956bf1f6cc0fd327bcb597.webp",
+      ""
+    ],
+    "19swzs8im7if7": [
+      "1y0yvu1",
+      "",
+      "regxx1",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 18\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 6\n\n📈 Success rate: 96% (26/27)",
+      1,
+      "2026-11-20T10:15:10.293000+0000",
+      "",
+      ""
+    ],
+    "19sx07kneq8eb": [
+      "1y0yvu1",
+      "",
+      "Daddynaughtyboy",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 12\n\n🔍 Hints used: 4\n\n📈 Success rate: 100% (20/20)",
+      1,
+      "2026-11-20T10:24:43.391000+0000",
+      "",
+      ""
+    ],
+    "19sx0c6j2hfk4": [
+      "1y0yvu1",
+      "",
+      "BirthdaySalt2112",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 35\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 4\n\n📈 Success rate: 98% (43/44)",
+      1,
+      "2026-11-20T10:27:35.569000+0000",
+      "",
+      ""
+    ],
+    "19sx0io9vfdvn": [
+      "1y0yvu1",
+      "",
+      "Dave_green87",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 14\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 4\n\n📈 Success rate: 92% (22/24)",
+      1,
+      "2026-11-20T10:31:38.189000+0000",
+      "",
+      ""
+    ],
+    "19sx150elxeyp": [
+      "1y0yvu1",
+      "",
+      "WilliamTee",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 1\n\n📈 Success rate: 100% (9/9)\n\n🏆 Solved without hints!\n\nNovel",
+      1,
+      "2026-11-20T10:45:32.853000+0000",
+      "",
+      ""
+    ],
+    "19sx16krgpfk5": [
+      "1y0yvu1",
+      "",
+      "Sonic_Old_Age",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 5\n\n❌ Invalid attempts: 2\n\n📈 Success rate: 87% (13/15)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T10:46:31.350000+0000",
+      "/static/wave2_a/16ba04ef57a74ad67d840e50.webp",
+      ""
+    ],
+    "19sx19ynpbrwl": [
+      "1y0yvu1",
+      "",
+      "KitsugaiSese",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 1\n\n❌ Invalid attempts: 1\n\n📈 Success rate: 90% (9/10)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T10:48:37.875000+0000",
+      "/static/wave2_a/b915c03eea22835489a03f21.webp",
+      ""
+    ],
+    "19sx1kibgqnsw": [
+      "1y0yvu1",
+      "",
+      "[已删除]",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 27\n\n❌ Invalid attempts: 9\n\n🔍 Hints used: 9\n\n📈 Success rate: 80% (35/44)",
+      1,
+      "2026-11-20T10:55:11.950000+0000",
+      "",
+      ""
+    ],
+    "19sx1p9l6cw03": [
+      "1y0yvu1",
+      "",
+      "Strange-Memory-9675",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 6\n\n📈 Success rate: 100% (14/14)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T10:58:09.724000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "19sx1zlkni328": [
+      "1y0yvu1",
+      "",
+      "Ok-Chef-4983",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 24\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 8\n\n📈 Success rate: 94% (32/34)",
+      1,
+      "2026-11-20T11:04:35.834000+0000",
+      "/static/wave2_a/86ab1b9968456d72e1b3a6bd.png",
+      ""
+    ],
+    "19sx202jf6aro": [
+      "1y0yvu1",
+      "",
+      "plenfiru",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 11\n\n🔍 Hints used: 3\n\n📈 Success rate: 100% (19/19)",
+      1,
+      "2026-11-20T11:04:53.444000+0000",
+      "",
+      ""
+    ],
+    "19sx23m46qccl": [
+      "1y0yvu1",
+      "",
+      "noreallyitsme_00",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 2\n\n📈 Success rate: 100% (10/10)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T11:07:05.865000+0000",
+      "",
+      ""
+    ],
+    "19sx245e0s003": [
+      "1y0yvu1",
+      "",
+      "PuzzleheadedTap1794",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 6\n\n🔍 Hints used: 2\n\n📈 Success rate: 100% (14/14)\n\n…",
+      1,
+      "2026-11-20T11:07:25.869000+0000",
+      "",
+      ""
+    ],
+    "19sx2jiulus5g": [
+      "1y0yvu1",
+      "",
+      "auclairl",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 22\n\n❌ Invalid attempts: 5\n\n🔍 Hints used: 4\n\n📈 Success rate: 86% (30/35)\n\nHonestly one of the best I've seen",
+      1,
+      "2026-11-20T11:17:00.345000+0000",
+      "",
+      ""
+    ],
+    "19sx2jx53fw1t": [
+      "1y0yvu1",
+      "",
+      "Sevratio",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 13\n\n❌ Invalid attempts: 3\n\n🔍 Hints used: 4\n\n📈 Success rate: 88% (21/24)",
+      1,
+      "2026-11-20T11:17:15.179000+0000",
+      "",
+      ""
+    ],
+    "19sx2vokib01s": [
+      "1y0yvu1",
+      "",
+      "PerceptionNew6465",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 8\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 2\n\n📈 Success rate: 89% (16/18)",
+      1,
+      "2026-11-20T11:24:34.685000+0000",
+      "",
+      ""
+    ],
+    "19sx2y2qiykn6": [
+      "1y0yvu1",
+      "",
+      "wbelles",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 10\n\n🔍 Hints used: 3\n\n📈 Success rate: 100% (18/18)",
+      1,
+      "2026-11-20T11:26:04.125000+0000",
+      "/static/wave2_a/84ad7ae6b7a7f228d0267b73.webp",
+      ""
+    ],
+    "19sx38k0juxa8": [
+      "1y0yvu1",
+      "",
+      "Far_Combination_1866",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 25\n\n❌ Invalid attempts: 6\n\n📈 Success rate: 85% (33/39)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T11:32:35.728000+0000",
+      "/static/wave2_a/86ab1b9968456d72e1b3a6bd.png",
+      ""
+    ],
+    "19sx3a50jg35u": [
+      "1y0yvu1",
+      "",
+      "Ellieanna",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 9\n\n🔍 Hints used: 3\n\n📈 Success rate: 100% (17/17)",
+      1,
+      "2026-11-20T11:33:34.893000+0000",
+      "",
+      ""
+    ],
+    "19sx3m9znzhmq": [
+      "1y0yvu1",
+      "",
+      "Careless-Complex-768",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 6\n\n📈 Success rate: 100% (14/14)\n\n🏆 Solved without hints!\n\nThat was fun!",
+      1,
+      "2026-11-20T11:41:08.460000+0000",
+      "",
+      ""
+    ],
+    "19sx4qtyc98g4": [
+      "1y0yvu1",
+      "",
+      "nekoandCJ",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 13\n\n❌ Invalid attempts: 6\n\n🔍 Hints used: 4\n\n📈 Success rate: 78% (21/27)\n\nFound goku wasn't a bonus word",
+      1,
+      "2026-11-20T12:06:23.860000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "19sx6ohymu8zn": [
+      "1y0yvu1",
+      "",
+      "Stunning-Adagio-2724",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 1\n\n📈 Success rate: 100% (9/9)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T12:49:47.099000+0000",
+      "/static/wave2_a/86ab1b9968456d72e1b3a6bd.png",
+      ""
+    ],
+    "19sx87x9qy41u": [
+      "1y0yvu1",
+      "",
+      "Relative-Cricket-543",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 1\n\n📈 Success rate: 100% (9/9)\n\n🏆 Solved without hints!\n\nThese were mostly fun. Two were a bit of an annoying stretch 😂",
+      1,
+      "2026-11-20T13:24:18.170000+0000",
+      "/static/wave2_a/86ab1b9968456d72e1b3a6bd.png",
+      ""
+    ],
+    "19sxb0pkh4f7n": [
+      "1y0yvu1",
+      "",
+      "Tiberium600",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 0\n\n📈 Success rate: 100% (8/8)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T14:27:04.238000+0000",
+      "",
+      ""
+    ],
+    "19sxelyzqwef5": [
+      "1y0yvu1",
+      "",
+      "Beautiful-Raisin3733",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 25\n\n❌ Invalid attempts: 6\n\n🔍 Hints used: 3\n\n📈 Success rate: 85% (33/39)",
+      1,
+      "2026-11-20T15:47:34.355000+0000",
+      "",
+      ""
+    ],
+    "19sxfqp93yeww": [
+      "1y0yvu1",
+      "",
+      "DowntownTemporary231",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 7\n\n🔍 Hints used: 2\n\n📈 Success rate: 100% (15/15)\n\nInteresting idea.",
+      1,
+      "2026-11-20T16:12:56.291000+0000",
+      "/static/wave2_a/b5e1fc905356685e42e597d3.webp",
+      ""
+    ],
+    "19sxg2irr0fsw": [
+      "1y0yvu1",
+      "",
+      "TokyoFlip",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 4\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 1\n\n📈 Success rate: 92% (12/13)\n\nVery well thought out!",
+      1,
+      "2026-11-20T16:20:17.965000+0000",
+      "/static/wave2_a/0c72e02629d26fdbda9c5121.png",
+      ""
+    ],
+    "19sxgt6s65g5g": [
+      "1y0yvu1",
+      "",
+      "Nerv0usWreck",
+      "This was great",
+      1,
+      "2026-11-20T16:36:54.428000+0000",
+      "/static/wave2_a/9887f56882e349967b420b98.webp",
+      ""
+    ],
+    "19sxoe8yq4but": [
+      "1y0yvu1",
+      "",
+      "Aggressive_Loquat_12",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 20\n\n❌ Invalid attempts: 3\n\n🔍 Hints used: 3\n\n📈 Success rate: 90% (28/31)",
+      1,
+      "2026-11-20T19:26:57.870000+0000",
+      "",
+      ""
+    ],
+    "19sxqa1mwzq4l": [
+      "1y0yvu1",
+      "",
+      "McAttack93",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 12\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 4\n\n📈 Success rate: 91% (20/22)\n\nWas stuck on the longest one for way toooo long!! That’s brilliant",
+      1,
+      "2026-11-20T20:09:11.217000+0000",
+      "",
+      ""
+    ],
+    "19sxsvp8cbk75": [
+      "1y0yvu1",
+      "",
+      "[已删除]",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 17\n\n📈 Success rate: 100% (25/25)\n\n🏆 Solved without hints!",
+      1,
+      "2026-11-20T21:07:30.832000+0000",
+      "",
+      ""
+    ],
+    "19sxvyqf5639g": [
+      "1y0yvu1",
+      "",
+      "Conscious-Shake-1848",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 1\n\n📈 Success rate: 100% (9/9)\n\n🏆 Solved without hints!\n\nThe setter gets a round of applause for the ingenuity and skill involved in creating this puzzle. Well done!",
+      1,
+      "2026-11-20T22:16:39.799000+0000",
+      "",
+      ""
+    ],
+    "19sxyhzvvafb7": [
+      "1y0yvu1",
+      "",
+      "Keiuu",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 4\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 1\n\n📈 Success rate: 86% (12/14)\n\nthis was very clever well done",
+      1,
+      "2026-11-20T23:13:30.015000+0000",
+      "",
+      ""
+    ],
+    "19sxzt0e799fn": [
+      "1y0yvu1",
+      "",
+      "mrodb7",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 5\n\n❌ Invalid attempts: 3\n\n🔍 Hints used: 1\n\n📈 Success rate: 81% (13/16)",
+      1,
+      "2026-11-20T23:42:46.790000+0000",
+      "/static/wave2_a/e2d0d90f6bddd54c928bed94.webp",
+      ""
+    ],
+    "19sxzvon3wsg5": [
+      "1y0yvu1",
+      "",
+      "Donkeh101",
+      "I almost threw my phone away with crisscross. Haha. Scissors? What is this?",
+      1,
+      "2026-11-20T23:44:26.689000+0000",
+      "",
+      ""
+    ],
+    "19sy4bssnip6s": [
+      "1y0yvu1",
+      "",
+      "TheVikingTaco",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 15\n\n❌ Invalid attempts: 4\n\n🔍 Hints used: 5\n\n📈 Success rate: 85% (23/27)",
+      1,
+      "2026-11-21T01:24:09.715000+0000",
+      "",
+      ""
+    ],
+    "19u98la9yk91c": [
+      "1yn075w",
+      "",
+      "Boaby1",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 12\n\n❌ Invalid attempts: 3\n\n📈 Success rate: 87% (20/23)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T11:14:40.375000+0000",
+      "",
+      ""
+    ],
+    "19u98mkvjmb42": [
+      "1yn075w",
+      "",
+      "soyhumano1",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 2\n\n📈 Success rate: 100% (10/10)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T11:15:28.744000+0000",
+      "",
+      ""
+    ],
+    "19u98ts9tivgi": [
+      "1yn075w",
+      "",
+      "sopitiu76",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 23\n\n📈 Success rate: 100% (31/31)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T11:19:57.990000+0000",
+      "",
+      ""
+    ],
+    "19u98zichpjnm": [
+      "1yn075w",
+      "",
+      "KendrickMcN",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 8\n\n📈 Success rate: 100% (16/16)\n\n🏆 Solved without hints!\n\nNice one!",
+      2,
+      "2026-12-17T11:23:31.889000+0000",
+      "",
+      ""
+    ],
+    "19u99egmthpkw": [
+      "1yn075w",
+      "",
+      "Tea_Earl_Grey_HotXXX",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 33\n\n🔍 Hints used: 3\n\n📈 Success rate: 100% (41/41)",
+      2,
+      "2026-12-17T11:32:50.615000+0000",
+      "",
+      ""
+    ],
+    "19u99wq5laegw": [
+      "1yn075w",
+      "",
+      "Historical_Sleep_392",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 0\n\n📈 Success rate: 100% (8/8)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T11:44:13.103000+0000",
+      "",
+      ""
+    ],
+    "19u9afrkyhznm": [
+      "1yn075w",
+      "",
+      "Ok_Bus8364",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 14\n\n❌ Invalid attempts: 1\n\n📈 Success rate: 96% (22/23)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T11:56:04.556000+0000",
+      "/static/wave2_a/478bd5acc62985807dde8293.png",
+      ""
+    ],
+    "19u9axvtfa668": [
+      "1yn075w",
+      "",
+      "bringthedoo",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 12\n\n🔍 Hints used: 1\n\n📈 Success rate: 100% (20/20)\n\nReally good one",
+      2,
+      "2026-12-17T12:07:21.557000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "19u9bl7aekfcw": [
+      "1yn075w",
+      "",
+      "Significant_Guest770",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 18\n\n❌ Invalid attempts: 8\n\n🔍 Hints used: 6\n\n📈 Success rate: 76% (26/34)",
+      2,
+      "2026-12-17T12:21:52.904000+0000",
+      "",
+      ""
+    ],
+    "19u9clv907phd": [
+      "1yn075w",
+      "",
+      "Playful_Event_1737",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 2\n\n📈 Success rate: 100% (10/10)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T12:44:42.985000+0000",
+      "",
+      ""
+    ],
+    "19u9d06ad0og1": [
+      "1yn075w",
+      "",
+      "fr3yababii33",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 24\n\n❌ Invalid attempts: 8\n\n🔍 Hints used: 6\n\n📈 Success rate: 80% (32/40)",
+      2,
+      "2026-12-17T12:53:37.578000+0000",
+      "",
+      ""
+    ],
+    "19u9da3qx63ls": [
+      "1yn075w",
+      "",
+      "SecureWorldliness794",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 10\n\n❌ Invalid attempts: 3\n\n📈 Success rate: 86% (18/21)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T12:59:48.611000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "19u9ecab6nveo": [
+      "1yn075w",
+      "",
+      "Newton_5566",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 24\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 8\n\n📈 Success rate: 94% (32/34)",
+      2,
+      "2026-12-17T13:23:35.368000+0000",
+      "/static/wave2_a/478bd5acc62985807dde8293.png",
+      ""
+    ],
+    "19u9fwb353rup": [
+      "1yn075w",
+      "",
+      "FrostyFlamingo973",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 13\n\n❌ Invalid attempts: 1\n\n📈 Success rate: 95% (21/22)\n\n🏆 Solved without hints!",
+      2,
+      "2026-12-17T13:58:28.723000+0000",
+      "",
+      ""
+    ],
+    "19u98el4uxznl": [
+      "1yn075w",
+      "",
+      "word-strands",
+      "Welcome to Daily Grid, the word-finding game!\n\nFind all the themed words by tracing paths through adjacent letters in the grid (you can move horizontally, vertically, or diagonally).\n\nThe spangram is a special word that must span from one edge of the board to the opposing edge, and splits the board in two!\n\nYou can also collect hints by finding extra valid words that aren’t part of the puzzle’s themed words - every three of these bonus words earns you one hint.\n\nGood luck!",
+      1,
+      "2026-12-17T11:10:30.076000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "19u9klc2f81j6": [
+      "1yn075w",
+      "",
+      "ActualSoberNorwegian",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 14\n\n📈 Success rate: 100% (22/22)\n\n🏆 Solved without hints!",
+      1,
+      "2026-12-17T15:43:44.754000+0000",
+      "",
+      ""
+    ],
+    "19u9lurr5cdkw": [
+      "1yn075w",
+      "",
+      "Fit-Concentrate6824",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 27\n\n📈 Success rate: 100% (35/35)\n\n🏆 Solved without hints!",
+      1,
+      "2026-12-17T16:12:02.548000+0000",
+      "",
+      ""
+    ],
+    "19u9mqex4k8n6": [
+      "1yn075w",
+      "",
+      "Accomplished-Park185",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 0\n\n❌ Invalid attempts: 1\n\n📈 Success rate: 89% (8/9)\n\n🏆 Solved without hints!\n\nWhat do you mean you don’t find buff men at a resort?",
+      1,
+      "2026-12-17T16:31:44.969000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "19u9n5kvhvg76": [
+      "1yn075w",
+      "",
+      "Aphrodisiac_fiend",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 3\n\n📈 Success rate: 100% (11/11)\n\n🏆 Solved without hints!",
+      1,
+      "2026-12-17T16:41:11.654000+0000",
+      "",
+      ""
+    ],
+    "19u9ormozfcn6": [
+      "1yn075w",
+      "",
+      "Tune_Punch",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 8\n\n💡 Bonus words: 18\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 6\n\n📈 Success rate: 93% (26/28)",
+      1,
+      "2026-12-17T17:17:20.826000+0000",
+      "",
+      ""
+    ],
+    "19u9ni4lttgua": [
+      "1yn7c9p",
+      "",
+      "word-strands",
+      "Welcome to Daily Grid, the word-finding game!\n\nFind all the themed words by tracing paths through adjacent letters in the grid (you can move horizontally, vertically, or diagonally).\n\nThe spangram is a special word that must span from one edge of the board to the opposing edge, and splits the board in two!\n\nYou can also collect hints by finding extra valid words that aren’t part of the puzzle’s themed words - every three of these bonus words earns you one hint.\n\nGood luck!",
+      1,
+      "2026-12-17T16:49:00.538000+0000",
+      "/static/wave2_a/7442b1f96974c61399b2a223.png",
+      ""
+    ],
+    "19u9nwgn6nr7l": [
+      "1yn7c9p",
+      "",
+      "Sonic_Old_Age",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 6\n\n🔍 Hints used: 2\n\n📈 Success rate: 100% (13/13)",
+      1,
+      "2026-12-17T16:57:56.170000+0000",
+      "/static/wave2_a/16ba04ef57a74ad67d840e50.webp",
+      ""
+    ],
+    "19u9o2ugilqio": [
+      "1yn7c9p",
+      "",
+      "SleepyPotatoDog",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 11\n\n🔍 Hints used: 1\n\n📈 Success rate: 100% (18/18)",
+      1,
+      "2026-12-17T17:01:54.712000+0000",
+      "/static/wave2_a/f23a2b351fc6e8f5d565cbcc.webp",
+      ""
+    ],
+    "19u9ob28girgh": [
+      "1yn7c9p",
+      "",
+      "SecureWorldliness794",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 8\n\n❌ Invalid attempts: 1\n\n🔍 Hints used: 1\n\n📈 Success rate: 94% (15/16)",
+      1,
+      "2026-12-17T17:07:01.719000+0000",
+      "/static/wave2_a/b4be5d320718a5e62a32e756.png",
+      ""
+    ],
+    "19u9oodjcmbgi": [
+      "1yn7c9p",
+      "",
+      "aggressiveRadish",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 1\n\n📈 Success rate: 100% (8/8)\n\n🏆 Solved without hints!\n\nWonderful!",
+      1,
+      "2026-12-17T17:15:19.221000+0000",
+      "",
+      ""
+    ],
+    "19u9p1l18scqp": [
+      "1yn7c9p",
+      "",
+      "Significant_Guest770",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 15\n\n❌ Invalid attempts: 6\n\n🔍 Hints used: 5\n\n📈 Success rate: 79% (22/28)",
+      1,
+      "2026-12-17T17:23:32.772000+0000",
+      "",
+      ""
+    ],
+    "19u9pgyvzafeo": [
+      "1yn7c9p",
+      "",
+      "Tune_Punch",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 23\n\n❌ Invalid attempts: 2\n\n🔍 Hints used: 7\n\n📈 Success rate: 94% (30/32)",
+      1,
+      "2026-12-17T17:33:07.657000+0000",
+      "",
+      ""
+    ],
+    "19u9po0k12s1s": [
+      "1yn7c9p",
+      "",
+      "richpieceofshit",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 5\n\n🔍 Hints used: 1\n\n📈 Success rate: 100% (12/12)",
+      1,
+      "2026-12-17T17:37:30.956000+0000",
+      "",
+      ""
+    ],
+    "19u9q2o8kdncx": [
+      "1yn7c9p",
+      "",
+      "agamottos",
+      "📊 My Puzzle Stats:\n\n✅ Theme words: 7\n\n💡 Bonus words: 2\n\n❌ Invalid attempts: 2\n\n📈 Success rate: 82% (9/11)\n\n🏆 Solved without hints!",
+      1,
+      "2026-12-17T17:46:38.675000+0000",
+      "/static/wave2_a/93663ee9dcf899166de2f3cf.png",
+      ""
+    ]
+  },
+  "ads": {
+    "1qp366e": [
+      "visa",
+      "The universe is full of surprises. Fraud doesn’t have to be one of them. Visa helps stop it before it starts. See Marvel Studios’ #AvengersDoomsday, in theaters December 18.",
+      "/static/wave2_a/52ce43e0d1d1dc96162f18d0.webp",
+      "/static/wave2_a/92ed028793e5be339aa2b46c.webp"
+    ],
+    "1y0yvu1": [
+      "airbnb",
+      "PSA: the big game is right around the corner and people are already looking for places to stay. See how much your place could make on Airbnb.",
+      "/static/wave2_a/f7c661c4495fb218da1469bf.webp",
+      "/static/wave2_a/ba21c8363f01d75bfa3fe58f.webp"
+    ],
+    "1yn075w": [
+      "monday_com",
+      "That little click on \"Done\" never gets old. Plan the work, track it, and close it out with your team in one place. Try monday.com free.",
+      "/static/wave2_a/cf13346fd816c91379aa0c79.webp",
+      "/static/wave2_a/2a7485ff98fdeb115f90e2f9.webp"
+    ],
+    "1yn7c9p": [
+      "AmericanExpress",
+      "Earn 5X points at prepaid ​hotels booked online ​through Amex Travel™. Terms apply.",
+      "/static/wave2_a/e76e5ecd5063d3947ab1216f.webp",
+      "/static/wave2_a/954dd394f73cf0c7ebcc95ba.webp"
+    ]
+  },
+  "docs": {
+    "thread/1qp366e": {
+      "ids": [
+        "od88ygq",
+        "ooo4w23",
+        "oyrh1my",
+        "pd3iljh",
+        "pd3peol",
+        "pe1qv7r",
+        "pdklpnc",
+        "pdfapop",
+        "pe6r4m4",
+        "ped89f0",
+        "pf54fzc",
+        "pf8wbsj",
+        "pfa4kjx",
+        "pf93rvg",
+        "pf54b16",
+        "pdq6qlz",
+        "pe1rgem",
+        "pek6css",
+        "ooocjs5",
+        "ooq9b23",
+        "opqp719",
+        "19rrbkiacp82q",
+        "pdy27dq",
+        "pe8fq82",
+        "pe8tc76",
+        "pd3s0wd",
+        "opa2ghw",
+        "pdjkl3l",
+        "pedpjzg",
+        "pe05amd",
+        "oj08j7w",
+        "oczxeh0",
+        "ooxgblx",
+        "opcwfc3",
+        "opdu3mf",
+        "pgoajmm",
+        "pgofc67",
+        "pgoi42r",
+        "19sorxinea04k",
+        "oooidt9",
+        "oooj2bo",
+        "peg5w46",
+        "peg66zv",
+        "19tb6xaimnl7m",
+        "pd6itwo",
+        "pd6w5t4",
+        "pd6yij1",
+        "pd760f3",
+        "pd7qlzr",
+        "pd7xayk",
+        "pd81cyt",
+        "pdag9bt",
+        "pdbcnd0",
+        "pdclxe0",
+        "pdepj0l",
+        "pdqfbtl",
+        "pdfujug"
+      ],
+      "more": []
+    },
+    "thread/1y0yvu1": {
+      "ids": [
+        "19sx1op6yyb5w",
+        "19sx1y73n4268",
+        "19sxl5c439i4g",
+        "19sxov86vexac",
+        "19sx1xhozak1s",
+        "19swxi5vfh0ck",
+        "19swzb8jv8uf6",
+        "19swzea02ku10",
+        "19sx19onxp91g",
+        "19swxvz1reyv5",
+        "19sx0wk6pd79f",
+        "19swyj01u9rsw",
+        "19swz61m6axok",
+        "19swzabohcl4w",
+        "19swx0ok7n6de",
+        "19swxq8mai0w0",
+        "19swy2b1i9xc4",
+        "19swy3g8b90qo",
+        "19swyb06w0p39",
+        "19swz4b3cjqx0",
+        "19swzeu4pdf5s",
+        "19swzs8im7if7",
+        "19sx07kneq8eb",
+        "19sx0c6j2hfk4",
+        "19sx0io9vfdvn",
+        "19sx150elxeyp",
+        "19sx16krgpfk5",
+        "19sx19ynpbrwl",
+        "19sx1kibgqnsw",
+        "19sx1p9l6cw03",
+        "19sx1zlkni328",
+        "19sx202jf6aro",
+        "19sx23m46qccl",
+        "19sx245e0s003",
+        "19sx2jiulus5g",
+        "19sx2jx53fw1t",
+        "19sx2vokib01s",
+        "19sx2y2qiykn6",
+        "19sx38k0juxa8",
+        "19sx3a50jg35u",
+        "19sx3m9znzhmq",
+        "19sx4qtyc98g4",
+        "19sx6ohymu8zn",
+        "19sx87x9qy41u",
+        "19sxb0pkh4f7n",
+        "19sxelyzqwef5",
+        "19sxfqp93yeww",
+        "19sxg2irr0fsw",
+        "19sxgt6s65g5g",
+        "19sxoe8yq4but",
+        "19sxqa1mwzq4l",
+        "19sxsvp8cbk75",
+        "19sxvyqf5639g",
+        "19sxyhzvvafb7",
+        "19sxzt0e799fn",
+        "19sxzvon3wsg5",
+        "19sy4bssnip6s"
+      ],
+      "more": []
+    },
+    "thread/1yn075w": {
+      "ids": [
+        "19u98la9yk91c",
+        "19u98mkvjmb42",
+        "19u98ts9tivgi",
+        "19u98zichpjnm",
+        "19u99egmthpkw",
+        "19u99wq5laegw",
+        "19u9afrkyhznm",
+        "19u9axvtfa668",
+        "19u9bl7aekfcw",
+        "19u9clv907phd",
+        "19u9d06ad0og1",
+        "19u9da3qx63ls",
+        "19u9ecab6nveo",
+        "19u9fwb353rup",
+        "19u98el4uxznl",
+        "19u9klc2f81j6",
+        "19u9lurr5cdkw",
+        "19u9mqex4k8n6",
+        "19u9n5kvhvg76",
+        "19u9ormozfcn6"
+      ],
+      "more": []
+    },
+    "thread/1yn7c9p": {
+      "ids": [
+        "19u9ni4lttgua",
+        "19u9nwgn6nr7l",
+        "19u9o2ugilqio",
+        "19u9ob28girgh",
+        "19u9oodjcmbgi",
+        "19u9p1l18scqp",
+        "19u9pgyvzafeo",
+        "19u9po0k12s1s",
+        "19u9q2o8kdncx"
+      ],
+      "more": []
+    }
+  }
+}

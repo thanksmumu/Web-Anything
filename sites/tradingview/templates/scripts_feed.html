@@ -1,0 +1,28 @@
+{% extends 'ideas_base.html' %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_c/surfaces.css">{% endblock %}
+{% from 'ideas_cards.html' import cards with context %}
+{% set scripts = family=='scripts' %}
+{% set heading = 'Indicators and strategies' if scripts else 'Community ideas' %}
+{% block title %}{{ heading }} — TradingView{% endblock %}
+{% block body %}
+<div data-wb-signed="{{ 1 if wb_signed else 0 }}" class="wb-wrap wb-feed">
+{% if editors or market %}<div class="wb-crumb"><a href="/{{ family }}/">{{ heading if scripts else 'Ideas' }}</a><span>/</span>{{ 'Marketplace' if market else "Editors' picks" }}</div>{% endif %}
+<h1>{{ heading }}</h1>
+<nav class="wb-tabs"><a class="{{ 'selected' if not editors and not market }}" href="/{{ family }}/" aria-current="{{ 'page' if not editors and not market else 'false' }}">Popular</a>{% if scripts %}<a class="{{ 'selected' if market }}" href="/scripts/marketplace/">{{ wb_icon('script6') }} Marketplace</a>{% endif %}<a class="{{ 'selected' if editors }}" href="/{{ family }}/editors-picks/">Editors' picks</a></nav>
+<div class="wb-controls wb-row">
+<div class="wb-relative"><button class="wb-btn" data-toggle="types" aria-label="{{ 'Script' if scripts else 'Idea' }} type filter">{{ request.args.get('type') or ('All types' if scripts else 'All ideas') }} {{ wb_icon('idea9') }}</button>
+<div class="wb-menu" id="types" hidden>{% for option in (['All types','Indicators','Strategies','Libraries'] if scripts else ['All ideas','Trading ideas','Educational ideas']) %}<button data-filter="type" data-value="{{ '' if loop.first else option }}">{{ option }}</button>{% endfor %}</div></div>
+{% if not scripts or not editors %}{% set flag='open_source' if scripts else 'is_video' %}<button class="wb-btn" data-filter="{{ flag }}" data-value="{{ '' if request.args.get(flag) else 'true' }}" aria-pressed="{{ 'true' if request.args.get(flag) else 'false' }}">{{ wb_icon('script7' if scripts else 'idea6') }}{{ 'Open-source only' if scripts else 'Videos only' }}</button>{% endif %}
+{% if not editors %}<div class="wb-sort"><button class="{{ 'selected' if request.args.get('sort') }}" data-filter="sort" data-value="recent_extended" aria-label="Sort by most recent">{{ wb_icon('idea7') }}</button><button class="{{ 'selected' if not request.args.get('sort') }}" data-filter="sort" data-value="" aria-label="Sort by popularity">{{ wb_icon('idea8') }}</button></div>{% endif %}
+</div>
+{{ cards(archive_rows if archive_rows is defined else script_rows if script_rows is defined else posts) }}
+{% if archive_pages is defined %}
+<nav class="wc-publication-pages">
+  {% if archive_end+1 in archive_pages %}<a class="wb-btn" href="?page={{ archive_start }}&more={{ archive_end-archive_start+1 }}#script-{{ archive_rows|length+1 }}">Show more publications</a>{% endif %}
+  <div>{% if archive_start-1 in archive_pages %}<a href="?page={{ archive_start-1 }}" aria-label="Previous page">{{ wb_icon('story11') }}</a>{% endif %}
+  {% for number in archive_pages %}{% if loop.previtem is defined and number>loop.previtem+1 %}<span>…</span>{% endif %}<a href="?page={{ number }}" {% if number==archive_end %}aria-current="page"{% endif %}>{{ number }}</a>{% endfor %}
+  {% if archive_end+1 in archive_pages %}<a href="?page={{ archive_end+1 }}" aria-label="Next page">{{ wb_icon('story12') }}</a>{% endif %}</div>
+</nav>
+<script defer src="/static/wave2_a/scripts.js"></script>
+<div class="wc-networks">{% for name in social_icons %}<button aria-label="{{ name }}" title="{{ name }}" popovertarget="network-{{ loop.index }}">{{ surface_icon(name) }}</button><div popover id="network-{{ loop.index }}">{{ name }} · External website</div>{% endfor %}</div>
+{% endif %}</div>{% endblock %}

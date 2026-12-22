@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Nothing to eat here... | Uber Eats{% endblock %}
+{% block header %}<header class="ue-header empty-head"><a href="/"><img width="134" src="/static/base/logo.svg" alt="Uber Eats"></a></header>{% endblock %}
+{% block content %}<section class="no-orders empty-result"><a href="/taco-bout-awkward"><img width="226" height="159" src="/static/base/cone.svg" alt="TacoBoutAwkward"></a>
+<h1>{{'Aquí no hay nada para comer...' if spanish else 'Nothing to eat here...'}}</h1><p>{{'Descubre comida deliciosa.' if spanish else 'Let’s discover something delicious.'}}</p><a class="action dark" href="{{resume|default('/')}}">{{'Buscar comida' if spanish else 'Find food'}}</a></section>{% endblock %}

@@ -1,0 +1,7 @@
+{% extends 'hub_home.html' %}
+{% block library_panel %}<div class="meeting-assets" style="height:100%">
+{% if selected_summary %}<article class="hub-list" style="max-width:840px;margin:auto;overflow:auto">
+<a href="/hub/mine/summary">Summaries</a><p>{{selected_summary.recorded}}</p>
+<h1>{{selected_summary.title}}</h1><h2>Meeting summary</h2><p style="white-space:pre-line">{{selected_summary.summary}}</p>
+{% if selected_summary.actions %}<h2>Action items</h2><p style="white-space:pre-line">{{selected_summary.actions}}</p>{% endif %}</article>
+{% else %}{% include '_hub_library.html' %}{% endif %}</div>{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ article.title }} — TradingView News{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c/subpages.css"><link rel="stylesheet" href="/static/wave2_b/wire.css"><script defer src="/static/wave2_c/subpages.js"></script>{% endblock %}
+{% block content %}
+<article class="wc-wire">
+<nav><a href="/news/">News</a> / BusinessWire / {{ article.title }}</nav>
+<img class="wc-wire-brand" src="{{ article.logos[0] }}" alt="BusinessWire"><h1>{{ article.title }}</h1>
+<div class="wc-wire-meta">{{ article.time }} · 1 min read<button aria-label="Copy link" data-wire-copy>{% from 'markets_icons.html' import ico %}{{ ico('bond-screener15') }}<span>Copy link</span></button></div>
+<div class="wc-wire-body"><div><a class="wc-wire-code" href="/symbols/NYSE-SCHW/"><img src="{{ article.logos[1] }}" alt="">SCHW</a>
+{% for paragraph in article.paragraphs %}<p>{% if paragraph=='About Charles Schwab' %}<strong>{{ paragraph }}</strong>{% elif '(SCHW)' in paragraph %}{% set parts = paragraph.split('(SCHW)', 1) %}{{ parts[0] }}(<a class="wc-wire-inline" href="/symbols/NYSE-SCHW/">SCHW</a>){{ parts[1] }}{% else %}{{ paragraph }}{% endif %}</p>{% endfor %}</div>
+<aside><h3><a href="/chart/?symbol=NYSE%3ASCHW">SCHW chart {{ ico('markets0') }}</a></h3>
+<a class="wb-wire-plot" href="/chart/?symbol=NYSE%3ASCHW" aria-label="Open SCHW chart"><img src="/static/wave2_b/schw-area.svg" alt=""></a>
+<a class="wc-wire-chart" href="/chart/?symbol=NYSE%3ASCHW">Analyze on Supercharts</a><h3><a href="/news-flow/">Latest news {{ ico('markets0') }}</a></h3>{% for item in article.latest %}<a class="wc-wire-story" href="{{ item.href }}">{{ item.title }}</a>{% endfor %}</aside></div>
+</article>
+{% endblock %}

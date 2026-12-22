@@ -1,0 +1,232 @@
+{
+  "bold.woff2": {
+    "route": "home",
+    "index": 0,
+    "sha256": "6128e6813f444888bddfadd66a305d601260976df06f4bf31f1045ffa68e9340"
+  },
+  "regular.woff2": {
+    "route": "home",
+    "index": 1,
+    "sha256": "4b45e0cdba61e5d00bef1dc95fabe543a8e8ef8be342bce0477f729d80238c65"
+  },
+  "medium.woff2": {
+    "route": "home",
+    "index": 2,
+    "sha256": "0ba42888b81195edfb7b2dafbdd9f3613a0553055fd33559b73a4f9bb530d4ac"
+  },
+  "hero.png": {
+    "route": "home",
+    "index": 15,
+    "sha256": "285169d681204398fc09f6576300ccc04b4b7d18bba9e44f2bf9b323ec3f18db"
+  },
+  "food.jpg": {
+    "route": "home",
+    "index": 19,
+    "sha256": "051a248e6882a853ed23a41c4722f096ff8b770027396c423475708d95c291cf"
+  },
+  "groceries.jpg": {
+    "route": "home",
+    "index": 18,
+    "sha256": "0739b8c3179c7436030d638b5af53f28ed94901763df9c7e1a2841dcb01d500f"
+  },
+  "retail.jpg": {
+    "route": "home",
+    "index": 17,
+    "sha256": "a5fcd241551bafd18b659bb0d28e5602ef19a3752c5e03438641741d91e710d8"
+  },
+  "google.png": {
+    "route": "home",
+    "index": 23,
+    "sha256": "6b9697544d75f5e6dfe538bc1e2a582c18647481051361647806b4788b0b5f1b"
+  },
+  "apple.svg": {
+    "route": "home",
+    "index": 24,
+    "sha256": "145199c0b14de36ebd7fa189c77dee62532cbe4a4d53753af83a71c5e4926e87"
+  },
+  "offer.png": {
+    "route": "home_2",
+    "index": 1,
+    "sha256": "9e1948fd3fcdae8400966b86db612c27f4c0be92b5ef076c8e6dc95c76fe6c4e"
+  },
+  "one.png": {
+    "route": "home_2",
+    "index": 2,
+    "sha256": "25b4e03881d4d44dcf2dedee7a7566215c6f96a5fe0b081714d5282359344f56"
+  },
+  "deals.png": {
+    "route": "home_2",
+    "index": 6,
+    "sha256": "d291ed6976b6170762cc8559cb5a7e95a74ccdadaa0c2e4a379255fb51256bcf"
+  },
+  "pickup.webp": {
+    "route": "home_2",
+    "index": 15,
+    "sha256": "e12f7d80c2ed8a8ebc8caed07bc5fb7687ffe0beb0734c78fa0461cb0ee103d1"
+  },
+  "logo.svg": {
+    "route": "home_2",
+    "index": 16,
+    "sha256": "3c46dc7aa053649a41afcf2741d30d371cb42345fb6f7c74adae07e1d47af28d"
+  },
+  "legacy-bold.woff2": {
+    "route": "home_2",
+    "index": 3,
+    "sha256": "61efb81895063425a3d3e218b0fd6ab2147b029e95891b076d58140459fc2b74"
+  },
+  "legacy-regular.woff2": {
+    "route": "home_2",
+    "index": 4,
+    "sha256": "2765e5c2c468806af5fe1528e57116042b49a24790d8a0111615b1bcedfe13e0"
+  },
+  "legacy-medium.woff2": {
+    "route": "home_2",
+    "index": 5,
+    "sha256": "9b0d296027090ac7deaadbc7d9d7ff6fdd9ebcd95fc9afa0be5fdab1111346cb"
+  },
+  "driver.webp": {
+    "route": "home_2",
+    "index": 10,
+    "sha256": "8f0ad06a4e6b43b75b328e87fffef63aa5a8955a6701848ea24de73d7298c7cb"
+  },
+  "partner.webp": {
+    "route": "home_2",
+    "index": 12,
+    "sha256": "d373d8a04b038f484f0b580324c8fa64e048b95ffae30b6359a9eb61e6e59871"
+  },
+  "business.webp": {
+    "route": "home_2",
+    "index": 14,
+    "sha256": "c0148a092c95729a872ad78b3e3f975ca67d89135171453a84416ade481500e1"
+  },
+  "cone.svg": {
+    "route": "orders",
+    "index": 3,
+    "sha256": "c267e859ac9bf3ba0e9e9ee9038acacbf050b93842275460ef633bace94fef54"
+  },
+  "about.webp": {
+    "route": "about",
+    "index": 13,
+    "sha256": "7b8b43c07079db45353e051bf960695415f2c2df3e50762e371e78fe989a25f4"
+  },
+  "browse.webp": {
+    "route": "about",
+    "index": 4,
+    "sha256": "84ddda07c9bbd9517fe7059a6f2a655f1e5fd0b5550fecf9c6a743afeb7f7517"
+  },
+  "order.webp": {
+    "route": "about",
+    "index": 3,
+    "sha256": "eaf7e9eee117a41193f644664c0e4be97b705cbb72ca12b1b25e9d1604f6350a"
+  },
+  "track.webp": {
+    "route": "about",
+    "index": 2,
+    "sha256": "4f6ca105e74f670f525f99aabacad3ca17492b86a104a52180a00765b1482857"
+  },
+  "about-logo.svg": {
+    "route": "about",
+    "index": 26,
+    "sha256": "3f20c4050db5f468f85210f95bf3e115ee7e1ffd54ef462f65408a85d1b10b6b"
+  },
+  "store0.jpg": {
+    "route": "home",
+    "index": 10,
+    "sha256": "10a8dc3eff5be96ad10d111ec29e0f99dd90ba66aba7e6073222f99761d8b29a"
+  },
+  "store1.png": {
+    "route": "home",
+    "index": 3,
+    "sha256": "87d5740f54edf9608dfefc494afbdf3f968d3bfffee37b5e29917f750cf0ef41"
+  },
+  "store2.png": {
+    "route": "home",
+    "index": 6,
+    "sha256": "6b28edb8f842e0b3eef75e0d84e5ec177272b93f86c16a3fad53ea0396f36ad9"
+  },
+  "store3.png": {
+    "route": "home",
+    "index": 11,
+    "sha256": "03a7729d42f8c1659c56ea0a7177f33a2caccb4f84aa061780f182004b182b52"
+  },
+  "store4.png": {
+    "route": "home",
+    "index": 7,
+    "sha256": "67037682d55f1c934ee298d38bcd2127af012e241e6172fba59fbdbf414e5c49"
+  },
+  "store5.png": {
+    "route": "home",
+    "index": 9,
+    "sha256": "670167f15eee102b7bdd909e7398ec1d30ae999f7e947d3692532a90da916de9"
+  },
+  "store6.jpg": {
+    "route": "home",
+    "index": 14,
+    "sha256": "774f471e20dd17c99ab7f5abed14533b4c9f12f176c9f7f273af5a08d86e5678"
+  },
+  "store7.png": {
+    "route": "home",
+    "index": 5,
+    "sha256": "981d88bef66400b11d988d90b5192cecddd4dbe51d8230838bf5ad8493040c3e"
+  },
+  "store8.png": {
+    "route": "home",
+    "index": 12,
+    "sha256": "735d78ad604621d58c09c4663130bd3c80020e359472ffbf71f43744a67ec571"
+  },
+  "store9.jpg": {
+    "route": "home",
+    "index": 4,
+    "sha256": "1a5203b17385a5e0956f6b0bffa9a8b107d446d79899df5cee9822679a11f790"
+  },
+  "store10.jpg": {
+    "route": "home",
+    "index": 13,
+    "sha256": "bef0a9edabcd2b5a3d8bb9103a0c0f41a7cd33b8c7cd7440524c1088dd60caf9"
+  },
+  "store11.png": {
+    "route": "home",
+    "index": 8,
+    "sha256": "f5a425ac22e6439b1971c6e55bf59e0c3744bbff7b57263a3b66c4f3e0f1d464"
+  },
+  "arbys0.png": {
+    "route": "brand_arbys",
+    "index": 3,
+    "sha256": "10a7304ca61d46aad523444c05effad91e59220115be8c9cb1ae3a847c2c9b99"
+  },
+  "arbys1.jpg": {
+    "route": "brand_arbys",
+    "index": 4,
+    "sha256": "381ff2aff51d7786886639a24b69e11234f7485fdac53cb1bdfadbb00fe81fa5"
+  },
+  "dunkin-donuts0.png": {
+    "route": "brand_dunkin_donuts",
+    "index": 3,
+    "sha256": "2b20984f4a6c9a2ea925503d833a85bff7ca6945d3f4b14c15984921524b6eaf"
+  },
+  "dunkin-donuts1.jpg": {
+    "route": "brand_dunkin_donuts",
+    "index": 4,
+    "sha256": "187f331422eff877d9f409738557832d7391ccd8f0720a3659c4ec231abe506e"
+  },
+  "pizza-hut0.png": {
+    "route": "brand_pizza_hut",
+    "index": 3,
+    "sha256": "08e4650e1ad76e2529ae4f4227902fd28536c65357c745f90479827dfbfeb748"
+  },
+  "pizza-hut1.jpg": {
+    "route": "brand_pizza_hut",
+    "index": 4,
+    "sha256": "791a7174df292094877b1fc1d1402242c448e3d8de0cca32ef7feeb8013ac880"
+  },
+  "subway0.png": {
+    "route": "brand_subway",
+    "index": 3,
+    "sha256": "eabd7f9a0884456899f3667c1509d9f8244d075ac40b95726ba5255ab5c3d30d"
+  },
+  "subway1.jpg": {
+    "route": "brand_subway",
+    "index": 4,
+    "sha256": "6a6e12226465001dec00c550c1f4b98792050dfea6fb9826e3f94782b65186d2"
+  }
+}

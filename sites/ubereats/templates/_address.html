@@ -1,0 +1,13 @@
+{% macro address(variant='regular',button='Find Food') %}
+{% from '_icons.html' import icon %}
+{% set green=variant=='green' %}
+{% set placeholder='Enter your address to find local favorites' if green else ('Enter pickup address' if variant=='pickup' else 'Enter delivery address') %}
+<form class="address-form {{variant}}">
+<div class="address-field">{% if variant=='store' %}{% from 'store_icons.html' import glyph %}{{glyph('search',24)}}{% else %}{{icon('pin' if green else 'marker',24)}}{% endif %}
+<input aria-label="{{placeholder}}" role="combobox" aria-expanded="false" autocomplete="off" placeholder="{{placeholder}}" value="{{prefs.address}}" maxlength="150">
+<button type="button" aria-label="Clear" class="clear" hidden>{{icon('close',18)}}</button>
+{% if green %}<button type="button" class="locate pill" aria-label="Current location">{{icon('compass',14)}}<span>Current location</span></button>{% endif %}
+<div class="suggestions" role="listbox" hidden></div></div>
+{% if variant=='pickup' %}<button type="button" data-open="ue-address" class="when">{{icon('when',24)}} Pick up now {{icon('down',24)}}</button>{% endif %}
+<button class="submit dark" aria-label="{{'Search' if green else button}}">{{icon('arrow',16) if green else button}}</button>
+</form>{% endmacro %}

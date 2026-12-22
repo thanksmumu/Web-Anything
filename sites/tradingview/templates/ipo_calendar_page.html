@@ -1,0 +1,8 @@
+{% extends 'markets_base.html' %}
+{% block footer %}{% endblock %}
+{% macro error() %}<div class="wc-error">{{ ico('ipo_error') }}<strong>Oops, something went wrong</strong><span>Refresh the page or come back later to keep reading.</span><button class="wc-black" data-retry>Retry</button></div>{% endmacro %}
+{% block surface %}
+<div class="wc-cal"><h1>Calendar</h1><div class="wc-pills" id="wc-types">{% for tab in ['Economic','Earnings','Dividends','IPOs'] %}<button class="wc-pill {{ 'is-on' if loop.last }}">{{ tab }}</button>{% endfor %}</div>
+<h2>Top lists</h2>{{ error() }}<h2 id="wc-events">All IPO events</h2><div id="events" class="wc-row"><div class="wc-switch"><button class="is-on">Upcoming</button><button>Listed</button></div><button class="wc-end" data-country>{{ ico('ipo-calendar7') }} <span>Entire world</span> {{ ico('ipo-calendar0') }}</button><button data-zone>{{ ico('ipo-calendar8') }} <span>UTC+8</span> {{ ico('ipo-calendar0') }}</button></div>{{ error() }}
+<section class="wc-faq"><h2>How to use the IPO Calendar?</h2><p>{{ meta.guide }}</p><h2>Frequently asked questions</h2>{% for q,a in meta.faq %}<details><summary>{{ q }}</summary><p>{{ a }}</p></details>{% endfor %}</section></div>
+{% endblock %}

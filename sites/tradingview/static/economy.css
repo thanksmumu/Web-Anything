@@ -1,0 +1,7 @@
+.economy-summary .market-map img{opacity:1;margin-top:22px;max-height:440px}
+.economy-summary .market-map div{border-image:linear-gradient(90deg,#fff3e0,#ffe0b2,#ffb74d,#ff9800,#f57c00,#e65100) 1}
+.growth-row{display:grid;grid-template-columns:44% 25% 31%;font-size:16px;align-items:center;height:78px;text-align:right;border-bottom:1px solid var(--line)}
+.growth-row:first-of-type{height:40px}.growth-row:last-child{border:none}
+.growth-row>:first-child{display:flex;align-items:center;gap:12px;text-align:left}
+.growth-row img{width:36px;height:36px;border-radius:50%}.growth-row small{font-size:11px;color:var(--muted)}
+@media(max-width:1150px){.growth-row{font-size:13px}.growth-row img{width:24px;height:24px}}

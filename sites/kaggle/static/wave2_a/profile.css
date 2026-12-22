@@ -1,0 +1,32 @@
+.wc .sc-profile{padding-top:24px}
+.wc .sc-profile .wc-person-cover{padding:48px 58px 38px;align-items:flex-start;gap:82px}
+.wc .sc-profile .wc-person-cover>div+div{margin-top:16px}
+.wc .sc-profile .wc-person-cover h1{margin:0 0 6px}
+.wc .sc-profile .wc-person-cover p{line-height:20px;margin:12px 0}
+.wc .sc-profile .wc-person-cover p:first-of-type{margin:6px 0 32px;font-size:16px}
+.wc .sc-profile .wc-portrait>img{display:block}
+.wc .sc-profile .wc-portrait>div{width:174px;margin-top:12px}
+.wc .sc-profile .wc-person-body{grid-template-columns:minmax(0,1fr) 242px;gap:48px}
+.wc .sc-profile .wc-person-body>aside{display:block;min-width:0}
+.wc .sc-profile .wc-person-body>aside details{margin-top:8px;line-height:20px}
+.wc .sc-profile .wc-person-body>aside details:first-of-type{margin-top:32px}
+.wc .sc-profile .wc-person-body>article{min-width:0}
+.wc .sc-profile .wc-person-body h2{font:400 28px/34px var(--display);margin:0 0 32px}
+.wc .sc-profile .wc-tiers strong{display:block;font-size:16px;line-height:22px;font-weight:500}
+.wc .sc-profile .wc-tiers h4{font:inherit;margin:16px 0 8px}
+.wc .sc-profile .wc-tiers hr{margin:16px 0;border:0;border-top:1px solid #d8d8d8}
+.sc-medals,.sc-pins span{display:flex;gap:4px;align-items:center;font-size:12px;line-height:16px;font-weight:400}
+.sc-medals img:not(:first-child){margin-left:12px}
+.sc-rank{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;font-size:20px;line-height:26px}
+.sc-rank small{display:block;line-height:18px;margin-top:4px;font-weight:400}
+.sc-rank>div+div{border-left:1px solid #d8d8d8;padding-left:12px}
+.sc-profile article>hr{border:0;border-top:1px solid #d8d8d8;margin:40px 0}
+.sc-pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sc-pins>a{padding:16px;border:1px solid #d8d8d8;border-radius:20px;display:flex;flex-direction:column;gap:12px;color:inherit;text-decoration:none}
+.sc-pins>a:hover,.sc-pins>a:focus-visible{border-color:#555;box-shadow:0 2px 6px #0001}
+.sc-pins>a>img{border-radius:12px;object-fit:cover}
+.sc-pins strong{font-size:16px;line-height:22px;font-weight:500;flex:1}
+.sc-pins span{color:#555}
+.sc-pins span:last-child img{margin-left:auto}
+@media(max-width:1150px){.sc-pins{grid-template-columns:1fr}.wc .sc-profile .wc-person-body{grid-template-columns:minmax(0,1fr) 200px;gap:24px}}
+@media(max-width:900px){.wc .sc-profile .wc-person-cover{padding:24px;gap:20px;flex-wrap:wrap}.wc .sc-profile .wc-person-body,.wc .sc-profile .wc-tiers{grid-template-columns:1fr}.wc .sc-profile .wc-tabs{overflow-x:auto}}

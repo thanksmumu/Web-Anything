@@ -1,0 +1,12 @@
+{
+  "c2fcc5125d761943028d.webp": {
+    "sha256": "c2fcc5125d761943028d59b1bc1918e122adbb68accfb8d01ec9b7cfb66e829b",
+    "source": "https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=576/height=576/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy8xZDNlYmI1ZS1hNzY5LTRkZWYtOWE3Yy01MGI1OTIxZjdlZjAucG5n",
+    "capture": "merchants_us_en_resources_success_stories_"
+  },
+  "f143d5726ab2956fb9ce.webp": {
+    "sha256": "f143d5726ab2956fb9ce7ac9aebb768aa6cefa9e49776dd575b6c8956b1f8050",
+    "source": "https://cn-geo1.uber.com/image-proc/crop/resizecrop/udam/format=auto/width=576/height=576/srcb64=aHR0cHM6Ly90Yi1zdGF0aWMudWJlci5jb20vcHJvZC91ZGFtLWFzc2V0cy83NzFhNmE0MC1kMjQ5LTQxOGEtYjA0NC02NDNkOThlZjJkZjQucG5n",
+    "capture": "merchants_us_en_resources_success_stories__2"
+  }
+}

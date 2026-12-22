@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/static/secondary.css">{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+{% macro badge(image,label) %}<button data-download="{{label}}"><img src="/static/portal/{{image}}.svg" alt="{{label}}"></button>{% endmacro %}
+<div class="download-center">
+<section class="download-title"><h1>下载中心</h1><p>下载我们的应用，充分利用Zoom</p></section>
+<section class="download-device"><img src="/static/portal/desktop.webp" alt="Zoom Workplace MacOS"><div><h2>Zoom Workplace MacOS</h2>
+<button data-download="Zoom Workplace MacOS">版本 7.2.5 (90525)</button><p>Zoom Workplace combines meetings, chat, AI note-taking, and collaboration tools with AI built in so you can focus on what matters most.</p>
+{% for chip in ['Apple Silicon','Intel'] %}<button class="primary" data-download="Zoom Workplace MacOS ({{chip}})">下载 ({{chip}})</button>{% endfor %}</div></section>
+<section class="download-device" id="mobile"><div><h2>Zoom Workplace移动版</h2><p>随时随地通过移动设备保持联系，不再错过任何重要信息。</p>
+{{badge('apple','App Store')}}{{badge('google','Google Play')}}<img class="mobile-code" src="/static/portal/mobile.png" alt="Zoom Workplace移动版二维码"><p>扫描二维码或前往 <button data-download="Zoom Workplace移动版">zoom.us/go</button>。</p></div><img src="/static/portal/ios.webp" alt="Zoom Workplace移动版"></section>
+<section class="other-downloads"><h2>其他下载选项</h2><div>
+<article id="outlook"><h3><img src="/static/portal/outlook.svg" alt="">Zoom的Microsoft Outlook加载项</h3><p>通过Outlook网页版、桌面版或移动端日历安排、加入和管理Zoom会议。</p>{{badge('app','Microsoft AppSource')}}<p><a href="/marketplace?q=Outlook">配置</a> （仅限管理员）</p></article>
+<article id="extension"><h3>Zoom浏览器扩展</h3><p>只需在浏览器或Google日历上单击一次，即可开始或安排会议。</p>{{badge('chrome','Chrome Web Store')}}{{badge('edge','Edge Add-ons')}}{{badge('firefox','Firefox Add-ons')}}</article>
+<article id="rooms"><h3><img src="/static/portal/rooms.svg" alt="">Zoom Rooms客户端</h3><p>在macOS设备上运行Zoom Rooms客户端，将您的会议室变成Zoom Room。</p><button class="muted-button" data-download="Zoom Rooms客户端">下载</button><p>版本 7.2.7 (14907)</p></article>
+<article id="controller"><h3><img src="/static/portal/rooms.svg" alt="">Zoom Rooms控制器</h3><p>在iPad或Android设备上安装Zoom Rooms控制器，以控制Zoom Room或将其用作排程显示屏。</p>{{badge('google','Zoom Rooms Google Play')}}{{badge('apple','Zoom Rooms App Store')}}</article>
+</div></section><section class="admin-download"><h2>正在寻找VDI和管理员下载的应用？</h2><p>请访问我们的<a href="/service/管理员下载页面">管理员下载页面</a>。</p></section>
+<dialog id="download-info"><h2></h2><p>请前往 Zoom 官方下载中心或对应的应用商店获取此应用。</p><a href="/wc/home">Zoom Workplace Web应用</a>　<button class="primary" data-close>关闭</button></dialog></div>
+{% endblock %}
+{% block scripts %}<script>const info=document.querySelector('#download-info');document.querySelectorAll('[data-download]').forEach(button=>button.onclick=()=>{info.querySelector('h2').textContent=button.dataset.download;info.showModal()})</script>{% endblock %}

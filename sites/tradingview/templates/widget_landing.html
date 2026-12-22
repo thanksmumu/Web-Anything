@@ -1,0 +1,29 @@
+{% extends 'social_network_landing.html' %}
+{% block media %}
+{% if section.image %}<img class="ua-widget-media" src="{{ section.image }}" alt="{{ section.first_line }} {{ section.second_line }}">{% endif %}
+{% endblock %}
+{% block offerings %}
+<section class="ua-widget-library" aria-label="Widgets">
+  <nav class="ua-widget-nav" aria-label="Widget categories">
+    {% for group, members in widget_groups.items() %}
+    <a href="#widgets-{{ loop.index }}">{{ group }}</a>
+    {% endfor %}
+  </nav>
+  {% for group, members in widget_groups.items() %}
+  <section class="ua-widget-group" id="widgets-{{ loop.index }}" aria-labelledby="group-{{ loop.index }}">
+    <h2 id="group-{{ loop.index }}">{{ group }}</h2>
+  {% for item in members %}
+  <details>
+    <summary>{{ item.title }}</summary>
+    <p>{{ item.description }}</p>
+    {% if item.target.startswith('/widget-docs/') %}<a href="{{ item.target }}">{{ item.label }}</a>{% else %}<button type="button" popovertarget="widget-{{ item.position }}">{{ item.label }}</button>{% endif %}
+    <div popover id="widget-{{ item.position }}" class="ua-widget-info">
+      <h3>{{ item.title }}</h3><p>Widget setup requires TradingView’s online documentation.</p>
+      <button type="button" popovertarget="widget-{{ item.position }}" popovertargetaction="hide">Close</button>
+    </div>
+  </details>
+  {% endfor %}
+  </section>
+  {% endfor %}
+</section>
+{% endblock %}

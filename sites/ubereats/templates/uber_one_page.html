@@ -1,0 +1,40 @@
+{% extends 'near_me_layout.html' %}
+{% block title %}How Eats Pass Works | Uber Eats | Uber Eats{% endblock %}
+{% block body_class %}wc-one {{'wc-public' if signed_out}}{% endblock %}
+{% block content %}
+<div class="wc-gold"><div class="wc-width">
+  <h1>Uber One</h1>{% if signed_out %}<h2>Rides and delivery, together</h2><p>$9.99/mo or $96/yr</p><a class="pill" href="/signin?next={{request.full_path|urlencode}}">Sign in to join</a>
+  {% else %}<h2>Delivery and rides, together</h2>
+  <p>{% if member.active %}4 weeks free{% else %}<s>$9.99/mo</s> 4 weeks free{% endif %}</p>
+  <a class="pill" href="#questions">See details</a>{% endif %}
+</div></div>
+<div class="wc-benefits wc-width">
+{% for image,description in [('delivery','$0 Delivery Fee on eligible food, groceries, and more'), ('savings','Up to 10% off eligible deliveries and pickup orders'), ('rides','Earn 5% Uber One credits and get top-rated drivers on eligible rides'), ('cancel','Cancel without fees or penalties')] %}
+  <div><img src="/static/wave2_c/{{'public-' if signed_out}}{{image}}.png" alt="" width="80" height="80"><p>{{description}}</p></div>
+{% endfor %}
+</div>
+{% if not signed_out %}<section class="wc-sign wc-width">
+{% if member.active %}
+  <h3>Uber One membership</h3><a class="pill" href="{{back}}">Continue shopping</a>
+  <button class="dark pill" data-open="wc-review">Cancel membership</button>
+{% else %}
+  <p>By clicking “Join Uber One,” you: 1) authorize Uber to automatically charge any payment method on your account every billing cycle until you cancel; 2) agree that this is a free trial and your billing will begin once it ends; and 3) agree to become an Uber One member and accept the <a href="/terms/renewable-passes">Uber One Terms and Conditions</a>. You’ll review and confirm your payment on the next screen.</p>
+  <a class="dark pill" href="{{checkout}}">Join Uber One</a>
+{% endif %}
+</section>{% endif %}
+{% if review %}<dialog class="sheet wc-offer" id="wc-offer"><a href="{{offer}}" aria-label="Back">{{icon('prev',20)}}</a><section class="no-orders"><img width="227" height="160" src="/static/base/cone.svg" alt=""><h1>Oops, something went wrong</h1><p>We’re working on it, though. Come back later.</p><a class="action dark" href="/">Find food</a></section></dialog>{% endif %}
+{% if member.active %}<dialog class="sheet" id="wc-review">
+  <button class="round" data-close aria-label="Close">{{icon('cross')}}</button>
+  <h2>{{'Cancel membership?' if member.active else 'Join Uber One'}}</h2>
+  <p>{{'Cancel without fees or penalties' if member.active else '4 weeks free, then $9.99/mo'}}</p>
+  <form method="post"><button class="dark action" name="action" value="{{'cancel' if member.active else 'join'}}">{{'Cancel membership' if member.active else 'Confirm'}}</button></form>
+  <button class="action" data-close>{{'Keep membership' if member.active else 'Not now'}}</button>
+</dialog>{% endif %}
+<div class="wc-saved"><img src="/static/wave2_c/one.svg" alt="" width="47" height="47">
+  <h3>Members save $29 on average every month</h3>
+  <p>That’s the average monthly savings for members with at least one ride or order</p>
+</div>
+{% if not signed_out %}{{faq(questions)}}{% endif %}
+<p class="wc-width" id="terms">{{member.terms}}</p>
+{% if signed_out %}{{faq(questions)}}{% endif %}
+{% endblock %}

@@ -1,0 +1,7 @@
+<link rel="stylesheet" href="/static/wave2_c.css">
+<script src="/static/wave2_c.js" defer></script>
+<div class="wc-submitted" data-submit-id="{{ extra.post_id }}">
+  {% if extra.link %}<a class="wc-link-result" href="{{ destination }}">{{ extra.link }}</a>{% elif extra.video %}<video controls src="/api/submit/{{ extra.post_id }}/video"></video>{% else %}
+  {% for option in options %}<button data-choice="{{ loop.index0 }}" aria-pressed="{{ 'true' if extra.choice==loop.index0 else 'false' }}" {% if extra.choice is not none %}disabled{% endif %}>{{ option }}{% if extra.choice is not none %} · {{ totals.get(loop.index0,0) }} 票{% endif %}</button>{% endfor %}
+  {% endif %}
+</div>

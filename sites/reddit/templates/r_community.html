@@ -1,0 +1,80 @@
+{% extends 'r_layout.html' %}
+{% import 'r_macros.html' as ui with context %}
+{% block community %}
+{% if page=='wiki' and sub.name=='buildapc' %}
+<div class="rd-grid r-pc-wiki"><main><h1>{{ sub.current }}<a class="r-pill" aria-label="版本历史记录" href="/r/buildapc/wiki/revisions/{{ sub.current }}/"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2.8c3.97 0 7.2 3.23 7.2 7.2s-3.23 7.2-7.2 7.2-7.2-3.23-7.2-7.2S6.03 2.8 10 2.8ZM10 1a9 9 0 10.001 18.001A9 9 0 0010 1Zm.9 8.63V4.68H9.1V10c0 .24.1.47.26.64l3.76 3.76 1.27-1.27-3.49-3.5Z"/></svg></a><button class="r-pill" data-dialog="locked">{{ icon('lock-fill') }}编辑已锁定</button></h1>
+<dialog class="rd-dialog" id="locked"><button data-dismiss>{{ icon('close') }}</button><h2>编辑需要权限</h2>你无权编辑此页面。</dialog>
+<small>{{ {'flair':'1513 次浏览 • 0 次编辑 • 最后编辑者：Rocket-Pilot 10年前','livechat':'6323 次浏览 • 0 次编辑 • 最后编辑者：Rocket-Pilot 3年前','index':'486万 次浏览 • 0 次编辑 • 最后编辑者：ZeroPaladn 14年前'}[sub.current] }}</small>
+{{ sub.article|safe }}</main><aside class="r-aside"><a href="/r/buildapc/" class="r-user">{{ ui.avatar(sub.icon) }}<b>buildapc<br>857万 成员</b></a>{{ ui.join(sub) }}<h4>页面</h4>
+<nav class="r-tree">{% for key in sub.tree %}{% if key==sub.current %}<details open><summary>{{ key }} {{ icon('caret-down') }}</summary>{% for anchor,label in sub.outline %}<a href="#{{ anchor }}">{{ label }}</a>{% endfor %}</details>
+{% else %}<a href="{% if key in ['flair','livechat','index'] %}/r/buildapc/wiki/{{ key }}/{% else %}/r/buildapc/reference?url={{ ('https://www.reddit.com/r/buildapc/wiki/' ~ key)|urlencode }}{% endif %}">{{ key.split('/')[-1] }}</a>{% endif %}{% endfor %}</nav></aside></div>
+{% else %}
+{% if page!='submit' %}
+<div class="r-banner {{ 'r-tall' if sub.banner }}" {% if sub.banner %}style="background-image:url('{{ sub.banner }}')"{% endif %}></div>
+<div class="r-heading">
+  <a href="/r/{{ sub.name }}/">{{ ui.avatar(sub.icon,88) }}</a><h1><a href="/r/{{ sub.name }}/">r/{{ sub.name }}</a>{% if sub.badge %}<img class="r-badge" src="{{ sub.badge }}" alt="" width="28" height="28">{% endif %}</h1>
+  {% if page=='feed' %}<a class="r-pill r-create" href="/r/{{ sub.name }}/submit">{{ icon('add',20) }}创建帖子</a>{% endif %}
+  {{ ui.join(sub) }}<button class="r-pill r-overflow" data-menu="community-menu" aria-label="更多选项">{{ icon('overflow-horizontal',20) }}</button>
+  <div class="rd-popup" id="community-menu" hidden>
+    <button data-community-action="share">{{ icon('share') }}复制链接</button><button data-dialog="custom-dialog">{{ icon('add') }}添加到自定义信息流</button>
+    <button data-community-action="mute">{{ icon('volume-off-fill') }}{{ '取消静音' if sub.muted else '静音' }} r/{{ sub.name }}</button>
+    {% if sub.name=='LocalLLaMA' %}<a href="/r/LocalLLaMA/application/">{{ icon('campaign') }}申请成为版主</a><a href="/r/LocalLLaMA/wiki/index/">{{ icon('book') }}维基</a>{% endif %}
+  </div>
+</div>
+{% endif %}
+<div class="rd-grid r-{{ page }}" data-flair-filter="{{ flair }}">
+ <main>
+ {% if page=='feed' %}
+  <nav class="r-sort">
+    <button data-menu="order-menu">{{ '新' if flair and sort=='best' else sorts[sort] }}{{ icon('caret-down',12) }}</button><div class="rd-popup" id="order-menu" hidden>{% for key,label in sorts.items() %}<a href="/r/{{ sub.name }}/{{ 'rising/' if key=='rising' else '' }}?sort={{ key }}{% if flair %}&f=flair_name%3A%22{{ flair|urlencode }}%22{% endif %}">{{ icon(key if key!='rising' else 'top') }} {{ label }}</a>{% endfor %}</div>
+    <button data-menu="view-menu" aria-label="视图选项">{{ icon(shell_preferences.view) }}{{ icon('caret-down',12) }}</button><div id="view-menu" class="rd-popup" hidden><button data-pref="view" data-value="card">{{ icon('card') }}卡片</button><button data-pref="view" data-value="classic">{{ icon('classic') }}紧凑</button></div>
+  </nav>
+  {% if pins or sub.name=='GenerationX' or (sub.leaderboard and sort=='best' and not flair) %}<details class="r-pins" open><summary>{{ icon('pin') }}社区置顶帖{{ icon('caret-up',12) }}</summary>
+    {% if sub.name=='MadeWithDevvit' and pins %}
+      {% for pin in pins %}<a class="r-feature-pin" href="{{ pin.url }}" data-visit="{{ pin.id }}">{% if pin.media %}<img src="{{ pin.media }}" alt="">{% endif %}<strong>{{ pin.title }}</strong></a>
+      {% if not pin.media %}<a class="r-welcome" href="{{ pin.url }}" aria-label="{{ pin.title }}"></a>{% endif %}{% endfor %}
+    {% elif sub.goal and pins %}{% set pin=pins[0] %}<article class="rd-post r-goal" data-id="{{ pin.id }}" data-community="{{ sub.name }}"><a class="r-user" href="/user/subscriber-goal/">{{ ui.avatar(sub.goal,14) }}u/subscriber-goal</a><a class="rd-title" href="{{ pin.url }}">{{ pin.title }}</a><a class="r-welcome" href="{{ pin.url }}" aria-label="{{ pin.title }}"></a><a class="r-user" href="/out/privacy">{{ icon('info',12) }}隐私</a>{{ ui.tools(pin) }}</article>
+    {% elif pins %}<div class="r-carousel">{% for pin in pins %}<a href="{{ pin.url }}" data-visit="{{ pin.id }}" {% if pin.media %}style="background-image:linear-gradient(#0009,#0005),url('{{ pin.media }}')"{% endif %}><strong>{{ pin.title }}</strong>{% if sub.branded and pin.flair %}<small>{% if pin.avatar %}{{ ui.avatar(pin.avatar,14) }}{% else %}{{ icon('campaign',14) }}{% endif %}{{ pin.flair }}</small>{% elif sub.name=='MetaGlassesforDevs' %}<small>{{ icon('campaign',14) }}公告</small>{% else %}<small>{{ pin.score }} 票 • {{ pin.comment_count }} 条评论</small>{% if pin.avatar %}{{ ui.avatar(pin.avatar) }}{% endif %}{% endif %}</a>{% endfor %}</div>{% if pins|length>3 %}<button aria-label="下一个" data-scroll="1">{{ icon('caret-right') }}</button><button aria-label="上一个" data-scroll="-1" hidden>{{ icon('caret-left') }}</button>{% endif %}{% endif %}
+    {% if sub.leaderboard and sort=='best' and not flair %}
+    {% for post in posts if post.id==sub.leaderboard %}
+    <article class="rd-post r-leader" data-id="{{ post.id }}" data-community="{{ sub.name }}">
+      <span class="r-launch-author">{{ icon('campaign',14) }} 公告</span>
+      <a class="rd-title" href="{{ post.url }}" data-visit="{{ post.id }}">{{ post.title }}</a>
+      <a class="r-welcome" href="{{ post.url }}" aria-label="{{ post.title }}"></a>
+      <a class="r-launch-privacy" href="/out/privacy">{{ icon('info',12) }} 隐私</a>{{ ui.tools(post) }}
+    </article>{% endfor %}{% endif %}
+  </details>{% endif %}
+  <div class="rd-home {{ shell_preferences.view }}">
+  {% for post in posts if not (sub.leaderboard==post.id and sort=='best' and not flair) %}
+    <article class="rd-post" data-id="{{ post.id }}" data-community="{{ sub.name }}">
+      {% if post.kind=='customPost' and sub.game_feed %}<div class="rd-credit"><a href="/user/{{ post.author }}/">{{ ui.avatar(post.avatar) }}{{ post.author if sub.name=='CrosswordChef' else 'u/' ~ post.author }}</a>{% if sub.name=='CrosswordChef' %} App{% endif %} • <time>{{ post.age }}</time>{{ ui.menu(post) }}</div>
+      {% elif post.kind=='customPost' and post.author %}<a class="r-launch-author r-user" href="/user/{{ post.author }}/">{{ ui.avatar(post.avatar,16) }}u/{{ post.author }}</a>{% endif %}
+      {% if post.kind!='customPost' %}<div class="rd-credit">{% if post.author %}<a href="/user/{{ post.author }}/">{{ ui.avatar(post.avatar) }}u/{{ post.author }}</a>{% else %}<a href="/r/{{ sub.name }}/">r/{{ sub.name }}</a>{% endif %} • <time>{{ post.age }}</time>{{ ui.menu(post) }}</div>{% endif %}
+      {% if post.media and post.kind=='link' %}<a href="{{ post.url }}"><img class="r-link-img" alt="{{ post.title }}" src="{{ post.media }}"></a>{% endif %}
+      <a class="rd-title" data-visit="{{ post.id }}" href="{{ post.url }}">{{ post.title }}</a>
+      {{ ui.flairlink(post) }}
+      {% if post.kind=='customPost' %}<a href="{{ post.url }}" class="r-welcome" aria-label="{{ post.title }}"></a>{% endif %}
+      {% if post.kind=='customPost' %}<a class="r-launch-privacy" href="/out/privacy">{{ icon('info',12) }} 隐私</a>{% endif %}
+      {% if post.kind=='upload' %}<video controls src="/api/r/media/{{ post.id }}"></video>{% elif post.media and post.kind!='link' %}{{ ui.stage(post.media,post.title) }}{% endif %}
+      {% if post.id=='1yn1u25' and benchmark_cover %}{{ ui.benchmark(post) }}{% elif post.content %}<div class="r-preview">{% for paragraph in post.content.split('\n\n') %}<p>{% if '>' in paragraph and 'http' not in paragraph %}<a href="{{ post.url }}#comments" data-visit="{{ post.id }}">{{ paragraph|r_format|safe }}</a>{% else %}{{ paragraph|r_format|safe }}{% endif %}</p>{% endfor %}</div>{% endif %}
+      {{ ui.tools(post) }}
+    </article>
+    {% if loop.first and ad and not flair and sort=='best' and sub.name!='GenerationX' %}{{ ui.sponsor(ad) }}{% endif %}
+  {% else %}<div class="rd-empty">暂无帖子{% if flair %}<br><a href="/r/{{ sub.name }}/">查看全部帖子</a>{% endif %}</div>{% endfor %}
+  {% if flair %}<div class="r-terminal">{{ icon('snoo',44) }}</div>{% endif %}
+  </div>
+ {% elif page=='application' %}
+  <h1>申请称为版主</h1><small>你的申请身份</small><a href="/user/me/" class="r-identity">{{ ui.avatar('',36) }}<b>Alex Rivera<br>u/demo_redditor</b></a><small>你的账户年龄、karma 和贡献历史记录将与版主团队分享</small>
+  {% for title,body in sub.application %}<h3>{{ title }}</h3><p>{{ body|r_format|replace('r/LocalLlama ','<a href="/r/LocalLLaMA/">r/LocalLlama</a> ')|safe }}</p>{% endfor %}
+  <h3>申请表</h3>{% if sub.applied %}<b>已提交申请</b>{% else %}<form id="r-application">{% for question in sub.questions %}<label>{{ question|r_format|safe }}<textarea required maxlength="2000" name="answer" placeholder="回答*"></textarea><small>0/2000</small></label>{% endfor %}<button class="r-pill r-solid">提交</button></form>{% endif %}
+ {% elif page=='wiki' %}
+  <nav class="r-wiki-nav"><a href="/r/{{ sub.name }}/">{{ icon('community-fill',20) }} r/{{ sub.name }}</a>{{ icon('caret-right',16) }}维基<button data-menu="wiki-tools" aria-label="打开菜单">{{ icon('overflow-horizontal',20) }}</button><div id="wiki-tools" class="rd-popup" hidden><button data-dialog="wiki-history">查看页面历史记录</button><button data-dialog="wiki-source">查看页面源</button><button data-copy-page>复制 URL</button></div></nav>
+  <dialog class="rd-dialog" id="wiki-source"><button data-dismiss>{{ icon('close') }}</button><h2>页面源</h2><pre>{{ sub.article }}</pre></dialog><dialog class="rd-dialog" id="wiki-history"><button data-dismiss>{{ icon('close') }}</button><h2>页面历史记录</h2><a href="{{ request.path }}">当前版本 · {{ sub.outline[0][1] }}</a></dialog>
+  <section class="r-wiki-page">{{ sub.article|safe }}</section>
+ {% elif page=='submit' %}{% include 'r_submit.html' %}{% endif %}
+ </main>
+ {{ ui.sidebar(sub,page) }}
+</div>
+{% if page=='submit' %}<div class="r-submit-footer">{% include '_footer.html' %}</div>{% endif %}
+{% endif %}
+{% endblock %}

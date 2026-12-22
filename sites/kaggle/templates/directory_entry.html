@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}{{ entry.title }} | Kaggle{% endblock %}
+{% block content %}<article style="max-width:860px;margin:48px auto;line-height:1.7">
+{% if entry.image %}<img width="72" height="72" style="object-fit:cover;border-radius:16px" src="{{ entry.image }}" alt="">{% endif %}
+<h1>{{ entry.title }}</h1>{% if entry.section=='followers' %}<p>{{ entry.href[1:] }}</p><a href="/deeplumiere/followers">Followers of DeepLumiere</a>{% else %}
+{% for text in entry.meta %}{% if text!='·' %}<p>{{ text }}</p>{% endif %}{% endfor %}
+{% if entry.section.startswith('qwen-') %}<a href="/models/qwen-lm/qwen2.5/{{ entry.section[5:] }}">Qwen2.5 · {{ entry.section[5:]|title }}</a>{% elif entry.section in ['query','task','datatype'] %}<a href="/models">Models</a>{% else %}<a href="/deeplumiere/{{ entry.section }}">DeepLumiere · {{ entry.section|title }}</a>{% endif %}{% endif %}</article>{% endblock %}

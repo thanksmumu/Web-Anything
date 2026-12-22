@@ -1,0 +1,10 @@
+{% extends 'developers_app.html' %}
+{% block title %}Accept Terms | Reddit for Developers{% endblock %}
+{% block developer_body %}
+<main class="wc-developer wc-portal wc-page-terms">
+  <form method="post" class="wc-terms"><img src="{{ illustration }}" alt="Reddit Developers"><h1>Register with the Reddit Developer Platform</h1><p>You’ll get free hosting and access to Reddit developer tools. You’ll register your authorized account in the next step.</p>
+  {% if session.get('signed_out') %}<a href="/login/">Log in</a>{% elif enrolled %}<a href="/developers/docs">Browse the Docs</a>{% else %}<strong class="wc-selected-account">{{ current_user.username }} {{ icon('checkmark',20) }}</strong>
+  <label><input type="checkbox" name="agreement" required><span>I agree to the <a href="?destination=Developer+Terms">Developer Terms</a> and the <a href="?destination=Reddit+Developer+Funds">Reddit Developer Funds</a> terms.</span></label>
+  <label><input type="checkbox" name="newsletter"><span>Email me updates and opportunities from the Reddit Developer Platform.</span></label><button disabled>Register as Developer</button>{% endif %}</form>
+</main>
+{% endblock %}

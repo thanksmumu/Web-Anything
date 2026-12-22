@@ -1,0 +1,66 @@
+{% extends 'markets_base.html' %}
+{% macro market_rows(cards) %}<div class="market-rows">{% for card in cards %}<div class="market-item">{% if card.logo %}<img src="{{ card.logo }}" alt="" loading="lazy">{% endif %}<a href="{{ card.link }}">{{ card.label }}</a><small>{{ card.details }}</small></div>{% endfor %}</div>{% endmacro %}
+{% macro chart_card(label,slug,code) %}<a class="market-chart" href="/symbols/{{ slug }}/"><b>{{ label }}</b> <small>{{ code }}</small>{% if slug=='SPX' %}<img class="wb-spx" src="/static/wave2_b/550202b7ba7e082e43.svg" alt="">{% else %}<strong class="wb-delta">{{ '+2.41%' if slug=='TOTAL' else '−1.81%' }}</strong>{% endif %}<canvas data-spark="{{ slug }}"></canvas>{% if slug=='USDTUSD' %}<span>1 month</span>{% endif %}</a>{% endmacro %}
+{% block surface %}
+{% set names={'indices':'Market indices','cryptocurrencies':'Crypto market','currencies':'Forex market','futures':'Futures market','stocks-usa':'US stocks','world-economy':'Economy'} %}
+{% if category %}
+{% set label=names.get(category.slug, category.title) %}
+<div class="wc-bread"><a href="/markets/">Markets</a><span>/</span>{{ 'USA / Stocks' if category.slug=='stocks-usa' else label }}</div>
+<div class="wc-quotehead"><b>{% if category.slug=='stocks-usa' %}<img class="wb-flag" src="{{ market_data.flag }}" alt="">{% endif %}{{ label }}</b><button data-menu="markets">Overview<span class="wc-down"></span></button></div>
+{% else %}
+<div class="wc-land"><button data-menu="markets"><h1>{{ 'Markets, '+request.args.country if request.args.country in countries and request.args.country!='Entire world' else page.title }}<span class="wc-down"></span></h1></button></div>
+{% endif %}
+{% set routes={'indices':'/markets/indices/quotes-major/','cryptocurrencies':'/markets/cryptocurrencies/prices-all/','futures':'/markets/futures/quotes-all/','corporate-bonds':'/markets/corporate-bonds/rates-investment-grade/','bonds':'/yield-curves/'} %}
+{% for section in sections if not category or section.slug==category.slug %}
+{% set group=section.slug %}{% set cards=section.cards %}
+<section class="wc-group" data-section="{{ section.slug }}">
+{% if category and group=='corporate-bonds' %}
+{% include 'markets_bonds.html' %}
+{% else %}
+{% if category %}<h2 class="category-heading">{{ {'currencies':'Currency pairs','world-economy':'Economic trends'}.get(group,'Market summary') }}</h2>{% else %}<h2><a href="/markets/{{ group }}/">{% if group=='stocks-usa' %}<img class="wb-flag" src="{{ market_data.flag }}" alt="">{% endif %}{{ section.title }}{{ ico('markets0') }}</a></h2>{% endif %}
+{% if category and group=='world-economy' %}
+<div class="market-summary economy-summary"><div class="market-map"><b>Inflation map</b><img src="/static/shared/inflation.svg" alt="Inflation map"><div>0%　　　 3%　　　 7%　　　 12%　　　 25%</div></div>
+<aside><b>GDP growth, YoY</b><div class="growth-row"><small>COUNTRY</small><small>GDP GROWTH</small><small>NOMINAL GDP</small></div>{% for row in growth %}<div class="growth-row"><span><img src="{{ row.flag }}" alt="">{{ row.country }}</span><strong>{{ row.growth }}</strong><span>{{ row.gdp }} <small>USD</small></span></div>{% endfor %}</aside></div>
+<div class="wb-macro">{% for index in [5,3,4,0,1,2] %}{% set card=cards[index] %}<a href="{{ card.link }}"><img src="{{ card.logo }}" alt="">{{ card.label }}<canvas data-spark="{{ card.link.split('/')[2] }}"></canvas></a>{% endfor %}</div><a class="wc-link" href="/economic-calendar/">Economic calendar {{ ico('markets0') }}</a>
+{% elif category and group in ['indices','stocks-usa','cryptocurrencies'] %}
+{% if group=='cryptocurrencies' %}<div class="coin-summary">{{ market_rows([cards[0],cards[1],cards[20],cards[5]]) }}</div>{% endif %}
+<div class="market-summary">
+{% if group=='stocks-usa' %}{{ chart_card('S&P 500','SPX','SPX') }}<aside><b>Sector performance, 1M</b>{% for sector in sectors %}<div class="sector-line">{{ sector.sector }}<span>{{ sector.change }}</span><div><i style="width:{{ sector.change[1:-1]|float * 3.86 }}%"></i></div></div>{% endfor %}<a href="/markets/stocks-usa/sectorandindustry-sector/">See all sectors {{ ico('markets0') }}</a></aside>
+{% elif group=='indices' %}<a class="market-map" href="/static/shared/indices-map.svg"><b>Indices map</b><img src="/static/shared/indices-map.svg" alt="Indices map"><div>−3%　　　 −2%　　　 −1%　　　 0%　　　 1%　　　 2%　　　 3%</div></a><aside><b>US indices</b>{{ market_rows(cards[:6]) }}<a href="/markets/indices/quotes-major/">See all regional indices {{ ico('markets0') }}</a></aside>
+{% else %}{{ chart_card('Crypto total market cap','TOTAL','TOTAL') }}<aside class="wb-crypto">{{ chart_card('Stablecoin market cap','USDTUSD','STABLE.C') }}<a class="wb-dominance" href="/markets/cryptocurrencies/dominance/">Bitcoin dominance<div>{% for asset in ['Bitcoin','Ethereum','Others'] %}<span>{{ asset }}<strong>—</strong></span>{% endfor %}</div></a><section>Volmex implied volatility{{ market_rows(cards[:2]) }}</section></aside>{% endif %}
+</div>
+{% elif category and group=='futures' %}<div class="wc-scroll"><table class="market-futures"><thead><tr><th></th>{% for text in ['Price','Today','5 days','Month','6 months','YTD','5 years'] %}<th>{{ text }}</th>{% endfor %}</tr></thead><tbody>{% for card in cards[:6] %}<tr><td><a href="{{ card.link }}"><img src="{{ card.logo }}" alt="">{{ card.label }}</a></td>{% for cell in range(7) %}<td>−</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
+{% elif section.featured %}
+<div class="wc-film"><div class="wc-tickers">{% for card in section.cards[:section.featured] %}
+<div class="wc-tick {{ 'is-on' if loop.first }}"><button aria-label="Show {{ card.label }} chart" data-symbol="{{ card.link.split('/')[2] }}"></button>{% if card.logo %}<img src="{{ card.logo }}" alt="">{% endif %}<a href="{{ card.link }}">{{ card.label }}</a></div>{% endfor %}</div><button class="wc-next" aria-label="Scroll to the right">{{ ico('markets0') }}</button></div>
+<div class="wc-graph"><canvas hidden></canvas><div class="wc-tools"><button class="wc-box" title="Get widget" data-widget>{{ ico('markets11') }}</button><div class="wc-switch"><button class="is-on" aria-label="Chart style area" data-style="area">{{ ico('markets12') }}</button><button aria-label="Chart style candles" data-style="candles">{{ ico('markets13') }}</button></div><a class="wc-box" aria-label="Launch full chart" href="/chart/?symbol={{ section.cards[0].link.split('/')[2] }}">{{ ico('markets14') }}</a></div></div>
+{% endif %}
+{% if category and group in ['stocks-usa','indices','cryptocurrencies','futures','currencies','world-economy'] %}
+{% if group=='world-economy' %}<h2>Countries</h2><div class="wc-pills">{% for item in growth %}<a class="wc-pill" href="/economic-calendar/?country={{ item.country|urlencode }}">{{ item.country }}</a>{% endfor %}</div>{% endif %}
+<h2 id="ideas"><a href="/ideas/?market={{ group }}">Ideas {{ ico('markets0') }}</a></h2>
+<div class="wc-pills">{% for mode in ['Popular','Recent','Video'] %}<a class="wc-pill {{ 'is-on' if request.args.get('ideas','popular')==mode|lower }}" href="?ideas={{ mode|lower }}#ideas">{{ mode }}</a>{% endfor %}</div>
+<div class="wc-idea-rail">{% for post in ideas %}<a href="{{ post.href }}">{% if post.photo %}<img src="{{ post.photo }}" loading="lazy" alt="">{% endif %}<strong>{{ post.title }}</strong><span>by {{ post.author }} · {{ post.stamp }}</span></a>{% else %}<a href="/ideas/?is_video=true">Video ideas {{ ico('markets0') }}</a>{% endfor %}</div>
+{% if collections %}<div class="market-lists">{% for name,links in collections.items() %}<article><h3>{{ name }}</h3>{% for target,text in links %}<div class="market-item"><a href="{% if target.startswith('/markets/') and target.rstrip('/').split('/')[-1] not in ['quotes-all','quotes-major','quotes-agricultural','quotes-currencies','quotes-energy','prices-all','prices-highest-total-value-locked'] %}{{ routes.get(group,'/markets/'+group+'/') }}?list={{ text|urlencode }}{% else %}{{ target }}{% endif %}">{{ text }}</a></div>{% endfor %}</article>{% endfor %}</div>{% endif %}
+{% if group=='currencies' %}<h2>Heatmap</h2><div class="wc-heat">{% for card in cards[:6] %}<a href="{{ card.link }}"><strong>{{ card.label }}</strong><canvas data-quote="{{ card.link.split('/')[2] }}"></canvas></a>{% endfor %}</div>{% endif %}
+{% if group=='world-economy' %}<h2>Economic indicators heatmap</h2><div class="wc-heat">{% for item in growth %}<a href="/economic-calendar/?country={{ item.country|urlencode }}">{{ item.country }}<strong>{{ item.growth }}</strong></a>{% endfor %}</div><h2>Global industrial map</h2><div class="market-lists">{{ market_rows(cards) }}</div>{% endif %}
+{% endif %}
+{% if group in ['indices','stocks-usa','cryptocurrencies','etfs'] %}
+<h3>{{ section.subtitle }}{% if group=='indices' %} <a href="/markets/indices/quotes-major/" aria-label="Major world indices">{{ ico('markets0') }}</a>{% endif %}</h3>
+<div class="wc-grid">{% for card in cards[section.featured:section.featured+10] %}<a href="{{ card.link }}">{% if card.logo %}<img loading="lazy" src="{{ card.logo }}" alt="">{% endif %}<div>{{ card.label }}<small>{{ card.details }}</small></div></a>{% endfor %}</div>
+{% endif %}
+{% set groups={'stocks-usa':[('Highest volume stocks',19,25),('Most volatile stocks',25,31)],'world-stocks':[('World biggest companies',11,17),('World largest employers',17,23)],'cryptocurrencies':[('Crypto market cap ranking',16,22),('TVL ranking',22,28),('Crypto gainers',28,34),('Crypto losers',34,40)],'futures':[('Energy futures',6,12),('Agricultural futures',12,18),('Metals futures',18,24),('Index futures',24,30)],'currencies':[('Majors',6,12),('Currency indices',12,18)],'bonds':[('US bonds',0,6),('Major 10Y bonds',6,12)],'corporate-bonds':[('Investment grade bonds',0,6),('Short-term bonds',10,16)],'etfs':[('Most traded ETFs',16,22),('Largest ETFs',22,28)]} %}
+<div class="market-lists">{% for title,start,end in groups.get(group,[]) %}<article><h3>{{ title }}</h3>{{ market_rows(cards[start:end]) }}</article>{% endfor %}
+{% if group in ['stocks-usa','world-stocks'] %}
+{% if group=='stocks-usa' and not category %}
+{% for direction in ['gainers','losers'] %}<article class="wb-movers"><h3><a href="/markets/stocks-usa/market-movers-{{ direction }}/">Stock {{ direction }} {{ ico('markets0') }}</a></h3><div class="wc-pills">{% for period in ['Regular hours','Pre-market'] %}<button class="wc-pill {{ 'is-on' if loop.first }}" data-period="{{ loop.index0 }}">{{ period }}</button>{% endfor %}</div>{% for rows in movers[direction] %}<div {% if not loop.first %}hidden{% endif %} data-period-list>{% if rows %}{{ market_rows(rows) }}{% else %}<p class="wc-none" style="--ghost:url('{{ market_data.empty }}')">No symbols match your criteria</p>{% endif %}</div>{% endfor %}</article>{% endfor %}
+{% endif %}
+{% set offset=0 if group=='stocks-usa' else 2 %}
+{% for heading,href in [('Earnings Calendar','/earnings-calendar/'),('IPO Calendar','/ipo-calendar/')] %}
+<article class="wb-events"><h3><a href="{{ href }}">{{ heading }} {{ ico('markets0') }}</a></h3>
+<div class="wb-event"><small>Symbol</small><small>{{ 'Actual' if loop.first else 'Exchange' }}</small><small>{{ 'Estimate' if loop.first else 'Offer price' }}</small></div>
+{% for item in market_data.calendar[offset+loop.index0] %}<a class="wb-event" href="{{ item.link }}"><time>{{ item.date[:3] }}<b>{{ item.date[3:] }}</b></time>{% if item.logo %}<img src="{{ item.logo }}" alt="">{% else %}<i class="wc-letter">{{ item.name[0] }}</i>{% endif %}<span>{{ item.name }}<small>{{ item.code }}</small></span>{% for value in item['values'] %}<span>{{ value|replace('USD',' USD') }}</span>{% endfor %}</a>{% endfor %}
+<a class="wc-link" href="{{ href }}#events">See all events {{ ico('markets0') }}</a></article>{% endfor %}{% endif %}</div>
+{% if group in routes and group!='indices' %}<a class="wc-link" href="{{ routes[group] }}">{{ {'bonds':'Yield curve','futures':'All futures','cryptocurrencies':'All coins','corporate-bonds':'Investment grade'}[group] }} {{ ico('markets0') }}</a>{% endif %}
+{% if group=='cryptocurrencies' %}<a class="wc-link" href="/markets/cryptocurrencies/dominance/">Dominance chart</a>{% endif %}
+{% endif %}</section>{% endfor %}
+{% endblock %}

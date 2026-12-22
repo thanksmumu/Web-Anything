@@ -1,0 +1,112 @@
+{
+  "host_topic": {
+    "href": "/competitions/google-verifiable-quantum-circuit-compilation/discussion/768065",
+    "parent": "/competitions/google-verifiable-quantum-circuit-compilation",
+    "title": "Clarification on Prize Eligibility, Circuit Generators, and Open-Source Reuse",
+    "author": "Tanuj Khattar",
+    "age": "2d",
+    "body": "Hi everyone,\n\nHere is a consolidated clarification covering all cash prizes (Overall, Single-Task, Milestone, and Longest Leader).\n\nOur main goal with these requirements is human understanding: a winning solution shouldn't just produce an opaque submission file that passes the verifier. A human researcher should be able to read your code and methodology to understand how the circuit is constructed, where the resource savings come from, and how to reproduce and build on the ideas end to end. That principle drives the guidelines below:\n\nCore rule: Winners must deliver an Apache-2.0 artifact (source code, rebuild instructions, and methodology documentation) that programmatically generates every submitted .kmx / .kmb file.\nNot eligible: Taking external pre-compiled .kmx / .kmb files as input, embedding raw circuit text, or unexplained gate/table dumps. (Intermediate .kmx / .kmb files written and read within your own pipeline are fine.)\nAllowed generators: Our official reference generators (and starter submission.npz), eligible public open-source generators under a compatible permissive license (preserving required LICENSE/NOTICE/attribution), or your own generators written from scratch (including re-implementations of publicly described ideas).\nSearch / fit outputs (submission.npz, angles): Saved structured parameters are allowed if you include the optimization/search code that finds them (bit-identical reruns aren't required) and your generator deterministically emits the exact submitted .kmx / .kmb from them.\nSingle-Task Prizes ($10k): All three tasks in a winning selected final submission must satisfy the generator rule (you can use the official reference generators for the other two tasks if focusing on one).\nLeaderboard & Medals (non-prize): Per Topics 752085 and 766279, reusing open-source .kmx / .kmb files per their licenses is permitted for leaderboard ranking and medals, just not cash prizes.\n\nFinal prize eligibility will be confirmed during winner verification under the official Competition Rules.",
+    "icon": "",
+    "votes": 2
+  },
+  "public_profile": {
+    "name": "奶龙",
+    "handle": "dennis6886",
+    "avatar": "/static/wave2_a/54abae85535d0fc0d9f3e498.png",
+    "cover": "/static/wave2_a/34a4a16e0aa5eb2694e31adb.svg",
+    "tier": "/static/wave2_a/7941fb717c49af35bf03f121.svg",
+    "medals": [
+      "/static/wave2_a/efe743e45beb5485a91cdba3.png",
+      "/static/wave2_a/1a32c3e0521cd34ff3b49ae9.png",
+      "/static/wave2_a/a0a9fca1b0f7adee922c49dc.png"
+    ],
+    "meta": [
+      [
+        "person",
+        "Pronouns: he/him"
+      ],
+      [
+        "work",
+        "Student at Shanghai University"
+      ],
+      [
+        "pin_drop",
+        "Shanghai, Shanghai, China"
+      ],
+      [
+        "date_range",
+        "Joined 3 months ago · last seen in the past day"
+      ]
+    ],
+    "tabs": {
+      "About": 0,
+      "Competitions": 12,
+      "Datasets": 3,
+      "Code": 54,
+      "Discussion": 1,
+      "Followers": 23,
+      "Following": 1
+    },
+    "achievements": [
+      {
+        "label": "Competitions",
+        "medals": [
+          0,
+          0,
+          2
+        ],
+        "rank": "4,110",
+        "total": "231,434",
+        "best": "4,108 highest ever"
+      },
+      {
+        "label": "Notebooks",
+        "medals": [
+          4,
+          3,
+          10
+        ],
+        "rank": "88",
+        "total": "56,567",
+        "best": ""
+      }
+    ],
+    "followers": [
+      "goodpjw2008",
+      "sdy623",
+      "jindata",
+      "Avik Das",
+      "Luca Lullo",
+      "Mr.Liang",
+      "gaoruihua",
+      "ZhangBowen1005"
+    ],
+    "following": [
+      "永雏塔菲"
+    ]
+  },
+  "/competitions/name-that-llm": {
+    "start": "2 months ago",
+    "close": "a month to go",
+    "participation": ["22,889 Entrants", "11,247 Participants", "10,078 Teams", "166,750 Submissions"],
+    "awards": "Awards Points & Medals",
+    "tags": ["Classification", "Balanced Accuracy Score"],
+    "headings": [
+      "Description",
+      "Timeline",
+      "Evaluation",
+      "Prizes",
+      "Code Requirements",
+      "Citation"
+    ],
+    "sections": [
+      "<p>Ask 18 frontier language models the same question, and no two answers read quite the same. Even in a single short paragraph, every model leaves subtle clues in its word choice, tone, and sentence structure.</p>\n<p>In this competition, you&#x27;ll identify which among 18 leading models wrote each unlabeled passage. Your work will sharpen methods for AI provenance and benchmark auditing.</p>",
+      "<p>18 large language models from six AI labs now generate everything from code explanations to creative fiction. As model-generated text fills the web and training datasets, knowing which model wrote a given passage is critical for auditing synthetic data and detecting benchmark contamination. Yet telling frontier models apart from a single short paragraph remains surprisingly difficult.</p>\n<p>Standard AI detectors only try to separate machine-written text from human writing. Pinpointing the exact source model (a task known as authorship attribution) is much harder when prompts are unseen and passage lengths vary randomly between 40 and 250 words. You can&#x27;t rely on simple character-count shortcuts or topic keywords. However, each lab&#x27;s training data and post-training choices leave behind distinct stylistic fingerprints in vocabulary, phrasing, and punctuation.</p>\n<p>In this competition, hosted by Kaggle, you&#x27;ll build models to classify ~4,000 unlabeled text passages across 18 frontier language models from OpenAI, Google, Anthropic, Qwen, ZAI, and Moonshot AI. Every passage in the dataset is an authentic, self-contained response to prompts covering philosophy, physics, mathematics, biology, computer science, and creative prose.</p>\n<p>Your solutions will show how reliably today&#x27;s frontier models can be fingerprinted from short text alone. Better attribution methods will help researchers audit open benchmarks and understand what makes each model family distinct.</p>",
+      "<p>October 14, 2026 - Start Date.</p>\n<p>January 6, 2027 - Entry Deadline. You must accept the competition rules before this date in order to compete.</p>\n<p>January 6, 2027 - Team Merger Deadline. This is the last day participants may join or merge teams.</p>\n<p>January 13, 2027 - Final Submission Deadline.</p>\n<p>All deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary.</p>",
+      "<p>Submissions are evaluated on balanced accuracy: the average, over all candidate models, of the fraction of that model&#x27;s test passages you labelled correctly (per-class recall).</p>\n<p>Balanced Accuracy=1KK∑k=1|i:yi=k∧ˆyi=k||i:yi=k|</p>\n<p>where K=18 is the number of candidate models, yi is the true authoring model and ˆyi is your prediction for passage i.</p>\n<p>The number of test passages per model is not equal, and the mix of models differs between the public and private leaderboard. Balanced accuracy gives every model the same weight.</p>\n<h3>Valid Labels</h3>\n<p>Every prediction must be exactly one of the following 18 model names:</p>\n<h3>Submission File</h3>\n<p>This is a Code Competition. Your notebook reads the test set from /kaggle/input/competitions/name-that-llm/test.csv and must write a file named submission.parquet to the notebook&#x27;s working directory.</p>\n<p>During an interactive session test.csv contains a single example row so your notebook can run end to end. When your notebook is submitted for scoring, it is re-run against the full hidden test set (~4000 passages).</p>\n<p>For each id in the test set, predict the authoring model. Every id must appear exactly once. The file should contain a header and have the following format:</p>\n<pre>id,model\na1b2c3d4e5f6,gpt-6-astra\nb2c3d4e5f6a7,claude-opus-5\nc3d4e5f6a7b8,gemini-3.8-flash\n...\ncontent_copy</pre>\n<p>A minimal example:</p>\n<pre>import pandas as pd\n\ntest = pd.read_csv(&#x27;/kaggle/input/competitions/name-that-llm/test.csv&#x27;)\nsubmission = pd.DataFrame({&#x27;id&#x27;: test[&#x27;id&#x27;], &#x27;model&#x27;: predictions})\nsubmission.to_parquet(&#x27;submission.parquet&#x27;, index=False)\ncontent_copy</pre>\n<p>A submission is rejected if it is missing the id or model column, contains null values, repeats an id, or predicts a label outside the 18 listed above.</p>",
+      "<p>1st Place - $5,000</p>\n<p>2nd Place - $5,000</p>\n<p>3rd Place - $5,000</p>\n<p>4th Place - $5,000</p>\n<p>5th Place - $5,000</p>\n<p>6th Place - $5,000</p>\n<p>7th Place - $5,000</p>\n<p>8th Place - $5,000</p>\n<p>9th Place - $5,000</p>\n<p>10th Place - $5,000</p>",
+      "<p>Submissions to this competition must be made through Notebooks. In order for the &quot;Submit&quot; button to be active after a commit, the following conditions must be met:</p>\n<p>CPU Notebook &lt;= 9 hours run-time</p>\n<p>GPU Notebook &lt;= 9 hours run-time</p>\n<p>Internet access disabled</p>\n<p>Freely &amp; publicly available external data is allowed, including pre-trained models</p>\n<p>Submission file must be named submission.parquet</p>\n<p>Please see the Code Competition FAQ for more information on how to submit. And review the code debugging doc if you are encountering submission errors.</p>",
+      "<p>Yao Yan, Martyna Plomecka, and Ashley Oldacre. Name That LLM. https://www.kaggle.com/competitions/name-that-llm, 2026. Kaggle.</p>"
+    ]
+  }
+}

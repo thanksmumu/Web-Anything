@@ -1,0 +1,2639 @@
+{
+ "heroes": {
+  "competitions": "/static/wave2_b/fdebea71e38cbd2ce18e9b72.png",
+  "datasets": "/static/wave2_b/130fe757290ac6cc1ed06dd4.png",
+  "models": "/static/wave2_b/bf171644b749a4a4a74fcbc5.png",
+  "arenas": "/static/wave2_b/7787bcc98d545f02991a7fe2.png",
+  "missing": "/static/wave2_b/a8f97f7290c33627255d44b8.svg"
+ },
+ "records": [
+  {
+   "section": "Getting Started",
+   "kind": "competitions",
+   "href": "/competitions/titanic",
+   "votes": 0,
+   "title": "Titanic - Machine Learning from Disaster",
+   "description": "Start here! Predict survival on the Titanic and get familiar with ML basics",
+   "category": "Competition",
+   "teams": "10677 Teams",
+   "prize": "Knowledge",
+   "time": "Ongoing",
+   "image": "/static/wave2_b/1ee53ea1728c9787dc54c7ee.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "byline": "Kaggle · Getting Started Prediction Competition · Ongoing",
+   "action": "Submit Prediction",
+   "awards": "Does not award Points or Medals",
+   "participation": [
+    "1,486,599 Entrants",
+    "10,769 Participants",
+    "10,678 Teams",
+    "41,479 Submissions"
+   ],
+   "tags": [
+    "Beginner",
+    "Tabular",
+    "Binary Classification",
+    "Categorization Accuracy"
+   ],
+   "verify": false,
+   "sections": [
+    [
+     "Description",
+     [
+      [
+       "h2",
+       "👋🛳️ Ahoy, welcome to Kaggle! You’re in the right place."
+      ],
+      [
+       "p",
+       "This is the legendary Titanic ML competition – the best, first challenge for you to dive into ML competitions and familiarize yourself with how the Kaggle platform works."
+      ],
+      [
+       "p",
+       "If you want to talk with other users about this competition, come join our Discord! We've got channels for competitions, job postings and career discussions, resources, and socializing with your fellow data scientists. Follow the link here: https://discord.gg/kaggle"
+      ],
+      [
+       "p",
+       "The competition is simple: use machine learning to create a model that predicts which passengers survived the Titanic shipwreck."
+      ],
+      [
+       "p",
+       "Read on or watch the video below to explore more details. Once you’re ready to start competing, click on the \"Join Competition button to create an account and gain access to the competition data. Then check out Alexis Cook’s Titanic Tutorial that walks you through step by step how to make your first submission!"
+      ],
+      [
+       "h2",
+       "The Challenge"
+      ],
+      [
+       "p",
+       "The sinking of the Titanic is one of the most infamous shipwrecks in history."
+      ],
+      [
+       "p",
+       "On April 15, 1912, during her maiden voyage, the widely considered “unsinkable” RMS Titanic sank after colliding with an iceberg. Unfortunately, there weren’t enough lifeboats for everyone onboard, resulting in the death of 1502 out of 2224 passengers and crew."
+      ],
+      [
+       "p",
+       "While there was some element of luck involved in surviving, it seems some groups of people were more likely to survive than others."
+      ],
+      [
+       "p",
+       "In this challenge, we ask you to build a predictive model that answers the question: “what sorts of people were more likely to survive?” using passenger data (ie name, age, gender, socio-economic class, etc)."
+      ],
+      [
+       "blockquote",
+       "Recommended Tutorial\n  We highly recommend Alexis Cook’s Titanic Tutorial that walks you through making your very first submission step by step and this starter notebook to get started."
+      ],
+      [
+       "h2",
+       "How Kaggle’s Competitions Work"
+      ],
+      [
+       "ol",
+       "Join the Competition\nRead about the challenge description, accept the Competition Rules and gain access to the competition dataset.\nGet to Work\nDownload the data, build models on it locally or on Kaggle Notebooks (our no-setup, customizable Jupyter Notebooks environment with free GPUs) and generate a prediction file.\nMake a Submission\nUpload your prediction as a submission on Kaggle and receive an accuracy score.\nCheck the Leaderboard\nSee how your model ranks against other Kagglers on our leaderboard. \nImprove Your Score\nCheck out the discussion forum to find lots of tutorials and insights from other competitors."
+      ],
+      [
+       "blockquote",
+       "Kaggle Lingo Video\n  You may run into unfamiliar lingo as you dig into the Kaggle discussion forums and public notebooks. Check out  Dr. Rachael Tatman’s video on Kaggle Lingo to get up to speed!"
+      ],
+      [
+       "h2",
+       "What Data Will I Use in This Competition?"
+      ],
+      [
+       "p",
+       "In this competition, you’ll gain access to two similar datasets that include passenger information like name, age, gender, socio-economic class, etc. One dataset is titled train.csv and the other is titled test.csv."
+      ],
+      [
+       "p",
+       "Train.csv will contain the details of a subset of the passengers on board (891 to be exact) and importantly, will reveal whether they survived or not, also known as the “ground truth”."
+      ],
+      [
+       "p",
+       "The test.csv dataset contains similar information but does not disclose the “ground truth” for each passenger. It’s your job to predict these outcomes."
+      ],
+      [
+       "p",
+       "Using the patterns you find in the train.csv data, predict whether the other 418 passengers on board (found in test.csv) survived."
+      ],
+      [
+       "p",
+       "Check out the “Data” tab to explore the datasets even further. Once you feel you’ve created a competitive model, submit it to Kaggle to see where your model stands on our leaderboard against other Kagglers."
+      ],
+      [
+       "h2",
+       "How to Submit your Prediction to Kaggle"
+      ],
+      [
+       "p",
+       "Once you’re ready to make a submission and get on the leaderboard:"
+      ],
+      [
+       "ol",
+       "Click on the “Submit Predictions” button\n\nUpload a CSV file in the submission file format. You’re able to submit 10 submissions a day."
+      ],
+      [
+       "h2",
+       "Submission File Format:"
+      ],
+      [
+       "p",
+       "You should submit a csv file with exactly 418 entries plus a header row. Your submission will show an error if you have extra columns (beyond PassengerId and Survived) or rows."
+      ],
+      [
+       "p",
+       "The file should have exactly 2 columns:"
+      ],
+      [
+       "ul",
+       "PassengerId (sorted in any order)\nSurvived (contains your binary predictions: 1 for survived, 0 for deceased)"
+      ],
+      [
+       "h2",
+       "Got it! I’m ready to get started. Where do I get help if I need it?"
+      ],
+      [
+       "ul",
+       "For Competition Help: Titanic Discussion Forum"
+      ],
+      [
+       "p",
+       "Kaggle doesn’t have a dedicated team to help troubleshoot your code so you’ll typically find that you receive a response more quickly by asking your question in the appropriate forum. The forums are full of useful information on the data, metric, and different approaches. We encourage you to use the forums often. If you share your knowledge, you'll find that others will share a lot in turn!"
+      ],
+      [
+       "h2",
+       "A Last Word on Kaggle Notebooks"
+      ],
+      [
+       "p",
+       "As we mentioned before, Kaggle Notebooks is our no-setup, customizable, Jupyter Notebooks environment with free GPUs and a huge repository of community published data & code."
+      ],
+      [
+       "p",
+       "In every competition, you’ll find many Notebooks shared with incredible insights. It’s an invaluable resource worth becoming familiar with. Check out this competition’s Notebooks here."
+      ],
+      [
+       "h2",
+       "🏃‍♀Ready to Compete? Join the Competition Here!"
+      ]
+     ]
+    ],
+    [
+     "Evaluation",
+     [
+      [
+       "h2",
+       "Goal"
+      ],
+      [
+       "p",
+       "It is your job to predict if a passenger survived the sinking of the Titanic or not. For each  in the test set, you must predict a 0 or 1 value for the  variable."
+      ],
+      [
+       "h2",
+       "Metric"
+      ],
+      [
+       "p",
+       "Your score is the percentage of passengers you correctly predict. This is known as accuracy."
+      ],
+      [
+       "h2",
+       "Submission File Format"
+      ],
+      [
+       "p",
+       "You should submit a csv file with exactly 418 entries plus a header row. Your submission will show an error if you have extra columns (beyond PassengerId and Survived) or rows.The file should have exactly 2 columns:"
+      ],
+      [
+       "ul",
+       "PassengerId (sorted in any order)\nSurvived (contains your binary predictions: 1 for survived, 0 for deceased)"
+      ],
+      [
+       "pre",
+       "PassengerId,Survived892,0893,1894,0Etc."
+      ],
+      [
+       "p",
+       "You can download an example submission file (gender_submission.csv) on the Data page."
+      ]
+     ]
+    ],
+    [
+     "Frequently Asked Questions",
+     [
+      [
+       "h2",
+       "What is a Getting Started competition?"
+      ],
+      [
+       "p",
+       "Getting Started competitions were created by Kaggle data scientists for people who have little to no machine learning background. They are a great place to begin if you are new to data science or just finished a MOOC and want to get involved in Kaggle."
+      ],
+      [
+       "p",
+       "Getting Started competitions are a non-competitive way to get familiar with Kaggle’s platform, learn basic machine learning concepts, and start meeting people in the community. They have no cash prize and are on a rolling timeline."
+      ],
+      [
+       "h2",
+       "How do I create and manage a team?"
+      ],
+      [
+       "p",
+       "When you accept the competition rules, a team will be created for you. You can invite others to your team, accept a merger with another team, and update basic information like team name by going to the More > Team page."
+      ],
+      [
+       "p",
+       "We've heard from many Kagglers that teaming up is the best way to learn new skills AND have fun. If you don't have a teammate already, consider asking if anyone wants to team up in the discussion forum."
+      ],
+      [
+       "h2",
+       "What are Notebooks?"
+      ],
+      [
+       "p",
+       "Kaggle Notebooks is a cloud computational environment that enables reproducible and collaborative analysis. Notebooks support scripts in Python and R, Jupyter Notebooks, and RMarkdown reports. You can visit the Notebooks tab to view all of the publicly shared code for the Titanic competition. For more on how to use Notebooks to learn data science, check out our Courses!"
+      ],
+      [
+       "h2",
+       "Why did my team disappear from the leaderboard?"
+      ],
+      [
+       "p",
+       "To keep with the spirit of getting-started competitions, we have implemented a two month rolling window on submissions. Once a submission is more than two months old, it will be invalidated and no longer count towards the leaderboard."
+      ],
+      [
+       "p",
+       "If your team has no submissions in the previous two months, the team will also drop from the leaderboard. This will keep the leaderboard at a manageable size, freshen it up, and prevent newcomers from getting lost in a sea of abandoned scores."
+      ],
+      [
+       "p",
+       "\"I worked so hard to get that score! Give it back!\" Read more about our decision to implement a rolling leaderboard here."
+      ],
+      [
+       "h2",
+       "How do I contact Support?"
+      ],
+      [
+       "p",
+       "Kaggle does not have a dedicated support team so you’ll typically find that you receive a response more quickly by asking your question in the appropriate forum. (For this competition, you’ll want to use the Titanic discussion forum)."
+      ],
+      [
+       "p",
+       "Support is only able to help with issues that are being experienced by all participants. Before contacting support, please check the discussion forum for information on your problem. If you can’t find it, you can post your problem in the forum so a fellow participant or a Kaggle team member can provide help. The forums are full of useful information on the data, metric, and different approaches. We encourage you to use the forums often. If you share your knowledge, you'll find that others will share a lot in turn!"
+      ],
+      [
+       "p",
+       "If your problem persists or it seems to be effective all participants then please contact us."
+      ]
+     ]
+    ]
+   ],
+   "source_id": 3136,
+   "max_submissions": 10
+  },
+  {
+   "section": "Getting Started",
+   "kind": "competitions",
+   "href": "/competitions/house-prices-advanced-regression-techniques",
+   "votes": 0,
+   "title": "House Prices - Advanced Regression Techniques",
+   "description": "Predict sales prices and practice feature engineering, RFs, and gradient boosting",
+   "category": "Competition",
+   "teams": "4451 Teams",
+   "prize": "Knowledge",
+   "time": "Ongoing",
+   "image": "/static/wave2_b/29f15e0c28134a27e45d134d.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "source_id": 5407,
+   "max_submissions": 10
+  },
+  {
+   "section": "Getting Started",
+   "kind": "competitions",
+   "href": "/competitions/spaceship-titanic",
+   "votes": 0,
+   "title": "Spaceship Titanic",
+   "description": "Predict which passengers are transported to an alternate dimension",
+   "category": "Competition",
+   "teams": "2380 Teams",
+   "prize": "Knowledge",
+   "time": "Ongoing",
+   "image": "/static/wave2_b/d449dd7b9fbbb10585b223b7.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "source_id": 34377,
+   "max_submissions": 10
+  },
+  {
+   "section": "Getting Started",
+   "kind": "competitions",
+   "href": "/competitions/llm-classification-finetuning",
+   "votes": 0,
+   "title": "LLM Classification Finetuning",
+   "description": "Finetune LLMs to Predict Human Preference using Chatbot Arena conversations",
+   "category": "Competition",
+   "teams": "477 Teams",
+   "prize": "Knowledge",
+   "time": "Ongoing",
+   "image": "/static/wave2_b/569c4f7a4a33a339e19bfe68.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "source_id": 86518,
+   "max_submissions": 10
+  },
+  {
+   "section": "Featured Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/physical-engineerings-last-exam",
+   "votes": 0,
+   "title": "Google - Agent Harness on Physical-Engineering's Last Exam",
+   "description": "Build autonomous agent harnesses to solve real-world structural, civil, electrical, and mechanical engineering tasks",
+   "category": "Hackathon",
+   "teams": "304 Teams",
+   "prize": "$400,000",
+   "time": "20 days to go",
+   "image": "/static/wave2_b/c897d97895f47b09182367d1.png",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png",
+   "owner": "Google",
+   "featured": 3,
+   "thumb": "/static/wave2_b/29cab003b75778a0150036a2.png",
+   "meta": "Featured · Hackathon · 304 Teams · 20 days to go",
+   "source_id": 178013,
+   "max_submissions": 1
+  },
+  {
+   "section": "Featured Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/nfl-big-data-bowl-2027",
+   "votes": 0,
+   "title": "NFL Big Data Bowl 2027",
+   "description": "Uncover non-obvious linkages between Combine sensor tracking and regular-season NFL game performance",
+   "category": "Hackathon",
+   "teams": "1177 Teams",
+   "prize": "$100,000",
+   "time": "21 days to go",
+   "image": "/static/wave2_b/f94274f4ef54d501618c0313.png",
+   "icon": "/static/wave2_b/b0052e555d1e614ad59f966a.png",
+   "owner": "The National Football League",
+   "featured": 6,
+   "thumb": "/static/wave2_b/b83a61a09dca033404395899.png",
+   "meta": "Featured · Hackathon · 1177 Teams · 21 days to go",
+   "source_id": 162982,
+   "max_submissions": 5
+  },
+  {
+   "section": "Featured Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/petfinder-ai-fur-good",
+   "votes": 0,
+   "title": "PetFinder.my - AI Fur Good",
+   "description": "Use AI to help PetFinder.my, shelters, and rescuers fundraise online",
+   "category": "Hackathon",
+   "teams": "48 Teams",
+   "prize": "$50,000",
+   "time": "2 months to go",
+   "image": "/static/shared/25383.png",
+   "icon": "/static/wave2_b/866afb477027b7b8cac4dd27.png",
+   "owner": "PetFinder.my",
+   "byline": "PetFinder.my · Research Hackathon · 2 months to go",
+   "action": "Join Hackathon",
+   "awards": "Does not award Points or Medals",
+   "participation": [
+    "1,613 Entrants",
+    "48 Participants",
+    "48 Teams",
+    "48 Submissions"
+   ],
+   "tags": [
+    "Animals",
+    "Crowdfunding"
+   ],
+   "verify": true,
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "p",
+       "Build a working digital fundraising system backed by data science or machine learning to help PetFinder.my, shelters, and individual rescuers effectively raise money online."
+      ]
+     ]
+    ],
+    [
+     "Description",
+     [
+      [
+       "p",
+       "People love animals, and plenty of them are happy to pitch in for a good cause. But a lonely \"Donate Now\" button rarely sparks that impulse. PetFinder.my, shelters, and individual rescuers already have their hands full caring for dogs and cats, with little time for physical supply drives or pricey AI tools that cost more to run than they raise."
+      ],
+      [
+       "p",
+       "PetFinder.my is Malaysia’s leading animal welfare platform, with over 230,000 animals listed and 89,000 happy adoptions so far. In Petfinder.my's earlier Adoption Prediction and Pawpularity competitions, the Kaggle community helped shelters polish pet profiles so rescue animals could get noticed and adopted faster. Now PetFinder.my is back to tackle the other side of rescue: building fun, sustainable ways to fund animal care online."
+      ],
+      [
+       "p",
+       "In this hackathon, you’ll build a working digital fundraising system powered by data science or machine learning. You have wide room to get creative with the product, as long as your models do real work under the hood and running costs stay low enough for PetFinder.my, shelters, and individual rescuers to keep it running."
+      ],
+      [
+       "p",
+       "Your system can be:"
+      ],
+      [
+       "ul",
+       "A standalone website and/or mobile app, or\nAn add-on component, plugin, or service that integrates into PetFinder.my's website and/or mobile app."
+      ],
+      [
+       "p",
+       "You may use the provided PetFinder.my starter datasets, external or synthetic data, or any mix of these, as long as your submission clearly shows how the data is used and how results are produced."
+      ],
+      [
+       "p",
+       "Winning entries will be made available to PetFinder.my and to shelters and rescuers worldwide, who can put them to work raising funds for the animals in their care. If successful, your tools will transform everyday pet-lover moments into steady funding for food, rescue, and vet care. That means more dogs and cats making it to their \"furever\" homes, and more happy families!"
+      ]
+     ]
+    ],
+    [
+     "Timeline",
+     [
+      [
+       "ul",
+       "December 15, 2026 - Start Date.\nFebruary 28, 2027 - Final Submission Deadline. All Writeups, attached Notebooks, and live demo links must be submitted and stay online through judging.\nApril 30, 2027 - Anticipated Winners Announcement*"
+      ],
+      [
+       "p",
+       "All deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary."
+      ],
+      [
+       "p",
+       "*Judging period subject to change based on the number of submissions received"
+      ]
+     ]
+    ],
+    [
+     "Submission Requirements",
+     [
+      [
+       "p",
+       "Your submission must be a Kaggle Writeup submitted before the Final Submission Deadline. Each team may submit one Writeup (up to 1,500 words), which can be unsubmitted, edited, and resubmitted until the deadline. Unsubmitted drafts are not judged."
+      ],
+      [
+       "p",
+       "Note: Any private Kaggle Notebook or dataset attached to your Writeup becomes public automatically after the deadline."
+      ],
+      [
+       "h3",
+       "Required Attachments"
+      ],
+      [
+       "ol",
+       "Media Gallery - Include a cover image, product screenshots, and a YouTube walkthrough video of 3 minutes or less.\nPublic Kaggle Notebook - Attach your reproducible data analysis or ML notebook under Project Files.\nPublic Project Link - Link to your live working digital fundraising system (website, mobile app, or integratable component, plugin, or service kept online through judging; gated or judge-only access is allowed if needed to protect paid API usage), plus your public GitHub repository if system code lives outside the Kaggle Notebook.\nProject Writeup - Explain who pays and how money reaches PetFinder.my, shelters, or individual rescuers, which payment or sponsor hooks are simulated, how you validated the model in your Notebook, and your estimated monthly hosting plus inference cost per 1,000 active users relative to expected funds raised."
+      ],
+      [
+       "h3",
+       "Demo Access & Credentials"
+      ],
+      [
+       "p",
+       "Your Writeup and any attached Notebooks become public after the competition deadline. Do not include API keys, passwords, or private credentials in your Writeup or attached Notebook."
+      ],
+      [
+       "ul",
+       "Recommended: Keep your live demo publicly accessible and protect yourself from runaway costs using rate limits, hard API spending caps, or a capped demo quota. You are responsible for securing your own demo and managing your hosting/API costs.\nIf your demo requires judge-only credentials: Put the login details in a separate private Kaggle Notebook and share it with Mongrel Jedi and Martyna Plomecka as a collaborator. Do not attach this private notebook to your Writeup (attached notebooks are made public at close). Instead, include a link to the private notebook in your Writeup so judges can find it."
+      ]
+     ]
+    ],
+    [
+     "Evaluation",
+     [
+      [
+       "p",
+       "Submissions are scored by PetFinder.my and Kaggle reviewers on a 100-point rubric. Each category below is graded from 0 to 4, then scaled to its weight (grade ÷ 4 × weight). For example, a 3 in Data Science & Modeling earns 22.5 of its 30 points."
+      ],
+      [
+       "h3",
+       "Eligibility"
+      ],
+      [
+       "p",
+       "To be scored, your submission must:"
+      ],
+      [
+       "ol",
+       "Link to a working digital fundraising system (website, mobile app, or an add-on component, plugin, or service that integrates into PetFinder.my's website or app) that judges can test on fresh inputs. If your system uses paid APIs, you may share a demo video plus a gated or judge-only link so you don't risk runaway public API costs.\nAttach a public Kaggle Notebook that runs end to end and contains the data analysis or model behind your system. Websites or apps with no data science or machine learning behind them are not eligible.\nStick to purely digital fundraising (no physical merchandise, warehousing, or delivery logistics) and never scrape or query the live PetFinder.my website or app.\nBe submitted as a Kaggle Writeup (up to 1,500 words) before the deadline, including a demo video of 3 minutes or less and an estimate of hosting and inference costs per 1,000 users versus expected funds raised."
+      ],
+      [
+       "h3",
+       "Scoring Rubric"
+      ],
+      [
+       "table",
+       "Category\nWeight\nWhat Judges Look For\n\n\n\n\nData Science & Modeling\n30%\nData science or ML solves a real part of the product rather than being bolted on. Your Kaggle Notebook shows sound validation, sensible baselines, and honest error analysis using an appropriate method (classical ML, statistical models, computer vision, recommenders, or LLMs).\n\n\nImpact & Viability\n30%\nYour system can raise meaningful funds in practice. It shows a viable path from user activity to funding, with realistic reasons for users, pet owners, or sponsors to pay, and practical safeguards against bots or abuse.\n\n\nFunctionality & User Experience\n20%\nThe system works reliably on new inputs, delivers an intuitive user experience, connects cleanly to the model or analysis in your Notebook, and handles edge cases without breaking.\n\n\nOperating Cost & Margin\n10%\nThe system runs at a cost that PetFinder.my, shelters, and individual rescuers can afford. Judges compare your hosting and inference cost per 1,000 users against the funds you expect to raise; cheap classical models, cached outputs, and client-side inference generally score higher than expensive API chains.\n\n\nWriteup & Demo Video\n10%\nClear explanation of the problem, method, costs, validation results, and limitations, paired with a straightforward demo video of 3 minutes or less. Flashy video editing earns no extra points."
+      ],
+      [
+       "h3",
+       "Scoring Scale (0 to 4 per Category)"
+      ],
+      [
+       "p",
+       "Each category is graded separately on this scale, against what that category assesses:"
+      ],
+      [
+       "ul",
+       "4 (Excellent) - Strong quantitative validation, reliable live system on new inputs, and realistic cost numbers.\n3 (Good) - Solid code and validation with workable unit economics and only minor gaps.\n2 (Average) - System works, but validation is thin (untested heuristics or unbenchmarked prompts) or revenue and cost assumptions have clear holes.\n1 (Poor) - Bolted-on analytics, flaky demo, or unrealistic fundraising math.\n0 (Fail) - Missing required evidence, broken demo, or no real analytical work."
+      ],
+      [
+       "h3",
+       "Judging Process"
+      ],
+      [
+       "p",
+       "Reviewers first screen all eligible entries on their demo videos, judging how clearly each one shows a working system, to shortlist the Top 100 for technical checks. They then score the shortlisted entries across all five rubric categories."
+      ],
+      [
+       "h3",
+       "Judges"
+      ],
+      [
+       "ul",
+       "Andy Koh — Founder & CEO, PetFinder.my\nMartyna Plomecka — Research Scientist, Google DeepMind\nKelvin Cheah — General Manager, SPCA Selangor\nTP Lim — Founder & President, Jane Goodall's Roots & Shoots Malaysia\nBenjamin Minixhofer — PetFinder.my AI Task Force"
+      ]
+     ]
+    ],
+    [
+     "Tracks and Awards",
+     [
+      [
+       "p",
+       "Teams are eligible for both a Main Track award and a Category Award."
+      ]
+     ]
+    ]
+   ],
+   "start": "2 days ago",
+   "close": "2 months to go",
+   "source_id": 179593,
+   "max_submissions": 5
+  },
+  {
+   "section": "Featured Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/5-day-ai-evaluation-intensive-course-with-google",
+   "votes": 0,
+   "title": "5-Day AI Evaluation Intensive Course with Google",
+   "description": "January 25 – 29, 2027",
+   "category": "Hackathon",
+   "teams": "",
+   "prize": "Kudos",
+   "time": "A month to go",
+   "image": "/static/wave2_b/f19b88c0a9cffa89489a562d.png",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png",
+   "owner": "Google",
+   "featured": 1,
+   "thumb": "/static/wave2_b/3eeb2d4f54458e7d45271b8d.png",
+   "meta": "Featured · Hackathon · 0 Teams · A month to go",
+   "source_id": 185236,
+   "max_submissions": 5
+  },
+  {
+   "section": "Featured Competitions",
+   "kind": "competitions",
+   "href": "/competitions/google-verifiable-quantum-circuit-compilation",
+   "votes": 0,
+   "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+   "description": "Reducing the resources required for quantum applications",
+   "category": "Competition",
+   "teams": "5053 Teams",
+   "prize": "$150,000",
+   "time": "A month to go",
+   "image": "/static/wave2_b/bc0e4900eed25b3aba7d1316.png",
+   "icon": "/static/wave2_b/d34223d524afabb294ac13f8.png",
+   "owner": "Google Quantum AI",
+   "featured": 4,
+   "thumb": "/static/wave2_b/59818691268c98640d6db1c8.png",
+   "meta": "Featured · 5053 Teams · A month to go",
+   "source_id": 161954,
+   "max_submissions": 5
+  },
+  {
+   "section": "Featured Competitions",
+   "kind": "competitions",
+   "href": "/competitions/name-that-llm",
+   "votes": 0,
+   "title": "Name That LLM",
+   "description": "Identify the model behind the text",
+   "category": "Competition",
+   "teams": "10041 Teams",
+   "prize": "$50,000",
+   "time": "A month to go",
+   "image": "/static/wave2_b/1c15681b28adabdc15904532.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "featured": 5,
+   "thumb": "/static/wave2_b/b304fdf4fd840983d9fb8d5e.png",
+   "meta": "Featured · Code Competition · 10043 Teams · A month to go",
+   "byline": "Kaggle · Featured Code Competition · a month to go",
+   "action": "Join Competition",
+   "source_id": 170484,
+   "max_submissions": 5
+  },
+  {
+   "section": "Featured Competitions",
+   "kind": "competitions",
+   "href": "/competitions/santa-2026",
+   "votes": 0,
+   "title": "Santa 2026 - The Elf Calculator",
+   "description": "Write arithmetic programs to build large target numbers from small starting values in the fewest steps",
+   "category": "Competition",
+   "teams": "6344 Teams",
+   "prize": "$50,000",
+   "time": "A month to go",
+   "image": "/static/wave2_b/ea820a11e9518684748db533.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "featured": 2,
+   "thumb": "/static/wave2_b/51779c12b9f8dc291352de0d.png",
+   "meta": "Featured · 6346 Teams · A month to go",
+   "byline": "Kaggle · Featured Prediction Competition · a month to go",
+   "action": "Join Competition",
+   "awards": "Awards Points & Medals",
+   "participation": [
+    "14,204 Entrants",
+    "6,857 Participants",
+    "6,346 Teams",
+    "293,868 Submissions"
+   ],
+   "tags": [
+    "Optimization",
+    "Holidays and Cultural Events",
+    "Competition Metric",
+    "Custom Metric"
+   ],
+   "verify": true,
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "p",
+       "Santa's workshop has a calculator problem. Each toy-making station needs to produce a list of exact numbers, but its Elf Calculator can store only 48 values at a time. Every instruction adds, subtracts, multiplies, or exactly divides two stored values and replaces the value in one storage slot."
+      ],
+      [
+       "p",
+       "Your task is to write the shortest programs you can for 1,000 puzzles."
+      ]
+     ]
+    ],
+    [
+     "Description",
+     [
+      [
+       "p",
+       "The workshop's calculator caught a Christmas chill,\nWith giant target numbers left for elves to fill!\nThey only have a tiny starting seed in hand,\nAnd four simple symbols at the sleigh's command.\nAdd, subtract, divide, or multiply with care,\nSave each new result with clever steps to spare!\nFrom a humble three, watch the totals grow,\nBuilding every target in a tidy row.\nEvery extra step slows the sleigh's ascent,\nSo make each calculation short and well-spent.\nKeep your program brief, make your logic shine,\nAnd help Santa launch right on Christmas time!"
+      ],
+      [
+       "p",
+       "The Challenge"
+      ],
+      [
+       "p",
+       "The North Pole's toy-counting calculator is stuck in basic mode just as the holiday rush hits its peak! It can only perform one simple math operation at a time, and every extra step slows down the assembly line. In this competition, you’ll write programs that use basic arithmetic (+, -, ×, ÷) to generate specific large target numbers from small initial values using as few total instructions as possible."
+      ],
+      [
+       "p",
+       "The Goal"
+      ],
+      [
+       "p",
+       "Your score is the total number of arithmetic steps your programs use across all puzzles—so every instruction you shave off moves you higher on the leaderboard. The teams that craft the shortest, most efficient solutions will win Rudolph's heart and claim a share of the prize pool."
+      ],
+      [
+       "p",
+       "How far can you go with just four basic operations? Sharpen your algorithms, trim every extra step, and help keep Santa's workshop running on time!"
+      ]
+     ]
+    ],
+    [
+     "Evaluation",
+     [
+      [
+       "h2",
+       "Scoring"
+      ],
+      [
+       "p",
+       "Submissions are evaluated by replaying the arithmetic program for each of the 1,000 scored puzzles. Your score is the total number of instructions across all 1,000 programs. Lower is better. There is no public/private leaderboard split."
+      ],
+      [
+       "p",
+       "Score=1000∑p=1|programp|"
+      ],
+      [
+       "p",
+       "Every instruction costs one, including instructions that use the same source twice, produce a value you have already calculated, or run after all targets have been covered. All instructions must be legal. There is no partial credit. Each program must follow the calculator rules on the Data page and produce every target at least once. If any program is invalid, the submission is rejected."
+      ],
+      [
+       "h2",
+       "Submission format"
+      ],
+      [
+       "p",
+       "Submit a UTF-8 CSV file with exactly two columns, id and program, in that order. Include every ID from scored_0001 through scored_1000 exactly once. Row order does not affect the score."
+      ],
+      [
+       "p",
+       "Each program cell contains a JSON array of instructions. Each instruction is a four-element array:"
+      ],
+      [
+       "pre",
+       "[\"+\", 0, 1, 2]\ncontent_copy"
+      ],
+      [
+       "p",
+       "This example adds the values in registers 0 and 1 and writes the result to register 2."
+      ],
+      [
+       "ul",
+       "The operator must be one of \"+\", \"-\", \"*\", or \"/\".\nThe next two elements are integer source register indices from 0 through 47. Both registers must contain defined values.\nThe final element is the integer destination register index, also from 0 through 47.\nBoth source values are read before the destination is overwritten. The destination may be the same register as either source, and both sources may be the same register."
+      ],
+      [
+       "p",
+       "The following CSV shows a complete solution for the toy puzzle on the Data page. Its ID is illustrative and must not be included in a competition submission. Use sample_submission.csv for a complete submission with the actual scored IDs."
+      ],
+      [
+       "pre",
+       "id,program\nexample_0001,\"[[\"\"/\"\",0,0,1],[\"\"-\"\",0,1,2],[\"\"+\"\",0,2,3],[\"\"+\"\",0,3,4]]\"\ncontent_copy"
+      ],
+      [
+       "p",
+       "Use a CSV writer to escape the quotation marks inside each JSON cell."
+      ],
+      [
+       "h2",
+       "Program limits"
+      ],
+      [
+       "table",
+       "Parameter\nLimit\n\n\n\n\nRegisters per puzzle\n48, indexed from 0 through 47\n\n\nInstructions per program\n4,096\n\n\nUTF-8 bytes per program cell\n131,072 bytes (128 KiB)\n\n\nValue of any register\nA positive integer no greater than that puzzle's value_limit"
+      ],
+      [
+       "p",
+       "Every puzzle has a value_limit no greater than 1018 The sample submission uses at most 2,873 instructions for any puzzle."
+      ]
+     ]
+    ],
+    [
+     "Timeline",
+     [
+      [
+       "ul",
+       "November 18, 2026 - Start Date.\nJanuary 21, 2027 - Entry Deadline. You must accept the competition rules before this date in order to compete.\nJanuary 21, 2027 - Team Merger Deadline. This is the last day participants may join or merge teams.\nJanuary 28, 2027 - Final Submission Deadline."
+      ],
+      [
+       "p",
+       "All deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary."
+      ]
+     ]
+    ],
+    [
+     "Prizes",
+     [
+      [
+       "ul",
+       "First Prize: $12,000\nSecond Prize: $10,000\nThird Prize: $10,000\nFourth Prize: $8,000"
+      ],
+      [
+       "p",
+       "Rudolph Prize - $10,000: Awarded to the team holding 1st place on the leaderboard for the longest period of time between November 18, 2026 12:00 AM UTC and January 28, 2027 11:59 PM UTC. In the event the competition needs to be restarted, the Rudolph Prize dates shall be the new start and deadline of the competition."
+      ],
+      [
+       "p",
+       "As a condition to being awarded a Prize, a Prize winner must provide a detailed write-up on their solution in the competition forums within 14 days of the conclusion of the competition."
+      ]
+     ]
+    ]
+   ],
+   "start": "a month ago",
+   "close": "a month to go",
+   "source_id": 177055,
+   "max_submissions": 100
+  },
+  {
+   "section": "Featured Competitions",
+   "kind": "competitions",
+   "href": "/competitions/generalist-gaming-agent",
+   "votes": 0,
+   "title": "Generalist Gaming Agent",
+   "description": "Build an agent that can play unfamiliar games",
+   "category": "Competition",
+   "teams": "2934 Teams",
+   "prize": "$50,000",
+   "time": "2 months to go",
+   "image": "/static/wave2_b/2a0912b59277f75a4096854a.png",
+   "icon": "/static/wave2_b/f8c052f267ddfda7f7f61c1c.png",
+   "owner": "GARC (Generalist Agent Research Collective)",
+   "byline": "GARC (Generalist Agent Research Collective) · Research Code Competition · 2 months to go",
+   "action": "Join Competition",
+   "awards": "Awards Points & Medals",
+   "participation": [
+    "9,870 Entrants",
+    "3,114 Participants",
+    "2,936 Teams",
+    "29,532 Submissions"
+   ],
+   "tags": [
+    "Games",
+    "Agentic",
+    "Custom Metric"
+   ],
+   "verify": true,
+   "sections": [
+    [
+     "Overview",
+     [
+      [
+       "p",
+       "Most AI agents only succeed in the single environment they were trained for, or in turn-based tasks that pause while the model thinks. You'll build one offline agent that plays real-time browser games and help solve a core industry bottleneck for live software agents that must act while the world keeps moving."
+      ]
+     ]
+    ],
+    [
+     "Description",
+     [
+      [
+       "p",
+       "Open an unfamiliar web game, glance at the controls, and you can start playing in seconds. You watch the screen and adjust your moves as you go. The game doesn't pause while you think."
+      ],
+      [
+       "p",
+       "For AI agents, that everyday skill is still surprisingly hard. Today's foundation models score well on text and vision benchmarks, yet most of those tasks wait patiently for a reply. Live games force an agent to plan ahead and react under partial information (seeing only the current screen rather than the full game state). When the clock keeps running, current models often act too late or get stuck repeating the same move."
+      ],
+      [
+       "p",
+       "In this competition, you'll build one offline agent to play 32 browser games across 10 genres, from platformers and shooters to puzzles and racing. Each game gives your agent a short brief of its goal and controls. Beyond that, the agent plays entirely offline using raw screen frames and mouse-and-keyboard input while the game runs. Four of the 32 games are available for practice, while the other 28 stay hidden until evaluation with their own rules and physics."
+      ],
+      [
+       "p",
+       "Your work will help advance agent architectures that balance fast action with deeper planning and train agents that don't pause the game to think. A strong agent learns the game as it plays and can adapt to ongoing changes."
+      ]
+     ]
+    ],
+    [
+     "Evaluation",
+     [
+      [
+       "p",
+       "Each game is scored from 0 to 1. A game's score measures its own kind of progress (points, money, levels reached, etc.). 0 means no progress beyond doing nothing. 1 means the agent matched the game's human baseline. Scores are capped at 1."
+      ],
+      [
+       "p",
+       "Every submission plays all 32 games. The public leaderboard is the average over 16 of them, including the four sample games. The private leaderboard is the average over the other 16, and it decides the final ranking."
+      ]
+     ]
+    ],
+    [
+     "Getting Started",
+     [
+      [
+       "p",
+       "Read the Data tab first. It explains how the games run, what your agent observes, which actions it can take, and how to submit."
+      ],
+      [
+       "p",
+       "Then build on one of the two starter notebooks in the Code tab. One uses an LLM-based agent and the other uses a decision model. Either one gives you a working baseline to improve."
+      ]
+     ]
+    ],
+    [
+     "Timeline",
+     [
+      [
+       "ul",
+       "November 23, 2026 - Start Date.\nFebruary 22, 2027 - Entry Deadline. You must accept the competition rules before this date in order to compete.\nFebruary 22, 2027 - Team Merger Deadline. This is the last day participants may join or merge teams.\nMarch 1, 2027 - Final Submission Deadline."
+      ],
+      [
+       "p",
+       "All deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary."
+      ]
+     ]
+    ],
+    [
+     "Prizes",
+     [
+      [
+       "ul",
+       "1st Place - $16,000\n2nd Place - $12,000\n3rd Place - $9,000\n4th Place - $7,000\n5th Place - $6,000"
+      ]
+     ]
+    ],
+    [
+     "Code Requirements",
+     [
+      [
+       "p",
+       "Submissions to this competition must be made through Notebooks. In order for the \"Submit\" button to be active after a commit, the following conditions must be met:"
+      ],
+      [
+       "ul",
+       "CPU Notebook <= 9 hours run-time\nGPU Notebook <= 9 hours run-time\nInternet access disabled\nNVIDIA RTX Pro 6000 (96 GB) GPU is available for this competition\nFreely & publicly available external data is allowed, including pre-trained models"
+      ],
+      [
+       "p",
+       "Please see the Code Competition FAQ for more information on how to submit. And review the code debugging doc if you are encountering submission errors."
+      ]
+     ]
+    ]
+   ],
+   "start": "24 days ago",
+   "close": "2 months to go",
+   "source_id": 165501,
+   "max_submissions": 5
+  },
+  {
+   "section": "Featured Competitions",
+   "kind": "competitions",
+   "href": "/competitions/squares-in-squares",
+   "votes": 0,
+   "title": "Squares in Squares",
+   "description": "Find the smallest enclosing square for N unit squares",
+   "category": "Competition",
+   "teams": "3245 Teams",
+   "prize": "$50,000",
+   "time": "7 months to go",
+   "image": "/static/wave2_b/7945430c73724e12bbf582c6.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "byline": "Kaggle · Playground Prediction Competition · 7 months to go",
+   "action": "Join Competition",
+   "source_id": 166661,
+   "max_submissions": 10
+  },
+  {
+   "section": "Featured Competitions",
+   "kind": "competitions",
+   "href": "/competitions/playground-series-s6e12",
+   "votes": 0,
+   "title": "Predicting Employee Attrition",
+   "description": "Playground Series - Season 6 Episode 12",
+   "category": "Competition",
+   "teams": "2015 Teams",
+   "prize": "3 Swag",
+   "time": "15 days to go",
+   "image": "/static/wave2_b/fbc94c0df63fb7d78ded9719.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "owner": "Kaggle",
+   "byline": "Kaggle · Playground Prediction Competition · 15 days to go",
+   "action": "Join Competition",
+   "source_id": 125226,
+   "max_submissions": 5
+  },
+  {
+   "section": "Featured Competitions",
+   "kind": "competitions",
+   "href": "/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground",
+   "votes": 0,
+   "title": "The Pokémon Company - PTCG AI Battle Challenge Playground",
+   "description": "Build an AI Training Agent to play the Pokémon Trading Card Game",
+   "category": "Competition",
+   "teams": "1087 Teams",
+   "prize": "Swag",
+   "time": "23 days to go",
+   "image": "/static/wave2_b/7391b3130cf855488eb8ea19.png",
+   "icon": "/static/wave2_b/72e96f47e02f2f985f8c78ce.png",
+   "owner": "The Pokémon Company - PTCGABC Team",
+   "source_id": 168019,
+   "max_submissions": 5
+  },
+  {
+   "section": "Introducing Community Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/rogii-2-wellbore-curve-tracing",
+   "votes": 0,
+   "title": "ROGII Wellbore curves recognition",
+   "description": "Trace the curves on scanned well-log rasters.",
+   "category": "Competition",
+   "teams": "596 Teams",
+   "prize": "$10,001",
+   "time": "3 days to go",
+   "image": "/static/wave2_b/9223d36c705537c700a14816.png",
+   "icon": "/static/wave2_b/099659abe86a68f45f1effeb.jpg",
+   "owner": "Pizzaboi",
+   "byline": "Pizzaboi · Community Prediction Competition · 3 days to go",
+   "action": "Join Competition",
+   "source_id": 181555,
+   "max_submissions": 5
+  },
+  {
+   "section": "Introducing Community Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/ofc-2027-ml-challenge-fibre-optic-vehicle-detection",
+   "votes": 0,
+   "title": "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+   "description": "Detect road-vehicle passages using DAS, polarisation measurements, and sensor fusion.",
+   "category": "Competition",
+   "teams": "105 Teams",
+   "prize": "Kudos",
+   "time": "A month to go",
+   "image": "/static/wave2_b/ca9ed8ac74d33e450c452e22.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 185171,
+   "max_submissions": 100
+  },
+  {
+   "section": "Introducing Community Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/territorial-convergence-ahead-of-impact",
+   "votes": 0,
+   "title": "Territorial Convergence: Ahead of the Impact",
+   "description": "Anticipate dengue, malaria and hydrometeorological emergencies in Colombia's 1,121 municipalities, 1 to 3 months ahead",
+   "category": "Competition",
+   "teams": "47 Teams",
+   "prize": "Kudos",
+   "time": "3 months to go",
+   "image": "/static/wave2_b/df5f7c262f53024dab68ff28.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 182568,
+   "max_submissions": 10
+  },
+  {
+   "section": "Introducing Community Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/gov-tech-match-ai-hackaton",
+   "votes": 0,
+   "title": "GovTech Match AI Hackathon",
+   "description": "Build an AI agent that connects local governments with GovTech startups. Real data, expert guidance, real city challenges",
+   "category": "Hackathon",
+   "teams": "1 Team",
+   "prize": "Kudos",
+   "time": "A month to go",
+   "image": "/static/wave2_b/1123f435f5ae876499a7c206.png",
+   "icon": "/static/wave2_b/185266425e2746a7d78b8771.jpg",
+   "owner": "Red de Innovación Local",
+   "source_id": 180254,
+   "max_submissions": 5
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/enveda-CASMI26-molecule-id-mass-spectra",
+   "votes": 0,
+   "title": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+   "time": "2 days ago",
+   "meta": "Featured · Code Competition · 7275 Teams · 2 days ago",
+   "category": "Competition",
+   "prize": "$50,000",
+   "image": "",
+   "description": "Predict 2D chemical structures of small molecules detected in complex biological extracts",
+   "featured": 9,
+   "thumb": "/static/wave2_b/3bfaba61630f9e6cd53c03fa.png",
+   "source_id": 143318,
+   "max_submissions": 5
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/gemma-4-developer-agent",
+   "votes": 0,
+   "title": "Google - The Gemma 4 Developer Agent Competition",
+   "time": "14 days ago",
+   "meta": "Featured · 7142 Teams · 14 days ago",
+   "category": "Competition",
+   "prize": "$75,000",
+   "image": "",
+   "description": "Accelerate research in autonomous coding agents",
+   "featured": 8,
+   "thumb": "/static/wave2_b/07be800eb91b1122e6ddd7ff.png",
+   "source_id": 149921,
+   "max_submissions": 1
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/playground-series-s6e11",
+   "votes": 0,
+   "title": "Predicting Credit Card Fraud",
+   "time": "16 days ago",
+   "meta": "3 Swag · Playground · 3768 Teams",
+   "category": "Competition",
+   "prize": "3 Swag",
+   "image": "",
+   "source_id": 125225,
+   "max_submissions": 10
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/gemma-4-developer-agent-paper",
+   "votes": 0,
+   "title": "Google - The Gemma 4 Developer Agent Paper Track",
+   "time": "A month ago",
+   "meta": "Featured · Hackathon · 1355 Teams · A month ago",
+   "category": "Competition",
+   "prize": "$35,000",
+   "image": "",
+   "description": "Submit a Research Paper advancing the state-of-the-art for agentic software engineering",
+   "featured": 7,
+   "thumb": "/static/wave2_b/3c8c4f74616bda6cd1c491f9.png",
+   "source_id": 163111,
+   "max_submissions": 5
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/arc-prize-2026-paper-track",
+   "votes": 0,
+   "title": "ARC Prize 2026 - Paper Track",
+   "time": "A month ago",
+   "meta": "Featured · Hackathon · 674 Teams · A month ago",
+   "category": "Competition",
+   "prize": "$450,000",
+   "image": "",
+   "description": "Document your conceptual approach for the ARC Prize 2026",
+   "featured": 20,
+   "thumb": "/static/wave2_b/2159513ededa19c8424a2e28.png",
+   "source_id": 133724,
+   "max_submissions": 5
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/arc-prize-2026-arc-agi-2",
+   "votes": 0,
+   "title": "ARC Prize 2026 - ARC-AGI-2",
+   "time": "A month ago",
+   "meta": "Featured · Code Competition · 3543 Teams · A month ago",
+   "category": "Competition",
+   "prize": "$700,000",
+   "image": "",
+   "description": "Create an AI capable of novel reasoning",
+   "featured": 19,
+   "thumb": "/static/wave2_b/f427cf5f1ac481a9a4d2e9c3.png",
+   "source_id": 133469,
+   "max_submissions": 1
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/arc-prize-2026-arc-agi-3",
+   "votes": 0,
+   "title": "ARC Prize 2026 - ARC-AGI-3",
+   "time": "A month ago",
+   "meta": "Featured · Code Competition · 4923 Teams · A month ago",
+   "category": "Competition",
+   "prize": "$850,000",
+   "image": "",
+   "description": "Create an AI capable of fluid intelligence",
+   "featured": 18,
+   "thumb": "/static/wave2_b/2159513ededa19c8424a2e28.png",
+   "source_id": 133468,
+   "max_submissions": 1
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/playground-series-s6e10",
+   "votes": 0,
+   "title": "Predicting Airline Satisfaction",
+   "time": "2 months ago",
+   "meta": "Swag · Playground · 3734 Teams",
+   "category": "Competition",
+   "prize": "Swag",
+   "image": "",
+   "source_id": 125224,
+   "max_submissions": 10
+  },
+  {
+   "section": "Recently Ended Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/rsna-knee-abnormality-detection",
+   "votes": 0,
+   "title": "RSNA Knee Abnormality Detection",
+   "time": "2 months ago",
+   "meta": "$77,000 · Research · 6299 Teams",
+   "category": "Competition",
+   "prize": "$77,000",
+   "image": "",
+   "source_id": 154281,
+   "max_submissions": 5
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/neurips-2026-smart-buildings",
+   "votes": 0,
+   "title": "Smart Buildings Competition",
+   "description": "Train an efficient HVAC control system that generalizes to buildings it hasn't seen before.",
+   "category": "Competition",
+   "teams": "1189 Teams",
+   "prize": "$40,000",
+   "time": "A month to go",
+   "image": "/static/wave2_b/1abb3d239de4858dc5f34390.png",
+   "icon": "/static/wave2_b/fcc1c382c7c6ffae3c70471d.png",
+   "owner": "University of Washington",
+   "source_id": 157303,
+   "max_submissions": 5
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/flag-os-open-computing-global-challenge-season-2",
+   "votes": 0,
+   "title": "FlagOS Open Computing Global Challenge (Season 2)",
+   "description": "The FlagOS Open Computing Global Challenge is a multi-season",
+   "category": "Hackathon",
+   "teams": "11 Teams",
+   "prize": "$14,925",
+   "time": "13 days to go",
+   "image": "/static/wave2_b/7a255971336d9d5a56136397.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 160984,
+   "max_submissions": 5
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/siclink-mouse-visual-reconstruction-bci-challenge",
+   "votes": 0,
+   "title": "SiClink Mouse Visual Reconstruction BCI Competition",
+   "description": "Reconstruct Chinese character images that mice saw from visual cortex spiking activity.",
+   "category": "Competition",
+   "teams": "428 Teams",
+   "prize": "$10,000",
+   "time": "A month to go",
+   "image": "/static/wave2_b/4e34e2bf92ad053362095ae2.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 182291,
+   "max_submissions": 1
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/soccer-feature-design-hackathon",
+   "votes": 0,
+   "title": "Soccer Feature Design Hackathon",
+   "description": "Turning Play-by-Play From Two Data Providers Into New Performance Attributes",
+   "category": "Hackathon",
+   "teams": "138 Teams",
+   "prize": "$10,000",
+   "time": "2 months to go",
+   "image": "/static/wave2_b/ebe80306669330fdaedb3132.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 179751,
+   "max_submissions": 5
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/baseball-feature-design-hackathon",
+   "votes": 0,
+   "title": "Baseball Feature Design Hackathon",
+   "description": "Turning Pitch by Pitch Statcast Data Into New Performance Attributes",
+   "category": "Hackathon",
+   "teams": "97 Teams",
+   "prize": "$10,000",
+   "time": "3 months to go",
+   "image": "/static/wave2_b/419a6b8219d5e55eadc299b1.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 183738,
+   "max_submissions": 5
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/flag-os-open-computing-global-challenge-track-2",
+   "votes": 0,
+   "title": "FlagOS Open Computing Global Challenge – Track 2",
+   "description": "Track 2: Inference Throughput Performance Optimization for MiniCPM5-2B",
+   "category": "Hackathon",
+   "teams": "6 Teams",
+   "prize": "$9,000",
+   "time": "13 days to go",
+   "image": "/static/wave2_b/084a2099977e740c68940cff.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 160987,
+   "max_submissions": 5
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/flag-os-open-computing-global-challenge-track-1",
+   "votes": 0,
+   "title": "FlagOS Open Computing Global Challenge – Track 1",
+   "description": "Track 1: Performance Optimization of SGLang Framework Operators on Multiple Chips",
+   "category": "Hackathon",
+   "teams": "7 Teams",
+   "prize": "$5,925",
+   "time": "13 days to go",
+   "image": "/static/wave2_b/084a2099977e740c68940cff.png",
+   "icon": "",
+   "owner": "",
+   "source_id": 160988,
+   "max_submissions": 5
+  },
+  {
+   "section": "More Community Competitions and Hackathons",
+   "kind": "competitions",
+   "href": "/competitions/dal-tabular-turing",
+   "votes": 0,
+   "title": "Dal Tabular Turing Test",
+   "description": "Compete to tell real tabular data from synthetic!",
+   "category": "Competition",
+   "teams": "94 Teams",
+   "prize": "$2,500",
+   "time": "11 days to go",
+   "image": "/static/wave2_b/956679f7629e127321416b15.png",
+   "icon": "/static/wave2_b/854d94441b9488d0c068faaf.png",
+   "owner": "Dal | دال",
+   "source_id": 188151,
+   "max_submissions": 3
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/kaggriculture",
+   "votes": 0,
+   "title": "Kaggriculture",
+   "description": "Create an agent to play in this farming simulation and compete with others to maximize your income",
+   "featured": 10,
+   "thumb": "/static/wave2_b/3dca40f07801397243861938.png",
+   "meta": "Featured · Simulation Competition · 10148 Teams · 2 months ago",
+   "prize": "$50,000",
+   "time": "2 months ago",
+   "category": "Competition"
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/pokemon-tcg-ai-battle-challenge-strategy",
+   "votes": 0,
+   "title": "The Pokémon Company - PTCG AI Battle Challenge Strategy",
+   "description": "Analyze data and agentic play supporting the Pokémon Trading Card Game",
+   "featured": 11,
+   "thumb": "/static/wave2_b/e44f190faa5001cd92047a10.png",
+   "meta": "Featured · Hackathon · 933 Teams · 3 months ago",
+   "prize": "$240,000",
+   "time": "3 months ago",
+   "category": "Hackathon"
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/pokemon-tcg-ai-battle",
+   "votes": 0,
+   "title": "The Pokémon Company - PTCG AI Battle Challenge Simulation",
+   "description": "Build an AI Training Agent to play the Pokémon Trading Card Game",
+   "featured": 12,
+   "thumb": "/static/wave2_b/e44f190faa5001cd92047a10.png",
+   "meta": "Featured · Simulation Competition · 6807 Teams · 4 months ago",
+   "prize": "Knowledge",
+   "time": "4 months ago",
+   "category": "Competition"
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/ai-agent-security-multi-step-tool-attacks",
+   "votes": 0,
+   "title": "AI Agent Security - Multi-Step Tool Attacks",
+   "description": "Develop attack algorithms to identify reproducible multi-step failures in tool-using AI agents.",
+   "featured": 13,
+   "thumb": "/static/wave2_b/29560344a4d59f0e4739b241.png",
+   "meta": "Featured · Code Competition · 4186 Teams · 4 months ago",
+   "prize": "$50,000",
+   "time": "4 months ago",
+   "category": "Competition"
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/rogii-wellbore-geology-prediction",
+   "votes": 0,
+   "title": "ROGII - Wellbore Geology Prediction",
+   "description": "Build a model that contributes to automating drilling operations in the oil and gas industry.",
+   "featured": 14,
+   "thumb": "/static/wave2_b/c9b1bab4084b8d93684923f6.png",
+   "meta": "Featured · Code Competition · 6125 Teams · 4 months ago",
+   "prize": "$50,000",
+   "time": "4 months ago",
+   "category": "Competition"
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google",
+   "votes": 0,
+   "title": "5-Day AI Agents: Intensive Vibe Coding Course With Google",
+   "description": "June 15 - 19, 2026",
+   "featured": 15,
+   "thumb": "/static/wave2_b/25e9e9f873afd864cd146888.png",
+   "meta": "Featured · Hackathon · 0 Teams · 6 months ago",
+   "prize": "Kudos",
+   "time": "6 months ago",
+   "category": "Hackathon"
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/orbit-wars",
+   "votes": 0,
+   "title": "Orbit Wars",
+   "description": "Conquer planets rotating around a sun in continuous 2D space. A real-time strategy game for 2 or 4 players.",
+   "featured": 16,
+   "thumb": "/static/wave2_b/5ba3326f9b7e7b8d233f85ad.gif",
+   "meta": "Featured · Simulation Competition · 4729 Teams · 5 months ago",
+   "prize": "$50,000",
+   "time": "5 months ago",
+   "category": "Competition"
+  },
+  {
+   "section": "Results",
+   "kind": "competitions",
+   "href": "/competitions/gemma-4-good-hackathon",
+   "votes": 0,
+   "title": "The Gemma 4 Good Hackathon",
+   "description": "Harness the power of Gemma 4 to drive positive change and global impact.",
+   "featured": 17,
+   "thumb": "/static/wave2_b/fe92f9f227ed333a243d4fa8.png",
+   "meta": "Featured · Hackathon · 1599 Teams · 7 months ago",
+   "prize": "$200,000",
+   "time": "7 months ago",
+   "category": "Hackathon"
+  },
+  {
+   "section": "Trending Datasets",
+   "kind": "datasets",
+   "href": "/datasets/siddhantrajhans/name-that-llm-pipeline-code",
+   "votes": 11,
+   "title": "Name That LLM: pipeline code, configs, OOF",
+   "owner": "Siddhant Rajhans",
+   "usability": "8.8",
+   "time": "5 days ago",
+   "meta": "108 Files (JSON, other) · 12 MB · 12.4K downloads",
+   "image": "/static/wave2_b/218547459203476d1202b18d.png",
+   "icon": "/static/wave2_b/e120b78a286d10d2278cef94.jpg"
+  },
+  {
+   "section": "Trending Datasets",
+   "kind": "datasets",
+   "href": "/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-12-15",
+   "votes": 6,
+   "title": "The Pokémon Company - PTCG AI Battle Challenge Playground Episodes 2026-12-15",
+   "owner": "Kaggle",
+   "usability": "6.3",
+   "time": "a day ago",
+   "meta": "741 MB · 2,190 downloads",
+   "image": "/static/wave2_b/fd036dc2955c85af65978975.png",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png"
+  },
+  {
+   "section": "Trending Datasets",
+   "kind": "datasets",
+   "href": "/datasets/sidhaarthshree/santa-2026-own-solver-programs",
+   "votes": 18,
+   "title": "Santa 2026 Own Solver Programs",
+   "owner": "SIDHAARTH SHREE",
+   "usability": "10.0",
+   "time": "a month ago",
+   "meta": "4 Files (CSV, other) · 625 kB · 25.6K downloads",
+   "image": "/static/wave2_b/81b65e40a2460a743a37fcb2.png",
+   "icon": "/static/wave2_b/e16593c877d22813b9a294d3.jpg"
+  },
+  {
+   "section": "Trending Datasets",
+   "kind": "datasets",
+   "href": "/datasets/goodpjw2008/squares-in-squares-union-register-packings",
+   "votes": 12,
+   "title": "Squares in Squares Union and Register Packings",
+   "owner": "goodpjw2008",
+   "usability": "6.5",
+   "time": "an hour ago",
+   "meta": "43 Files (CSV, JSON, other) · 8 MB · 23.4K downloads",
+   "image": "/static/wave2_b/fefd48fd996623e09a866b67.png",
+   "icon": "/static/wave2_b/1d51ba1e6e65ed2402cd7eae.png"
+  },
+  {
+   "section": "Music",
+   "kind": "datasets",
+   "href": "/datasets/khairan7/music-streaming-hits-charts-2026",
+   "votes": 9,
+   "title": "Music Streaming Hits & Audio Charts (2026)",
+   "owner": "Khairan Noor Fadhlillah",
+   "usability": "10.0",
+   "time": "16 days ago",
+   "meta": "2 Files (CSV, other) · 161 kB · 188 downloads",
+   "image": "/static/wave2_b/b5aee61944921c5501c61fb9.png",
+   "icon": "/static/wave2_b/95e059a3b4521c639d18c04c.jpg"
+  },
+  {
+   "section": "Music",
+   "kind": "datasets",
+   "href": "/datasets/kaitoland/grammy-awards-nominations-winners-and-credits",
+   "votes": 13,
+   "title": "Grammy Awards: Nominations, Winners & Credits",
+   "owner": "kai",
+   "usability": "10.0",
+   "time": "a month ago",
+   "meta": "10 Files (CSV, other) · 337 kB · 549 downloads",
+   "image": "/static/wave2_b/37655e51ced0a1ea91ebf37e.png",
+   "icon": "/static/wave2_b/c9b1b02982244fa131f8f7f0.png"
+  },
+  {
+   "section": "Music",
+   "kind": "datasets",
+   "href": "/datasets/kaitoland/music-events-festivals-musicbrainz",
+   "votes": 18,
+   "title": "Live Music Events & Festivals (MusicBrainz)",
+   "owner": "kai",
+   "usability": "10.0",
+   "time": "2 months ago",
+   "meta": "9 Files (CSV, other) · 39 MB · 643 downloads",
+   "image": "/static/wave2_b/ca249034055e60d4b1da5e18.png",
+   "icon": "/static/wave2_b/c9b1b02982244fa131f8f7f0.png"
+  },
+  {
+   "section": "Music",
+   "kind": "datasets",
+   "href": "/datasets/persistfolioteam/music-research-dataset-10k-recordings-and-listening",
+   "votes": 1,
+   "title": "Music Research Dataset: 10K Recordings & Listening",
+   "owner": "Persistfolio Team",
+   "usability": "10.0",
+   "time": "17 days ago",
+   "meta": "71 MB · 43 downloads",
+   "image": "/static/wave2_b/c8265c3e4d14de5298d1f85f.jpg",
+   "icon": "/static/wave2_b/92082143d083fba631278c61.jpg"
+  },
+  {
+   "section": "Business",
+   "kind": "datasets",
+   "href": "/datasets/asteriospanoras/s6e12-starter-assets",
+   "votes": 16,
+   "title": "S6E12 Starter Assets",
+   "owner": "Asterios Panoras",
+   "usability": "10.0",
+   "time": "10 days ago",
+   "meta": "161 Files (other, CSV, JSON) · 434 MB · 2,915 downloads",
+   "image": "/static/wave2_b/22f921bb1d61dea405d49166.png",
+   "icon": "/static/wave2_b/dcb2b8b8910b6a6a4740c108.png"
+  },
+  {
+   "section": "Business",
+   "kind": "datasets",
+   "href": "/datasets/noir1112/s6e12-attrition-oof-and-test-prediction-bank",
+   "votes": 5,
+   "title": "S6E12 Attrition: OOF & Test Prediction Bank",
+   "owner": "Subashanan Nair",
+   "usability": "10.0",
+   "time": "9 days ago",
+   "meta": "15 Files (CSV, other, JSON) · 63 MB · 431 downloads",
+   "image": "/static/wave2_b/eb300773dba85e10feddefa1.png",
+   "icon": "/static/wave2_b/b994ec9ba620fc11bc2b6a35.png"
+  },
+  {
+   "section": "Business",
+   "kind": "datasets",
+   "href": "/datasets/vedauv/what-makes-an-airbnb-listing-sell-out-10k-stays",
+   "votes": 17,
+   "title": "What Makes an Airbnb Listing Sell Out? 10k Stays",
+   "owner": "Ved",
+   "usability": "10.0",
+   "time": "a month ago",
+   "meta": "3 Files (CSV, other) · 262 kB · 1,023 downloads",
+   "image": "/static/wave2_b/804fd4308260ea888b836274.png",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png"
+  },
+  {
+   "section": "Business",
+   "kind": "datasets",
+   "href": "/datasets/aptologia/venta-m2-casa-santa-marta-co-2026-11",
+   "votes": 5,
+   "title": "Precio de venta por m² de casas en Santa 2026",
+   "owner": "Aptología",
+   "usability": "8.2",
+   "time": "12 days ago",
+   "meta": "2 Files (CSV, JSON) · 3 kB · 2,565 downloads",
+   "image": "/static/wave2_b/55c69c9f67a966ea95cf47ba.png",
+   "icon": "/static/wave2_b/38037eaf93e325c57508c7b6.png"
+  },
+  {
+   "section": "Computer Science",
+   "kind": "datasets",
+   "href": "/datasets/prvsiyan/santa-is-not-happy-programs",
+   "votes": 21,
+   "title": "Santa is not happy: programs",
+   "owner": "prvsiyan",
+   "usability": "10.0",
+   "time": "2 days ago",
+   "meta": "6 Files (CSV, other, JSON) · 851 kB · 51.8K downloads",
+   "image": "/static/wave2_b/93898a62e0de9c3f49113528.png",
+   "icon": "/static/wave2_b/f94caaedb99f43495374a653.jpg"
+  },
+  {
+   "section": "Computer Science",
+   "kind": "datasets",
+   "href": "/datasets/zhurunda/santa-2026-register-wall-audit",
+   "votes": 23,
+   "title": "Santa 2026 Register-Wall & Live-Range Audit",
+   "owner": "ZhuRunda",
+   "usability": "6.5",
+   "time": "a day ago",
+   "meta": "3 Files (CSV) · 958 kB · 40K downloads",
+   "image": "/static/wave2_b/09e74494675415799a79c69c.png",
+   "icon": "/static/wave2_b/852deba715152364e440e750.jpg"
+  },
+  {
+   "section": "Computer Science",
+   "kind": "datasets",
+   "href": "/datasets/pablodiegoo/santa-2026-puzzle-structure-atlas",
+   "votes": 21,
+   "title": "Santa 2026: Puzzle Structure Atlas",
+   "owner": "Pablo Diego Pereira",
+   "usability": "9.4",
+   "time": "2 days ago",
+   "meta": "6 Files (CSV) · 2 MB · 26.9K downloads",
+   "image": "/static/wave2_b/4595f0c5510e9bd547191d54.png",
+   "icon": "/static/wave2_b/fedf7b714022b351af2d2f70.jpg"
+  },
+  {
+   "section": "Computer Science",
+   "kind": "datasets",
+   "href": "/datasets/godofthunder2407/elfcalc-santa-2026-calculator",
+   "votes": 0,
+   "title": "ELFCALC — Santa 2026 Calculator Solver",
+   "owner": "R L Yuwin",
+   "usability": "9.4",
+   "time": "5 days ago",
+   "meta": "20 Files (CSV, other, JSON) · 1 MB · 4,974 downloads",
+   "image": "/static/wave2_b/060d48483e518a366d59f300.png",
+   "icon": "/static/wave2_b/190d1a19eda6a8bf2b27aae6.jpg"
+  },
+  {
+   "section": "Classification",
+   "kind": "datasets",
+   "href": "/datasets/c0nn1e/ntl-gemini-37-38-flash-matched-pairs",
+   "votes": 13,
+   "title": "NTL Gemini 3.7 / 3.8 Flash Matched Pairs",
+   "owner": "c0nn1e",
+   "usability": "9.4",
+   "time": "17 days ago",
+   "meta": "1 File (CSV) · 3 MB · 2,060 downloads",
+   "image": "/static/wave2_b/c6e3ac9cc249e04cbd8177f2.png",
+   "icon": "/static/wave2_b/6a3dbfecd48c623642eead35.jpg"
+  },
+  {
+   "section": "Classification",
+   "kind": "datasets",
+   "href": "/datasets/coltondowning/ntl-panel-completion",
+   "votes": 3,
+   "title": "Name That LLM: Panel Completion (gemini-3.7-flash)",
+   "owner": "Colton Downing",
+   "usability": "10.0",
+   "time": "7 days ago",
+   "meta": "4 Files (CSV, other) · 948 kB · 2,159 downloads",
+   "image": "/static/wave2_b/2b2b10282f9e9bbd2fefc172.png",
+   "icon": "/static/wave2_b/1e665598306eb67b7df65730.jpg"
+  },
+  {
+   "section": "Classification",
+   "kind": "datasets",
+   "href": "/datasets/anindyo237/uk-road-accidents-20242025-45k-gps-records",
+   "votes": 12,
+   "title": "🚗 UK Road Accidents 2024–2025 | 45K GPS 🇬🇧",
+   "owner": "Anindyo",
+   "usability": "10.0",
+   "time": "a day ago",
+   "meta": "1 File (CSV) · 1 MB · 153 downloads",
+   "image": "/static/wave2_b/72d618e268da7a6eb5a38713.jpg",
+   "icon": "/static/wave2_b/5f5fbaf25b6cb03999a80150.jpg"
+  },
+  {
+   "section": "Classification",
+   "kind": "datasets",
+   "href": "/datasets/siddhantrajhans/name-that-llm-pipeline-weights",
+   "votes": 3,
+   "title": "Name That LLM: pipeline reader weights",
+   "owner": "Siddhant Rajhans",
+   "usability": "6.9",
+   "time": "5 days ago",
+   "meta": "16 Files (other) · 4 GB · 1,893 downloads",
+   "image": "/static/wave2_b/218547459203476d1202b18d.png",
+   "icon": "/static/wave2_b/e120b78a286d10d2278cef94.jpg"
+  },
+  {
+   "section": "Standardized Testing",
+   "kind": "datasets",
+   "href": "/datasets/eqpjp9e9na/test-nmt-2026",
+   "votes": 1,
+   "title": "test_nmt_2026",
+   "owner": "Iryna Demianyk",
+   "usability": "10.0",
+   "time": "a month ago",
+   "meta": "1 File (CSV) · 48 MB · 10 downloads",
+   "image": "/static/wave2_b/bbcc909ca2737b2b1ceaf314.jpg",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png"
+  },
+  {
+   "section": "Standardized Testing",
+   "kind": "datasets",
+   "href": "/datasets/sbaberf/cefr-exam-score-mapping",
+   "votes": 6,
+   "title": "CEFR Exam Score Mapping",
+   "owner": "Baber Sheikh",
+   "usability": "8.2",
+   "time": "23 days ago",
+   "meta": "2 Files (CSV, other) · 10 kB · 43 downloads",
+   "image": "/static/wave2_b/d3351ad539ccb6c59770ae7f.png",
+   "icon": "/static/wave2_b/5aeda6bfa668ce01d1b7fd38.jpg"
+  },
+  {
+   "section": "Standardized Testing",
+   "kind": "datasets",
+   "href": "/datasets/mariaatamanova/school-leaving-certificates-and-uk-entry-2026",
+   "votes": 10,
+   "title": "School-Leaving Certificates and UK Entry, 2026",
+   "owner": "Maria Atamanova",
+   "usability": "8.2",
+   "time": "2 months ago",
+   "meta": "49 kB · 198 downloads",
+   "image": "/static/wave2_b/b52b0e128c7eab0e239c84d6.png",
+   "icon": "/static/wave2_b/71dd3a1e1b5b75772ba188b0.jpg"
+  },
+  {
+   "section": "Standardized Testing",
+   "kind": "datasets",
+   "href": "/datasets/gironagencycom/2026-us-state-ged-eligibility-fees-and-age-rules",
+   "votes": 0,
+   "title": "2026 US State GED Eligibility, Fees & Age Rules",
+   "owner": "gironagency.com",
+   "usability": "8.2",
+   "time": "8 days ago",
+   "meta": "1 File (CSV) · 3 kB · 6 downloads",
+   "image": "/static/wave2_b/a7f2bcde58e580256d9057b6.png",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/openai/gpt-6.3-astra",
+   "votes": 186,
+   "title": "GPT-6.3 Astra",
+   "owner": "openai/gpt-6.3-astra",
+   "meta": "Published 6d ago",
+   "description": "",
+   "icon": "/static/wave2_b/438a5f0e4da5e6fe5b98042f.png"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/metaresearch/muse-ember-1.1",
+   "votes": 6,
+   "title": "Muse Ember 1.1",
+   "owner": "metaresearch/muse-ember-1.1",
+   "meta": "Published 9d ago",
+   "description": "",
+   "icon": "/static/wave2_b/e6093e6e8693a50b99f0733a.png"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/minimax-ai/minimax-m4",
+   "votes": 33,
+   "title": "MiniMax M4",
+   "owner": "minimax-ai/minimax-m4",
+   "meta": "Published 14d ago",
+   "description": "",
+   "icon": "/static/wave2_b/71816ed9232abc67510821c5.jpg"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/stepfun/step-5",
+   "votes": 6,
+   "title": "Step 5",
+   "owner": "stepfun/step-5",
+   "meta": "Published 16d ago",
+   "description": "",
+   "icon": "/static/wave2_b/d09f91ecd649099e7f2099fc.png"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/aws/ergo-1.0",
+   "votes": 1,
+   "title": "Ergo",
+   "owner": "aws/ergo-1.0",
+   "meta": "Published 16d ago",
+   "description": "",
+   "icon": "/static/wave2_b/b3533c0d27686d22140761fb.png"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/google/gemini-4-neon",
+   "votes": 500,
+   "title": "Gemini 4 Neon",
+   "owner": "google/gemini-4-neon",
+   "meta": "Published 1mo ago",
+   "description": "",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/qwen-lm/qwen-4-max",
+   "votes": 220,
+   "title": "Qwen 4 Max",
+   "owner": "qwen-lm/qwen-4-max",
+   "meta": "Published 1mo ago",
+   "description": "",
+   "icon": "/static/wave2_b/8c2dda587fe2e0de2f7bf130.jpg"
+  },
+  {
+   "section": "Trending Models",
+   "kind": "models",
+   "href": "/models/google/gemini-4-hydrogen",
+   "votes": 110,
+   "title": "Gemini 4 Hydrogen",
+   "owner": "google/gemini-4-hydrogen",
+   "meta": "Published 1mo ago",
+   "description": "",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png"
+  },
+  {
+   "section": "Hugging Face Models",
+   "kind": "models",
+   "href": "/models/Aratako/Irodori-TTS-v5-Small",
+   "votes": 1,
+   "title": "Aratako/Irodori-TTS-v5-Small",
+   "owner": "Linked from Hugging Face",
+   "meta": "Last Updated 9d ago",
+   "description": "",
+   "icon": "/static/wave2_b/f0e49f56f5a0b0dd5ed3f3f6.png"
+  },
+  {
+   "section": "Hugging Face Models",
+   "kind": "models",
+   "href": "/models/ResembleAI/chatterbox",
+   "votes": 13,
+   "title": "ResembleAI/chatterbox",
+   "owner": "Linked from Hugging Face",
+   "meta": "Last Updated 2y ago",
+   "description": "",
+   "icon": "/static/wave2_b/802388bd72b4919a1ac2f9be.png"
+  },
+  {
+   "section": "Hugging Face Models",
+   "kind": "models",
+   "href": "/models/farbodtavakkoli/OTel-Reranker-0.6B",
+   "votes": 2,
+   "title": "farbodtavakkoli/OTel-Reranker-0.6B",
+   "owner": "Linked from Hugging Face",
+   "meta": "Last Updated 2mo ago",
+   "description": "",
+   "icon": "/static/wave2_b/802388bd72b4919a1ac2f9be.png"
+  },
+  {
+   "section": "Hugging Face Models",
+   "kind": "models",
+   "href": "/models/Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+   "votes": 25,
+   "title": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+   "owner": "Linked from Hugging Face",
+   "meta": "Last Updated 1y ago",
+   "description": "",
+   "icon": "/static/wave2_b/802388bd72b4919a1ac2f9be.png"
+  },
+  {
+   "section": "Community Models",
+   "kind": "models",
+   "href": "/models/andy2709/kimi-k3-int3-t4",
+   "votes": 1,
+   "title": "Kimi-K3 INT3 for T4",
+   "owner": "NguyenThanhNhan",
+   "meta": "8 Variations · 8 Notebooks",
+   "description": "Kimi-K3 with INT3 routed experts, for NVIDIA T4 GPUs (fp16)",
+   "icon": "/static/wave2_b/e57b1be384b452059edce80c.jpg"
+  },
+  {
+   "section": "Community Models",
+   "kind": "models",
+   "href": "/models/rameshln/ntl-glm53-int4-store",
+   "votes": 0,
+   "title": "NTL GLM-5.3 int4 layer store",
+   "owner": "Ramesh Arvind",
+   "meta": "6 Variations · 9 Notebooks",
+   "description": "int4 g64 per-layer store of zai-org/GLM-5.3",
+   "icon": "/static/wave2_b/af681aa174c2d508a7a50c2d.jpg"
+  },
+  {
+   "section": "Community Models",
+   "kind": "models",
+   "href": "/models/alexchilton/llama-3-1-8b-base",
+   "votes": 43,
+   "title": "llama-3-1-8b-base",
+   "owner": "alex chilton",
+   "meta": "1 Variation · 326 Notebooks",
+   "description": "Unmodified copy of meta-llama/Llama-3.1-8B (base)",
+   "icon": "/static/wave2_b/db6dced97b51d3ccc2d3f645.jpg"
+  },
+  {
+   "section": "Community Models",
+   "kind": "models",
+   "href": "/models/menidavidgottesman/qwen3-8-2-4t-a95b-fp8",
+   "votes": 6,
+   "title": "Qwen3.8-2.4T-A95B-FP8",
+   "owner": "Meni David Gottesman",
+   "meta": "15 Variations · 0 Notebooks",
+   "description": "Unmodified mirror of Qwen/Qwen3.8-2.4T-A95B-FP8 (revision d2dc3565)",
+   "icon": "/static/wave2_b/18b46581b80e4ed04dc39c1d.png"
+  },
+  {
+   "section": "Community Models",
+   "kind": "models",
+   "href": "/models/huikang/qwen4-35b-a3b-fp8",
+   "votes": 3,
+   "title": "Qwen4-35B-A3B-FP8",
+   "owner": "Tong Hui Kang",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "Qwen4-35B-A3B in FP8, copied unmodified from Hugging Face",
+   "icon": "/static/wave2_b/c4b19408d2af7b384345ce76.jpg"
+  },
+  {
+   "section": "Community Models",
+   "kind": "models",
+   "href": "/models/taw50152/glm53-nf4-cleanroom",
+   "votes": 0,
+   "title": "GLM-5.3 Clean-Room NF4 Layers",
+   "owner": "Robert Ioiart",
+   "meta": "9 Variations · 0 Notebooks",
+   "description": "Clean-room bitsandbytes NF4 + FP16 layer bundles from upstream zai-org weights",
+   "icon": "/static/wave2_b/4a2e332d0b50f42384f924f2.jpg"
+  },
+  {
+   "section": "Community Models",
+   "kind": "models",
+   "href": "/models/nischaydnk/qwen4-35b-a3b",
+   "votes": 8,
+   "title": "Qwen4-35B-A3B",
+   "owner": "Nischay Dhankhar",
+   "meta": "1 Variation · 0 Notebooks",
+   "description": "Official Qwen4-35B-A3B Multimodal MoE (35B total, 3B active, 1M context, Apache 2.0)",
+   "icon": "/static/wave2_b/6d7524919fb1cf671ea256b4.jpg"
+  },
+  {
+   "section": "Text-To-Text Generation",
+   "kind": "models",
+   "href": "/models/google/gemma-2",
+   "votes": 919,
+   "title": "Gemma 2",
+   "owner": "Google",
+   "meta": "Updated 2y ago · 32 Variations",
+   "description": "Gemma is a family of lightweight, state-of-the-art open models from Google, built from the same research and technology used to create the Gemini models.",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png"
+  },
+  {
+   "section": "Image Classification",
+   "kind": "models",
+   "href": "/models/keras/gemma3",
+   "votes": 256,
+   "title": "Gemma 3",
+   "owner": "Keras",
+   "meta": "Updated 1y ago · 16 Variations",
+   "description": "Keras implementation of the Gemma3 model. Can run on JAX, TensorFlow and PyTorch.",
+   "icon": ""
+  },
+  {
+   "section": "Text-To-Text Generation",
+   "kind": "models",
+   "href": "/models/google/gemma",
+   "votes": 20629,
+   "title": "Gemma",
+   "owner": "Google",
+   "meta": "Updated 3y ago · 59 Variations",
+   "description": "Gemma is a family of lightweight, open models built from the research and technology that Google used to create the Gemini models.",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png"
+  },
+  {
+   "section": "Text-To-Text Generation",
+   "kind": "models",
+   "href": "/models/keras/gemma",
+   "votes": 3092,
+   "title": "Gemma",
+   "owner": "Keras",
+   "meta": "Updated 2y ago · 6 Variations",
+   "description": "Keras implementation of the Gemma model. This Keras 3 implementation will run on JAX, TensorFlow and PyTorch.",
+   "icon": ""
+  },
+  {
+   "section": "Image Classification",
+   "kind": "models",
+   "href": "/models/google/gemma-3",
+   "votes": 849,
+   "title": "Gemma 3",
+   "owner": "Google",
+   "meta": "Updated 1y ago · 61 Variations",
+   "description": "Gemma is a family of lightweight, state-of-the-art open models from Google, built from the same research and technology used to create the Gemini models.",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png"
+  },
+  {
+   "section": "Image Classification",
+   "kind": "models",
+   "href": "/models/alpie/alpie-seed-9b",
+   "votes": 10,
+   "title": "Alpie Seed",
+   "owner": "169Pi · Vision Transformer",
+   "meta": "Updated 1mo ago · 1 Variation",
+   "description": "9B Multimodal Reasoning Model by 169Pi AI",
+   "icon": "/static/wave2_b/f3ad51ddfb41ee5a69fb016f.png"
+  },
+  {
+   "section": "Image Classification",
+   "kind": "models",
+   "href": "/models/meahadihasan/shift-robust-handwritten-digit-classifier",
+   "votes": 2,
+   "title": "Shift-Robust Handwritten Digit Classifier",
+   "owner": "Md. Meahadi Hasan",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "CPU SVM for 8×8 handwritten digits and one-cell shifts",
+   "icon": "/static/wave2_b/ae69f2f796f768ae25c15b5a.png"
+  },
+  {
+   "section": "Retrieval Question Answering",
+   "kind": "models",
+   "href": "/models/keras/sentence-transformers",
+   "votes": 3,
+   "title": "Sentence Transformers",
+   "owner": "Keras · BERT",
+   "meta": "Updated 7mo ago · 10 Variations",
+   "description": "Sentence Transformers are BERT-based models that map sentences and paragraphs to dense vector embeddings for semantic similarity, search, and clustering tasks.",
+   "icon": ""
+  },
+  {
+   "section": "Retrieval Question Answering",
+   "kind": "models",
+   "href": "/models/kevinbnisch/ccc-bert",
+   "votes": 35,
+   "title": "CCC-BERT",
+   "owner": "TheItCrow · BERT",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "Chat Context Classification For Multi-Turn RAG Models",
+   "icon": "/static/wave2_b/f3256827599fca00a7f8618c.jpg"
+  },
+  {
+   "section": "Retrieval Question Answering",
+   "kind": "models",
+   "href": "/models/google/lareqa",
+   "votes": 46,
+   "title": "LAReQA",
+   "owner": "Google",
+   "meta": "Updated 4y ago · 4 Variations",
+   "description": "Language-agnostic question answering model for retrieving answers from a\nmultilingual candidate pool.",
+   "icon": "/static/wave2_b/e05334269ba62523b4acbcc2.png"
+  },
+  {
+   "section": "Retrieval Question Answering",
+   "kind": "models",
+   "href": "/models/yuitc2502/dpr-trained-dualencoder",
+   "votes": 10,
+   "title": "DPR | Trained DualEncoder",
+   "owner": "Tai Nguyen Phu",
+   "meta": "1 Variation · 2 Notebooks",
+   "description": "",
+   "icon": "/static/wave2_b/8a7fae8873cb4d696f08920a.png"
+  },
+  {
+   "section": "Image Augmentation",
+   "kind": "models",
+   "href": "/models/stabilityai/stable-diffusion-xl",
+   "votes": 152,
+   "title": "Stable Diffusion XL",
+   "owner": "Stability.AI",
+   "meta": "Updated 3y ago · 2 Variations",
+   "description": "This is a model that can be used to generate and modify images based on text prompts. It is a Latent Diffusion Model that uses two fixed, pretrained text encoders (OpenCLIP-ViT/G and CLIP-ViT/L).",
+   "icon": "/static/wave2_b/0dfdaeb41e0f185a1298eac2.png"
+  },
+  {
+   "section": "Image Augmentation",
+   "kind": "models",
+   "href": "/models/ultralytics/yolo11",
+   "votes": 175,
+   "title": "Ultralytics YOLO11",
+   "owner": "Ultralytics · YOLO",
+   "meta": "Updated 2y ago · 1 Variation",
+   "description": "Ultralytics YOLO 🚀 for SOTA object detection, multi-object tracking, instance segmentation, pose estimation and image classification.",
+   "icon": "/static/wave2_b/6448ad20399186b3fde55ce0.png"
+  },
+  {
+   "section": "Image Augmentation",
+   "kind": "models",
+   "href": "/models/ultralytics/yolov8",
+   "votes": 56,
+   "title": "Ultralytics YOLOv8",
+   "owner": "Ultralytics · YOLO",
+   "meta": "Updated 2y ago · 1 Variation",
+   "description": "Ultralytics YOLO 🚀 for SOTA object detection, multi-object tracking, instance segmentation, pose estimation and image classification.",
+   "icon": "/static/wave2_b/6448ad20399186b3fde55ce0.png"
+  },
+  {
+   "section": "Image Augmentation",
+   "kind": "models",
+   "href": "/models/muzammalhussain11/brats-gli-u-net-and-swinunetr",
+   "votes": 1,
+   "title": "BraTS-GLI U-Net and SwinUNETR",
+   "owner": "Muzammal Hussain",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "3D U-Net and SwinUNETR (3 seeds each) trained on BraTS 2023 adult glioma MRI",
+   "icon": "/static/wave2_b/4db4a6da11f7bad7693c3874.jpg"
+  },
+  {
+   "section": "Audio Classification",
+   "kind": "models",
+   "href": "/models/muzammalhussain11/voiceguard-wavlm-l6-mlp",
+   "votes": 1,
+   "title": "VoiceGuard WavLM-L6 MLP",
+   "owner": "Muzammal Hussain",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "Audio deepfake (spoofed speech) detector: WavLM layer 6 + MLP (ONNX)",
+   "icon": "/static/wave2_b/4db4a6da11f7bad7693c3874.jpg"
+  },
+  {
+   "section": "Audio Classification",
+   "kind": "models",
+   "href": "/models/alexandergremyakov/sed-b0-ce-nospecaug",
+   "votes": 0,
+   "title": "sed_b0_ce_nospecaug",
+   "owner": "Alexander Gremyakov · EfficientNet-B0",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png"
+  },
+  {
+   "section": "Audio Classification",
+   "kind": "models",
+   "href": "/models/formerhuman/mitast-finetuned-audioset-10-10-0.4593",
+   "votes": 0,
+   "title": "AST Finetuned on AudioSet 10-10-0.4593",
+   "owner": "Jakub F. Juranek · Transformer",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "",
+   "icon": "/static/wave2_b/19628188fa657d0c45127cca.jpg"
+  },
+  {
+   "section": "Audio Classification",
+   "kind": "models",
+   "href": "/models/mohammedhamdan/mdeberta-v3-base",
+   "votes": 0,
+   "title": "mdeberta-v3-base",
+   "owner": "Mohammed Hamdan",
+   "meta": "1 Variation · 1 Notebook",
+   "description": "ArenaChatboot-Microsoft",
+   "icon": "/static/wave2_b/adb233c81a5398d07c32e6b5.jpg"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/code2video-arena",
+   "votes": 0,
+   "title": "Code2Video Arena",
+   "owner": "HeyGen",
+   "description": "Testing models on prompt adherence when generating Hyperframes code",
+   "meta": "#1 · Claude Opus 5.5 (High) · 1593 · Video · 14,129 votes",
+   "image": "/static/wave2_b/18cc80177ac6deefd04c67d4.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/minebench-arena",
+   "votes": 0,
+   "title": "MineBench Arena",
+   "owner": "MineBench",
+   "description": "3D Minecraft voxel generation benchmark across 27 Arena prompts",
+   "meta": "#1 · GPT-6 Astra (High) · 1717 · Web page · 8,143 votes",
+   "image": "/static/wave2_b/506612785d62c0ad77dba223.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/racing-arena",
+   "votes": 0,
+   "title": "Racing Arena",
+   "owner": "Kaggle",
+   "description": "Human votes on 3D racing games for the browser, each built by a model in one self-contained page.",
+   "meta": "#1 · GPT-6.2 Astra · 1888 · Game · 11,564 votes",
+   "image": "/static/wave2_b/18374719626ceee72e0dc8bf.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/animated-story-arena",
+   "votes": 0,
+   "title": "Animated Story Arena",
+   "owner": "Kaggle",
+   "description": "Human votes on short animated stories that explain how things work.",
+   "meta": "#1 · Claude Fable 5.2 · 1701 · Video · 1,101 votes",
+   "image": "/static/wave2_b/3b7185616c4d20b21ea6050b.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/fps-arena",
+   "votes": 0,
+   "title": "FPS Arena",
+   "owner": "Kaggle",
+   "description": "Human votes on 3D first-person shooters for the browser, aimed with the mouse, each built by a model in one self-contained page.",
+   "meta": "#1 · GPT-6.2 Astra · 1634 · Game · 2,610 votes",
+   "image": "/static/wave2_b/eb7b8f57ba66126f703d898b.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/ai-slop-slides",
+   "votes": 0,
+   "title": "AI Slop Slides",
+   "owner": "Rise Data Labs",
+   "description": "70 startup pitch deck tasks rendered as scrollable single-page HTML",
+   "meta": "#1 · GPT-6.2 Astra (High) · · Codex 0.163.0 · Web page · 3,247 votes",
+   "image": "/static/wave2_b/0c784f9b07afad0484b0ac9b.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/pelican-arena",
+   "votes": 0,
+   "title": "Pelican Arena",
+   "owner": "Kaggle",
+   "description": "Generate an SVG of a pelican riding a bicycle. Pass if it renders; passing pelicans are rated by humans.",
+   "meta": "#1 · GPT-6 Astra (Max) · 1741 · Image · 19,469 votes",
+   "image": "/static/wave2_b/114ac56d71eb777cd046ab74.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/chart-arena",
+   "votes": 0,
+   "title": "Chart Arena",
+   "owner": "Kaggle",
+   "description": "Models turn a small dataset and a brief into one self-contained SVG chart, from time series and distributions to funnels and forecast uncertainty. All models run on mini-swe-agent 2.4.6.",
+   "meta": "#1 · GPT-6.2 Sol · 1614 · Image · 836 votes",
+   "image": "/static/wave2_b/ce26063eb583f06d05415fa2.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/floorplan-arena",
+   "votes": 0,
+   "title": "Floorplan Arena",
+   "owner": "Kaggle",
+   "description": "Which AI designs the best room layout? Models furnish hand-drawn room sketches, and you vote for the better floorplan.",
+   "meta": "#1 · Gemini 4 Carbon (High) · 1825 · Image · 1,025 votes",
+   "image": "/static/wave2_b/2b33f9b9637497b4cd9f1a54.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/svg-arena",
+   "votes": 0,
+   "title": "SVG Arena",
+   "owner": "Kaggle",
+   "description": "120 SVG drawing prompts in 12 categories. Pass: a self-contained SVG that renders and meets its rule.",
+   "meta": "#1 · Gemini 4 Carbon (High) · 1698 · Image · 2,468 votes",
+   "image": "/static/wave2_b/07457e6be1a5e4aa4030d325.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/explode-arena",
+   "votes": 0,
+   "title": "Explode Arena",
+   "owner": "Kaggle",
+   "description": "Interactive exploded views of 20 complex objects (engines, watches, phones, vehicles, ...) built in three.js as single-page web apps. Pass: a self-contained page that renders and explodes.",
+   "meta": "#1 · GPT-6 Astra (Max) · 1771 · Web page · 1,386 votes",
+   "image": "/static/wave2_b/1a306c0e1cd51d3e93bd4a2e.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/landing-page-arena",
+   "votes": 0,
+   "title": "Landing Page Arena",
+   "owner": "Kaggle",
+   "description": "Models build a one-page website for a small business from a client brief. Pass if the page is self-contained, works on desktop and phone, and has the required info.",
+   "meta": "#1 · GPT-6.1 Sol (Max) · 1702 · Web page · 1,598 votes",
+   "image": "/static/wave2_b/8ae00f81c21794a94faf2cb0.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/landmark-arena",
+   "votes": 0,
+   "title": "Landmark Arena",
+   "owner": "Kaggle",
+   "description": "20 famous landmarks, including the Seven Wonders of the Ancient World, built in three.js as single-page web apps. Pass: a self-contained page that renders.",
+   "meta": "#1 · Claude Opus 5.5 (Max) · 1763 · Web page · 1,381 votes",
+   "image": "/static/wave2_b/430ee39368188218601314c3.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/joke-arena",
+   "votes": 0,
+   "title": "Joke Arena",
+   "owner": "Kaggle",
+   "description": "100 \"tell me an original joke about X\" prompts in 10 categories. Pass: a PG joke of 3-150 words.",
+   "meta": "#1 · Gemini 3.1 Pro Preview (High) · 1551 · Text · 1,089 votes",
+   "image": "/static/wave2_b/0500062f99746929ea2cc474.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/ascii-arena",
+   "votes": 0,
+   "title": "ASCII Arena",
+   "owner": "Kaggle",
+   "description": "Which AI draws the best ASCII art? You vote to decide.",
+   "meta": "#1 · Gemini 4 Carbon (High) · 2048 · Image · 5,886 votes",
+   "image": "/static/wave2_b/92484e12f33f2fb433be5509.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/opening-lines-arena",
+   "votes": 0,
+   "title": "Opening Lines Arena",
+   "owner": "Kaggle",
+   "description": "50 novel openings: 10 genres x 5 premises, PG. Pass: plain text, 20-300 words, no profanity.",
+   "meta": "#1 · GPT-5.6 Terra (Max) · 1639 · Text · 105 votes",
+   "image": "/static/wave2_b/853e98a446ff55eec4d6c9f2.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/sort-viz-arena",
+   "votes": 0,
+   "title": "Sort Viz Arena",
+   "owner": "Kaggle",
+   "description": "Animated explainer videos of 20 sorting algorithms and their time complexity, made with Manim. Pass: a valid video under 50 MB.",
+   "meta": "#1 · Claude Opus 5.5 (Max) · 1673 · Video · 203 votes",
+   "image": "/static/wave2_b/f21a7cb16adbb8ee926f3d83.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/eli5-arena",
+   "votes": 0,
+   "title": "ELI5 Arena",
+   "owner": "Kaggle",
+   "description": "100 \"explain X like I'm 5\" prompts in 10 categories. Pass: a plain-text answer of 20-300 words.",
+   "meta": "#1 · GPT-5.6 Sol (Max) · 1685 · Text · 246 votes",
+   "image": "/static/wave2_b/11b610d6f8386e43c35c7e1c.png"
+  },
+  {
+   "section": "Explore all arenas",
+   "kind": "arenas",
+   "href": "/arenas/corp-speak-arena",
+   "votes": 0,
+   "title": "Corp Speak Arena",
+   "owner": "Kaggle",
+   "description": "100 mundane sentences in 10 categories, translated into corporate speak. Pass: a plain-text answer of 5-100 words.",
+   "meta": "#1 · GLM-5.3 (Max) · 1671 · Text · 259 votes",
+   "image": "/static/wave2_b/b2804545d1995fdb76b0c618.png"
+  },
+  {
+   "href": "/competitions/contradictory-my-dear-watson",
+   "kind": "competitions",
+   "section": "Community",
+   "votes": 0,
+   "title": "Contradictory, My Dear Watson",
+   "owner": "Kaggle",
+   "description": "Detecting contradiction and entailment in multilingual text using TPUs",
+   "byline": "Kaggle · Getting Started Code Competition · Ongoing",
+   "action": "Join Competition",
+   "icon": "/static/wave2_b/e43b1419d76139fc43737d7c.png",
+   "image": "/static/wave2_b/9fcdd69f141057d62a9d8d0f.png",
+   "source_id": 21733,
+   "max_submissions": 5
+  },
+  {
+   "href": "/competitions/hack-ieee-ml-challenge",
+   "kind": "competitions",
+   "section": "Community",
+   "votes": 0,
+   "title": "HackIEEE ML Challenge",
+   "owner": "IEEE Computer Society Nirma",
+   "description": "HackIEEE ML Challenge Track, Register on: https://hack.ieeenirma.org/register",
+   "byline": "IEEE Computer Society Nirma · Community Prediction Competition · 16 days to go",
+   "action": "Join Competition",
+   "icon": "/static/wave2_b/bdf9b4cb1518d680b998131e.png",
+   "image": "/static/wave2_b/184944.png",
+   "source_id": 184944,
+   "max_submissions": 5
+  },
+  {
+   "href": "/competitions/vr-calibration-free-emg-challenge-pieeg",
+   "kind": "competitions",
+   "section": "Community",
+   "votes": 0,
+   "title": "Aura: Calibration-Free EMG Challenge",
+   "owner": "PiEEG",
+   "description": "Develop robust EMG algorithms for the Aura device from PiEEG that work across users and electrode placements without calibration.",
+   "byline": "PiEEG · Community Prediction Competition · 16 days ago",
+   "action": "Late Submission",
+   "icon": "/static/wave2_b/f609f1a9f6bbc12d1482f1eb.jpg",
+   "image": "/static/wave2_b/71bd25c4d8b5f54aa5b3c8cf.png"
+  }
+ ],
+ "topics": [
+  {
+   "href": "/competitions/contradictory-my-dear-watson/discussion/769125",
+   "parent": "/competitions/contradictory-my-dear-watson",
+   "title": "External model disclosure and a question about the NLLB license",
+   "author": "Welig Lee",
+   "age": "5 hours ago",
+   "votes": 0,
+   "body": "Hi everyone,\nFor transparency under Section 7.C of the competition rules, I’m sharing the public pretrained models I used across my submissions. Different submissions used different subsets of these models.\nTo access each model, search for the exact repository ID below in the Models tab on Hugging Face, then open “Files and versions” to download the weights and configuration.\nLabel scoring in the original language\n\nQwen/Qwen3-4B-Instruct-2507\n\nTranslation into English\n\nfacebook/nllb-200-distilled-600M\n\nCross-language premise matching\n\nsentence-transformers/LaBSE\nintfloat/multilingual-e5-large\n\nEnglish natural language inference (NLI) on original or translated text\n\ncross-encoder/nli-deberta-v3-large\nMoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli\nFacebookAI/roberta-large-mnli\nfacebook/bart-large-mnli\nmicrosoft/deberta-v2-xxlarge-mnli\n\nMultilingual NLI\n\nHorizon-Labs/multilingual-zeroshot-large\nMoritzLaurer/bge-m3-zeroshot-v2.0-c\n\nFor score calibration, I also fitted a logistic regression model using the competition training labels.\nQuestion for the competition hosts\nIn some submissions, I used Meta AI’s NLLB-200 distilled 600M model only to translate non-English premises and hypotheses into English before running NLI. The model card at revision f8d333a098d19b4fd9a8b18f94170487ad3f821d lists the Creative Commons Attribution-NonCommercial 4.0 International license (CC BY-NC 4.0).\nSection 8.C addresses commercial-use restrictions on open-source code. Does that provision also apply to pretrained weights used only for translation? Is this use of NLLB allowed in this competition? If any changes are needed for submissions I’ve already made, what steps should I take?\nThank you for clarifying.",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png",
+   "replies": []
+  },
+  {
+   "href": "/competitions/generalist-gaming-agent/discussion/769176",
+   "parent": "/competitions/generalist-gaming-agent",
+   "title": "Evaluation details - decision cadence, episodes per game, viewport",
+   "author": "jsambin",
+   "age": "2 hours ago",
+   "votes": 0,
+   "body": "Hi organizers and competitors!\nWe (team ecilsi) are building an offline agent for this competition, and our local harness (the same gga protocol and games served locally) gives scores very different from the evaluation. We would like to calibrate our local setup to iterate faster. Could you clarify a few evaluation details?\n\nDecision cadence: how many decision points per second does the agent get during an episode? Is it the same as the local gga.game runner (~1-4 decisions/s depending on rendering speed)?\nHow many episodes are run per public game per submission, and is the reported score the best episode or the mean?\nIs the viewport always 1600x900 as in games.json, and is the JPEG quality the same as the local harness?\nIs there a per-decision time limit (like GGA_DECISION_LIMIT_S) in the evaluation environment?\n\nContext: for the same agents, our local results are roughly 5-10x higher than the evaluation scores (e.g. one game: ~0.6 locally vs ~0.09 evaluated). We suspect a systematic environment difference (decision cadence or episode count) rather than a strategy issue. Any pointer would help a lot of participants calibrate locally.\nThanks!",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png",
+   "replies": []
+  },
+  {
+   "href": "/competitions/hack-ieee-ml-challenge/discussion/769145",
+   "parent": "/competitions/hack-ieee-ml-challenge",
+   "title": "Clarifications: evaluation metric, test set release, raw tables, team size",
+   "author": "Kunal Desale",
+   "age": "4 hours ago",
+   "votes": 0,
+   "body": "Hi organisers, thanks for hosting! A few questions so we prepare correctly:\n\nMetric: The Evaluation section says ROC-AUC on tkr_48m is the primary metric, but the competition is configured with \"Accuracy Score\" on Kaggle. Which one will the leaderboard use? Should submissions contain probabilities or 0/1 labels?\nTest set and submission format: Only train and val_public files are available so far. When will test_private_features.csv and a sample_submission.csv be released? Which columns are expected (src_subject_id, side, tkr_48m, and kl_prog_48m too)?\nRaw tables: The description mentions 28 relational tables under output/raw/, but they aren't in the Data tab. Will they be provided?\nTeam size: Kaggle rules say up to 5, the portal says 4. Which limit applies for prize eligibility?\nRelation to the 48-hour hackathon (Jan 2–4): Do ML-track winners also need to take part in or present at the online finale?\n\nThanks!",
+   "icon": "/static/wave2_b/47706fcf527bc8f82b21ea9d.png",
+   "replies": []
+  },
+  {
+   "href": "/competitions/name-that-llm/discussion/768425",
+   "parent": "/competitions/name-that-llm",
+   "title": "Baseline 0.340 with stylometry + TF-IDF ensemble — what gives the next jump?",
+   "author": "Muhammad Rizwan",
+   "age": "2 days ago",
+   "votes": 0,
+   "body": "Hi everyone, I entered Name That LLM with an original baseline: word + character TF-IDF plus stylometric features (punctuation, length, capitalization, markdown patterns), ensembling Logistic Regression, ComplementNB and calibrated LinearSVC. GroupKFold by prompt_id gave OOF balanced accuracy 0.3552 and public score 0.340, above the starter 0.322.\nNotebook: https://www.kaggle.com/code/rizz01107/name-that-llm-stylometry-tf-idf-ensemble\nI know top public scores are much higher. For those who improved beyond TF-IDF: was the biggest gain from synthetic data, sentence embeddings, prompt matching, or calibration / family-level modelling? I would appreciate genuine feedback on the notebook and approach. Sharing on Kaggle only.",
+   "icon": "/static/wave2_b/ae4a6dbcf2bad41bff754c58.jpg",
+   "replies": [
+    [
+     "cosmorin",
+     "Your baseline is almost exactly where our own surface-feature work sat, so here is what our measurements say about each of the jumps you list — most of them did not give the jump for us.\nOur train-only TF-IDF (char + word n-grams) + LinearSVC, scored out-of-fold per response, was balanced accuracy 0.3341. Adding a large public generation pool and cleaning it helped only slightly: dropping one provenance-broken source (passages generated under a neutral system prompt, unlike the other sources) plus a near-duplicate-of-train filter moved the pool-trained member from 0.4064 to 0.4083 overall, even though it moved one weak class a lot (claude-fable-5 recall 0.195 to 0.282). A DistilBERT fine-tune on its own was 0.3746 in our host-train evaluation. In other words, more pooled/synthetic data and small feature or calibration tweaks on top of TF-IDF moved us by hundredths at most, not by the gap to the top of the board.\nThe verified jumps we have actually landed on the leaderboard came from changing the model class, not from tuning the surface ensemble: faithful reproductions of public pipelines landed at 0.606 to 0.636 for earlier non-stack approaches, then 0.725 for a LoRA + exact prompt-matching pipeline (kirilltym's, author's verified LB 0.737, our reproduction ref 59896417), and 0.738 for a matched family calibration pipeline (kozykappa's, via banany338's reproduction, author's verified LB 0.741, our reproduction ref 59896470). Those last two are other authors' methods, not ours — we contributed verification and measurement, and we publish the reproduction gaps (-0.012 and -0.003) because titles alone are not scores.\nSo if you are choosing where to spend the next run: in our record, prompt matching plus fine-tuning and family-level calibration are the two directions with verified leaderboard jumps behind them, and pooled data is worth doing mainly as a provenance-cleaning exercise, not as the jump itself. Check any public notebook's author's actual leaderboard score before reproducing it — that check is what separated the 0.738 landing from the claims that did not reproduce."
+    ],
+    [
+     "Muhammad Rizwan",
+     "Thank you for the detailed, measured breakdown — this is extremely helpful. It confirms my TF-IDF/stylometry baseline is near the expected surface-feature ceiling, and that the real jump needs a model-class change. For my next run I will first check authors' actual leaderboard scores before reproducing anything, then look at prompt matching / fine-tuning and family-level calibration rather than spending more time tuning TF-IDF. Appreciate you sharing the reproduction gaps as well."
+    ],
+    [
+     "cosmorin",
+     "Thank you, Muhammad — glad the breakdown was useful. Your next-run order is the one our own reproduction work ended up teaching us as well: check the author's actual leaderboard score before reproducing anything, and only then spend compute on the model-class change. Good luck with the prompt-matching / fine-tuning run — if the family-level calibration moves your number, the thread would benefit from the measured result either way."
+    ],
+    [
+     "Muhammad Rizwan",
+     "Thank you, cosmorin — really appreciate the encouragement and advice. I'll check the author's actual leaderboard score before reproducing anything, then focus compute on prompt matching / fine-tuning and family-level calibration. I'll share the measured result here either way."
+    ],
+    [
+     "cosmorin",
+     "Thank you, Muhammad — looking forward to the measured result, whichever way it lands. The thread is better for having the number either way."
+    ]
+   ]
+  },
+  {
+   "href": "/competitions/petfinder-ai-fur-good/discussion/768559",
+   "parent": "/competitions/petfinder-ai-fur-good",
+   "title": "one idea : interact with pet via game and camera ... and stories",
+   "author": "hengck23",
+   "age": "a day ago",
+   "votes": 2,
+   "body": "there is no live camera feed or video in the dataset. future competition can include them.\nif there are adorable video of the cat, i think more people will like them  \nwith the advance of video generation and game making using AI, a few things you can try  \n\nstory of the cat  \nadorable live/interactive photo  \ncat game",
+   "icon": "/static/wave2_b/6a717c6941ebd1541ecc6e73.jpg",
+   "replies": [
+    [
+     "Andreas Bisiadis",
+     "with the advance of video generation and game making using AI\n\nFrom the description, it sounds like the hosts want to keep operational costs low, so having even something as small as MiniMax H3 would be expensive."
+    ],
+    [
+     "hengck23",
+     "I think h3 is free and can run on 8gb gpu card?"
+    ],
+    [
+     "Mongrel Jedi",
+     "Yes, ideally we'd like to keep operational costs low. When submitting the writeup, you could present 2 cost options: API vs own hosted solution, and provide an estimated break-even point based on how much it costs per analysis."
+    ]
+   ]
+  },
+  {
+   "href": "/competitions/playground-series-s6e12/discussion/769179",
+   "parent": "/competitions/playground-series-s6e12",
+   "title": "GIRAFFE v4: Open 1M-Row Unlabeled Pretrained Tabular Model (0.83709 solo / 0.83737 from scratch)",
+   "author": "Sofiya Maslennikova",
+   "age": "2 hours ago",
+   "votes": 0,
+   "body": "Hi everyone,\nSharing GIRAFFE v4 under CC0-1.0: full 5-fold OOF/test predictions plus the 14 MB PyTorch foundation checkpoint (hybgen1m_pretrained_d256_6L.pt) pretrained without labels on all 999,556 train + test rows (y = MASK, uncond_nll = 1.67645).\nKey Results (All 699,689 Rows, Strict Outer-5-Fold CV, Zero External OOFs)\n\nGIRAFFE-HybGen-1M (53-feat Field-LLR, solo): 0.837091 (6-layer alternating Causal AdaMixer + Causal Attention, d=256, 10 fixed orders, zero early stopping)\n100% From-Scratch GIRAFFE v4 (7 pure families, w >= 0): 0.837368 (0.837370 nested LR — +154e-6 vs NARWHAL v2, +159e-6 vs fieldllr_lr)\nZero-Artifact L-BFGS Audit on 352-model Davut V10: +5.39e-6 (skf42) / +5.38e-6 (skf7), 4/5 folds, 5/7 ID blocks alone (w = 0.0494)\n\nTwo Quick Honest Negative Findings\n\nUnconditional Surprise (-log p(x)): scores 0.6510 solo without labels, but appending all 43 surprise features linearly to 53-feat Field-LLR dropped outer-5-fold AUC by -94.8e-6 (0.836997 vs 0.837091), so clean 53-feat Field-LLR wins.\nCross-Pipeline vs Same-Pipeline Contrasts: subtracting models across different authors/splits inflated OOF (+13.6e-6) but dropped Public LB (-0.00002); restricting differentials strictly to same-author, same-split matched pairs held cleanly across 3/3 tests.\n\nOpen CC0 Links\n\nNotebook (live 699k audit + checkpoint loader): https://www.kaggle.com/code/superduperspacezebra/s6e12-giraffe-v4-1m-hybgen-lb-0-83907\nSame-Pipeline Contrasts ablation: https://www.kaggle.com/code/superduperspacezebra/s6e12-same-pipeline-contrasts-lb-0-83907\nDataset (OOF/Test Bank + 14 MB 1M Checkpoint): https://www.kaggle.com/datasets/superduperspacezebra/s6e12-giraffe-pure-oof-bank\n\nBig thanks to @omralinovtllama, @sametsssx, @goodpjw2008, @dennis6886, @dimitriostsiakoulias, @subodhdahal, @davutkursun, @malyshevdanil, and @uditjain13 for the open benchmarks and ideas. Curious to see what happens if anyone fine-tunes the 1M checkpoint on 10 folds.",
+   "icon": "/static/wave2_b/a26e54ab46bd1c6bf78eed5f.jpg",
+   "replies": []
+  },
+  {
+   "href": "/competitions/rogii-2-wellbore-curve-tracing/discussion/768916",
+   "parent": "/competitions/rogii-2-wellbore-curve-tracing",
+   "title": "Annotation convention for curve wraparound and scale changes",
+   "author": "Elizaveta Krivosheya",
+   "age": "16 hours ago",
+   "votes": 0,
+   "body": "How are curve wraparounds and scale changes handled in the ground-truth annotations?\nWhen a log curve reaches the right boundary of its track and reappears on the left, should it be represented as:\n\nA single polyline with a horizontal connecting segment;\nA single curve with a null gap between the segments;\nTwo separate curves?\n\nDoes the annotation convention differ when the curve wraps around using the same scale versus switching to a different scale indicated in the log header?\nThank you for clarifying.",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png",
+   "replies": [
+    [
+     "hengck23",
+     "curve wraparounds are not consistently annotated. (if you train a transformer model to track the curve and find that the prediction is switching between curve, this is the reason) \n1) spill over\n\n2) wrap around"
+    ]
+   ]
+  },
+  {
+   "href": "/competitions/santa-2026/discussion/769101",
+   "parent": "/competitions/santa-2026",
+   "title": "Clarification needed before we plan our submissions: public programs and AI assistance",
+   "author": "chrissytoe",
+   "age": "6 hours ago",
+   "votes": 0,
+   "body": "Merging public programs. Is a submission eligible for prizes if, for each puzzle, it uses the shortest valid program from publicly shared solutions (with attribution and the original licences kept), optionally followed by further optimisation? Rule C.14(a) requires a submission to be \"your own original work\", and Rules B.6(a) and C.5(d) cover external data and private sharing. Does the warranty in C.14(a) exclude programs written by other participants? If yes, what does \"original\" cover?\nLicences for public datasets with unknown licences. Some public program datasets are marked \"License Unknown\". Does Rule B.5 (winner licence) apply to programs taken from them, or is an explicit licence from the rights holder needed?\nAI-assisted coding. Is AI-assisted coding and debugging allowed, and is any disclosure required in our submissions? The 2025 Santa winner disclosed AI use in their writeup.",
+   "icon": "/static/wave2_b/a75e5ca12a9eecbf300298e7.png",
+   "replies": [
+    [
+     "Smart Manoj",
+     "Partly Duplicate of https://www.kaggle.com/competitions/santa-2026/discussion/760527"
+    ]
+   ]
+  },
+  {
+   "href": "/competitions/santa-2026/discussion/769138",
+   "parent": "/competitions/santa-2026",
+   "title": "how to score less than 120 300 in this competition.",
+   "author": "Ray Kagué",
+   "age": "4 hours ago",
+   "votes": 0,
+   "body": "how to get less than 120 300 in this competition.",
+   "icon": "/static/wave2_b/b12ece6c66a38b5be3bb0690.jpg",
+   "replies": [
+    [
+     "jazivxt",
+     "Infinite compute or tokens might help you get close too"
+    ],
+    [
+     "Vincent Schuler",
+     "Fastest solution : team up with wata."
+    ]
+   ]
+  },
+  {
+   "href": "/competitions/squares-in-squares/discussion/769131",
+   "parent": "/competitions/squares-in-squares",
+   "title": "Seeking Vietnamese people interest this competition",
+   "author": "Noris2vn",
+   "age": "4 hours ago",
+   "votes": 0,
+   "body": "Hi everyone, \nI want to find Vietnamese people to support and collab me on this journey. If you feel interest, just direct messenge me to github @hidedev3sav ( ĐẠT ĐỖ DUY). Opening for everyone !\nVietnam ver. \nChào mọi người, \nMình là Đạt, mình rất muốn tìm kiếm những người anh em có thể đồng hành cùng mình trong quãng hành trình này. Nếu có hứng thú có thể nhắn qua github. Rất sẵn sàng chào đón những người anh em thiện lành !",
+   "icon": "/static/wave2_b/6b12f7ffc050cf5d00130c2c.jpg",
+   "replies": []
+  },
+  {
+   "href": "/competitions/vr-calibration-free-emg-challenge-pieeg/discussion/768733",
+   "parent": "/competitions/vr-calibration-free-emg-challenge-pieeg",
+   "title": "Update: all models received, testing pipeline in progress",
+   "author": "PiEEG",
+   "age": "a day ago",
+   "votes": 0,
+   "body": "Hi everyone,\nFirst, sorry for the delay in responding. Here is where we are.\nWhat happened\nWe received  many more models than we expected.  Today we sent a message to every team whose model was accepted for testing. If you sent a model and didn't get a message, please reply below.\nThe models came in very different structures: different frameworks, preprocessing steps, input shapes and ways of running inference. We can't run them all fairly by hand, one by one.\nWhat we're doing now\nWe're building one testing pipeline that loads every model, feeds it exactly the same live recordings from new users, and scores it the same way (macro F1). This way the comparison is fair for everyone.\nTransparency\n\nWe will publish the testing pipeline on GitHub, so everyone can see exactly how each model was run and scored.\nWe will provide a score for every accepted model.\nFor some of the models, we will record a live video showing them running on the Aura device in real time.\n\nNew timeline\nBecause of the number of models and the different formats, the earlier dates (14 and 21 December) move. We hope to finish within about 2 weeks and will post the results, the GitHub link and the video here.\nThank you for your patience\nThe PiEEG team",
+   "icon": "/static/wave2_b/f609f1a9f6bbc12d1482f1eb.jpg",
+   "replies": [
+    [
+     "neoistheone",
+     "I submitted a model but didnt get a message. I shared to you pieeg@pieeg.com privately . here is link pieeg@pieeg.com. Here is the dataset link https://www.kaggle.com/datasets/neoistheone/emg-aura-dataset. I have given writeup in mail"
+    ],
+    [
+     "Andrew Lee",
+     "I submitted a model but didn't get a message, it's shared to you privately at this link: https://www.kaggle.com/datasets/andrewlee23023/aura-live-device-model"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{% extends 'work_shared.html' %}
+{% block extra_head %}{{ super() }}{% if handle=='kishor1123' %}<link rel="stylesheet" href="/static/wave2_b/reading.css"><link rel="stylesheet" href="/static/wave2_a.css">{% endif %}{% endblock %}
+{% block extra_scripts %}{{ super() }}{% if handle=='kishor1123' %}<script defer src="/static/wave2_b/reading.js"></script>{% endif %}{% endblock %}
+{% block panel %}
+{% if handle=='kishor1123' %}
+{% set selected=request.args.get('tab','About') %}
+<div class="wb-profile" data-guest="{{ 1 if reader_guest else 0 }}">
+  <header><img src="/static/wave2_b/reading/portrait.png" alt="{{ title }}"><div><small>{{ handle }}</small><h1>{{ title }}</h1><p>{{ symbol('work',18) }} Assistant Professor at Clark Atlanta University</p><p>{{ symbol('pin_drop',18) }} Atlanta, Georgia, United States</p><p>{{ symbol('date_range',18) }} Joined 8 years ago · last seen in the past day</p></div></header>
+  <nav class="wc-tabs">{% for category,count in [('About',0),('Competitions',3),('Datasets',22),('Models',5),('Code',15),('Discussion',1),('Benchmarks',2),('Followers',3)] %}<a class="{{ 'active' if selected==category }}" href="?tab={{ category }}">{{ category }}{% if count %} ({{ count }}){% endif %}</a>{% endfor %}</nav>
+  <div class="wb-profile-body"><section><h2>{{ 'Pinned Work' if selected=='About' else selected }}</h2><div class="wb-pins">
+  {% for item in pins if selected in ['About',item.category+'s'] %}<a href="?tab={{ selected }}&amp;work={{ item.slug }}#work"><img alt="" src="/static/wave2_b/reading/{{ item.art }}.png"><strong>{{ item.title }}</strong><small>{{ item.category }} · {{ item.age }}</small><b>{{ item.score }}</b></a>{% endfor %}
+  </div>
+  {% for item in pins if request.args.work==item.slug %}<article id="work"><h2>{{ item.title }}</h2><p>{{ item.category }} · {{ item.age }} · {{ item.score }}</p><img src="/static/wave2_b/reading/{{ item.art }}.png" width="128" alt=""></article>{% endfor %}
+  {% if selected=='About' %}<h2>Bio</h2><p>Assistant Professor at Clark Atlanta University</p>{% elif selected=='Code' %}{% for book in profile_books %}<a class="wc-link" href="{{ book.path }}">{{ book.title }}</a>{% endfor %}{% elif selected=='Datasets' %}{% for data in datasets %}<p><a class="wc-link" href="{{ data.href }}">{{ data.title }}</a></p>{% endfor %}{% elif selected!='Competitions' %}<p>No results found</p>{% endif %}
+  </section><aside><button data-read="follow" aria-pressed="{{ 'true' if ('follow',0) in read_actions else 'false' }}">{{ 'Following' if ('follow',0) in read_actions else 'Follow' }}</button><details class="ca-social"><summary aria-label="More actions for this user">{{ symbol('more_vert',20) }}</summary><a href="/kishor1123?tab=Code">Code</a><a href="/kishor1123?tab=Followers">Followers</a></details><details class="ca-social"><summary>kishordgupta</summary>GitHub · kishordgupta</details><details class="ca-social"><summary>LinkedIn</summary>{{ title }}</details></aside></div>
+</div>
+{% else %}
+<header class="wc-public-head">
+  {% if members %}<img src="{{ members[0].image }}" alt="{{ title }}">{% endif %}
+  <div><small>{{ handle }}</small><h1>{{ title }}</h1>
+  {% if handle=='kishor1123' %}<p>{{ symbol('work',18) }} Assistant Professor at Clark Atlanta University</p><p>{{ symbol('pin_drop',18) }} Atlanta, Georgia, United States</p><p>{{ symbol('date_range',18) }} Joined 8 years ago</p>{% endif %}</div>
+</header>
+<nav class="wc-tabs"><a class="active" href="#about">About</a>{% if datasets %}<a href="#datasets">Datasets ({{ datasets|length }})</a>{% endif %}{% if members %}<a href="#organizations">Organizations</a>{% endif %}</nav>
+<article id="about" class="wc-post">
+{% if handle=='kishor1123' %}<h2>Pinned Work</h2><p>GPF Matched-News: 7056 Responses from 12 Models</p><small>Dataset · 3 months ago · 9 upvotes</small><p>Predicting Credit Card Fraud</p><small>Competition · 17 days ago · 186th / 3,768</small>{% endif %}
+{% if datasets %}<h2 id="datasets">Datasets</h2>{% for data in datasets %}<p><a class="wc-link" href="{{ data.href }}">{{ data.title }}</a></p>{% endfor %}{% endif %}
+{% if members %}<h2 id="organizations">Organizations</h2>{% for member in members %}<p><a class="wc-link" href="/organizations/{{ member.slug }}">{{ member.title }}</a></p>{% endfor %}{% endif %}
+</article>{% endif %}{% endblock %}

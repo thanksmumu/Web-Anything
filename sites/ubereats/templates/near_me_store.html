@@ -1,0 +1,11 @@
+{% extends 'near_me_layout.html' %}
+{% block title %}{{store.title}} | Uber Eats{% endblock %}
+{% block content %}
+<div class="wc-list wc-profile">
+  <a class="wc-back" href="{{'/pickup/near-me' if store.kind=='pickup' else '/feeds/FeaturedStoresSeeAllPlugin' if store.kind in ('featured','local') else '/near-me/'+store.kind if store.kind!='food' else '/near-me'}}#stores">{{store.section}}</a>
+  {% if store.image %}<img src="/static/wave2_c/{{store.image}}" alt="{{store.title}}">{% endif %}
+  <h1>{{store.title}}</h1><h3>{{store.offer}}</h3><p>{{store.details}}</p>
+  {% if selected %}<a href="{{selected.path}}">{{selected.name}}</a><p>Currently unavailable</p>{% endif %}
+  <button class="pill dark" data-open="ue-address">{{prefs.address or 'Enter delivery address'}}</button>
+</div>
+{% endblock %}

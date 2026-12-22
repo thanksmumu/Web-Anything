@@ -1,0 +1,81 @@
+.wc .wc-none:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:8px;margin:0;padding:40px 0 160px;font-size:14px;border-block:1px solid var(--line)}
+.wc-none::before{content:'';width:120px;height:120px;background:var(--ghost) center/contain no-repeat}
+.wc[data-page^=rates-] .wc-table :is(td,th):first-child{width:360px;max-width:360px}
+.wc[data-page^=rates-] .wc-table :is(td,th):nth-child(3){text-align:left}
+.wc[data-page^=rates-] .wc-table th:nth-child(2) button:not([aria-sort])::before{content:'↓ '}
+.wc[data-page^=rates-] .wc-table :is(th,td):last-child{text-align:right}
+.wb-country,.wb-flag,.wb-macro img{width:24px;height:24px;border-radius:50%;margin-right:12px;vertical-align:middle}
+.wc-group h2 .wb-flag{width:36px;height:36px;vertical-align:-5px}
+.wb-plot{border:1px solid var(--line);border-radius:16px;height:505px;padding:16px 16px 16px 76px;margin-bottom:80px;overflow:hidden;font-size:12px}
+.wb-axes{position:relative;height:100%}
+.wb-gridline{position:absolute;width:100%;border-top:1px solid var(--line)}
+.wb-gridline span{position:absolute;right:calc(100% + 10px);top:-9px;white-space:nowrap;width:max-content}
+.wc[data-page^=rates-] .wc-intro p{margin-bottom:24px}
+.wc .wc-squares button.is-on{color:var(--ink)}
+.wc:has(.wc-none:not([hidden])) .wc-table th small{display:none}
+.wb-movers [data-period-list]:not([hidden]){min-height:456px}
+.wb-movers .wc-none:not([hidden]){padding:86px 0;border:none}
+.wb-year{position:absolute;bottom:4px;transform:translateX(-50%)}
+.wb-point{position:absolute;transform:translate(-50%,-8px);width:140px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:var(--muted);text-align:center;line-height:20px}
+.wb-point:is(:focus,:hover){z-index:1;color:var(--blue);background:var(--paper);border-radius:8px;box-shadow:0 2px 10px #0002}
+.wb-point img,.wb-point i{display:block;border-radius:50%;margin:auto;width:17px;height:17px;line-height:17px;font-style:normal}
+.wb-point i{background:#bdddf7;color:white}
+.wc-group[data-section=corporate-bonds] .market-item a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.wc-group[data-section=corporate-bonds] .market-item span{white-space:nowrap;font-size:14px}
+.wc-group[data-section=corporate-bonds] .market-item small{display:block}
+.wc .coin-summary .market-item{align-items:flex-start;padding:12px;gap:8px;font-weight:500}
+.wc .coin-summary img,.wb-event img{width:36px;height:36px;border-radius:50%}
+.coin-summary small{display:none}
+.wc .market-chart{position:relative;overflow:hidden}
+.wb-spx{position:absolute;left:16px;top:16px;width:56px;height:56px;border-radius:50%}
+.market-chart:has(.wb-spx) b{padding-left:68px}
+.wc .market-chart canvas[data-spark]{position:absolute;left:0;bottom:38px;width:96%;height:75%;opacity:.15}
+.wb-delta{display:block;margin:28px 0 0 36%;color:#00897b;font-size:20px}
+.wc .market-summary:has(.wb-crypto)>*{height:666px}
+.wc .market-summary .wb-crypto{border:none;padding:0;display:flex;flex-direction:column;gap:24px}
+.wc .wb-crypto>*{border-radius:16px;padding:16px;border:1px solid var(--line);line-height:24px;font-size:16px}
+.wc .wb-crypto .market-chart{height:258px;flex:none}
+.wc .wb-crypto .market-chart canvas{height:44%;bottom:44px}
+.wb-crypto .market-chart span{position:absolute;bottom:10px;left:45%;color:var(--muted);font-size:12px}
+.wb-crypto .wb-delta{font-size:16px;color:#c23c49;margin:30px 0}
+.wc .market-summary .wb-crypto .wb-dominance{margin:0;color:inherit}
+.wb-dominance div{display:flex;justify-content:space-between;border-bottom:12px solid var(--soft);padding:8px 0 12px;color:var(--muted);font-size:14px}
+.wb-dominance span{width:32%}
+.wb-dominance span::before{content:'';display:inline-block;border-radius:50%;width:8px;height:8px;background:#4185ef;margin-right:4px}
+.wb-dominance span:nth-child(2)::before{background:#1dba62}.wb-dominance span:last-child::before{background:#ef4e51}
+.wb-dominance strong{display:block;color:var(--ink)}
+.wb-macro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.wb-macro a{border:1px solid var(--line);border-radius:16px;padding:16px}
+.wb-macro canvas{display:block;width:100%;height:180px;opacity:.15;margin-top:24px}
+.wc-group:is([data-section=stocks-usa],[data-section=world-stocks]) .market-lists{row-gap:38px}
+.wc-group[data-section=stocks-usa] .market-lists>article:nth-child(-n+2) .market-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.wc-group:is([data-section=stocks-usa],[data-section=world-stocks]) .market-lists .market-item{min-height:76px}
+.wb-movers .wc-pills{margin-bottom:16px}
+.wb-movers .market-item small{margin-left:auto;color:#00897b}.wb-movers:nth-child(even) .market-item small{color:#c23c49}
+.wb-event{display:grid;align-items:center;grid-template-columns:40px 36px minmax(0,1fr) 22% 22%;column-gap:12px;height:76px;font-size:14px}
+.wb-event+.wb-event{border-bottom:1px solid var(--line)}
+div.wb-event{height:28px;text-transform:uppercase;color:var(--muted)}
+div.wb-event small:first-child{grid-column:1/4}
+.wb-event span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb-event>:nth-last-child(-n+2){text-align:right}
+.wb-event time{text-align:center;font-size:12px;border-top:3px solid #d7505d}
+.wb-event time b,.wb-event span small{display:block}.wb-event time b{font-size:18px}
+.wb-event:hover{background:var(--soft)}
+.wc .wb-earnings .wc-row{gap:8px}.wc .wb-earnings .wc-row button{gap:4px;height:34px}
+.wc .wb-earnings .wc-row .wc-black{display:flex;align-items:center;padding:0 8px;gap:10px}
+.wc .wb-earnings .wc-row+.wc-error{margin:0;height:calc(100vh - 200px);gap:12px}
+.wc .wb-earnings .wc-error a{margin-top:10px;height:48px;padding:0 24px}
+.wb-support{max-width:min(724px,calc(100% - 620px));margin:66px auto;position:relative;font-size:16px;line-height:24px;left:10px}
+.wb-support input{box-sizing:border-box;width:100%;height:40px;border:1px solid var(--line);border-radius:8px;padding:0 16px;font-size:16px}
+.wb-support nav{margin:40px 0 18px;color:var(--muted);font-size:14px;line-height:20px}
+.wb-support h1{font-size:24px;line-height:32px;margin:0 0 24px}
+.wb-support p,.wb-support ul{line-height:24px;margin:12px 0}.wb-support ul{list-style:disc;padding-left:24px}
+.wb-support p a{color:var(--blue)}.wb-support img{width:100%;height:auto;margin:16px 0}
+.wb-support :is(h2,h3){scroll-margin-top:96px;font-size:20px;margin:32px 0 8px}.wb-support h2:first-of-type{margin-top:calc(56.25% + 48px)}
+.wb-support aside{position:absolute;left:calc(100% + 56px);top:120px;width:224px}
+.wb-support aside a:not([hidden]){display:block;font-size:14px;line-height:18px;margin:10px 0}
+.wb-support aside .h3{padding-left:12px}.wb-support aside .wb-explore{width:max-content;border-radius:20px;background:#222;color:white;padding:8px 16px}
+@media(max-width:980px){.wb-support{max-width:90%}.wb-support aside{position:static}.wb-event{column-gap:4px;grid-template-columns:30px 30px minmax(0,1fr) 20% 22%}.wb-event img{width:28px;height:28px}.wb-point{width:90px}.wb-macro{grid-template-columns:1fr}}
+.wb-region img{width:56px;height:56px;vertical-align:-8px;border-radius:50%;margin-right:10px}
+.wc:has(.wb-region) .wc-bread{padding-bottom:40px}
+.wc:has(.wb-region) .wc-tick a{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}

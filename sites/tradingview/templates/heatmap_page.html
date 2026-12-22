@@ -1,0 +1,23 @@
+{% extends 'u_layout.html' %}
+{% from 'u_art.html' import art %}
+{% set crypto=market=='crypto' %}
+{% set heading='Crypto Coins Heatmap' if crypto else 'Stock Heatmap' if market=='stock' else 'ETF Heatmap' %}
+{% block title %}{{ heading }} — TradingView{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_a/map.css">{% endblock %}
+{% block footer %}{% endblock %}
+{% block surface %}
+<section class="ax-workspace ax-map">
+  <div class="ax-line"><details><summary><h1>{{ heading }}</h1>{{ art('heatmap_crypto13') }}</summary><div class="ax-menu"><a href="/heatmap/stock/">Stock Heatmap</a><a href="/heatmap/crypto/">Crypto Coins Heatmap</a><a href="/heatmap/etf/">ETF Heatmap</a></div></details><span class="ax-space"></span>
+    <button title="Share" data-copy-url>{{ art('heatmap_crypto7') }}</button><details><summary title="Display settings">{{ art('heatmap_crypto8') }}</summary><div class="ax-menu ax-right"><label><input type="checkbox" data-map-label checked> Show labels</label></div></details><button title="Fullscreen mode" data-full>{{ art('heatmap_crypto9') }}</button>
+  </div>
+  <div class="ax-line ax-options">
+  {% for key,label,icon in [('Source','Crypto coins' if crypto else 'USA',''),('Size by','Market cap' if crypto else 'AUM','heatmap_crypto10'),('Color by','Change 24h, %' if crypto else 'Change 1D, %','heatmap_crypto11'),('Group by','Asset class','heatmap_etf12')] if not crypto or key!='Group by' %}
+    {% if market=='stock' %}{% set label=options[key][0] %}{% endif %}
+    <details><summary title="{{ key }}" aria-label="{{ key }}">{% if icon %}{{ art(icon) }}{% elif not crypto %}<img src="/static/shared/flag-US.svg" width="20" alt="">{% endif %}<span>{{ label }}</span>{{ art('heatmap_crypto6') }}</summary>
+    <div class="ax-menu">{% for option in options.get(key,['Asset class','Category','Issuer','None']) if option!='BUTTON' %}<button data-select>{{ option }}</button>{% endfor %}</div></details>
+  {% endfor %}<span class="ax-space"></span><a href="{{ '/crypto-coins-screener/' if crypto else '/screener/' }}">{{ art('heatmap_crypto12') }} Open in Screener</a></div>
+  <div class="ua-treemap" aria-busy="true" data-market="{{ market }}" data-instruments='{{ instruments|tojson }}'>{% include 'heatmap_loading.html' %}</div>
+  <div class="ua-map-status" aria-live="polite"></div>
+  <script src="/static/wave2_a/treemap.js" defer></script>
+</section>
+{% endblock %}

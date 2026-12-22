@@ -1,0 +1,31 @@
+{% if section == 'about' %}
+<h2>Kaggle Achievements</h2>
+<div class="wc-tiers">
+  {% for name,silver,bronze,rank,total in [('Datasets',2,5,169,'12,722'),('Notebooks',0,36,173,'56,567')] %}
+  <section>
+    <img src="{{ art['expert_new.svg'] }}" alt=""><strong>{{ name }}<br>Expert</strong>
+    <h4>Medals</h4>
+    <div class="sc-medals">
+      {% if silver %}<img src="{{ art['silverl@2x.png'] }}" alt="silver medal">{{ silver }}{% endif %}
+      <img src="{{ art['bronzel@2x.png'] }}" alt="bronze medal">{{ bronze }}
+    </div>
+    <hr>Rank
+    <div class="sc-rank"><div>{{ rank }}<small>of {{ total }}</small></div>
+      {% if loop.first %}<div>159<small>highest ever</small></div>{% endif %}
+    </div>
+  </section>
+  {% endfor %}
+</div>
+<hr><h2>Pinned Work</h2>
+{% else %}<h2>Datasets</h2>{% endif %}
+<div class="sc-pins">
+{% for pin in published_work if section=='datasets' or pin.medal %}
+  <a href="{{ pin.href }}">
+    <img src="{{ pin.meta.icon }}" alt="" width="64" height="64">
+    <strong>{{ pin.title }}</strong>
+    <span>{{ symbol('table_chart',18) }} Dataset · {{ pin.meta.time }}</span>
+    <span>{{ pin.score }} upvotes {% if pin.medal %}<img src="{{ art[pin.medal~'l@2x.png'] }}" width="16" height="16" alt="{{ pin.medal }} medal">{% endif %}</span>
+  </a>
+{% endfor %}
+</div>
+{% if section == 'about' %}<hr><h2>Bio</h2><p>{{ public_bio }}</p>{% endif %}

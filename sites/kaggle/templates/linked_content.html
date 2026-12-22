@@ -1,0 +1,9 @@
+{% extends 'work_shared.html' %}
+{% block panel %}
+<header class="wc-org">{% if image %}<img src="{{ image }}" alt="">{% endif %}<div><h1>{{ title }}</h1><p>{{ subtitle }}</p></div></header>
+{% if unavailable %}<p>This notebook is no longer available.</p>{% endif %}
+{% if back %}<a class="wc-link" href="{{ back }}">{{ subtitle }}</a>{% endif %}
+{% if heading %}<h2 class="wc-major">{{ heading }}</h2>{% endif %}
+{% if embed %}<form action="/oembed/kernel"><input name="url" type="text" required aria-label="Notebook URL"><button class="wc-btn dark">Open notebook</button></form>{% endif %}
+{% for row in rows %}<a class="wc-topic" href="{{ row.href }}">{% if row.image %}<img src="{{ row.image }}" width="48" height="48" alt="">{% endif %}<div><h3>{{ row.title }}</h3><p>{{ row.description }}</p></div></a>{% endfor %}
+{% endblock %}

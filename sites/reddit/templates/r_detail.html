@@ -1,0 +1,68 @@
+{% extends 'r_layout.html' %}
+{% import 'r_macros.html' as ui with context %}
+{% block title %}{{ post.title }} : r/{{ sub.name }}{% endblock %}
+{% macro editor(parent='') %}
+<form class="r-editor" data-parent="{{ parent }}" hidden>
+  <textarea placeholder="加入讨论" aria-label="加入讨论" name="body" maxlength="10000" required></textarea>
+  <div class="r-end"><button type="button" class="r-pill" data-cancel>取消</button><button class="r-pill r-solid">{{ '回复' if parent else '评论' }}</button></div>
+</form>
+{% endmacro %}
+{% macro comment(item) %}
+<article class="r-comment {{ 'r-focus' if focus==item.id }}" id="comment-{{ item.id }}" data-comment="{{ item.id }}">
+  <div class="r-by"><button data-collapse aria-label="折叠评论">{{ ui.avatar(item.portrait or item.avatar,32) }}</button>
+    {% if item.author and not item.author.startswith('[') %}<a href="/user/{{ item.author }}/">{{ item.author }}</a>{% else %}[已删除]{% endif %}
+    {% if item.author==post.author %}<b>原帖作者</b>{% endif %} • <a class="r-time" href="/r/{{ sub.name }}/comments/{{ post.id }}/comment/{{ item.id }}/">{{ item.age }}</a>
+  </div>
+  <div class="r-branch">
+    {% if item.children %}<button class="r-line" data-collapse aria-label="折叠讨论串">{{ icon('subtract-circle',16) }}</button>{% endif %}
+    <div class="r-comment-body">{% if item.markup and not item.removed %}{{ item.markup|safe }}{% else %}{% for paragraph in item.body.split('\n\n') %}<p>{{ paragraph }}</p>{% endfor %}{% endif %}</div>
+    <div class="r-actions">
+      <div class="r-cvote" data-vote="{{ item.vote }}"><button data-comment-action="upvote" aria-label="赞同">{{ icon('upvote') }}</button><span>{{ item.score + item.vote }}</span><button data-comment-action="downvote" aria-label="反对">{{ icon('downvote') }}</button></div>
+      <button data-reply>{{ icon('comment') }}回复</button><button aria-label="奖励" data-comment-action="awarded" aria-pressed="{{ 'true' if item.awarded else 'false' }}">{{ icon('award') }}奖励</button>
+      <button data-comment-action="share">{{ icon('share') }}共享</button><button data-menu="cm-{{ item.id }}" aria-label="更多操作">{{ icon('overflow-horizontal') }}</button>
+      <div id="cm-{{ item.id }}" class="rd-popup" hidden><button data-comment-action="saved">{{ '取消保存' if item.saved else '保存' }}</button>
+      {% if item.owned and not item.removed %}<button data-reply data-edit>编辑</button><button data-comment-action="delete">删除</button>{% endif %}</div>
+    </div>
+    {{ editor(item.id) }}
+    {% for child in item.children %}{{ comment(child) }}{% endfor %}
+    {% if item.continuation %}<a class="r-more-replies" href="/r/{{ sub.name }}/comments/{{ post.id }}/comment/{{ item.id }}/?more=1#comment-{{ item.id }}">{{ icon('add-circle') }}更多回复</a>{% endif %}
+  </div>
+</article>
+{% endmacro %}
+{% block community %}
+<div class="rd-grid r-discussion {{ 'r-permalink' if focus }}">
+ <main data-post="{{ post.id }}">
+  {% if not focus %}
+  <article class="rd-post r-full" data-id="{{ post.id }}" data-community="{{ sub.name }}">
+    <div class="rd-credit">
+      <a class="r-back" data-back href="/r/{{ sub.name }}/" aria-label="返回">{{ icon('arrow-back',20) }}</a>
+      <a href="/r/{{ sub.name }}/">{{ ui.avatar(sub.icon,32) }}</a>
+      <div><a href="/r/{{ sub.name }}/"><b>r/{{ sub.name }}</b></a> • {{ post.age }}<br><a href="{{ '/user/' ~ post.author ~ '/' if post.author else '/r/' ~ sub.name ~ '/' }}">{{ post.author or sub.name }}</a></div>{{ ui.menu(post) }}
+    </div>
+    <h1><a class="rd-title" href="{{ post.url }}">{{ post.title }}</a></h1>
+    {% if post.kind=='customPost' and sub.game_feed %}
+      <div class="r-welcome" role="region" aria-label="{{ post.title }}"></div>
+      <a class="r-launch-privacy" href="/out/privacy">{{ icon('info',12) }} 隐私</a>
+    {% endif %}
+    {{ ui.flairlink(post) }}
+    {% if post.id=='1yn1u25' and benchmark_cover %}{{ ui.benchmark(post) }}{% endif %}
+    {% if post.media and post.kind in ['link','pin'] %}<img class="r-link-img" src="{{ post.media }}" alt="">{% elif post.media and not (post.kind=='text' and markup and post.id in sub.pins) %}{{ ui.stage(post.media,post.title,gallery) }}{% endif %}
+    {% if post.kind=='upload' %}<video controls src="/api/r/media/{{ post.id }}"></video>{% endif %}
+    <div class="r-content">{% if markup %}{{ markup|safe }}{% else %}{% for paragraph in post.content.split('\n\n') if paragraph %}<p>{{ paragraph|r_format|safe }}</p>{% endfor %}{% endif %}</div>
+    {{ ui.tools(post,true) }}
+  </article>
+  {% if ad %}{{ ui.sponsor(ad,true) }}{% endif %}
+  {% endif %}
+  <section id="comments">
+    {% if not (focus and post.id=='1qw60vu') %}<button class="r-start" data-reply>加入对话</button>{{ editor() }}{% endif %}
+    {% if comments or search %}<div class="r-sort r-comment-sort">排序方式：<button data-menu="comment-sort">{{ sorts.get(sort,'最佳') }}{{ icon('caret-down',12) }}</button>
+    <div class="rd-popup" id="comment-sort" hidden>{% for key,label in sorts.items() if key!='hot' %}<a href="?sort={{ key }}&comment_search={{ search|urlencode }}#comments">{{ label }}</a>{% endfor %}</div>
+    <form action="#comments"><button aria-label="搜索评论">{{ icon('search') }}</button><input type="search" name="comment_search" value="{{ search }}" placeholder="搜索评论" aria-label="搜索评论">{% if search %}<a href="?sort={{ sort }}#comments">{{ icon('close') }}</a>{% endif %}</form>
+    </div>{% endif %}
+    {% for item in comments %}{{ comment(item) }}{% if focus and loop.first and ad %}{{ ui.sponsor(ad,true) }}{% endif %}{% else %}<div class="rd-empty"><img src="{{ snoo }}" width="110" height="110" alt="Snoo 挥手。"><h3>{{ '未找到评论' if search else '率先发表评论' }}</h3></div>{% endfor %}
+    {% if focus %}<a class="r-pill" href="{{ post.url }}">查看完整讨论</a>{% elif not search and not request.args.get('more') and post.id in ['1ylrgrq','1yhlv9w'] %}<a class="r-pill" href="?more=1#comments">查看更多评论</a>{% endif %}
+  </section>
+ </main>
+ {% if focus %}<aside class="r-thread-aside">{% include '_footer.html' %}</aside>{% endif %}
+</div>
+{% endblock %}

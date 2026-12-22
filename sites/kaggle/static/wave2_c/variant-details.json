@@ -1,0 +1,205 @@
+{
+  "/models/qwen-lm/qwen-3/Transformers/4b-base/1": {
+    "title": "Qwen 3",
+    "frameworks": [
+      "Transformers",
+      "GGUF"
+    ],
+    "variation": "4b-base",
+    "downloads": "5889",
+    "trend": "4413",
+    "tune": "Yes",
+    "license": "Apache 2.0",
+    "about": "Qwen3-4B-Base has the following features: Type: Causal Language Models Training Stage: Pretraining Number of Parameters: 4.0B Number of Paramaters (Non-Embedding): 3.6B Number of Layers: 36 Number of Attention Heads (GQA): 32 for Q and 8 for KV Context Length: 32,768 ",
+    "example": "The following contains a code snippet illustrating how to use the model generate content based on given inputs. from transformers import AutoModelForCausalLM, AutoTokenizer import kagglehub model_name = kagglehub.model_download ( \"qwen-lm/qwen-3/transformers/4b-base\" ) # load the tokenizer and the model tokenizer = AutoTokenizer.from_pretrained ( model_name ) model = AutoModelForCausalLM.from_pretrained ( model_name, torch_dtype= \"auto\" , device_map= \"auto\" ) # prepare the model input prompt = \"Give me a short introduction to large language model.\" messages = [ { \"role\" : \"user\" , \"content\" : prompt} ] text = tokenizer.apply_chat_template ( messages, tokenize=False, add_generation_prompt=True, enable_thinking=True # Switches between thinking and non-thinking modes. Default is True. ) model_inputs = tokenizer ( [text], return_tensors= \"pt\" ) .to ( model.device ) # conduct text completion generated_ids = model.generate ( **model_inputs, max_new_tokens= 32768 ) output_ids = generated_ids[ 0 ][len ( model_inputs.input_ids[ 0 ] ) :].tolist ( ) # parsing thinking content try: # rindex finding 151668 ( ) index = len ( output_ids ) - output_ids[ :: - 1 ].index ( 151668 ) except ValueError: index = 0 thinking_content = tokenizer.decode ( output_ids[:index], skip_special_tokens=True ) .strip ( \" \\n \" ) content = tokenizer.decode ( output_ids[index:], skip_special_tokens=True ) .strip ( \" \\n \" ) print ( \"thinking content:\" , thinking_con",
+    "files": "README.md (2.85 kB) get_app fullscreen license: apache-2.0 library_name: transformers Qwen3-4B-Base Qwen3 Highlights Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Building upon extensive advancements in training data, model architecture, and optimization techniques, Qwen3 delivers the following key improvements over the previously released Qwen2.5: Expanded Higher-Quality Pre-training Corpus: Qwen3 is pre-trained on 36 trillion tokens across 119 languages — tripling the language coverage of Qwen2.5 — with a much richer mix of high-quality data, including coding, STEM, reasoning, book, multilingual, and synthetic data. Training Techniques and Model Architecture: Qwen3 incorporates a series of training techiques and architectural refinemen",
+    "tabs": [
+      "732",
+      "4",
+      "18"
+    ],
+    "votes": 699,
+    "more": false,
+    "source": "models_qwen_lm_qwen_3_transformers_4b_base"
+  },
+  "/models/rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p6/1": {
+    "title": "NTL GLM-5.3 int4 layer store",
+    "frameworks": [
+      "PyTorch"
+    ],
+    "variation": "int4-g64-p6",
+    "downloads": "5484",
+    "trend": "5484",
+    "tune": "No",
+    "license": "Other (specified in description)",
+    "about": "Base Model https://huggingface.co/zai-org/GLM-5.3 Part 6 of 6 of the int4 g64 per-layer store of zai-org/GLM-5.3 (revision ba32f8c19c87): layers 65-77. ",
+    "example": "Model Format safetensors, one file per decoder layer; see the model card. Model Usage Load one layer at a time and dequantise routed experts on use: w = (q - zp) * scale per group of 64 input columns. ",
+    "files": "layer_065.safetensors (5.7 GB) get_app fullscreen Unable to show preview Previews for binary data are not supported Files 74.11 GB insert_drive_file layer_065.safetensors insert_drive_file layer_066.safetensors insert_drive_file layer_067.safetensors insert_drive_file layer_068.safetensors insert_drive_file layer_069.safetensors insert_drive_file layer_070.safetensors insert_drive_file layer_071.safetensors insert_drive_file layer_072.safetensors insert_drive_file layer_073.safetensors insert_drive_file layer_074.safetensors insert_drive_file layer_075.safetensors insert_drive_file layer_076.safetensors insert_drive_file layer_077.safetensors ntl_store_part.json text_snippet Metadata unfold_more Expand All Collaborators keyboard_arrow_down Authors keyboard_arrow_down DOI Citation keyboard_arrow_down Provenance keyboard_arrow_down insights",
+    "tabs": [
+      "9",
+      "0",
+      "1"
+    ],
+    "votes": 0,
+    "more": false,
+    "source": "models_rameshln_ntl_glm53_int4_store_pytor_2"
+  },
+  "/models/rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p5/1": {
+    "title": "NTL GLM-5.3 int4 layer store",
+    "frameworks": [
+      "PyTorch"
+    ],
+    "variation": "int4-g64-p5",
+    "downloads": "5429",
+    "trend": "5429",
+    "tune": "No",
+    "license": "Other (specified in description)",
+    "about": "Base Model https://huggingface.co/zai-org/GLM-5.3 Part 5 of 6 of the int4 g64 per-layer store of zai-org/GLM-5.3 (revision ba32f8c19c87): layers 52-64. ",
+    "example": "Model Format safetensors, one file per decoder layer; see the model card. Model Usage Load one layer at a time and dequantise routed experts on use: w = (q - zp) * scale per group of 64 input columns. ",
+    "files": "layer_052.safetensors (5.7 GB) get_app fullscreen Unable to show preview Previews for binary data are not supported Files 74.11 GB insert_drive_file layer_052.safetensors insert_drive_file layer_053.safetensors insert_drive_file layer_054.safetensors insert_drive_file layer_055.safetensors insert_drive_file layer_056.safetensors insert_drive_file layer_057.safetensors insert_drive_file layer_058.safetensors insert_drive_file layer_059.safetensors insert_drive_file layer_060.safetensors insert_drive_file layer_061.safetensors insert_drive_file layer_062.safetensors insert_drive_file layer_063.safetensors insert_drive_file layer_064.safetensors ntl_store_part.json text_snippet Metadata unfold_more Expand All Collaborators keyboard_arrow_down Authors keyboard_arrow_down DOI Citation keyboard_arrow_down Provenance keyboard_arrow_down insights",
+    "tabs": [
+      "9",
+      "0",
+      "1"
+    ],
+    "votes": 0,
+    "more": false,
+    "source": "models_rameshln_ntl_glm53_int4_store_pytor_3"
+  },
+  "/models/qwen-lm/qwen-3/Transformers/14b-base/1": {
+    "title": "Qwen 3",
+    "frameworks": [
+      "Transformers",
+      "GGUF"
+    ],
+    "variation": "14b-base",
+    "downloads": "23K",
+    "trend": "16.5K",
+    "tune": "Yes",
+    "license": "Apache 2.0",
+    "about": "Model Overview Qwen3-14B-Base has the following features: Type: Causal Language Models Training Stage: Pretraining Number of Parameters: 14.8B Number of Paramaters (Non-Embedding): 13.2B Number of Layers: 40 Number of Attention Heads (GQA): 40 for Q and 8 for KV Context Length: 32,768 ",
+    "example": "The following contains a code snippet illustrating how to use the model generate content based on given inputs. from transformers import AutoModelForCausalLM, AutoTokenizer import kagglehub model_name = kagglehub.model_download ( \"qwen-lm/qwen-3/transformers/14b-base\" ) # load the tokenizer and the model tokenizer = AutoTokenizer.from_pretrained ( model_name ) model = AutoModelForCausalLM.from_pretrained ( model_name, torch_dtype= \"auto\" , device_map= \"auto\" ) # prepare the model input prompt = \"Give me a short introduction to large language model.\" messages = [ { \"role\" : \"user\" , \"content\" : prompt} ] text = tokenizer.apply_chat_template ( messages, tokenize=False, add_generation_prompt=True, enable_thinking=True # Switches between thinking and non-thinking modes. Default is True. ) model_inputs = tokenizer ( [text], return_tensors= \"pt\" ) .to ( model.device ) # conduct text completion generated_ids = model.generate ( **model_inputs, max_new_tokens= 32768 ) output_ids = generated_ids[ 0 ][len ( model_inputs.input_ids[ 0 ] ) :].tolist ( ) # parsing thinking content try: # rindex finding 151668 ( ) index = len ( output_ids ) - output_ids[ :: - 1 ].index ( 151668 ) except ValueError: index = 0 thinking_content = tokenizer.decode ( output_ids[:index], skip_special_tokens=True ) .strip ( \" \\n \" ) content = tokenizer.decode ( output_ids[index:], skip_special_tokens=True ) .strip ( \" \\n \" ) print ( \"thinking content:\" , thinking_co",
+    "files": "README.md (2.85 kB) get_app fullscreen license: apache-2.0 library_name: transformers Qwen3-14B-Base Qwen3 Highlights Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Building upon extensive advancements in training data, model architecture, and optimization techniques, Qwen3 delivers the following key improvements over the previously released Qwen2.5: Expanded Higher-Quality Pre-training Corpus: Qwen3 is pre-trained on 36 trillion tokens across 119 languages — tripling the language coverage of Qwen2.5 — with a much richer mix of high-quality data, including coding, STEM, reasoning, book, multilingual, and synthetic data. Training Techniques and Model Architecture: Qwen3 incorporates a series of training techiques and architectural refineme",
+    "tabs": [
+      "732",
+      "4",
+      "18"
+    ],
+    "votes": 699,
+    "more": true,
+    "source": "models_qwen_lm_qwen_3_transformers_14b_bas"
+  },
+  "/models/qwen-lm/qwen-3/Transformers/8b-base/1": {
+    "title": "Qwen 3",
+    "frameworks": [
+      "Transformers",
+      "GGUF"
+    ],
+    "variation": "8b-base",
+    "downloads": "13.9K",
+    "trend": "7480",
+    "tune": "Yes",
+    "license": "Apache 2.0",
+    "about": "Model Overview Qwen3-8B-Base has the following features: Type: Causal Language Models Training Stage: Pretraining Number of Parameters: 8.2B Number of Paramaters (Non-Embedding): 6.95B Number of Layers: 36 Number of Attention Heads (GQA): 32 for Q and 8 for KV Context Length: 32,768 ",
+    "example": "The following contains a code snippet illustrating how to use the model generate content based on given inputs. from transformers import AutoModelForCausalLM, AutoTokenizer import kagglehub model_name = kagglehub.model_download ( \"qwen-lm/qwen-3/transformers/8b-base\" ) # load the tokenizer and the model tokenizer = AutoTokenizer.from_pretrained ( model_name ) model = AutoModelForCausalLM.from_pretrained ( model_name, torch_dtype= \"auto\" , device_map= \"auto\" ) # prepare the model input prompt = \"Give me a short introduction to large language model.\" messages = [ { \"role\" : \"user\" , \"content\" : prompt} ] text = tokenizer.apply_chat_template ( messages, tokenize=False, add_generation_prompt=True, enable_thinking=True # Switches between thinking and non-thinking modes. Default is True. ) model_inputs = tokenizer ( [text], return_tensors= \"pt\" ) .to ( model.device ) # conduct text completion generated_ids = model.generate ( **model_inputs, max_new_tokens= 32768 ) output_ids = generated_ids[ 0 ][len ( model_inputs.input_ids[ 0 ] ) :].tolist ( ) # parsing thinking content try: # rindex finding 151668 ( ) index = len ( output_ids ) - output_ids[ :: - 1 ].index ( 151668 ) except ValueError: index = 0 thinking_content = tokenizer.decode ( output_ids[:index], skip_special_tokens=True ) .strip ( \" \\n \" ) content = tokenizer.decode ( output_ids[index:], skip_special_tokens=True ) .strip ( \" \\n \" ) print ( \"thinking content:\" , thinking_con",
+    "files": "README.md (2.85 kB) get_app fullscreen license: apache-2.0 library_name: transformers Qwen3-8B-Base Qwen3 Highlights Qwen3 is the latest generation of large language models in Qwen series, offering a comprehensive suite of dense and mixture-of-experts (MoE) models. Building upon extensive advancements in training data, model architecture, and optimization techniques, Qwen3 delivers the following key improvements over the previously released Qwen2.5: Expanded Higher-Quality Pre-training Corpus: Qwen3 is pre-trained on 36 trillion tokens across 119 languages — tripling the language coverage of Qwen2.5 — with a much richer mix of high-quality data, including coding, STEM, reasoning, book, multilingual, and synthetic data. Training Techniques and Model Architecture: Qwen3 incorporates a series of training techiques and architectural refinemen",
+    "tabs": [
+      "732",
+      "4",
+      "18"
+    ],
+    "votes": 699,
+    "more": true,
+    "source": "models_qwen_lm_qwen_3_transformers_8b_base"
+  },
+  "/models/qwen-lm/qwen2.5/Transformers/14b/1": {
+    "title": "Qwen2.5",
+    "frameworks": [
+      "Transformers",
+      "GGUF"
+    ],
+    "variation": "14b",
+    "downloads": "10.3K",
+    "trend": "8599",
+    "tune": "No",
+    "license": "Apache 2.0",
+    "about": "This variation does not have a description yet. ",
+    "example": "This variation does not have a usage guide yet. ",
+    "files": "README.md (3.8 kB) get_app fullscreen license: apache-2.0 license_link: https://huggingface.co/Qwen/Qwen2.5-14B/blob/main/LICENSE language: en pipeline_tag: text-generation Qwen2.5-14B Introduction Qwen2.5 is the latest series of Qwen large language models. For Qwen2.5, we release a number of base language models and instruction-tuned language models ranging from 0.5 to 72 billion parameters. Qwen2.5 brings the following improvements upon Qwen2: Significantly more knowledge and has greatly improved capabilities in coding and mathematics , thanks to our specialized expert models in these domains. Significant improvements in instruction following , generating long texts (over 8K tokens), understanding structured data (e.g, tables), and generating structured outputs especially JSON. More resilient to the diversity of system prompts , enhanci",
+    "tabs": [
+      "635",
+      "0",
+      "22"
+    ],
+    "votes": 347,
+    "more": false,
+    "source": "models_qwen_lm_qwen2_5_transformers_14b_1"
+  },
+  "/models/rameshln/ntl-glm53-int4-store/PyTorch/int4-g64-p1/1": {
+    "title": "NTL GLM-5.3 int4 layer store",
+    "frameworks": [
+      "PyTorch"
+    ],
+    "variation": "int4-g64-p1",
+    "downloads": "7251",
+    "trend": "7251",
+    "tune": "No",
+    "license": "Other (specified in description)",
+    "about": "Base Model https://huggingface.co/zai-org/GLM-5.3 Part 1 of 6 of the int4 g64 per-layer store of zai-org/GLM-5.3 (revision ba32f8c19c87): layers 0-12, plus config, tokenizer and embeddings/head (top.safetensors). ",
+    "example": "Model Format safetensors, one file per decoder layer; see the model card. Model Usage Load one layer at a time and dequantise routed experts on use: w = (q - zp) * scale per group of 64 input columns. ",
+    "files": "README.md (14.21 kB) get_app fullscreen language: en zh library_name: transformers license: other license_name: glm-5.3 pipeline_tag: text-generation GLM-5.3 GLM-5.3 uses the same base model as GLM-5.2 — every gain comes from post-training. Compared with GLM-5.2, it is much better at complex coding and long-horizon tasks: Stronger Coding: GLM-5.3 is the most capable open-weights model for coding, with a 50% improvement over GLM-5.2 on our in-house Z.ai Code Bench. It also achieve open-source SOTA on public benchmarks including Terminal Bench 3.0 and Agents' Last Exam. Emergent Cyber Capability: As we scaled post-training, cyber capability developed faster than we expected. GLM-5.3 is state of the art on CyberGym for vulnerability discovery, and its gains are largest further up the exploitation chain, where it more than doubles GLM-5.2 on ",
+    "tabs": [
+      "9",
+      "0",
+      "1"
+    ],
+    "votes": 0,
+    "more": false,
+    "source": "models_rameshln_ntl_glm53_int4_store_pytor"
+  },
+  "/models/alexchilton/llama-3-1-8b-base/Transformers/default/1": {
+    "title": "llama-3-1-8b-base",
+    "frameworks": [
+      "Transformers"
+    ],
+    "variation": "default",
+    "downloads": "16.4K",
+    "trend": "13K",
+    "tune": "No",
+    "license": "Other (specified in description)",
+    "about": "meta-llama/Llama-3.1-8B base, files unchanged. Source: https://huggingface.co/meta-llama/Llama-3.1-8B . Llama 3.1 Community License (LICENSE in this instance). ",
+    "example": "AutoModel.from_pretrained(path) ",
+    "files": "README.md (40.88 kB) get_app fullscreen language: en de fr it pt hi es th pipeline_tag: text-generation tags: facebook meta pytorch llama llama-3 license: llama3.1 extra_gated_prompt: >- LLAMA 3.1 COMMUNITY LICENSE AGREEMENT Llama 3.1 Version Release Date: July 23, 2024 \"Agreement\" means the terms and conditions for use, reproduction, distribution and modification of the Llama Materials set forth herein. \"Documentation\" means the specifications, manuals and documentation accompanying Llama 3.1 distributed by Meta at https://llama.meta.com/doc/overview . \"Licensee\" or \"you\" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your empl",
+    "tabs": [
+      "326",
+      "0",
+      "2"
+    ],
+    "votes": 43,
+    "more": true,
+    "source": "models_alexchilton_llama_3_1_8b_base_trans"
+  },
+  "/models/qwen-lm/qwen-3-embedding/Transformers/8b/1": {
+    "title": "Qwen 3 Embedding",
+    "frameworks": [
+      "Transformers",
+      "GGUF"
+    ],
+    "variation": "8b",
+    "downloads": "9332",
+    "trend": "6914",
+    "tune": "Yes",
+    "license": "Apache 2.0",
+    "about": "This variation does not have a description yet. ",
+    "example": "Usage With Transformers versions earlier than 4.51.0, you may encounter the following error: KeyError : 'qwen3' content_copy Sentence Transformers Usage # Requires transformers>=4.51.0 from sentence_transformers import SentenceTransformer import kagglehub model_dir = kagglehub.model_download( \"qwen-lm/qwen-3-embedding/transformers/8b\" ) # Load the model model = SentenceTransformer(model_dir) # We recommend enabling flash_attention_2 for better acceleration and memory saving, # together with setting `padding_side` to \"left\": # model = SentenceTransformer( # model_dir, # model_kwargs={\"attn_implementation\": \"flash_attention_2\", \"device_map\": \"auto\"}, # tokenizer_kwargs={\"padding_side\": \"left\"}, # ) # The queries and documents to embed queries = [ \"What is the capital of China?\" , \"Explain gravity\" , ] documents = [ \"The capital of China is Beijing.\" , \"Gravity is a force that attracts two bodies towards each other. It gives weight to physical objects and is responsible for the movement of planets around the sun.\" , ] # Encode the queries and documents. Note that queries benefit from using a prompt # Here we use the prompt called \"query\" stored under `model.prompts`, but you can # also pass your own prompt via the `prompt` argument query_embeddings = model.encode(queries, prompt_name= \"query\" ) document_embeddings = model.encode(documents) # Compute the (cosine) similarity between the query and document embeddings similarity = mo",
+    "files": "README.md (13.71 kB) get_app fullscreen license: apache-2.0 base_model: Qwen/Qwen3-8B-Base library_name: transformers Qwen3-Embedding-8B Highlights The Qwen3 Embedding model series is the latest proprietary model of the Qwen family, specifically designed for text embedding and ranking tasks. Building upon the dense foundational models of the Qwen3 series, it provides a comprehensive range of text embeddings and reranking models in various sizes (0.6B, 4B, and 8B). This series inherits the exceptional multilingual capabilities, long-text understanding, and reasoning skills of its foundational model. The Qwen3 Embedding series represents significant advancements in multiple text embedding and ranking tasks, including text retrieval, code retrieval, text classification, text clustering, and bitext mining. Exceptional Versatility : The embedd",
+    "tabs": [
+      "162",
+      "1",
+      "7"
+    ],
+    "votes": 43,
+    "more": true,
+    "source": "models_qwen_lm_qwen_3_embedding_transforme"
+  }
+}

@@ -1,0 +1,7 @@
+[data-section="sdk"] .prism-Banner-root{padding:5px 15px;border:1px solid transparent;margin-bottom:12px}
+[data-section="sdk"] .prism-Banner-content p{margin-block:16px;line-height:26px}
+[data-section="sdk"] .prism-light.prism-Banner-info{background:#f2f8ff}
+[data-section="sdk"] .prism-light.prism-Banner-warning{background:#fff9f2}
+[data-section="sdk"] .prism-Chip-root{line-height:22px;border-color:var(--border-neutral,#a4abb4);white-space:nowrap}
+[data-section="sdk"] .prism-Carousel-itemContent{display:flex;justify-content:center;align-items:center;height:416px;padding:12px;box-sizing:border-box}
+[data-section="sdk"] .prism-Carousel-itemContent img{display:block;max-height:100%;max-width:100%;height:auto;width:auto;margin:0 auto;object-fit:contain;border:0}

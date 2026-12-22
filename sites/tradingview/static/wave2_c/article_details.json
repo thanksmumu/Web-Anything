@@ -1,0 +1,705 @@
+{
+  "articles": {
+    "/news/reuters.com,2026:newsml_L6N47S0OV:0-europe-tightens/": {
+      "title": "Europe tightens",
+      "provider": "Reuters",
+      "logo": "/static/wave2_c/press-6629428e673a9fb896.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 19:38 GMT+8",
+      "symbols": [],
+      "cover": null,
+      "paragraphs": [],
+      "gate": true,
+      "flash": false
+    },
+    "/news/prnewswire:17bdd0318cc6d:0-idbs-opens-early-access-for-polar-nova-enabling-a-new-ai-operating-model-to-accelerate-biopharmaceutical-development/": {
+      "title": "IDBS opens early access for Polar Nova: Enabling a new AI operating model to accelerate biopharmaceutical development",
+      "provider": "PR Newswire",
+      "logo": "/static/wave2_c/press-f8828b148deb355284.svg",
+      "duration": "3 min read",
+      "time": "Dec 18, 2026, 01:52 GMT+8",
+      "symbols": [
+        {
+          "code": "DHR",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-84006ae9e93a9b0aa1.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [
+        "WOKING, England, Dec. 17, 2026 /PRNewswire/ -- IDBS, a Danaher company and leading provider of cloud software for biopharma, today unveiled IDBS Polar Nova, a new AI-native scientific workflow and data platform. Designed to connect scientific execution, data and intelligence, Polar Nova aims to help biopharma teams develop new therapies faster with AI that can safely translate data, understanding and insight into action at scale. Beginning today through 2027, IDBS will offer selected customers early access to this new solution.",
+        "Biopharma companies are leveraging AI to reduce the time, cost and risk of bringing therapies to patients, yet few can automate workflows at enterprise scale in regulated environments. The barriers are trust and scalability: decisions must be evidenced and defensible, while AI layered over fragmented systems can produce outputs that cannot be traced, validated or safely acted upon. Adding AI to today's processes isn't enough; scaling it calls for a new AI operating model built on a data foundation that is AI-ready by design.",
+        "Polar Nova is designed to ensure AI-informed decisions can be traced, validated and defended. Its planned architecture will connect reusable scientific workflows, contextualized data and governed AI so AI-informed actions can be proposed, evidenced, reviewed, approved and audited. This approach is intended to help organizations move from isolated AI pilots toward governed automation at scale.",
+        "\"Biopharma doesn't need more AI pilots. It needs AI-informed decisions it can trust, scale and act on,\" said Pietro Forgione, General Manager, IDBS. \"Drawing on our scientific informatics expertise, a deep understanding of how development teams work and extensive experience in regulated science, we are designing Polar Nova to close the loop between scientific data, intelligence and execution. Our ambition is to give scientists the agility to innovate faster, without the complexity and overhead of managing workflows, data and AI at enterprise scale.\"",
+        "IDBS is now accepting applications for the Polar Nova Early Access Program, inviting biopharmaceutical development and CMC teams to help shape the next generation of AI-native scientific workflows. Selected participants are expected to gain hands-on access in 2027, with opportunities to evaluate emerging capabilities on defined use cases while directly influencing product development. Participation is limited and subject to the eligibility and program terms (see link below).",
+        "To learn more and apply, visit idbs.com/polar/polar-nova.",
+        "About IDBS",
+        "IDBS, a Danaher company, helps biopharma organizations turn scientific data into trusted insight that accelerates innovation and improves patient outcomes. A long-term partner to 75% of the top 20 global biopharma companies¹, we bring 35 years of scientific informatics expertise to deliver cloud software and services that connect data, workflows and teams across the product lifecycle from R&D through manufacturing.",
+        "The IDBS Polar platform powers the Lab Loop, from experiment execution through data aggregation to the insights that drive decisions. By capturing structured, contextualized data at the point of creation, Polar delivers an AI-ready data foundation for advanced analytics and agentic AI across both GxP and non-GxP environments. IDBS PIMS extends this capability into manufacturing with process insight for batch monitoring, continued process verification and regulatory reporting support.",
+        "Visit idbs.com to learn more about IDBS.",
+        "About DANAHER",
+        "Danaher is a leading global life sciences, diagnostics and biotechnology innovator committed to advancing the power of science and technology to improve human health. Through a connected ecosystem of industry-leading businesses, the Company works closely with customers to solve many of their most complex scientific challenges by accelerating discovery, development and the delivery of life-changing therapies. Powered by the Danaher Business System and 60,000 associates worldwide, the Company strives for continuous improvement, operational excellence and Innovation at the Speed of Life. Explore more at www.danaher.com.",
+        "MEDIA ENQUIRIES",
+        "e | mediaenquiries@idbs.com",
+        "Any information regarding future products, features, functionality, releases, updates, or enhancements is provided for information purposes only and should not be relied upon in making a purchasing decision. Product plans may change at any time and without notice. No commitment is made that any described feature or functionality will be made available."
+      ],
+      "gate": false,
+      "flash": false
+    },
+    "/news/reuters.com,2026:newsml_L6N47S0S6:0-ftse-100-extends-gains-after-boe-holds-rates-at-4/": {
+      "title": "FTSE 100 extends gains after BoE holds rates at 4%",
+      "provider": "Reuters",
+      "logo": "/static/wave2_c/press-6629428e673a9fb896.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 20:57 GMT+8",
+      "symbols": [],
+      "cover": null,
+      "paragraphs": [],
+      "gate": true,
+      "flash": false
+    },
+    "/news/reuters.com,2026-12-17:newsml_RSQ8228Ha:0-reg-henderson-smllr-cos-tender-offer/": {
+      "title": "REG - Henderson Smllr Cos - Tender Offer",
+      "provider": "London Stock Exchange",
+      "logo": "/static/wave2_c/press-db619ff86546d85b90.svg",
+      "duration": "23 min read",
+      "time": "Dec 18, 2026, 01:53 GMT+8",
+      "symbols": [
+        {
+          "code": "HSL",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-c52c40f6a27ed9103e.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [
+        "THE INFORMATION CONTAINED IN THIS ANNOUNCEMENT IS RESTRICTED AND IS NOT FOR PUBLICATION, RELEASE OR DISTRIBUTION IN WHOLE OR IN PART IN AUSTRALIA, CANADA, JAPAN, NEW ZEALAND OR SOUTH AFRICA OR ANY OTHER JURISDICTION WHERE ITS RELEASE, PUBLICATION OR DISTRIBUTION IS OR MAY BE UNLAWFUL. THE INFORMATION CONTAINED HEREIN DOES NOT CONSTITUTE AN OFFER OF SECURITIES FOR SALE IN ANY JURISDICTION. THIS ANNOUNCEMENT DOES NOT CONSTITUTE AN INVITATION TO PARTICIPATE IN THE TENDER OFFER (AS DEFINED HEREIN) IN OR FROM ANY JURISDICTION IN OR FROM WHICH, OR TO OR FROM ANY PERSON TO OR FROM WHOM, IT IS UNLAWFUL TO MAKE SUCH OFFER UNDER APPLICABLE SECURITIES LAWS OR OTHERWISE. FOR IMMEDIATE RELEASE"
+      ],
+      "gate": true,
+      "flash": false
+    },
+    "/news/macenews:67e8dc6f7094b:0-more-boe-s-bailey-evidence-since-last-meeting-did-not-justify-another-hike/": {
+      "title": "MORE BOE'S BAILEY: EVIDENCE SINCE LAST MEETING DID NOT JUSTIFY ANOTHER HIKE",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 23:35 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/macenews:1c4f785b3094b:0-more-boe-s-bailey-energy-inflation-is-not-passing-through-but-it-s-early-days/": {
+      "title": "MORE BOE'S BAILEY: ENERGY INFLATION IS NOT PASSING THROUGH, BUT IT'S EARLY DAYS",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 23:35 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/seekingalpha:ae1ea3c32094b:0-anthropic-is-joining-the-nasdaq-100-what-does-this-mean/": {
+      "title": "Anthropic is joining the Nasdaq 100. What does this mean?",
+      "provider": "Seeking Alpha",
+      "logo": "/static/wave2_c/press-7b1dd6678a2d3cc318.svg",
+      "duration": "2 min read",
+      "time": "Dec 17, 2026, 20:00 GMT+8",
+      "symbols": [
+        {
+          "code": "ANT",
+          "slug": "NASDAQ-ANT",
+          "logos": [
+            "/static/wave2_c/press-14eaedf24806c45fc0.svg"
+          ]
+        },
+        {
+          "code": "AAPL",
+          "slug": "NASDAQ-AAPL",
+          "logos": [
+            "/static/wave2_c/press-92c90a9fad411e1735.svg"
+          ]
+        },
+        {
+          "code": "MSFT",
+          "slug": "NASDAQ-MSFT",
+          "logos": [
+            "/static/wave2_c/press-6bf4fad87b4483f831.svg"
+          ]
+        },
+        {
+          "code": "AMZN",
+          "slug": "NASDAQ-AMZN",
+          "logos": []
+        }
+      ],
+      "cover": null,
+      "paragraphs": [
+        "Anthropic ANT is set to join the Nasdaq 100 index next week, notable given its size and the speed of such an inclusion.",
+        "And given how much of an impact Anthropic has already had on Wall Street (its initial public offering was the largest in history) and in Washington, the Dario Amodei-led firm appears poised to make history again.",
+        "At a market cap of roughly $2T, Anthropic is likely to be a top 10 holding, joining the ranks of industry heavyweights such as Apple AAPL , Microsoft MSFT , Amazon AMZN , Nvidia NVDA , Alphabet GOOG GOOGL , Meta Platforms META , and more. It's also poised to join SpaceX SPCX in the index, a move that also occurred shortly after a historic initial public offering. (Anthropic raised $81.3B in its IPO and $107.3B when including private placement, topping the $75B and $86.2B SpaceX raised.)",
+        "Biotech firm Moderna MRNA was also recently added to the Nasdaq 100, as it replaced Warner Bros. Discovery after it was acquired by Skydance Corporation SKYD .",
+        "Given its market cap, Anthropic is likely to have a weighting in the index below Apple, Nvidia, Microsoft, and Alphabet, but above SpaceX (though final weightings are subject to change). A top-five placement in the index is possible, given its market cap, notable for being a newly publicly traded company and one that was founded just five short years ago.",
+        "Anthropic's inclusion is being implemented pursuant to the Fast Entry provisions outlined in the Nasdaq-100 Index Methodology. These provisions establish an accelerated inclusion process for newly listed companies that satisfy the applicable eligibility requirements.",
+        "Impact on Anthropic and others",
+        "After going public at $83 per share, last month Anthropic shares quickly shot up on their first day of trading before settling off their highs following some investor skepticism. Shares struggled in the days following the offering, but more recently, have firmed up amid increased investor enthusiasm.",
+        "With the inclusion of Anthropic being added to the Nasdaq 100 index before the market opens on Dec. 21, exchange-traded funds tied to the index will be forced to buy Anthropic shares, potentially providing a jolt to shares.",
+        "Conversely, the ETFs that purchase Anthropic shares will be required to sell shares of other Nasdaq 100 holdings to account for the change in weighting in the index. Some of the larger weighted stocks in the index could be most impacted, to varying degrees.",
+        "Exchange traded funds that track the index include Invesco QQQ QQQ , Invesco NASDAQ 100 ETF QQQM , State Street SPDR Portfolio Nasdaq 100 ETF QNDX , and iShares Nasdaq 100 ETF IQQ . Disclaimer Content provided by Seeking Alpha is intended for information purposes only, and that Seeking Alpha does not offer any personalist investment advice and is not a licensed securities dealer, broker, US investment adviser or investment bank."
+      ],
+      "gate": false,
+      "flash": false
+    },
+    "/news/dpa_afx:ebf6d28e5a6fa:0-ftse-100-up-0-4-ahead-of-boe-rate-decision/": {
+      "title": "FTSE 100 Up 0.4% Ahead Of BoE Rate Decision",
+      "provider": "dpa-AFX",
+      "logo": "/static/wave2_c/press-f51fa3ed75bb346ea9.svg",
+      "duration": "1 min read",
+      "time": "Dec 17, 2026, 20:12 GMT+8",
+      "symbols": [
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": [
+            "/static/wave2_c/press-c8d983cddb562b16ab.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [
+        "BRUSSELS (dpa-AFX) - U.K.'s equity benchmark FTSE 100 was modestly higher a little before noon on Thursday, supported by gains in mining, energy and bank stocks ahead of the Bank of England's monetary policy announcement.",
+        "Renewed optimism over the technology sector following Apple and Micron entering into an $8.5 billion partnership to manufacture advanced memory chips contributed to the improved sentiment in the market."
+      ],
+      "gate": true,
+      "flash": false
+    },
+    "/news/macenews:c8309418d094b:0-no-press-conference-following-thursday-s-boe-decision-to-hold-rates-governor-andrew-bailey-pool-interviews-to-be-broadcast-from-1500-gmt-1000-est/": {
+      "title": "NO PRESS CONFERENCE FOLLOWING THURSDAY'S BOE DECISION TO HOLD RATES; GOVERNOR ANDREW BAILEY POOL INTERVIEWS TO BE BROADCAST FROM 1500 GMT (1000 EST)",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 20:15 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/macenews:918b2bbb4094b:0-initial-claims-for-jobless-benefits-continuing-claims-two-wks-ago-1-683-mln-30-000/": {
+      "title": "INITIAL CLAIMS FOR JOBLESS BENEFITS: CONTINUING CLAIMS TWO WKS AGO 1.683 MLN, +30,000",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 21:32 GMT+8",
+      "symbols": [
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": [
+            "/static/wave2_c/press-c8d983cddb562b16ab.svg"
+          ]
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg",
+            "/static/wave2_c/press-b47993af3ef9963a19.svg"
+          ]
+        },
+        {
+          "code": "GBPUSD",
+          "slug": "GBPUSD",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "6B1!",
+          "slug": "CME-6B1!",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/benzinga:7d9660911094b:0-stock-market-today-dow-jones-s-p-500-nasdaq-100-futures-rise-as-trump-expands-white-house-ai-accord-mu-len-nke-xom-in-focus-updated/": {
+      "title": "Stock Market Today: Dow Jones, S&P 500, Nasdaq 100 Futures Rise as Trump Expands White House AI Accord — MU, LEN, NKE, XOM in Focus (UPDATED)",
+      "provider": "Benzinga",
+      "logo": "/static/wave2_c/press-45b86fe850dcddf0be.svg",
+      "duration": "4 min read",
+      "time": "Dec 17, 2026, 21:37 GMT+8",
+      "symbols": [
+        {
+          "code": "AMZN",
+          "slug": "NASDAQ-AMZN",
+          "logos": [
+            "/static/wave2_c/press-78612c873617e48f01.svg"
+          ]
+        },
+        {
+          "code": "MSFT",
+          "slug": "NASDAQ-MSFT",
+          "logos": [
+            "/static/wave2_c/press-6bf4fad87b4483f831.svg"
+          ]
+        },
+        {
+          "code": "QQQ",
+          "slug": "NASDAQ-QQQ",
+          "logos": [
+            "/static/wave2_c/press-f73993362efa237027.svg"
+          ]
+        },
+        {
+          "code": "LEN",
+          "slug": "NYSE-LEN",
+          "logos": []
+        }
+      ],
+      "cover": null,
+      "paragraphs": [
+        "Editor’s Note: The ETFs tracking benchmark indices, lede, economic data, and the headline were updated in the story.",
+        "U.S. stock futures rose on Thursday, as the Dow Jones, S&P 500, and Nasdaq 100 indices advanced, following Wednesday’s higher close.",
+        "U.S. initial jobless claims fell by 14,000 to a seasonally adjusted 181,000 in the week ended Dec. 12, reversing the prior week’s upwardly revised uptick and returning to late November’s level. The four-week moving average dropped by 5,250 to 187,000, while continuing claims rose by 30,000 to 1.683 million in the week ended Dec. 5."
+      ],
+      "gate": true,
+      "flash": false
+    },
+    "/news/macenews:f9b05fbac094b:0-short-uk-gilt-yields-lower-after-boe-holds-rates-2yr-6bp-to-4-61-5yr-5bp-to-4-62-10yr-1bp-to-4-99-30yr-1bp-to-5-56/": {
+      "title": "SHORT UK GILT YIELDS LOWER AFTER BOE HOLDS RATES: 2YR -6BP TO 4.61%, 5YR -5BP TO 4.62%; 10YR -1BP TO 4.99%, 30YR +1BP TO 5.56%",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 20:20 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/reuters.com,2026:newsml_FWN47S0ZA:0-tamburi-investment-partners-approves-cancellation-of-20-000-000-treasury-shares/": {
+      "title": "Tamburi Investment Partners Approves Cancellation Of 20,000,000 Treasury Shares",
+      "provider": "Reuters",
+      "logo": "/static/wave2_c/press-6629428e673a9fb896.svg",
+      "duration": "",
+      "time": "Dec 18, 2026, 01:53 GMT+8",
+      "symbols": [],
+      "cover": null,
+      "paragraphs": [],
+      "gate": true,
+      "flash": false
+    },
+    "/news/macenews:9e088e567094b:0-more-boe-s-bailey-we-can-t-rule-out-that-we-will-have-to-raise-interest-rates/": {
+      "title": "MORE BOE'S BAILEY: WE CAN'T RULE OUT THAT WE WILL HAVE TO RAISE INTEREST RATES",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 23:36 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/DJN_DN20261217007133:0-oil-extends-rally-as-iran-steps-up-attacks-on-shipping-2nd-update/": {
+      "title": "Oil Extends Rally as Iran Steps Up Attacks on Shipping — 2nd Update",
+      "provider": "Dow Jones Newswires",
+      "logo": "/static/wave2_c/press-32a37c553006987d50.svg",
+      "duration": "",
+      "time": "Dec 18, 2026, 01:53 GMT+8",
+      "symbols": [],
+      "cover": null,
+      "paragraphs": [],
+      "gate": true,
+      "flash": false
+    },
+    "/news/macenews:bca04d541094b:0-more-boe-minutes-mpc-members-mixed-over-risk-of-second-round-effects/": {
+      "title": "MORE BOE MINUTES: MPC MEMBERS MIXED OVER RISK OF SECOND-ROUND EFFECTS",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 20:07 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/reuters.com,2026:newsml_L3N47S0YF:0-wall-st-set-to-rise-at-open-as-chip-rally-rolls-on-lutnick-nvidia-testimony-awaited/": {
+      "title": "Wall St set to rise at open as chip rally rolls on; Lutnick Nvidia testimony awaited",
+      "provider": "Reuters",
+      "logo": "/static/wave2_c/press-6629428e673a9fb896.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 21:56 GMT+8",
+      "symbols": [],
+      "cover": null,
+      "paragraphs": [],
+      "gate": true,
+      "flash": false
+    },
+    "/news/reuters.com,2026:newsml_L3N47S0SG:0-wall-st-futures-advance-as-chips-extend-rally-micron-results-awaited/": {
+      "title": "Wall St futures advance as chips extend rally; Micron results awaited",
+      "provider": "Reuters",
+      "logo": "/static/wave2_c/press-6629428e673a9fb896.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 19:43 GMT+8",
+      "symbols": [],
+      "cover": null,
+      "paragraphs": [],
+      "gate": true,
+      "flash": false
+    },
+    "/news/macenews:3b6f1ae32094b:0-more-boe-minutes-limited-second-round-effects-provide-scope-to-assess-whether-and-by-how-much-additional-tightening-needed/": {
+      "title": "MORE BOE MINUTES: LIMITED SECOND-ROUND EFFECTS PROVIDE SCOPE TO ASSESS 'WHETHER AND BY HOW MUCH' ADDITIONAL TIGHTENING NEEDED",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 20:11 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    },
+    "/news/invezz:010fa86f5094b:0-nasdaq-100-futures-jump-460-points-5-things-to-know-before-wall-street-opens/": {
+      "title": "Nasdaq 100 futures jump 460 points: 5 things to know before Wall Street opens",
+      "provider": "Invezz",
+      "logo": "/static/wave2_c/press-6226aeac051197bb50.svg",
+      "duration": "3 min read",
+      "time": "Dec 17, 2026, 19:43 GMT+8",
+      "symbols": [
+        {
+          "code": "NDX",
+          "slug": "NASDAQ-NDX",
+          "logos": [
+            "/static/wave2_c/press-ba307d8fb558b6f6e5.svg"
+          ]
+        }
+      ],
+      "cover": [
+        "/static/wave2_c/press-c22568b93cd8fc6dd6.webp",
+        "Nasdaq 100 futures jump nearly 2% as semiconductor stocks rally."
+      ],
+      "paragraphs": [
+        "US stock futures rose sharply on Thursday as investors returned to semiconductor shares, encouraged by prospects of greater US-China cooperation on chip exports and fresh evidence of demand for advanced memory products.",
+        "Nasdaq 100 futures advanced 460 points, or 1.73%, while S&P 500 futures gained 1.25% and Dow Jones futures climbed 0.6%.",
+        "However, with the 10-year Treasury yield near 4.89%, investors still face considerable uncertainty over borrowing costs, while Micron's earnings and rising oil prices present fresh tests.",
+        "5 things to know before Wall Street opens",
+        "1. Nvidia leads semiconductor rally ahead of Lutnick's testimony",
+        "Nvidia gained around 5% in pre-market trading, while AMD rose 4.1%, Intel added 3.4% and Broadcom climbed 1.9%.",
+        "The gains come ahead of US Commerce Secretary Howard Lutnick's appearance before the Senate Banking Committee on Thursday, where lawmakers will examine the government's enforcement of semiconductor export restrictions.",
+        "Treasury Secretary Scott Bessent indicated on Wednesday that China would not be permitted to buy AI chips more advanced than Nvidia's H200.",
+        "While investors have welcomed signs of warmer trade relations, further gains could depend on whether diplomatic assurances translate into changes to export licensing policy.",
+        "2. US employment and housing data could reshape Fed expectations",
+        "Weekly jobless claims, November housing starts and building permits are due at 8:30 am Eastern time, alongside import prices and the Philadelphia Fed's manufacturing survey.",
+        "Economists surveyed by The Wall Street Journal expect initial claims to rise to 195,000 from 193,000 and housing starts to fall to an annualised 1.25 million.",
+        "Homebuilder Lennar's results underscored the pressure from higher mortgage costs, with new orders falling 20% in the fourth quarter.",
+        "With markets anticipating another Federal Reserve rate increase in January, investors will also monitor remarks from Chicago Fed President Austan Goolsbee.",
+        "3. European central banks prepare for further monetary tightening",
+        "The European Central Bank and Bank of England are expected to raise rates by a quarter point on Thursday, to 2.75% and 4.25%.",
+        "The British decision is scheduled for 7 am Eastern time, followed by the ECB at 8:15 am.",
+        "Sanjay Raja, Deutsche Bank's chief UK economist, expects a closely contested decision favouring tightening after November inflation held at 3.6%, according to the Associated Press.",
+        "Investors will scrutinise both central banks' guidance for 2027, particularly as economic growth weakens. The Bank of Japan's policy announcement on Friday adds another potential source of volatility.",
+        "4. Micron, Nike and Accenture headline Thursday's earnings calendar",
+        "Micron Technology reports quarterly earnings after Thursday's closing bell, a day after announcing an expanded Apple partnership involving approximately $8.5 billion in financial commitments.",
+        "Analysts expect Micron's quarterly revenue to reach $62.28 billion and earnings to approach $38.50 per share.",
+        "Options pricing points to a potential 8% move in either direction following the results.",
+        "Investors will pay particular attention to the durability of memory chip pricing and management's forward guidance.",
+        "Accenture reports before regular trading begins, while Nike's evening results will offer another indication of consumer demand and the progress of its turnaround.",
+        "5. Oil prices extend recovery as Middle East supply risks return",
+        "Oil extended its recovery from four-month lows following reports of fresh tanker attacks in the Middle East.",
+        "Brent crude rose 1.6% to $87.57 a barrel, while US West Texas Intermediate gained 1.8% to $79.71 at 8:54 am GMT.",
+        "Both benchmarks advanced around 3% on Wednesday as US commercial crude inventories fell by 2.1 million barrels, their first weekly decline in six weeks.",
+        "However, gasoline stocks increased, suggesting the inventory figures were not uniformly bullish.",
+        "A sustained energy price recovery could keep inflation elevated, complicating the outlook for rate-sensitive equities and putting pressure on fuel-intensive businesses.",
+        "AI disclosure: AI tools assisted with research and drafting of this piece. An Invezz editor reviewed the facts, sources and wording before publication. Any opinions or analysis are Invezz’s, not those of an automated system."
+      ],
+      "gate": false,
+      "flash": false
+    },
+    "/news/reuters.com,2026:newsml_FWN47S14E:0-dynacor-receives-peruvian-tax-court-decision-on-2015-tax-assessment-and-intends-to-appeal/": {
+      "title": "Dynacor Receives Peruvian Tax Court Decision On 2015 Tax Assessment And Intends To Appeal",
+      "provider": "Reuters",
+      "logo": "/static/wave2_c/press-6629428e673a9fb896.svg",
+      "duration": "",
+      "time": "Dec 18, 2026, 01:53 GMT+8",
+      "symbols": [],
+      "cover": null,
+      "paragraphs": [],
+      "gate": true,
+      "flash": false
+    },
+    "/news/macenews:f370d7035094b:0-bank-of-england-governor-andrew-bailey-to-bloomberg-today-s-decision-was-very-close/": {
+      "title": "BANK OF ENGLAND GOVERNOR ANDREW BAILEY TO BLOOMBERG: TODAY'S DECISION WAS VERY CLOSE",
+      "provider": "Mace News",
+      "logo": "/static/wave2_c/press-341953c605ee1bb5b5.svg",
+      "duration": "",
+      "time": "Dec 17, 2026, 23:35 GMT+8",
+      "symbols": [
+        {
+          "code": "GBPCHF",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-3e5657d1033fd76d68.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "GBPJPY",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-5f3493794d3ba82751.svg",
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        },
+        {
+          "code": "UKX",
+          "slug": "FTSE-UKX",
+          "logos": []
+        },
+        {
+          "code": "EURGBP",
+          "slug": "",
+          "logos": [
+            "/static/wave2_c/press-b3e463d925abc879f5.svg"
+          ]
+        }
+      ],
+      "cover": null,
+      "paragraphs": [],
+      "gate": false,
+      "flash": true
+    }
+  },
+  "schw": {
+    "name": "Charles Schwab Corporation (The)",
+    "logo": "/static/wave2_c/press-cc52d22bb77a4a834b.svg",
+    "changes": [
+      "2.52%",
+      "0.20%",
+      "−0.43%",
+      "−12.32%",
+      "−2.96%",
+      "−8.01%",
+      "−4.96%",
+      "9.89%",
+      "131.83%",
+      "25.24 K%"
+    ]
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "people": [
+    [
+      "google-quantum-ai",
+      "brandonkh",
+      "Brandon Keiji",
+      "/static/wave2_c/cdd5c1dd064aa1ff4977e0e3.jpg",
+      0
+    ],
+    [
+      "google-quantum-ai",
+      "shanleon",
+      "shanleon",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      1
+    ],
+    [
+      "google-quantum-ai",
+      "michaelbroughton99",
+      "MichaelBroughton99",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      2
+    ],
+    [
+      "google-quantum-ai",
+      "macruzbar",
+      "María Cruz",
+      "/static/wave2_c/cdf2da7888e81fd344dd322a.jpg",
+      3
+    ],
+    [
+      "google-quantum-ai",
+      "sohier",
+      "Sohier Dane",
+      "/static/wave2_c/6edc697136a60facfa545729.jpg",
+      4
+    ],
+    [
+      "google-quantum-ai",
+      "matthewharrigan",
+      "Matthew Harrigan",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      5
+    ],
+    [
+      "google-quantum-ai",
+      "nicholasrubin",
+      "Nicholas Rubin",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      6
+    ],
+    [
+      "google-quantum-ai",
+      "quantumbaba",
+      "Tanuj Khattar",
+      "/static/wave2_c/f8ad405510801d63480bb9b5.jpg",
+      7
+    ],
+    [
+      "google-quantum-ai",
+      "ryanbabbush",
+      "Ryan Babbush",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      8
+    ],
+    [
+      "kaggle",
+      "kaggleteam",
+      "Kaggle Team Bot",
+      "/static/wave2_c/0e6d91cdae77c29e704a8b5c.png",
+      0
+    ],
+    [
+      "kaggle",
+      "calvincbz",
+      "Calvin Zhang",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      1
+    ],
+    [
+      "kaggle",
+      "vijitsingh1",
+      "Vijit Singh",
+      "/static/wave2_c/38afd81b9e42a887d4dea691.jpg",
+      2
+    ],
+    [
+      "kaggle",
+      "janiegu",
+      "Janie Gu",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      3
+    ],
+    [
+      "kaggle",
+      "ginaleegdm",
+      "Gina Lee",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      4
+    ],
+    [
+      "kaggle",
+      "jeward",
+      "Jonathan Ward",
+      "/static/wave2_c/57595c6233eddabe6aef300e.jpg",
+      5
+    ],
+    [
+      "kaggle",
+      "sripalthilakraj",
+      "Thilakraj Sripal",
+      "/static/wave2_c/ed458036f8b1e901cc015aa2.jpg",
+      6
+    ],
+    [
+      "kaggle",
+      "jcchavez",
+      "Jonathan Calderon Chavez",
+      "/static/wave2_c/3bdf13ecd4bd42cea748bb84.jpg",
+      7
+    ],
+    [
+      "kaggle",
+      "marcos412",
+      "Marcos Morales",
+      "/static/wave2_c/f14cec19135b5dc48c84b70a.jpg",
+      8
+    ],
+    [
+      "kaggle",
+      "cdmello",
+      "Christopher D'Mello",
+      "/static/wave2_c/9877a59ef5c380ae8047e024.jpg",
+      9
+    ],
+    [
+      "kaggle",
+      "bovard",
+      "Bovard Doerschuk-Tiberi",
+      "/static/wave2_c/51fb7212c8c53f7de3eb667c.jpg",
+      10
+    ],
+    [
+      "kaggle",
+      "nanliao7",
+      "Nan Liao",
+      "/static/wave2_c/b84e874beb54af62a723036e.jpg",
+      11
+    ],
+    [
+      "kaggle",
+      "erdalsivri",
+      "Erdal Sivri",
+      "/static/wave2_c/53d0accaae4274e014435045.jpg",
+      12
+    ],
+    [
+      "kaggle",
+      "develra",
+      "Develra",
+      "/static/wave2_c/bce9b0b8feb6da48769012d0.png",
+      13
+    ],
+    [
+      "kaggle",
+      "yibinlin3",
+      "Yibin Lin",
+      "/static/wave2_c/fa35b0e727f5dbca47d41842.jpg",
+      14
+    ],
+    [
+      "kaggle",
+      "prathameshbang",
+      "Prathamesh Bang",
+      "/static/wave2_c/5eb6c6908bacf68739097708.jpg",
+      15
+    ],
+    [
+      "kaggle",
+      "ijemmao",
+      "Ijemma Onwuzulike",
+      "/static/wave2_c/d55e178b35f3687765de7cb8.jpg",
+      16
+    ],
+    [
+      "kaggle",
+      "taehykim",
+      "Tae Hyung Kim",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      17
+    ],
+    [
+      "kaggle",
+      "aminmohamedmohami",
+      "aminmohamedmohami",
+      "/static/wave2_c/a75e5ca12a9eecbf300298e7.png",
+      18
+    ],
+    [
+      "kaggle",
+      "limakaggle",
+      "Li Ma",
+      "/static/wave2_c/96b8e5b27071d9ac5bec0049.jpg",
+      19
+    ],
+    [
+      "kaggle",
+      "ryanpsims",
+      "Ryan Sims",
+      "/static/wave2_c/b2db49a04e8783629b0bf93a.jpg",
+      20
+    ],
+    [
+      "kaggle",
+      "jmasukawa",
+      "Jon Masukawa",
+      "/static/wave2_c/58d9bfcbf7637ae6a17f6635.jpg",
+      21
+    ],
+    [
+      "kaggle",
+      "dster",
+      "DJ Sterling",
+      "/static/wave2_c/54a165661769fabd8a828249.jpg",
+      22
+    ],
+    [
+      "kaggle",
+      "sarawolley",
+      "Sara Wolley",
+      "/static/wave2_c/625a48f6a7ba04e45b20fe2c.jpg",
+      23
+    ],
+    [
+      "kaggle",
+      "yutinghanuxd",
+      "Yuting",
+      "/static/wave2_c/88c75d01472f36937fbb137d.png",
+      24
+    ],
+    [
+      "kaggle",
+      "kestinmerrittmoon",
+      "Kestin Merritt Moon",
+      "/static/wave2_c/79056ed1e54c30b96537df9f.jpg",
+      25
+    ],
+    [
+      "kaggle",
+      "pengjun",
+      "Jun Peng",
+      "/static/wave2_c/9aa3957367641cb9aecf242e.jpg",
+      26
+    ],
+    [
+      "kaggle",
+      "jonlipovetz",
+      "Jon Lipovetz",
+      "/static/wave2_c/626ef6baac8664a0bd77c185.jpg",
+      27
+    ],
+    [
+      "kaggle",
+      "chiamakachukwuka",
+      "Chiamaka Chukwuka",
+      "/static/wave2_c/c9f43159d909707629ff0354.png",
+      28
+    ],
+    [
+      "kaggle",
+      "stevemessick",
+      "Steve Messick",
+      "/static/wave2_c/f995d95c0ec64a90026cc1b2.jpg",
+      29
+    ],
+    [
+      "kaggle",
+      "andrewmingwang",
+      "Andrew Wang",
+      "/static/wave2_c/55de4d16ce16a2b6feabf168.jpg",
+      30
+    ],
+    [
+      "kaggle",
+      "ryanholbrook",
+      "Ryan Holbrook",
+      "/static/wave2_c/3a0d3e92ea9c69a7452858ac.jpg",
+      31
+    ],
+    [
+      "kaggle",
+      "nilaychauhan",
+      "Nilay Chauhan",
+      "/static/wave2_c/7a2dbc941c5d6b9ea00e2d66.jpg",
+      32
+    ],
+    [
+      "kaggle",
+      "brandonkh",
+      "Brandon Keiji",
+      "/static/wave2_c/cdd5c1dd064aa1ff4977e0e3.jpg",
+      33
+    ],
+    [
+      "kaggle",
+      "mellowtim",
+      "Artem Platonov",
+      "/static/wave2_c/6549f9b6e85c761ce0c37b84.jpg",
+      34
+    ],
+    [
+      "kaggle",
+      "herbison",
+      "Dustin",
+      "/static/wave2_c/8c1f7459fcb70952e8f784c7.jpg",
+      35
+    ],
+    [
+      "kaggle",
+      "bobfraserg",
+      "Bob Fraser",
+      "/static/wave2_c/dec38e56b472b27a0f2b8c7c.jpg",
+      36
+    ],
+    [
+      "kaggle",
+      "goefft",
+      "Goeff Thomas",
+      "/static/wave2_c/8cfeb5bf57bd7edbca77891a.jpg",
+      37
+    ],
+    [
+      "kaggle",
+      "paultimothymooney",
+      "Paul Mooney",
+      "/static/wave2_c/6c5742a2b1d7724a56cf0df6.jpg",
+      38
+    ],
+    [
+      "kaggle",
+      "cmcmorrow",
+      "Camille McMorrow",
+      "/static/wave2_c/779b2b4a803cea5debb076a6.png",
+      39
+    ],
+    [
+      "kaggle",
+      "sohier",
+      "Sohier Dane",
+      "/static/wave2_c/6edc697136a60facfa545729.jpg",
+      40
+    ],
+    [
+      "kaggle",
+      "jplotts",
+      "Jim Plotts",
+      "/static/wave2_c/9d50d3f3dcd96c3286c22531.jpg",
+      41
+    ],
+    [
+      "kaggle",
+      "inversion",
+      "inversion",
+      "/static/wave2_c/38ba9ca3bde500c294340eba.jpg",
+      42
+    ],
+    [
+      "kaggle",
+      "addisonhoward",
+      "Addison Howard",
+      "/static/wave2_c/d39166c0149b7f3f5c50ee40.jpg",
+      43
+    ],
+    [
+      "kaggle",
+      "mrisdal",
+      "Meg Risdal",
+      "/static/wave2_c/df8db47d837088b21e7fbe7d.jpg",
+      44
+    ],
+    [
+      "kaggle",
+      "mylesoneill",
+      "Myles O'Neill",
+      "/static/wave2_c/6406340ac6f8128725b4a964.jpg",
+      45
+    ],
+    [
+      "kaggle",
+      "moconnell",
+      "Meghan O'Connell",
+      "/static/wave2_c/85593383f541163dbec9f874.jpg",
+      46
+    ],
+    [
+      "kaggle",
+      "wcukierski",
+      "Will Cukierski",
+      "/static/wave2_c/19f9edfad5aeabb4e6a2ca76.png",
+      47
+    ],
+    [
+      "kaggle",
+      "jeradrose",
+      "Jerad Rose",
+      "/static/wave2_c/b2e727d5381777ff493a57d5.jpg",
+      48
+    ],
+    [
+      "kaggle",
+      "jeffmoser",
+      "Jeff Moser",
+      "/static/wave2_c/ac68ad60971cb1ddc894ed4c.jpg",
+      49
+    ],
+    [
+      "nfl",
+      "kaggleteam",
+      "Kaggle Team Bot",
+      "/static/wave2_c/0e6d91cdae77c29e704a8b5c.png",
+      0
+    ],
+    [
+      "nfl",
+      "moconnell",
+      "Meghan O'Connell",
+      "/static/wave2_c/85593383f541163dbec9f874.jpg",
+      1
+    ]
+  ],
+  "previews": {
+    "google-quantum-ai": [
+      "brandonkh",
+      "sohier",
+      "macruzbar",
+      "nicholasrubin",
+      "quantumbaba",
+      "matthewharrigan",
+      "ryanbabbush"
+    ],
+    "kaggle": [
+      "kaggleteam",
+      "calvincbz",
+      "ginaleegdm",
+      "janiegu",
+      "yibinlin3",
+      "nanliao7",
+      "vijitsingh1"
+    ],
+    "nfl": []
+  }
+}

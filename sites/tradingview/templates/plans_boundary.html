@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Plans and pricing — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/offers.css">{% endblock %}
+{% block content %}<div class="plans"><section class="free-plan"><div><h1>Free, until you’re ready</h1><p>Look first at how all the markets are performing.<br>Then leap into them on the platform used by 100 million traders.</p></div><aside><div>$ <b>0</b> forever</div><button data-login>Sign up</button><small>No credit card needed</small></aside></section>
+<section class="paid"><h2>Plans for every level<br>of ambition</h2><div class="billing"><a class="{{ 'on' if request.args.billing=='monthly' }}" href="?billing=monthly">Monthly</a><a class="{{ 'on' if request.args.billing!='monthly' }}" href="?billing=annual">Annually <small>SAVE UP TO 17%</small></a></div>
+<div class="plan-grid">{% for plan in plans %}<article>{{ plan.name }}<p><b>${{ plan.monthly if request.args.billing=='monthly' else plan.annual }}</b> /mo<br>billed {{ 'monthly' if request.args.billing=='monthly' else 'annually' }}</p><p>Save ${{ ((plan.monthly-plan.annual)*12)|round|int }} a year</p><button data-login>Start now</button></article>{% endfor %}</div></section></div>{% endblock %}

@@ -1,0 +1,3327 @@
+{
+ "energy": {
+  "title": "Energy futures",
+  "description": "Energy futures are contracts to buy or sell fossil fuels or related products at a set date and price. Investors use these contracts to hedge against price fluctuations. Study contracts below to better navigate the energy market.",
+  "rows": [
+   {
+    "ticker": "A9N1!",
+    "label": "Argus Propane (Saudi Aramco) Futures",
+    "link": "/symbols/NYMEX-A9N1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "608.125",
+     "−1.50%",
+     "−9.269",
+     "608.125",
+     "608.125",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "ACF1!",
+    "label": "SGX TSI FOB Australia Premium Coking Coal Futures",
+    "link": "/symbols/SGX-ACF1!/",
+    "logo": "/static/wave2_c/5b11ab001c3e3a53.svg",
+    "flag": "",
+    "metrics": [
+     "254.00",
+     "+0.40%",
+     "+1.00",
+     "254.00",
+     "254.00",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "ADM1!",
+    "label": "Murban Crude Oil Futures",
+    "link": "/symbols/ICEAD-ADM1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "85.19",
+     "+3.70%",
+     "+3.04",
+     "85.19",
+     "85.19",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "ATW1!",
+    "label": "API2 Rotterdam Coal Futures",
+    "link": "/symbols/ICEEUR-ATW1!/",
+    "logo": "/static/wave2_c/5b11ab001c3e3a53.svg",
+    "flag": "",
+    "metrics": [
+     "131.25",
+     "0.00%",
+     "0.00",
+     "131.25",
+     "131.25",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "AZ11!",
+    "label": "Ethanol T2 FOB Rdam Including Duty (Platts) Futures",
+    "link": "/symbols/NYMEX-AZ11!/",
+    "logo": "/static/wave2_c/0255c699afb4ccb5.svg",
+    "flag": "",
+    "metrics": [
+     "787.000",
+     "+0.06%",
+     "+0.500",
+     "787.000",
+     "787.000",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "BR1!",
+    "label": "Brent Crude Oil Futures",
+    "link": "/symbols/RUS-BR1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "88.86",
+     "+3.82%",
+     "+3.27",
+     "89.29",
+     "87.38",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "BRF1!",
+    "label": "Brent Crude Oil Futures",
+    "link": "/symbols/TAIFEX-BRF1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "2,916.5",
+     "+4.97%",
+     "+138.0",
+     "2,916.5",
+     "2,765.0",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "BRN1!",
+    "label": "Brent Crude Futures",
+    "link": "/symbols/ICEEUR-BRN1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "88.52",
+     "+2.72%",
+     "+2.34",
+     "89.15",
+     "86.45",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "BU1!",
+    "label": "Bitumen Futures",
+    "link": "/symbols/SHFE-BU1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "3,988",
+     "+1.24%",
+     "+49",
+     "4,008",
+     "3,948",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "BZ1!",
+    "label": "Brent Last Day Financial Futures",
+    "link": "/symbols/NYMEX-BZ1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "88.48",
+     "+2.67%",
+     "+2.30",
+     "89.13",
+     "86.39",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "CL1!",
+    "label": "Crude Oil Futures",
+    "link": "/symbols/NYMEX-CL1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "80.30",
+     "+2.50%",
+     "+1.96",
+     "80.76",
+     "78.14",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "CRUDEOIL1!",
+    "label": "Crude Oil Futures",
+    "link": "/symbols/MCX-CRUDEOIL1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "7,478",
+     "+3.22%",
+     "+233",
+     "7,524",
+     "7,280",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "CRUDEOILM1!",
+    "label": "Crude Oil Mini Futures",
+    "link": "/symbols/MCX-CRUDEOILM1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "7,476",
+     "+3.19%",
+     "+231",
+     "7,520",
+     "7,282",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "CS11!",
+    "label": "Container Freight (China/East Asia to US West Coast) (FBX01) (Baltic) Futures",
+    "link": "/symbols/NYMEX-CS11!/",
+    "logo": "/static/wave2_c/4480dc283f019c53.svg",
+    "flag": "",
+    "metrics": [
+     "6,725",
+     "−0.52%",
+     "−35",
+     "6,725",
+     "6,725",
+     "Strong sell"
+    ]
+   },
+   {
+    "ticker": "CU1!",
+    "label": "Chicago Ethanol (Platts) Futures",
+    "link": "/symbols/NYMEX-CU1!/",
+    "logo": "/static/wave2_c/0255c699afb4ccb5.svg",
+    "flag": "",
+    "metrics": [
+     "1.5950",
+     "0.00%",
+     "0.0000",
+     "1.5950",
+     "1.5950",
+     "Strong sell"
+    ]
+   },
+   {
+    "ticker": "DEB1!",
+    "label": "German Power Baseload Calendar Month Futures",
+    "link": "/symbols/NYMEX-DEB1!/",
+    "logo": "/static/wave2_c/2ae6ee27009745de.svg",
+    "flag": "",
+    "metrics": [
+     "227.29",
+     "−1.26%",
+     "−2.90",
+     "227.29",
+     "227.29",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "DEBM1!",
+    "label": "EEX German Power Base Month Futures",
+    "link": "/symbols/EEX-DEBM1!/",
+    "logo": "/static/wave2_c/2ae6ee27009745de.svg",
+    "flag": "",
+    "metrics": [
+     "191.150",
+     "+4.41%",
+     "+8.070",
+     "192.520",
+     "183.900",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "DEPM1!",
+    "label": "EEX German Power Peak Month Futures",
+    "link": "/symbols/EEX-DEPM1!/",
+    "logo": "/static/wave2_c/2ae6ee27009745de.svg",
+    "flag": "",
+    "metrics": [
+     "239.840",
+     "+3.85%",
+     "+8.890",
+     "240.230",
+     "233.000",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "ECF1!",
+    "label": "EUA Futures",
+    "link": "/symbols/ICEENDEX-ECF1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "87.73",
+     "+3.93%",
+     "+3.32",
+     "87.81",
+     "84.69",
+     "Strong buy"
+    ]
+   },
+   {
+    "ticker": "ES1!",
+    "label": "SA Base Load Month Electricity Futures",
+    "link": "/symbols/ASX24-ES1!/",
+    "logo": "/static/wave2_c/2ae6ee27009745de.svg",
+    "flag": "",
+    "metrics": [
+     "85.13",
+     "0.00%",
+     "0.00",
+     "85.13",
+     "85.13",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "ETH1!",
+    "label": "Hydrous Ethanol Futures",
+    "link": "/symbols/BMFBOVESPA-ETH1!/",
+    "logo": "/static/wave2_c/0255c699afb4ccb5.svg",
+    "flag": "",
+    "metrics": [
+     "3,260.0",
+     "+1.09%",
+     "+35.0",
+     "3,260.0",
+     "3,250.0",
+     "Strong buy"
+    ]
+   },
+   {
+    "ticker": "FU1!",
+    "label": "Fuel Oil Futures",
+    "link": "/symbols/SHFE-FU1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "3,521",
+     "+1.47%",
+     "+51",
+     "3,574",
+     "3,521",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "G3BM1!",
+    "label": "EEX TTF Natural Gas Month Futures",
+    "link": "/symbols/EEX-G3BM1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "69.170",
+     "+3.40%",
+     "+2.274",
+     "69.850",
+     "67.330",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "GEO1!",
+    "label": "CBL Global Emissions Offset Futures",
+    "link": "/symbols/NYMEX-GEO1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.29",
+     "−3.33%",
+     "−0.01",
+     "0.30",
+     "0.25",
+     "Strong buy"
+    ]
+   },
+   {
+    "ticker": "GWM1!",
+    "label": "UK NBP Natural Gas Futures",
+    "link": "/symbols/ICEEUR-GWM1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "172.23",
+     "+3.55%",
+     "+5.90",
+     "173.52",
+     "167.25",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "HH1!",
+    "label": "Natural Gas (Henry Hub) Last-day Financial Futures",
+    "link": "/symbols/NYMEX-HH1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "3.929",
+     "+2.00%",
+     "+0.077",
+     "3.950",
+     "3.870",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "HO1!",
+    "label": "NY Harbor ULSD Futures",
+    "link": "/symbols/NYMEX-HO1!/",
+    "logo": "/static/wave2_c/a0c377cb402ce8b6.svg",
+    "flag": "",
+    "metrics": [
+     "3.1140",
+     "−0.47%",
+     "−0.0146",
+     "3.1498",
+     "3.0816",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "HOU1!",
+    "label": "Midland WTI American Gulf Coast Futures",
+    "link": "/symbols/ICEEUR-HOU1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "80.79",
+     "0.00%",
+     "0.00",
+     "80.79",
+     "80.79",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MCL1!",
+    "label": "Micro WTI Crude Oil Futures",
+    "link": "/symbols/NYMEX-MCL1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "80.30",
+     "+2.50%",
+     "+1.96",
+     "80.78",
+     "78.12",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MNG1!",
+    "label": "Micro Henry Hub Natural Gas Futures",
+    "link": "/symbols/NYMEX-MNG1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "3.642",
+     "−6.54%",
+     "−0.255",
+     "3.993",
+     "3.621",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "MT21!",
+    "label": "Methanol T2 FOB Rdam (ICIS) Futures",
+    "link": "/symbols/NYMEX-MT21!/",
+    "logo": "/static/wave2_c/0255c699afb4ccb5.svg",
+    "flag": "",
+    "metrics": [
+     "505.0",
+     "0.00%",
+     "0.0",
+     "505.0",
+     "505.0",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "NATGASMINI1!",
+    "label": "Natural Gas Mini Futures",
+    "link": "/symbols/MCX-NATGASMINI1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "339.9",
+     "−6.03%",
+     "−21.8",
+     "369.0",
+     "329.2",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "NATURALGAS1!",
+    "label": "Natural Gas Futures",
+    "link": "/symbols/MCX-NATURALGAS1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "340.2",
+     "−5.94%",
+     "−21.5",
+     "367.9",
+     "334.8",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "NCF1!",
+    "label": "globalCOAL Newcastle Coal Futures",
+    "link": "/symbols/ICEEUR-NCF1!/",
+    "logo": "/static/wave2_c/5b11ab001c3e3a53.svg",
+    "flag": "",
+    "metrics": [
+     "150.95",
+     "+0.40%",
+     "+0.60",
+     "150.95",
+     "150.50",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "NG1!",
+    "label": "Henry Hub Natural Gas Futures",
+    "link": "/symbols/NYMEX-NG1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "3.640",
+     "−6.59%",
+     "−0.257",
+     "3.993",
+     "3.622",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "NG1!",
+    "label": "Natural Gas Futures",
+    "link": "/symbols/RUS-NG1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "3.648",
+     "−7.34%",
+     "−0.289",
+     "3.967",
+     "3.635",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "QG1!",
+    "label": "E-mini Natural Gas Futures",
+    "link": "/symbols/NYMEX_MINI-QG1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "3.640",
+     "−6.55%",
+     "−0.255",
+     "3.990",
+     "3.625",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "QM1!",
+    "label": "E-mini Crude Oil Futures",
+    "link": "/symbols/NYMEX_MINI-QM1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "76.525",
+     "+0.59%",
+     "+0.450",
+     "76.575",
+     "75.475",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "RB1!",
+    "label": "RBOB Gasoline Futures",
+    "link": "/symbols/NYMEX-RB1!/",
+    "logo": "/static/wave2_c/2459aee7282936c7.svg",
+    "flag": "",
+    "metrics": [
+     "2.4368",
+     "+1.30%",
+     "+0.0312",
+     "2.4598",
+     "2.4104",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "TCL1!",
+    "label": "Dubai Crude Oil Futures",
+    "link": "/symbols/TOCOM-TCL1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "80,900",
+     "−0.19%",
+     "−150",
+     "81,090",
+     "80,490",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "TFM1!",
+    "label": "Dutch TTF Natural Gas Futures",
+    "link": "/symbols/ICEENDEX-TFM1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "69.230",
+     "+3.33%",
+     "+2.229",
+     "69.900",
+     "67.185",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "TFN1!",
+    "label": "ICE Futures Europe Dutch TTF Natural Gas Futures",
+    "link": "/symbols/ICEEUR-TFN1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "67.000",
+     "−6.53%",
+     "−4.680",
+     "67.000",
+     "67.000",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "TFU1!",
+    "label": "Dutch TTF Natural Gas Last Day Financial Futures (USD/MMBTU)",
+    "link": "/symbols/ICEEUR-TFU1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "23.159",
+     "−3.04%",
+     "−0.725",
+     "23.159",
+     "23.159",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "THO1!",
+    "label": "Kerosene Futures",
+    "link": "/symbols/TOCOM-THO1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "110,000",
+     "0.00%",
+     "0",
+     "110,000",
+     "110,000",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "TTF1!",
+    "label": "Dutch TTF Natural Gas Calendar Month Futures",
+    "link": "/symbols/NYMEX-TTF1!/",
+    "logo": "/static/wave2_c/0938d089e9b52d95.svg",
+    "flag": "",
+    "metrics": [
+     "69.300",
+     "+3.43%",
+     "+2.300",
+     "69.300",
+     "69.300",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "UBL1!",
+    "label": "UK Base Electricity Futures (Gregorian)",
+    "link": "/symbols/ICEEUR-UBL1!/",
+    "logo": "/static/wave2_c/2ae6ee27009745de.svg",
+    "flag": "",
+    "metrics": [
+     "162.00",
+     "+1.65%",
+     "+2.63",
+     "162.00",
+     "162.00",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "UHO1!",
+    "label": "Heating Oil Futures",
+    "link": "/symbols/ICEEUR-UHO1!/",
+    "logo": "/static/wave2_c/a0c377cb402ce8b6.svg",
+    "flag": "",
+    "metrics": [
+     "3.3404",
+     "+3.04%",
+     "+0.0987",
+     "3.3549",
+     "3.2516",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "UHU1!",
+    "label": "NYH (RBOB) Gasoline Futures",
+    "link": "/symbols/ICEEUR-UHU1!/",
+    "logo": "/static/wave2_c/2459aee7282936c7.svg",
+    "flag": "",
+    "metrics": [
+     "2.4405",
+     "+1.40%",
+     "+0.0337",
+     "2.4601",
+     "2.4176",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "UKA1!",
+    "label": "UKA Futures",
+    "link": "/symbols/ICEEUR-UKA1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "61.00",
+     "0.00%",
+     "0.00",
+     "61.00",
+     "61.00",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "ULS1!",
+    "label": "Low Sulphur Gasoil Futures",
+    "link": "/symbols/ICEEUR-ULS1!/",
+    "logo": "/static/wave2_c/a0c377cb402ce8b6.svg",
+    "flag": "",
+    "metrics": [
+     "1,022.00",
+     "+3.65%",
+     "+36.00",
+     "1,035.25",
+     "996.00",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "UPL1!",
+    "label": "UK Peak Electricity Future (Gregorian)",
+    "link": "/symbols/ICEEUR-UPL1!/",
+    "logo": "/static/wave2_c/2ae6ee27009745de.svg",
+    "flag": "",
+    "metrics": [
+     "197.45",
+     "−4.29%",
+     "−8.84",
+     "197.45",
+     "197.45",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "WBS1!",
+    "label": "WTI Crude Futures",
+    "link": "/symbols/ICEEUR-WBS1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "80.98",
+     "+3.37%",
+     "+2.64",
+     "81.47",
+     "79.11",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "WTI1!",
+    "label": "Oil Futures",
+    "link": "/symbols/MATBAROFEX-WTI1!/",
+    "logo": "/static/wave2_c/106132134d99b813.svg",
+    "flag": "",
+    "metrics": [
+     "80.47",
+     "+2.84%",
+     "+2.22",
+     "80.70",
+     "80.11",
+     "Sell"
+    ]
+   }
+  ]
+ },
+ "currencies": {
+  "title": "Currency futures",
+  "description": "A currency futures contract is an agreement to buy or sell a specific currency at a set date and price in the future. They're often used as an exchange rate risk hedge, so contracts below can be helpful for your strategy.",
+  "rows": [
+   {
+    "ticker": "6A1!",
+    "label": "Australian Dollar Futures",
+    "link": "/symbols/CME-6A1!/",
+    "logo": "/static/wave2_c/27c815d48181359b.svg",
+    "flag": "",
+    "metrics": [
+     "0.64150",
+     "+0.58%",
+     "+0.00370",
+     "0.64340",
+     "0.63785",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6B1!",
+    "label": "British Pound Futures",
+    "link": "/symbols/CME-6B1!/",
+    "logo": "/static/wave2_c/b3e463d925abc879.svg",
+    "flag": "",
+    "metrics": [
+     "1.2743",
+     "−0.05%",
+     "−0.0007",
+     "1.2797",
+     "1.2720",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6C1!",
+    "label": "Canadian Dollar Futures",
+    "link": "/symbols/CME-6C1!/",
+    "logo": "/static/wave2_c/4fb8085bfd098cb5.svg",
+    "flag": "",
+    "metrics": [
+     "0.69440",
+     "+0.13%",
+     "+0.00090",
+     "0.69565",
+     "0.69335",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6E1!",
+    "label": "Euro FX Futures",
+    "link": "/symbols/CME-6E1!/",
+    "logo": "/static/wave2_c/b47993af3ef9963a.svg",
+    "flag": "",
+    "metrics": [
+     "1.07415",
+     "+0.33%",
+     "+0.00350",
+     "1.07630",
+     "1.07075",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6J1!",
+    "label": "Japanese Yen Futures",
+    "link": "/symbols/CME-6J1!/",
+    "logo": "/static/wave2_c/5f3493794d3ba827.svg",
+    "flag": "",
+    "metrics": [
+     "0.0062350",
+     "+0.40%",
+     "+0.0000250",
+     "0.0062550",
+     "0.0062065",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6L1!",
+    "label": "Brazilian Real Futures",
+    "link": "/symbols/CME-6L1!/",
+    "logo": "/static/wave2_c/d1751d0174edc290.svg",
+    "flag": "",
+    "metrics": [
+     "0.17440",
+     "+0.78%",
+     "+0.00135",
+     "0.17465",
+     "0.17305",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "6M1!",
+    "label": "Mexican Peso Futures",
+    "link": "/symbols/CME-6M1!/",
+    "logo": "/static/wave2_c/c17d4cb8c05e742a.svg",
+    "flag": "",
+    "metrics": [
+     "0.04988",
+     "+0.26%",
+     "+0.00013",
+     "0.05018",
+     "0.04974",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6N1!",
+    "label": "New Zealand Dollar Futures",
+    "link": "/symbols/CME-6N1!/",
+    "logo": "/static/wave2_c/e99a9149573a35ad.svg",
+    "flag": "",
+    "metrics": [
+     "0.53380",
+     "+0.02%",
+     "+0.00010",
+     "0.53540",
+     "0.53225",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6S1!",
+    "label": "Swiss Franc Futures",
+    "link": "/symbols/CME-6S1!/",
+    "logo": "/static/wave2_c/3e5657d1033fd76d.svg",
+    "flag": "",
+    "metrics": [
+     "1.16160",
+     "+0.33%",
+     "+0.00385",
+     "1.16550",
+     "1.15690",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "6Z1!",
+    "label": "South African Rand Futures",
+    "link": "/symbols/CME-6Z1!/",
+    "logo": "/static/wave2_c/0d66f1c07b3be587.svg",
+    "flag": "",
+    "metrics": [
+     "0.056000",
+     "−0.04%",
+     "−0.000025",
+     "0.056300",
+     "0.055975",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "ADA1!",
+    "label": "ADA Futures",
+    "link": "/symbols/CME-ADA1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.12875",
+     "+7.97%",
+     "+0.00950",
+     "0.12875",
+     "0.12875",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "BTC1!",
+    "label": "Bitcoin Futures",
+    "link": "/symbols/CME-BTC1!/",
+    "logo": "/static/wave2_c/4dfca512e957e14f.svg",
+    "flag": "",
+    "metrics": [
+     "45,640",
+     "+4.14%",
+     "+1,815",
+     "46,310",
+     "43,735",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "CNH1!",
+    "label": "Offshore Chinese Renminbi (CNH) Futures",
+    "link": "/symbols/CME-CNH1!/",
+    "logo": "/static/wave2_c/b019853ffc58b353.svg",
+    "flag": "",
+    "metrics": [
+     "6.6690",
+     "−0.03%",
+     "−0.0020",
+     "6.6765",
+     "6.6650",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "CNH1!",
+    "label": "CNH Futures",
+    "link": "/symbols/KRX-CNH1!/",
+    "logo": "/static/wave2_c/8b1cfc6442cfe666.svg",
+    "flag": "",
+    "metrics": [
+     "200.98",
+     "+0.16%",
+     "+0.32",
+     "200.98",
+     "200.98",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "CR1!",
+    "label": "Futures on CNY/RUB Exchange Rate",
+    "link": "/symbols/RUS-CR1!/",
+    "logo": "/static/wave2_c/4564dcdb9dccf49f.svg",
+    "flag": "",
+    "metrics": [
+     "12.663",
+     "+1.87%",
+     "+0.232",
+     "12.696",
+     "12.650",
+     "Strong buy"
+    ]
+   },
+   {
+    "ticker": "CUS1!",
+    "label": "USD/CNH Futures",
+    "link": "/symbols/HKEX-CUS1!/",
+    "logo": "/static/wave2_c/b019853ffc58b353.svg",
+    "flag": "",
+    "metrics": [
+     "6.6990",
+     "+0.02%",
+     "+0.0011",
+     "6.6995",
+     "6.6947",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "DLR1!",
+    "label": "Dollar Futures",
+    "link": "/symbols/MATBAROFEX-DLR1!/",
+    "logo": "/static/wave2_c/2a11f80610692019.svg",
+    "flag": "",
+    "metrics": [
+     "1,624.0",
+     "−0.09%",
+     "−1.5",
+     "1,625.5",
+     "1,622.0",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "DOL1!",
+    "label": "US Dollar Futures",
+    "link": "/symbols/BMFBOVESPA-DOL1!/",
+    "logo": "/static/wave2_c/2a11f80610692019.svg",
+    "flag": "",
+    "metrics": [
+     "5,731.0",
+     "−0.88%",
+     "−51.0",
+     "5,761.5",
+     "5,725.0",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "DX1!",
+    "label": "US Dollar Index® Futures",
+    "link": "/symbols/ICEUS-DX1!/",
+    "logo": "/static/wave2_c/2a11f80610692019.svg",
+    "flag": "",
+    "metrics": [
+     "105.980",
+     "−0.30%",
+     "−0.315",
+     "106.235",
+     "105.770",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "E71!",
+    "label": "E-mini Euro FX Futures",
+    "link": "/symbols/CME_MINI-E71!/",
+    "logo": "/static/wave2_c/b47993af3ef9963a.svg",
+    "flag": "",
+    "metrics": [
+     "1.0742",
+     "+0.33%",
+     "+0.0035",
+     "1.0762",
+     "1.0708",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "ED1!",
+    "label": "Euro-US Dollar Futures",
+    "link": "/symbols/RUS-ED1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.0721",
+     "+0.16%",
+     "+0.0017",
+     "1.0747",
+     "1.0702",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "EEM1!",
+    "label": "Micro Ether Euro Futures",
+    "link": "/symbols/CME-EEM1!/",
+    "logo": "/static/wave2_c/b47993af3ef9963a.svg",
+    "flag": "",
+    "metrics": [
+     "1,381.0",
+     "+8.74%",
+     "+111.0",
+     "1,394.0",
+     "1,267.5",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "ETH1!",
+    "label": "Ether Futures",
+    "link": "/symbols/CME-ETH1!/",
+    "logo": "/static/wave2_c/de92a8cf9812de5a.svg",
+    "flag": "",
+    "metrics": [
+     "1,470.5",
+     "+8.60%",
+     "+116.5",
+     "1,493.0",
+     "1,349.0",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "EU1!",
+    "label": "Euro-Ruble Futures",
+    "link": "/symbols/RUS-EU1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "91,390",
+     "+1.70%",
+     "+1,524",
+     "91,580",
+     "91,071",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "EUR1!",
+    "label": "EUR Futures",
+    "link": "/symbols/KRX-EUR1!/",
+    "logo": "/static/wave2_c/8b1cfc6442cfe666.svg",
+    "flag": "",
+    "metrics": [
+     "1,436.2",
+     "−0.94%",
+     "−13.7",
+     "1,446.0",
+     "1,436.2",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "EURINR1!",
+    "label": "EURINR Futures",
+    "link": "/symbols/MSEI-EURINR1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "98.9150",
+     "−0.09%",
+     "−0.0875",
+     "98.9150",
+     "98.9150",
+     "Strong sell"
+    ]
+   },
+   {
+    "ticker": "EURTRY1!",
+    "label": "Euro/Turkish Lira Futures",
+    "link": "/symbols/BIST-EURTRY1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "55.524",
+     "−0.05%",
+     "−0.026",
+     "55.600",
+     "55.337",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "EURUSD1!",
+    "label": "EURUSD Futures",
+    "link": "/symbols/MSEI-EURUSD1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.0716",
+     "−0.20%",
+     "−0.0021",
+     "1.0716",
+     "1.0716",
+     "Strong sell"
+    ]
+   },
+   {
+    "ticker": "EURUSD1!",
+    "label": "EURO/USD Futures",
+    "link": "/symbols/BIST-EURUSD1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.0702",
+     "−0.15%",
+     "−0.0016",
+     "1.0732",
+     "1.0686",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "EURUSD1!",
+    "label": "EURUSD Futures",
+    "link": "/symbols/TFEX-EURUSD1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.0785",
+     "+0.41%",
+     "+0.0044",
+     "1.0785",
+     "1.0754",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "FCEU1!",
+    "label": "EUREX, EUR/USD PHYSICAL, CURRENCY Futures",
+    "link": "/symbols/EUREX-FCEU1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.07438",
+     "−0.03%",
+     "−0.00037",
+     "1.07438",
+     "1.07204",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "FUSD1!",
+    "label": "US Dollar Futures",
+    "link": "/symbols/GPW-FUSD1!/",
+    "logo": "/static/wave2_c/2a11f80610692019.svg",
+    "flag": "",
+    "metrics": [
+     "4.1664",
+     "−0.44%",
+     "−0.0185",
+     "4.1845",
+     "4.1538",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "GBPINR1!",
+    "label": "GBPINR Futures",
+    "link": "/symbols/MSEI-GBPINR1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "117.9725",
+     "−0.38%",
+     "−0.4550",
+     "117.9725",
+     "117.9725",
+     "Strong sell"
+    ]
+   },
+   {
+    "ticker": "GBPUSD1!",
+    "label": "GBP/USD Futures",
+    "link": "/symbols/BIST-GBPUSD1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.2767",
+     "−0.44%",
+     "−0.0057",
+     "1.2769",
+     "1.2741",
+     "Strong sell"
+    ]
+   },
+   {
+    "ticker": "GBPUSD1!",
+    "label": "GBPUSD Futures",
+    "link": "/symbols/MSEI-GBPUSD1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.2782",
+     "−0.47%",
+     "−0.0061",
+     "1.2782",
+     "1.2782",
+     "Strong sell"
+    ]
+   },
+   {
+    "ticker": "HK1!",
+    "label": "HKD/RUB Exchange rate futures",
+    "link": "/symbols/RUS-HK1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "10.694",
+     "+0.34%",
+     "+0.036",
+     "10.694",
+     "10.694",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "ILS1!",
+    "label": "Israeli Shekel Futures",
+    "link": "/symbols/CME-ILS1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.29782",
+     "+0.09%",
+     "+0.00027",
+     "0.29806",
+     "0.29777",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "INR1!",
+    "label": "USD/INR (USD) FX Futures",
+    "link": "/symbols/SGX-INR1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "92.6825",
+     "+0.20%",
+     "+0.1825",
+     "92.6825",
+     "92.6825",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "IU1!",
+    "label": "INR/USD FX Futures",
+    "link": "/symbols/SGX-IU1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "108.15",
+     "−0.02%",
+     "−0.02",
+     "108.25",
+     "108.13",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "J71!",
+    "label": "E-mini Japanese Yen Futures",
+    "link": "/symbols/CME_MINI-J71!/",
+    "logo": "/static/wave2_c/5f3493794d3ba827.svg",
+    "flag": "",
+    "metrics": [
+     "0.006234",
+     "+0.39%",
+     "+0.000024",
+     "0.006255",
+     "0.006207",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "JPY1!",
+    "label": "JPY Futures",
+    "link": "/symbols/KRX-JPY1!/",
+    "logo": "/static/wave2_c/8b1cfc6442cfe666.svg",
+    "flag": "",
+    "metrics": [
+     "829.0",
+     "−0.48%",
+     "−4.0",
+     "833.0",
+     "828.1",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "JPYINR1!",
+    "label": "JPYINR Futures",
+    "link": "/symbols/MSEI-JPYINR1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "57.0025",
+     "−0.04%",
+     "−0.0225",
+     "57.0025",
+     "57.0025",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "KRW1!",
+    "label": "Korean Won Futures",
+    "link": "/symbols/CME-KRW1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.0007365",
+     "−1.22%",
+     "−0.0000091",
+     "0.0007413",
+     "0.0007362",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "KU1!",
+    "label": "KRW/USD (Mini) FX Futures",
+    "link": "/symbols/SGX-KU1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.7430",
+     "−0.03%",
+     "−0.0002",
+     "0.7439",
+     "0.7422",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "LNK1!",
+    "label": "LINK Futures",
+    "link": "/symbols/CME-LNK1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "7.375",
+     "+7.43%",
+     "+0.510",
+     "7.375",
+     "7.215",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "M6A1!",
+    "label": "Micro AUD/USD Futures",
+    "link": "/symbols/CME_MINI-M6A1!/",
+    "logo": "/static/wave2_c/27c815d48181359b.svg",
+    "flag": "",
+    "metrics": [
+     "0.6415",
+     "+0.58%",
+     "+0.0037",
+     "0.6433",
+     "0.6379",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "M6B1!",
+    "label": "Micro GBP/USD Futures",
+    "link": "/symbols/CME_MINI-M6B1!/",
+    "logo": "/static/wave2_c/b3e463d925abc879.svg",
+    "flag": "",
+    "metrics": [
+     "1.2743",
+     "−0.05%",
+     "−0.0007",
+     "1.2796",
+     "1.2721",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "M6E1!",
+    "label": "Micro EUR/USD Futures",
+    "link": "/symbols/CME_MINI-M6E1!/",
+    "logo": "/static/wave2_c/b47993af3ef9963a.svg",
+    "flag": "",
+    "metrics": [
+     "1.0742",
+     "+0.33%",
+     "+0.0035",
+     "1.0764",
+     "1.0707",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MBT1!",
+    "label": "Micro Bitcoin Futures",
+    "link": "/symbols/CME-MBT1!/",
+    "logo": "/static/wave2_c/4dfca512e957e14f.svg",
+    "flag": "",
+    "metrics": [
+     "45,660",
+     "+4.19%",
+     "+1,835",
+     "46,300",
+     "43,660",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MCA1!",
+    "label": "Micro ADA Futures",
+    "link": "/symbols/CME-MCA1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.127750",
+     "+7.13%",
+     "+0.008500",
+     "0.130500",
+     "0.121250",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MCD1!",
+    "label": "Micro CAD/USD Futures",
+    "link": "/symbols/CME_MINI-MCD1!/",
+    "logo": "/static/wave2_c/4fb8085bfd098cb5.svg",
+    "flag": "",
+    "metrics": [
+     "0.6944",
+     "+0.13%",
+     "+0.0009",
+     "0.6956",
+     "0.6933",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MET1!",
+    "label": "Micro Ether Futures",
+    "link": "/symbols/CME-MET1!/",
+    "logo": "/static/wave2_c/de92a8cf9812de5a.svg",
+    "flag": "",
+    "metrics": [
+     "1,470.5",
+     "+8.60%",
+     "+116.5",
+     "1,493.5",
+     "1,312.0",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MJY1!",
+    "label": "Micro JPY/USD Futures",
+    "link": "/symbols/CME_MINI-MJY1!/",
+    "logo": "/static/wave2_c/5f3493794d3ba827.svg",
+    "flag": "",
+    "metrics": [
+     "0.006238",
+     "+0.45%",
+     "+0.000028",
+     "0.006254",
+     "0.006208",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MLN1!",
+    "label": "Micro LINK Futures",
+    "link": "/symbols/CME-MLN1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "7.590",
+     "+10.56%",
+     "+0.725",
+     "7.625",
+     "6.935",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MSF1!",
+    "label": "Micro CHF/USD Futures",
+    "link": "/symbols/CME_MINI-MSF1!/",
+    "logo": "/static/wave2_c/3e5657d1033fd76d.svg",
+    "flag": "",
+    "metrics": [
+     "1.1616",
+     "+0.33%",
+     "+0.0038",
+     "1.1653",
+     "1.1571",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MSL1!",
+    "label": "Micro SOL Futures",
+    "link": "/symbols/CME-MSL1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "57.40",
+     "+6.59%",
+     "+3.55",
+     "58.00",
+     "53.95",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MXL1!",
+    "label": "Micro Lumens Futures",
+    "link": "/symbols/CME-MXL1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.1199",
+     "+6.11%",
+     "+0.0069",
+     "0.1199",
+     "0.1170",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "MXP1!",
+    "label": "Micro XRP Futures",
+    "link": "/symbols/CME-MXP1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.7695",
+     "+5.41%",
+     "+0.0395",
+     "0.7695",
+     "0.7295",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "NOK1!",
+    "label": "Norwegian Krone Futures",
+    "link": "/symbols/CME-NOK1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.099375",
+     "+0.97%",
+     "+0.000950",
+     "0.099475",
+     "0.098525",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "PLN1!",
+    "label": "Polish Zloty Futures",
+    "link": "/symbols/CME-PLN1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.24054",
+     "+0.63%",
+     "+0.00150",
+     "0.24054",
+     "0.24054",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "RF1!",
+    "label": "Euro/Swiss Franc Futures",
+    "link": "/symbols/CME-RF1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.9247",
+     "−0.01%",
+     "−0.0001",
+     "0.9265",
+     "0.9231",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "RMB1!",
+    "label": "Onshore Chinese Renminbi (CNY) Futures",
+    "link": "/symbols/CME-RMB1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.14966",
+     "−0.11%",
+     "−0.00016",
+     "0.14966",
+     "0.14966",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "RP1!",
+    "label": "Euro/British Pound Futures",
+    "link": "/symbols/CME-RP1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.84300",
+     "+0.39%",
+     "+0.00325",
+     "0.84450",
+     "0.83895",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "RY1!",
+    "label": "Euro/Japanese Yen Futures",
+    "link": "/symbols/CME-RY1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "172.27",
+     "−0.08%",
+     "−0.14",
+     "172.85",
+     "171.86",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "SEK1!",
+    "label": "Swedish Krona Futures",
+    "link": "/symbols/CME-SEK1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.094750",
+     "+0.42%",
+     "+0.000400",
+     "0.095100",
+     "0.094325",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "SI1!",
+    "label": "US Dollar-Ruble Futures",
+    "link": "/symbols/RUS-SI1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "85,260",
+     "+1.60%",
+     "+1,341",
+     "85,481",
+     "85,043",
+     "Strong buy"
+    ]
+   },
+   {
+    "ticker": "SIR1!",
+    "label": "Indian Rupee/USD Futures",
+    "link": "/symbols/CME-SIR1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "108.15",
+     "−0.07%",
+     "−0.08",
+     "108.45",
+     "108.00",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "SOL1!",
+    "label": "SOL Futures",
+    "link": "/symbols/CME-SOL1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "57.45",
+     "+6.69%",
+     "+3.60",
+     "58.00",
+     "53.95",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "TRL1!",
+    "label": "Turkish Lira/US Dollar (TRY/USD) Future",
+    "link": "/symbols/CME-TRL1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "0.018095",
+     "−0.03%",
+     "−0.000005",
+     "0.018095",
+     "0.018095",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "TY1!",
+    "label": "TRY/RUB exchange rate futures",
+    "link": "/symbols/RUS-TY1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "1.594",
+     "+1.72%",
+     "+0.027",
+     "1.596",
+     "1.473",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "UC1!",
+    "label": "USD/CNY Exchange Rate Cash-Settled Futures",
+    "link": "/symbols/RUS-UC1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "6.726",
+     "−0.24%",
+     "−0.016",
+     "6.734",
+     "6.716",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "UC1!",
+    "label": "USD/CNH (Full-Sized) FX Futures",
+    "link": "/symbols/SGX-UC1!/",
+    "logo": "/static/wave2_c/b019853ffc58b353.svg",
+    "flag": "",
+    "metrics": [
+     "6.6986",
+     "−0.01%",
+     "−0.0009",
+     "6.6998",
+     "6.6949",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "USD1!",
+    "label": "US Dollar Futures",
+    "link": "/symbols/TFEX-USD1!/",
+    "logo": "/static/wave2_c/2a11f80610692019.svg",
+    "flag": "",
+    "metrics": [
+     "34.05",
+     "+0.12%",
+     "+0.04",
+     "34.06",
+     "33.99",
+     "Strong buy"
+    ]
+   },
+   {
+    "ticker": "USD1!",
+    "label": "USD Futures",
+    "link": "/symbols/KRX-USD1!/",
+    "logo": "/static/wave2_c/8b1cfc6442cfe666.svg",
+    "flag": "",
+    "metrics": [
+     "1,345.8",
+     "−0.04%",
+     "−0.5",
+     "1,347.5",
+     "1,344.7",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "USDINR1!",
+    "label": "USDINR Futures",
+    "link": "/symbols/MSEI-USDINR1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "92.3000",
+     "+0.10%",
+     "+0.0950",
+     "92.3000",
+     "92.3000",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "USDJPY1!",
+    "label": "USDJPY Futures",
+    "link": "/symbols/MSEI-USDJPY1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "161.92",
+     "+0.14%",
+     "+0.22",
+     "161.92",
+     "161.92",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "USDJPY1!",
+    "label": "USDJPY Futures",
+    "link": "/symbols/TFEX-USDJPY1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "161.30",
+     "−0.27%",
+     "−0.44",
+     "161.70",
+     "160.91",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "USDTRY1!",
+    "label": "USD/Turkish Lira Futures",
+    "link": "/symbols/BIST-USDTRY1!/",
+    "logo": "",
+    "flag": "",
+    "metrics": [
+     "51.849",
+     "−0.04%",
+     "−0.020",
+     "51.865",
+     "51.841",
+     "Buy"
+    ]
+   },
+   {
+    "ticker": "WDO1!",
+    "label": "Mini U.S. Dollar Futures",
+    "link": "/symbols/BMFBOVESPA-WDO1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "5,731.5",
+     "−0.88%",
+     "−50.5",
+     "5,762.5",
+     "5,724.5",
+     "Neutral"
+    ]
+   },
+   {
+    "ticker": "XLM1!",
+    "label": "Lumens Futures",
+    "link": "/symbols/CME-XLM1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.1226",
+     "+8.50%",
+     "+0.0096",
+     "0.1226",
+     "0.1179",
+     "Sell"
+    ]
+   },
+   {
+    "ticker": "XRP1!",
+    "label": "XRP Futures",
+    "link": "/symbols/CME-XRP1!/",
+    "logo": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "flag": "",
+    "metrics": [
+     "0.7740",
+     "+6.03%",
+     "+0.0440",
+     "0.7765",
+     "0.7310",
+     "Sell"
+    ]
+   }
+  ]
+ },
+ "long_term": {
+  "title": "Corporate bonds with a long term to maturity",
+  "description": "Riskier than short-term securities, long-term bonds still attract investors, as they offer the advantage of locked-in returns. See long-term corporate bonds below and compare coupon, yield to maturity, and other stats.",
+  "rows": [
+   {
+    "ticker": "US655844CJ57",
+    "label": "Norfolk Southern Corporation 4.1% 15-MAY-2121",
+    "link": "/symbols/BONDSCOM-US655844CJ57/",
+    "logo": "/static/wave2_c/5b28c68315424323.svg",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "2121-05-15",
+     "United States",
+     "64.59%",
+     "—",
+     "6.36%",
+     "4.100%",
+     "600 M USD",
+     "1,000.00 USD",
+     "2,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "NFSE",
+    "label": "Norfolk Southern Corporation 5.1% 01-AUG-2118",
+    "link": "/symbols/SWB-NFSE/",
+    "logo": "/static/wave2_c/5b28c68315424323.svg",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "2118-08-01",
+     "United States",
+     "80.69%",
+     "0",
+     "6.32%",
+     "5.100%",
+     "350.52 M USD",
+     "1,000.00 USD",
+     "2,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US13645RAX26",
+    "label": "Canadian Pacific Railway Company 6.125% 15-SEP-2115",
+    "link": "/symbols/BONDSCOM-US13645RAX26/",
+    "logo": "/static/wave2_c/d019585316521d72.svg",
+    "flag": "/static/wave2_c/4fb8085bfd098cb5.svg",
+    "metrics": [
+     "2115-09-15",
+     "Canada",
+     "96.20%",
+     "—",
+     "6.37%",
+     "6.125%",
+     "900 M USD",
+     "1,000.00 USD",
+     "2,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "ELEN",
+    "label": "Electricite de France, Societe Anonyme 6.0% 22-JAN-2114 RegS",
+    "link": "/symbols/DUS-ELEN/",
+    "logo": "/static/wave2_c/6b3062aa039c0abd.svg",
+    "flag": "/static/wave2_c/aef570a188325d6a.svg",
+    "metrics": [
+     "2114-01-22",
+     "France",
+     "82.41%",
+     "0",
+     "7.28%",
+     "6.000%",
+     "700 M USD",
+     "1,000.00 USD",
+     "2,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US74977SCM26",
+    "label": "Cooperatieve Rabobank U.A. 5.8% 30-SEP-2110 RegS",
+    "link": "/symbols/BONDSCOM-US74977SCM26/",
+    "logo": "/static/wave2_c/50b057125381958f.svg",
+    "flag": "/static/wave2_c/ac4b8e10ab6db762.svg",
+    "metrics": [
+     "2110-09-30",
+     "Netherlands",
+     "94.07%",
+     "—",
+     "6.15%",
+     "5.800%",
+     "291.35 M USD",
+     "1,000.00 USD",
+     "100,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US655844AV04",
+    "label": "Norfolk Southern Corporation 6.0% 15-MAR-2105",
+    "link": "/symbols/BONDSCOM-US655844AV04/",
+    "logo": "/static/wave2_c/5b28c68315424323.svg",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "2105-03-15",
+     "United States",
+     "92.43%",
+     "—",
+     "6.49%",
+     "6.000%",
+     "157.78 M USD",
+     "1,000.00 USD",
+     "1,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "CMI3671567",
+    "label": "Cummins Inc. 5.65% 01-MAR-2098",
+    "link": "/symbols/FINRA-CMI3671567/",
+    "logo": "/static/wave2_b/market-8a0d65950cf06d441a.svg",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "2098-03-01",
+     "United States",
+     "89.04%",
+     "48 K",
+     "6.35%",
+     "5.650%",
+     "165 M USD",
+     "1,000.00 USD",
+     "1,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "C3715810",
+    "label": "Travelers Group, Inc. 6.875% 15-FEB-2098",
+    "link": "/symbols/FINRA-C3715810/",
+    "logo": "",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "2098-02-15",
+     "United States",
+     "106.31%",
+     "232 K",
+     "6.46%",
+     "6.875%",
+     "250 M USD",
+     "1,000.00 USD",
+     "1,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "ROK.GD",
+    "label": "Rockwell International Corp. 5.2% 15-JAN-2098",
+    "link": "/symbols/FINRA-ROK.GD/",
+    "logo": "",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "2098-01-15",
+     "United States",
+     "79.76%",
+     "50 K",
+     "6.53%",
+     "5.200%",
+     "200 M USD",
+     "1,000.00 USD",
+     "1,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "ADM.GJ",
+    "label": "Archer-Daniels-Midland Company 6.95% 15-DEC-2097",
+    "link": "/symbols/FINRA-ADM.GJ/",
+    "logo": "/static/wave2_b/market-3ef3ed53fb9249aa29.svg",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "2097-12-15",
+     "United States",
+     "108.07%",
+     "450 K",
+     "6.42%",
+     "6.950%",
+     "156.94 M USD",
+     "1,000.00 USD",
+     "1,000.00 USD"
+    ]
+   }
+  ]
+ },
+ "investment_g": {
+  "title": "List of investment-grade corporate bonds",
+  "description": "Investors seeking steady income with lower credit risk often turn to investment-grade bonds — debt issued by companies rated BBB−/Baa3 or higher by major rating agencies. Explore such corporate bonds below and compare their yields, coupons, maturities and other data for analysis.",
+  "rows": [
+   {
+    "ticker": "USU85861AL31",
+    "label": "Stellantis Finance US, Inc. 6.45% 18-MAR-2035 RegS",
+    "link": "/symbols/BONDSCOM-USU85861AL31/",
+    "logo": "",
+    "flag": "/static/wave2_c/ac4b8e10ab6db762.svg",
+    "metrics": [
+     "9.81%",
+     "Netherlands",
+     "81.22%",
+     "—",
+     "6.450%",
+     "2035-03-18",
+     "1 B USD",
+     "1,000.00 USD",
+     "200,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US85855CAS98",
+    "label": "Stellantis Finance US, Inc. 7.4% 16-SEP-2036",
+    "link": "/symbols/BONDSCOM-US85855CAS98/",
+    "logo": "",
+    "flag": "/static/wave2_c/ac4b8e10ab6db762.svg",
+    "metrics": [
+     "9.64%",
+     "Netherlands",
+     "85.99%",
+     "—",
+     "7.400%",
+     "2036-09-16",
+     "1.25 B USD",
+     "1,000.00 USD",
+     "2,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US71654QDD16",
+    "label": "Petroleos Mexicanos 7.69% 23-JAN-2050",
+    "link": "/symbols/SWB-US71654QDD16/",
+    "logo": "/static/wave2_c/05fda2e64a663929.svg",
+    "flag": "/static/wave2_c/c17d4cb8c05e742a.svg",
+    "metrics": [
+     "9.61%",
+     "Mexico",
+     "82.18%",
+     "0",
+     "7.690%",
+     "2050-01-23",
+     "8.05 B USD",
+     "1,000.00 USD",
+     "10,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "PEMX5055132",
+    "label": "Petroleos Mexicanos 6.95% 28-JAN-2060",
+    "link": "/symbols/FINRA-PEMX5055132/",
+    "logo": "/static/wave2_c/05fda2e64a663929.svg",
+    "flag": "/static/wave2_c/c17d4cb8c05e742a.svg",
+    "metrics": [
+     "9.60%",
+     "Mexico",
+     "73.67%",
+     "26.63 M",
+     "6.950%",
+     "2060-01-28",
+     "3.8 B USD",
+     "1,000.00 USD",
+     "10,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US71654QCC42",
+    "label": "Petroleos Mexicanos 6.75% 21-SEP-2047",
+    "link": "/symbols/SWB-US71654QCC42/",
+    "logo": "/static/wave2_c/05fda2e64a663929.svg",
+    "flag": "/static/wave2_c/c17d4cb8c05e742a.svg",
+    "metrics": [
+     "9.48%",
+     "Mexico",
+     "75.38%",
+     "0",
+     "6.750%",
+     "2047-09-21",
+     "5.55 B USD",
+     "1,000.00 USD",
+     "10,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "USU85861AE97",
+    "label": "Stellantis Finance US, Inc. 6.375% 12-SEP-2032 RegS",
+    "link": "/symbols/BONDSCOM-USU85861AE97/",
+    "logo": "",
+    "flag": "/static/wave2_c/ac4b8e10ab6db762.svg",
+    "metrics": [
+     "9.45%",
+     "Netherlands",
+     "86.47%",
+     "—",
+     "6.375%",
+     "2032-09-12",
+     "700 M USD",
+     "1,000.00 USD",
+     "200,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "PXTH",
+    "label": "Petroleos Mexicanos 6.35% 12-FEB-2048",
+    "link": "/symbols/SWB-PXTH/",
+    "logo": "/static/wave2_c/05fda2e64a663929.svg",
+    "flag": "/static/wave2_c/c17d4cb8c05e742a.svg",
+    "metrics": [
+     "9.43%",
+     "Mexico",
+     "71.93%",
+     "0",
+     "6.350%",
+     "2048-02-12",
+     "1.57 B USD",
+     "1,000.00 USD",
+     "10,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US71654QBR2",
+    "label": "Petroleos Mexicanos 6.375% 23-JAN-2045",
+    "link": "/symbols/DUS-US71654QBR2/",
+    "logo": "/static/wave2_c/05fda2e64a663929.svg",
+    "flag": "/static/wave2_c/c17d4cb8c05e742a.svg",
+    "metrics": [
+     "9.31%",
+     "Mexico",
+     "74.53%",
+     "0",
+     "6.375%",
+     "2045-01-23",
+     "1.2 B USD",
+     "1,000.00 USD",
+     "10,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "ORCL6561990",
+    "label": "Oracle Corporation 8.65% 04-NOV-2046",
+    "link": "/symbols/FINRA-ORCL6561990/",
+    "logo": "/static/wave2_c/fc153c613262da73.svg",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "9.30%",
+     "United States",
+     "94.31%",
+     "14.93 M",
+     "8.650%",
+     "2046-11-04",
+     "1.5 B USD",
+     "1,000.00 USD",
+     "2,000.00 USD"
+    ]
+   },
+   {
+    "ticker": "US68389XCK90",
+    "label": "Oracle Corporation 6.9% 09-NOV-2052",
+    "link": "/symbols/BONDSCOM-US68389XCK90/",
+    "logo": "/static/wave2_c/fc153c613262da73.svg",
+    "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+    "metrics": [
+     "9.28%",
+     "United States",
+     "76.74%",
+     "—",
+     "6.900%",
+     "2052-11-09",
+     "2.5 B USD",
+     "1,000.00 USD",
+     "2,000.00 USD"
+    ]
+   }
+  ]
+ },
+ "help": [
+  {
+   "kind": "p",
+   "body": "One of the core features of Supercharts is drawing tools, which allow you to mark trends and patterns, add geometric shapes to highlight important areas, perform measurements and forecasts, calculate price levels, add comments and tables, and even use emojis.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "h2",
+   "body": "What are drawing tools?",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Drawing tools are crucial instruments for undertaking complex technical analyses. They can help you thoroughly examine an asset's performance by adding graphical elements and forecasting assets' price moves.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Drawing tools follow a standardized visual style by default. Their appearance can be customized, and they can be positioned alongside the price chart. Together with indicators, they help you personalize your analysis with slightly different approaches.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Drawings are extremely versatile — you can apply them directly over the price action or even within separate indicator panels. For example, you can draw a trendline for both price and RSI to spot divergences.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-b8aa6009dd0413f8a9.png",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "TradingView drawing tools types",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "h3",
+   "body": "Cursors",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "It all starts with pointing. It's not actually a drawing tool, but it can greatly help you in examining your Supercharts. To better navigate them, choose the cursor type you like:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Cross: The default cursor.Dot: Similar to the cross — choose whichever you like most.Arrow: The classic arrow without a crosshair.Demonstration: For enhancing your video ideas and live sessions.Magic: For adding some wizardly glamour to your analysis.Eraser: For fixing anything that isn't just how you want it to be.",
+   "image": "",
+   "items": [
+    "Cross: The default cursor.",
+    "Dot: Similar to the cross — choose whichever you like most.",
+    "Arrow: The classic arrow without a crosshair.",
+    "Demonstration: For enhancing your video ideas and live sessions.",
+    "Magic: For adding some wizardly glamour to your analysis.",
+    "Eraser: For fixing anything that isn't just how you want it to be."
+   ]
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-39417057b6521be17a.gif",
+   "items": []
+  },
+  {
+   "kind": "h3",
+   "body": "Trend tools",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "These drawing tools help you mark price movement directions and spot crucial price levels like support and resistance. You can use trendlines as you wish — not only to spot trends. It doesn't matter the purpose — sometimes a line is just a line.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "On the Supercharts, you have access to:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "TrendlineRayInfo lineExtended lineTrend angleHorizontal lineHorizontal rayVertical lineCrossline",
+   "image": "",
+   "items": [
+    "Trendline",
+    "Ray",
+    "Info line",
+    "Extended line",
+    "Trend angle",
+    "Horizontal line",
+    "Horizontal ray",
+    "Vertical line",
+    "Crossline"
+   ]
+  },
+  {
+   "kind": "p",
+   "body": "Channels are great for mapping out trading zones — both current and potential. They consist of two trendlines, creating — just like their name suggests — a channel. Some of the available channels are:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Parallel channelRegression trendFlat top/bottomDisjoint channel",
+   "image": "",
+   "items": [
+    "Parallel channel",
+    "Regression trend",
+    "Flat top/bottom",
+    "Disjoint channel"
+   ]
+  },
+  {
+   "kind": "p",
+   "body": "You can use them to make the current high and low prices more noticeable. Another option is to use them to identify potential price levels where the price might go. In essence, they are standard trendlines with some tweaks.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "The Pitchfork drawing tool plots three trendlines, creating more advanced ranges with a median trendline, an upper resistance line, and a lower support line. This drawing tool may provide you with a better understanding of potential price movement, as the price may falsely break out and then return to the previous trading channel.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Pitchforks come in different variations:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Classic pitchforkInside pitchforkSchiff pitchforkModified Schiff pitchfork",
+   "image": "",
+   "items": [
+    "Classic pitchfork",
+    "Inside pitchfork",
+    "Schiff pitchfork",
+    "Modified Schiff pitchfork"
+   ]
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-49dca8f99a5c039272.png",
+   "items": []
+  },
+  {
+   "kind": "h3",
+   "body": "Fibonacci and Gann tools",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Fibonacci tools use levels that are based on the relationships between Fibonacci numbers. They are used in the direction of the trend to identify support and resistance levels — potential buy and sell zones. Fibonacci tools come in many variations, such as:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Fibonacci retracementTrend-based fib extensionFib channelFib time zoneFib speed resistance fanTrend-based fib timeFib circlesFib spiralFib speed resistance arcsFib wedgePitchfan",
+   "image": "",
+   "items": [
+    "Fibonacci retracement",
+    "Trend-based fib extension",
+    "Fib channel",
+    "Fib time zone",
+    "Fib speed resistance fan",
+    "Trend-based fib time",
+    "Fib circles",
+    "Fib spiral",
+    "Fib speed resistance arcs",
+    "Fib wedge",
+    "Pitchfan"
+   ]
+  },
+  {
+   "kind": "p",
+   "body": "William D. Gann developed a theory that the market moves in angles. He believed that we could predict price changes by combining knowledge of geometric shapes, astrology, and mathematics. If such an idea correlates with your view on the tradingverse, we offer you the following drawing tools:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Gann boxGann square fixedGann squareGann fan",
+   "image": "",
+   "items": [
+    "Gann box",
+    "Gann square fixed",
+    "Gann square",
+    "Gann fan"
+   ]
+  },
+  {
+   "kind": "h3",
+   "body": "Patterns",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "If you spot a chart pattern, you may want to highlight it and ensure it fits perfectly with the pattern you have identified. Designed specifically for different patterns, these drawing tools help you make them look unique and informative:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "XABCD patternCypher patternHead and shoulders patternABCD patternTriangle patternThree drives patternElliott waves patterns",
+   "image": "",
+   "items": [
+    "XABCD pattern",
+    "Cypher pattern",
+    "Head and shoulders pattern",
+    "ABCD pattern",
+    "Triangle pattern",
+    "Three drives pattern",
+    "Elliott waves patterns"
+   ]
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-26ef237d8351c7274b.png",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "If you're a cycle trader or just occasionally refer to this hypothesis, you can access the following drawings and apply them as you see fit:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Cyclic linesTime cyclesSine line",
+   "image": "",
+   "items": [
+    "Cyclic lines",
+    "Time cycles",
+    "Sine line"
+   ]
+  },
+  {
+   "kind": "h3",
+   "body": "Forecasting and measurement tools",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "With these tools, you can gauge chart distances and project the past into the future to foresee price movements. Forecasting tools help you identify potential price trajectories and adjust your positions accordingly. For that, you can use:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Long and short position toolsPosition forecastBars patternGhost feedSector",
+   "image": "",
+   "items": [
+    "Long and short position tools",
+    "Position forecast",
+    "Bars pattern",
+    "Ghost feed",
+    "Sector"
+   ]
+  },
+  {
+   "kind": "p",
+   "body": "Volume-based drawing tools display trading volume to help you identify support and resistance levels. To discern potential ranges for buying the dip and selling the rip, you can use one of these tools:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Anchored VWAPFixed range volume profileAnchored volume profile",
+   "image": "",
+   "items": [
+    "Anchored VWAP",
+    "Fixed range volume profile",
+    "Anchored volume profile"
+   ]
+  },
+  {
+   "kind": "p",
+   "body": "With measurers, you can gauge time and date on your Supercharts:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Price rangeDate rangeDate and price range",
+   "image": "",
+   "items": [
+    "Price range",
+    "Date range",
+    "Date and price range"
+   ]
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-e1a4ae279a9c3c178f.png",
+   "items": []
+  },
+  {
+   "kind": "h3",
+   "body": "Geometric shapes",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "As for the classic geometric shapes, you can find and use:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "RectangleRotated rectanglePathCircleEllipsePolylineTriangleArcCurveDouble curve",
+   "image": "",
+   "items": [
+    "Rectangle",
+    "Rotated rectangle",
+    "Path",
+    "Circle",
+    "Ellipse",
+    "Polyline",
+    "Triangle",
+    "Arc",
+    "Curve",
+    "Double curve"
+   ]
+  },
+  {
+   "kind": "p",
+   "body": "Also, in this section of the drawing toolbar, you can access the following brushes and arrows:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Brush and highlighterArrow and arrow markerArrow marks",
+   "image": "",
+   "items": [
+    "Brush and highlighter",
+    "Arrow and arrow marker",
+    "Arrow marks"
+   ]
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-e03b039ca1905e215d.png",
+   "items": []
+  },
+  {
+   "kind": "h3",
+   "body": "Annotation tools",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Add notes directly to the chart, making your analysis clearer. If you need to make a price note, leave a comment, or create a table, explore the broad range of annotation tools:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "TextNotePrice notePinTableCalloutCommentPrice labelSignpost",
+   "image": "",
+   "items": [
+    "Text",
+    "Note",
+    "Price note",
+    "Pin",
+    "Table",
+    "Callout",
+    "Comment",
+    "Price label",
+    "Signpost"
+   ]
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-78b8b82b5c4184a5c2.png",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "For content creation purposes, to engage with your audience, look for the following features:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "ImageX posts and ideasIcons",
+   "image": "",
+   "items": [
+    "Image",
+    "X posts and ideas",
+    "Icons"
+   ]
+  },
+  {
+   "kind": "div",
+   "body": "",
+   "image": "/static/wave2_b/market-0265dce3b2e2ffe4d8.png",
+   "items": []
+  },
+  {
+   "kind": "h3",
+   "body": "Chart management utilities",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Measure: With this tool, you can measure the distance between bars in either direction and see the price changes. This is a helpful tool to quickly see an asset's performance over multiple bars and determine what your next take-profit and stop-loss orders might be.Zoom in: You can use this tool to magnify a particular area of the chart to scrutinize a specific section.Magnets: Make the drawings \"stick\" to the nearest price point.Strong magnet: Forces drawings to glue to the open, high, low, or close prices.Weak magnet: Allows your drawings to be placed at a distance from the price.",
+   "image": "",
+   "items": [
+    "Measure: With this tool, you can measure the distance between bars in either direction and see the price changes. This is a helpful tool to quickly see an asset's performance over multiple bars and determine what your next take-profit and stop-loss orders might be.",
+    "Zoom in: You can use this tool to magnify a particular area of the chart to scrutinize a specific section.",
+    "Magnets: Make the drawings \"stick\" to the nearest price point.Strong magnet: Forces drawings to glue to the open, high, low, or close prices.Weak magnet: Allows your drawings to be placed at a distance from the price.",
+    "Strong magnet: Forces drawings to glue to the open, high, low, or close prices.",
+    "Weak magnet: Allows your drawings to be placed at a distance from the price."
+   ]
+  },
+  {
+   "kind": "p",
+   "body": "Note: If you choose \"Snap to indicators,\" your drawings will consider overlay indicator values as attachment points, just like they do with price.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Keep drawing: Choose this if you need to add multiple objects to the chart successively. If not selected, after each drawing is placed, you will return to your cursor.Lock all drawings: This option prevents accidental movement of drawings. Each drawing can be easily moved to another place on the chart, which is sometimes undesirable. With this feature, you can make sure they stay exactly where you intend them to be. If an accidental drawing replacement happens, you can always press Ctrl + Z or Cmd + Z to undo it.Hide options: Sometimes it's easy to overdo it with drawings and indicators and get lost in all of them. To clear up your chart, even temporarily, you can hide Drawings, Indicators, Positions and orders, or All.Sync drawings options: With the Sync drawings options, you can make them appear on other layouts. To master this feature, learn more about TradingView layouts and how to leverage multi-chart setups.Remove options: Similar to Hide options, you can delete drawings, indicators, or both.",
+   "image": "",
+   "items": [
+    "Keep drawing: Choose this if you need to add multiple objects to the chart successively. If not selected, after each drawing is placed, you will return to your cursor.",
+    "Lock all drawings: This option prevents accidental movement of drawings. Each drawing can be easily moved to another place on the chart, which is sometimes undesirable. With this feature, you can make sure they stay exactly where you intend them to be. If an accidental drawing replacement happens, you can always press Ctrl + Z or Cmd + Z to undo it.",
+    "Hide options: Sometimes it's easy to overdo it with drawings and indicators and get lost in all of them. To clear up your chart, even temporarily, you can hide Drawings, Indicators, Positions and orders, or All.",
+    "Sync drawings options: With the Sync drawings options, you can make them appear on other layouts. To master this feature, learn more about TradingView layouts and how to leverage multi-chart setups.",
+    "Remove options: Similar to Hide options, you can delete drawings, indicators, or both."
+   ]
+  },
+  {
+   "kind": "h2",
+   "body": "Oh, and one last thing...",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Developing your own analysis approach is a time-consuming process, but it's definitely worth it. You are unlikely to see two traders using the same indicators with the same settings, using the same drawing tools, on the same layouts, for the same assets.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Uniqueness and personalization are the basis of successful charting. We're always here to help you find the best tools and instruments to highlight your view.",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "p",
+   "body": "Also read:",
+   "image": "",
+   "items": []
+  },
+  {
+   "kind": "ul",
+   "body": "Layouts: a quick guideHow to trade on TradingViewIntroduction to TradingView alertsHow to configure your SuperchartsIndicators: simple steps to get started",
+   "image": "",
+   "items": [
+    "Layouts: a quick guide",
+    "How to trade on TradingView",
+    "Introduction to TradingView alerts",
+    "How to configure your Supercharts",
+    "Indicators: simple steps to get started"
+   ]
+  }
+ ],
+ "calendar": [
+  [
+   {
+    "link": "/symbols/NASDAQ-MLKN/",
+    "date": "Dec17",
+    "name": "MillerKnoll, Inc.",
+    "code": "MLKN",
+    "logo": "/static/wave2_c/f79cce2b72a9fa63.svg",
+    "values": [
+     "0.43USD",
+     "0.46USD"
+    ]
+   },
+   {
+    "link": "/symbols/NYSE-LEN/",
+    "date": "Dec17",
+    "name": "Lennar Corporation",
+    "code": "LEN",
+    "logo": "/static/wave2_c/1e010dbcfc780b38.svg",
+    "values": [
+     "0.06USD",
+     "1.41USD"
+    ]
+   },
+   {
+    "link": "/symbols/NYSE-FDS/",
+    "date": "Dec17",
+    "name": "FactSet Research Systems Inc.",
+    "code": "FDS",
+    "logo": "/static/wave2_c/bec8caa385574316.svg",
+    "values": [
+     "—",
+     "5.01USD"
+    ]
+   },
+   {
+    "link": "/symbols/NYSE-ACN/",
+    "date": "Dec17",
+    "name": "Accenture plc",
+    "code": "ACN",
+    "logo": "/static/wave2_c/07d99b89a09ac7b8.svg",
+    "values": [
+     "—",
+     "3.94USD"
+    ]
+   },
+   {
+    "link": "/symbols/NYSE-GIS/",
+    "date": "Dec17",
+    "name": "General Mills, Inc.",
+    "code": "GIS",
+    "logo": "/static/wave2_c/bdbcebd5bd9cf351.svg",
+    "values": [
+     "—",
+     "0.94USD"
+    ]
+   },
+   {
+    "link": "/symbols/NASDAQ-CTAS/",
+    "date": "Dec17",
+    "name": "Cintas Corporation",
+    "code": "CTAS",
+    "logo": "/static/wave2_c/ccf27af491432182.svg",
+    "values": [
+     "—",
+     "1.37USD"
+    ]
+   }
+  ],
+  [
+   {
+    "link": "/symbols/NASDAQ-LIS/",
+    "date": "Dec16",
+    "name": "LIS Technologies Inc.",
+    "code": "LIS",
+    "logo": "",
+    "values": [
+     "NASDAQ",
+     "6.00USD"
+    ]
+   },
+   {
+    "link": "/symbols/NYSE-CNTM/",
+    "date": "Dec17",
+    "name": "ConnectM Technology Solutions Inc.",
+    "code": "CNTM",
+    "logo": "/static/wave2_c/5fbc5777fe2cad63.svg",
+    "values": [
+     "NYSE",
+     "—"
+    ]
+   }
+  ],
+  [
+   {
+    "link": "/symbols/VIE-EVN/",
+    "date": "Dec17",
+    "name": "EVN AG",
+    "code": "EVN",
+    "logo": "/static/wave2_c/30786f41ff279e09.svg",
+    "values": [
+     "−0.35USD",
+     "—"
+    ]
+   },
+   {
+    "link": "/symbols/ASX-SGLLV/",
+    "date": "Dec17",
+    "name": "Ricegrowers Ltd. Class B",
+    "code": "SGLLV",
+    "logo": "/static/wave2_c/3918a6f8cf56b0e1.svg",
+    "values": [
+     "0.10USD",
+     "0.18USD"
+    ]
+   },
+   {
+    "link": "/symbols/TSX-SVA/",
+    "date": "Dec17",
+    "name": "Sernova Biotherapeutics Inc",
+    "code": "SVA",
+    "logo": "/static/wave2_c/8af1a03a47312920.svg",
+    "values": [
+     "−0.01USD",
+     "−0.01USD"
+    ]
+   },
+   {
+    "link": "/symbols/NASDAQ-MLKN/",
+    "date": "Dec17",
+    "name": "MillerKnoll, Inc.",
+    "code": "MLKN",
+    "logo": "/static/wave2_c/f79cce2b72a9fa63.svg",
+    "values": [
+     "0.43USD",
+     "0.46USD"
+    ]
+   },
+   {
+    "link": "/symbols/NYSE-LEN/",
+    "date": "Dec17",
+    "name": "Lennar Corporation",
+    "code": "LEN",
+    "logo": "/static/wave2_c/1e010dbcfc780b38.svg",
+    "values": [
+     "0.06USD",
+     "1.41USD"
+    ]
+   },
+   {
+    "link": "/symbols/TSE-2678/",
+    "date": "Dec17",
+    "name": "ASKUL Corporation",
+    "code": "2678",
+    "logo": "/static/wave2_c/1067c4c90b77f526.svg",
+    "values": [
+     "0.05USD",
+     "0.03USD"
+    ]
+   }
+  ],
+  [
+   {
+    "link": "/symbols/ASX-CDV/",
+    "date": "Dec17",
+    "name": "Charter Hall Deep Value Yield REIT Units",
+    "code": "CDV",
+    "logo": "",
+    "values": [
+     "ASX",
+     "5.00AUD"
+    ]
+   },
+   {
+    "link": "/symbols/NAG-680A/",
+    "date": "Dec17",
+    "name": "Pi PHOTONICS, Inc.",
+    "code": "680A",
+    "logo": "",
+    "values": [
+     "NAG",
+     "1,010.00JPY"
+    ]
+   },
+   {
+    "link": "/symbols/TSE-677A/",
+    "date": "Dec17",
+    "name": "FOLIO Holdings Co.,Ltd.",
+    "code": "677A",
+    "logo": "",
+    "values": [
+     "TSE",
+     "780.00JPY"
+    ]
+   },
+   {
+    "link": "/symbols/BSE-FIBE/",
+    "date": "Dec17",
+    "name": "SOCIAL WORTH TECHNOLOGIES LIMITED",
+    "code": "FIBE",
+    "logo": "",
+    "values": [
+     "BSE",
+     "179.00INR"
+    ]
+   },
+   {
+    "link": "/symbols/NSE-LALBABA/",
+    "date": "Dec17",
+    "name": "Lalbaba Engineering Limited",
+    "code": "LALBABA",
+    "logo": "",
+    "values": [
+     "NSE",
+     "422.00INR"
+    ]
+   },
+   {
+    "link": "/symbols/TSXV-AQM/",
+    "date": "Dec17",
+    "name": "Aquitaine Metals Corp.",
+    "code": "AQM",
+    "logo": "",
+    "values": [
+     "TSXV",
+     "7.00CAD"
+    ]
+   }
+  ]
+ ],
+ "bonds": [
+  {
+   "heading": "Short-term",
+   "rows": [
+    {
+     "link": "/symbols/BONDSCOM-US44891CDU45/",
+     "label": "Hyundai Capital America, Inc. 4.875% 23-JUN-2027 RegS",
+     "logo": "",
+     "stats": [],
+     "summary": "HHyundai Capital America, Inc. 4.875% 23-JUN-2027 RegSUS44891CDU455.17%Jun 23, 2027"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US69371RT890/",
+     "label": "PACCAR Financial Corp. 4.25% 23-JUN-2027",
+     "logo": "",
+     "stats": [],
+     "summary": "PPACCAR Financial Corp. 4.25% 23-JUN-2027US69371RT8904.58%Jun 23, 2027"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US892331AS81/",
+     "label": "Toyota Motor Corp. 4.186% 30-JUN-2027",
+     "logo": "/static/wave2_c/f282db9595ac608c.svg",
+     "stats": [],
+     "summary": "Toyota Motor Corp. 4.186% 30-JUN-2027US892331AS814.70%Jun 30, 2027"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US233331BM83/",
+     "label": "DTE Energy Company 4.95% 01-JUL-2027",
+     "logo": "/static/wave2_c/f269b09f223e02fa.svg",
+     "stats": [],
+     "summary": "DTE Energy Company 4.95% 01-JUL-2027US233331BM835.29%Jul 1, 2027"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US65535HBR93/",
+     "label": "Nomura Holdings, Inc. 5.594% 02-JUL-2027",
+     "logo": "/static/wave2_c/f8c81fee40c034bb.svg",
+     "stats": [],
+     "summary": "Nomura Holdings, Inc. 5.594% 02-JUL-2027US65535HBR935.18%Jul 2, 2027"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US02665WFK27/",
+     "label": "American Honda Finance Corp. 4.9% 09-JUL-2027",
+     "logo": "",
+     "stats": [],
+     "summary": "AAmerican Honda Finance Corp. 4.9% 09-JUL-2027US02665WFK275.12%Jul 9, 2027"
+    }
+   ]
+  },
+  {
+   "heading": "Long-term",
+   "rows": [
+    {
+     "link": "/symbols/BONDSCOM-US655844CJ57/",
+     "label": "Norfolk Southern Corporation 4.1% 15-MAY-2121",
+     "logo": "/static/wave2_c/5b28c68315424323.svg",
+     "stats": [],
+     "summary": "Norfolk Southern Corporation 4.1% 15-MAY-2121US655844CJ576.37%May 15, 2121"
+    },
+    {
+     "link": "/symbols/SWB-NFSE/",
+     "label": "Norfolk Southern Corporation 5.1% 01-AUG-2118",
+     "logo": "/static/wave2_c/5b28c68315424323.svg",
+     "stats": [],
+     "summary": "Norfolk Southern Corporation 5.1% 01-AUG-2118NFSE6.32%Aug 1, 2118"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US13645RAX26/",
+     "label": "Canadian Pacific Railway Company 6.125% 15-SEP-2115",
+     "logo": "/static/wave2_c/d019585316521d72.svg",
+     "stats": [],
+     "summary": "Canadian Pacific Railway Company 6.125% 15-SEP-2115US13645RAX266.38%Sep 15, 2115"
+    },
+    {
+     "link": "/symbols/DUS-ELEN/",
+     "label": "Electricite de France, Societe Anonyme 6.0% 22-JAN-2114 RegS",
+     "logo": "/static/wave2_c/6b3062aa039c0abd.svg",
+     "stats": [],
+     "summary": "Electricite de France, Societe Anonyme 6.0% 22-JAN-2114 RegSELEN7.28%Jan 22, 2114"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US74977SCM26/",
+     "label": "Cooperatieve Rabobank U.A. 5.8% 30-SEP-2110 RegS",
+     "logo": "/static/wave2_c/50b057125381958f.svg",
+     "stats": [],
+     "summary": "Cooperatieve Rabobank U.A. 5.8% 30-SEP-2110 RegSUS74977SCM266.15%Sep 30, 2110"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US655844AV04/",
+     "label": "Norfolk Southern Corporation 6.0% 15-MAR-2105",
+     "logo": "/static/wave2_c/5b28c68315424323.svg",
+     "stats": [],
+     "summary": "Norfolk Southern Corporation 6.0% 15-MAR-2105US655844AV046.49%Mar 15, 2105"
+    }
+   ]
+  },
+  {
+   "heading": "Floating-rate",
+   "rows": [
+    {
+     "link": "/symbols/FINRA-MET.IS/",
+     "label": "MetLife, Inc. 10.75% 01-AUG-2039",
+     "logo": "/static/wave2_c/25202e0ac4856471.svg",
+     "stats": [],
+     "summary": "MetLife, Inc. 10.75% 01-AUG-2039MET.IS—10.75%"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US225401BB38/",
+     "label": "Credit Suisse Group AG 9.016% 15-NOV-2033 144A",
+     "logo": "/static/wave2_c/c7cd215b7c7f392c.svg",
+     "stats": [],
+     "summary": "Credit Suisse Group AG 9.016% 15-NOV-2033 144AUS225401BB38—9.02%"
+    },
+    {
+     "link": "/symbols/FINRA-CS5501682/",
+     "label": "Credit Suisse Group AG 9.016% 15-NOV-2033 RegS",
+     "logo": "/static/wave2_c/c7cd215b7c7f392c.svg",
+     "stats": [],
+     "summary": "Credit Suisse Group AG 9.016% 15-NOV-2033 RegSCS5501682—9.02%"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US0641598S88/",
+     "label": "Bank of Nova Scotia 8.625% 27-OCT-2082",
+     "logo": "/static/wave2_c/14c9d24a5cdd1c14.svg",
+     "stats": [],
+     "summary": "Bank of Nova Scotia 8.625% 27-OCT-2082US0641598S88—8.63%"
+    },
+    {
+     "link": "/symbols/BONDSCOM-US29250NBT19/",
+     "label": "Enbridge Inc. 8.5% 15-JAN-2084",
+     "logo": "/static/wave2_c/f80ea54c44449d03.svg",
+     "stats": [],
+     "summary": "Enbridge Inc. 8.5% 15-JAN-2084US29250NBT19—8.50%"
+    },
+    {
+     "link": "/symbols/FWB-XS285296650/",
+     "label": "Magellan Capital Holdings PLC 8.375% 08-JUL-2029 RegS",
+     "logo": "",
+     "stats": [],
+     "summary": "MMagellan Capital Holdings PLC 8.375% 08-JUL-2029 RegSXS285296650—8.38%"
+    }
+   ]
+  },
+  {
+   "heading": "Fixed-rate",
+   "rows": [
+    {
+     "link": "/symbols/FINRA-VLO.IF/",
+     "label": "Valero Energy Corporation 10.5% 15-MAR-2039",
+     "logo": "/static/wave2_c/5817de03307169fe.svg",
+     "stats": [],
+     "summary": "Valero Energy Corporation 10.5% 15-MAR-2039VLO.IF6.05%10.50%"
+    },
+    {
+     "link": "/symbols/FINRA-MO.HH/",
+     "label": "Altria Group, Inc. 10.2% 06-FEB-2039",
+     "logo": "/static/wave2_c/db71f246f0316641.svg",
+     "stats": [],
+     "summary": "Altria Group, Inc. 10.2% 06-FEB-2039MO.HH6.69%10.20%"
+    },
+    {
+     "link": "/symbols/FINRA-PEMX5666477/",
+     "label": "Petroleos Mexicanos 10.0% 07-FEB-2033",
+     "logo": "/static/wave2_c/05fda2e64a663929.svg",
+     "stats": [],
+     "summary": "Petroleos Mexicanos 10.0% 07-FEB-2033PEMX56664778.10%10.00%"
+    },
+    {
+     "link": "/symbols/FINRA-F.GU/",
+     "label": "Ford Motor Company 9.98% 15-FEB-2047",
+     "logo": "/static/wave2_c/1045f25a7b1cd19f.svg",
+     "stats": [],
+     "summary": "Ford Motor Company 9.98% 15-FEB-2047F.GU7.96%9.98%"
+    },
+    {
+     "link": "/symbols/FINRA-MO.HA/",
+     "label": "Altria Group, Inc. 9.95% 10-NOV-2038",
+     "logo": "/static/wave2_c/db71f246f0316641.svg",
+     "stats": [],
+     "summary": "Altria Group, Inc. 9.95% 10-NOV-2038MO.HA6.60%9.95%"
+    },
+    {
+     "link": "/symbols/FINRA-ACE.GD/",
+     "label": "ACE Capital Trust II 9.7 % 2000-1.4.30 Gtd",
+     "logo": "",
+     "stats": [],
+     "summary": "AACE Capital Trust II 9.7 % 2000-1.4.30 GtdACE.GD5.86%9.70%"
+    }
+   ]
+  }
+ ],
+ "empty": "/static/wave2_b/market-0e2811976a42b97819.svg",
+ "flag": "/static/wave2_c/71bfd6b1db0f03e8.svg",
+ "earnings_icons": [
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><path fill=\"currentColor\" d=\"M9 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm8 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm5 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><path fill=\"currentColor\" d=\"M10 5h8V3h1v2h.5A3.5 3.5 0 0 1 23 8.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 5 19.5v-11A3.5 3.5 0 0 1 8.5 5H9V3h1v2Zm12 5V8.5A2.5 2.5 0 0 0 19.5 6h-11A2.5 2.5 0 0 0 6 8.5V10h16ZM6 11v8.5A2.5 2.5 0 0 0 8.5 22h11a2.5 2.5 0 0 0 2.5-2.5V11H6Z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><path fill=\"currentColor\" d=\"M17.7 8l-6 6 6 6-.7.7-6.7-6.7L17 7.3l.7.7z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><path fill=\"currentColor\" d=\"m11 7.3 6.7 6.7-6.7 6.7-.7-.7 6-6-6-6 .7-.7Z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><path fill=\"currentColor\" d=\"M11.88 4.23a10.04 10.04 0 0 1 4.24 0h-.02c.4.75.76 1.69 1.05 2.77h1.04c-.23-.9-.5-1.7-.81-2.42A10 10 0 0 1 21.14 7h1.35A10.98 10.98 0 0 0 5.5 7h1.35a10 10 0 0 1 3.76-2.42c-.3.72-.58 1.53-.8 2.42h1.03c.29-1.08.65-2.02 1.05-2.76l-.02-.01ZM11.9 23.76c-.4-.74-.76-1.68-1.05-2.76H9.8c.23.9.5 1.7.81 2.42A10 10 0 0 1 6.86 21H5.5a10.98 10.98 0 0 0 16.98 0h-1.35a10 10 0 0 1-3.76 2.42c.3-.72.58-1.53.8-2.42h-1.03c-.29 1.08-.65 2.02-1.05 2.76l.02.01a10.04 10.04 0 0 1-4.24 0h.02ZM11 17.61c-.86.94-2.35 1.39-3.82 1.39-3 0-5.18-2.18-5.18-5 0-2.8 2.13-5 5.02-5 1.56 0 2.82.53 3.71 1.46l-1.08 1.13a3.55 3.55 0 0 0-2.63-1.05A3.37 3.37 0 0 0 3.59 14c0 1.96 1.4 3.46 3.58 3.46.86 0 1.75-.18 2.3-.63v-2.15H7.05v-1.5H11v4.43ZM18 19v-1.5h-4.15c.18-.69.84-1.18 1.5-1.68l.56-.42c1.32-1.04 2-1.88 2-3.45C17.91 10 16.58 9 15.06 9 13.34 9 12 10.27 12 12.17h1.42c.01-1.04.72-1.67 1.63-1.67.9 0 1.44.62 1.44 1.5 0 .99-.58 1.54-1.52 2.28l-.52.4c-1.2.93-2.45 1.89-2.45 3.77V19h6ZM22.5 19c2.05 0 3.5-1.54 3.5-3.73v-2.54C26 10.54 24.55 9 22.5 9S19 10.54 19 12.73v2.54c0 2.19 1.45 3.73 3.5 3.73Zm0-1.48c-1.18 0-2-.83-2-2.25v-2.54c0-1.4.82-2.25 2-2.25 1.18 0 2 .84 2 2.25v2.54c0 1.42-.82 2.25-2 2.25Z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 18 18\" width=\"18\" height=\"18\" fill=\"none\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M5.53 4.47 4.468 5.53 7.939 9l-3.47 3.47 1.06 1.06L9 10.06l3.47 3.47 1.06-1.06L10.06 9l3.47-3.47-1.06-1.06L9 7.94z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><path fill=\"currentColor\" d=\"M14 8v7h-4v1h5V8h-1Z\"></path><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M25 14a11 11 0 1 1-22 0 11 11 0 0 1 22 0Zm-1 0a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 18 18\" width=\"18\" height=\"18\"><path fill=\"currentColor\" d=\"M3.92 7.83 9 12.29l5.08-4.46-1-1.13L9 10.29l-4.09-3.6-.99 1.14Z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 28 28\" width=\"28\" height=\"28\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M7 16.5a2.5 2.5 0 0 1 2-2.45V6h1v8.05a2.5 2.5 0 0 1 0 4.9V22H9V18.95a2.5 2.5 0 0 1-2-2.45Zm1 0a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm10-10V6h1V9.05a2.5 2.5 0 0 1 0 4.9V22h-1v-8.05a2.5 2.5 0 0 1 0-4.9V6.5Zm.5 3.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z\"></path></svg>",
+  "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 120 120\" width=\"120\" height=\"120\"><path fill=\"currentColor\" d=\"M42 23h-2.66l.74 2.56 3.52 12.1a72.49 72.49 0 0 0-31.9 15.82l2.6 3.04a68.49 68.49 0 0 1 30.42-15l4.32 14.85a53.21 53.21 0 0 0-26.43 14.2l2.78 2.87a49.16 49.16 0 0 1 24.77-13.21l4.33 14.9a38.67 38.67 0 0 0-21.86 10.41l2.74 2.92a34.6 34.6 0 0 1 20.25-9.43l1.61 5.53 1.94 6.66 1.9-6.67 1.57-5.5a34.63 34.63 0 0 1 19.99 9.4l2.74-2.9a38.69 38.69 0 0 0-21.61-10.4L68 60.26a49.19 49.19 0 0 1 24.6 13.19l2.78-2.88A53.23 53.23 0 0 0 69.11 56.4l4.25-14.86a68.49 68.49 0 0 1 30.34 14.98l2.6-3.04a72.49 72.49 0 0 0-31.84-15.8l3.46-12.13.73-2.55H42Zm17.13 53.78L44.66 27h28.69L59.13 76.78ZM63 98.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z\"></path></svg>"
+ ]
+}

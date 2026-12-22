@@ -1,0 +1,24 @@
+{% extends 'work_shared.html' %}
+{% block panel %}
+{% set master=profile.handle=='alexchilton' %}
+<section class="wc-person wc-b3-person {{ 'master' if master }}">
+<div class="wc-person-cover" style="background-image:url('{{ profile.cover }}')">
+<div class="wc-portrait"><img src="{{ profile.avatar }}" alt="{{ title }}">{% if master %}<div><img src="/static/wave2_c/7933ad71498490f37db825d5.svg" alt="">Notebooks Master<br>72 of 56,567</div>{% endif %}</div>
+<div><small>{{ profile.handle }}</small><h1>{{ title }}</h1>
+{% if master %}<small>I need a topic for Msc if anyone has! -&gt; phd...</small><p>{{ symbol('person',18) }}Pronouns: he/him</p><p>{{ symbol('work',18) }}Software Engineer</p><p>{{ symbol('pin_drop',18) }}Bern, Canton of Bern, Switzerland</p>{% endif %}
+<p>{{ symbol('date_range',18) }}{{ profile.joined }}</p>
+{% if not master %}<p>{{ symbol('corporate_fare',18) }}<a class="wc-link" href="/organizations/ieee-cs-nirma">IEEE Computer Society Nirma</a></p>{% endif %}</div></div>
+<nav class="wc-tabs">{% for label,count in tabs.items() %}<a class="{{ 'active' if section==label|lower }}" href="/{{ profile.handle }}{{ '/'~label|lower if not loop.first }}">{{ label }}{% if count %} ({{ count+(1 if label=='Followers' and following else 0) }}){% endif %}</a>{% endfor %}</nav>
+<div class="wc-person-body"><article>
+{% if section=='about' %}{% if master %}
+<h2>Kaggle Achievements</h2><div class="wc-tiers">
+{% for category,tier,icon,medals,rank,total,high in [('Datasets','Expert','7941fb717c49af35bf03f121',[0,2,1],245,'12,722',243),('Notebooks','Master','7933ad71498490f37db825d5',[5,5,4],72,'56,567',71)] %}
+<section><img src="/static/wave2_c/{{ icon }}.svg" alt="">{{ category }}<br>{{ tier }}<h3>Medals</h3>{% for amount in medals %}{% if amount %}<span class="wc-medal m{{ loop.index }}">{{ amount }}</span>{% endif %}{% endfor %}<hr><h3>Rank</h3><div class="wc-rank-pair"><div>{{ rank }}<br><small>of {{ total }}</small></div><div>{{ high }}<br><small>Highest ever</small></div></div></section>{% endfor %}</div>
+{% else %}<h2>Bio</h2><p>No bio yet...</p><p>Quietly working away</p><hr>
+{% if profile.handle=='ridham0512' %}<h2>Public activity</h2><img class="wc-activity" src="/static/wave2_c/public-activity.svg" alt="Public activity from January to December"><hr><h2>Followers ({{ 1+following }})</h2><p>Blixture</p><hr>{% endif %}
+<h2>Badges</h2>{% if profile.handle=='ridham0512' %}<img width="60" src="/static/wave2_c/852b6546ca8e9a1e4b85872d.svg" alt="Badge">{% endif %}<img width="60" src="/static/wave2_c/c8a443ecb31bc0d0a02da495.svg" alt="Badge"><hr>{% endif %}
+{% else %}<h2>{{ section|title }}</h2>{% if section=='followers' and following %}<a class="wc-link" href="/demo_kaggler">Jordan Chen</a>{% endif %}
+{% if section=='followers' and profile.handle=='ridham0512' %}<p>Blixture</p>{% else %}{% for entry in items %}<p><a class="wc-link" href="{{ entry.href }}">{{ entry.title }}</a></p>{% else %}<p>No results found</p>{% endfor %}{% endif %}{% endif %}</article>
+<aside>{% if g.guest %}<a href="/account/login" class="wc-btn dark">Follow</a>{% else %}<form method="post" action="/{{ profile.handle }}/about"><button class="wc-btn dark">{{ 'Following' if following else 'Follow' }}</button></form>{% endif %}<button aria-label="More options" data-share="/{{ profile.handle }}">{{ symbol('more_vert') }}</button>
+{% if master %}<div class="wc-socials">{% for label in ['alexchilton','LinkedIn','https://alexchilton.github.io/'] %}<button class="wc-link" data-boundary="{{ label }}">{{ label }}</button>{% endfor %}</div>{% endif %}</aside></div></section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% from '_client_icons.html' import glyph %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{title}}</title>
+<link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/workplace.css"><link rel="stylesheet" href="/static/client.css"></head>
+<body class="client"><header><a class="lockup" href="/wc/home"><img src="/static/client/zoom-logo.svg" width="88" alt="Zoom"><b>Workplace</b></a>
+{% if title in ('Home','Contacts','Calendar') %}<span style="flex:1"></span>{% else %}<a href="/billing/discover_more_products">Discover products {{glyph(8)}}</a><a href="/pricing">Pricing</a>
+<form action="/search"><label>{{glyph(6)}}<input type="search" name="q" required aria-label="Search" placeholder="Search  (⌘K)"></label></form>
+<a href="/account">Admin Center</a><a class="download" href="/download">Download</a><a class="primary" href="/billing">Upgrade</a><a aria-label="Activity Center" href="/hub/home?view=通知">{{glyph(7)}}</a>
+{% endif %}<details><summary class="avatar" aria-label="Profile options">{{current_user.last_name[0]|lower}}</summary><div><strong>{{current_user.display_name}}</strong><p>{{current_user.email}}</p><a href="/profile">My Profile</a><form method="post" action="/account/logout"><button>Sign Out</button></form></div></details></header>
+<aside>{% for label,path in [('Home','/wc/home'),('Chat','/wc/chat'),('Calendar','/wc/calendar'),('Contacts','/wc/contacts'),('More','/hub/home'),('Settings','/profile/setting')] %}<a href="{{path}}" class="{{'active' if title==label or (thread and label=='Chat')}}">{{glyph(loop.index0)}}{{{'Home':'主页','Chat':'聊天','Calendar':'日历','Contacts':'联系人','More':'更多','Settings':'设置'}[label] if request.path in ['/app/wc/home','/app/wc/calendar','/app/wc/meetings'] else label}}</a>{% if label=='Contacts' and title=='Home' %}<a href="/app/wc/home?panel=phone" id="phone-entry" {{'hidden' if request.path=='/app/wc/home'}}>Phone</a>{% endif %}{% endfor %}</aside>
+<main>{% block content %}{% endblock %}</main>
+<script>document.addEventListener('keydown',event=>{if((event.metaKey||event.ctrlKey)&&event.key==='k'){event.preventDefault();document.querySelector('.client>header input')?.focus()}})</script>
+</body></html>

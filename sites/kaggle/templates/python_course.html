@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="/static/learning.css">
+<header class="learn-hero"><div><h1>{{ course.title }}</h1><p>{{ course.description }}</p>
+<button class="nb-btn nb-black" data-start="{{ upcoming }}" data-tutorial="{{ lessons[upcoming-1].tutorial }}">{{ 'Resume Course' if course.started else 'Begin Course' }}</button>
+{% if course.started %}<span>{{ done }} of {{ lessons|length }} completed</span>{% else %}5 hours{% endif %}</div><img width="140" height="140" src="{{ course.image }}" alt=""></header>
+<nav class="nb-tabs"><a aria-current="page" href="/learn/python">Courses</a><a href="/discussions?q=Python">Discussions</a></nav>
+<div class="learn-split"><section><div class="lesson-line"><h2>Lessons</h2><b>Tutorial</b><b>Exercise</b></div>
+{% for item in lessons %}<div class="lesson-line"><a href="{{ item.tutorial }}"><strong>{{ item.position }}. {{ item.title }}</strong><p>{{ item.summary }}</p></a><a aria-label="Tutorial: {{ item.title }}" href="{{ item.tutorial }}">{{ sym('check_circle' if item.done else 'local_library') }}</a><a aria-label="Exercise: {{ item.title }}" href="{{ item.exercise }}">{{ sym('code') }}</a></div>{% endfor %}</section>
+<aside><strong>Builds on</strong><a href="/learn/intro-to-programming">Intro to Programming</a><strong>Preparation for</strong><a href="/learn/intro-to-machine-learning">Intro to Machine Learning</a><a href="/learn/pandas">Pandas</a><a href="/learn/intro-to-sql">Intro to SQL</a><strong>Hours to earn certificate</strong><p>5 (estimated)</p><strong>Cost</strong><p>No cost, like all Kaggle Learn Courses</p><strong>Instructor</strong><p>Colin Morris</p></aside></div>

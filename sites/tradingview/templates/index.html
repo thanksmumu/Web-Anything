@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import icon %}
+{% block title %}TradingView — Track All Markets{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/home.css"><link rel="stylesheet" href="/static/earth.css">{% endblock %}
+{% macro heading(label,route) %}<h2><a href="{{ destination(route,label) }}">{{ label }} {{ icon('next') }}</a></h2>{% endmacro %}
+{% macro button(item) %}<button aria-label="Boost" aria-pressed="{{ 'true' if current_user.signed_in and current_user.username == 'demo_trader' and item.boosted else 'false' }}" data-boost="{{ item.id }}">{{ icon('boost') }}<span>{{ item.boosts+item.boosted }}</span></button>{% endmacro %}
+{% macro feed(group,label,route) %}
+<section class="tv-feed">{{ heading(label,route) }}
+{% if group in ['ideas','scripts'] %}<div class="tv-sort"><button class="chosen">Editors' picks</button><button>Popular</button></div>{% endif %}
+<div class="tv-carousel"><button aria-label="Previous" hidden>{{ icon('arrow') }}</button><div class="tv-cards">
+{% for item in sections[group] %}
+{% set link=destination(item.href,item.title,item.id) %}
+<article data-order="{{ loop.index }}" data-score="{{ item.boosts }}">
+  <a href="{{ link }}" class="tv-story">{% if item.image %}<img loading="lazy" src="{{ item.image }}" alt="">{% endif %}<strong>{{ item.title }}</strong><p>{{ item.description }}</p></a>
+  <div><a href="{{ destination(item.profile,item.author) }}">{{ item.author }}<time>{{ item.stamp }}</time></a><a href="{{ link }}#comments">{{ icon('comment') }}{{ item.comments }}</a>{{ button(item) }}</div>
+</article>
+{% endfor %}</div><button aria-label="Next">{{ icon('arrow') }}</button></div></section>
+{% endmacro %}
+{% macro symbol(item) %}<a class="tv-symbol" href="{{ destination(item.href,item.title,item.id) }}">{% if item.image %}<img loading="lazy" src="{{ item.image }}" alt="">{% endif %}<span>{{ item.description }}<small>{{ item.title }}</small></span></a>{% endmacro %}
+{% macro stories(group,title,route) %}<section>{{ heading(title,route) }}<div class="tv-news">{% for item in sections[group][:12] %}<a href="{{ destination(item.href,item.title,item.id) }}"><small>{% if item.image %}<img src="{{ item.image }}" loading="lazy" alt="">{% endif %}{{ item.author }}</small>{{ item.title }}</a>{% endfor %}</div></section>{% endmacro %}
+{% block content %}
+<div class="tv-hero"><div class="tv-stage">
+<div class="tv-earth" aria-hidden="true">
+  <video muted playsinline loop preload="auto" src="/static/shared/earth.a31bd806ce06fca5ae44.webm"></video>
+  <video muted playsinline autoplay src="/static/shared/earth-intro.6936baf38ebebd56f582.webm"></video>
+</div>
+<script src="/static/earth.js" defer></script>
+<div class="tv-promo">
+<h1>Where the world does markets</h1><p>Join 100 million traders and investors taking the future into their own hands.</p>
+<a class="tv-slash" href="{{ destination('/pricing/?source=promo_go_pro_button','Get started for free') }}">Get started for free</a>
+<small>$0 forever, no credit card needed</small></div>
+<a class="tv-down" href="#market-summary" aria-label="Market summary">{{ icon('arrow') }}</a></div></div>
+<div class="tv-home" id="market-summary">
+{% set symbols=sections.symbols %}
+{{ heading('Market summary','/markets/') }}
+<div class="tv-summary"><div class="tv-main-chart">{{ symbol(symbols[0]) }}<img src="/static/shared/chart0.svg" alt="S&P 500"></div>
+<div><b>Major indices</b>{% for row in symbols[1:7] %}{{ symbol(row) }}{% endfor %}<a class="tv-more" href="{{ destination('/markets/indices/','Major indices') }}">See all major indices</a></div>
+{% for offset,end,chart,name,route in [(7,10,2,'crypto coins','/markets/cryptocurrencies/prices-all/'),(10,15,4,'futures','/markets/futures/quotes-all/'),(15,18,none,'bonds','/markets/bonds/')] %}
+<div>{% if chart %}{{ symbol(symbols[offset]) }}<img class="tv-spark" src="/static/shared/chart{{ chart }}.svg" alt="">{% else %}<b>US yield curve</b><p>Investment grade corporate bonds</p>{% endif %}
+{% for row in symbols[offset+(1 if chart else 0):end] %}{{ symbol(row) }}{% endfor %}<a class="tv-more" href="{{ destination(route,name) }}">See all {{ name }}</a></div>{% endfor %}</div>
+{{ heading('Featured IPOs','/ipo-calendar/?countries=us') }}<div class="tv-trends">{% for row in sections.ipo %}{{ symbol(row) }}{% endfor %}</div>
+{{ feed('ideas','Community ideas','/ideas/') }}{{ feed('scripts','Indicators and strategies','/scripts/') }}{{ stories('news0','Top stories','/news/') }}
+{% for group,label,slug,category in [('stocks','US stocks','stocks-usa','Stocks'),('crypto','Crypto','cryptocurrencies','Crypto'),('futures','Futures and commodities','futures','Futures'),('forex','Forex and currencies','currencies','Forex')] %}
+{% set route='/markets/'+slug+'/' %}<section class="tv-market">{{ heading(label,route) }}
+{% set group_symbols=symbols|selectattr('category','equalto',category)|list %}
+{% if group_symbols %}<h3>Community trends</h3><div class="tv-trends">{% for row in group_symbols[:10] %}{{ symbol(row) }}{% endfor %}</div>{% endif %}
+{{ feed(group,'Trade ideas',route+'ideas/') }}{{ stories('news'~loop.index,label+' news',route+'news/') }}</section>{% endfor %}
+{{ heading('Economy','/markets/world-economy/') }}{{ heading('Trading and brokers','/brokers/') }}
+</div>
+{% if panel or preview %}<dialog class="tv-modal" data-start><button data-back aria-label="Close">×</button>
+{% if preview %}<h2>{{ preview.title }}</h2>{% if preview.image %}<img src="{{ preview.image }}" alt="">{% endif %}<p>{{ preview.description }}</p><strong>{{ preview.author }}</strong>{% if preview.category in ['Ideas','Scripts'] %}{{ button(preview) }}{% endif %}
+{% else %}<h2>{{ panel }}</h2>{% if panel.startswith('Get started') or panel=='Pricing' %}<p>$0 forever, no credit card needed</p><button class="tv-confirm" data-login>Log in</button>{% else %}<div class="tv-panel-links">{% for group in nav_items if group.label==panel %}{% for entry in group.links %}<a href="{{ destination(entry.href,entry.label) }}">{{ entry.label }}</a>{% endfor %}{% else %}<button class="tv-confirm" data-open-search>Search</button>{% endfor %}</div>{% endif %}{% endif %}</dialog>{% endif %}
+{% endblock %}

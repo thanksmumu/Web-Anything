@@ -1,0 +1,11 @@
+{% extends 'near_me_layout.html' %}
+{% from '_address.html' import address with context %}
+{% block title %}Order Food Online | Food Delivery App | Uber Eats{% endblock %}
+{% block content %}
+<div class="wc-entry">
+  {% if not address_set %}<h1>Order your favorites with Uber Eats</h1>{{address()}}
+  {% else %}<h1>Restaurants near me</h1>
+  <button class="pill" data-open="ue-address">{{icon('point')}} {{prefs.address}} {{icon('chevron',16)}}</button>{% endif %}
+  <nav class="wc-links"><a href="/near-me#stores">Restaurants near me</a><a href="/near-me/grocery#stores">Shop groceries</a><a href="/near-me/retail#stores">Retail delivery near me</a><a href="/pickup/near-me">Pickup near me</a></nav>
+</div>
+{% endblock %}

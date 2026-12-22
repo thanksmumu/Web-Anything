@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<h2>{{ '此链接将前往 Reddit 以外的网站。' if destination else '此链接不可用。' }}</h2>{% if destination %}<p>{{ destination }}</p>{% endif %}<a href="/">返回 Reddit</a>{% endblock %}

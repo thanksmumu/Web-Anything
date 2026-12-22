@@ -1,0 +1,8 @@
+{% extends 'workplace.html' %}{% block content %}
+
+<section class="chat"><div class="tools"><h1>{{recipient}}</h1><a class="primary" href="/start/videomeeting{% if thread.startswith('dm') %}?contact={{thread[2:]}}{% endif %}">开始会议</a></div>
+<div class="history">{% for message in messages %}<article id="message-{{message.id}}"><span class="avatar">{{message.author[0]}}</span><div><b>{{message.author}}</b>　<small class="muted">{{message.stamp}}</small>{% if message.quote %}<blockquote><a href="#message-{{message.parent}}">{{message.quote}}</a></blockquote>{% endif %}<p>{{message.body}}</p><button type="button" data-reply="{{message.id}}">回复</button></div></article>{% endfor %}<div id="latest"></div></div>
+<form class="composer" method="post"><div hidden><span></span>　<button type="button" id="cancel">取消回复</button></div><input type="hidden" name="reply"><input name="message" required maxlength="4000" placeholder="发送消息至 {{recipient}}" autocomplete="off"><button class="primary">发送</button></form></section>
+<script>const composer=document.querySelector('.composer');for(const reply of document.querySelectorAll('[data-reply]'))reply.onclick=()=>{composer.reply.value=reply.dataset.reply;composer.firstElementChild.hidden=false;composer.querySelector('span').textContent=reply.previousElementSibling.textContent;composer.message.focus()};document.querySelector('#cancel').onclick=()=>{composer.reply.value='';composer.firstElementChild.hidden=true;};document.querySelector('.history').scrollTop=document.querySelector('.history').scrollHeight;</script>
+
+{% endblock %}

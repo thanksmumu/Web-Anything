@@ -1,0 +1,292 @@
+{
+  "/code/bigbag1983/ntl-0743-fork": {
+    "path": "/code/bigbag1983/ntl-0743-fork",
+    "title": "ntl 0743 fork",
+    "author": "PavelLiashkov",
+    "age": "2d ago",
+    "views": "100",
+    "votes": 7,
+    "github": false,
+    "competition": "Name That LLM",
+    "sources": [
+      [
+        "Name That LLM",
+        "/competitions/name-that-llm"
+      ]
+    ],
+    "language": "Python",
+    "tags": [],
+    "subtitle": "Name That LLM",
+    "runtime": "33s · GPU T4 x2",
+    "scores": [
+      [
+        "Public Score",
+        "0.743"
+      ],
+      [
+        "Best Score",
+        "0.743 V1"
+      ]
+    ],
+    "copies": 6,
+    "related": {
+      "Datasets": [
+        [
+          "GLM-5.3 User-Prefix Likelihood: NTL Train",
+          "/static/public/directory/1b96e25dea8aba7b21a87d57.png"
+        ],
+        [
+          "Name That LLM Artifacts",
+          "/static/public/directory/458fa611d7a674407f5720d3.png"
+        ],
+        [
+          "Name That LLM: pipeline code, configs, OOF",
+          "/static/public/directory/218547459203476d1202b18d.png"
+        ],
+        [
+          "Name That LLM: pipeline reader weights",
+          "/static/public/directory/218547459203476d1202b18d.png"
+        ]
+      ],
+      "Notebooks": [
+        [
+          "ntl-glm-prefix-ab",
+          "/static/public/directory/af0a30bdb917d76e236eda83.png"
+        ]
+      ],
+      "Models": [
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+          "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+        ],
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+          "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+        ],
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+          "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+        ],
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V2",
+          "/static/public/directory/87c510891f2421f5c6f9d6d4.jpg"
+        ]
+      ]
+    },
+    "avatar": "/static/public/directory/f78568933c639de2abd14e9a.jpg",
+    "logo": "/static/public/directory/b304fdf4fd840983d9fb8d5e.png",
+    "version": 1
+  },
+  "/code/cosmorin/0-744-name-that-llm-calibration-deep-dive": {
+    "path": "/code/cosmorin/0-744-name-that-llm-calibration-deep-dive",
+    "title": "0.744 | Name That LLM: Calibration Deep-Dive",
+    "author": "cosmorin",
+    "age": "8h ago",
+    "views": "1,140",
+    "votes": 55,
+    "github": false,
+    "competition": "Name That LLM",
+    "sources": [
+      [
+        "Name That LLM",
+        "/competitions/name-that-llm"
+      ]
+    ],
+    "language": "Python",
+    "tags": [],
+    "subtitle": "Name That LLM",
+    "avatar": "/static/public/repairs/40c678cde9b03e3c0e56f0.jpg",
+    "runtime": "11s",
+    "scores": [],
+    "related": {
+      "Datasets": [
+        [
+          "GLM-5.3 User-Prefix Likelihood: NTL Train",
+          "/static/public/repairs/1b96e25dea8aba7b21a87d.png"
+        ],
+        [
+          "Name That LLM Artifacts",
+          "/static/public/repairs/458fa611d7a674407f5720.png"
+        ],
+        [
+          "Name That LLM: pipeline code, configs, OOF",
+          "/static/public/repairs/218547459203476d1202b1.png"
+        ],
+        [
+          "Name That LLM: pipeline reader weights",
+          "/static/public/repairs/218547459203476d1202b1.png"
+        ]
+      ],
+      "Notebooks": [
+        [
+          "ntl-glm-prefix-ab",
+          "/static/public/repairs/af0a30bdb917d76e236eda.png"
+        ]
+      ],
+      "Models": [
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+          "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+        ],
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+          "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+        ],
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V1",
+          "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+        ],
+        [
+          "Kimi-K3 INT3 for T4 · ...k3-int3-t4 · V2",
+          "/static/public/repairs/87c510891f2421f5c6f9d6.jpg"
+        ]
+      ]
+    },
+    "logo": "/static/public/repairs/b304fdf4fd840983d9fb8d.png",
+    "comments": 0,
+    "version": 6
+  },
+  "/code/nina2025/fibre-optic-vehicle-detection-h-blend": {
+    "path": "/code/nina2025/fibre-optic-vehicle-detection-h-blend",
+    "title": "Fibre-Optic Vehicle Detection | h-blend",
+    "author": "F.A.Nina",
+    "age": "3d ago",
+    "views": "192",
+    "votes": 19,
+    "github": false,
+    "competition": "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+    "sources": [
+      [
+        "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+        "/competitions/ofc-2027-ml-challenge-fibre-optic-vehicle-detection"
+      ]
+    ],
+    "language": "Python",
+    "tags": [],
+    "subtitle": "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+    "avatar": "/static/public/repairs/572be7e5abb740d6062e66.png",
+    "runtime": "25s",
+    "scores": [
+      [
+        "Public Score",
+        "0.19479"
+      ],
+      [
+        "Best Score",
+        "0.19479 V7"
+      ]
+    ],
+    "related": {
+      "Datasets": [
+        [
+          "Fibre-Optic Vehicle Detection",
+          "/static/public/repairs/e8130e840d1df13dcbab80.png"
+        ]
+      ]
+    },
+    "logo": "/static/public/repairs/d3a0a6a371d87b1b26a6c7.png",
+    "comments": 3,
+    "version": 7
+  },
+  "/code/pablodiegoo/petfinder-ai-fur-good-pawpledge": {
+    "path": "/code/pablodiegoo/petfinder-ai-fur-good-pawpledge",
+    "title": "Petfinder AI Fur Good Pawpledge",
+    "author": "Pablo Diego Pereira",
+    "age": "2d ago",
+    "views": "287",
+    "votes": 6,
+    "github": false,
+    "competition": "PetFinder.my - AI Fur Good",
+    "sources": [
+      [
+        "PetFinder.my - AI Fur Good",
+        "/competitions/petfinder-ai-fur-good"
+      ]
+    ],
+    "language": "Python",
+    "tags": [
+      "Computer Vision",
+      "Data Visualization"
+    ],
+    "subtitle": "PetFinder.my - AI Fur Good",
+    "avatar": "/static/public/repairs/fedf7b714022b351af2d2f.jpg",
+    "runtime": "3m 27s",
+    "scores": [],
+    "related": {},
+    "logo": "/static/public/repairs/0defd6e78fd92aa6ca7013.png",
+    "comments": 0,
+    "version": 2
+  },
+  "/code/shadab80k/indian-railways-delay-prediction-lightgbm": {
+    "path": "/code/shadab80k/indian-railways-delay-prediction-lightgbm",
+    "title": "Indian Railways Delay Prediction | LightGBM",
+    "author": "Mohd Shadab",
+    "age": "2d ago",
+    "views": "43",
+    "votes": 8,
+    "github": false,
+    "language": "Python",
+    "tags": [
+      "Beginner",
+      "Intermediate",
+      "Advanced"
+    ],
+    "subtitle": "Indian Railways: Predict Train Delay",
+    "avatar": "/static/public/repairs/735019c6ea6dd895269b0e.jpg",
+    "runtime": "10m 31s · GPU T4 x2",
+    "scores": [],
+    "related": {},
+    "logo": "/static/public/repairs/7b5e6c88d1555fd3e986a6.png",
+    "comments": 0,
+    "competition": "Indian Railways: Predict Train Delay",
+    "sources": [
+      [
+        "Indian Railways: Predict Train Delay",
+        "/competitions/indian-railways-predict-train-delay"
+      ]
+    ],
+    "version": 2
+  },
+  "/code/varianceofx/vqcc-seven-controls-quadratic-filter": {
+    "path": "/code/varianceofx/vqcc-seven-controls-quadratic-filter",
+    "title": "VQCC Seven Controls Quadratic Filter",
+    "author": "varianceofx",
+    "age": "2d ago",
+    "views": "182",
+    "votes": 16,
+    "github": false,
+    "competition": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+    "sources": [
+      [
+        "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+        "/competitions/google-verifiable-quantum-circuit-compilation"
+      ]
+    ],
+    "language": "Python",
+    "tags": [],
+    "subtitle": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+    "avatar": "/static/public/repairs/a75e5ca12a9eecbf300298.png",
+    "runtime": "56s",
+    "scores": [
+      [
+        "Public Score",
+        "33.63887"
+      ],
+      [
+        "Best Score",
+        "33.63887 V1"
+      ]
+    ],
+    "related": {
+      "Notebooks": [
+        [
+          "VQCC Eight Control Inverse Shift",
+          "/static/public/repairs/a75e5ca12a9eecbf300298.png"
+        ]
+      ]
+    },
+    "logo": "/static/public/repairs/59818691268c98640d6db1.png",
+    "comments": 0,
+    "version": 1
+  }
+}

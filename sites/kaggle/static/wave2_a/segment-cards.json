@@ -1,0 +1,202 @@
+{
+  "/competitions/5-day-ai-evaluation-intensive-course-with-google": {
+    "description": "January 25 – 29, 2027",
+    "meta": "Featured · Hackathon · 0 Teams · A month to go",
+    "thumb": "/static/wave2_b/3eeb2d4f54458e7d45271b8d.png"
+  },
+  "/competitions/santa-2026": {
+    "description": "Write arithmetic programs to build large target numbers from small starting values in the fewest steps",
+    "meta": "Featured · 6371 Teams · A month to go",
+    "thumb": "/static/wave2_b/51779c12b9f8dc291352de0d.png"
+  },
+  "/competitions/physical-engineerings-last-exam": {
+    "description": "Build autonomous agent harnesses to solve real-world structural, civil, electrical, and mechanical engineering tasks",
+    "meta": "Featured · Hackathon · 305 Teams · 19 days to go",
+    "thumb": "/static/wave2_b/29cab003b75778a0150036a2.png"
+  },
+  "/competitions/google-verifiable-quantum-circuit-compilation": {
+    "description": "Reducing the resources required for quantum applications",
+    "meta": "Featured · 5077 Teams · A month to go",
+    "thumb": "/static/wave2_b/59818691268c98640d6db1c8.png"
+  },
+  "/competitions/name-that-llm": {
+    "description": "Identify the model behind the text",
+    "meta": "Featured · Code Competition · 10071 Teams · A month to go",
+    "thumb": "/static/wave2_b/b304fdf4fd840983d9fb8d5e.png"
+  },
+  "/competitions/nfl-big-data-bowl-2027": {
+    "description": "Uncover non-obvious linkages between Combine sensor tracking and regular-season NFL game performance",
+    "meta": "Featured · Hackathon · 1182 Teams · 20 days to go",
+    "thumb": "/static/wave2_b/b83a61a09dca033404395899.png"
+  },
+  "/competitions/gemma-4-developer-agent-paper": {
+    "description": "Submit a Research Paper advancing the state-of-the-art for agentic software engineering",
+    "meta": "Featured · Hackathon · 1355 Teams · A month ago",
+    "thumb": "/static/wave2_b/3c8c4f74616bda6cd1c491f9.png"
+  },
+  "/competitions/gemma-4-developer-agent": {
+    "description": "Accelerate research in autonomous coding agents",
+    "meta": "Featured · 7142 Teams · 15 days ago",
+    "thumb": "/static/wave2_b/07be800eb91b1122e6ddd7ff.png"
+  },
+  "/competitions/enveda-CASMI26-molecule-id-mass-spectra": {
+    "description": "Predict 2D chemical structures of small molecules detected in complex biological extracts",
+    "meta": "Featured · Code Competition · 7275 Teams · 3 days ago",
+    "thumb": "/static/wave2_b/3bfaba61630f9e6cd53c03fa.png"
+  },
+  "/competitions/kaggriculture": {
+    "description": "Create an agent to play in this farming simulation and compete with others to maximize your income",
+    "meta": "Featured · Simulation Competition · 10148 Teams · 2 months ago",
+    "thumb": "/static/wave2_b/3dca40f07801397243861938.png"
+  },
+  "/competitions/pokemon-tcg-ai-battle-challenge-strategy": {
+    "description": "Analyze data and agentic play supporting the Pokémon Trading Card Game",
+    "meta": "Featured · Hackathon · 933 Teams · 3 months ago",
+    "thumb": "/static/wave2_b/e44f190faa5001cd92047a10.png"
+  },
+  "/competitions/pokemon-tcg-ai-battle": {
+    "description": "Build an AI Training Agent to play the Pokémon Trading Card Game",
+    "meta": "Featured · Simulation Competition · 6807 Teams · 4 months ago",
+    "thumb": "/static/wave2_b/e44f190faa5001cd92047a10.png"
+  },
+  "/competitions/ai-agent-security-multi-step-tool-attacks": {
+    "description": "Develop attack algorithms to identify reproducible multi-step failures in tool-using AI agents.",
+    "meta": "Featured · Code Competition · 4186 Teams · 4 months ago",
+    "thumb": "/static/wave2_b/29560344a4d59f0e4739b241.png"
+  },
+  "/competitions/rogii-wellbore-geology-prediction": {
+    "description": "Build a model that contributes to automating drilling operations in the oil and gas industry.",
+    "meta": "Featured · Code Competition · 6125 Teams · 4 months ago",
+    "thumb": "/static/wave2_b/c9b1bab4084b8d93684923f6.png"
+  },
+  "/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google": {
+    "description": "June 15 - 19, 2026",
+    "meta": "Featured · Hackathon · 0 Teams · 6 months ago",
+    "thumb": "/static/wave2_b/25e9e9f873afd864cd146888.png"
+  },
+  "/competitions/orbit-wars": {
+    "description": "Conquer planets rotating around a sun in continuous 2D space. A real-time strategy game for 2 or 4 players.",
+    "meta": "Featured · Simulation Competition · 4729 Teams · 5 months ago",
+    "thumb": ""
+  },
+  "/competitions/gemma-4-good-hackathon": {
+    "description": "Harness the power of Gemma 4 to drive positive change and global impact.",
+    "meta": "Featured · Hackathon · 1599 Teams · 7 months ago",
+    "thumb": "/static/wave2_b/fe92f9f227ed333a243d4fa8.png"
+  },
+  "/competitions/arc-prize-2026-arc-agi-3": {
+    "description": "Create an AI capable of fluid intelligence",
+    "meta": "Featured · Code Competition · 4923 Teams · A month ago",
+    "thumb": "/static/wave2_b/2159513ededa19c8424a2e28.png"
+  },
+  "/competitions/arc-prize-2026-arc-agi-2": {
+    "description": "Create an AI capable of novel reasoning",
+    "meta": "Featured · Code Competition · 3543 Teams · A month ago",
+    "thumb": "/static/wave2_b/f427cf5f1ac481a9a4d2e9c3.png"
+  },
+  "/competitions/arc-prize-2026-paper-track": {
+    "description": "Document your conceptual approach for the ARC Prize 2026",
+    "meta": "Featured · Hackathon · 674 Teams · A month ago",
+    "thumb": "/static/wave2_b/2159513ededa19c8424a2e28.png"
+  },
+  "/competitions/playground-series-s6e12": {
+    "description": "Playground Series - Season 6 Episode 12",
+    "meta": "Playground · 2035 Teams · 14 days to go",
+    "thumb": "/static/wave2_a/f1387fb3c653f5b87a0621a6.png"
+  },
+  "/competitions/playground-series-s6e11": {
+    "description": "Playground Series - Season 6 Episode 11",
+    "meta": "Playground · 3768 Teams · 17 days ago",
+    "thumb": "/static/wave2_a/cffcb70319118833b5ec8e31.png"
+  },
+  "/competitions/squares-in-squares": {
+    "description": "Find the smallest enclosing square for N unit squares",
+    "meta": "Playground · 3256 Teams · 7 months to go",
+    "thumb": "/static/wave2_a/9f90c32116fedb83f3cb5ecb.png"
+  },
+  "/competitions/playground-series-s6e10": {
+    "description": "Playground Series - Season 6 Episode 10",
+    "meta": "Playground · 3734 Teams · 2 months ago",
+    "thumb": "/static/wave2_a/bb8b07864c2e3d91e3732cfc.png"
+  },
+  "/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground": {
+    "description": "Build an AI Training Agent to play the Pokémon Trading Card Game",
+    "meta": "Playground · Simulation Competition · 1089 Teams · 22 days to go",
+    "thumb": "/static/wave2_b/e44f190faa5001cd92047a10.png"
+  },
+  "/competitions/playground-series-s6e9": {
+    "description": "Playground Series - Season 6 Episode 9",
+    "meta": "Playground · 3575 Teams · 3 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e8": {
+    "description": "Playground Series - Season 6 Episode 8",
+    "meta": "Playground · 3531 Teams · 4 months ago",
+    "thumb": ""
+  },
+  "/competitions/autonomous-agent-prediction-beta": {
+    "description": "Submit an agent able to autonomously train a model and submit to a competition",
+    "meta": "Playground · 570 Teams · 4 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e7": {
+    "description": "Playground Series - Season 6 Episode 7",
+    "meta": "Playground · 3355 Teams · 5 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e6": {
+    "description": "Playground Series - Season 6 Episode 6",
+    "meta": "Playground · 2816 Teams · 6 months ago",
+    "thumb": ""
+  },
+  "/competitions/maze-crawler": {
+    "description": "Navigate an infinite scrolling maze with fog of war in this 1v1 simulation",
+    "meta": "Playground · Simulation Competition · 459 Teams · 6 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e5": {
+    "description": "Playground Series - Season 6 Episode 5",
+    "meta": "Playground · 3022 Teams · 7 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e4": {
+    "description": "Playground Series - Season 6 Episode 4",
+    "meta": "Playground · 4315 Teams · 8 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e3": {
+    "description": "Playground Series - Season 6 Episode 3",
+    "meta": "Playground · 4142 Teams · 9 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e2": {
+    "description": "Playground Series - Season 6 Episode 2",
+    "meta": "Playground · 4370 Teams · 10 months ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s6e1": {
+    "description": "Playground Series - Season 6 Episode 1",
+    "meta": "Playground · 4317 Teams · A year ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s5e12": {
+    "description": "Playground Series - Season 5, Episode 12",
+    "meta": "Playground · 4206 Teams · A year ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s5e11": {
+    "description": "Playground Series - Season 5, Episode 11",
+    "meta": "Playground · 3724 Teams · A year ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s5e10": {
+    "description": "Playground Series - Season 5, Episode 10",
+    "meta": "Playground · 4082 Teams · A year ago",
+    "thumb": ""
+  },
+  "/competitions/playground-series-s5e9": {
+    "description": "Playground Series - Season 5, Episode 9",
+    "meta": "Playground · 2581 Teams · A year ago",
+    "thumb": ""
+  }
+}

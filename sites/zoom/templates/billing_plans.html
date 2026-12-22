@@ -1,0 +1,29 @@
+{% extends 'user_shell.html' %}{% from 'user_widgets.html' import vector,close with context %}
+{% block content %}
+<link rel="stylesheet" href="/static/admin.css">
+{% set plans={6:'pro',7:'large500',10:'zsched'} %}
+{% if title=='了解更多产品' %}
+<section class="wc-products"><h1>了解更多产品</h1>
+{% for product in products %}{% if loop.changed(product.category) %}<h2>{{product.category}}</h2>{% endif %}
+<article class="wc-product" data-detail="product-{{product.id}}">{{vector('product',product.id,60)}}
+<div><b>{{product.tagline}}</b><h3>{{product.name}} {% if product.id in [7,8,11,12,13,14,16] %}<small>Zoom Workplace Pro Required</small>{% elif product.id==10 %}<em>免费试用</em>{% endif %}</h3><b>{{product.description}}</b></div>
+{% if product.id==10 %}<div class="wc-trial"><a class="wc-outline" href="/opc/buy?plan=zsched&trial=14">试用 14 天</a><br>或 <a href="/opc/buy?plan=zsched">立即购买</a>，价格为 $5.99 /月起</div><button aria-label="查看详情" data-dialog="product-10">⌄</button>
+{% else %}<div class="wc-price">{% if product.price %}起售价<br><strong>${{product.price.split('.')[0]}}{% if '.' in product.price %}<sup>{{product.price.split('.')[1]}}</sup>{% endif %}</strong><br>/月{% endif %}</div>
+<div class="wc-buy"><a class="wc-outline" href="/opc/buy?{{'plan='~plans[product.id] if product.id in plans else 'product='~product.id}}">立即购买</a><button aria-label="Learn More about {{product.name}}" data-dialog="product-{{product.id}}">了解更多</button></div>{% endif %}</article>
+{% endfor %}</section>
+{% else %}
+<h1>套餐和计费</h1><nav class="wc-tabs wc-plans-tabs">{% for name,url in site_config.admin_nav['套餐和计费'] %}<a class="{{'active' if title==name}}" href="{{url}}">{{name}}</a>{% endfor %}</nav>
+{% if title=='套餐管理' %}<div class="wc-plans">
+<article class="wc-plan">{{vector('bill',2,48)}}<div><span>当前套餐</span><h2>Zoom Workplace 基础版</h2>Includes AI Companion Basic <a href="/zh-cn/products/ai-assistant/">了解更多</a></div></article>
+<article class="wc-upgrade"><h2>使用 Workplace 专业版，畅享更多功能</h2><div class="wc-perks">
+{% for index,text in [(7,'会议次数不限，单场最长 30 小时'),(8,'使用无限量 Docs，保持工作有序'),(0,'Summarize meetings with AI Companion'),(9,'创建无限量的 Zoom Clips 视频'),(10,'云存储（最高 10 GB）'),(11,'实时聊天支持')] %}<div>{% if index %}{{vector('bill',index,20)}}{% else %}<img width="20" height="20" src="/static/wave2_c/companion.svg" alt="">{% endif %}{{text}}</div>{% endfor %}</div>
+<div class="wc-actions"><button data-dialog="product-6">了解更多</button><a class="primary" href="/opc/buy?plan=pro">升级</a></div></article></div>
+{% endif %}{% endif %}
+{% for product in products %}<dialog class="wc-modal wc-product-info {{'plan-detail' if product.id in [6,7]}}" id="product-{{product.id}}">{{close('close')}}
+{% if product.id in [6,7] %}<figure><img src="/static/client/{{'product-6.jpg' if product.id==6 else 'product-7.png'}}" alt="{{product.name}}"></figure>{% endif %}
+<section><h2>{{vector('product',product.id,44)}} {{product.name}}</h2><p>{{product.description}}</p>
+{% if product.id in [6,7] %}<details><summary>{{'Zoom Workplace 专业版 1-99 个用户' if product.id==6 else '500名观众'}}</summary>{{product.info}} <a href="/contact-sales">更多选项</a></details>
+<p><strong>${{product.price}}</strong> /月　 <strong>${{'169.90' if product.id==6 else '600.00'}}</strong> /年</p>{% else %}<p>{{product.info}}</p>{% endif %}
+<a class="primary" href="/opc/buy?{{'plan='~plans[product.id] if product.id in plans else 'product='~product.id}}" aria-label="立即购买 {{product.name}}">立即购买</a>
+{% for feature in {6:['不受限制地举办长达 30 小时的会议，最多可容纳 100 名参会者','可同时访问最多 3 个具有标准功能的可编辑白板','通过 Clips 轻松录制、编辑和共享视频消息','Get work done more efficiently with Zoom AI Companion','实时聊天支持','Automate everyday tasks with Workflow Automation'],7:['增加观众人数，最多可支持 5,000 名实时互动参会者','所有参会者都可以共享他们的音频、视频和屏幕']}.get(product.id,[]) %}<p class="plan-feature">{{feature}}</p>{% endfor %}</section></dialog>{% endfor %}
+{% endblock %}

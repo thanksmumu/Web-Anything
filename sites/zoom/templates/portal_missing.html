@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{'页面未找到' if locale=='zh-cn' else 'Page Not Found'}} - Zoom{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/localized.css">{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+<section class="lost-portal">
+<img alt="" src="/static/portal/error404.jpg">
+{% if locale=='zh-cn' %}
+<div><h1>糟糕！</h1><p>您似乎不知道该做些什么。让我们帮您找到您要查找的内容：</p>
+<div>查看我们<a href="/events">即将举行的活动</a></div>
+<div>访问<a href="/developers/blog">博客</a>，了解当前资讯</div>
+<div>注册以获取定制<a href="/service/申请演示">演示</a></div></div>
+{% else %}
+<div><h1>Uh oh!</h1><p>You seem to have lost your way. Let us help you find what you were looking for:</p>
+<div>Check out our <a href="/events">upcoming events</a></div>
+<div>See what's happening on the <a href="/developers/blog">blog</a></div>
+<div>Sign up for a customized <a href="/service/申请演示">demo</a></div></div>
+{% endif %}</section>
+{% endblock %}

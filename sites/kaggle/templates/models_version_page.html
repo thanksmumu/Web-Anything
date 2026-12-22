@@ -1,0 +1,33 @@
+{% extends 'work_shared.html' %}
+{% block panel %}
+<section class="wc-variation" data-variant="{{ variant }}" data-more="{{ info.more|lower }}">
+<header><h1>{{ title }}</h1><form {% if g.guest %}action="/account/login" method="get"{% else %}action="{{ request.path }}" method="post"{% endif %}><button class="wc-btn" aria-label="Upvote" aria-pressed="{{ 'true' if item.voted and not g.guest else 'false' }}">{{ symbol('arrow_drop_up',20) }}<span>{{ info.votes+item.voted }}</span></button></form>
+<button data-open="download-part" class="wc-btn">{{ symbol('download',18) }}Download</button><a href="/code/new" class="wc-btn dark">{{ symbol('code',18) }}Code</a><button data-share="{{ request.path }}" aria-label="More options">{{ symbol('more_vert') }}</button></header>
+{% if slug=='qwen2.5' %}{% include '_qwen_tabs.html' %}{% else %}<nav class="wc-tabs"><a href="{{ request.path }}" class="active">Model Card</a>{% for label in ['Code','Discussion','Competitions'] %}<a href="/models/{{ owner }}/{{ slug }}/{{ label|lower }}">{{ label }} ({{ info.tabs[loop.index0] }})</a>{% endfor %}</nav>{% endif %}
+{% if not gguf and variant not in ['default','8b-base','14b-base'] %}
+<div class="wc-description"><div>{% for paragraph in info.intro if '|' not in paragraph %}<p>{{ paragraph }}</p>{% endfor %}</div><button class="wc-btn" data-expand-model aria-expanded="false">{{ symbol('expand_more',18) }}<span>Read more</span></button></div>
+{% endif %}
+<h2>Model Variations</h2>
+<section class="wc-vbox"><nav class="wc-tabs">{% for framework in info.frameworks %}{% set selected=(framework=='GGUF' if gguf else loop.first) %}<button type="button" data-framework="{{ framework }}" data-destination="{{ (gguf.source_path if gguf else gguf_path) if framework=='GGUF' else item.path }}" aria-pressed="{{ 'true' if selected else 'false' }}" class="{{ 'active' if selected }}">{{ framework }}</button>{% endfor %}</nav>
+{% if gguf %}
+<div class="wc-vbody"><label>Variation<select aria-label="Variation" data-version>{% for option in options %}<option value="{{ option.source_path }}" {% if option.variation==variant %}selected{% endif %}>{{ option.variation }}</option>{% endfor %}</select></label>
+<div class="wc-vstats"><div><b>Versions</b><a class="wc-link" href="#about">Version 1</a></div><button class="wc-btn" data-open="download-part">{{ symbol('download',18) }}Download</button><a class="wc-btn" href="/code/new?model={{ gguf.source_path|urlencode }}">{{ symbol('add',18) }}New Notebook</a></div>
+<h3 id="about">About Variation</h3><p>{{ title }} · {{ variant }} · GGUF</p>
+<p>GGUF packages model weights and metadata in a single file for use with compatible inference engines such as llama.cpp.</p>
+<hr><h3>Example Use</h3><pre>import kagglehub
+path = kagglehub.model_download("{{ gguf.source_path[8:] }}")</pre></div>
+{% else %}
+<div class="wc-vbody"><label>Variation<select aria-label="Variation" data-version>{% for entry in versions %}<option value="{{ entry.path }}" {% if entry.path==item.path %}selected{% endif %}>{{ entry.path.split('/')[-2] }}</option>{% endfor %}</select></label>
+<div class="wc-vstats"><div><b>Versions</b><a class="wc-link" href="#about">Version 1</a></div><div><b>Downloads</b><strong>{{ info.downloads }}</strong> {{ symbol('trending_up',16) }} <small>{{ info.trend }}</small></div><button class="wc-btn" data-open="download-part">{{ symbol('download',18) }}Download</button><a class="wc-btn" href="/code/new?model={{ item.path|urlencode }}">{{ symbol('add',18) }}New Notebook</a></div>
+<h3 id="about">About Variation</h3><div class="wc-vstats"><div><b>Fine-Tunable</b>{{ info.tune }}</div><div><b>License</b><button class="wc-link" data-open="license-info">{{ info.license }} {{ symbol('open_in_new',15) }}</button></div></div>
+{% if info.features %}<h4>Model Overview</h4><p>{{ info.about.removeprefix('Model Overview ').split('features:')[0] }}features:</p><ul>{% for feature in info.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+{% elif info.about.startswith('Base Model ') %}<p>Base Model</p><button class="wc-link" data-boundary="GLM-5.3">{{ info.about.split()[2] }}</button><p>{{ info.about.split(' ',3)[3] }}</p>
+{% else %}<p>{{ info.about }}</p>{% endif %}
+<hr><h3>Example Use</h3>{% if info.example.startswith('Usage ') %}<h4>Usage</h4>{% endif %}<p>{{ info.example.removeprefix('Usage ') }}</p><hr><h3>File Explorer</h3>
+<div class="wc-file-layout"><section><div class="wc-file-tools"><strong>{{ info.filename }}</strong>{% if info.filename.startswith('README.md') %}<a href="?preview=download" download aria-label="Download README">{{ symbol('get_app',20) }}</a>{% else %}<button data-open="download-part" aria-label="Download file">{{ symbol('get_app',20) }}</button>{% endif %}<button data-open="model-preview" aria-label="Fullscreen">{{ symbol('fullscreen',22) }}</button><button data-file-tree aria-label="Toggle file list">{{ symbol('chevron_right',22) }}</button></div><pre>{{ info.preview }}</pre></section><aside>Files<p>{{ info.filename }}</p></aside></div>
+<dialog id="model-preview"><button data-close class="wc-x" aria-label="Close">{{ symbol('close') }}</button><h2>{{ info.filename }}</h2><pre>{{ info.preview }}</pre></dialog></div>
+{% endif %}</section>
+<dialog id="download-part"><button class="wc-x" data-close aria-label="Close">{{ symbol('close') }}</button><h2>Download via kagglehub</h2><pre>import kagglehub
+path = kagglehub.model_download("{{ gguf.source_path[8:] if gguf else item.path[8:] }}")</pre><button class="wc-btn" data-part-copy>Copy</button></dialog>
+<dialog id="license-info"><button class="wc-x" data-close aria-label="Close">{{ symbol('close') }}</button><h2>{{ info.license }}</h2><p>{{ info.about }}</p></dialog></section>
+{% endblock %}

@@ -1,0 +1,70 @@
+.wb .cc-panel[hidden],.cc-panel [hidden],.wb .wb-contest-grid [hidden],.wb .cc-story [hidden],.wb .cc-tools [hidden]{display:none!important}
+.wb .wb-work .wb-top .wb-ticker{min-width:126px;margin-right:-30px;padding-right:32px;justify-content:flex-start}
+.wb-top .cc-data{min-width:26px;width:26px;height:26px;border-radius:50%;background:var(--paper);padding:1px;margin-right:5px;z-index:1}
+.wb-top .cc-data svg{width:20px;height:20px}
+.wb #cc-data-types{position:fixed;inset:42px auto auto 85px;margin:0;border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:12px;box-shadow:0 4px 18px #0002}
+#cc-data-types button{display:flex;width:100%;padding:10px;margin-top:8px;background:var(--soft)}
+.wb .cc-panel{position:fixed;inset:0 0 0 auto;width:min(720px,100vw);z-index:80;display:grid;grid-template-columns:84px minmax(0,1fr);grid-template-rows:62px minmax(0,1fr);padding:0 20px 0 32px;box-shadow:0 0 16px #0002;background:var(--paper);color:var(--ink)}
+.cc-panel header,.cc-story header,.cc-actions,.cc-tools,.cc-title,.wb-contest-grid footer,.wb-contest-grid time,.cc-social,.cc-tags{display:flex;align-items:center;gap:8px}
+.cc-panel header{grid-column:1/-1;padding-top:4px}
+.cc-panel nav{display:flex;flex-direction:column;gap:1px;align-items:flex-start;overflow:auto}
+.cc-panel nav hr{margin:12px 6px 8px;width:32px;border:0;border-top:1px solid var(--line)}
+.wb .cc-panel nav button,.wb .cc-panel header button{width:40px;height:40px;padding:6px;border-radius:8px}
+.cc-panel button[aria-pressed=true],.cc-story button[aria-pressed=true]{background:var(--soft)}
+.cc-panel .cc-empty{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:16px;font-size:16px}
+.cc-panel .cc-empty>svg{width:120px;height:120px}
+.cc-empty b{font-size:18px}.cc-empty p{margin:0 0 6px}.cc-empty button{min-height:40px}
+.cc-feed{overflow:auto;padding:0 4px 48px 0;font-size:16px;line-height:1.5}
+.cc-feed article{border-bottom:1px solid var(--line);padding:8px 8px 20px;margin-bottom:12px}
+.cc-feed time{display:block;color:var(--muted);font-size:14px;margin-bottom:10px}
+.cc-feed img{width:100%;display:block;border-radius:8px;aspect-ratio:16/9;object-fit:contain;margin:10px 0;background:var(--soft)}
+.cc-feed p{margin:6px 0}.cc-feed a svg{vertical-align:middle}
+.wb .cc-panel.split{top:42px;right:44px;width:min(500px,65vw);padding-left:12px;grid-template-columns:52px minmax(0,1fr)}
+.wb .cc-panel.collapsed{top:auto;height:62px;width:320px;overflow:hidden}
+.cc-panel.collapsed>:not(header){display:none}
+.wb .wb-contests{padding-top:118px}
+.wb .wb-contests h1{font-size:56px;line-height:66px;margin:0;letter-spacing:-1px}
+.wb .wb-contests>p{margin:18px 0 26px;font-size:26px;line-height:36px}
+.wb .wb-contests>.wb-dark{height:48px;border-radius:26px;padding:0 24px;gap:8px;font-size:16px}
+.cc-tools{margin-top:60px;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.cc-tools details{position:relative}.cc-tools summary,.cc-actions summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cc-tools>button,.cc-tools summary{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);padding:2px}
+.cc-tools>div{background:var(--soft);display:flex;border-radius:8px;padding:3px}
+.cc-tools>div>*{min-width:106px;padding:6px 12px;font-size:14px;line-height:16px}
+.cc-tools>div>a{background:var(--paper);border-radius:6px;box-shadow:0 1px 5px #0001;font-weight:600}
+.cc-tools>input{border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;padding:7px 12px;width:220px}
+.cc-filters,.cc-actions details button{position:absolute;right:0;top:100%;box-shadow:0 3px 18px #0002;background:var(--paper);border-radius:10px;text-align:left;z-index:4;min-width:180px;padding:14px}
+.cc-filters>*{display:block;padding:6px 8px;font-size:16px}.cc-filters strong{font-size:12px;text-transform:uppercase;color:var(--muted)}
+.wb .wb-contest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:24px 0 60px;align-items:start}
+.wb .wb-contest-grid details{padding:32px;border-radius:18px;min-width:0}
+.wb-contest-grid details:hover{border-color:var(--muted)}
+.cc-title{gap:12px;min-height:64px}.cc-title img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.wb .cc-title h2{font-size:20px;line-height:24px;margin:0 0 5px;letter-spacing:-.4px}
+.wb .cc-title span{font-size:16px;line-height:21px}.cc-title strong{align-self:flex-start;margin:7px 0 0 auto;padding:3px 10px;font-size:11px;line-height:14px;letter-spacing:.6px;text-transform:uppercase;color:#005448;background:#d8f0ed;border-radius:4px}
+.cc-title strong:before{content:'';display:inline-block;width:9px;height:9px;background:currentColor;border-radius:50%;margin-right:6px}
+.wb .wb-contest-grid p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:18px;line-height:28px;min-height:56px;margin:12px 0 24px}
+.wb-contest-grid details[open] p{-webkit-line-clamp:unset}.wb-contest-grid details[open] button{margin-top:18px}
+.wb-contest-grid footer{justify-content:space-between;flex-wrap:wrap}.wb .wb-contest-grid time{font-size:16px;color:var(--ink)}
+.wb-contest-grid small,.cc-tags button{border-radius:7px;background:var(--soft);font-size:14px;padding:6px 11px;line-height:16px}
+.wb .cc-story{grid-template-columns:minmax(0,800px) minmax(260px,1fr);gap:64px;margin-top:20px}
+.cc-story .wb-story-actions{margin:0 0 18px;min-height:40px;font-size:16px;line-height:22px}
+.cc-story .wb-views{margin:0 0 0 auto}.cc-story .wb-prose>div>img{max-width:100%}
+.cc-story aside header{border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap;gap:6px}
+.cc-story aside header a,.cc-story #comments article header a{font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.cc-story header img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.cc-story aside header small{padding:2px 6px;line-height:12px;color:white;background:#8295ab;text-transform:uppercase;font-size:10px;font-weight:600;border-radius:3px}
+.cc-story aside header small.exchange{background:#d88e06}.cc-story aside header button{min-width:92px;margin-left:6px}
+.cc-story .cc-signature{font-size:14px;white-space:pre-line;color:var(--ink);line-height:20px;margin:16px 0}
+.cc-social{font-size:14px;color:var(--ink);margin-top:14px;gap:6px}.cc-social button{width:28px;height:28px;padding:2px}.cc-social svg{width:22px;height:22px}
+.cc-tags{flex-wrap:wrap;gap:12px;margin:48px 0}.wb .cc-tags button{font-size:14px;background:var(--soft);color:var(--ink);padding:6px 12px}
+.cc-story aside h3,.cc-story aside h3+p,.cc-story aside h3+p a{font-size:13px;line-height:18px;margin:6px 0}.cc-story aside h3+p a{font-weight:400;color:var(--blue)}
+.cc-story #comments{padding-top:10px;scroll-margin-top:72px}.cc-story #comments>header{justify-content:space-between;margin-bottom:16px}
+.cc-story #comments h2{font-size:28px;margin:0}.cc-story #comments>header>div{display:flex;border-radius:8px;border:1px solid var(--line)}
+.cc-story #comments>header button{padding:5px}.cc-story #comments form{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.cc-story #comments textarea{width:100%;height:82px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:inherit;resize:vertical}
+.wb .cc-story #comments article{margin:20px 0 0;padding:0 0 20px;border:0;font-size:16px;line-height:24px;scroll-margin-top:70px}
+.wb .cc-story #comments article.nested{border-left:1px solid var(--line);padding-left:16px;margin-top:0;margin-bottom:16px}
+.cc-story #comments article header{font-size:14px;line-height:20px}.cc-story #comments article time{display:block}
+.cc-story #comments article p{margin:10px 0;overflow-wrap:anywhere}.cc-actions{font-size:14px;line-height:18px}.cc-actions button{padding:4px 8px;min-height:28px}.cc-actions svg{width:18px;height:18px}
+.cc-actions details{position:relative;margin-left:auto}.cc-actions details button{min-width:110px;padding:10px}
+@media(max-width:960px){.wb .cc-story{grid-template-columns:1fr;gap:32px}.wb .wb-contest-grid{grid-template-columns:1fr}.wb .wb-contests{padding-top:60px}.wb .wb-contests h1{font-size:38px;line-height:44px}.wb .wb-contests>p{font-size:20px;line-height:26px}.wb .wb-contest-grid details{padding:18px}.cc-title img{height:46px;width:46px}.cc-tools{margin-top:32px}.cc-filters{right:auto;left:0}.wb .cc-panel{grid-template-columns:52px minmax(0,1fr);padding:0 12px}}

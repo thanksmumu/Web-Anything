@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% from 'markets_icons.html' import ico %}
+{% block title %}{{ article.title }} — TradingView News{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="/static/wave2_c/subpages.css">
+<link rel="stylesheet" href="/static/wave2_c/press.css">
+<script defer src="/static/wave2_c/subpages.js"></script>
+{% endblock %}
+{% block content %}
+<article class="wc-wire wc-press">
+  <nav><a href="/news/">News</a>　/　{{ article.provider }}　/　<span>{{ article.title }}</span></nav>
+  <div class="wc-mast"><img src="{{ article.logo }}" alt="{{ article.provider }}">{% if article.flash %}<strong>FLASH</strong>{% endif %}</div>
+  <h1>{{ article.title }}</h1>
+  <div class="wc-wire-meta">{{ article.time }}{% if article.duration %} · {{ article.duration }}{% endif %}
+    <button aria-label="Copy link" data-wire-copy>{{ ico('bond-screener15') }}<span>Copy link</span></button>
+  </div>
+  <div class="wc-wire-body{% if not article.symbols %} wc-centered{% endif %}{% if article.gate and article.symbols %} wc-limited{% endif %}">
+    <section>
+      {% if article.symbols %}<div class="wc-tickers">
+      {% for item in article.symbols %}
+        {% set tag = 'a' if item.slug else 'span' %}
+        <{{ tag }} class="wc-wire-code" {% if item.slug %}href="/symbols/{{ item.slug }}/"{% endif %}>
+          {% for logo in item.logos %}<img src="{{ logo }}" alt="">{% endfor %}{{ item.code }}
+        </{{ tag }}>
+      {% endfor %}
+      </div>{% endif %}
+      {% if article.cover and article.cover[0] %}<img class="wc-press-photo" src="{{ article.cover[0] }}" alt="{{ article.cover[1] }}">{% endif %}
+      {% for paragraph in article.paragraphs %}<p>{% if paragraph.startswith(('Editor’s Note','Editor\'s Note')) %}<em>{{ paragraph }}</em>{% else %}{{ paragraph }}{% endif %}</p>{% endfor %}
+      {% if article.flash %}<p class="wc-flash">This news item displays a headline only and has no other text.</p>{% endif %}
+      {% if article.gate and not article.symbols %}
+      <div class="wc-press-access">
+        <strong>Read the full article</strong>
+        <p>Get unlimited access to articles from {{ article.provider }} and every other news source on TradingView.</p>
+        <a href="/pricing/">Keep reading</a>
+      </div>
+      {% elif related and not article.gate %}
+        <nav class="wc-topics" aria-label="News topics">{% for tag in article.tags or [article.provider] %}<a class="wc-source-tag" href="{{ '/markets/world-economy/' if tag=='Economy' else '/search/?q=' ~ (tag|urlencode) }}">{{ tag }}</a>{% endfor %}</nav>
+        <h3>More news from {{ article.provider }}</h3>
+        {% for row in related %}
+        <a class="wc-wire-story" href="{{ row.route }}">
+          <small class="wire-context">
+            {% for logo in row.marks %}<img src="{{ logo }}" alt="">{% endfor %}
+            {% if row.flash %}<span class="wire-flash">FLASH</span>{% endif %}
+            <time title="{{ row.time }}">{{ row.age }}</time> · {{ article.provider }}
+          </small>{{ row.title }}
+        </a>
+        {% endfor %}
+      {% endif %}
+    </section>
+    {% if article.symbols %}<aside>
+      {% if comparisons %}
+        {% set instrument=comparisons[0] %}
+        {% set domain=comparisons|map(attribute='returns')|sum(start=[]) %}
+        {% set low=domain|min %}{% set scale=(domain|max-low) or 1 %}
+        {% set colors=['#2962ff','#f23645','#089981','#ff9800'] %}
+        <h3>{{ 'Compare charts' if article.symbols|length>1 else instrument.code+' chart' }}</h3>
+        <div class="wc-comparison"><svg class="wc-mini-plot" viewBox="0 0 280 200" role="img" aria-label="{{ comparisons|map(attribute='code')|join(', ') }}">
+          {% for series in comparisons %}<polyline fill="none" stroke="{{ colors[loop.index0%4] }}" stroke-width="1.5" points="{% for price in series.returns %}{{ loop.index0*280/(series.returns|length-1) }},{{ 193-186*(price-low)/scale }} {% endfor %}"/>{% endfor %}
+        </svg><div>{% for series in comparisons %}<a style="color:{{ colors[loop.index0%4] }}" href="/symbols/{{ series.slug }}/">{{ series.code }}<br>{{ '%+.2f'|format(series.returns[-1]) }}%</a>{% endfor %}</div></div>
+        {% if not article.gate %}<a class="wc-wire-chart" href="/chart/?symbol={{ instrument.slug }}">Analyze on Supercharts</a>{% endif %}
+      {% endif %}
+      {% if not article.gate %}
+      <h3><a href="/news/">Latest news</a></h3>
+      {% for item in latest if item.href!=request.path %}<a class="wc-wire-story" href="{{ item.href }}"><small class="wire-context">{% for logo in item.marks %}<img src="{{ logo }}" alt="">{% endfor %}{{ item.age }} · {{ item.provider }}</small>{{ item.title }}</a>{% endfor %}
+      {% endif %}
+    </aside>{% endif %}
+  </div>
+  {% if article.gate and article.symbols %}<div class="wc-press-access"><strong>Read the full article</strong><p>Get unlimited access to articles from {{ article.provider }} and every other news source on TradingView.</p><a href="/pricing/">Keep reading</a></div>{% endif %}
+</article>
+{% endblock %}

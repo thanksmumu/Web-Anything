@@ -1,0 +1,244 @@
+[
+  [
+    "p",
+    [
+      [
+        [
+          "text",
+          "If you host community hackathons on Kaggle, you now have more control over who can see and join them. We've added a third "
+        ],
+        [
+          "strong",
+          "Private"
+        ],
+        [
+          "text",
+          " option so you can run fully closed-door hackathons for your teams and internal events."
+        ]
+      ]
+    ]
+  ],
+  [
+    "h2",
+    [
+      [
+        [
+          "text",
+          "Three privacy levels, one simple choice"
+        ]
+      ]
+    ]
+  ],
+  [
+    "p",
+    [
+      [
+        [
+          "text",
+          "When you create a hackathon, you'll now see three options under "
+        ],
+        [
+          "strong",
+          "Privacy & Access"
+        ],
+        [
+          "text",
+          ":"
+        ]
+      ]
+    ]
+  ],
+  [
+    "img",
+    "/static/wave2_c/hackathon-privacy.webp"
+  ],
+  [
+    "ul",
+    [
+      [
+        [
+          "strong",
+          "Public"
+        ],
+        [
+          "text",
+          ": Anyone can view and join. Best for open community hackathons where you want maximum reach, organic signups, and public discussions and writeups."
+        ]
+      ],
+      [
+        [
+          "strong",
+          "Restricted"
+        ],
+        [
+          "text",
+          ": Anyone can view, but only invited people can join. Great for invite-only events where visibility still matters for participants creating public portfolio projects."
+        ]
+      ],
+      [
+        [
+          "strong",
+          "Private"
+        ],
+        [
+          "text",
+          " "
+        ],
+        [
+          "em",
+          "(new)"
+        ],
+        [
+          "text",
+          ": Only invited people can view and join. Ideal for internal team challenges, classroom settings, or partner work that needs to stay private. Nothing is publicly visible."
+        ]
+      ]
+    ]
+  ],
+  [
+    "h2",
+    [
+      [
+        [
+          "text",
+          "When to use which"
+        ]
+      ]
+    ]
+  ],
+  [
+    "ul",
+    [
+      [
+        [
+          "text",
+          "Want maximum visibility and signups → 🌐 Public  "
+        ]
+      ],
+      [
+        [
+          "text",
+          "Want a controlled participant list with public results → 👥 Restricted  "
+        ]
+      ],
+      [
+        [
+          "text",
+          "Want fully closed-door, nothing public → 🔒 Private"
+        ]
+      ]
+    ]
+  ],
+  [
+    "h2",
+    [
+      [
+        [
+          "text",
+          "How to set it up"
+        ]
+      ]
+    ]
+  ],
+  [
+    "p",
+    [
+      [
+        [
+          "text",
+          "It works exactly the same as before, just with a new option in the mix."
+        ]
+      ]
+    ]
+  ],
+  [
+    "ol",
+    [
+      [
+        [
+          "text",
+          "Start "
+        ],
+        [
+          "a",
+          "creating a new hackathon"
+        ],
+        [
+          "text",
+          ".  "
+        ]
+      ],
+      [
+        [
+          "text",
+          "Under "
+        ],
+        [
+          "strong",
+          "Privacy & Access"
+        ],
+        [
+          "text",
+          ", pick Public, Restricted, or Private.  "
+        ]
+      ],
+      [
+        [
+          "text",
+          "Fill in the rest of your hackathon details and click "
+        ],
+        [
+          "em",
+          "Create Hackathon"
+        ],
+        [
+          "text",
+          ".  "
+        ]
+      ],
+      [
+        [
+          "strong",
+          "For Restricted and Private hackathons"
+        ],
+        [
+          "text",
+          ": Once created, go to your hackathon's Settings page and copy the invitation link. Share it with your participants — that's how they'll find and join the event."
+        ]
+      ]
+    ]
+  ],
+  [
+    "p",
+    [
+      [
+        [
+          "text",
+          "With these three privacy levels, you can now match your hackathon's visibility to your specific audience, from massive open challenges to internal team sprints."
+        ]
+      ]
+    ]
+  ],
+  [
+    "p",
+    [
+      [
+        [
+          "text",
+          "Have questions about which setting fits your event? Reach out — we're happy to help!"
+        ]
+      ]
+    ]
+  ],
+  [
+    "p",
+    [
+      [
+        [
+          "text",
+          "Happy Kaggling!"
+        ]
+      ]
+    ]
+  ]
+]

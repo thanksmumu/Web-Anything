@@ -1,0 +1,6 @@
+.orchard{position:relative;margin:0 auto 48px;width:min(1360px,100% - 80px);color:#183c32}
+.orchard canvas{width:100%;height:auto;display:block;touch-action:none;cursor:ew-resize}
+.orchard output{position:absolute;left:0;top:0;width:1px;height:1px;clip-path:inset(100%);overflow:hidden}
+.orchard #play{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:auto;min-width:130px;border-radius:40px}
+.orchard #play[hidden]{display:none}
+@media(max-width:680px){.orchard{width:100%}.orchard #play{min-width:84px;padding:5px;height:34px;font-size:14px;top:52%}}

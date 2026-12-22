@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{{'Orders' if orders or order else 'Oops, something went wrong'}} | Uber Eats{% endblock %}
+{% block content %}
+{% if order %}<article class="receipt"><a href="/orders">{{icon('prev',14)}} Orders</a>
+<h1>{{order.store}}</h1><h2>{{order.status}}</h2><p>{{order.address}}</p>
+{% if delivery %}<p>{{delivery.mode}} · {{delivery.payment}}</p><p>{{delivery.instructions}}</p>{% endif %}
+{% if order.status!='Canceled' %}<ol>{% for status in ['Order received','Preparing','On the way','Delivered'] %}<li class="{{'current' if status==order.status}}">{{status}}</li>{% endfor %}</ol>{% endif %}
+<h2>Receipt</h2>{% for line in lines %}<p>{{line.quantity}} × {{line.item}} <b>${{'%.2f'|format(line.quantity*line.cents/100)}}</b><br>{{line.instructions}}</p>{% endfor %}
+{% for name,cents in [('Taxes & fees',order.fees),('Tip',order.tip),('Discount',-order.discount),('Total',total)] %}<p>{{name}}<b>${{'%.2f'|format(cents/100)}}</b></p>{% endfor %}
+<form method="post">{% if queued %}<button id="order-again" type="button" class="action dark">Place order</button>{% else %}<button class="action dark" name="action" value="reorder">Reorder</button>{% endif %}
+<a class="action" href="{{destination('/help')}}">Get Help</a>
+{% if order.status=='Preparing' %}<details><summary>Cancel order</summary><button name="action" value="cancel" class="action">Confirm cancellation</button></details>{% endif %}</form>
+{% if order.status!='Canceled' %}<form method="post"><h2>Rate your order</h2>{% for rate in range(1,6) %}<label><input type="radio" name="rating" required value="{{rate}}" {{'checked' if order.rating==rate}}>{{rate}}</label>{% endfor %}<textarea name="review" placeholder="Write a review">{{order.review or ''}}</textarea><button class="action dark" name="action" value="rate">{{'Update review' if order.rating else 'Submit'}}</button></form>{% endif %}</article>
+{% elif orders %}<article class="receipt"><h1>Orders</h1>{% for row in orders %}<a href="/orders/{{row.id}}" class="action">{{row.store}} · {{row.status}} · #{{row.id}}</a>{% endfor %}</article>
+{% else %}<section class="no-orders"><img alt="" width="227" height="160" src="/static/base/cone.svg"><h1>Oops, something went wrong</h1><p>We’re working on it, though. Come back later.</p><a class="action dark" href="/">Find food</a></section>{% endif %}
+{% endblock %}

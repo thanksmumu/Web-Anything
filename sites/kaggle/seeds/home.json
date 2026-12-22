@@ -1,0 +1,482 @@
+{
+  "challenges": [
+    [
+      "PetFinder.my - AI Fur Good",
+      "Use AI to help PetFinder.my, shelters, and rescuers fundraise online",
+      "/competitions/petfinder-ai-fur-good",
+      "rocket_launch",
+      "Hackathon",
+      "48 Teams",
+      "25383.png",
+      "org-2170.png"
+    ],
+    [
+      "Generalist Gaming Agent",
+      "Build an agent that can play unfamiliar games",
+      "/competitions/generalist-gaming-agent",
+      "trophy",
+      "Competition",
+      "2934 Teams",
+      "165501.png",
+      "org-5583.png"
+    ],
+    [
+      "Santa 2026 - The Elf Calculator",
+      "Write arithmetic programs to build large target numbers from small starting values in the fewest steps",
+      "/competitions/santa-2026",
+      "trophy",
+      "Competition",
+      "6344 Teams",
+      "177055.png",
+      "org-4.png"
+    ]
+  ],
+  "pulse": [
+    [
+      "Enveda CASMI 2026 - Molecule ID From Mass Spectra · Rank 2,381: my own pipeline, then the public frontier · Aditya Chauhan",
+      "New Discussion",
+      "8m",
+      "/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/rank-2381-my-own-pipeline-then-the-public-front"
+    ],
+    [
+      "Enveda CASMI 2026 - Molecule ID From Mass Spectra · 24th Place Solution (Gold): Family Validation & Why Best Unselected Hit 0.444 · Christoffer Thimsen",
+      "New Discussion",
+      "1h",
+      "/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/24th-place-solution-gold-family-validation-and-wh"
+    ],
+    [
+      "Predicting Employee Attrition · GIRAFFE v4: Open 1M-Row Unlabeled Pretrained Tabular Model (0.83709 solo / 0.83737 from scratch) · Sofiya Maslennikova",
+      "New Discussion",
+      "2h",
+      "/competitions/playground-series-s6e12/discussion/769179"
+    ],
+    [
+      "Generalist Gaming Agent · Evaluation details - decision cadence, episodes per game, viewport · jsambin",
+      "New Discussion",
+      "2h",
+      "/competitions/generalist-gaming-agent/discussion/769176"
+    ],
+    [
+      "Enveda CASMI 2026 - Molecule ID From Mass Spectra · 1. 712th Place (Bronze Medal): Custom Orthogonal Neural Scorers for MS/MS ID · Mahzaib",
+      "New Discussion",
+      "2h",
+      "/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/1-712th-place-bronze-medal-custom-orthogonal-n"
+    ],
+    [
+      "Enveda CASMI 2026 - Molecule ID From Mass Spectra · 154th Place Solution: Re-ranking on Top of the Public 0.532 Pipeline · Hidemasa Oda",
+      "New Discussion",
+      "3h",
+      "/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/154th-place-solution-re-ranking-on-top-of-the-pub"
+    ],
+    [
+      "ClimX: Extreme-aware climate model emulation · Daily Weather Analogs with Temperature-Order Repair · Gaurav Kumar Singh",
+      "New Discussion",
+      "3h",
+      "/competitions/climx-main-track/writeups/daily-weather-analogs-with-temperature-order-repai"
+    ],
+    [
+      "HackIEEE ML Challenge · Clarifications: evaluation metric, test set release, raw tables, team size · Kunal Desale",
+      "New Discussion",
+      "3h",
+      "/competitions/hack-ieee-ml-challenge/discussion/769145"
+    ],
+    [
+      "Santa 2026 - The Elf Calculator · how to score less than 120 300 in this competition. · Ray Kagué",
+      "New Discussion",
+      "4h",
+      "/competitions/santa-2026/discussion/769138"
+    ],
+    [
+      "Squares in Squares · Seeking Vietnamese people interest this competition · Noris2vn",
+      "New Discussion",
+      "4h",
+      "/competitions/squares-in-squares/discussion/769131"
+    ],
+    [
+      "Contradictory, My Dear Watson · External model disclosure and a question about the NLLB license · Welig Lee",
+      "New Discussion",
+      "5h",
+      "/competitions/contradictory-my-dear-watson/discussion/769125"
+    ],
+    [
+      "Santa 2026 - The Elf Calculator · Clarification needed before we plan our submissions: public programs and AI assistance · chrissytoe",
+      "New Discussion",
+      "5h",
+      "/competitions/santa-2026/discussion/769101"
+    ],
+    [
+      "Santa 2026 - The Elf Calculator · Prize eligibility when using a public MIT-licensed solver · Mo Rahman",
+      "New Discussion",
+      "8h",
+      "/competitions/santa-2026/discussion/769057"
+    ],
+    [
+      "ROGII Wellbore curves recognition · Annotation convention for curve wraparound and scale changes · Elizaveta Krivosheya",
+      "New Discussion",
+      "16h",
+      "/competitions/rogii-2-wellbore-curve-tracing/discussion/768916"
+    ],
+    [
+      "Dal Tabular Turing Test · Cross-Table Manifold, Copula & Density-Ratio Study · Avik Das",
+      "New Notebook",
+      "19h",
+      "/code/avikdas567/cross-table-manifold-copula-density-ratio-study"
+    ],
+    [
+      "Squares in Squares · Road to 96th: Squares Public Merge 22.0680 · udon",
+      "New Notebook",
+      "20h",
+      "/code/katsudonchan/road-to-96th-squares-public-merge-22-0680"
+    ],
+    [
+      "Generalist Gaming Agent · GGA v47 coach specialists · Gaurav Vyas",
+      "New Notebook",
+      "20h",
+      "/code/ctogaurav/gga-v47-coach-specialists"
+    ],
+    [
+      "Aura: Calibration-Free EMG Challenge · Update: all models received, testing pipeline in progress · PiEEG",
+      "New Discussion",
+      "1d",
+      "/competitions/vr-calibration-free-emg-challenge-pieeg/discussion/768733"
+    ],
+    [
+      "PetFinder.my - AI Fur Good · one idea : interact with pet via game and camera ... and stories · hengck23",
+      "New Discussion",
+      "1d",
+      "/competitions/petfinder-ai-fur-good/discussion/768559"
+    ],
+    [
+      "Fortify.is AI Game Challenge · Surrogate-Guided 3v3 Multi-Agent Combat in Fortify · Avik Das",
+      "New Notebook",
+      "1d",
+      "/code/avikdas567/surrogate-guided-3v3-multi-agent-combat-in-fortify"
+    ],
+    [
+      "Name That LLM · NTL auto fork | 0.744 Every Model Fingerprint · JY T",
+      "New Notebook",
+      "1d",
+      "/code/joey1d/ntl-auto-fork-0-744-every-model-fingerprint"
+    ],
+    [
+      "Google Quantum AI - Verifiable Quantum Circuit Compilation · VQCC Positive Spectrum Refit · varianceofx",
+      "New Notebook",
+      "1d",
+      "/code/varianceofx/vqcc-positive-spectrum-refit"
+    ],
+    [
+      "Santa 2026 - The Elf Calculator · S26 | One More Slot, One Less Move | LB 124,434 · Roman M",
+      "New Notebook",
+      "2d",
+      "/code/helloromiro/s26-one-more-slot-one-less-move-lb-124-434"
+    ],
+    [
+      "Name That LLM · Baseline 0.340 with stylometry + TF-IDF ensemble — what gives the next jump? · Muhammad Rizwan",
+      "New Discussion",
+      "2d",
+      "/competitions/name-that-llm/discussion/768425"
+    ],
+    [
+      "Name That LLM · 0.744 | Name That LLM: Kimi ATLAS Blend · cosmorin",
+      "New Notebook",
+      "2d",
+      "/code/cosmorin/0-744-name-that-llm-kimi-atlas-blend"
+    ],
+    [
+      "Google - The Gemma 4 Developer Agent Competition · Recap of Competition - Congratulations to the Winners! · Elizabeth Park",
+      "New Discussion",
+      "2d",
+      "/competitions/gemma-4-developer-agent/discussion/768409"
+    ],
+    [
+      "Santa 2026 - The Elf Calculator · Santa 2026 | 124,432 | 5 Puzzle Families Explained · Kavinda Mihiran",
+      "New Notebook",
+      "2d",
+      "/code/kavindamihiran/santa-2026-124-432-5-puzzle-families-explained"
+    ],
+    [
+      "Name That LLM · Name That LLM - V14 Kimi and Paired ATLAS · kishor datta gupta",
+      "New Notebook",
+      "2d",
+      "/code/kishor1123/name-that-llm-v14-kimi-and-paired-atlas"
+    ],
+    [
+      "PetFinder.my - AI Fur Good · ResistThisPawpularity Could you LGBM?  · Marília Prata",
+      "New Notebook",
+      "2d",
+      "/code/mpwolke/resistthispawpularity-could-you-lgbm"
+    ],
+    [
+      "APTOS 2019 Blindness Detection · APTOS 2019: Camera Shortcut & a 2 ms DR Grader · Berk Gezgin (Randir)",
+      "New Notebook",
+      "2d",
+      "/code/berkgez/aptos-2019-camera-shortcut-a-2-ms-dr-grader"
+    ],
+    [
+      "PetFinder.my - AI Fur Good · Multimodal Adoption Triage & Pawpularity Modeling · Avik Das",
+      "New Notebook",
+      "2d",
+      "/code/avikdas567/multimodal-adoption-triage-pawpularity-modeling"
+    ],
+    [
+      "PetFinder.my - AI Fur Good · AI Fur Good | Who Needs Funding Most? Starter EDA · Adrian McMahon",
+      "New Notebook",
+      "2d",
+      "/code/adrianmcmahon/ai-fur-good-who-needs-funding-most-starter-eda"
+    ],
+    [
+      "PetFinder.my - AI Fur Good · Petfinder AI Fur Good Pawpledge · Pablo Diego Pereira",
+      "New Notebook",
+      "2d",
+      "/code/pablodiegoo/petfinder-ai-fur-good-pawpledge"
+    ],
+    [
+      "Name That LLM · 0.744 | Name That LLM: Calibration Deep-Dive · cosmorin",
+      "New Notebook",
+      "2d",
+      "/code/cosmorin/0-744-name-that-llm-calibration-deep-dive"
+    ],
+    [
+      "Name That LLM · ntl 0743 fork · PavelLiashkov",
+      "New Notebook",
+      "2d",
+      "/code/bigbag1983/ntl-0743-fork"
+    ],
+    [
+      "Indian Railways: Predict Train Delay ·  Indian Railways Delay Prediction | LightGBM · Mohd Shadab",
+      "New Notebook",
+      "2d",
+      "/code/shadab80k/indian-railways-delay-prediction-lightgbm"
+    ],
+    [
+      "Google Quantum AI - Verifiable Quantum Circuit Compilation · VQCC Seven Controls Quadratic Filter · varianceofx",
+      "New Notebook",
+      "2d",
+      "/code/varianceofx/vqcc-seven-controls-quadratic-filter"
+    ],
+    [
+      "Google Quantum AI - Verifiable Quantum Circuit Compilation · Clarification on Prize Eligibility, Circuit Generators, and Open-Source Reuse · Tanuj Khattar",
+      "New Discussion",
+      "2d",
+      "/competitions/google-verifiable-quantum-circuit-compilation/discussion/768065"
+    ],
+    [
+      "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection · Fibre-Optic Vehicle Detection | h-blend · F.A.Nina",
+      "New Notebook",
+      "3d",
+      "/code/nina2025/fibre-optic-vehicle-detection-h-blend"
+    ],
+    [
+      "PetFinder.my - AI Fur Good · Welcome to PetFinder.my – AI Fur Good! 🐾 · Mongrel Jedi",
+      "New Discussion",
+      "9d",
+      "/competitions/petfinder-ai-fur-good/discussion/765979"
+    ]
+  ],
+  "news": [
+    [
+      "Announcement",
+      "5-Day AI Evaluation Intensive Course with Google",
+      "Registration is now open for the 5-Day AI Evaluation Intensive Course with Google\n\n \n",
+      "/competitions/5-day-ai-evaluation-intensive-course-with-google"
+    ],
+    [
+      "Blog",
+      "Benchmark Research Grants",
+      "Apply for compute and infrastructure support for novel research benchmarks",
+      "/blog/introducing-the-benchmarks-resource-grant-program"
+    ],
+    [
+      "Learn",
+      "Level Up Your Skills: 2 New Kaggle Learn Guides",
+      "Discover how to evaluate models like a pro in \"Kaggle Benchmarks Deep Dive\" and conquer complex text data in \"Intermediate NLP\" ",
+      "/learn"
+    ],
+    [
+      "Announcement",
+      "Private Hackathons",
+      "Kaggle’s new Private option now enables exclusive, closed-door community hackathons for internal teams.",
+      "/discussions/product-announcements/697874"
+    ]
+  ],
+  "steps": [
+    [
+      "Run your first notebook",
+      "Find a notebook and hit \"Copy and edit\", like [this popular one](/code/benhamner/python-data-visualizations), and then run it. Try tweaking the code!",
+      "play_arrow",
+      "/code"
+    ],
+    [
+      "Join a conversation",
+      "Make your first comment! Visit the [forums](/discussions) or explore discussions on [datasets](/datasets).",
+      "comment",
+      "/discussions?sort=published"
+    ],
+    [
+      "Cast your first upvote",
+      "Explore notebooks and upvote one that you find helpful",
+      "arrow_drop_up",
+      "/code"
+    ],
+    [
+      "Make a competition submission",
+      "Follow our guide to make your first submission to the [Titanic competition](/c/titanic)",
+      "emoji_events",
+      "/code/alexisbcook/titanic-tutorial/notebook"
+    ]
+  ],
+  "catalog": {
+    "/arenas": "Arenas",
+    "/benchmarks": "Find Benchmarks",
+    "/c/titanic": "Titanic - Machine Learning from Disaster",
+    "/code": "Kaggle Notebooks",
+    "/code/katsudonchan/road-to-96th-squares-public-merge-22-0680": "Road to 96th: Squares Public Merge 22.0680",
+    "/code/dennis6886/ptcg-action-and-deck-lab": "PTCG | Action and Deck Lab",
+    "/code/sarveshchhetri/eda-of-700-000-crashes-2006-2026": "EDA of 700,000+ Crashes (2006–2026)",
+    "/code/proamari/anatomy-of-the-best-packings-lb-22-06819": "Anatomy of the Best Packings | LB 22.06819",
+    "/code/avikdas567/grace-acc1b-spectral-kalman-deep-forecasting": "GRACE ACC1B: Spectral, Kalman & Deep Forecasting",
+    "/code/avikdas567/riemannian-sop-radon-das-fibre-vehicle-sensing": "Riemannian SOP & Radon-DAS Fibre Vehicle Sensing",
+    "/code/avikdas567/nanohertz-gwb-hellings-downs-nanograv-15yr-pta": "Nanohertz GWB & Hellings-Downs: NANOGrav 15yr PTA",
+    "/code/avikdas567/aiub-g3p-grace-geodynamics-eof-mass-imputation": "AIUB-G3P GRACE Geodynamics, EOF & Mass Imputation",
+    "/code/jovian/jvn-ml0101en-clas-decision-trees-drug-py-v1": "jvn/ML0101EN-Clas-Decision-Trees-drug-py-v1",
+    "/code/hassanjameelahmed/microsoft-stock-forecast-2021-2026": "Microsoft Stock Forecast 2021–2026",
+    "/code/mochandrisetiawan26/employee-selection-using-ahp-method": "Employee Selection Using AHP Method",
+    "/code/amaradoesdata/wine-enthusiasts-segmentation-prediction": "Wine Enthusiasts Segmentation & Prediction",
+    "/code/shauryasrivastava01/text-preprocessing-complete-guide": "Text Preprocessing | Complete Guide",
+    "/code/muhammadsaifwaheed/the-turing-test-decoding-ai-vs-human-authorship": "The Turing Test: Decoding AI vs. Human Authorship",
+    "/code/miadul/exploratory-data-analysis-cleaning-visualizatio": "Exploratory Data Analysis, Cleaning & Visualizatio",
+    "/code/miadul/predict-human-preference-among-response": "predict human preference among Response",
+    "/code/kozykappa/ntl-lb-0-744-forensic-style-atlas-refinement": "NTL | LB[0.744] | Forensic Style ATLAS Refinement",
+    "/code/minoriendou/santa-2026-124-430-six-steps-48-registers": "Santa 2026 | 124,430 | Six steps, 48 registers",
+    "/code/proamari/qcc-field-guide-inside-the-15-angle-loaders": "QCC Field Guide: Inside the 15 Angle Loaders",
+    "/code/kalidenaiarys/glm-vs-flash-v2-0-737-error-coverage": "GLM vs Flash | V2 0.737 | Error Coverage",
+    "/code/adrianmcmahon/ai-fur-good-who-needs-funding-most-starter-eda": "AI Fur Good | Who Needs Funding Most? Starter EDA",
+    "/code/alexisbcook/titanic-tutorial/notebook": "Titanic Tutorial",
+    "/code/avikdas567/cross-table-manifold-copula-density-ratio-study": "Cross-Table Manifold, Copula & Density-Ratio Study",
+    "/code/avikdas567/surrogate-guided-3v3-multi-agent-combat-in-fortify": "Surrogate-Guided 3v3 Multi-Agent Combat in Fortify",
+    "/code/benhamner/python-data-visualizations": "Python Data Visualizations",
+    "/code/berkgez/aptos-2019-camera-shortcut-a-2-ms-dr-grader": "APTOS 2019: Camera Shortcut & a 2 ms DR Grader",
+    "/code/cosmorin/0-744-name-that-llm-kimi-atlas-blend": "0.744 | Name That LLM: Kimi ATLAS Blend",
+    "/code/ctogaurav/gga-v47-coach-specialists": "GGA v47 coach specialists",
+    "/code/helloromiro/s26-one-more-slot-one-less-move-lb-124-434": "S26 | One More Slot, One Less Move | LB 124,434",
+    "/code/joey1d/ntl-auto-fork-0-744-every-model-fingerprint": "NTL auto fork | 0.744 Every Model Fingerprint",
+    "/code/kavindamihiran/santa-2026-124-432-5-puzzle-families-explained": "Santa 2026 | 124,432 | 5 Puzzle Families Explained",
+    "/code/kishor1123/name-that-llm-v14-kimi-and-paired-atlas": "Name That LLM - V14 Kimi and Paired ATLAS",
+    "/code/mpwolke/resistthispawpularity-could-you-lgbm": "ResistThisPawpularity Could you LGBM?",
+    "/code/varianceofx/vqcc-positive-spectrum-refit": "VQCC Positive Spectrum Refit",
+    "/competitions": "Kaggle Competitions",
+    "/competitions/titanic": "Titanic - Machine Learning from Disaster",
+    "/competitions/house-prices-advanced-regression-techniques": "House Prices - Advanced Regression Techniques",
+    "/competitions/spaceship-titanic": "Spaceship Titanic",
+    "/competitions/llm-classification-finetuning": "LLM Classification Finetuning",
+    "/competitions/physical-engineerings-last-exam": "Google - Agent Harness on Physical-Engineering's Last Exam",
+    "/competitions/nfl-big-data-bowl-2027": "NFL Big Data Bowl 2027",
+    "/competitions/petfinder-ai-fur-good": "PetFinder.my - AI Fur Good",
+    "/competitions/5-day-ai-evaluation-intensive-course-with-google": "5-Day AI Evaluation Intensive Course with Google",
+    "/competitions/google-verifiable-quantum-circuit-compilation": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+    "/competitions/name-that-llm": "Name That LLM",
+    "/competitions/santa-2026": "Santa 2026 - The Elf Calculator",
+    "/competitions/generalist-gaming-agent": "Generalist Gaming Agent",
+    "/competitions/squares-in-squares": "Squares in Squares",
+    "/competitions/playground-series-s6e12": "Predicting Employee Attrition",
+    "/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground": "The Pokémon Company - PTCG AI Battle Challenge Playground",
+    "/competitions/rogii-2-wellbore-curve-tracing": "ROGII Wellbore curves recognition",
+    "/competitions/ofc-2027-ml-challenge-fibre-optic-vehicle-detection": "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection",
+    "/competitions/territorial-convergence-ahead-of-impact": "Territorial Convergence: Ahead of the Impact",
+    "/competitions/gov-tech-match-ai-hackaton": "GovTech Match AI Hackathon",
+    "/competitions/enveda-CASMI26-molecule-id-mass-spectra": "Enveda CASMI 2026 - Molecule ID From Mass Spectra",
+    "/competitions/gemma-4-developer-agent": "Google - The Gemma 4 Developer Agent Competition",
+    "/competitions/playground-series-s6e11": "Predicting Credit Card Fraud",
+    "/competitions/gemma-4-developer-agent-paper": "Google - The Gemma 4 Developer Agent Paper Track",
+    "/competitions/arc-prize-2026-paper-track": "ARC Prize 2026 - Paper Track",
+    "/competitions/arc-prize-2026-arc-agi-2": "ARC Prize 2026 - ARC-AGI-2",
+    "/competitions/arc-prize-2026-arc-agi-3": "ARC Prize 2026 - ARC-AGI-3",
+    "/competitions/playground-series-s6e10": "Predicting Airline Satisfaction",
+    "/competitions/rsna-knee-abnormality-detection": "RSNA Knee Abnormality Detection",
+    "/competitions/neurips-2026-smart-buildings": "Smart Buildings Competition",
+    "/competitions/flag-os-open-computing-global-challenge-season-2": "FlagOS Open Computing Global Challenge (Season 2)",
+    "/competitions/siclink-mouse-visual-reconstruction-bci-challenge": "SiClink Mouse Visual Reconstruction BCI Competition",
+    "/competitions/soccer-feature-design-hackathon": "Soccer Feature Design Hackathon",
+    "/competitions/baseball-feature-design-hackathon": "Baseball Feature Design Hackathon",
+    "/competitions/flag-os-open-computing-global-challenge-track-2": "FlagOS Open Computing Global Challenge – Track 2",
+    "/competitions/flag-os-open-computing-global-challenge-track-1": "FlagOS Open Computing Global Challenge – Track 1",
+    "/competitions/dal-tabular-turing": "Dal Tabular Turing Test",
+    "/competitions/climx-main-track/writeups/daily-weather-analogs-with-temperature-order-repai": "Daily Weather Analogs with Temperature-Order Repair",
+    "/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/rank-2381-my-own-pipeline-then-the-public-front": "Rank 2,381: my own pipeline, then the public frontier",
+    "/competitions/enveda-CASMI26-molecule-id-mass-spectra/writeups/24th-place-solution-gold-family-validation-and-wh": "24th Place Solution (Gold): Family Validation & Why Best Unselected Hit 0.444",
+    "/datasets": "Find Open Datasets and Machine Learning Projects",
+    "/datasets/siddhantrajhans/name-that-llm-pipeline-code": "Name That LLM: pipeline code, configs, OOF",
+    "/datasets/kaggle/the-pokemon-company-ptcg-ai-battle-challenge-playground-episodes-2026-12-15": "The Pokémon Company - PTCG AI Battle Challenge Playground Episodes 2026-12-15",
+    "/datasets/sidhaarthshree/santa-2026-own-solver-programs": "Santa 2026 Own Solver Programs",
+    "/datasets/goodpjw2008/squares-in-squares-union-register-packings": "Squares in Squares Union and Register Packings",
+    "/datasets/khairan7/music-streaming-hits-charts-2026": "Music Streaming Hits & Audio Charts (2026)",
+    "/datasets/kaitoland/grammy-awards-nominations-winners-and-credits": "Grammy Awards: Nominations, Winners & Credits",
+    "/datasets/kaitoland/music-events-festivals-musicbrainz": "Live Music Events & Festivals (MusicBrainz)",
+    "/datasets/persistfolioteam/music-research-dataset-10k-recordings-and-listening": "Music Research Dataset: 10K Recordings & Listening",
+    "/datasets/asteriospanoras/s6e12-starter-assets": "S6E12 Starter Assets",
+    "/datasets/noir1112/s6e12-attrition-oof-and-test-prediction-bank": "S6E12 Attrition: OOF & Test Prediction Bank",
+    "/datasets/vedauv/what-makes-an-airbnb-listing-sell-out-10k-stays": "What Makes an Airbnb Listing Sell Out? 10k Stays",
+    "/datasets/aptologia/venta-m2-casa-santa-marta-co-2026-11": "Precio de venta por m² de casas en Santa 2026",
+    "/datasets/prvsiyan/santa-is-not-happy-programs": "Santa is not happy: programs",
+    "/datasets/zhurunda/santa-2026-register-wall-audit": "Santa 2026 Register-Wall & Live-Range Audit",
+    "/datasets/pablodiegoo/santa-2026-puzzle-structure-atlas": "Santa 2026: Puzzle Structure Atlas",
+    "/datasets/godofthunder2407/elfcalc-santa-2026-calculator": "ELFCALC — Santa 2026 Calculator Solver",
+    "/datasets/c0nn1e/ntl-gemini-37-38-flash-matched-pairs": "NTL Gemini 3.7 / 3.8 Flash Matched Pairs",
+    "/datasets/coltondowning/ntl-panel-completion": "Name That LLM: Panel Completion (gemini-3.7-flash)",
+    "/datasets/anindyo237/uk-road-accidents-20242025-45k-gps-records": "🚗 UK Road Accidents 2024–2025 | 45K GPS 🇬🇧",
+    "/datasets/siddhantrajhans/name-that-llm-pipeline-weights": "Name That LLM: pipeline reader weights",
+    "/datasets/eqpjp9e9na/test-nmt-2026": "test_nmt_2026",
+    "/datasets/sbaberf/cefr-exam-score-mapping": "CEFR Exam Score Mapping",
+    "/datasets/mariaatamanova/school-leaving-certificates-and-uk-entry-2026": "School-Leaving Certificates and UK Entry, 2026",
+    "/datasets/gironagencycom/2026-us-state-ged-eligibility-fees-and-age-rules": "2026 US State GED Eligibility, Fees & Age Rules",
+    "/game-arena": "Game Arena",
+    "/learn": "Learn Python, Data Viz, Pandas & More | Tutorials",
+    "/learn/intro-to-programming": "Intro to Programming",
+    "/learn/python": "Python",
+    "/learn/intro-to-machine-learning": "Intro to Machine Learning",
+    "/learn/pandas": "Pandas",
+    "/learn/intermediate-machine-learning": "Intermediate Machine Learning",
+    "/learn/data-visualization": "Data Visualization",
+    "/learn/feature-engineering": "Feature Engineering",
+    "/learn/intro-to-sql": "Intro to SQL",
+    "/learn/advanced-sql": "Advanced SQL",
+    "/learn/time-series": "Time Series",
+    "/learn/data-cleaning": "Data Cleaning",
+    "/learn/intro-to-ai-ethics": "Intro to AI Ethics",
+    "/learn/geospatial-analysis": "Geospatial Analysis",
+    "/learn/machine-learning-explainability": "Machine Learning Explainability",
+    "/learn/intro-to-game-ai-and-reinforcement-learning": "Intro to Game AI and Reinforcement Learning",
+    "/models": "Find Pre-trained Models",
+    "/models/andy2709/kimi-k3-int3-t4": "Kimi-K3 INT3 for T4",
+    "/models/rameshln/ntl-glm53-int4-store": "NTL GLM-5.3 int4 layer store",
+    "/models/alexchilton/llama-3-1-8b-base": "llama-3-1-8b-base",
+    "/models/menidavidgottesman/qwen3-8-2-4t-a95b-fp8": "Qwen3.8-2.4T-A95B-FP8",
+    "/models/huikang/qwen4-35b-a3b-fp8": "Qwen4-35B-A3B-FP8",
+    "/models/taw50152/glm53-nf4-cleanroom": "GLM-5.3 Clean-Room NF4 Layers",
+    "/models/nischaydnk/qwen4-35b-a3b": "Qwen4-35B-A3B",
+    "/models/google/gemma-2": "Gemma 2",
+    "/models/keras/gemma3": "Gemma 3",
+    "/models/google/gemma": "Gemma",
+    "/models/keras/gemma": "Gemma",
+    "/models/google/gemma-3": "Gemma 3",
+    "/models/alpie/alpie-seed-9b": "Alpie Seed",
+    "/models/meahadihasan/shift-robust-handwritten-digit-classifier": "Shift-Robust Handwritten Digit Classifier",
+    "/models/keras/sentence-transformers": "Sentence Transformers",
+    "/models/kevinbnisch/ccc-bert": "CCC-BERT",
+    "/models/google/lareqa": "LAReQA",
+    "/models/yuitc2502/dpr-trained-dualencoder": "DPR | Trained DualEncoder",
+    "/models/stabilityai/stable-diffusion-xl": "Stable Diffusion XL",
+    "/models/ultralytics/yolo11": "Ultralytics YOLO11",
+    "/models/ultralytics/yolov8": "Ultralytics YOLOv8",
+    "/models/muzammalhussain11/brats-gli-u-net-and-swinunetr": "BraTS-GLI U-Net and SwinUNETR",
+    "/models/muzammalhussain11/voiceguard-wavlm-l6-mlp": "VoiceGuard WavLM-L6 MLP",
+    "/models/alexandergremyakov/sed-b0-ce-nospecaug": "sed_b0_ce_nospecaug",
+    "/models/formerhuman/mitast-finetuned-audioset-10-10-0.4593": "AST Finetuned on AudioSet 10-10-0.4593",
+    "/models/mohammedhamdan/mdeberta-v3-base": "mdeberta-v3-base",
+    "/organizations/google": "Google Profile",
+    "/organizations/google-quantum-ai": "Google Quantum AI Profile",
+    "/organizations/kaggle": "Kaggle Profile",
+    "/organizations/nfl": "The National Football League Profile",
+    "/progression": "Progression System"
+  }
+}

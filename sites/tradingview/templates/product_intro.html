@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{{ heading }} — TradingView{% endblock %}
+{% block content %}
+<section class="hub product-intro">
+  <h1>{{ heading }}</h1>
+  <p>{{ description }}</p>
+  <a class="tv-confirm" href="{{ target }}">{{ label }}</a>
+</section>
+{% endblock %}

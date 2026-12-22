@@ -1,0 +1,27 @@
+{% extends 'ideas_base.html' %}
+{% block extra_head %}{{ super() }}{% include 'chart_community_assets.html' %}{% endblock %}
+{% block title %}Paper Trading Contests by TradingView Community{% endblock %}
+{% block body %}
+<section class="wb-wrap wb-contests"><h1>Community trading contests</h1>
+<p>Join public competitions or create your own to compete with friends.</p>
+<button data-login class="wb-dark">{{ community_icon('add') }}Create contest</button>
+<nav class="cc-tools">
+  <input type="search" aria-label="Search contests" placeholder="Search" hidden>
+  <button aria-label="Search" data-contest-search>{{ community_icon('search') }}</button>
+  <details><summary aria-label="Filters">{{ community_icon('filter') }}</summary>
+    <div class="cc-filters"><strong>Statuses</strong>
+    {% for status in ['All','Upcoming','Live'] %}<label><input type="radio" name="status" value="{{ status }}" {{ 'checked' if loop.first }}> {{ status }}</label>{% endfor %}
+    <strong>Asset types</strong>{% for asset in ['Crypto','Forex','Futures','Stocks'] %}<label><input value="{{ asset }}" type="checkbox"> {{ asset }}</label>{% endfor %}</div>
+  </details>
+  <div><a href="/community-competitions/">Explore</a><button data-login>My contests</button></div>
+</nav>
+<div class="wb-contest-grid">{% for contest in contest_directory or contests %}
+  <details data-status="{{ contest.status }}"><summary>
+    <div class="cc-title">{% if contest.avatar %}<img src="{{ contest.avatar }}" alt="">{% endif %}
+    <div><h2>{{ contest.title }}</h2><span>{{ contest.meta }}</span></div>
+    <strong>{{ contest.status }}</strong></div>
+    <p>{{ contest.description }}</p>
+    <footer><time>{{ community_icon('date') }}{{ contest.dates }}</time><small>{{ contest.symbols }}</small></footer>
+  </summary><button class="wb-dark" data-login>Join contest</button></details>
+{% endfor %}</div><p data-contest-empty hidden>No results found</p></section>
+{% endblock %}

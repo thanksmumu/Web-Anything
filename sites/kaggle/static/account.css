@@ -1,0 +1,15 @@
+.kg-events{position:relative;flex:none;width:16px;margin-right:-20px}
+.kg-events .google-symbols{display:none}
+.kg-events:after{content:'';position:absolute;right:5px;top:4px;width:8px;height:8px;border-radius:50%;background:#20beff;border:2px solid white}
+#kg-events{top:64px;right:88px;width:320px;padding:36px 24px;text-align:center}
+.kg-auth{flex:none;white-space:nowrap;font-weight:600;padding:10px 18px}
+.kg-register{background:#202124;color:white;border-radius:24px}
+.kg-doc{max-width:960px;margin:48px auto 112px;font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.kg-doc p{margin:16px 0;white-space:pre-line}.kg-doc h2{margin-top:32px}
+.kg-doc nav{display:flex;gap:32px;border-bottom:1px solid #ddd;margin:24px 0}
+.kg-doc nav a{padding:12px 0}.kg-doc nav [aria-current]{border-bottom:3px solid}
+.kg-doc select,.kg-doc button{padding:10px 22px;border-radius:24px;border:1px solid #dadce0;margin:14px 16px 0 0}
+.kg-doc button{background:#202124;color:white}
+.kg-doc.kg-settings{margin:12px 0 112px;max-width:none}.account-links{display:flex;justify-content:flex-end;gap:24px;font-size:14px;font-weight:500;padding:4px 0 20px}
+.kg-settings nav{gap:12px;margin:56px 0 30px;font-size:14px;font-weight:500}.kg-settings nav a{padding:12px}
+.account-summary{min-height:140px;border-bottom:1px solid #ddd}.account-summary a{text-decoration:underline}

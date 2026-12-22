@@ -1,0 +1,661 @@
+{
+  "schema_version": 2,
+  "site_id": "zoom",
+  "mode": "integrated",
+  "families": [
+    {
+      "id": "account",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/account",
+        "/account/report",
+        "/account/report/reportedparticipants"
+      ],
+      "tables": [
+        "portal_preferences"
+      ]
+    },
+    {
+      "id": "ai",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/ai"
+      ],
+      "tables": [
+        "workplace_items"
+      ]
+    },
+    {
+      "id": "billing",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/billing",
+        "/billing/discover_more_products",
+        "/billing/report",
+        "/billing/payment",
+        "/billing/refer",
+        "/opc/buy?plan=pro",
+        "/opc/buy?plan=large500",
+        "/opc/buy?plan=zsched",
+        "/opc/buy/config?plan=pro",
+        "/billing/payment?edit=1"
+      ],
+      "tables": [
+        "workplace_options",
+        "workplace_products"
+      ]
+    },
+    {
+      "id": "careers",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/careers"
+      ]
+    },
+    {
+      "id": "chat",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/wc/chat",
+        "/chat"
+      ],
+      "tables": [
+        "team_channels",
+        "team_messages"
+      ]
+    },
+    {
+      "id": "clips",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/clips/library",
+        "/clips"
+      ]
+    },
+    {
+      "id": "compliance",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/compliance"
+      ]
+    },
+    {
+      "id": "contact-sales",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/contact-sales"
+      ]
+    },
+    {
+      "id": "developers",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/developers",
+        "/developers?theme=dark",
+        "/developers?theme=light",
+        "/developers/docs/api",
+        "/developers/docs/api/rest/webhook-reference",
+        "/developers/docs/meeting-sdk",
+        "/developers/support",
+        "/developers/search",
+        "/developers/reference/124",
+        "/developers/reference/125",
+        "/developers/reference/126",
+        "/developers/reference/128",
+        "/developers/reference/1",
+        "/developers/reference/1?type=Master+API",
+        "/developers/reference/1?type=Webhooks",
+        "/developers/docs/api?theme=light",
+        "/developers/docs/meeting-sdk?theme=light",
+        "/developers/docs/api/rest/webhook-reference?theme=light",
+        "/developers/blueprints",
+        "/developers/blueprints?topic=Agents",
+        "/developers/blueprints?item=1",
+        "/developers/changelog",
+        "/developers/changelog?product=Meeting+SDK",
+        "/developers/blog",
+        "/developers/blog/announcing-agent-skills",
+        "/developers/docs/ai-services",
+        "/developers/docs/mcp",
+        "/developers/docs/rtms",
+        "/developers/docs/meeting-sdk/auth/jwt",
+        "/developers/docs/meeting-sdk/auth/obf",
+        "/developers/docs/meeting-sdk/auth/zak",
+        "/developers/docs/api/meetings/events",
+        "/developers/docs/meeting-sdk.md"
+      ],
+      "tables": [
+        "developer_pages",
+        "developer_entries",
+        "developer_operations"
+      ]
+    },
+    {
+      "id": "docs",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/docs/recent",
+        "/docs",
+        "/docs/meetings",
+        "/docs/space/my-docs",
+        "/docs/spaces",
+        "/docs/starred",
+        "/docs/trash",
+        "/docs/recent?from=web_portal"
+      ],
+      "tables": [
+        "canvas_files"
+      ]
+    },
+    {
+      "id": "download",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/zh-cn/download",
+        "/download"
+      ]
+    },
+    {
+      "id": "events",
+      "source_archetype": "event_hub",
+      "depth_tier": "stateful_closed_loop",
+      "tables": [
+        "portal_preferences"
+      ],
+      "status": "implemented",
+      "routes": [
+        "/events/eo/AsGmtVcsNuaXLrlYNfkaKSphxX-acfgoGLA3gKJv74EKmPPf34Bc~AggLXsr32QYFjq8BlYLZ5I06Dg",
+        "/events"
+      ]
+    },
+    {
+      "id": "hub",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/hub/home",
+        "/hub/meetings",
+        "/hub/mine/recording",
+        "/hub/mine/summary",
+        "/hub/recent",
+        "/hub/space/my-docs",
+        "/hub/spaces",
+        "/hub/trash",
+        "/hub/home?from=web_portal"
+      ],
+      "tables": [
+        "workplace_items",
+        "canvas_files",
+        "workplace_recordings"
+      ]
+    },
+    {
+      "id": "investors",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/investors"
+      ]
+    },
+    {
+      "id": "join",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/zh-cn/join",
+        "/wc/join",
+        "/join",
+        "/wc/meeting/6724918350"
+      ],
+      "tables": [
+        "meeting_sessions",
+        "session_chat"
+      ]
+    },
+    {
+      "id": "learning",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/learning/learn",
+        "/learning/learn/public/catalog/view/214"
+      ]
+    },
+    {
+      "id": "legal",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/legal"
+      ]
+    },
+    {
+      "id": "marketplace",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/marketplace"
+      ]
+    },
+    {
+      "id": "meeting",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/meeting",
+        "/meeting/schedule",
+        "/wc/meetings",
+        "/meeting?tab=previous",
+        "/meeting?tab=files",
+        "/meeting?tab=personal",
+        "/meeting?tab=templates",
+        "/meeting?tab=agenda"
+      ],
+      "tables": [
+        "zoom_meetings"
+      ]
+    },
+    {
+      "id": "mypartnerportal",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/mypartnerportal/s/login"
+      ]
+    },
+    {
+      "id": "notes",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/notes"
+      ],
+      "tables": [
+        "zoom_materials"
+      ]
+    },
+    {
+      "id": "paper",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/paper"
+      ],
+      "tables": [
+        "canvas_files"
+      ]
+    },
+    {
+      "id": "personal-devices",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/personal-devices"
+      ]
+    },
+    {
+      "id": "pricing",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/zh-cn/pricing",
+        "/pricing"
+      ]
+    },
+    {
+      "id": "privacy",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/privacy"
+      ]
+    },
+    {
+      "id": "profile",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/profile",
+        "/profile/privacy",
+        "/profile/setting",
+        "/myhome",
+        "/search"
+      ],
+      "tables": [
+        "portal_user",
+        "portal_settings",
+        "portal_preferences"
+      ]
+    },
+    {
+      "id": "public",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/"
+      ]
+    },
+    {
+      "id": "recording",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/recording",
+        "/wc/recordings",
+        "/recordings",
+        "/recordings/4100306512"
+      ],
+      "tables": [
+        "workplace_recordings"
+      ]
+    },
+    {
+      "id": "refer",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/refer"
+      ]
+    },
+    {
+      "id": "s",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/s/6724918350?share=true",
+        "/s/6724918350"
+      ]
+    },
+    {
+      "id": "scheduler",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/scheduler/me/welcome",
+        "/scheduler/me/appts"
+      ],
+      "tables": [
+        "scheduler_pages"
+      ]
+    },
+    {
+      "id": "sheets",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/sheets"
+      ],
+      "tables": [
+        "canvas_files"
+      ]
+    },
+    {
+      "id": "slides",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/slides"
+      ],
+      "tables": [
+        "zoom_materials"
+      ]
+    },
+    {
+      "id": "terms",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/terms"
+      ]
+    },
+    {
+      "id": "test",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/zh-cn/test",
+        "/test",
+        "/de/test",
+        "/es/test",
+        "/fr/test",
+        "/id/test",
+        "/it/test",
+        "/ja/test",
+        "/ko/test",
+        "/nl/test",
+        "/pl/test",
+        "/pt/test",
+        "/ru/test",
+        "/sv/test",
+        "/tr/test",
+        "/vi/test",
+        "/zh-tw/test",
+        "/en/test"
+      ],
+      "tables": [
+        "join_feedback"
+      ]
+    },
+    {
+      "id": "trust",
+      "source_archetype": "external_boundary",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/trust"
+      ]
+    },
+    {
+      "id": "us05whiteboard",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/us05whiteboard/wb/dashboard"
+      ],
+      "tables": [
+        "workplace_items"
+      ]
+    },
+    {
+      "id": "user",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/user/meeting/summary",
+        "/user/personalContact",
+        "/wc/contacts",
+        "/contacts"
+      ],
+      "tables": [
+        "workplace_contacts",
+        "workplace_summary_state"
+      ]
+    },
+    {
+      "id": "wc",
+      "source_access": "auth_required",
+      "tables": [
+        "zoom_meetings",
+        "meeting_sessions",
+        "team_messages",
+        "workplace_contacts",
+        "workplace_recordings"
+      ],
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/wc/calendar",
+        "/wc/home",
+        "/wc/",
+        "/wc",
+        "/wc/join",
+        "/wc/meetings",
+        "/wc/contacts",
+        "/wc/recordings",
+        "/wc/meeting/6724918350",
+        "/wc/chat"
+      ]
+    },
+    {
+      "id": "app",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/app/wc/home",
+        "/app/wc/contacts",
+        "/app/wc/calendar",
+        "/app/wc/meetings",
+        "/app/wc/chat",
+        "/app/wc/6724918350/start",
+        "/app/wc/home?panel=phone",
+        "/app/wb",
+        "/app/wc/team-chat",
+        "/app/wc/6724918350/join",
+        "/app/profile"
+      ],
+      "tables": [
+        "workplace_contacts",
+        "zoom_meetings",
+        "workplace_choices"
+      ]
+    },
+    {
+      "id": "zh_cn",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/zh-cn",
+        "/zh-cn/products/ai-assistant/"
+      ]
+    },
+    {
+      "id": "shophappy",
+      "source_archetype": "interactive_app",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/shophappy"
+      ],
+      "tables": []
+    },
+    {
+      "id": "mynotes",
+      "source_archetype": "interactive_app",
+      "depth_tier": "stateful_closed_loop",
+      "status": "implemented",
+      "routes": [
+        "/mynotes/home?from=zwa"
+      ],
+      "tables": [
+        "zoom_materials",
+        "zoom_shard_preferences"
+      ]
+    },
+    {
+      "id": "portal",
+      "source_archetype": "interactive_app",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/portal/ai",
+        "/portal/app/wc/6724918350/start",
+        "/portal/app/wc/calendar",
+        "/portal/app/wc/contacts",
+        "/portal/app/wc/home",
+        "/portal/developers",
+        "/portal/developers/docs/api/meetings",
+        "/portal/developers/docs/api/meetings/ma",
+        "/portal/developers/docs/api/rest/webhook-reference",
+        "/portal/developers/docs/meeting-sdk",
+        "/portal/developers/docs/meeting-sdk/android?lang=zh-cn",
+        "/portal/developers/docs/meeting-sdk/ios",
+        "/portal/developers/docs/meeting-sdk/macos",
+        "/portal/developers/docs/meeting-sdk/web",
+        "/portal/hub/meetings",
+        "/portal/hub/recent",
+        "/portal/investors",
+        "/portal/learning/learn",
+        "/portal/learning/learn/public/catalog/view/214?lang=zh-cn",
+        "/portal/marketplace",
+        "/portal/mypartnerportal/s/login",
+        "/portal/paper",
+        "/portal/scheduler/me/welcome?lang=zh-cn",
+        "/portal/sheets",
+        "/portal/slides",
+        "/portal/us05whiteboard/wb/dashboard"
+      ],
+      "tables": []
+    },
+    {
+      "id": "start",
+      "source_archetype": "interactive_app",
+      "depth_tier": "interactive_read",
+      "status": "implemented",
+      "routes": [
+        "/start/videomeeting",
+        "/start/sharemeeting",
+        "/start/webmeeting"
+      ]
+    },
+    {
+      "id": "service",
+      "source_archetype": "external_service",
+      "depth_tier": "boundary_shell",
+      "status": "implemented",
+      "routes": [
+        "/service/Accessibility",
+        "/service/申请演示"
+      ]
+    }
+  ]
+}

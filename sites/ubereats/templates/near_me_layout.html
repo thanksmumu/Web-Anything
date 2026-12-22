@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_c.css"><script defer src="/static/wave2_c.js"></script>{% endblock %}
+{% macro faq(entries) %}
+<section class="wc-faq" id="questions">
+  <h2>Frequently asked questions</h2>
+  {% for entry in entries %}
+  <details><summary>{{entry.question}}{{icon('down',24)}}</summary><p>{{entry.answer}}</p></details>
+  {% endfor %}
+</section>
+{% endmacro %}

@@ -1,0 +1,8 @@
+{% extends 'code_base.html' %}
+{% block content %}
+<section class="nb">
+  <a class="nb-link" href="{{ parent }}">{{ 'Model Card' if active_nav=='models' else 'Notebook' }}</a>
+  <h1>{{ filename }}</h1>
+  <a class="nb-btn nb-black" href="{{ request.full_path.rstrip('?') }}" download="{{ filename }}">{{ sym('download',18) }}Download</a>
+</section>
+{% endblock %}

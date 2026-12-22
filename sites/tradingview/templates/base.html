@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en" data-theme="{{ shell_prefs.theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_config.display_name or site_id }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/integration.css">
+  <script src="/static/shell.js" defer></script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body data-signed="{{ 1 if wb_signed else 0 }}" data-active-nav="{{ active_nav or '' }}" data-baseline-clock="{{ baseline_clock }}">
+  {% from '_icons.html' import icon %}
+  {% block header %}{% include "_header.html" %}{% endblock %}
+  <div class="wa-shell">
+    {% include "_sidebar.html" %}
+    <main class="wa-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  {% block footer %}{% include "_footer.html" %}{% endblock %}
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

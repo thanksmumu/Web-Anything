@@ -1,0 +1,8 @@
+.hub-contest.event-index{background-image:url(/static/shared/leap-desktop.avif);background-size:cover;background-size:100% auto;padding-top:clamp(90px,7vw,138px)}
+.event-index.hub-contest>p{font-size:clamp(19px,1.87vw,32px);line-height:1.42;max-width:980px;margin:20px auto 0}
+.event-index.hub-contest section{position:relative;margin-top:clamp(260px,31vw,610px);background:linear-gradient(125deg,#131313,#000 55%,#111);padding:40px;max-width:1360px;overflow:hidden}
+.event-index section small{font-size:16px;color:#c9c9c9}.event-index section h2{font-size:clamp(24px,2.5vw,40px);margin:8px 0 20px}.event-index section p{font-size:18px;line-height:30px;margin:4px 0}
+.event-index .live{float:right;text-transform:uppercase;color:#60d6bd;background:#082b29;border-radius:4px;padding:8px 15px;font-size:13px}.event-index .sponsor{position:absolute;top:40%;right:9%;width:22%;height:auto}
+.event-index section a,.contest-info a{display:inline-block;padding:12px 22px;margin-top:24px;color:#111;background:white;border-radius:9px;font-size:16px}
+.contest-info{color:white;max-width:1200px;margin:100px auto 0}.contest-info h2{font-size:44px;margin:60px auto 20px}.contest-info h3{font-size:26px;margin:32px auto 12px}.contest-info p{font-size:18px;line-height:1.6}.contest-info article{border-top:1px solid #444;padding:20px 0 36px}
+@media(max-width:800px){.event-index .sponsor{position:static;width:160px}.event-index.hub-contest section{padding:20px}.event-index.hub-contest{padding-inline:16px}}

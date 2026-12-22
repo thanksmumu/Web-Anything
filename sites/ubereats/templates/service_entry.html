@@ -1,0 +1,6 @@
+{% extends 'empty_destination.html' %}
+{% block head %}
+<link rel="canonical" href="{{request.path}}">
+<link rel="alternate" hreflang="en" href="{{request.path}}">
+<link rel="alternate" hreflang="es" href="/us-es{{request.path}}">
+{% endblock %}

@@ -1,0 +1,439 @@
+{
+  "/deeplumiere": {
+    "handle": "deeplumiere",
+    "name": "DeepLumiere",
+    "avatar": "/static/wave2_a/104548e11c7a1f8d94c77a7b.png",
+    "cover": "/static/wave2_a/0a3a1beeae573a6ae63f0c2d.svg",
+    "tabs": {
+      "About": 0,
+      "Competitions": 6,
+      "Datasets": 18,
+      "Models": 3,
+      "Code": 16,
+      "Discussion": 14,
+      "Writeups": 1,
+      "Benchmarks": 2,
+      "Followers": 5,
+      "Following": 3
+    },
+    "facts": [
+      [
+        "person",
+        "Pronouns: he/him"
+      ],
+      [
+        "work",
+        "Student at Nirma University"
+      ],
+      [
+        "pin_drop",
+        "Ahmedabad, Gujarat, India"
+      ],
+      [
+        "date_range",
+        "Joined a year ago · last seen in the past day"
+      ],
+      [
+        "corporate_fare",
+        "IEEE Computer Society Nirma"
+      ]
+    ],
+    "social": [
+      "DeepLumiere",
+      "LinkedIn",
+      "unsplash.com/@deep_erudite"
+    ],
+    "tier": "/static/wave2_a/7941fb717c49af35bf03f121.svg",
+    "medal": "/static/wave2_a/a0a9fca1b0f7adee922c49dc.png",
+    "tagline": "I dive into what I’m not good at—because the easy"
+  },
+  "/vishwaghori": {
+    "handle": "vishwaghori",
+    "name": "Vishwa Ghori",
+    "avatar": "/static/wave2_a/3262a44077a83878aebb36f2.png",
+    "cover": "/static/wave2_a/4672742a1c0d0bcadd5724fe.svg",
+    "tabs": {
+      "About": 0
+    },
+    "facts": [
+      [
+        "date_range",
+        "Joined 8 months ago · last seen a day ago"
+      ],
+      [
+        "corporate_fare",
+        "IEEE Computer Society Nirma"
+      ]
+    ],
+    "social": [],
+    "badge": "/static/wave2_a/c8a443ecb31bc0d0a02da495.svg"
+  },
+  "/competitions/titanic/leaderboard": [
+    {
+      "rank": 1,
+      "name": "nonexistent creature",
+      "score": 1.0,
+      "entries": 6,
+      "last": "2mo"
+    },
+    {
+      "rank": 2,
+      "name": "Sas Pav",
+      "score": 1.0,
+      "entries": 74,
+      "last": "1h"
+    },
+    {
+      "rank": 3,
+      "name": "Veniamin_Nelin",
+      "score": 1.0,
+      "entries": 354,
+      "last": "13h"
+    },
+    {
+      "rank": 4,
+      "name": "Doan Trong Thai",
+      "score": 1.0,
+      "entries": 3,
+      "last": "2mo"
+    },
+    {
+      "rank": 5,
+      "name": "VØID Labs",
+      "score": 1.0,
+      "entries": 2,
+      "last": "2mo"
+    },
+    {
+      "rank": 6,
+      "name": "Thái Văn Tài",
+      "score": 1.0,
+      "entries": 3,
+      "last": "2mo"
+    },
+    {
+      "rank": 7,
+      "name": "Tianyu Yu #2",
+      "score": 1.0,
+      "entries": 2,
+      "last": "2mo"
+    },
+    {
+      "rank": 8,
+      "name": "mos3 santos",
+      "score": 1.0,
+      "entries": 130,
+      "last": "11d"
+    },
+    {
+      "rank": 9,
+      "name": "minchi32",
+      "score": 1.0,
+      "entries": 1,
+      "last": "2mo"
+    },
+    {
+      "rank": 10,
+      "name": "Harshith Kumar",
+      "score": 1.0,
+      "entries": 1,
+      "last": "2mo"
+    },
+    {
+      "rank": 11,
+      "name": "JINHAOYANG",
+      "score": 1.0,
+      "entries": 3,
+      "last": "2mo"
+    },
+    {
+      "rank": 12,
+      "name": "Prasanna Shakya",
+      "score": 1.0,
+      "entries": 19,
+      "last": "5d"
+    },
+    {
+      "rank": 13,
+      "name": "devinjwright",
+      "score": 1.0,
+      "entries": 4,
+      "last": "2mo"
+    },
+    {
+      "rank": 14,
+      "name": "kentx",
+      "score": 1.0,
+      "entries": 12,
+      "last": "1mo"
+    },
+    {
+      "rank": 15,
+      "name": "Andrew Norris #2",
+      "score": 1.0,
+      "entries": 11,
+      "last": "2mo"
+    },
+    {
+      "rank": 16,
+      "name": "Aurrog",
+      "score": 1.0,
+      "entries": 1,
+      "last": "2mo"
+    },
+    {
+      "rank": 17,
+      "name": "notlousyy",
+      "score": 1.0,
+      "entries": 1,
+      "last": "2mo"
+    },
+    {
+      "rank": 18,
+      "name": "EunSeob Sim",
+      "score": 1.0,
+      "entries": 2,
+      "last": "2mo"
+    },
+    {
+      "rank": 19,
+      "name": "[Deleted] 051a03ba-40d0-4803-bc63-ee731f571754",
+      "score": 1.0,
+      "entries": 2,
+      "last": "2mo"
+    },
+    {
+      "rank": 20,
+      "name": "Limo123_Hi",
+      "score": 1.0,
+      "entries": 1,
+      "last": "2mo"
+    },
+    {
+      "rank": 21,
+      "name": "Samyakraj Bayar",
+      "score": 1.0,
+      "entries": 1,
+      "last": "2mo"
+    },
+    {
+      "rank": 22,
+      "name": "Chun (Michael) Li",
+      "score": 1.0,
+      "entries": 3,
+      "last": "2mo"
+    },
+    {
+      "rank": 23,
+      "name": "Yuqi hanhan",
+      "score": 1.0,
+      "entries": 6,
+      "last": "17d"
+    },
+    {
+      "rank": 24,
+      "name": "Souvik_D_Biswas",
+      "score": 1.0,
+      "entries": 1,
+      "last": "2mo"
+    },
+    {
+      "rank": 25,
+      "name": "Nguyen #7",
+      "score": 1.0,
+      "entries": 7,
+      "last": "2mo"
+    },
+    {
+      "rank": 26,
+      "name": "LUOGUOCHEN",
+      "score": 1.0,
+      "entries": 6,
+      "last": "2mo"
+    },
+    {
+      "rank": 27,
+      "name": "DJ Carl Joseph Lee",
+      "score": 1.0,
+      "entries": 3,
+      "last": "2mo"
+    },
+    {
+      "rank": 28,
+      "name": "StudyExchange",
+      "score": 1.0,
+      "entries": 11,
+      "last": "2mo"
+    },
+    {
+      "rank": 29,
+      "name": "chemidator1",
+      "score": 1.0,
+      "entries": 5,
+      "last": "2mo"
+    },
+    {
+      "rank": 30,
+      "name": "Newtwenxin",
+      "score": 1.0,
+      "entries": 2,
+      "last": "1mo"
+    },
+    {
+      "rank": 31,
+      "name": "A1454020",
+      "score": 1.0,
+      "entries": 8,
+      "last": "1mo"
+    },
+    {
+      "rank": 32,
+      "name": "chitianxi",
+      "score": 1.0,
+      "entries": 2,
+      "last": "1mo"
+    },
+    {
+      "rank": 33,
+      "name": "thirtysevenhhhh",
+      "score": 1.0,
+      "entries": 4,
+      "last": "1mo"
+    },
+    {
+      "rank": 34,
+      "name": "wqdxs1",
+      "score": 1.0,
+      "entries": 7,
+      "last": "1mo"
+    },
+    {
+      "rank": 35,
+      "name": "linpengw",
+      "score": 1.0,
+      "entries": 9,
+      "last": "1mo"
+    },
+    {
+      "rank": 36,
+      "name": "XYMLing",
+      "score": 1.0,
+      "entries": 5,
+      "last": "1mo"
+    },
+    {
+      "rank": 37,
+      "name": "NJUlyh",
+      "score": 1.0,
+      "entries": 4,
+      "last": "1mo"
+    },
+    {
+      "rank": 38,
+      "name": "Actuallyhrishi",
+      "score": 1.0,
+      "entries": 2,
+      "last": "1mo"
+    },
+    {
+      "rank": 39,
+      "name": "DonaldHo2007",
+      "score": 1.0,
+      "entries": 5,
+      "last": "1mo"
+    },
+    {
+      "rank": 40,
+      "name": "ethantang98",
+      "score": 1.0,
+      "entries": 7,
+      "last": "1mo"
+    },
+    {
+      "rank": 41,
+      "name": "下北沢空港",
+      "score": 1.0,
+      "entries": 4,
+      "last": "1mo"
+    },
+    {
+      "rank": 42,
+      "name": "carrot1224",
+      "score": 1.0,
+      "entries": 26,
+      "last": "7d"
+    },
+    {
+      "rank": 43,
+      "name": "amrnasr",
+      "score": 1.0,
+      "entries": 2,
+      "last": "1mo"
+    },
+    {
+      "rank": 44,
+      "name": "Yao Mao",
+      "score": 1.0,
+      "entries": 3,
+      "last": "1mo"
+    },
+    {
+      "rank": 45,
+      "name": "Ryan Cuccuini",
+      "score": 1.0,
+      "entries": 5,
+      "last": "1mo"
+    },
+    {
+      "rank": 46,
+      "name": "邓紫棋牛逼",
+      "score": 1.0,
+      "entries": 25,
+      "last": "1mo"
+    },
+    {
+      "rank": 47,
+      "name": "Basset",
+      "score": 1.0,
+      "entries": 4,
+      "last": "1mo"
+    },
+    {
+      "rank": 48,
+      "name": "Syeda Ayesha Banu",
+      "score": 1.0,
+      "entries": 4,
+      "last": "1mo"
+    },
+    {
+      "rank": 49,
+      "name": "liusichunyi",
+      "score": 1.0,
+      "entries": 1,
+      "last": "1mo"
+    }
+  ],
+  "/competitions/hack-ieee-ml-challenge/leaderboard": [
+    {
+      "rank": 1,
+      "name": "Nesryyyne",
+      "score": 0.92167,
+      "entries": 3,
+      "last": "35m"
+    },
+    {
+      "rank": 2,
+      "name": "Thoudam Yoihenba",
+      "score": 0.91936,
+      "entries": 1,
+      "last": "2m"
+    },
+    {
+      "rank": 3,
+      "name": "ZAOUI_Yassine",
+      "score": 0.91917,
+      "entries": 3,
+      "last": "5m"
+    }
+  ]
+}

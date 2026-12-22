@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}{{ person.display_name }} | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/profile.css">{% endblock %}
+{% block content %}
+<div class="profile">
+  <section class="profile-head">
+    <div>{% if person.portrait %}<img src="{{ person.portrait }}" width="200" height="200" alt="" style="border-radius:50%">{% else %}{{ symbol('account_circle',180) }}{% endif %}</div>
+    <div><p>{{ person.handle }}</p><h1>{{ person.display_name }}</h1>
+    {% if person.organization %}<p>{{ symbol('work',20) }} {{ person.organization }}</p>{% endif %}
+    {% if person.city %}<p>{{ symbol('location_on',20) }} {{ person.city }}</p>{% endif %}</div>
+  </section>
+  <nav><a href="#about" aria-current="page">About</a>{% for kind,items in entries|groupby('kind') %}<a href="#{{ kind }}">{{ kind|capitalize }} ({{ items|length }})</a>{% endfor %}</nav>
+  <section id="about">
+    {% if ranks %}<h2>Kaggle Achievements</h2><div class="profile-grid">{% for rank in ranks %}<a href="/rankings?category={{ rank.category|urlencode }}"><h3>{{ rank.category }}</h3><p>Rank</p><h2>{{ rank.rank }}</h2>{{ rank.points }} points</a>{% endfor %}</div>{% endif %}
+    {% for kind,items in entries|groupby('kind') %}<h2 id="{{ kind }}">{{ kind|capitalize }}</h2>{% for entry in items %}<a class="profile-item" href="{{ entry.href }}"><h3>{{ entry.title }}</h3></a>{% endfor %}{% endfor %}
+  </section>
+</div>
+{% endblock %}

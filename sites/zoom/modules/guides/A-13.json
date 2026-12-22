@@ -1,0 +1,658 @@
+[
+ [
+  "h1",
+  "Meetings Master API"
+ ],
+ [
+  "li",
+  "OpenAPI Version: 3.1.1"
+ ],
+ [
+  "li",
+  "API Version: 2"
+ ],
+ [
+  "p",
+  "The Zoom Meeting APIs allow developers to interface with Zoom Meetings and Webinars programmatically."
+ ],
+ [
+  "h2",
+  "Servers"
+ ],
+ [
+  "li",
+  "URL: https://api.zoom.us/v2"
+ ],
+ [
+  "h2",
+  "Operations"
+ ],
+ [
+  "h3",
+  "List archived files"
+ ],
+ [
+  "li",
+  "Method: GET"
+ ],
+ [
+  "li",
+  "Path: /accounts/{accountId}/archive_files"
+ ],
+ [
+  "li",
+  "Tags: Archiving"
+ ],
+ [
+  "p",
+  "Get an account's archived meeting or webinar files."
+ ],
+ [
+  "p",
+  "Zoom's archiving solution lets account administrators set up an automated mechanism to record, collect, and archive meeting data to a third-party platform of their choice to satisfy FINRA or other compliance requirements."
+ ],
+ [
+  "p",
+  "Prerequisites:"
+ ],
+ [
+  "li",
+  "The Meeting and Webinar Archiving feature enabled for your account by Zoom Support."
+ ],
+ [
+  "p",
+  "Scopes: recording:master"
+ ],
+ [
+  "p",
+  "Granular Scopes: archiving:read:list_archived_files:master"
+ ],
+ [
+  "p",
+  "Rate Limit Label: MEDIUM"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "The number of records returned within a single API call."
+ ],
+ [
+  "p",
+  "integer, default: 30"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes."
+ ],
+ [
+  "p",
+  "string"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "The query start date, in yyyy-MM-dd'T'HH:mm:ssZ format. This value and the to query parameter value cannot exceed seven days."
+ ],
+ [
+  "p",
+  "string, format: date-time"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "The query end date, in yyyy-MM-dd'T'HH:mm:ssZ format. This value and the from query parameter value cannot exceed seven days."
+ ],
+ [
+  "p",
+  "string, format: date-time"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "The type of query date."
+ ],
+ [
+  "li",
+  "meeting_start_time"
+ ],
+ [
+  "li",
+  "archive_complete_time"
+ ],
+ [
+  "p",
+  "This value defaults to meeting_start_time."
+ ],
+ [
+  "p",
+  "string, possible values: \"meeting_start_time\", \"archive_complete_time\", default: \"meeting_start_time\""
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "Deprecated. Please use 'group_ids' for querying."
+ ],
+ [
+  "p",
+  "string"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "The group IDs. To get a group ID, use the List groups API. (The maximum number of supported groups for filtering is 7.)"
+ ],
+ [
+  "p",
+  "string"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "Filter files by file type."
+ ],
+ [
+  "li",
+  "MP4 — Video file."
+ ],
+ [
+  "li",
+  "M4A — Audio-only file."
+ ],
+ [
+  "li",
+  "CHAT — A TXT file containing in-meeting chat messages."
+ ],
+ [
+  "li",
+  "CC — A file containing the closed captions of the recording in VTT file format."
+ ],
+ [
+  "li",
+  "CHAT_MESSAGE — A JSON file encoded in base64 format containing chat messages. The file also includes waiting room chats, deleted messages, meeting emojis, and non-verbal feedback."
+ ],
+ [
+  "li",
+  "TRANSCRIPT — A JSON file that includes the audio transcript."
+ ],
+ [
+  "li",
+  "SUB_GROUP_MEMBER_LOG — A JSON file containing records of members entering and leaving the subgroup."
+ ],
+ [
+  "li",
+  "AIC_CONVERSATION — A JSON file that includes internal user archive AIC content."
+ ],
+ [
+  "li",
+  "POLL — A JSON file that includes meeting poll data."
+ ],
+ [
+  "li",
+  "QA — A JSON file that includes meeting Q&A data."
+ ],
+ [
+  "p",
+  "string, possible values: \"MP4\", \"M4A\", \"CHAT\", \"CC\", \"CHAT_MESSAGE\", \"TRANSCRIPT\", \"SUB_GROUP_MEMBER_LOG\", \"AIC_COVERSATION\", \"POLL\", \"QA\""
+ ],
+ [
+  "li",
+  "In: path"
+ ],
+ [
+  "p",
+  "Unique identifier of the account."
+ ],
+ [
+  "p",
+  "string"
+ ],
+ [
+  "li",
+  "from\n\nstring, format: date-time — The queried start date."
+ ],
+ [
+  "p",
+  "string, format: date-time — The queried start date."
+ ],
+ [
+  "p",
+  "array — Information about the meeting or webinar."
+ ],
+ [
+  "li",
+  "account_name (required)\n\nstring — The user's account name."
+ ],
+ [
+  "p",
+  "string — The user's account name."
+ ],
+ [
+  "p",
+  "array — Information about the archive files."
+ ],
+ [
+  "li",
+  "encryption_fingerprint (required)\n\nstring — The archived file's encryption fingerprint, using the SHA256 hash algorithm."
+ ],
+ [
+  "p",
+  "string — The archived file's encryption fingerprint, using the SHA256 hash algorithm."
+ ],
+ [
+  "li",
+  "file_extension (required)\n\nstring — The archived file's extension."
+ ],
+ [
+  "p",
+  "string — The archived file's extension."
+ ],
+ [
+  "li",
+  "file_size (required)\n\ninteger — The archived file's size, in bytes."
+ ],
+ [
+  "p",
+  "integer — The archived file's size, in bytes."
+ ],
+ [
+  "li",
+  "file_type (required)\n\nstring, possible values: \"MP4\", \"M4A\", \"CHAT\", \"CC\", \"CHAT_MESSAGE\", \"TRANSCRIPT\", \"SUB_GROUP_MEMBER_LOG\", \"AIC_COVERSATION\", \"POLL\", \"QA\" — The archive file's type. * `MP4` — Video file. * `M4A` — Audio-only file. * `CHAT` — A TXT file containing in-meeting chat messages. * `CC` — A file containing the closed captions of the recording in VTT file format. * `CHAT_MESSAGE` — A JSON file encoded in base64 format containing chat messages. The file also includes waiting room chats, deleted messages, meeting emojis, and non-verbal feedback. * `TRANSCRIPT` — A JSON file that includes the audio transcript. * `SUB_GROUP_MEMBER_LOG` — A JSON file containing records of members entering and leaving the subgroup. * `AIC_CONVERSATION` — A JSON file that includes internal user archive AIC content. * `POLL` — A JSON file that includes meeting poll data. * `QA` — A JSON file that includes meeting Q&A data."
+ ],
+ [
+  "p",
+  "string, possible values: \"MP4\", \"M4A\", \"CHAT\", \"CC\", \"CHAT_MESSAGE\", \"TRANSCRIPT\", \"SUB_GROUP_MEMBER_LOG\", \"AIC_COVERSATION\", \"POLL\", \"QA\" — The archive file's type. * `MP4` — Video file. * `M4A` — Audio-only file. * `CHAT` — A TXT file containing in-meeting chat messages. * `CC` — A file containing the closed captions of the recording in VTT file format. * `CHAT_MESSAGE` — A JSON file encoded in base64 format containing chat messages. The file also includes waiting room chats, deleted messages, meeting emojis, and non-verbal feedback. * `TRANSCRIPT` — A JSON file that includes the audio transcript. * `SUB_GROUP_MEMBER_LOG` — A JSON file containing records of members entering and leaving the subgroup. * `AIC_CONVERSATION` — A JSON file that includes internal user archive AIC content. * `POLL` — A JSON file that includes meeting poll data. * `QA` — A JSON file that includes meeting Q&A data."
+ ],
+ [
+  "li",
+  "id (required)\n\nstring — The archive file's unique ID."
+ ],
+ [
+  "p",
+  "string — The archive file's unique ID."
+ ],
+ [
+  "li",
+  "individual (required)\n\nboolean — Whether the archive file is an individual recording file. * `true` - An individual recording file. * `false` - An entire meeting file."
+ ],
+ [
+  "p",
+  "boolean — Whether the archive file is an individual recording file. * `true` - An individual recording file. * `false` - An entire meeting file."
+ ],
+ [
+  "li",
+  "participant_join_time (required)\n\nstring, format: date-time — The join time for the generated recording file. If this value is returned when the individual value is `true`, it is the recording file's participant join time. When the individual value is `false`, it returns the join time for the archiving gateway."
+ ],
+ [
+  "p",
+  "string, format: date-time — The join time for the generated recording file. If this value is returned when the individual value is `true`, it is the recording file's participant join time. When the individual value is `false`, it returns the join time for the archiving gateway."
+ ],
+ [
+  "li",
+  "participant_leave_time (required)\n\nstring, format: date-time — The leave time for the generated recording file. If this value is returned when the individual value is `true`, it is the recording file's participant leave time. When the individual value is `false`, it returns the leave time for the archiving gateway."
+ ],
+ [
+  "p",
+  "string, format: date-time — The leave time for the generated recording file. If this value is returned when the individual value is `true`, it is the recording file's participant leave time. When the individual value is `false`, it returns the leave time for the archiving gateway."
+ ],
+ [
+  "li",
+  "status (required)\n\nstring, possible values: \"completed\", \"processing\", \"failed\" — The archived file's processing status. * `completed` - The processing of the file is complete. * `processing` - The file is processing. * `failed` - The processing of the file failed."
+ ],
+ [
+  "p",
+  "string, possible values: \"completed\", \"processing\", \"failed\" — The archived file's processing status. * `completed` - The processing of the file is complete. * `processing` - The file is processing. * `failed` - The processing of the file failed."
+ ],
+ [
+  "li",
+  "number_of_messages\n\ninteger — The number of `TXT` or `JSON` file messages. This field returns only when the `file_extension` is `JSON` or `TXT`."
+ ],
+ [
+  "p",
+  "integer — The number of `TXT` or `JSON` file messages. This field returns only when the `file_extension` is `JSON` or `TXT`."
+ ],
+ [
+  "li",
+  "participant_email\n\nstring, format: email — The individual recording file's participant email address. This value is returned when the `individual` value is `true`. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](/docs/api/using-zoom-apis/#email-address-display-rules) for details."
+ ],
+ [
+  "p",
+  "string, format: email — The individual recording file's participant email address. This value is returned when the `individual` value is `true`. If the participant is **not** part of the host's account, this returns an empty string value, with some exceptions. See [Email address display rules](/docs/api/using-zoom-apis/#email-address-display-rules) for details."
+ ],
+ [
+  "li",
+  "storage_location\n\nstring, possible values: \"US\", \"AU\", \"BR\", \"CA\", \"EU\", \"IN\", \"JP\", \"SG\", \"CH\" — The region where the file is stored. This field returns only `Enable Distributed Compliance Archiving` op feature is enabled."
+ ],
+ [
+  "p",
+  "string, possible values: \"US\", \"AU\", \"BR\", \"CA\", \"EU\", \"IN\", \"JP\", \"SG\", \"CH\" — The region where the file is stored. This field returns only `Enable Distributed Compliance Archiving` op feature is enabled."
+ ],
+ [
+  "li",
+  "complete_time (required)\n\nstring, format: date-time — The meeting or webinar's archive completion time."
+ ],
+ [
+  "p",
+  "string, format: date-time — The meeting or webinar's archive completion time."
+ ],
+ [
+  "li",
+  "duration (required)\n\ninteger — The meeting or webinar's scheduled duration."
+ ],
+ [
+  "p",
+  "integer — The meeting or webinar's scheduled duration."
+ ],
+ [
+  "li",
+  "duration_in_second (required)\n\ninteger — The meeting or webinar's duration, in seconds."
+ ],
+ [
+  "p",
+  "integer — The meeting or webinar's duration, in seconds."
+ ],
+ [
+  "li",
+  "host_id (required)\n\nstring — The ID of the user set as the host of the archived meeting or webinar."
+ ],
+ [
+  "p",
+  "string — The ID of the user set as the host of the archived meeting or webinar."
+ ],
+ [
+  "li",
+  "id (required)\n\ninteger, format: int64 — The meeting or webinar ID, either `meetingId` or `webinarId`."
+ ],
+ [
+  "p",
+  "integer, format: int64 — The meeting or webinar ID, either `meetingId` or `webinarId`."
+ ],
+ [
+  "li",
+  "meeting_type (required)\n\nstring, possible values: \"internal\", \"external\" — Whether the meeting or webinar is internal or external. * `internal` - An internal meeting or webinar. * `external` - An external meeting or webinar. The `id`, `host_id`, and `topic` PII (Personal Identifiable Information) values in this response are removed when this value is `external`."
+ ],
+ [
+  "p",
+  "string, possible values: \"internal\", \"external\" — Whether the meeting or webinar is internal or external. * `internal` - An internal meeting or webinar. * `external` - An external meeting or webinar. The `id`, `host_id`, and `topic` PII (Personal Identifiable Information) values in this response are removed when this value is `external`."
+ ],
+ [
+  "li",
+  "recording_count (required)\n\ninteger — The number of archived files returned in the API call response."
+ ],
+ [
+  "p",
+  "integer — The number of archived files returned in the API call response."
+ ],
+ [
+  "li",
+  "start_time (required)\n\nstring, format: date-time — The meeting or webinar's start time."
+ ],
+ [
+  "p",
+  "string, format: date-time — The meeting or webinar's start time."
+ ],
+ [
+  "li",
+  "status (required)\n\nstring, possible values: \"completed\", \"processing\" — The archive's processing status. * `completed` - The archive's processing is complete. * `processing` - The archive is processing."
+ ],
+ [
+  "p",
+  "string, possible values: \"completed\", \"processing\" — The archive's processing status. * `completed` - The archive's processing is complete. * `processing` - The archive is processing."
+ ],
+ [
+  "li",
+  "timezone (required)\n\nstring — The meeting or webinar's [timezone](/docs/api/references/abbreviations/#timezones)."
+ ],
+ [
+  "p",
+  "string — The meeting or webinar's [timezone](/docs/api/references/abbreviations/#timezones)."
+ ],
+ [
+  "li",
+  "topic (required)\n\nstring — The meeting or webinar topic."
+ ],
+ [
+  "p",
+  "string — The meeting or webinar topic."
+ ],
+ [
+  "li",
+  "total_size (required)\n\ninteger — The total size of the archive file, in bytes."
+ ],
+ [
+  "p",
+  "integer — The total size of the archive file, in bytes."
+ ],
+ [
+  "li",
+  "uuid (required)\n\nstring — The recorded meeting or webinar instance's universally unique identifier (UUID). Each meeting or webinar instance generates a UUID."
+ ],
+ [
+  "p",
+  "string — The recorded meeting or webinar instance's universally unique identifier (UUID). Each meeting or webinar instance generates a UUID."
+ ],
+ [
+  "li",
+  "group_id\n\nstring — Primary group IDs of participants who belong to your account. Each group ID is separated by a comma."
+ ],
+ [
+  "p",
+  "string — Primary group IDs of participants who belong to your account. Each group ID is separated by a comma."
+ ],
+ [
+  "li",
+  "parent_meeting_id\n\nstring — The parent meeting's universally unique ID (UUID). Each meeting or webinar instance generates a UUID. If the `is_breakout_room` value is `true`, the API returns this value."
+ ],
+ [
+  "p",
+  "string — The parent meeting's universally unique ID (UUID). Each meeting or webinar instance generates a UUID. If the `is_breakout_room` value is `true`, the API returns this value."
+ ],
+ [
+  "li",
+  "physical_files\n\narray — Information about the physical files.\n\nItems:\ndownload_url\n\nstring — The URL to download the the archive file. **OAuth apps** If a user has authorized and installed your OAuth app that contains recording scopes, use the user's [OAuth access token](/docs/integrations/oauth/) to download the file. Example: `https://{{base-domain}}/rec/archive/attached/download/xxx--header 'Authorization: Bearer {{OAuth-access-token}}'`\n\nfile_id\n\nstring — The physical file's unique ID.\n\nfile_name\n\nstring — The physical file's name.\n\nfile_size\n\ninteger — The physical file's size, in bytes."
+ ],
+ [
+  "p",
+  "array — Information about the physical files."
+ ],
+ [
+  "li",
+  "download_url\n\nstring — The URL to download the the archive file. **OAuth apps** If a user has authorized and installed your OAuth app that contains recording scopes, use the user's [OAuth access token](/docs/integrations/oauth/) to download the file. Example: `https://{{base-domain}}/rec/archive/attached/download/xxx--header 'Authorization: Bearer {{OAuth-access-token}}'`"
+ ],
+ [
+  "p",
+  "string — The URL to download the the archive file. **OAuth apps** If a user has authorized and installed your OAuth app that contains recording scopes, use the user's [OAuth access token](/docs/integrations/oauth/) to download the file. Example: `https://{{base-domain}}/rec/archive/attached/download/xxx--header 'Authorization: Bearer {{OAuth-access-token}}'`"
+ ],
+ [
+  "li",
+  "file_id\n\nstring — The physical file's unique ID."
+ ],
+ [
+  "p",
+  "string — The physical file's unique ID."
+ ],
+ [
+  "li",
+  "file_name\n\nstring — The physical file's name."
+ ],
+ [
+  "p",
+  "string — The physical file's name."
+ ],
+ [
+  "li",
+  "file_size\n\ninteger — The physical file's size, in bytes."
+ ],
+ [
+  "p",
+  "integer — The physical file's size, in bytes."
+ ],
+ [
+  "li",
+  "next_page_token\n\nstring — Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes. **Note:** if you use `next_page_token` as a parameter, your other request parameters should be changeless to make sure that the large result set is what you want. For example, if your `to` parameter is for a future time, Zoom resets this value to the current time and returns this value in the response body, along with the `next_page_token` value. Use these same `to` and `next_page_token` values in requests for the remaining results set; otherwise you will get an invalid token error."
+ ],
+ [
+  "p",
+  "string — Use the next page token to paginate through large result sets. A next page token is returned whenever the set of available results exceeds the current page size. This token's expiration period is 15 minutes. **Note:** if you use `next_page_token` as a parameter, your other request parameters should be changeless to make sure that the large result set is what you want. For example, if your `to` parameter is for a future time, Zoom resets this value to the current time and returns this value in the response body, along with the `next_page_token` value. Use these same `to` and `next_page_token` values in requests for the remaining results set; otherwise you will get an invalid token error."
+ ],
+ [
+  "li",
+  "page_size\n\ninteger — The number of records returned within a single API call."
+ ],
+ [
+  "p",
+  "integer — The number of records returned within a single API call."
+ ],
+ [
+  "li",
+  "to\n\nstring, format: date-time — The queried end date."
+ ],
+ [
+  "p",
+  "string, format: date-time — The queried end date."
+ ],
+ [
+  "li",
+  "total_records\n\ninteger — The total number of returned meeting records."
+ ],
+ [
+  "p",
+  "integer — The total number of returned meeting records."
+ ],
+ [
+  "p",
+  "Example:"
+ ],
+ [
+  "h3",
+  "Get meeting recordings"
+ ],
+ [
+  "li",
+  "Method: GET"
+ ],
+ [
+  "li",
+  "Path: /accounts/{accountId}/meetings/{meetingId}/recordings"
+ ],
+ [
+  "li",
+  "Tags: Cloud Recording"
+ ],
+ [
+  "p",
+  "Returns all of a meeting's recordings. Use the download_url property listed in the response to download the recording files. To access a password-protected cloud recording, send the download_access_token or the user's OAuth access token as a Bearer token in the Authorization header. For example:"
+ ],
+ [
+  "p",
+  "curl -H 'Authorization: Bearer <ACCESS_TOKEN>' https://{{base-domain}}/rec/archive/download/xyz"
+ ],
+ [
+  "p",
+  "Scopes: recording:master"
+ ],
+ [
+  "p",
+  "Granular Scopes: cloud_recording:read:list_recording_files:master"
+ ],
+ [
+  "p",
+  "Rate Limit Label: LIGHT"
+ ],
+ [
+  "li",
+  "In: path"
+ ],
+ [
+  "p",
+  "To get a meeting's cloud recordings, provide the meeting ID or UUID. If providing the meeting ID instead of UUID, the response will be for the latest meeting instance."
+ ],
+ [
+  "p",
+  "To get a webinar's cloud recordings, provide the webinar's ID or UUID. If providing the webinar ID instead of UUID, the response will be for the latest webinar instance."
+ ],
+ [
+  "p",
+  "If a UUID starts with / or contains // (example: /ajXp112QmuoKj4854875==), double encode the UUID before making an API request."
+ ],
+ [
+  "p",
+  "string"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "Include fields in the response. Currently, only accepts download_access_token to get this token field and value for downloading the meeting's recordings. The download_access_token requires View the recording content enabled for the role authorizing the account. Use the format include_fields=download_access_token."
+ ],
+ [
+  "p",
+  "string"
+ ],
+ [
+  "li",
+  "In: query"
+ ],
+ [
+  "p",
+  "The download_access_token Time to Live (TTL) value. This parameter is only valid if the include_fields query parameter contains the value download_access_token."
+ ],
+ [
+  "p",
+  "integer"
+ ],
+ [
+  "li",
+  "In: path"
+ ],
+ [
+  "p",
+  "Unique identifier of the account."
+ ],
+ [
+  "p",
+  "string"
+ ],
+ [
+  "li",
+  "account_id\n\nstring — The user account's unique identifier."
+ ],
+ [
+  "p",
+  "string — The user account's unique identifier."
+ ],
+ [
+  "li",
+  "auto_delete_date\n\nstring — The date when the recording will be auto-deleted when `auto_delete` is true. Otherwise, no date will be returned."
+ ],
+ [
+  "p",
+  "string — The date when the recording will be auto-deleted when `auto_delete` is true. Otherwise, no date will be returned."
+ ]
+]

@@ -1,0 +1,747 @@
+{
+  "schema_version": 2,
+  "site_id": "ubereats",
+  "mode": "full",
+  "status": "integrated",
+  "families": [
+    {
+      "id": "home",
+      "routes": [
+        "/",
+        "/?mod=promos",
+        "/?next=%2Ffeed",
+        "/?next=%2Fcheckout",
+        "/?next=%2Ffavorites",
+        "/?next=%2Fsearch"
+      ],
+      "template_ids": [
+        "tpl_006",
+        "tpl_007",
+        "tpl_019"
+      ],
+      "source_archetype": "interactive_app",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 9,
+      "complexity_weight": 18,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "depth_tier": "stateful_closed_loop",
+      "tables": [
+        "home_stores",
+        "home_links",
+        "preferences",
+        "home_services"
+      ],
+      "write_routes": [
+        "/api/preferences"
+      ]
+    },
+    {
+      "id": "orders",
+      "routes": [
+        "/orders"
+      ],
+      "template_ids": [
+        "tpl_017"
+      ],
+      "source_archetype": "editorial",
+      "target_depth_tier": "stateful_closed_loop",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 10,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "depth_tier": "stateful_closed_loop",
+      "tables": [
+        "orders",
+        "order_lines"
+      ],
+      "write_routes": [
+        "/orders/<int:order_id>"
+      ]
+    },
+    {
+      "id": "about",
+      "routes": [
+        "/about"
+      ],
+      "template_ids": [
+        "tpl_001"
+      ],
+      "source_archetype": "external_boundary",
+      "target_depth_tier": "boundary_shell",
+      "scope_tier": "boundary",
+      "scope_category": "marketing_sales",
+      "gate_priority": "P1",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 7,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "depth_tier": "boundary_shell"
+    },
+    {
+      "id": "brand",
+      "routes": [
+        "/brand/arbys",
+        "/brand/dunkin-donuts",
+        "/brand/pizza-hut",
+        "/brand/subway"
+      ],
+      "template_ids": [
+        "tpl_002",
+        "tpl_003",
+        "tpl_004",
+        "tpl_005"
+      ],
+      "source_archetype": "external_boundary",
+      "target_depth_tier": "boundary_shell",
+      "scope_tier": "boundary",
+      "scope_category": "marketing_sales",
+      "gate_priority": "P1",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 10,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "depth_tier": "interactive_read",
+      "tables": [
+        "brand_cities",
+        "brand_questions"
+      ]
+    },
+    {
+      "id": "store",
+      "routes": [
+        "/store/cvs-1050-w-sunset-boulevards/koyqLTV7XoCxpbKpPIfxtQ",
+        "/store/cvs-1050-w-sunset-boulevards/koyqLTV7XoCxpbKpPIfxtQ/928caa2d-357b-5e80-b1a5-b2a93c87f1b5/a85b059d-73c9-46b3-9d8d-6f0290b4c162?ps=1&scats=a85b059d-73c9-46b3-9d8d-6f0290b4c162&scatsectypes=COLLECTION&scatsubs=",
+        "/store/cvs-1050-w-sunset-boulevards/koyqLTV7XoCxpbKpPIfxtQ/7856dac0-fe2d-5c28-b519-eeea1b485d35/3f9f1e1c-bcdb-443a-9afd-b02ba504c062/bb50e1ec-49e4-5fd4-80ae-3460dc3065ee",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw?diningMode=DELIVERY",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/574d8762-3299-5b48-8ebc-64f7e9ba9a5b/b5f23949-fcac-45bc-8263-4e195ad1a07e/f341cb7b-b350-552c-abce-290530e89514",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/befe9d0f-bbf4-5395-a4ac-8299c99c831f/0cfdab3e-20bf-4e5f-9629-c5a824f28413?ps=1&scats=0cfdab3e-20bf-4e5f-9629-c5a824f28413&scatsectypes=COLLECTION&scatsubs=",
+        "/store/ralphs-9th-flower/bcxwq0WBWzWMmoXVbli88w?diningMode=DELIVERY&mod=serviceFeePolicy&modctx=%257B%2522serviceFeePolicySurface%2522%253A%2522STORE_FTUX%2522%252C%2522storeUuid%2522%253A%25226dcc70ab-4581-5b35-8c9a-85d56e58bcf3%2522%257D&ps=1",
+        "/store/smart-%26-final-845-so-figueroa-st-100s/KBKVLB7mUQaDwGSHgK1ebA?mod=paymentsAddProfile&modctx=%257B%2522paymentMethod%2522%253A%2522ebt_snap%2522%257D&ps=1",
+        "/store/smart-%26-final-845-so-figueroa-st-100s/KBKVLB7mUQaDwGSHgK1ebA/2812952c-1ee6-5106-83c0-648780ad5e6c/85c47b28-73b6-4694-ac0d-b6f63cd5f429?ps=1&scats=85c47b28-73b6-4694-ac0d-b6f63cd5f429&scatsectypes=COLLECTION&scatsubs=",
+        "/store/smart-%26-final-845-so-figueroa-st-100s/KBKVLB7mUQaDwGSHgK1ebA",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q?diningMode=DELIVERY",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/786e6edc-52a3-5137-a91b-1a3404f7d2fd/f8e6637c-8954-48c8-b236-116f6af41112?ps=1&scats=f8e6637c-8954-48c8-b236-116f6af41112&scatsectypes=COLLECTION&scatsubs=0a7857e6-e8d8-4d4e-85d7-29642201cd80",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/3ded2a7e-782c-560a-bc0c-e97c201780a6/eb523176-d183-4071-b140-398d48f29adb/0dc8a9f6-7c5f-50a1-9983-ceefc352babb",
+        "/store/7-eleven-701-w-cesar-e-chavez-ave/a5sz7llqUu657peVpKFU-g?diningMode=DELIVERY",
+        "/store/arturos-tacos-food-truck/Hep19MJ3VgyNLdhjFheWyg",
+        "/store/dollar-tree-1007-cypress-ave/af4XxGILWhaNX8qVkqOeMQ?diningMode=DELIVERY",
+        "/store/food-4-less-6th-burlington/M8WxC9-0WAmMpIdxhr2uEw?diningMode=DELIVERY",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/befe9d0f-bbf4-5395-a4ac-8299c99c831f/e98e54b3-9c27-4423-abe8-e7577590ff16?ps=1&scats=e98e54b3-9c27-4423-abe8-e7577590ff16&scatsectypes=COLLECTION&scatsubs=",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/f20f8f23-4e3f-524d-a879-e6bfa1fc5b5e/b5f23949-fcac-45bc-8263-4e195ad1a07e/5b2f708c-c780-5360-8dec-a5ce2224d7a8",
+        "/store/maison-flowers-la-1101-w-burbank-blvd/TD0T8eYUUwK-85GuheGeMw",
+        "/store/smart-%26-final-845-so-figueroa-st-100s/KBKVLB7mUQaDwGSHgK1ebA/2812952c-1ee6-5106-83c0-648780ad5e6c/edc01859-94c7-4061-92a0-1a8fe802bc20?ps=1&scats=edc01859-94c7-4061-92a0-1a8fe802bc20&scatsectypes=COLLECTION&scatsubs=",
+        "/store/speedway-106-s-azusa-ave/vGDF_ZHWX4Cy1GBSquZhAw?diningMode=DELIVERY",
+        "/store/sprouts-farmers-market-1433-glendale-blvd/0dWfgDxeV7GuZV0qMcKadg?diningMode=DELIVERY",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/6dfa6c6d-50ea-5c9b-b3cf-1365b0d2dc64/9d480d3e-7d0b-4fbc-b32e-def34363dc45/755968f9-3fae-5223-a481-6bc0d2336dd5",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/786e6edc-52a3-5137-a91b-1a3404f7d2fd/4a5ff521-a7a4-4737-85a8-f676cfbadf30",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/786e6edc-52a3-5137-a91b-1a3404f7d2fd/4a5ff521-a7a4-4737-85a8-f676cfbadf30?ps=1&scats=4a5ff521-a7a4-4737-85a8-f676cfbadf30&scatsectypes=COLLECTION&scatsubs=",
+        "/store/vons-1342-n-alvarado-st/TupC10fKXOSsP7HNot6_mg?diningMode=DELIVERY",
+        "/store/walgreens-3201-w-6th-st/5uGVGdF8Rc6Qx0b4Dzs1KA?diningMode=DELIVERY",
+        "/store/7-eleven-701-w-cesar-e-chavez-ave/a5sz7llqUu657peVpKFU-g",
+        "/store/7-eleven-701-w-cesar-e-chavez-ave/a5sz7llqUu657peVpKFU-g/6b9b33ee-596a-52ee-b9ee-9795a4a154fa",
+        "/store/dollar-tree-1007-cypress-ave/af4XxGILWhaNX8qVkqOeMQ",
+        "/store/food-4-less-6th-burlington/M8WxC9-0WAmMpIdxhr2uEw",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/befe9d0f-bbf4-5395-a4ac-8299c99c831f",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/befe9d0f-bbf4-5395-a4ac-8299c99c831f?mod=storeInfo&modctx=%257B%2522storeSlug%2522%253A%2522gopuff%2522%252C%2522storeUuid%2522%253A%2522befe9d0f-bbf4-5395-a4ac-8299c99c831f%2522%252C%2522sectionUuid%2522%253A%2522befe9d0f-bbf4-5395-a4ac-8299c99c831f%2522%257D&ps=1",
+        "/store/speedway-106-s-azusa-ave/vGDF_ZHWX4Cy1GBSquZhAw",
+        "/store/sprouts-farmers-market-1433-glendale-blvd/0dWfgDxeV7GuZV0qMcKadg",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/786e6edc-52a3-5137-a91b-1a3404f7d2fd",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/786e6edc-52a3-5137-a91b-1a3404f7d2fd?mod=storeInfo&modctx=%257B%2522storeSlug%2522%253A%2522target-la-central%2522%252C%2522storeUuid%2522%253A%2522786e6edc-52a3-5137-a91b-1a3404f7d2fd%2522%252C%2522sectionUuid%2522%253A%2522786e6edc-52a3-5137-a91b-1a3404f7d2fd%2522%257D&ps=1",
+        "/store/vons-1342-n-alvarado-sts/TupC10fKXOSsP7HNot6_mg",
+        "/store/walgreens-3201-w-6th-st/5uGVGdF8Rc6Qx0b4Dzs1KA",
+        "/store/walgreens-3201-w-6th-st/5uGVGdF8Rc6Qx0b4Dzs1KA/e6e19519-d17c-45ce-90c7-46f80f3b3528",
+        "/store/the-home-depot-5600-sunset-blvd/-S6avNl_XJ-T9Nu-dXRQnA",
+        "/store/cvs-1050-w-sunset-boulevards/koyqLTV7XoCxpbKpPIfxtQ/e1e15bee-0e9f-5409-bb73-b8f5bed8cada/b5a24fab-a7d7-5fdc-96a9-7a2a1f3b2bce/ac55e2fb-c499-5321-a2dd-a2cdb6c940aa",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/786e6edc-52a3-5137-a91b-1a3404f7d2fd/edc01859-94c7-4061-92a0-1a8fe802bc20",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/befe9d0f-bbf4-5395-a4ac-8299c99c831f/76e1983c-129e-4ec8-a12e-4fb2af0f8f93",
+        "/store/gopuff/vv6dD7v0U5WkrIKZyZyDHw/befe9d0f-bbf4-5395-a4ac-8299c99c831f/1032982f-4b68-411d-946e-ce87015893d9",
+        "/store/target-la-central/eG5u3FKjUTepGxo0BPfS_Q/786e6edc-52a3-5137-a91b-1a3404f7d2fd/edc01859-94c7-4061-92a0-1a8fe802bc20?ps=1&scats=edc01859-94c7-4061-92a0-1a8fe802bc20&scatsectypes=COLLECTION&scatsubs="
+      ],
+      "template_ids": [
+        "tpl_021",
+        "tpl_022",
+        "tpl_023",
+        "tpl_024",
+        "tpl_025",
+        "tpl_026",
+        "tpl_027",
+        "tpl_028",
+        "tpl_029",
+        "tpl_030",
+        "tpl_031",
+        "tpl_032",
+        "tpl_033"
+      ],
+      "source_archetype": "interactive_app",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 16,
+      "complexity_weight": 35,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "wa_shops",
+        "wa_products",
+        "wa_cart",
+        "wa_favorites",
+        "product_information",
+        "restaurant_details",
+        "store_variants",
+        "store_departments",
+        "store_inventory"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/api/store/<shop>/update"
+      ]
+    },
+    {
+      "id": "location",
+      "routes": [
+        "/location",
+        "/location?section=countries#all-countries"
+      ],
+      "template_ids": [
+        "tpl_009"
+      ],
+      "source_archetype": "interactive_app",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 7,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "wa_cities",
+        "countries"
+      ],
+      "depth_tier": "interactive_read"
+    },
+    {
+      "id": "merchants",
+      "routes": [
+        "/merchants",
+        "/merchants/manager/auth-error/no-active-location",
+        "/merchants/us/en/s/signup",
+        "/merchants/manager/public/change-of-ownership/store-selection",
+        "/merchants/us/en/academy",
+        "/merchants/us/en/academy/storefront",
+        "/merchants/us/en/academy/tools",
+        "/merchants/us/en/pricing",
+        "/merchants/us/en/resources/success-stories",
+        "/merchants/us/en/resources/success-stories/josephs-dream-burger",
+        "/merchants/us/en/resources/success-stories/jack-in-the-box",
+        "/merchants/us/en/why-uber",
+        "/merchants/us/en/business/restaurants",
+        "/merchants/us/en/services/delivery-pickup",
+        "/merchants/us/en/services/uber-direct",
+        "/merchants/partner/manager/public/change-of-ownership/store-selection",
+        "/merchants/manager/public/change-of-ownership/store-selection?mod=selectLanguage&ps=1",
+        "/merchants/partner/us/en/s/signup",
+        "/merchants/partner/us/en/academy",
+        "/merchants/partner/us/en/academy/storefront",
+        "/merchants/partner/us/en/academy/tools",
+        "/merchants/partner/us/en/pricing",
+        "/merchants/partner/us/en/resources/success-stories",
+        "/merchants/us/en/resources/success-stories?mod=selectLanguage&ps=1",
+        "/merchants/us/en/s/signup?mod=selectLanguage&ps=1"
+      ],
+      "template_ids": [
+        "tpl_011",
+        "tpl_012",
+        "tpl_013"
+      ],
+      "source_archetype": "interactive_app",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 20,
+      "complexity_weight": 29,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "merchant_requests",
+        "merchant_business",
+        "merchant_choices",
+        "merchant_guides",
+        "merchant_faq",
+        "merchant_links",
+        "merchant_stories",
+        "merchant_pages"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/merchants",
+        "/merchants/partner/us/en/s/signup"
+      ],
+      "source_aliases": {
+        "https://merchants.ubereats.com/us/en/s/signup/": "/merchants/partner/us/en/s/signup",
+        "https://merchants.ubereats.com/manager/auth-error/no-active-location": "/merchants/manager/auth-error/no-active-location",
+        "https://www.ubereats.com/merchants/manager/public/change-of-ownership/store-selection": "/merchants/manager/public/change-of-ownership/store-selection",
+        "https://www.ubereats.com/merchants/manager/public/change-of-ownership/store-selection?mod=selectLanguage&ps=1": "/merchants/manager/public/change-of-ownership/store-selection?mod=selectLanguage&ps=1",
+        "https://www.ubereats.com/merchants/us/en/s/signup": "/merchants/us/en/s/signup",
+        "https://www.ubereats.com/merchants/us/en/academy": "/merchants/us/en/academy",
+        "https://www.ubereats.com/merchants/us/en/academy/storefront": "/merchants/us/en/academy/storefront",
+        "https://www.ubereats.com/merchants/us/en/academy/tools": "/merchants/us/en/academy/tools",
+        "https://www.ubereats.com/merchants/us/en/pricing": "/merchants/us/en/pricing",
+        "https://www.ubereats.com/merchants/us/en/resources/success-stories": "/merchants/us/en/resources/success-stories",
+        "https://merchants.ubereats.com/us/en/resources/success-stories/josephs-dream-burger/": "/merchants/us/en/resources/success-stories/josephs-dream-burger",
+        "https://www.ubereats.com/merchants/us/en/resources/success-stories?mod=selectLanguage&ps=1": "/merchants/us/en/resources/success-stories?mod=selectLanguage&ps=1",
+        "https://merchants.ubereats.com/us/en/resources/success-stories/jack-in-the-box/": "/merchants/us/en/resources/success-stories/jack-in-the-box",
+        "https://www.ubereats.com/merchants/us/en/s/signup?mod=selectLanguage&ps=1": "/merchants/us/en/s/signup?mod=selectLanguage&ps=1",
+        "https://merchants.ubereats.com/us/en/why-uber/": "/merchants/us/en/why-uber"
+      },
+      "public_boundary_routes": [
+        "/merchants/manager/public/change-of-ownership/store-selection",
+        "/merchants/manager/public/change-of-ownership/store-selection?mod=selectLanguage&ps=1",
+        "/merchants/us/en/s/signup",
+        "/merchants/us/en/academy",
+        "/merchants/us/en/academy/storefront",
+        "/merchants/us/en/academy/tools",
+        "/merchants/us/en/pricing",
+        "/merchants/us/en/resources/success-stories",
+        "/merchants/us/en/resources/success-stories?mod=selectLanguage&ps=1",
+        "/merchants/us/en/s/signup?mod=selectLanguage&ps=1"
+      ]
+    },
+    {
+      "id": "pickup",
+      "routes": [
+        "/pickup/near-me",
+        "/pickup/near-me?mod=pickupLocationRequest&ps=1"
+      ],
+      "template_ids": [
+        "tpl_018"
+      ],
+      "source_archetype": "editorial",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 1,
+      "complexity_weight": 8,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "home_stores",
+        "collections",
+        "pickup_detail",
+        "wa_favorites"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "source_limitation": "auth_required"
+    },
+    {
+      "id": "meal_plan",
+      "routes": [
+        "/meal-plan",
+        "/meal-plan/create/new"
+      ],
+      "template_ids": [
+        "tpl_010"
+      ],
+      "source_archetype": "editorial",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 7,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "meal_plans"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/meal-plan"
+      ]
+    },
+    {
+      "id": "uber_one",
+      "routes": [
+        "/uber-one?access-point=storefront_banner&entry-point=storefront_banner&next=%2Fstore%2Fcvs-1050-w-sunset-boulevards%2FkoyqLTV7XoCxpbKpPIfxtQ&pass-campaign=upsell&surface-type=subscription",
+        "/uber-one?access-point=storefront_banner&entry-point=storefront_banner&mod=membershipCheckout&modctx=OFFER_SELECTION&next=%2Fstore%2Fcvs-1050-w-sunset-boulevards%2FkoyqLTV7XoCxpbKpPIfxtQ&pass-campaign=upsell&ps=1&surface-type=subscription",
+        "/uber-one?access-point=storefront_banner&entry-point=storefront_banner&next=%2Fstore%2Ftarget-la-central%2FeG5u3FKjUTepGxo0BPfS_Q%3FdiningMode%3DDELIVERY&pass-campaign=upsell&surface-type=subscription",
+        "/uber-one?access-point=web_upsell_banner",
+        "/eats-pass?access-point=web_upsell_banner"
+      ],
+      "template_ids": [
+        "tpl_034"
+      ],
+      "source_archetype": "interactive_app",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 4,
+      "complexity_weight": 11,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "wc_membership"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/uber-one"
+      ]
+    },
+    {
+      "id": "shopping",
+      "routes": [
+        "/shopping",
+        "/shopping/1-low-fat-milk-2948",
+        "/shopping/apparel-and-accessories-10",
+        "/shopping/beverage-27",
+        "/shopping/flavored-1-low-fat-milk-2949",
+        "/shopping/plain-1-low-fat-milk-2950",
+        "/shopping/damper-2129",
+        "/shopping/hooves-1009",
+        "/shopping/radios-3912",
+        "/shopping/rails-7244",
+        "/product/b/14f924a3-ee16-5611-bbd5-94fc2fc4004f",
+        "/product/b/1cdd31f4-e449-549d-91d4-8eb6fa4d8f31",
+        "/product/b/66a5ad6a-7942-5f70-ad96-80967f6ae4cc",
+        "/product/b/d1e8b297-c6cd-599b-94c4-79b3fd7c4dc6",
+        "/product/b/f1c6a0df-3a52-5dbc-a2ca-2fde88ca6c72"
+      ],
+      "template_ids": [
+        "tpl_020"
+      ],
+      "source_archetype": "editorial",
+      "target_depth_tier": "stateful_closed_loop",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 10,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "wc_directory",
+        "shopping_products",
+        "wa_products",
+        "wa_cart",
+        "shopping_pages",
+        "shopping_tree",
+        "shopping_inventory",
+        "collections",
+        "shopping_groups",
+        "shopping_details"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/api/store/<shop>/update"
+      ]
+    },
+    {
+      "id": "near_me",
+      "routes": [
+        "/near-me",
+        "/near-me/grocery",
+        "/near-me/retail"
+      ],
+      "template_ids": [
+        "tpl_014",
+        "tpl_015",
+        "tpl_016"
+      ],
+      "source_archetype": "editorial",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 9,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "wc_stores",
+        "related_categories",
+        "feed_links"
+      ],
+      "depth_tier": "interactive_read",
+      "source_limitation": "auth_required"
+    },
+    {
+      "id": "feed",
+      "routes": [
+        "/feed"
+      ],
+      "template_ids": [
+        "tpl_008"
+      ],
+      "source_archetype": "editorial",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "scope_category": "core_app",
+      "gate_priority": "P0",
+      "risk_gate_count": 0,
+      "risk_gates": [],
+      "in_page_states_count": 0,
+      "complexity_weight": 7,
+      "seo_noise_detected": false,
+      "status": "implemented",
+      "tables": [
+        "preferences"
+      ],
+      "depth_tier": "interactive_read",
+      "source_limitation": "auth_required"
+    },
+    {
+      "id": "city",
+      "routes": [
+        "/city/san-francisco-ca"
+      ],
+      "scope_tier": "core",
+      "gate_priority": "P0",
+      "source_archetype": "interactive_app",
+      "status": "implemented",
+      "tables": [
+        "discovery"
+      ],
+      "depth_tier": "interactive_read",
+      "source_limitation": "auth_required"
+    },
+    {
+      "id": "category",
+      "routes": [
+        "/category/pizza"
+      ],
+      "scope_tier": "core",
+      "gate_priority": "P0",
+      "source_archetype": "interactive_app",
+      "status": "implemented",
+      "tables": [
+        "discovery"
+      ],
+      "depth_tier": "interactive_read"
+    },
+    {
+      "id": "search",
+      "routes": [
+        "/search"
+      ],
+      "scope_tier": "core",
+      "gate_priority": "P0",
+      "source_archetype": "interactive_app",
+      "status": "implemented",
+      "tables": [
+        "discovery",
+        "wa_products",
+        "home_links"
+      ],
+      "depth_tier": "interactive_read"
+    },
+    {
+      "id": "checkout",
+      "routes": [
+        "/checkout"
+      ],
+      "scope_tier": "core",
+      "gate_priority": "P0",
+      "source_archetype": "interactive_app",
+      "status": "implemented",
+      "tables": [
+        "wa_cart",
+        "orders",
+        "delivery"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/checkout"
+      ]
+    },
+    {
+      "id": "account",
+      "routes": [
+        "/account",
+        "/account%20and%20protected%20account%20routes",
+        "/account,%20/business,%20/checkout,%20/countries,%20/deliver,%20/favorites,%20/gift-cards,%20/help,%20/search",
+        "/account?mod=selectLanguage&ps=1",
+        "/account,%20/business,%20/checkout,%20/countries,%20/deliver,%20/favorites,%20/gift-cards,%20/help,%20/search?mod=selectLanguage&ps=1",
+        "/account%20and%20protected%20account%20routes?mod=selectLanguage&ps=1",
+        "/catalog-bottom-sheet?bottomSheet=eyJ0aXRsZSI6eyJ0ZXh0IjoiT3RoZXIgZmVlcyJ9LCJidXR0b25UZXh0IjoiQ2xvc2UiLCJwYXJhZ3JhcGhzIjpbeyJ0aXRsZSI6IlViZXIgT25lIiwic3VidGl0bGUiOiJVYmVyIE9uZSBtZW1iZXJzIGVuam95ICQwIERlbGl2ZXJ5IEZlZSBhbmQgcmVkdWNlZCBmZWVzIG9uIGVsaWdpYmxlIG9yZGVycyB0aGF0IG1lZXQgdGhlIG1pbmltdW0gYmFza2V0IHNpemUgb24gdGhlIG1lcmNoYW504oCZcyBzdG9yZWZyb250LiAkMCBEZWxpdmVyeSBGZWUgb24gc3RhbmRhcmQgZGVsaXZlcnkgd2l0aGluIGF0IGxlYXN0IGEgMy1taWxlIHJhZGl1cyBhbmQgZGlzY291bnRlZCBTZXJ2aWNlIEZlZSBmcm9tIHBhcnRpY2lwYXRpbmcgc3RvcmVzIHdoZW4geW91IG1lZXQgdGhlIG9yZGVyIG1pbmltdW0uIEFkZGl0aW9uYWwgYW5kIG9wdGlvbmFsIGZlZXMgbWF5IGJlIGNoYXJnZWQgZm9yIFByaW9yaXR5IERlbGl2ZXJ5IGFuZCBMb25nIFJhbmdlIERlbGl2ZXJ5LiBMb29rIGZvciB0aGUgZ29sZCBVYmVyIE9uZSBpY29uIHRvIGlkZW50aWZ5IGVsaWdpYmxlIHN0b3Jlcy4iLCJpc1RpdGxlQm9sZCI6dHJ1ZSwic3R5bGUiOiJQTEFJTiJ9LHsidGl0bGUiOiJEZWxpdmVyeSBGZWUiLCJzdWJ0aXRsZSI6IlRoaXMgZmVlIGdvZXMgdG8gY291cmllcnMgZm9yIHRoZSBzZXJ2aWNlcyB0aGV5IHByb3ZpZGUgdG8geW91LiBUaGUgZmVlIHZhcmllcyBiYXNlZCBvbiBmYWN0b3JzIHN1Y2ggYXMgdGhlIG1lcmNoYW50LCB5b3VyIGxvY2F0aW9uLCBkZW1hbmQsIGFuZCBhdmFpbGFiaWxpdHkgb2YgbmVhcmJ5IGNvdXJpZXJzLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6IlNlcnZpY2UgRmVlIiwic3VidGl0bGUiOiJUaGlzIGZlZSB2YXJpZXMgYmFzZWQgb24gZmFjdG9ycyBsaWtlIGJhc2tldCBzaXplIGFuZCBoZWxwcyBjb3ZlciBvcmRlci1yZWxhdGVkIGNvc3RzIGluY2x1ZGluZyBiZW5lZml0cyBmb3IgY291cmllcnMuICQwLjEwIGdvZXMgZGlyZWN0bHkgdG8gVWJlciBmb3IgbWFya2V0cGxhY2Ugc2VydmljZXMgKGUuZy4gZmFjaWxpdGF0aW5nIGFjY2VzcyB0byBjb3VyaWVycyBhbmQgbWVyY2hhbnRzKSwgYW5kIHRoZSByZXN0IGdvZXMgdG8geW91ciBjb3VyaWVyIGZvciB0aGVpciBzZXJ2aWNlcy4gQ291cmllcnMgbWF5IHBheSBhIHBvcnRpb24gdG8gVWJlciBmb3Igc2VydmljZXMgbGlrZSBsZWFkIGdlbmVyYXRpb24sIHBheW1lbnQgcHJvY2Vzc2luZyBhbmQgc3VwcG9ydC4gRmVlcyBkbyBub3QgY29uc3RpdHV0ZSBncmF0dWl0aWVzLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6IkxvbmcgUmFuZ2UgRmVlIiwic3VidGl0bGUiOiJUaGlzIGZlZSBhcHBsaWVzIHRvIG9yZGVycyBmcm9tIHN0b3JlcyB0aGF0IGFyZSBmYXJ0aGVyIGF3YXkgZnJvbSB5b3VyIGRlbGl2ZXJ5IGFkZHJlc3Mgb3IgYXJlIG90aGVyd2lzZSBjb3N0bHkgdG8gZmFjaWxpdGF0ZSBkZWxpdmVyeSBmcm9tLiBUaGUgZmVlIGdvZXMgdG8gVWJlci4iLCJpc1RpdGxlQm9sZCI6dHJ1ZSwic3R5bGUiOiJQTEFJTiJ9LHsidGl0bGUiOiJEZWxpdmVyeSBBZGp1c3RtZW50IEZlZSIsInN1YnRpdGxlIjoiVGhpcyBmZWUgZ29lcyB0byBjb3VyaWVycyBmb3IgdGhlIGV4dHJhIHRpbWUgYW5kIGVmZm9ydCBpbmN1cnJlZCB3aGVuIHlvdSBtYWtlIHVwZGF0ZXMgdG8geW91ciBvcmRlciBhZnRlciBpdCBpcyBwbGFjZWQsIHN1Y2ggYXMgZGVsaXZlcnkgYWRkcmVzcyBjaGFuZ2VzLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6Ik1hcmtldHBsYWNlIEZlZSIsInN1YnRpdGxlIjoiVGhpcyBmZWUgYXBwbGllcyB0byBvcmRlcnMgd2hlbiBkZWxpdmVyeSBpcyBoYW5kbGVkIGJ5IHRoZSBtZXJjaGFudCwgZWl0aGVyIHdpdGggdGhlaXIgb3duIHN0YWZmIG9yIGEgdGhpcmQtcGFydHkgc2VydmljZSwgYW5kIGhlbHBzIG9wZXJhdGUgdGhlIFViZXIgcGxhdGZvcm0uIFRoaXMgZmVlIGlzIGVpdGhlciBhIGZsYXQgYW1vdW50IG9yIGEgcGVyY2VudGFnZSBvZiB0aGUgb3JkZXIgc3VidG90YWwsIGFuZCBtYXkgYmUgc3ViamVjdCB0byBhIG1pbmltdW0gYW5kIG1heGltdW0gY2FwLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6IlNtYWxsIE9yZGVyIEZlZSIsInN1YnRpdGxlIjoiQXBwbGllcyB3aGVuIGFuIG9yZGVyIHN1YnRvdGFsIGlzIGJlbG93IGEgY2VydGFpbiBhbW91bnQgYW5kIHZhcmllcyBieSBjaXR5LiBUaGlzIGZlZSBjYW4gYmUgcmVtb3ZlZCBieSBhZGRpbmcgbW9yZSBpdGVtcyB0byB5b3VyIGNhcnQuIiwiaXNUaXRsZUJvbGQiOnRydWUsInN0eWxlIjoiUExBSU4ifSx7InRpdGxlIjoiT3RoZXIgRmVlcyIsInN1YnRpdGxlIjoiT3RoZXIgZmVlcyBhcyByZXF1aXJlZCBieSBsYXcgb3IgYXMgY2hhcmdlZCBieSB0aGUgbWVyY2hhbnQsIG1heSBhcHBseSB0byB5b3VyIG9yZGVyLCBzdWNoIGFzIGZlZXMgZm9yIHNpbmdsZSB1c2UgYmFncy4iLCJpc1RpdGxlQm9sZCI6dHJ1ZSwic3R5bGUiOiJQTEFJTiJ9XX0%3D",
+        "/catalog-bottom-sheet?mod=selectLanguage&ps=1",
+        "/us-es/account,%20/business,%20/checkout,%20/countries,%20/deliver,%20/favorites,%20/gift-cards,%20/help,%20/search?slr=1",
+        "/us-es/account%20and%20protected%20account%20routes?slr=1"
+      ],
+      "scope_tier": "core",
+      "gate_priority": "P0",
+      "source_archetype": "interactive_app",
+      "status": "implemented",
+      "tables": [
+        "wallet",
+        "profile"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/account"
+      ],
+      "auth_boundary": "Account changes require an existing signed-in session."
+    },
+    {
+      "id": "favorites",
+      "routes": [
+        "/favorites"
+      ],
+      "scope_tier": "core",
+      "gate_priority": "P0",
+      "source_archetype": "interactive_app",
+      "status": "implemented",
+      "tables": [
+        "wa_favorites"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "write_routes": [
+        "/api/store/<shop>/update"
+      ]
+    },
+    {
+      "id": "deals",
+      "routes": [
+        "/deals"
+      ],
+      "depth_tier": "interactive_read",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "tables": [
+        "wc_stores"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "feeds",
+      "routes": [
+        "/feeds/FeaturedStoresSeeAllPlugin"
+      ],
+      "depth_tier": "stateful_closed_loop",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "tables": [
+        "collections",
+        "feed_links",
+        "wa_favorites"
+      ],
+      "status": "implemented",
+      "source_limitation": "Settled card content reconstructed from 45 image-backed captured records; challenge layer excluded."
+    },
+    {
+      "id": "catalog_bottom_sheet",
+      "routes": [
+        "/catalog-bottom-sheet?bottomSheet=eyJ0aXRsZSI6eyJ0ZXh0IjoiT3RoZXIgZmVlcyJ9LCJidXR0b25UZXh0IjoiQ2xvc2UiLCJwYXJhZ3JhcGhzIjpbeyJ0aXRsZSI6IlViZXIgT25lIiwic3VidGl0bGUiOiJVYmVyIE9uZSBtZW1iZXJzIGVuam95ICQwIERlbGl2ZXJ5IEZlZSBhbmQgcmVkdWNlZCBmZWVzIG9uIGVsaWdpYmxlIG9yZGVycyB0aGF0IG1lZXQgdGhlIG1pbmltdW0gYmFza2V0IHNpemUgb24gdGhlIG1lcmNoYW504oCZcyBzdG9yZWZyb250LiAkMCBEZWxpdmVyeSBGZWUgb24gc3RhbmRhcmQgZGVsaXZlcnkgd2l0aGluIGF0IGxlYXN0IGEgMy1taWxlIHJhZGl1cyBhbmQgZGlzY291bnRlZCBTZXJ2aWNlIEZlZSBmcm9tIHBhcnRpY2lwYXRpbmcgc3RvcmVzIHdoZW4geW91IG1lZXQgdGhlIG9yZGVyIG1pbmltdW0uIEFkZGl0aW9uYWwgYW5kIG9wdGlvbmFsIGZlZXMgbWF5IGJlIGNoYXJnZWQgZm9yIFByaW9yaXR5IERlbGl2ZXJ5IGFuZCBMb25nIFJhbmdlIERlbGl2ZXJ5LiBMb29rIGZvciB0aGUgZ29sZCBVYmVyIE9uZSBpY29uIHRvIGlkZW50aWZ5IGVsaWdpYmxlIHN0b3Jlcy4iLCJpc1RpdGxlQm9sZCI6dHJ1ZSwic3R5bGUiOiJQTEFJTiJ9LHsidGl0bGUiOiJEZWxpdmVyeSBGZWUiLCJzdWJ0aXRsZSI6IlRoaXMgZmVlIGdvZXMgdG8gY291cmllcnMgZm9yIHRoZSBzZXJ2aWNlcyB0aGV5IHByb3ZpZGUgdG8geW91LiBUaGUgZmVlIHZhcmllcyBiYXNlZCBvbiBmYWN0b3JzIHN1Y2ggYXMgdGhlIG1lcmNoYW50LCB5b3VyIGxvY2F0aW9uLCBkZW1hbmQsIGFuZCBhdmFpbGFiaWxpdHkgb2YgbmVhcmJ5IGNvdXJpZXJzLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6IlNlcnZpY2UgRmVlIiwic3VidGl0bGUiOiJUaGlzIGZlZSB2YXJpZXMgYmFzZWQgb24gZmFjdG9ycyBsaWtlIGJhc2tldCBzaXplIGFuZCBoZWxwcyBjb3ZlciBvcmRlci1yZWxhdGVkIGNvc3RzIGluY2x1ZGluZyBiZW5lZml0cyBmb3IgY291cmllcnMuICQwLjEwIGdvZXMgZGlyZWN0bHkgdG8gVWJlciBmb3IgbWFya2V0cGxhY2Ugc2VydmljZXMgKGUuZy4gZmFjaWxpdGF0aW5nIGFjY2VzcyB0byBjb3VyaWVycyBhbmQgbWVyY2hhbnRzKSwgYW5kIHRoZSByZXN0IGdvZXMgdG8geW91ciBjb3VyaWVyIGZvciB0aGVpciBzZXJ2aWNlcy4gQ291cmllcnMgbWF5IHBheSBhIHBvcnRpb24gdG8gVWJlciBmb3Igc2VydmljZXMgbGlrZSBsZWFkIGdlbmVyYXRpb24sIHBheW1lbnQgcHJvY2Vzc2luZyBhbmQgc3VwcG9ydC4gRmVlcyBkbyBub3QgY29uc3RpdHV0ZSBncmF0dWl0aWVzLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6IkxvbmcgUmFuZ2UgRmVlIiwic3VidGl0bGUiOiJUaGlzIGZlZSBhcHBsaWVzIHRvIG9yZGVycyBmcm9tIHN0b3JlcyB0aGF0IGFyZSBmYXJ0aGVyIGF3YXkgZnJvbSB5b3VyIGRlbGl2ZXJ5IGFkZHJlc3Mgb3IgYXJlIG90aGVyd2lzZSBjb3N0bHkgdG8gZmFjaWxpdGF0ZSBkZWxpdmVyeSBmcm9tLiBUaGUgZmVlIGdvZXMgdG8gVWJlci4iLCJpc1RpdGxlQm9sZCI6dHJ1ZSwic3R5bGUiOiJQTEFJTiJ9LHsidGl0bGUiOiJEZWxpdmVyeSBBZGp1c3RtZW50IEZlZSIsInN1YnRpdGxlIjoiVGhpcyBmZWUgZ29lcyB0byBjb3VyaWVycyBmb3IgdGhlIGV4dHJhIHRpbWUgYW5kIGVmZm9ydCBpbmN1cnJlZCB3aGVuIHlvdSBtYWtlIHVwZGF0ZXMgdG8geW91ciBvcmRlciBhZnRlciBpdCBpcyBwbGFjZWQsIHN1Y2ggYXMgZGVsaXZlcnkgYWRkcmVzcyBjaGFuZ2VzLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6Ik1hcmtldHBsYWNlIEZlZSIsInN1YnRpdGxlIjoiVGhpcyBmZWUgYXBwbGllcyB0byBvcmRlcnMgd2hlbiBkZWxpdmVyeSBpcyBoYW5kbGVkIGJ5IHRoZSBtZXJjaGFudCwgZWl0aGVyIHdpdGggdGhlaXIgb3duIHN0YWZmIG9yIGEgdGhpcmQtcGFydHkgc2VydmljZSwgYW5kIGhlbHBzIG9wZXJhdGUgdGhlIFViZXIgcGxhdGZvcm0uIFRoaXMgZmVlIGlzIGVpdGhlciBhIGZsYXQgYW1vdW50IG9yIGEgcGVyY2VudGFnZSBvZiB0aGUgb3JkZXIgc3VidG90YWwsIGFuZCBtYXkgYmUgc3ViamVjdCB0byBhIG1pbmltdW0gYW5kIG1heGltdW0gY2FwLiIsImlzVGl0bGVCb2xkIjp0cnVlLCJzdHlsZSI6IlBMQUlOIn0seyJ0aXRsZSI6IlNtYWxsIE9yZGVyIEZlZSIsInN1YnRpdGxlIjoiQXBwbGllcyB3aGVuIGFuIG9yZGVyIHN1YnRvdGFsIGlzIGJlbG93IGEgY2VydGFpbiBhbW91bnQgYW5kIHZhcmllcyBieSBjaXR5LiBUaGlzIGZlZSBjYW4gYmUgcmVtb3ZlZCBieSBhZGRpbmcgbW9yZSBpdGVtcyB0byB5b3VyIGNhcnQuIiwiaXNUaXRsZUJvbGQiOnRydWUsInN0eWxlIjoiUExBSU4ifSx7InRpdGxlIjoiT3RoZXIgRmVlcyIsInN1YnRpdGxlIjoiT3RoZXIgZmVlcyBhcyByZXF1aXJlZCBieSBsYXcgb3IgYXMgY2hhcmdlZCBieSB0aGUgbWVyY2hhbnQsIG1heSBhcHBseSB0byB5b3VyIG9yZGVyLCBzdWNoIGFzIGZlZXMgZm9yIHNpbmdsZSB1c2UgYmFncy4iLCJpc1RpdGxlQm9sZCI6dHJ1ZSwic3R5bGUiOiJQTEFJTiJ9XX0%3D",
+        "/catalog-bottom-sheet?mod=selectLanguage&ps=1"
+      ],
+      "depth_tier": "boundary_shell",
+      "target_depth_tier": "boundary_shell",
+      "scope_tier": "core",
+      "tables": [],
+      "status": "implemented"
+    },
+    {
+      "id": "gift_cards",
+      "routes": [
+        "/gift-cards",
+        "/gift-cards?mod=selectLanguage&ps=1"
+      ],
+      "depth_tier": "interactive_read",
+      "target_depth_tier": "boundary_shell",
+      "scope_tier": "core",
+      "tables": [
+        "preferences"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "taco_bout_awkward",
+      "routes": [
+        "/taco-bout-awkward"
+      ],
+      "depth_tier": "interactive_read",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "tables": [],
+      "status": "implemented",
+      "source_limitation": "Original interactive canvas alternative with session-scoped score and lives."
+    },
+    {
+      "id": "signin",
+      "routes": [
+        "/signin",
+        "/signin?mod=selectLanguage&ps=1"
+      ],
+      "depth_tier": "interactive_read",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "tables": [
+        "preferences"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "signup",
+      "routes": [
+        "/signup",
+        "/signup?mod=selectLanguage&ps=1"
+      ],
+      "depth_tier": "interactive_read",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "tables": [
+        "preferences"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "deliver",
+      "routes": [
+        "/deliver",
+        "/deliver?mod=selectLanguage&ps=1"
+      ],
+      "depth_tier": "interactive_read",
+      "target_depth_tier": "interactive_read",
+      "scope_tier": "core",
+      "tables": [
+        "preferences"
+      ],
+      "status": "implemented"
+    }
+  ]
+}

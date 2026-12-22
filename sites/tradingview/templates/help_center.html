@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% from '_product_icons.html' import product_icon %}
+{% block title %}Knowledge base — TradingView{% endblock %}
+{% block content %}<section class="hub help"><h1>Knowledge base</h1><input type="search" placeholder="Ask me anything…" aria-label="Search knowledge base" autofocus><h2>Select your issue category</h2>
+<div>{% for topic in topics %}<details><summary>{{ product_icon('support-knowledge-base'~(8+loop.index0)) }}{{ topic.title }}<small>{{ topic.count_label }}</small></summary><button data-login>Contact support</button></details>{% endfor %}</div></section>{% endblock %}

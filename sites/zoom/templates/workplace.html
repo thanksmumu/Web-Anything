@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block head %}<link rel="stylesheet" href="/static/workplace.css">{% endblock %}
+{% block sidebar %}<aside class="portal-side"><nav><h2>Zoom Workplace</h2>
+{% for path,name in [('/wc/home','主页'),('/wc/meetings','会议'),('/wc/calendar','日历'),('/wc/chat','团队聊天'),('/wc/contacts','联系人'),('/wc/recordings','录制文件'),('/ai','ZoomMate')] %}<a class="side-item {{'selected' if name==title}}" href="{{path}}">{{name}}</a>{% endfor %}
+{% if thread %}<h4>频道</h4>{% for channel in channels %}<a class="side-item {{'selected' if thread=='channel'~channel.id}}" href="?thread=channel{{channel.id}}">#　{{channel.name}}</a>{% endfor %}
+<h4>直接消息</h4>{% for person in contacts %}<a class="side-item {{'selected' if thread=='dm'~person.id}}" href="?thread=dm{{person.id}}">{{person.name}}</a>{% endfor %}{% endif %}</nav></aside>{% endblock %}
+{% block content %}{% endblock %}

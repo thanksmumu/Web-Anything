@@ -1,0 +1,24 @@
+{% extends 'code_base.html' %}
+{% block title %}Learn | Kaggle{% endblock %}
+{% block content %}
+<div class="nb nb-learn" {% if not current_user %}data-learn-guest{% endif %}>
+  <header class="nb-learn-head"><div><h1>Learn</h1><p>Gain the skills you need to do independent data science projects.</p></div><img alt="" src="/static/wave2_a/65af996a31b90818e1.png"></header>
+  {% for name,prefix in [('Guides','/learn-guide/'), ('Courses','/learn/')] %}
+  <section class="nb-learning" data-section="{{ name }}" id="{{ name|lower }}">
+    <div class="nb-heading">{{ sym('menu_book' if loop.first else 'school',24) }}<h2>{{ name }}</h2>
+      <div class="nb-end">{% for view,glyph in [('list','format_list_bulleted'),('grid','grid_view')] %}<button class="kg-round" data-layout="{{ view }}" aria-label="Select {{ view|capitalize }} View" aria-pressed="{{ 'true' if layouts[name]==view else 'false' }}">{{ sym(glyph,22) }}</button>{% endfor %}</div>
+    </div>
+    <p>{% if loop.first %}Explore these curated collections of high-quality learning resources authored by the Kaggle community.{% else %}We pare down complex topics to their key practical components, so you gain usable skills in a few hours (instead of weeks or months). The courses are provided at no cost to you, and you can now earn certificates.{% endif %} <a class="nb-link" href="{{ '/learn-guides' if loop.first else '/learn-course-certificates' }}">Learn more about {{ name|lower }}.</a></p>
+    <dialog class="nb-dialog"><h2>{{ name }}</h2><p>{% if loop.first %}Guides bring together resources about a topic. Choose a guide and work through its sections at your own pace.{% else %}Start a course, complete the lessons and exercises, and track your progress from the course page.{% endif %}</p><form method="dialog"><button class="nb-btn nb-black">Got it</button></form></dialog>
+    <div class="nb-grid nb-{{ layouts[name] }}">
+    {% for course in courses if course.path.startswith(prefix) %}
+      <a class="nb-class" href="{{ course.path }}" aria-label="{{ course.title }}">
+        <div><h3>{{ course.title }}</h3><img width="48" height="48" src="{{ course.image }}" alt=""></div>
+        <p>{{ course.description }}</p>
+        {% if course.started %}<div class="nb-progress"><progress value="{{ course.completed }}" max="{{ course.total }}"></progress> {{ course.completed }}/{{ course.total }}</div>{% endif %}
+      </a>
+    {% endfor %}
+    </div>
+  </section>{% endfor %}
+</div>
+{% endblock %}

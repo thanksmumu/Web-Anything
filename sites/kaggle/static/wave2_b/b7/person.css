@@ -1,0 +1,11 @@
+.wc .wc-person-cover h1{font:400 36px/1.12 var(--display)}
+.wc .wc-person-cover:has(.wc-portrait>img:only-child){min-height:338px}
+.wc .wc-person-body aside form{display:inline-block;margin-right:14px}
+.wc-person-body aside>button{vertical-align:middle;width:40px;height:40px}
+.wc-person-body aside details{margin:20px 0 0;max-width:100%;overflow-wrap:anywhere}
+.wc-person-body summary{cursor:pointer;text-decoration:underline;list-style:none}
+.wc-person-body summary .google-symbols{margin-right:12px}
+.wc-person-body .member-badges{margin-top:40px;border-top:1px solid #ddd;padding-top:40px}
+.wc-person-body .member-badges img{width:76px;height:76px}
+.wc .wc-tiers details{clear:both;margin-top:16px;font-weight:400}
+.wc .wc-tiers details p{width:auto;margin:10px 0}

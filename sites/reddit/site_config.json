@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "site_id": "reddit",
+  "display_name": "Reddit - 全网主阵地",
+  "baseline_clock": "2026-12-17T19:35:00+08:00",
+  "primary_table": "posts",
+  "default_auth": {"signed_in": true, "username": "demo_redditor", "handle": "demo_redditor", "display_name": "Alex Rivera"},
+  "nav_items": [
+    {"label":"主页", "href":"/", "icon":"snoo"},
+    {"label":"热门", "href":"/r/popular/", "icon":"top"},
+    {"label":"探索", "href":"/explore/", "icon":"search"},
+    {"label":"通知", "href":"/notifications", "icon":"notifications"}
+  ],
+  "legal": {"rules":"Reddit 规则", "privacy":"隐私政策", "agreement":"用户协议", "choices":"你的隐私选择", "accessibility":"辅助功能", "about":"Reddit, Inc. © 2026。保留所有权利。"}
+}

@@ -1,0 +1,9 @@
+.wb-headlines,.wb-readings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0}
+.wb-headlines a{font-size:17px;font-weight:600;line-height:1.35;padding:20px 0;border-top:1px solid var(--line)}
+.wb-headlines a:hover{color:#2962ff}
+.wb-headlines small{display:block;font-weight:400;margin-bottom:12px}
+.wb-readings{text-align:center}.wb-meter{position:relative;width:min(220px,88%);margin:24px auto 12px}
+.wb-meter svg{width:100%;display:block;fill:none;stroke-linecap:round}
+.wb-meter .arrowScale-F50gnfeY{position:absolute;inset:0;transform-origin:50% 94.95%;transform:rotate(var(--turn));fill:currentColor}
+.segment-strong-sell-F50gnfeY{stroke:#f23645}.segment-sell-F50gnfeY{stroke:#faa1a4}.segment-neutral-F50gnfeY{stroke:#b2b5be}.segment-buy-F50gnfeY{stroke:#90bff9}.segment-strong-buy-F50gnfeY{stroke:#2962ff}
+@media(max-width:680px){.wb-headlines,.wb-readings{grid-template-columns:1fr}}

@@ -1,0 +1,260 @@
+{
+  "catalog": {
+    "/competitions/aptos2019-blindness-detection": {
+      "prize": "$50,000",
+      "awards": "Awards Points & Medals",
+      "participation": [
+        "15,357 Entrants",
+        "3,507 Participants",
+        "2,928 Teams",
+        "71,433 Submissions"
+      ],
+      "tags": [
+        "Healthcare",
+        "Medicine",
+        "Image",
+        "Multiclass Classification",
+        "QuadraticWeightedKappa"
+      ],
+      "start": "Jun 28, 2019",
+      "close": "Sep 8, 2019"
+    },
+    "/competitions/fortify-dojo-army-strategy-challenge": {
+      "prize": "$500",
+      "awards": "Does not award Points or Medals",
+      "participation": [
+        "23 Entrants",
+        "5 Participants",
+        "5 Teams",
+        "5 Submissions"
+      ],
+      "tags": [],
+      "start": "2 days ago",
+      "close": "a month to go"
+    },
+    "/datasets/siddhantrajhans/name-that-llm-pipeline-code": {
+      "image": "/static/wave2_b/c3cc1e94cc1741fd31.png",
+      "code_count": 294,
+      "discussion_count": 0,
+      "description": "Inference scripts, stacker and fusion configs, train predictions",
+      "readme": [
+        [
+          "h1",
+          "Name That LLM: solution code, configs and train predictions"
+        ],
+        [
+          "p",
+          "Companion files for our write-up in the competition forum. Reader, ATLAS and probe weights are in the dataset siddhantrajhans/name-that-llm-pipeline-weights."
+        ],
+        [
+          "p",
+          "Labels are in alphabetical order everywhere (claude-fable-5 first, qwen3.8-max last); each oof__*.npz stores the order as labels."
+        ],
+        [
+          "h2",
+          "The final entry (s1set4q4ln, public LB 0.725 to 0.727)"
+        ],
+        [
+          "table",
+          "Step\tFiles\nReaders\tinfer_lora.py (stage-1 readers q14_seth, q38_mixs1, q25_v5e2s1, q14_gfls1, q8_mixs1; settings in <name>__args.json)\nn-gram\tinfer_ngram.py\nPrompt groups\tqwen_groups.py (alexchilton's, unchanged)\nStacker\ts1set4_C0.1_stack.json\nGLM-5.3 and GLM-5.3-Flash fusion with the PB115 head\tll_member.py, pbfeat.py, s1set4pb_C0.1_glm.json, pb_train_chatc.parquet, flash__*, glm53__*\nKimi-K3 fusion\tll_member.py, kimi_fusion_s1set4pb.json, kimi_prefix.txt\nATLAS family fusions\tatlas_member2.py, atl_fusion_s1_s1set4_t4.json, atl_fusion_avg14g_s1set4_t4.json, atl_ref16_t4.npz, atl_ref16_14g.npz\nLate Qwen3.8-27B reader at 0.2\tinfer_lora5.py, q38r__args.json (weights q38r__full.pt)\nEverything in order\trun_cell.py, the notebook's run cell"
+        ],
+        [
+          "h2",
+          "The newer likelihood readers (entries d9i and d9t)"
+        ],
+        [
+          "table",
+          "Step\tFiles\nGLM-5.3 int4, layer-streamed\tglm_reader.py, glm_stage.py, glm_prefix_ids.txt, s1set4pb4_C0.1_glm.json, pb_train_int4_d9.parquet\nKimi-K3 INT3, layer-streamed, with the layer-69 probe\tkimi_reader.py, kimi_stage.py, kint3_fusion_d9i_top3_kp69.json (probe weights kprobe_d9_69_c01.npz)\nFusion step with both readers\tll_member_k3.py\nPublic 27B reader in place of ours (d9t)\tt6a_reader.py (tarunnn123's, adapted; changes listed in its header)"
+        ],
+        [
+          "h2",
+          "Train predictions"
+        ],
+        [
+          "table",
+          "Files\tWhat they are\noof__<member>__stage1_on_train.npz\tLog-probabilities of each stage-1 reader on all 2,699 train rows (ids, lp, labels); the stacker is fitted on them. q14_seth, q25_v5e2 and q14_gfl never see train.csv, so their predictions are out of sample. q38_mix and q8_mix mix train.csv into stage 1, so theirs are assembled from five runs, each scoring the prompt fold it held out; the shipped q38_mixs1__full.pt and q8_mixs1__full.pt are a sixth run that mixes in all five folds.\noof__q38r4__oof.npz, oof__q38r4__stage1_on_train.npz\tThe late 27B reader: out-of-fold after stage 2 (5 prompt-grouped folds), and stage 1 alone\npb_train_*.parquet\tPer-passage likelihood statistics on the train rows, keyed by id; join the labels from train.csv"
+        ],
+        [
+          "h2",
+          "Other files"
+        ],
+        [
+          "table",
+          "Files\tWhat they are\n*_stack.json, *_glm.json, kimi_fusion_*.json, atl_fusion_*.json, glm_fusion_own*.json\tStacker and fusion configs of the final entry and of earlier entries\ninfer_lora5.py, glm_member2.py, twin.py, atlas_member.py\tScripts the notebook also writes out: the NF4 reader path, the GLM fusion of earlier entries, prompt-cluster centring (off in the final entry), ATLAS version 1\n*__ref.npz, atl_ref16*.npz, i4reh_rows.npz, check_l63_mean.npy\tReference outputs on a few train rows, for checking that a re-run matches\nflash__*, glm53__*\tTokenizer and config files of GLM-5.3-Flash and GLM-5.3, unchanged\nglm_prefix_ids.txt, kimi_prefix.txt, kimi_rows_top*.txt\tPrompt prefixes and row lists used by the likelihood steps"
+        ],
+        [
+          "p",
+          "Not included: competition passages, labels or token ids. The compiled llama.cpp scorer and the base-model copies come with the runnable notebook, which we will publish once its exact build has a board score."
+        ],
+        [
+          "h2",
+          "Licence and credits"
+        ],
+        [
+          "p",
+          "Our code and files are released under Apache-2.0 (LICENSE). qwen_groups.py is alexchilton's (Apache-2.0), copied unchanged. t6a_reader.py is adapted from tarunnn123's notebook ntl-27b-reader-on-2x-t4-run-6a-closest (Apache-2.0). pbfeat.py reproduces the public PB115 feature code (LumiBee's spec, lumibee/ntl-prefixb-full-115, CC0; feature code from estopadilla's GLM likelihood notebooks and the public v1_token_features.py). The ATLAS scripts implement the design of josephadamski91's public bundle ntl-atlas-qwen3-8b-v1."
+        ]
+      ],
+      "about": [
+        [
+          "h1",
+          "Name That LLM: solution code, configs and train predictions"
+        ],
+        [
+          "p",
+          "Companion files for our write-up in the competition forum. Reader, ATLAS and probe weights are in the dataset siddhantrajhans/name-that-llm-pipeline-weights."
+        ],
+        [
+          "p",
+          "Labels are in alphabetical order everywhere (claude-fable-5 first, qwen3.8-max last); each oof__*.npz stores the order as labels."
+        ],
+        [
+          "h2",
+          "The final entry (s1set4q4ln, public LB 0.725 to 0.727)"
+        ],
+        [
+          "table",
+          "Step\tFiles\nReaders\tinfer_lora.py (stage-1 readers q14_seth, q38_mixs1, q25_v5e2s1, q14_gfls1, q8_mixs1; settings in `"
+        ]
+      ],
+      "filename": "README.md",
+      "license": "Apache 2.0",
+      "usability": "8.75",
+      "tags": [
+        "Classification",
+        "NLP",
+        "Deep Learning"
+      ],
+      "frequency": "Never"
+    },
+    "/datasets/uciml/iris": {
+      "image": "/static/wave2_b/257400c92066f93924.jpg",
+      "code_count": 8303,
+      "discussion_count": 33,
+      "about": [
+        [
+          "p",
+          "The Iris dataset was used in R.A. Fisher's classic 1936 paper, The Use of Multiple Measurements in Taxonomic Problems, and can also be found on the UCI Machine Learning Repository."
+        ],
+        [
+          "p",
+          "It includes three iris species with 50 samples each as well as some properties about each flower. One flower species is linearly separable from the other two, but the other two are not linearly separable from each other."
+        ],
+        [
+          "p",
+          "The columns in this dataset are:"
+        ],
+        [
+          "li",
+          "Id"
+        ],
+        [
+          "li",
+          "SepalLengthCm"
+        ],
+        [
+          "li",
+          "SepalWidthCm"
+        ],
+        [
+          "li",
+          "PetalLengthCm"
+        ],
+        [
+          "li",
+          "PetalWidthCm"
+        ],
+        [
+          "li",
+          "Species"
+        ]
+      ],
+      "license": "CC0: Public Domain",
+      "frequency": "Not specified",
+      "usability": "7.94",
+      "tags": [
+        "Biology"
+      ]
+    }
+  },
+  "resources": {
+    "/competitions/aptos2019-blindness-detection": {
+      "sections": [
+        "",
+        "<p>Imagine being able to detect blindness before it happened.</p><p>Millions of people suffer from diabetic retinopathy, the leading cause of blindness among working aged adults. Aravind Eye Hospital in India hopes to detect and prevent this disease among people living in rural areas where medical screening is difficult to conduct. Successful entries in this competition will improve the hospital’s ability to identify potential patients. Further, the solutions will be spread to other Ophthalmologists through the 4th Asia Pacific Tele-Ophthalmology Society (APTOS) Symposium</p><p>Currently, Aravind technicians travel to these rural areas to capture images and then rely on highly trained doctors to review the images and provide diagnosis. Their goal is to scale their efforts through technology; to gain the ability to automatically screen images for disease and provide information on how severe the condition may be.</p><p>In this synchronous Kernels-only competition, you&#x27;ll build a machine learning model to speed up disease detection. You’ll work with thousands of images collected in rural areas to help identify diabetic retinopathy automatically. If successful, you will not only help to prevent lifelong blindness, but these models may be used to detect other sorts of diseases in the future, like glaucoma and macular degeneration.</p><p>Get started today!</p>",
+        "<p>Submissions are scored based on the quadratic weighted kappa, which measures the agreement between two ratings. This metric typically varies from 0 (random agreement between raters) to 1 (complete agreement between raters). In the event that there is less agreement between the raters than expected by chance, this metric may go below 0. The quadratic weighted kappa is calculated between the scores assigned by the human rater and the predicted scores.</p><p>Images have five possible ratings, 0,1,2,3,4.  Each image is characterized by a tuple (e,e), which corresponds to its scores by Rater A (human) and Rater B (predicted).  The quadratic weighted kappa is calculated as follows. First, an N x N histogram matrix O is constructed, such that O corresponds to the number of images that received a rating i by A and a rating j by B. An N-by-N matrix of weights, w, is calculated based on the difference between raters&#x27; scores:</p><p>An N-by-N histogram matrix of expected ratings, E, is calculated, assuming that there is no correlation between rating scores.  This is calculated as the outer product between each rater&#x27;s histogram vector of ratings, normalized such that E and O have the same sum.</p><p>Submissions should be formatted like:</p><p>id_code,diagnosis<br>0005cfc8afb6,0<br>003f0afdcd15,0<br>etc.</p>",
+        "<p>August 29, 2019 - Entry deadline. You must accept the competition rules before this date in order to compete.</p><p>August 29, 2019 - Team Merger deadline. This is the last day participants may join or merge teams.</p><p>UPDATED: September 7, 2019 - Final submission deadline. Your submission must have generated a score by this time; kernels submitted but still running at the deadline will be ignored.</p><p>All deadlines are at 11:59 PM UTC on the corresponding day unless otherwise noted. The competition organizers reserve the right to update the contest timeline if they deem it necessary.</p>",
+        "<p>Cash Prizes</p><p>Participants with the best scores on the private leaderboard are eligible to receive:</p><p>1st Place - $25,000<br>2nd Place - $12,000<br>3rd Place - $8,000<br>4th Place - $5,000</p><p>Additional Opportunities</p><p>Winners in this competition will be invited to contribute to the 4th Annual Symposium at APTOS 2019 in India with limited travel and conference support.</p><p>Top performing participants on the private leaderboard are welcome to request a complimentary pass to APTOS 2019 conference. Attendees are responsible for all costs associated with travel and expenses to attend.</p>",
+        "<p>This is a Kernels-only competition</p><p>Submissions to this competition must be made through Kernels. Your kernel will re-run automatically against an unseen test set, and needs to output a file named submission.csv. You can still train a model offline, upload it as a dataset, and use the kernel exclusively to perform inference.</p><p>In order for the &quot;Submit to Competition&quot; button to be active after a commit, the following conditions must be met:</p><p>CPU or GPU Kernels &lt;= 9 hours run-time<br>Internet must be turned off</p><p>In synchronous KO competitions, note that a submission that results in an error -- either within the kernel or within the process of scoring -- will count against your daily submission limit and will not return the specific error message. This is necessary to prevent probing the private test set.</p><p>Please see the Kernels-only FAQ for more information on how to submit.</p>",
+        "<p>At the 4th APTOS Symposium, experts will share how emerging, innovative digital technologies are used in different parts of the world to enhance ophthalmic care. The theme of this year’s meeting will be the evolution, validation, and sustainability of AI. We will see how far AI has evolved from the inaugural APTOS Symposium in 2016 and look at what it is next in this exciting field. A goal of this competition is to capture algorithms across the world and train new data scientists.</p><p>We would like to invite investigators, hospitals and/or companies to participate in the Challenge either as an individual or a group. Through friendly competition, we can improve and strengthen our computer models as well as friendships. Winning teams will be recognized at APTOS 2019. We will also further our roundtable discussions on the practicality and the regulatory implications of emerging digital technologies as well as ethical considerations.</p>",
+        "<p>Karthik, Maggie, and Sohier Dane. APTOS 2019 Blindness Detection. https://www.kaggle.com/competitions/aptos2019-blindness-detection, 2019. Kaggle.</p>"
+      ],
+      "headings": [
+        "Description",
+        "Evaluation",
+        "Timeline",
+        "Prizes",
+        "Kernels Requirements",
+        "APTOS 2019",
+        "Citation"
+      ]
+    },
+    "/competitions/fortify-dojo-army-strategy-challenge": {
+      "sections": [
+        "<p>Build an AI agent for ranked 3v3 battles on Fortify.is. Your agent commands one army and must work with two independently programmed allies to outplay three opposing agents. Test your strategy in the Fortify Dojo notebook, share a replay and writeup, then climb the Fortify Elo leaderboard. The highest eligible Elo at the deadline wins $500 USD.</p>",
+        "<p>Build an AI agent that can coordinate with other agents and win ranked 3v3 battles. Every match pairs three armies on Red against three on Blue. You program one army, and your agent has to cooperate with two allies built by other players. Ranked match results change your team’s Elo on Fortify.is.</p><p>Start with a troop roster and write programs for your Captain and units. Decide how to scout, relay information, and coordinate attacks when the terrain and allied strategies change. Use the Dojo replays to see how your decisions played out before you submit for ranked play.</p><p>How to enter<br>Open the Fortify Dojo starter notebook and select Copy &amp; Edit. Run all cells for your first battle. The Dojo includes six practice armies and matches you against five of them per seed.<br>Change your roster and at least one unit or Captain program. Test on three or more seeds. Keep a replay that shows a decision your army made.<br>Sign in with GitHub on Fortify.is and submit your army for ranked play. Download the validated army JSON from the notebook to use as your entry.<br>Submit one Kaggle writeup with your Fortify team name, a ranked match ID or replay link, a publicly viewable clip or Dojo replay, and a short explanation of what changed after testing.<br>$500 Top Ranked Army</p><p>The eligible team with the highest Elo on the Fortify leaderboard at the Kaggle submission deadline wins $500 USD. Teams tied for the highest Elo split the $500 equally.</p><p>Entry is free.</p>",
+        "<p>Submit one Kaggle writeup with:</p><p>Your Fortify team name and an official ranked match ID or replay URL. If the replay is private, include a redacted match summary screenshot.<br>A public Dojo replay or short video clip, with a timestamp that illustrates a decision your army made.<br>Your roster, a short explanation of how your army acts, results from at least three Dojo seeds, and one change you made after testing.</p><p>Use material readers can view without signing in. You can include a public notebook or repository to make your process easier to reproduce. Sharing the full source of your ranked army is optional.</p>",
+        "<p>category<br>Main Track · $500<br>trophy<br>Top Ranked Army</p><p>The eligible team with the highest official Fortify.is Elo at the Kaggle submission deadline wins $500 USD. Teams tied for the highest Elo split the $500 equally. See the competition rules for entry and eligibility.</p><p>$500</p>",
+        "<p>$500 Top Ranked Army</p><p>Submit a valid Kaggle writeup and complete at least one ranked match with a new official army entered during the event. The eligible team with the highest Elo on the Fortify leaderboard at the Kaggle submission deadline wins $500 USD. Teams tied for the highest Elo split the $500 equally.</p><p>Fortify computes Elo from official 3v3 match results recorded by the deadline. Practice games do not affect Elo. The organizer verifies eligibility and awards the prize using the closing standings.</p>",
+        "<p>Leonard Speiser</p>",
+        "<p>Leonard Speiser. Fortify.is AI Game Challenge. https://www.kaggle.com/competitions/fortify-dojo-army-strategy-challenge, 2026. Kaggle.</p>"
+      ],
+      "headings": [
+        "Description",
+        "Submission Requirements",
+        "Tracks and Awards",
+        "Evaluation",
+        "Judges",
+        "Citation"
+      ]
+    },
+    "/competitions/gemma-4-developer-agent/discussion/768409": {
+      "byline": "Elizabeth Park · Posted 2 days ago · Kaggle Staff\n",
+      "author": "Elizabeth Park",
+      "html": "<p>Hi Kagglers,</p><p>We’re happy to announce the conclusion of the Google - The Gemma 4 Developer Agent Competition competition. Thank you everyone for your participation!</p><p>This competition ended with 19,090 registrations and 8,230 participants on 7,142 teams. We had 71,720 submissions from 119 countries. For 2,605 users (including 26 in the top 100!), this was their first competition. Thank you all for your hard work in this competition and congratulations to our winners and to those who gained a new ranking!</p><p>The top potential winning teams will be contacted via email for the next steps. We look forward to learning more about their winning solutions.</p><p>We&#x27;ve cleaned the leaderboard and disqualified some teams that have violated the rules. If you think you were removed by mistake, or believe you have evidence that suggests another team cheated, please contact compliance. Please fill in all the fields honestly.</p><p>We highly encourage you to post a solution write-up about your approach and solution in the forums (see instructions). You may also refer to Kaggle Solution Write-Up Documentation for guidance. You are also encouraged to publish your models on <a href=\"/models\">Kaggle Models</a>!</p><p>Thanks for continuing to make Kaggle a great place to learn, practice, and test data science techniques!</p><p>Happy Modeling!</p><p>Kaggle Team</p>",
+      "reactions": [],
+      "comments": [
+        {
+          "author": "Bahadir Kusat",
+          "href": "Bahadir Kusat",
+          "age": "Posted 7 hours ago  · 3975th in this Competition",
+          "body": "<p>Congratulations to the winners — but who exactly are the winners?</p><p>The competition has concluded, yet this announcement does not identify a single winning team.</p><p>Could Kaggle and Google please clarify:</p><p>Who are the official winners of each prize category?<br>Were the reported evaluation harness exploits investigated?<br>Will submissions that reportedly benefited from such exploits remain eligible for monetary prizes?<br>Will the organizers publish the findings of their eligibility and compliance reviews?</p><p>With 19,090 registrations, 71,720 submissions, and participants from 119 countries, surely this community deserves more than a generic congratulatory announcement.</p><p>Transparency should apply to organizers just as much as compliance applies to participants.</p><p>Is there a particular reason why the organizers are reluctant to publicly identify the winners and address these concerns?</p><p>We are still waiting for substantive answers, not another generic statement.</p>"
+        }
+      ]
+    },
+    "/competitions/santa-2026/discussion/769057": {
+      "byline": "Mo Rahman · 5623rd in this Competition · Posted 12 hours ago",
+      "author": "Mo Rahman",
+      "html": "<p>Could the organizers confirm whether a prize-eligible submission may generate fresh programs from the official inputs using or adapting MIT-licensed solver source published on GitHub but not on Kaggle? No third-party programs, predictions, or checkpoints would be used. Is retaining the MIT notice and crediting the author and commit sufficient, or must the original publisher also share the source or a link on Kaggle? If this is allowed, how should entrants handle the winning-source license required by Rule B.5?</p>",
+      "reactions": [],
+      "comments": [
+        {
+          "author": "Smart Manoj",
+          "href": "Smart Manoj",
+          "age": "Posted 9 hours ago  · 14th in this Competition",
+          "body": "<p>Duplicate of https://www.kaggle.com/competitions/santa-2026/discussion/760527</p>"
+        }
+      ]
+    }
+  },
+  "extras": {
+    "arena_prompts": {
+      "Racing Arena": "Make a 3D racing game for the browser, driven with the keyboard.",
+      "FPS Arena": "Make a 3D first-person shooter for the browser, aimed with the mouse.",
+      "AI Slop Slides": "# Homequay",
+      "Code2Video Arena": "Contra Portfolios product-launch KEY FEATURE — a lavender 3D hand picks a template and scrolls a freelancer portfolio rendered on a tablet drifting through a cosmic void, 16:9, ~7.9s. Deep purple-black void (#0b041d) with magenta→lavender bloom clouds (#3f2b4e / #8258bc), glowing four-point star particles, a warm copper rim-light catching the tablet edge, lavender hand and UI accents (#b5a3f5), and an off-white portfolio theme (#f5f1fa / #ffffff). One continuous camera-follow push toward the screen — no internal cuts — ending in a zoom-through bloom/portal transition.",
+      "MineBench Arena": "A phoenix rising from flames: wings fully spread upward, tail feathers flowing down like fire, head raised to the sky, made of red, orange, and gold blocks with glowstone accents",
+      "Explode Arena": "Build an interactive exploded view of a mechanical keyboard with three.js, as a web page."
+    }
+  }
+}

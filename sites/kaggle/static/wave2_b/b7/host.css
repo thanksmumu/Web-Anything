@@ -1,0 +1,12 @@
+.ca-host-page{position:relative;padding-inline:0}
+.ca-host-hero{gap:40px;height:716px;grid-template-columns:minmax(300px,396px) minmax(0,1fr)}
+.ca-host-hero h1{margin-top:72px}
+.ca-host-hero a{font-size:16px;margin:0}
+.ca-showcase{margin-top:48px;position:relative;height:480px}
+.ca-showcase img{display:block;height:418px;object-fit:cover;object-position:center top;width:100%;border-radius:16px;box-shadow:0 4px 20px #0002}
+.ca-showcase img[hidden]{display:none}
+.ca-showcase button{height:32px;width:32px;margin:14px 0 0;border:0}
+.ca-host-stats{position:absolute;top:440px;left:0;width:min(396px,42%);height:auto;display:flex;gap:14px;text-align:left;justify-content:space-between;font-size:13px}
+.ca-host-stats strong{font:400 24px/1.4 var(--display)}
+.ca-host-page>h2{text-align:left}
+@media(max-width:980px){.ca-host-hero{grid-template-columns:1fr;height:auto}.ca-host-stats{position:static;width:100%;margin:32px 0}.ca-showcase{height:auto;margin-top:0}.ca-showcase img{height:300px}}

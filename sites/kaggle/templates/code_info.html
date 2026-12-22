@@ -1,0 +1,5 @@
+{% extends 'code_base.html' %}
+{% block content %}<div class="nb"><a href="/code" class="nb-link">Code</a>
+{% if unavailable %}<h1>Notebook unavailable</h1><p>We couldn't find the notebook you were looking for.</p><a class="nb-btn" href="/code">Browse Notebooks</a>
+{% elif author_books %}<h1>{{ author_books[0].author }}</h1><h2>Notebooks</h2>{% for entry in author_books %}<a class="nb-comp" href="{{ entry.path }}">{{ entry.title }}</a>{% endfor %}
+{% else %}<h1>Kaggle Notebooks</h1><h2>Creating a Notebook</h2><p>Choose <a class="nb-link" href="/code/new">New Notebook</a> to start with a code cell. To work from an existing notebook, choose Copy &amp; Edit.</p><h2>Running cells</h2><p>Use Shift + Enter to run a code cell, or Run All to run the notebook in order.</p><h2>Versions</h2><p>Choose Save Version to keep a copy of your work. Select the version number in the notebook sidebar to open Version History.</p><a class="nb-link" href="/work/code">Your Work</a>{% endif %}</div>{% endblock %}

@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% from 'u_icons.html' import mark %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css"><link rel="stylesheet" href="/static/wave2_a/surfaces.css">{% endblock %}
+{% block extra_scripts %}<script src="/static/wave2_a.js" defer></script>{% include 'u_access.html' %}{% endblock %}
+{% block content %}
+{% block surface %}{% endblock %}
+<dialog id="ua-info" class="ua-dialog"><button aria-label="Close" data-dismiss>×</button><h2></h2><p></p><button class="ua-primary" data-dismiss>Close</button></dialog>
+{% endblock %}

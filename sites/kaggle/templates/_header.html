@@ -1,0 +1,37 @@
+<header class="kg-header">
+  <button class="kg-round kg-mobile-menu" aria-label="Navigation menu" data-nav>{{ symbol('menu') }}</button>
+  <div class="kg-top-inner">
+    <label class="kg-searchbox">{{ icon('search-icon') }}<input aria-label="Search" placeholder="Search" autocomplete="off" id="kg-search-trigger"></label>
+    {% if current_user %}
+    <button class="kg-round kg-events" aria-label="View Active Events" title="View Active Events" data-popup="kg-events" aria-expanded="false">{{ symbol('auto_awesome_motion') }}</button>
+    <button class="kg-user" aria-label="{{ current_user.display_name }}" aria-expanded="false" data-popup="kg-account"><img src="/static/shared/avatar.svg" alt="" width="32" height="32"></button>
+    {% else %}<a class="kg-auth" href="/account/login">Sign In</a><a class="kg-auth kg-register" href="/account/register">Register</a>{% endif %}
+  </div>
+</header>
+{% if current_user %}
+<section class="kg-popup" id="kg-events" hidden><h3>No Active Events</h3></section>
+<section class="kg-popup" id="kg-account" hidden>
+  <a href="/{{ current_user.handle }}"><img width="36" src="/static/shared/avatar.svg" alt=""><span><strong>{{ current_user.display_name }}</strong><br>{{ current_user.handle }}</span></a>
+  <a href="/work">{{ symbol('note_alt') }}Your Work</a>
+  {% for glyph, name in [('group','Your Groups'),('key','Your API tokens')] %}
+    <button data-boundary="{{ name }}">{{ symbol(glyph) }}{{ name }}</button>
+  {% endfor %}
+  <a href="/settings">{{ symbol('settings') }}Settings</a>
+  <form method="post" action="/work/signout"><button type="submit">{{ symbol('login') }}Sign Out</button></form>
+</section>
+{% endif %}
+<section id="kg-search" hidden aria-label="Search Kaggle">
+  <form id="kg-search-form">
+    <button type="button" aria-label="Back" data-exit-search>{{ symbol('arrow_back') }}</button>
+    <input id="kg-query" type="text" aria-label="Search Kaggle" autocomplete="off">
+    <button aria-label="Search">{{ icon('search-icon') }}</button>
+    <button type="button" aria-label="Close search" data-exit-search>{{ symbol('close') }}</button>
+  </form>
+  <div id="kg-suggestions">
+    <h3>Trending Searches</h3>
+    {% for tag in search_tags if not tag.count %}<button class="kg-result" data-query="{{ tag.title }}">{{ symbol('trending_up') }}{{ tag.title }}</button>{% endfor %}
+    <h3>Popular Tags</h3>
+    <div class="kg-tags">{% for tag in search_tags if tag.count %}<button data-query="{{ tag.title }}">{{ tag.title }} <span>{{ tag.count }}</span></button>{% endfor %}</div>
+  </div>
+  <div id="kg-results" aria-live="polite"></div>
+</section>

@@ -1,0 +1,836 @@
+{
+  "entries": {
+    "/code/katsudonchan/road-to-20th-0-83913-s6e12-public-lab": {
+      "title": "Road to 20th: 0.83913 S6E12 Public Lab",
+      "author": "udon",
+      "age": "6h ago",
+      "language": "Python",
+      "views": "92",
+      "votes": 7,
+      "tags": [],
+      "competition": "Predicting Employee Attrition",
+      "sources": [
+        [
+          "Predicting Employee Attrition",
+          "/competitions/playground-series-s6e12"
+        ]
+      ],
+      "subtitle": "Predicting Employee Attrition",
+      "runtime": "32s",
+      "scores": []
+    },
+    "/code/anazemcev/q26z-alder19": {
+      "title": "q26z-alder19",
+      "author": "Artem1410",
+      "age": "8h ago",
+      "language": "Python",
+      "views": "187",
+      "votes": 9,
+      "tags": [],
+      "competition": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "sources": [
+        [
+          "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+          "/competitions/google-verifiable-quantum-circuit-compilation"
+        ]
+      ],
+      "subtitle": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "runtime": "20m 26s",
+      "scores": [
+        [
+          "Best Score",
+          "33.64304"
+        ]
+      ]
+    },
+    "/code/cosmorin/33-63926-quantum-direct-public-exact-lab-x-fable": {
+      "title": "33.63926 Quantum Direct Public Exact Lab x Fable",
+      "author": "cosmorin",
+      "age": "9h ago",
+      "language": "Python",
+      "views": "36",
+      "votes": 5,
+      "tags": [],
+      "competition": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "sources": [
+        [
+          "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+          "/competitions/google-verifiable-quantum-circuit-compilation"
+        ]
+      ],
+      "subtitle": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+      "runtime": "12s",
+      "scores": [
+        [
+          "Best Score",
+          "33.63922"
+        ]
+      ]
+    },
+    "/code/avikdas567/bilateral-multi-task-survival-for-knee-oa-48m-tkr": {
+      "title": "Bilateral Multi-Task Survival for Knee OA 48M TKR",
+      "author": "Avik Das",
+      "age": "13h ago",
+      "language": "Python",
+      "views": "28",
+      "votes": 6,
+      "tags": [],
+      "competition": "HackIEEE ML Challenge",
+      "sources": [
+        [
+          "HackIEEE ML Challenge",
+          "/competitions/hack-ieee-ml-challenge"
+        ]
+      ],
+      "subtitle": "HackIEEE ML Challenge",
+      "runtime": "13m 13s",
+      "scores": []
+    },
+    "/code/omralinovtllama/s6e12-in-ranks-we-trust-lb-0-83913": {
+      "title": "S6E12 | In Ranks We Trust | LB 0.83913",
+      "author": "Omralinov Tamerlan",
+      "age": "13h ago",
+      "language": "Python",
+      "views": "98",
+      "votes": 9,
+      "tags": [],
+      "competition": "Predicting Employee Attrition",
+      "sources": [
+        [
+          "Predicting Employee Attrition",
+          "/competitions/playground-series-s6e12"
+        ]
+      ],
+      "subtitle": "Predicting Employee Attrition",
+      "runtime": "51s",
+      "scores": [
+        [
+          "Best Score",
+          "0.83913"
+        ]
+      ]
+    },
+    "/code/banany338/santa-2026-124-424-explained-triwalk-anneal": {
+      "title": "Santa 2026 | 124,424 Explained | Triwalk Anneal",
+      "author": "banany338",
+      "age": "15h ago",
+      "language": "Python",
+      "views": "184",
+      "votes": 9,
+      "tags": [],
+      "competition": "Santa 2026 - The Elf Calculator",
+      "sources": [
+        [
+          "Santa 2026 - The Elf Calculator",
+          "/competitions/santa-2026"
+        ]
+      ],
+      "subtitle": "Santa 2026 - The Elf Calculator",
+      "runtime": "35s",
+      "scores": [
+        [
+          "Best Score",
+          "124423"
+        ]
+      ]
+    },
+    "/code/katsudonchan/road-to-96th-22-0679-squares-public-lab": {
+      "title": "Road to 96th: 22.0679 Squares Public Lab",
+      "author": "udon",
+      "age": "1d ago",
+      "language": "Python",
+      "views": "332",
+      "votes": 12,
+      "tags": [],
+      "competition": "Squares in Squares",
+      "sources": [
+        [
+          "Squares in Squares",
+          "/competitions/squares-in-squares"
+        ]
+      ],
+      "subtitle": "Squares in Squares",
+      "runtime": "8m 18s",
+      "scores": [
+        [
+          "Best Score",
+          "22.0681884216"
+        ]
+      ]
+    },
+    "/code/avazaku/elf-calc-register-pressure-search": {
+      "title": "Elf Calc | Register Pressure Search",
+      "author": "Sargis Khachatryan",
+      "age": "1d ago",
+      "language": "Python",
+      "views": "320",
+      "votes": 9,
+      "tags": [],
+      "competition": "Santa 2026 - The Elf Calculator",
+      "sources": [
+        [
+          "Santa 2026 - The Elf Calculator",
+          "/competitions/santa-2026"
+        ]
+      ],
+      "subtitle": "Santa 2026 - The Elf Calculator",
+      "runtime": "23s",
+      "scores": [
+        [
+          "Best Score",
+          "124423"
+        ]
+      ]
+    },
+    "/code/cosmorin/how-to-hit-0-744-atlas-public-exact-lab-x-carbon": {
+      "title": "How to Hit 0.744: ATLAS Public Exact Lab x Carbon",
+      "author": "cosmorin",
+      "age": "2d ago",
+      "language": "Python",
+      "views": "483",
+      "votes": 48,
+      "tags": [],
+      "competition": "Name That LLM",
+      "sources": [
+        [
+          "Name That LLM",
+          "/competitions/name-that-llm"
+        ]
+      ],
+      "subtitle": "Name That LLM",
+      "runtime": "13s",
+      "scores": [
+        [
+          "Best Score",
+          "0.743"
+        ]
+      ]
+    }
+  },
+  "runs": {
+    "/code/katsudonchan/road-to-96th-squares-public-merge-22-0680": {
+      "languageName": "Python",
+      "totalLines": 365,
+      "totalViews": 160,
+      "totalVotes": 7,
+      "lastRunExecutionTimeSeconds": 495,
+      "bestPublicScore": 22.0681884216,
+      "inputs": [
+        "JoeGun Squares in Squares Packings",
+        "Squares in Squares - Best Packings",
+        "Squares in Squares: Certified Contact Atlas",
+        "Squares in Squares: Per-Puzzle Records History",
+        "Squares in Squares Explorer files",
+        "Squares in Squares - best public bank (22.0787)",
+        "Squares in Squares Verified Packings n1 to 1000",
+        "Squares in Squares: 298 shorter layouts",
+        "Squares in Squares V8 Certified Snapshot",
+        "squares_data",
+        "Squares in Squares - Bank Merge + Hopper Packings",
+        "Squares in Squares Research Patch Bank",
+        "Unit Square Packing Certified Bounds (N=1..1000)",
+        "Squares-in-Squares TITAN Solution v13",
+        "Squares in Squares Room for One More",
+        "Squares in Squares: Best Packings Data",
+        "Squares in Squares starter kit",
+        "Squares in Squares | Packing Atlas",
+        "Squares in Squares Database: Best Packings 1-1000",
+        "Squares in Squares Union and Register Packings",
+        "Squares in Squares",
+        "Squares in Squares - top-1 santa 2025",
+        "22.0748 | CPU/CUDA/MPS | EDA + Gap Proof",
+        "A Square Deal | Research to Verified Packings",
+        "Squares in Squares: Research & Verified Packings"
+      ],
+      "scores": [
+        [
+          "Best Score",
+          "22.0681884216 V7"
+        ]
+      ],
+      "runtime": "8m 16s",
+      "version": 11
+    },
+    "/code/dennis6886/ptcg-action-and-deck-lab": {
+      "files": {
+        "000-campaign-proof.json": 167,
+        "submission.tar.gz": 21324992
+      },
+      "inputs": [
+        "The Pokémon Company - PTCG AI Battle Challenge Playground"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "812.5"
+        ],
+        [
+          "Best Score",
+          "1083.5 V24"
+        ]
+      ],
+      "runtime": "24s",
+      "version": 71
+    },
+    "/code/adrianmcmahon/ai-fur-good-who-needs-funding-most-starter-eda": {
+      "languageName": "Python",
+      "totalLines": 467,
+      "totalViews": 521,
+      "totalVotes": 13,
+      "lastRunExecutionTimeSeconds": 56,
+      "inputs": [
+        "PetFinder.my - AI Fur Good"
+      ],
+      "scores": [],
+      "runtime": "56s",
+      "version": 4
+    },
+    "/code/avikdas567/cross-table-manifold-copula-density-ratio-study": {
+      "languageName": "Python",
+      "totalLines": 1692,
+      "totalViews": 131,
+      "totalVotes": 14,
+      "lastRunExecutionTimeSeconds": 1157,
+      "bestPublicScore": 0.791,
+      "inputs": [
+        "Dal Tabular Turing Test"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "0.791"
+        ],
+        [
+          "Best Score",
+          "0.791 V1"
+        ]
+      ],
+      "runtime": "19m 18s · GPU T4 x2",
+      "version": 1
+    },
+    "/code/avikdas567/surrogate-guided-3v3-multi-agent-combat-in-fortify": {
+      "languageName": "Python",
+      "totalLines": 1407,
+      "totalViews": 71,
+      "totalVotes": 12,
+      "lastRunExecutionTimeSeconds": 1451,
+      "inputs": [
+        "Fortify Dojo v15",
+        "Fortify.is AI Game Challenge"
+      ],
+      "scores": [],
+      "runtime": "24m 11s · GPU T4 x2",
+      "version": 1
+    },
+    "/code/berkgez/aptos-2019-camera-shortcut-a-2-ms-dr-grader": {
+      "languageName": "Python",
+      "totalLines": 1080,
+      "totalViews": 48,
+      "totalVotes": 5,
+      "lastRunExecutionTimeSeconds": 344,
+      "inputs": [
+        "APTOS 2019 local weights and results",
+        "APTOS 2019 Blindness Detection"
+      ],
+      "scores": [
+        [
+          "Private Score",
+          "0.916256"
+        ],
+        [
+          "Best Score",
+          "0.916256 V4"
+        ]
+      ],
+      "runtime": "5m 44s · GPU T4 x2",
+      "version": 4
+    },
+    "/code/cosmorin/0-744-name-that-llm-kimi-atlas-blend": {
+      "languageName": "Python",
+      "totalLines": 10605,
+      "totalViews": 403,
+      "totalVotes": 45,
+      "lastRunExecutionTimeSeconds": 14,
+      "bestPublicScore": 0.743,
+      "inputs": [
+        "NTL two-stage LoRA part two",
+        "ntl-atlas-bundle",
+        "NTL Two-Stage LoRA24 Adapters (120k pool)",
+        "NTL Ours Qwen3-14B LoRA v4",
+        "ntl-flash-iq3xxs-segs",
+        "ntl-glm53-iq3xxs-segs-a",
+        "ntl-glm53-iq3xxs-segs-b",
+        "GLM-5.3 User-Prefix Likelihood: NTL Train",
+        "NTL PrefixB Full 115",
+        "NTL Class-Tagged GPT Sibling LM",
+        "Name That LLM Artifacts",
+        "Name That LLM: pipeline code, configs, OOF",
+        "Name That LLM: pipeline reader weights",
+        "Name That LLM",
+        "ntl-glm-prefix-ab",
+        "Qwen2.5",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3 Embedding",
+        "llama-3-1-8b-base",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store"
+      ],
+      "scores": [
+        [
+          "Best Score",
+          "0.743 V1"
+        ]
+      ],
+      "runtime": "14s",
+      "version": 5
+    },
+    "/code/ctogaurav/gga-v47-coach-specialists": {
+      "languageName": "Python",
+      "totalLines": 8252,
+      "totalViews": 82,
+      "totalVotes": 5,
+      "lastRunExecutionTimeSeconds": 28,
+      "bestPublicScore": 0.4,
+      "inputs": [
+        "pennyroyal-v253",
+        "Portable Python 3.12 (CPython) for Kaggle",
+        "Generalist Gaming Agent",
+        "GGA SGLang Cache Builder",
+        "albucino-Qwen3.8-Flash-Next-drafter",
+        "Intel-Qwen3.8-Flash-Next-W4A16-AutoRound"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "0.400"
+        ],
+        [
+          "Best Score",
+          "0.400 V1"
+        ]
+      ],
+      "runtime": "29s · GPU RTX Pro 6000",
+      "version": 1
+    },
+    "/code/helloromiro/s26-one-more-slot-one-less-move-lb-124-434": {
+      "languageName": "Python",
+      "totalLines": 228,
+      "totalViews": 453,
+      "totalVotes": 12,
+      "lastRunExecutionTimeSeconds": 23,
+      "bestPublicScore": 124434,
+      "inputs": [
+        "Santa 2026 - The Elf Calculator",
+        "Santa 2026 | Open Frontier | LB 124,421"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "124434"
+        ],
+        [
+          "Best Score",
+          "124434 V7"
+        ]
+      ],
+      "runtime": "24s",
+      "version": 7
+    },
+    "/code/joey1d/ntl-auto-fork-0-744-every-model-fingerprint": {
+      "languageName": "Python",
+      "totalLines": 10566,
+      "totalViews": 109,
+      "totalVotes": 6,
+      "lastRunExecutionTimeSeconds": 43,
+      "bestPublicScore": 0.744,
+      "inputs": [
+        "NTL two-stage LoRA part two",
+        "ntl-atlas-bundle",
+        "NTL Two-Stage LoRA24 Adapters (120k pool)",
+        "NTL Ours Qwen3-14B LoRA v4",
+        "ntl-flash-iq3xxs-segs",
+        "ntl-glm53-iq3xxs-segs-a",
+        "ntl-glm53-iq3xxs-segs-b",
+        "GLM-5.3 User-Prefix Likelihood: NTL Train",
+        "NTL PrefixB Full 115",
+        "NTL Class-Tagged GPT Sibling LM",
+        "Name That LLM Artifacts",
+        "Name That LLM: pipeline code, configs, OOF",
+        "Name That LLM: pipeline reader weights",
+        "Name That LLM",
+        "ntl-glm-prefix-ab",
+        "Qwen2.5",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3 Embedding",
+        "llama-3-1-8b-base",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "0.744"
+        ],
+        [
+          "Best Score",
+          "0.744 V1"
+        ]
+      ],
+      "runtime": "43s · GPU T4 x2",
+      "version": 1
+    },
+    "/code/kavindamihiran/santa-2026-124-432-5-puzzle-families-explained": {
+      "inputs": [
+        "Santa 2026 - The Elf Calculator"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "124432"
+        ],
+        [
+          "Best Score",
+          "124432 V3"
+        ]
+      ],
+      "runtime": "27s",
+      "version": 3
+    },
+    "/code/mpwolke/resistthispawpularity-could-you-lgbm": {
+      "languageName": "Python",
+      "totalLines": 135,
+      "totalViews": 157,
+      "totalVotes": 16,
+      "lastRunExecutionTimeSeconds": 10,
+      "inputs": [
+        "PetFinder.my - AI Fur Good"
+      ],
+      "scores": [],
+      "runtime": "11s",
+      "version": 1
+    },
+    "/code/varianceofx/vqcc-positive-spectrum-refit": {
+      "languageName": "Python",
+      "totalLines": 1466,
+      "totalViews": 63,
+      "totalVotes": 7,
+      "lastRunExecutionTimeSeconds": 124,
+      "bestPublicScore": 33.63898,
+      "inputs": [
+        "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+        "VQCC Eight Control Inverse Shift",
+        "VQCC | 33.64305 LB | Chemistry Refit +5.815e-6"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "33.63898"
+        ],
+        [
+          "Best Score",
+          "33.63898 V1"
+        ]
+      ],
+      "runtime": "2m 5s",
+      "version": 1
+    },
+    "/code/cosmorin/0-744-name-that-llm-calibration-deep-dive": {
+      "languageName": "Python",
+      "totalLines": 10601,
+      "totalViews": 1139,
+      "totalVotes": 56,
+      "lastRunExecutionTimeSeconds": 11,
+      "inputs": [
+        "NTL two-stage LoRA part two",
+        "ntl-atlas-bundle",
+        "NTL Two-Stage LoRA24 Adapters (120k pool)",
+        "NTL Ours Qwen3-14B LoRA v4",
+        "ntl-flash-iq3xxs-segs",
+        "ntl-glm53-iq3xxs-segs-a",
+        "ntl-glm53-iq3xxs-segs-b",
+        "GLM-5.3 User-Prefix Likelihood: NTL Train",
+        "NTL PrefixB Full 115",
+        "NTL Class-Tagged GPT Sibling LM",
+        "Name That LLM Artifacts",
+        "Name That LLM: pipeline code, configs, OOF",
+        "Name That LLM: pipeline reader weights",
+        "Name That LLM",
+        "ntl-glm-prefix-ab",
+        "Qwen2.5",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3 Embedding",
+        "llama-3-1-8b-base",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store"
+      ],
+      "versions": {
+        "1": 10892,
+        "2": 10144,
+        "3": 10592,
+        "4": 10592,
+        "5": 10601,
+        "6": 10601
+      },
+      "scores": [],
+      "runtime": "11s",
+      "version": 6
+    },
+    "/code/nina2025/fibre-optic-vehicle-detection-h-blend": {
+      "languageName": "Python",
+      "totalLines": 628,
+      "totalViews": 184,
+      "totalVotes": 19,
+      "lastRunExecutionTimeSeconds": 24,
+      "bestPublicScore": 0.19479,
+      "inputs": [
+        "Fibre-Optic Vehicle Detection",
+        "OFC 2027 ML Challenge – Fibre-Optic Vehicle Detection"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "0.19479"
+        ],
+        [
+          "Best Score",
+          "0.19479 V7"
+        ]
+      ],
+      "runtime": "25s",
+      "version": 7
+    },
+    "/code/pablodiegoo/petfinder-ai-fur-good-pawpledge": {
+      "languageName": "Python",
+      "totalLines": 1251,
+      "totalViews": 287,
+      "totalVotes": 6,
+      "lastRunExecutionTimeSeconds": 207,
+      "inputs": [
+        "PetFinder.my - AI Fur Good"
+      ],
+      "files": {
+        "fig1_adoption_triage_calibration.png": 177123,
+        "fig2_pawpularity_canvas_diagnostics.png": 133108,
+        "fig3_sentiment_and_text_drivers.png": 136856,
+        "fig4_model_benchmarks_and_economics.png": 123456,
+        "pawpledge_model_bundle.json": 104421,
+        "validation_metrics.json": 10725
+      },
+      "versions": {
+        "1": 1251,
+        "2": 1251
+      },
+      "scores": [],
+      "runtime": "3m 27s",
+      "version": 2
+    },
+    "/code/shadab80k/indian-railways-delay-prediction-lightgbm": {
+      "languageName": "Python",
+      "totalLines": 621,
+      "totalViews": 43,
+      "totalVotes": 8,
+      "lastRunExecutionTimeSeconds": 630,
+      "inputs": [
+        "Indian Railways: Predict Train Delay"
+      ],
+      "scores": [],
+      "runtime": "10m 31s · GPU T4 x2",
+      "version": 2
+    },
+    "/code/varianceofx/vqcc-seven-controls-quadratic-filter": {
+      "languageName": "Python",
+      "totalLines": 1070,
+      "totalViews": 178,
+      "totalVotes": 16,
+      "lastRunExecutionTimeSeconds": 55,
+      "bestPublicScore": 33.63887,
+      "inputs": [
+        "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+        "VQCC Eight Control Inverse Shift"
+      ],
+      "scores": [
+        [
+          "Public Score",
+          "33.63887"
+        ],
+        [
+          "Best Score",
+          "33.63887 V1"
+        ]
+      ],
+      "runtime": "56s",
+      "version": 1
+    },
+    "/code/katsudonchan/road-to-20th-0-83913-s6e12-public-lab": {
+      "languageName": "Python",
+      "totalLines": 177,
+      "totalViews": 92,
+      "totalVotes": 7,
+      "lastRunExecutionTimeSeconds": 32,
+      "inputs": [
+        "Predicting Employee Attrition",
+        "S6E12 Part 4 | 265 OOF + GenTF Bag | LB 0.83911",
+        "S6E12 | In Ranks We Trust | LB 0.83913 "
+      ]
+    },
+    "/code/anazemcev/q26z-alder19": {
+      "languageName": "Python",
+      "totalLines": 713,
+      "totalViews": 187,
+      "totalVotes": 9,
+      "lastRunExecutionTimeSeconds": 1226,
+      "bestPublicScore": 33.64304,
+      "inputs": [
+        "VQCC public circuits (Apache-2.0)",
+        "Google Quantum AI - Verifiable Quantum Circuit Compilation"
+      ]
+    },
+    "/code/cosmorin/33-63926-quantum-direct-public-exact-lab-x-fable": {
+      "languageName": "Python",
+      "totalLines": 1939,
+      "totalViews": 36,
+      "totalVotes": 5,
+      "lastRunExecutionTimeSeconds": 12,
+      "bestPublicScore": 33.63922,
+      "inputs": [
+        "Quantum Sim Linalg Cache v113 (pinned mirror)",
+        "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+        "Verifier-Guided Quantum Circuit Optimization",
+        "QCC: Cost Surface and Phase Checks",
+        "Pinned V26 Chemistry Public Verified Lab x Fable"
+      ]
+    },
+    "/code/avikdas567/bilateral-multi-task-survival-for-knee-oa-48m-tkr": {
+      "languageName": "Python",
+      "totalLines": 1571,
+      "totalViews": 28,
+      "totalVotes": 6,
+      "lastRunExecutionTimeSeconds": 793,
+      "inputs": [
+        "HackIEEE ML Challenge"
+      ]
+    },
+    "/code/omralinovtllama/s6e12-in-ranks-we-trust-lb-0-83913": {
+      "languageName": "Python",
+      "totalLines": 170,
+      "totalViews": 98,
+      "totalVotes": 9,
+      "lastRunExecutionTimeSeconds": 51,
+      "bestPublicScore": 0.83913,
+      "inputs": [
+        "[Private Datasource]",
+        "Predicting Employee Attrition",
+        "S6E12 | Part 4 + HALNet Rank Blend | 0.83907",
+        "S6E12 Independent Rank Moves"
+      ]
+    },
+    "/code/banany338/santa-2026-124-424-explained-triwalk-anneal": {
+      "languageName": "Python",
+      "totalLines": 328,
+      "totalViews": 184,
+      "totalVotes": 9,
+      "lastRunExecutionTimeSeconds": 35,
+      "bestPublicScore": 124423,
+      "inputs": [
+        "Santa 2026 DAG-LNS programs",
+        "Santa 2026 - The Elf Calculator",
+        "Santa 2026 | Deep Rebuild Annealing | LB 124,421",
+        "Santa 2026 | Open Frontier | LB 124,421"
+      ]
+    },
+    "/code/katsudonchan/road-to-96th-22-0679-squares-public-lab": {
+      "languageName": "Python",
+      "totalLines": 366,
+      "totalViews": 332,
+      "totalVotes": 12,
+      "lastRunExecutionTimeSeconds": 498,
+      "bestPublicScore": 22.0681884216,
+      "inputs": [
+        "JoeGun Squares in Squares Packings",
+        "Squares in Squares - Best Packings",
+        "Squares in Squares: Certified Contact Atlas",
+        "Squares in Squares: Per-Puzzle Records History",
+        "Squares in Squares Explorer files",
+        "Squares in Squares - best public bank (22.0787)",
+        "Squares in Squares Verified Packings n1 to 1000",
+        "Squares in Squares: 298 shorter layouts",
+        "Squares in Squares V8 Certified Snapshot",
+        "squares_data",
+        "Squares in Squares - Bank Merge + Hopper Packings",
+        "Squares in Squares Research Patch Bank",
+        "Unit Square Packing Certified Bounds (N=1..1000)",
+        "Squares-in-Squares TITAN Solution v13",
+        "Squares in Squares: Best Packings Data",
+        "Squares in Squares starter kit",
+        "Squares in Squares | Packing Atlas",
+        "Squares in Squares Room for One More",
+        "Squares in Squares Database: Best Packings 1-1000",
+        "Squares in Squares Union and Register Packings",
+        "Squares in Squares",
+        "A Square Deal | Research to Verified Packings",
+        "22.0748 | CPU/CUDA/MPS | EDA + Gap Proof",
+        "Squares in Squares: Research & Verified Packings",
+        "Squares in Squares Living Atlas of Tight Packings"
+      ]
+    },
+    "/code/avazaku/elf-calc-register-pressure-search": {
+      "languageName": "Python",
+      "totalLines": 512,
+      "totalViews": 320,
+      "totalVotes": 9,
+      "lastRunExecutionTimeSeconds": 23,
+      "bestPublicScore": 124423,
+      "inputs": [
+        "Santa 2026 SOTA Portfolio Programs",
+        "Santa 2026 - The Elf Calculator"
+      ]
+    },
+    "/code/cosmorin/how-to-hit-0-744-atlas-public-exact-lab-x-carbon": {
+      "languageName": "Python",
+      "totalLines": 10616,
+      "totalViews": 483,
+      "totalVotes": 48,
+      "lastRunExecutionTimeSeconds": 13,
+      "bestPublicScore": 0.743,
+      "inputs": [
+        "NTL two-stage LoRA part two",
+        "ntl-atlas-bundle",
+        "NTL Two-Stage LoRA24 Adapters (120k pool)",
+        "NTL Ours Qwen3-14B LoRA v4",
+        "ntl-flash-iq3xxs-segs",
+        "ntl-glm53-iq3xxs-segs-a",
+        "ntl-glm53-iq3xxs-segs-b",
+        "GLM-5.3 User-Prefix Likelihood: NTL Train",
+        "NTL PrefixB Full 115",
+        "NTL Class-Tagged GPT Sibling LM",
+        "Name That LLM Artifacts",
+        "Name That LLM: pipeline code, configs, OOF",
+        "Name That LLM: pipeline reader weights",
+        "Name That LLM",
+        "ntl-glm-prefix-ab",
+        "Qwen2.5",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3",
+        "Qwen 3 Embedding",
+        "llama-3-1-8b-base",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store",
+        "NTL GLM-5.3 int4 layer store"
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{% from 'docs_icons.html' import artwork %}
+{% set canvas=product=='docs' %}{% set paper=product=='paper' %}{% set label='Canvas' if canvas else product|capitalize %}{% set noun='文档' if paper else '电子表格' %}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>最近 - Zoom {{label}}</title><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/wave2_a.css"></head>
+<body class="workspace {{product}}" data-product="{{product}}" data-view="{{view}}" data-collection="{{request.path}}">
+{% if canvas %}
+<link rel="stylesheet" href="/static/canvas.css">
+<aside class="canvas-nav"><header><span class="canvas-icon">{{artwork('docs1',18)}}</span><b>Canvas</b><button aria-label="关闭侧边栏" id="fold-nav">{{artwork('docs4')}}</button></header>
+<details open><summary>试用AI生产力应用 {{artwork('docs5')}}</summary><a href="/slides"><span class="slide-icon">{{artwork('docs14')}}</span>幻灯片</a><a href="/sheets">{{artwork('sheets0')}}Sheets</a><a href="/paper">{{artwork('paper0')}}Paper</a></details>
+{% for title,action in [('搜索','search'),('主页','recent'),('已加星标','starred'),('通知','notices'),('我的文档','mine'),('Canvas MCP','mcp'),('会议','meetings'),('共享文件夹','shared')] %}
+<button data-list="{{action}}" class="{{'chosen' if action==view}}">{{artwork('docs'~(loop.index+5))}}{{title}}{% if action=='mcp' %}<small>新功能</small>{% endif %}</button>{% endfor %}
+{% if options.promotion=='1' %}<section class="mcp"><button aria-label="关闭" data-dismiss-wa="promotion">{{artwork('docs19',12)}}</button>{{artwork('docs15',26)}}{{artwork('docs16',26)}}<b>Use Canvas in ChatGPT and Claude</b><p>Use Canvas docs and Data tables with your favorite AI agents</p><a href="/developers" class="primary">了解更多</a></section>{% endif %}
+<footer><button aria-label="模板" data-dialog="templates">{{artwork('docs20')}}</button><button aria-label="废纸篓" data-list="trash">{{artwork('docs21')}}</button><a href="/profile/setting" aria-label="设置">{{artwork('docs22')}}</a></footer></aside>
+<div class="canvas-account"><button id="trial-toggle">{{artwork('developers12')}}　7天试用</button><a href="/profile" class="avatar">{{current_user.first_name[0]}}{{current_user.last_name[0]}}</a></div>
+<section class="trial-pop" {% if options.trial!='1' or options.docs=='1' %}hidden{% endif %}><button aria-label="关闭免费试用推广提示" data-dismiss-wa="trial">{{artwork('docs3')}}</button><div>{% for asset in ['paper','sheets','slides'] %}<img width="32" src="/static/wave2_c/{{asset}}.svg" alt="">{% endfor %}</div><h2>获取 <b>1,<span style="color:#00aa65">0</span><span style="color:#f59612">0</span><span style="color:#e63851">0</span></b>　额度<br>开始免费试用</h2><p>在7天免费试用期间，使用AI创建幻灯片、工作表和文稿。</p><a href="/billing" class="primary">激活免费试用</a></section>
+{% else %}
+<header class="product-head"><button data-dialog="products" aria-label="Switch product, current {{label}}">{{artwork(product~'0',24)}}<b>{{label}}</b>{{artwork('paper2')}}</button><label>{{artwork('docs6')}}<input type="search" placeholder="通过关键字查找{{noun}}…" class="file-search"></label><a href="/profile/setting" aria-label="设置">{{artwork('paper1',20)}}</a><button data-dialog="products" aria-label="App Launcher">{{artwork('paper3')}}</button><a class="avatar" href="/profile">{{current_user.last_name[0]|lower}}</a></header>
+<a class="wa-help" href="/service/帮助和资源" aria-label="帮助和资源">{{artwork('paper9')}}</a>
+{% endif %}
+<main class="file-home">
+{% if canvas %}
+{% block collection_header %}<h1>{{{'recent':'最近','mine':'我的文档','meetings':'会议','trash':'废纸篓','shared':'共享文件夹','starred':'已加星标'}[view]}}</h1><div class="canvas-create"><button data-dialog="create" aria-label="创建">{{artwork('docs0',28)}}</button>
+{% for text,kind,art in [('新建文档','docs','docs1'),('新建数据表','sheets','sheets0'),('新表单','form','docs2'),('使用模板','templates','docs20')] %}<button {% if kind=='templates' %}data-dialog="templates"
+{% else %}data-new="{{kind}}"{% endif %}><span class="canvas-icon {{kind}}">{{artwork(art,18)}}</span>{{text}}</button>{% endfor %}</div>{% endblock %}
+{% else %}
+<div class="new-heading"><b>创建</b><button data-dialog="templates">所有模板</button></div>
+<div class="templates-box"><div><button data-new="{{product}}" class="blank-file">{{artwork('sheets4')}}空白{{noun}}</button><button id="import-file">{{artwork('paper4')}}导入文件</button><input type="file" hidden id="upload" accept=".txt,.csv,.md,.tsv"></div>
+<div class="scroll-templates">{% for item in templates %}<button data-new="{{product}}" data-template="{{item.id}}" class="sample {{product}}"><b>{{item.title}}</b><span>{{item.body}}</span></button>{% endfor %}</div>
+<button aria-label="下一个模板" class="next-template">{{artwork('paper13',14)}}</button></div>
+{% endif %}
+<nav class="file-tabs">{% for key,text in [('recent','最近'),('shared','已与我共享'),('starred','已加星标')] %}<button data-list="{{key}}" class="{{'chosen' if loop.first}}">{{text}}</button>{% endfor %}
+{% if canvas %}<select aria-label="所有类型" id="file-kind"><option value="">所有类型</option><option value="docs">Canvas</option><option value="sheets">Sheets</option><option value="paper">Paper</option></select>{% else %}<button aria-label="搜索" data-list="search">{{artwork('paper7')}}</button><button aria-label="更多选项" data-dialog="files-menu">{{artwork('paper8')}}</button>{% endif %}</nav>
+{% if canvas %}<input type="search" hidden placeholder="搜索" class="file-search">{% endif %}
+<section id="file-list">{% for file in files if canvas or file.product==product %}<article data-kind="{{file.product}}" data-starred="{{file.starred}}" data-trash="{{file.trashed}}" data-id="{{file.id}}" hidden><a href="/docs/file/{{file.id}}">{{artwork('sheets0' if file.product=='sheets' else 'paper0',20)}}{{file.title}}</a><button data-change="starred">{{'取消星标' if file.starred else '加星标'}}</button><button data-change="trashed">{{'恢复' if file.trashed else '移至废纸篓'}}</button></article>{% endfor %}</section>
+<div class="file-empty"><img src="/static/wave2_a/paper-n-pen.png" alt=""><h4>此处尚无文件</h4></div></main>
+<form action="/docs/new" method="post" id="new-document" hidden><input name="product"><input name="template"><input name="title"><textarea name="body"></textarea></form>
+<dialog id="products"><h2>Zoom Workplace</h2><a href="/docs/recent">Canvas</a><a href="/paper">Paper</a><a href="/sheets">Sheets</a><a href="/slides">幻灯片</a><a href="/myhome">主页</a></dialog>
+{% if canvas %}<dialog id="create"><aside><h2>{{artwork('docs20')}} 模板</h2><input type="search" placeholder="搜索" aria-label="搜索模板">
+{% for value,text in [('all','Recommended'),('paper','Paper'),('sheets','Sheets')] %}<button data-gallery="{{value}}">{{text}}</button>{% endfor %}</aside>
+<section><header><strong>Recommended</strong><button aria-label="关闭" onclick="this.closest('dialog').close()">{{artwork('docs3')}}</button></header><nav><button data-gallery="all">全部</button><button data-gallery="paper">Canvas</button><button data-gallery="sheets">AI数据表</button></nav>
+<div class="template-results">{% for item in templates %}<button data-new="{{item.product}}" data-template="{{item.id}}"><strong>{{artwork(item.product~'0')}} {{item.title}}</strong><span>{{item.body}}</span></button>{% endfor %}</div><p hidden>未找到匹配的模板</p></section></dialog>{% endif %}
+<dialog id="templates"><h2>所有模板</h2>{% for item in templates %}<button data-new="{{product}}" data-template="{{item.id}}">{{item.title}}</button>{% else %}<a href="/paper">Paper</a><a href="/sheets">Sheets</a><a href="/slides">幻灯片</a>{% endfor %}</dialog>
+<dialog id="files-menu"><button data-list="trash">废纸篓</button><button data-list="mine">我的文档</button></dialog>
+{% if options[product]=='1' and (canvas or view=='recent') %}
+{% set english_intro=canvas and request.args.get('from')!='web_portal' and request.path in ['/docs/recent','/docs/meetings','/docs/space/my-docs'] %}
+<dialog id="welcome" class="{{'canvas-welcome' if canvas else 'file-welcome'}}"><button type="button" aria-label="{{'Close' if english_intro or not canvas else '关闭'}}" class="dismiss-welcome" data-welcome>{{artwork('docs3',20)}}</button>
+{% if english_intro %}<div class="intro-symbol">{{artwork('paper6',32)}}</div><h1>Incorporate meetings and teamwork<br>with AI-first Zoom Canvas</h1><div class="intro-grid">{% for heading,body,art in [('Get help from AI','Customize meeting summaries and create content with AI.','developers12'),('Yield more meeting outcomes','Share a doc with your meeting participants and write together.','docs12'),('Reinvent the way you work','Communicate and work closer with your team by collaborating on docs.','docs2')] %}<section>{{artwork(art,20)}}<b>{{heading}}</b><p>{{body}}</p></section>{% endfor %}</div><button data-welcome>Get started {{artwork('paper15',20)}}</button>
+{% elif canvas %}<div class="intro-symbol">{{artwork('paper6',32)}}</div><h1>利用AI优先的Zoom Canvas<br>整合会议内容与团队合作成果</h1>
+<div class="intro-grid">{% for title,description,art in [('从AI获得帮助','使用AI自定义会议摘要并创建内容。','developers12'),('产生更多会议成果','与参会者共享文档并一起写作。','docs12'),('重塑你的工作方式','在文档上进行协作，与团队开展更加紧密的沟通与合作。','docs2')] %}<section>{{artwork(art,20)}}<b>{{title}}</b><p>{{description}}</p></section>{% endfor %}</div><button data-welcome>开始使用{{artwork('paper15',20)}}</button>
+{% else %}<img class="welcome-art" src="/static/wave2_a/{{product}}_intro.png" alt="Zoom {{label}}"><h1>欢迎使用 {{artwork('paper6' if paper else 'sheets7',32)}}{{artwork('paper5',109)}}<span>{{label}}</span></h1><strong>{{'由AI驱动的下一代文档。更快创建、编辑和调整格式。' if paper else 'AI原生电子表格，可自动准备、分析并提供洞察。'}}</strong><footer><img src="/static/wave2_a/aiCompanion.png" width="142" alt="Zoom AI Productivity Suite"><button class="primary" data-welcome>继续 {{artwork('paper15')}}</button></footer>{% endif %}
+</dialog>{% endif %}<script src="/static/wave2_a.js"></script></body></html>

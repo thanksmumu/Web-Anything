@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}收件箱{% endblock %}
+{% block content %}
+<main class="rd-inbox">
+  <h1>通知{% if unread_count %}<button data-read="all">全部标为已读</button>{% endif %}</h1>
+  {% for notice in notices %}
+    <article class="rd-notice {{ 'unread' if not notice.read }}">
+      {% if notice.icon %}<img src="{{ notice.icon }}" alt="">{% endif %}
+      <a data-read="{{ notice.id }}" href="{{ notice.url }}"><strong>{{ notice.title }}</strong> · {{ notice.age }}<p>{{ notice.body }}</p></a>
+      {% if not notice.read %}<button data-read="{{ notice.id }}">标为已读</button>{% endif %}
+    </article>
+  {% else %}<div class="rd-loading">{{ icon('loader',64) }}</div>{% endfor %}
+</main>
+{% endblock %}

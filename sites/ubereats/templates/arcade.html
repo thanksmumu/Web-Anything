@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Taco 'Bout Awkward | Uber Eats{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/arcade.css"><script defer src="/static/arcade.js"></script>{% endblock %}
+{% block content %}
+<section class="orchard" aria-label="Taco 'Bout Awkward">
+  <canvas width="1360" height="750" tabindex="0" aria-label="Taco 'Bout Awkward mini-game. Move the Uber Eats bag with the left and right arrow keys or drag it to catch falling food."></canvas>
+  <output aria-live="polite">0000 · 3 lives</output>
+  <button class="action dark" id="play" hidden>Play again</button>
+</section>
+{% endblock %}

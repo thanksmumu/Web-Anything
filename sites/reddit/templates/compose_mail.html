@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block sidebar %}{% endblock %}{% block footer %}{% endblock %}
+{% block title %}发送消息{% endblock %}
+{% block extra_head %}<style>
+body[data-section=message] .wa-shell{margin:0}.mail{margin:56px auto;width:min(600px,100%)}.mail h1{font-size:24px;line-height:30px}.mail b,.mail small{display:block}.mail small{text-align:right;color:var(--muted)}.mail input,.mail textarea,.mail button,.mail a{display:block;background:var(--pill);border:0;border-radius:18px;padding:16px;margin-top:16px}.mail input,.mail textarea{width:100%;min-height:56px}.mail textarea{min-height:90px}.mail button,.mail a{width:max-content;border-radius:30px;font-weight:600}.mail button{margin-left:auto;background:var(--strong);color:var(--inverse)}.mail:invalid button{background:var(--pill);color:var(--muted)}
+</style>{% endblock %}
+{% block content %}<form class="mail" method="post"><h1>发送消息</h1><b>发件人</b><a href="/user/me/">u/{{ current_user.username }}</a>
+{% if sent %}<h2>消息已发送</h2><a href="/message/compose?to={{ recipient|urlencode }}">发送新消息</a>{% else %}
+<input required name="to" value="{{ recipient }}" placeholder="发送至*" aria-label="发送至"><input required maxlength="100" name="subject" placeholder="标题*" aria-label="标题"><small>0/100</small><textarea required maxlength="10000" name="body" placeholder="消息*" aria-label="消息"></textarea><small>0/10000</small><button>发送</button>{% endif %}</form>{% endblock %}

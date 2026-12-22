@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css"><script defer src="/static/wave2_a.js"></script>{% endblock %}
+{% block title %}{{ sub.title }}{% endblock %}
+{% block content %}
+<div class="r-area" data-sub="{{ sub.name }}">
+  {% block community %}{% endblock %}
+  <dialog class="rd-dialog" id="report-dialog">
+    <button data-dismiss aria-label="关闭">{{ icon('close',20) }}</button><h2>举报帖子</h2>
+    <form id="report-form">{% for reason in ['垃圾信息','骚扰','仇恨','违反社区规则'] %}<label><input required type="radio" name="reason" value="{{ reason }}"> {{ reason }}</label>{% endfor %}<button class="rd-primary">提交</button></form>
+  </dialog>
+  <dialog class="r-zoom"><button data-dismiss aria-label="关闭">{{ icon('close',24) }}</button></dialog>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% from '_controls.html' import switch %}{% from '_icons.html' import icon %}
+{% block content %}<div class="account-info"><div class="tabline"><a class="current" href="/account">账户信息</a></div>
+<h3 class="section-name">基本信息</h3>
+<div class="basic"><div><span>账户类型</span><b class="free">{{current_user.plan}}</b><a href="/billing">升级以获取更多功能</a></div>
+<div><span>您的角色</span><b>{{current_user.role}}</b></div>
+<div><span>会议容量</span>{{current_user.capacity}}<button class="tip" aria-label="了解更多关于Help Info, 会议容量的信息" data-tip="您可在一场会议中主持的参会者人数上限。">{{icon('help')}}</button><a href="/billing/discover_more_products">增加会议人数</a><button class="tip" aria-label="了解更多关于increasing meeting capacity的信息" data-tip="使用大型会议附加组件增加会议容量。">{{icon('help')}}</button></div>
+<div><b>此账户面向18岁以下的儿童提供教育服务</b>{{switch('education','此账户面向18岁以下的儿童提供教育服务',prefs.education)}}</div></div>
+<button class="muted-button" data-open="terminate">终止我的账户</button></div>
+<dialog id="terminate"><h2>终止我的账户</h2><p>确定要删除您的 Zoom 账户吗？</p><p>{{current_user.email}}</p><p>请查看<a href="/service/服务条款">《服务条款》</a>和<a href="/service/隐私政策">《隐私政策》</a>。</p><p class="muted">删除账户需要完成电子邮件验证。</p><div class="buttons"><button data-close>取消</button><a class="primary" href="/service/电子邮件验证">发送验证码</a></div></dialog>{% endblock %}

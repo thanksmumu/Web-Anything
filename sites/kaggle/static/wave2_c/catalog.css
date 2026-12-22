@@ -1,0 +1,18 @@
+.wb-datasets .wb-strip[hidden]{display:flex!important}
+.wb-datasets .wb-result-head button[aria-pressed=true]{background:#eee;border-radius:50%}
+.wb-datasets .wb-card .owner-link,.wb-datasets .wb-card .score-info{position:relative;z-index:2;display:inline;font:inherit;color:inherit;padding:0;text-decoration:underline;cursor:pointer}
+.wb-datasets .dataset-article .wb-prose p,.wb-datasets .dataset-article .wb-prose li{font-size:14px;line-height:22px;margin:0 0 12px}
+.wb-datasets .dataset-article .wb-prose h2{font-size:18px;line-height:22px;margin:16px 0 12px}
+.wb-datasets .dataset-article .wb-prose{white-space:normal}
+.wb-datasets .dataset-article>div>.wb-prose{height:365px;overflow:auto;margin:0 0 24px}
+.wb-datasets .dataset-article>div>.wb-prose>h2:first-child{margin-top:8px;font-size:20px;line-height:26px;margin-bottom:22px}
+.wb-datasets .dataset-article .wb-table{margin:12px 0;border-radius:8px}
+.wb-datasets .dataset-article .wb-table tr:first-child{font-weight:500}
+.wb-datasets .wc-filetree{margin-top:84px;line-height:22px;font-size:14px}
+.wb-datasets .wc-filetree summary{cursor:pointer;padding:5px 0}
+.wb-datasets .wc-filetree details>details,.wb-datasets .wc-filetree details>a{display:block;padding:5px 12px}
+.wb-datasets .wc-filetree a{background:#f5f5f5;text-decoration:underline}
+.wb-datasets .wc-filetree p{overflow-wrap:anywhere}
+.wb-datasets .wc-filetree h3{margin-top:22px}
+.wb-datasets .dataset-article .wb-explorer{margin-top:20px}
+.wb-datasets .dataset-article .wb-explorer h2 small{font-weight:400;font-size:14px}

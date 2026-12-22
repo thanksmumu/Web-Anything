@@ -1,0 +1,13 @@
+body:has(.plans) .tv-bar{background:linear-gradient(#111,#080808);border-bottom:1px solid #191919;justify-content:space-between}
+body:has(.plans) .tv-find{display:none}
+body:has(.plans) .tv-center{position:absolute;left:52%;transform:translateX(-50%)}
+.plans .free-plan{min-height:285px}
+.plans .free-plan aside{padding:14px 34px 18px}
+.plans .free-plan aside button{clip-path:polygon(0 0,100% 0,95% 100%,0 100%)}
+.plans .paid{padding-top:116px;background:radial-gradient(ellipse 68% 385px at 21% 490px,#28456eaa,transparent 84%),radial-gradient(ellipse 63% 430px at 77% 485px,#712371a6,transparent 82%),#000}
+.plans .paid h2{margin-bottom:54px}
+.plans .billing{box-sizing:border-box;max-width:558px;height:48px;align-items:center;border-radius:12px;margin-bottom:18px}
+.plans .billing a{font-weight:500;line-height:24px}
+.plans .billing small{font-size:11px;font-weight:600;letter-spacing:.06em;margin-left:6px}
+.plans .plan-grid{box-shadow:0 0 0 5px #ffffff16;background:#0006;border-color:#ffffff2c}
+@media(max-width:1050px){body:has(.plans) .tv-center{position:static;transform:none}}

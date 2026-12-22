@@ -1,0 +1,628 @@
+{
+  "schema_version": 2,
+  "site_id": "tradingview",
+  "mode": "full",
+  "status": "partial",
+  "depth_tiers": [
+    "stateful_closed_loop",
+    "interactive_read",
+    "boundary_shell"
+  ],
+  "families": [
+    {
+      "id": "bond-screener",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/bond-screener"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "brokers",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/brokers",
+        "/brokers/compare",
+        "/brokers?type=stock"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "chart",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/chart",
+        "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One",
+        "/chart/SPOTCRUDE/vURSwYaT-Oil-WTI-Could-Friday-s-Sell-Off-Signal-a-Bigger-Move-Ahead"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "publication",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/chart/BTCUSD/9n0QTsGJ-Bitcoin-Can-the-Short-Term-Recovery-Be-Sustained",
+        "/chart/DXY/j7E717gH-DXY-Before-the-Fed-Still-Watching-the-Upside-Target",
+        "/chart/DXY/javDNaUg-Everyone-Is-Buying-the-Dollar-That-s-Becoming-a-Risk",
+        "/chart/ETHUSD/3rg7KNcs-Ethereum-Analysis-Can-Buyers-Defend-the-1-078-Region",
+        "/chart/GDX/BSKfjPvR-Gold-Miners-Held-Their-Gap-What-Would-Confirm-the-Rebound",
+        "/chart/NIFTY/VBC9Qh1b-Nifty-Weekly-Review-Dec-14-to-Dec-18",
+        "/chart/PLTR/ZzxFwovO-PLTR-Trend-Resumes-Off-the-November-Low-2-1",
+        "/chart/SPX500/qjNouOCq-SPX500-RSI-Signalling-Impulsive-Downside",
+        "/chart/USDJPY/nGNWIuMB-The-Yen-Is-Back-at-161-Can-Japan-Stop-the-Dollar",
+        "/chart/XAK1!/OXpq6utB-XAK-Tech-Futures-Rate-Hikes-and-AI-Doubts-Test-3000-Support",
+        "/chart/SPX/OnpsZufw-Were-You-a-Good-Trader-in-2026-or-Just-a-Lucky-One/",
+        "/chart/BTCUSD/EormPnIs-BTCUSD-Strong-Bearish-Market-Structure-SMC-Analysis",
+        "/chart/AMIX/Ook8Lnnb-ODD-LOTS-in-Charts",
+        "/chart/BTCUSD/b9O1pqUo-Add-free-buy-Bitcoin-signal-At-45K",
+        "/chart/BTCUSD/KUH2mlSj-BITCOIN-DESCENDING-CHANNEL-MEETS-STRONG-SUPPORT",
+        "/chart/BTCUSDT/9Es1eM8l-BTC-Breaks-the-Head-and-Shoulders-Neckline-What-s-Next",
+        "/chart/BTCUSDT/grhnBaLY-Bitcoin-Bearish-Structure-Remains-as-Price-Re-enters-Old-Range",
+        "/chart/GBPJPY/l74qkPBC-GBPJPY-Bullish-Recovery-After-Channel-Breakdown",
+        "/chart/XAUUSD/DuXrLBmC-Gold-Outlook-Tightening-Range-at-3690",
+        "/chart/XAUUSD/RESD82c3-Gold-Outlook-Strong-Rebound-Flip-Zone-Test-at-3660-3680"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "home",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "ideas",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/ideas",
+        "/ideas/editors-picks",
+        "/ideas?is_video=true"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "ipo-calendar",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/ipo-calendar?countries=us&ipo_countries="
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "markets",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/markets",
+        "/markets/corporate-bonds/rates-investment-grade",
+        "/markets/cryptocurrencies/dominance",
+        "/markets/cryptocurrencies/prices-all",
+        "/markets/futures/quotes-all",
+        "/markets/indices/quotes-major",
+        "/markets/stocks-usa/",
+        "/markets/world-economy/",
+        "/markets/cryptocurrencies/",
+        "/markets/indices/",
+        "/markets/currencies/",
+        "/markets/futures/",
+        "/markets/corporate-bonds",
+        "/markets/corporate-bonds/rates-long-term",
+        "/markets/cryptocurrencies",
+        "/markets/cryptocurrencies/prices-highest-total-value-locked",
+        "/markets/futures",
+        "/markets/futures/quotes-agricultural",
+        "/markets/futures/quotes-currencies",
+        "/markets/futures/quotes-energy",
+        "/markets/united-kingdom",
+        "/markets/usa",
+        "/markets/china",
+        "/markets/currencies/rates-major",
+        "/markets/futures/quotes-metals",
+        "/markets/world-economy/charts-global-trends",
+        "/markets/austria",
+        "/markets/belgium",
+        "/markets/canada",
+        "/markets/stocks-china/market-movers-all-stocks",
+        "/markets/stocks-china/market-movers-gainers",
+        "/markets/stocks-china/market-movers-losers",
+        "/markets/stocks-china/market-movers-active"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "script",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/script/1RUxLln5",
+        "/script/AmwVr0kF-Level-Radar-GBB",
+        "/script/lnISSfbN-Opening-Price-Strength-AlgoNorth",
+        "/script/oaleFbQz-Shock-Butterfly-Market-Liberator",
+        "/script/Q36kvzsh-Bullish-Percent-Index-Stocks",
+        "/script/uZMJkrwq-Wyckoff-Accumulation-Schematic-KG",
+        "/script/3iB9D4Bl-Aperture-Profile-Zeiierman"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "scripts",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/scripts",
+        "/scripts/editors-picks",
+        "/scripts/marketplace"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "symbols",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/symbols/FTSE-UKX",
+        "/symbols/NASDAQ-NDX",
+        "/symbols/SPX?exchange=SP",
+        "/symbols/SSE-000001",
+        "/symbols/TVC-NI225",
+        "/symbols/NASDAQ-AAPL/",
+        "/symbols/SPX/options/",
+        "/symbols/SPX/seasonals/",
+        "/symbols/FTSE-UKX/ideas",
+        "/symbols/FTSE-UKX/news",
+        "/symbols/FTSE-UKX/technicals",
+        "/symbols/NASDAQ-NDX/news",
+        "/symbols/SPX/options-chain",
+        "/symbols/SPX/seasonals",
+        "/symbols/NASDAQ-MRNA",
+        "/symbols/SSE-000001/ideas",
+        "/symbols/SSE-000001/news",
+        "/symbols/SSE-000001/technicals",
+        "/symbols/NASDAQ-AMIX"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "u",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/u/AlgoNorth",
+        "/u/GoodBadBitcoin",
+        "/u/kingshukghosh71",
+        "/u/LonesomeTheBlue",
+        "/u/MarketLiberator",
+        "/u/Michael_Harding",
+        "/u/Pineify",
+        "/u/QuantAlgo",
+        "/u/RedKTrader",
+        "/u/ThinkFastTrades",
+        "/u/TradingFinder",
+        "/u/TradingView",
+        "/u/Uncle_the_shooter",
+        "/u/vanathi",
+        "/u/yieldzilla888",
+        "/u/TradingView/publication/246/",
+        "/u/CEO_OF_GOLD",
+        "/u/ICT-ALGO_Signals",
+        "/u/LegionQ8",
+        "/u/Alex_Setups",
+        "/u/malenkagi",
+        "/u/Zeiierman",
+        "/u/charityngina",
+        "/u/sanctustrades",
+        "/u/vunolwethu",
+        "/u/barkajohnsuleman",
+        "/u/Charan_Mahendra",
+        "/u/CM6317",
+        "/u/favDgreatfx",
+        "/u/joshsizzle",
+        "/u/OrderFlow_Trades",
+        "/u/sarabrbatovci",
+        "/u/TradeFlow_Signals"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "broker",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/broker/CoinJar",
+        "/broker/EdgeClear",
+        "/broker/Pepperstone",
+        "/broker/CoinJar/publications-ideas",
+        "/broker/CoinJar/reviews",
+        "/broker/EdgeClear/publications-ideas",
+        "/broker/EdgeClear/reviews",
+        "/broker/Pepperstone/reviews",
+        "/broker/OKX",
+        "/broker/Pepperstone/publications-ideas",
+        "/broker/Pepperstone/publications-minds",
+        "/broker/Pepperstone/reviews?category=Trading+terms+and+promotions",
+        "/broker/OKX/publications-ideas",
+        "/broker/OKX/reviews"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "yield-curves",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/yield-curves"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "search",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/search"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "screener",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/screener/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "crypto-coins-screener",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/crypto-coins-screener/",
+        "/crypto-coins-screener"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "crypto-screener",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/crypto-screener/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "news",
+      "depth_tier": "stateful_closed_loop",
+      "priority": "P0",
+      "routes": [
+        "/news/",
+        "/news/top-stories/all",
+        "/news/tradingview:1fd3ecd04094b:0-coin-coinbase-stock-hits-three-year-low-as-crypto-rout-wipes-out-67-from-january-peak",
+        "/news/tradingview:2e6f176af094b:0-nq-nasdaq-futures-jump-1-as-blockbuster-ai-deals-revive-wall-street-s-december-rally",
+        "/news/tradingview:d495e24e9094b:0-sxxp-stoxx-600-hits-three-week-low-as-growth-fears-mount-ahead-of-ecb-rate-decision",
+        "/news/?section=saved",
+        "/news/business_wire:dfc0562d42977:0-schwab-announces-its-winter-business-update",
+        "/news/DJN_DN20261217004334:0-sen-warren-says-she-ll-grill-lutnick-on-chip-smuggling-wsj"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "economic-calendar",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/economic-calendar/",
+        "/economic-calendar?countries=us"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "pricing",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/pricing/",
+        "/pricing?source=badge&feature=pro"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "gopro",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/gopro/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "policies",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/policies/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "privacy-policy",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/privacy-policy/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "terms-of-use",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/terms-of-use/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "accounts",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/accounts/signin/",
+        "/accounts/signup/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "oauth",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/oauth/"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "broker-awards",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/broker-awards/",
+        "/broker-awards"
+      ],
+      "status": "implemented"
+    },
+    {
+      "id": "cex-screener",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/cex-screener"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "community-competitions",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/community-competitions"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "dex-screener",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/dex-screener"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "dividend-calendar",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/dividend-calendar",
+        "/dividend-calendar?countries=us"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "earnings-calendar",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/earnings-calendar",
+        "/earnings-calendar?countries=us"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "etf-screener",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/etf-screener"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "heatmap",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/heatmap/crypto",
+        "/heatmap/etf",
+        "/heatmap/stock/"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "macro-maps",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/macro-maps/",
+        "/macro-maps"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "news-flow",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/news-flow/",
+        "/news-flow"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "options",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/options/",
+        "/options/chain/"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "pine-screener",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/pine-screener/",
+        "/pine-screener"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "portfolios",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/portfolios/",
+        "/portfolios"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "the-leap",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/the-leap/",
+        "/the-leap"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "trading",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/trading/"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "support",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/support/knowledge-base/",
+        "/support/solutions/43000703396-drawing-tools-available-on-tradingview"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "features",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/features"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "social-network",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/social-network"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "wall-of-love",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/wall-of-love"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "widget",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/widget"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "free-charting-libraries",
+      "depth_tier": "boundary_shell",
+      "priority": "P1",
+      "routes": [
+        "/free-charting-libraries"
+      ],
+      "status": "partial"
+    },
+    {
+      "id": "widget-docs",
+      "depth_tier": "interactive_read",
+      "priority": "P0",
+      "routes": [
+        "/widget-docs/widgets/charts/symbol-overview"
+      ],
+      "status": "partial"
+    }
+  ],
+  "writes": [
+    "/api/reset",
+    "/_reset",
+    "/api/home/boost/<int:item_id>",
+    "/api/home/preferences",
+    "/crypto-coins-screener/",
+    "/crypto-screener/",
+    "/screener/",
+    "/news/<path:story>/",
+    "/api/wave2-a/publications/<int:post_id>",
+    "/api/wave2-b/workspace",
+    "/api/wave2-b/posts/<key>",
+    "/api/wave2-b/publish",
+    "/api/wave2-c/<slug>",
+    "/api/wave2-a/login",
+    "/api/wave2-a/logout"
+  ],
+  "scope": "Captured templates and bounded catalog; excludes unobserved long-tail pages, authenticated services and external transactions.",
+  "graph_coverage": {
+    "source_templates": 159,
+    "mapped_templates": 159,
+    "mapped_routes": 197
+  }
+}

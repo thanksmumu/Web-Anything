@@ -1,0 +1,19 @@
+{% extends 'user_base.html' %}
+{% from 'user_cards.html' import reply,card with context %}
+{% block user_content %}
+<main class="u-discussion">
+ {% if post %}{{ card(post,true) }}{% else %}<a class="u-back" href="/user/{{ user.name }}/">{{ icon('chevron-left') }} u/{{ user.name }}</a><h1>{{ root.title }}</h1>{% endif %}
+ <section id="comments" data-pid="{{ pid }}">
+ {% if post %}<button data-reply class="u-add">加入对话</button>{% endif %}
+ {% if post and not root and not search and not children and not post.comment_count %}
+ <div class="u-first"><img width="110" height="110" alt="" src="/static/wave2_b/20dedcad7e449fed8e3dacb8.webp"><h2>第一个发表评论</h2><p>还没有人回复此帖子。添加你的想法，开始对话。</p></div>
+ {% else %}
+ {% set sorts={'live':'实时（默认）','best':'最佳','new':'新','top':'最受欢迎','old':'最早','controversial':'有争议'} %}
+ <div class="u-disc-tools">排序方式：<button data-menu="u-disc-sort">{{ sorts.get(sort,'实时（默认）') }} {{ icon('caret-down',12) }}</button><div class="rd-popup" hidden id="u-disc-sort">{% for key,label in sorts.items() %}<a href="?sort={{ key }}&comment_search={{ search|urlencode }}#comments">{{ label }}{% if sort==key %}{{ icon('checkmark') }}{% endif %}</a>{% endfor %}</div>
+ <form action="#comments"><input type="hidden" name="sort" value="{{ sort }}"><button type="button" data-search-comments {{ 'hidden' if search }}>{{ icon('search') }} 搜索评论</button><input type="search" name="comment_search" aria-label="搜索评论" placeholder="搜索评论" value="{{ search }}" {{ 'hidden' if not search }}></form></div>
+ {% if search and not children %}<p>未找到评论</p>{% endif %}
+ {% if root %}{{ reply(root,true) }}{% else %}{% for item in children.get('',[]) %}{{ reply(item,true) }}{% endfor %}{% endif %}
+ {% endif %}
+ </section>
+</main>
+{% endblock %}

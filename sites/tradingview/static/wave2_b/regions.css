@@ -1,0 +1,38 @@
+.wb-ratings{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;margin-bottom:48px}
+.wb-ratings>div>div{display:flex;align-items:center;gap:8px;font-size:14px}
+.wc .wb-ratings .wb-stars{gap:0;margin:0 0 8px -3px;color:var(--ink,#131722)}
+.wc .wb-stars svg{width:28px;height:28px;flex:none}
+.wb-track{flex:1;min-width:0;background:#e9eaee;border-radius:5px;height:8px;overflow:hidden}
+.wb-track span{background:var(--ink,#131722);display:block;height:100%;border-radius:inherit}
+.wc .wb-publication-tabs{display:flex;gap:8px;margin-bottom:24px;overflow:visible}
+.wb-publication-tabs details{margin-left:auto;position:relative}
+.wb-publication-tabs summary{cursor:pointer;list-style:none;gap:8px}
+.wb-publication-tabs details div{position:absolute;top:100%;right:0;z-index:5;background:var(--surface,white);box-shadow:0 2px 16px #0002;border-radius:8px;padding:8px;width:164px}
+.wb-publication-tabs details a{padding:10px;display:block}.wb-publication-tabs details a:hover{background:#8882}
+.wb-publications>a{display:flex;flex-direction:column;min-width:0}.wb-publications>a:hover strong{color:#2962ff}
+.wb-publications strong{line-height:24px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.wb-publications img{order:-1}.wb-mind{max-width:720px;margin:auto;line-height:1.5}.wb-mind img{max-width:100%}
+.wc .wb-trend{margin-top:54px}.wc .wb-trend h2{margin-bottom:8px}.wc .wb-trend .wb-map{margin:72px auto 32px;max-height:650px}
+.wc .wb-publications p{-webkit-line-clamp:2;line-height:21px;margin:8px 0 12px}.wc .wb-publications small{margin-top:auto}
+.wb-promo{margin:40px 0 48px;padding:24px;background:linear-gradient(115deg,#efedff,#f8f8ff 65%,#e9e7fb);border-radius:16px;display:flex;gap:32px;align-items:center;color:#131722}.wb-promo h2{font-size:24px;margin:0 0 8px}.wb-promo p{font-size:15px;line-height:22px}.wb-promo a{flex-shrink:0;margin-left:auto}
+.wc .wb-provider-banner{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:#000;height:auto;overflow:hidden}.wc .wb-provider-banner img{width:100%;height:322px;flex:none;position:static;display:block;object-fit:cover}.wc .wb-provider-banner small{display:block;padding:12px 40px;min-height:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:white;text-align:center;font-size:14px;line-height:20px}.wc .wb-provider-banner+div{position:relative}
+.wc .wb-provider-banner small{max-width:1360px;font-size:16px;line-height:22px}
+.wc .wb-provider-banner+.wc-bread{padding-top:40px}
+.wc .wb-provider-banner~.wc-identity .wc-stats span{display:flex;flex-direction:column;gap:2px}
+.wb-trend>p{font-size:18px;line-height:26px;color:#6a6d78}.wb-map{display:block;width:100%;max-height:570px;object-fit:contain;margin:28px auto}
+.wb-leaders{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px;margin:24px 0 72px}.wb-leaders img{width:24px;vertical-align:middle;margin-right:8px}.wb-leaders strong{display:block;font-size:22px;margin-top:8px}
+.wb-review-title{display:flex;justify-content:space-between;align-items:baseline}
+.wc .wb-categories{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}
+.wb-review-grid,.wb-publications{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.wb-review-grid article{border:1px solid var(--line);border-radius:16px;padding:16px}
+.wb-review-grid article p{margin:12px 0 20px}
+.wc .wb-review-grid .wc-review{width:100%;min-width:0;height:auto;min-height:208px;overflow-wrap:anywhere}
+.wb-publications img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:10px}
+.wb-publications strong{font-size:18px}.wb-publications p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;line-height:24px;margin:10px 0}
+.wb-publications small{font-size:14px;color:var(--muted)}
+@media(max-width:900px){.wb-review-grid,.wb-publications{grid-template-columns:repeat(2,minmax(0,1fr))}.wb-ratings{gap:8px}.wb-ratings svg{width:14px}}
+.wb-broker-idea{display:flex;flex-direction:column;min-width:0;position:relative}
+.wb-broker-detail:hover strong,.wb-broker-idea .wb-by a:hover{color:#2962ff}
+.wb-broker-idea .wb-instrument{position:absolute;top:10px;left:10px;background:var(--surface,#fff);border-radius:50%;padding:3px;box-shadow:0 1px 4px #0002}
+.wb-publications .wb-instrument img{width:24px;height:24px;border-radius:50%;margin:0;object-fit:contain}
+.wb-broker-idea .wb-card-meta{margin-top:auto}

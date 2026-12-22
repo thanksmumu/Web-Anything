@@ -1,0 +1,35 @@
+{% extends 'code_base.html' %}
+{% block title %}Kaggle Notebooks{% endblock %}
+{% block content %}
+<div class="nb" id="book-list" data-guest="{{ 1 if notebook_guest else 0 }}">
+  <section class="nb-hero">
+    <div><h1>Code</h1><p>Explore and run machine learning code with Kaggle Notebooks.<br>Find help in the <a class="nb-link" href="/docs/notebooks">Documentation</a>.</p>
+      <div class="nb-row"><div class="nb-options nb-new"><a class="nb-btn nb-black" href="/code/new">{{ sym('add',18) }}New Notebook</a><button aria-label="New Notebook options" data-menu>{{ sym('arrow_drop_down',16) }}</button>
+        <div class="nb-pop" hidden><a href="/code/new">{{ sym('add') }}New Notebook</a><a href="/code/new?import=1">{{ sym('upload') }}Import Notebook</a></div></div>
+        <a class="nb-btn" href="/work/code">Your Work</a>
+      </div>
+    </div><img src="/static/wave2_a/381e2df2e047469c22.png" alt="">
+  </section>
+  <div class="nb-search">{{ sym('search',24) }}<input type="search" aria-label="Search public notebooks" placeholder="Search public notebooks"><button data-filters>{{ sym('filter_list',16) }}Filters</button></div>
+  <div class="nb-row nb-chips">{% for chip in ['All notebooks','Recently Viewed','Package','Python','R','Beginner','NLP','Random Forest','GPU','TPU'] %}<button class="nb-chip" data-filter="{{ chip }}">{{ chip }}</button>{% endfor %}</div>
+  <form id="nb-filters" hidden><h3>Tags</h3><input type="search" name="tag" placeholder="Search tags" list="tag-names"><datalist id="tag-names">{% for book in books %}{% for tag in book.tags %}<option value="{{ tag }}">{% endfor %}{% endfor %}</datalist>
+    {% for heading,choices in [('Language',['Python','R']),('Outputs',['Package','Visualizations','Data']),('Accelerator',['GPU','TPU'])] %}<h3>{{ heading }}</h3><div class="nb-row">{% for choice in choices %}<label class="nb-chip"><input type="checkbox" name="{{ heading|lower }}" value="{{ 'Visualization' if choice=='Visualizations' else choice }}">{{ choice }}</label>{% endfor %}</div>{% endfor %}
+    <div class="nb-row"><button type="reset">Clear</button><button class="nb-btn nb-black nb-end">Done</button></div></form>
+  <section class="nb-section nb-results" hidden><div id="nb-applied" class="nb-row"></div><div class="nb-heading"><h2>Results</h2><select class="nb-end" aria-label="Sort by"><option>Hotness</option><option>Most Votes</option><option>Recently Viewed</option></select><button aria-label="List view" data-view="list">{{ sym('view_list') }}</button><button aria-label="Grid view" data-view="grid">{{ sym('grid_view') }}</button></div><div class="nb-grid"></div><p hidden>No notebooks found</p></section>
+  {% for group in groups|list + [{'name':'Notebooks','label':''},{'name':'Your Work','label':''}] %}
+  <section class="nb-section nb-category" data-category="{{ group.name }}" {% if not group.label %}hidden{% endif %}>
+    <div class="nb-heading">{{ sym('trending_up' if loop.first else 'code') }}<h2>{{ group.name }}</h2><button class="nb-end" data-filter="{{ group.name }}">{{ group.label }}</button></div>
+    <div class="nb-grid" role="list">
+    {% for book in books if book.category==group.name and not (notebook_guest and book.category=='Your Work') %}
+      {% if notebook_guest %}{% set book=dict(book,saved=0,voted=0,viewed=0) %}{% endif %}
+      <article class="nb-card" role="listitem" aria-label="{{ book.title }}" data-notebook="{{ book.path }}" data-saved="{{ book.saved }}" data-viewed="{{ book.viewed }}" data-tags="{{ book.tags|join('|') }}|{{ book.language }}|{{ book.category }}|{{ book.runtime }}" data-author="{{ book.author }}" {% if loop.index>4 %}hidden{% endif %}>
+        <a class="nb-card-body" href="{{ book.path }}">
+          {% if book.cover %}<img class="nb-cover" src="{{ book.cover }}" alt="">{% endif %}
+          <div><h3>{{ book.title }}</h3><p>Updated {{ book.updated or book.age }}</p><p>{{ book.subtitle }}</p></div>
+        </a>
+        {{ options(book) }}<footer>{{ vote(book) }}<span>{{ book.author }}</span>{% if book.avatar %}<img width="24" height="24" src="{{ book.avatar }}" alt="">{% endif %}</footer>
+      </article>
+    {% endfor %}</div>
+  </section>{% endfor %}
+</div>
+{% endblock %}

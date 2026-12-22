@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}提交到 Reddit{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><script src="/static/wave2_c.js" defer></script>{% endblock %}
+{% block content %}
+{% include 'chat_symbols.html' %}
+<main class="wc-editor" data-source="{{ source.id if source else '' }}" data-mode="{{ draft.mode or 'text' }}" data-media="{{ draft.media }}">
+  <div class="wc-row wc-between">
+    <button class="wc-pill wc-choose" aria-haspopup="listbox" aria-expanded="false"><span>{{ 'r/' ~ draft.community if draft.community else '选择社区' }}</span>{{ icon('caret-up-down') }}</button>
+    {% if draft.title %}<button id="wc-discard" class="wc-pill">删除草稿</button>{% else %}<span class="wc-spin" aria-hidden="true"></span>{% endif %}
+  </div>
+  <section id="wc-communities" class="wc-menu" hidden>
+    <label class="wc-search">{{ icon('search') }}<input type="search" placeholder="搜索社区" aria-label="搜索社区"></label>
+    <div role="listbox">{% for community in shell_communities %}
+      <button role="option" data-community="{{ community.name }}" aria-selected="{{ 'true' if draft.community==community.name else 'false' }}" data-flairs='{{ flairs.get(community.name, [])|tojson }}'>{% if community.icon %}<img width="28" height="28" src="{{ community.icon }}" alt="">{% else %}{{ icon('community-fill',28) }}{% endif %}r/{{ community.name }}</button>
+    {% endfor %}</div>
+    <p hidden>未找到社区</p>
+  </section>
+  <div role="tablist" aria-label="帖子类型" {% if not draft.community and not draft.title %}hidden{% endif %}>
+    {% for mode,label in [('text','文本'),('media','图片和视频'),('link','链接'),('poll','投票')] %}<button role="tab" data-type="{{ mode }}">{{ label }}</button>{% endfor %}
+  </div>
+  <label class="wc-title"><textarea maxlength="300" placeholder=" " name="title" aria-label="标题" required>{{ draft.title }}</textarea><span>标题<b>*</b></span><small></small></label>
+  <div class="wc-tag"><button id="wc-flair" class="wc-pill" disabled>{{ icon('tag') }}<span>{{ draft.flair or '添加标记' }}</span></button><div class="wc-menu" hidden></div></div>
+  {% if source %}<a href="{{ source.url }}" class="wc-source"><small>r/{{ source.community }} · {{ source.age }}</small><strong>{{ source.title }}</strong><p>{{ source.body }}</p>{{ source.score }} 个赞同 · {{ source.comment_count }} 条评论</a>{% endif %}
+  <section class="wc-media" {{ 'hidden' if source }}>
+    <div id="wc-media-home"><p>媒体和链接（可选）</p><div class="wc-row">
+      <button class="wc-pill" data-upload>{{ icon('upload') }}添加图片或视频</button>
+      <button class="wc-pill" data-link>{{ icon('link') }}添加链接</button>
+    </div></div>
+    <div id="wc-link" hidden><div class="wc-row wc-between"><b>添加链接<span style="color:#d40017">*</span></b><button data-clear-media aria-label="取消链接表单">{{ icon('close',20) }}</button></div>
+      <label class="wc-url"><input name="link" placeholder=" " aria-label="链接 URL" value="{{ draft.link }}" required maxlength="2000"><span>链接 URL <em>*</em></span></label></div>
+    <div id="wc-upload" hidden><div class="wc-row wc-between"><button class="wc-pill" data-upload>{{ icon('upload') }}添加图片或视频</button><button data-clear-media aria-label="移除媒体">{{ icon('close',20) }}</button></div>
+      <div id="wc-preview"></div></div>
+    <div id="wc-poll" hidden>{% for index in range(6) %}<input placeholder="选项 {{ index+1 }}" value="{{ draft.options[index] if draft.options else '' }}" maxlength="100" {% if index>=2 and (not draft.options or index>=draft.options|length) %}hidden{% endif %}>{% endfor %}<button class="wc-pill">{{ icon('add') }}添加选项</button></div>
+    <input type="file" accept="image/png,image/jpeg,image/gif,image/webp,video/mp4,video/webm" hidden>
+  </section>
+  <textarea class="wc-body" name="body" aria-label="正文文本（可选）" placeholder="正文文本（可选）" maxlength="40000">{{ draft.body }}</textarea>
+  <div class="wc-tools">
+    <div>{% for symbol,label in [('bold','粗体'),('italic','斜体'),('strikethrough','删除线'),('superscript','上标'),('text-size','标题'),('link','链接'),('image','图片'),('video','视频'),('list-bulleted','项目符号列表'),('list-numbered','编号列表'),('caution','剧透'),('quote-start','引用'),('code-inline','行内代码'),('code-block','代码块'),('table','表格')] %}<button data-format="{{ symbol }}" aria-label="{{ label }}" title="{{ label }}">{{ icon(symbol) }}</button>{% endfor %}</div>
+    <button id="wc-markdown" aria-pressed="false">切换到 Markdown</button>
+  </div>
+  <div id="wc-markdown-row" class="wc-row wc-between" hidden><span class="wc-row">Markdown 编辑器 <button data-dialog="wc-markdown-help" aria-label="Markdown 帮助">{{ icon('info',16) }}</button></span></div>
+  <dialog class="rd-dialog" id="wc-markdown-help"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>Markdown</h2><p>**粗体**　*斜体*　~~删除线~~</p><p>[链接](URL)　`代码`</p></dialog>
+  <div class="wc-row wc-end"><span role="status"></span><button class="wc-pill" data-save="draft" disabled>保存草稿</button><button class="wc-pill" data-save="publish" disabled>发帖</button></div>
+</main>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'code_base.html' %}
+{% block title %}{{ guide_title or course.title }} | Kaggle{% endblock %}
+{% block content %}
+<article class="wb-article{% if material %} wb-guide{% endif %}">
+  <h1>{{ guide_title or course.title }}</h1>
+  {% if material %}
+    <img class="guide-art" src="/static/wave2_b/reading/agents.png" alt="">
+    {% for block in material %}
+      {% if block.tag=='IMG' %}<h2 id="unit-{{ loop.index }}"><img width="60" height="60" src="/static/wave2_b/reading/{{ block.image }}.svg" alt="">{{ block.parts[0][0] }}</h2>
+      {% elif block.tag=='H4' %}<h3>{{ block.parts[0][0] }}</h3>
+      {% else %}{% set unit=loop.index0 %}<p id="resource-{{ unit }}" class="{{ 'guide-item' if block.tag=='LI' }}">{% for text,host in block.parts %}{% if host %}<a class="guide-link" href="{% if text==guide_title %}/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google{% elif text=='Kaggle Account' %}/{% else %}{{ url_for('wb_guide_resource',unit=unit,part=loop.index0) }}{% endif %}">{{ text }}</a>{% else %}{{ text }}{% endif %}{% endfor %}</p>{% endif %}
+    {% endfor %}
+  {% else %}
+    {% for paragraph in body.split('\n\n') if paragraph.strip() %}
+      {% if paragraph.strip().endswith('?') %}<h2>{{ paragraph }}</h2>{% else %}<p>{{ paragraph|forceescape|replace('Kaggle Learn Courses','Kaggle Learn <a href="/learn#courses">Courses</a>'|safe)|replace('Completed','<strong>Completed</strong>'|safe)|replace('View Certificate','<strong>View Certificate</strong>'|safe)|replace('Competition or Dataset','<a href="/competitions">Competition</a> or <a href="/datasets">Dataset</a>'|safe)|replace('Notebooks','<a href="/code">Notebooks</a>'|safe) }}</p>{% endif %}
+    {% endfor %}
+  {% endif %}
+</article>{% endblock %}

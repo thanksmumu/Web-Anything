@@ -1,0 +1,758 @@
+{
+ "https://s3.tradingview.com/j/javDNaUg_mid.webp": {
+  "file": "bf9bb4561fb3228d.webp",
+  "sha256": "bf9bb4561fb3228dec1657c9ed006e357748e46ec7cb443f342e3be5ec12e598"
+ },
+ "https://s3.tradingview.com/q/qjNouOCq_mid.webp": {
+  "file": "e16ef376d9e2ee41.webp",
+  "sha256": "e16ef376d9e2ee41957cc535a1727771caaf1056070e32d8a1d692a2c0888b0e"
+ },
+ "https://s3.tradingview.com/o/OXpq6utB_mid.webp": {
+  "file": "cdce67dba9a20db2.webp",
+  "sha256": "cdce67dba9a20db2cb34626fcc3c10a91e97a9132f4cb54b45a8f8e5ea4eb795"
+ },
+ "https://s3.tradingview.com/v/VBC9Qh1b_mid.webp": {
+  "file": "2803170444cbeaf7.webp",
+  "sha256": "2803170444cbeaf734ab5e64b617b37f2241fa5d2aac32ca6081f21fb204a28f"
+ },
+ "https://s3.tradingview.com/3/3rg7KNcs_mid.webp": {
+  "file": "6677c1a4b10f35b5.webp",
+  "sha256": "6677c1a4b10f35b5950d303cf281f6a6b2d9c418928a93e7c2f89ec77126d99d"
+ },
+ "https://s3.tradingview.com/n/nGNWIuMB_mid.webp": {
+  "file": "a1ef83fb1cc4c5b8.webp",
+  "sha256": "a1ef83fb1cc4c5b88ef6473ca5a4db2bb1b466aca1f28c4ebc8e0ac3f60b4453"
+ },
+ "https://s3.tradingview.com/z/ZzxFwovO_mid.webp": {
+  "file": "6563ddda7d3edf00.webp",
+  "sha256": "6563ddda7d3edf000953e1b52293cebc0939fce5edc13018ac380db228615699"
+ },
+ "https://s3.tradingview.com/b/BSKfjPvR_mid.webp": {
+  "file": "c05d8ea5101101a7.webp",
+  "sha256": "c05d8ea5101101a7614cc3df08e14baa7248ca2714a7d13ddf834c3ef31161bf"
+ },
+ "https://s3.tradingview.com/j/j7E717gH_mid.webp": {
+  "file": "ed84a5ebbeab0ad9.webp",
+  "sha256": "ed84a5ebbeab0ad9d2e3b14749a12c13dd7e7a82b2c8f7eca2e05da4815790a2"
+ },
+ "https://s3.tradingview.com/9/9n0QTsGJ_mid.webp": {
+  "file": "f2da33494cbe483d.webp",
+  "sha256": "f2da33494cbe483d14f3e05b111d4cef1995c2eff644469ff0033a437b425e90"
+ },
+ "https://s3.tradingview.com/u/uZMJkrwq_mid.webp?v=1796911993": {
+  "file": "89cae72663a1b8c6.webp",
+  "sha256": "89cae72663a1b8c683b751d381c041c346254658e50dcbd748ad5077783389b7"
+ },
+ "https://s3.tradingview.com/q/Q36kvzsh_mid.webp?v=1796652163": {
+  "file": "efd94932e539a16f.webp",
+  "sha256": "efd94932e539a16f901889aea9c23137c09292ca35eceb5c98dbdca74f447dbd"
+ },
+ "https://s3.tradingview.com/l/lnISSfbN_mid.webp?v=1796044290": {
+  "file": "9d2b45a6ac768e1a.webp",
+  "sha256": "9d2b45a6ac768e1ad293df943fcfcb6e615068d0d53d87d982d7698d097299de"
+ },
+ "https://s3.tradingview.com/o/oaleFbQz_mid.webp?v=1796044288": {
+  "file": "5721eba3aafccc7d.webp",
+  "sha256": "5721eba3aafccc7d94a997cad3182c11e6699402bcfef63ef85d0deb95b86d91"
+ },
+ "https://s3.tradingview.com/a/AmwVr0kF_mid.webp?v=1795442641": {
+  "file": "3c7ec292ba776794.webp",
+  "sha256": "3c7ec292ba776794c8719e55ee69c6b8ae34c4ec766c22a70135c7ce69001457"
+ },
+ "https://s3.tradingview.com/1/1RUxLln5_mid.webp?v=1796633694": {
+  "file": "25a3c344c3c5f438.webp",
+  "sha256": "25a3c344c3c5f438d82e233424c20c8e72982033fe3be1fc5b583e59f4d98f98"
+ },
+ "https://s3.tradingview.com/n/NIeh6DCZ_mid.webp?v=1795442638": {
+  "file": "9a4acfd627195378.webp",
+  "sha256": "9a4acfd6271953785cf0f303c00e21471860c8dcf0eb1f06dfb471e934c39fc3"
+ },
+ "https://s3.tradingview.com/w/WmHz18gf_mid.webp?v=1795359500": {
+  "file": "0767a96469fdceec.webp",
+  "sha256": "0767a96469fdceec0573e74b1b5b314ff69c085b6499db15a6cf91d4136621e5"
+ },
+ "https://s3.tradingview.com/e/ePkzYxM8_mid.webp?v=1795359477": {
+  "file": "0409799b953b97b2.webp",
+  "sha256": "0409799b953b97b25693b6ec769fb3edb2481b867445e3726ffd1def756fe82a"
+ },
+ "https://s3.tradingview.com/l/lygT3bP0_mid.webp?v=1794246856": {
+  "file": "fb8cad6c50ee394e.webp",
+  "sha256": "fb8cad6c50ee394e3db1b7c6e0ce23d691a383b6872339557af22fd9e18ac21e"
+ },
+ "https://s3.tradingview.com/v/V9oTBVdR_mid.webp": {
+  "file": "3b3d066f6a50c202.webp",
+  "sha256": "3b3d066f6a50c20217816986a1a82e29105ba873f7b61679a5b685c32f2f7724"
+ },
+ "https://s3.tradingview.com/q/qwZ7Q29r_mid.webp": {
+  "file": "fc88124e565ddad6.webp",
+  "sha256": "fc88124e565ddad62a05d6aaa5aa2670455238d2d58304eef88ce4428345f812"
+ },
+ "https://s3.tradingview.com/h/hZVSYlZi_mid.webp": {
+  "file": "9df8150c515648bb.webp",
+  "sha256": "9df8150c515648bbe29cf54ff09c53fa2d312e614ca7b8821fc9a699beeb51bc"
+ },
+ "https://s3.tradingview.com/f/FvwWQV87_mid.webp": {
+  "file": "012d1c0f0c6da075.webp",
+  "sha256": "012d1c0f0c6da075caca6ff30d144d6aab7d33ddeb67af8781b4d64060f40cc7"
+ },
+ "https://s3.tradingview.com/e/EaL21inK_mid.webp": {
+  "file": "b6307ba81d35f5a5.webp",
+  "sha256": "b6307ba81d35f5a545318236aaef76ed4bd62c5ff6f6ff7840197e85db5920ca"
+ },
+ "https://s3.tradingview.com/e/eqsUQAhK_mid.webp": {
+  "file": "66e0eb3b9b882de5.webp",
+  "sha256": "66e0eb3b9b882de59238fbbc4b735a4df0ab8e3b3979df4c1a783ff363232a77"
+ },
+ "https://s3.tradingview.com/w/Wnr7jkIB_mid.webp": {
+  "file": "e74ca7bc4ce90d1c.webp",
+  "sha256": "e74ca7bc4ce90d1cf9e2b86e2b6865e0f4102cf313929ccb2a484fbbc5fae24d"
+ },
+ "https://s3.tradingview.com/i/i2c1hJ9Q_mid.webp": {
+  "file": "dc8935286ed33b1c.webp",
+  "sha256": "dc8935286ed33b1c487f5a348495cc1353f1889990b2796e7b96d180949d8629"
+ },
+ "https://s3.tradingview.com/l/letYpvra_mid.webp": {
+  "file": "0cc3b5e43f78d587.webp",
+  "sha256": "0cc3b5e43f78d587e17310a251da538eb2c8f56c25c3414d7636ed32aed8b220"
+ },
+ "https://s3.tradingview.com/q/qLP5EK8a_mid.webp": {
+  "file": "125c985209358505.webp",
+  "sha256": "125c985209358505f35341d7bf300cd8b9d9101b0e764c31cd5942c4da94e271"
+ },
+ "https://s3.tradingview.com/e/EormPnIs_mid.webp": {
+  "file": "7afb03c2740c63db.webp",
+  "sha256": "7afb03c2740c63db7ca11daecfbfac9ed8b20ee0e5a4ef207fa6738276e97ca2"
+ },
+ "https://s3.tradingview.com/j/JqHj4kBM_mid.webp": {
+  "file": "d849b82c581c4ed0.webp",
+  "sha256": "d849b82c581c4ed066dd43e69fa7a92df8c3d1ff948b1da66813af059b124193"
+ },
+ "https://s3.tradingview.com/9/9GoE8P9f_mid.webp": {
+  "file": "2ff73b6dade705ef.webp",
+  "sha256": "2ff73b6dade705efb5503e21149753fbca601547626ba5e711a10eafab496edd"
+ },
+ "https://s3.tradingview.com/5/5VGzolwv_mid.webp": {
+  "file": "6dbce5979d3b7177.webp",
+  "sha256": "6dbce5979d3b7177a6fdae9f2c967d19425a990f219cd6b9b9ec474a413ff66f"
+ },
+ "https://s3.tradingview.com/r/r3IykFI7_mid.webp": {
+  "file": "1d56d3da7df304e8.webp",
+  "sha256": "1d56d3da7df304e8da59b6daf90a68808c4309444a2f4522f1bd38c14e29d302"
+ },
+ "https://s3.tradingview.com/j/JQdXCO1C_mid.webp": {
+  "file": "7cbbaaaf07ac3722.webp",
+  "sha256": "7cbbaaaf07ac372208a4e7e611ec6ec6b52f50b1f97786dc20d022be55884834"
+ },
+ "https://s3.tradingview.com/h/HgV1ZOjR_mid.webp": {
+  "file": "dae6f6c025d6a3fe.webp",
+  "sha256": "dae6f6c025d6a3fedfba3caa236ad895611df91c4647ac56e2e4d18ebbb1c9f8"
+ },
+ "https://s3.tradingview.com/u/UsaDqL6o_mid.webp": {
+  "file": "c641ba4b8c0dd839.webp",
+  "sha256": "c641ba4b8c0dd839f1cf55f0a8fd682da6867d7a11816a5faa00f5db6fc0e380"
+ },
+ "https://s3.tradingview.com/1/1s3Y0LKR_mid.webp": {
+  "file": "b2f8a37a294db229.webp",
+  "sha256": "b2f8a37a294db2296304ff9e0ba1127e3c4178bc535388e83795648e632ec3e3"
+ },
+ "https://s3.tradingview.com/p/P3ZrFoB7_mid.webp": {
+  "file": "b0ce6437d279711e.webp",
+  "sha256": "b0ce6437d279711e1db0883484076b36463680e54f1f1c4e9a9fd64be6246cef"
+ },
+ "https://s3.tradingview.com/i/i4g6PVAa_mid.webp": {
+  "file": "b06e7daf9ef59cae.webp",
+  "sha256": "b06e7daf9ef59caee0d1266f2403c3ee9af67ec32297bbd68305cc6e9cbb87c2"
+ },
+ "https://s3.tradingview.com/1/1rBu5CeG_mid.webp": {
+  "file": "2bffa0e21ce50ec6.webp",
+  "sha256": "2bffa0e21ce50ec649d7529773a441be4e1e994c3fa304add7551c2c206ca8f0"
+ },
+ "https://s3.tradingview.com/j/jqhM1J0Z_mid.webp": {
+  "file": "e730163749b3fe0f.webp",
+  "sha256": "e730163749b3fe0f6ad3983a17365d954000c387ab886e9db80ab4ee9456eecb"
+ },
+ "https://s3.tradingview.com/r/Rx3EazPj_mid.webp": {
+  "file": "2ae0b8654ed177d1.webp",
+  "sha256": "2ae0b8654ed177d1d7fd546a7652fb90a5845c8c02bbb6609c2c70ca8af51f80"
+ },
+ "https://s3.tradingview.com/d/DmatOr3D_mid.webp": {
+  "file": "8ae4d76b530e5218.webp",
+  "sha256": "8ae4d76b530e52189d235c9b187c8faa6ef55afc922919e49f126ab16c7fd4a1"
+ },
+ "https://s3.tradingview.com/0/0wG76Hli_mid.webp": {
+  "file": "cc3d86fd39878dd9.webp",
+  "sha256": "cc3d86fd39878dd91e206d56d9f7d88d35875d70588b6cbbbe8162991ee780cf"
+ },
+ "https://s3.tradingview.com/p/Ppu2njWB_mid.webp": {
+  "file": "2b80f9c6ae24bb12.webp",
+  "sha256": "2b80f9c6ae24bb128beba7c1bd933d6ac6460bbaeef82b95f1e774d409c70bae"
+ },
+ "https://s3.tradingview.com/2/2U3XJTGY_mid.webp": {
+  "file": "4df6b3be1e84996e.webp",
+  "sha256": "4df6b3be1e84996eca7d3f5deaf1447a5aa60860d73e7b8d671048df48cb0946"
+ },
+ "https://s3.tradingview.com/x/Xg2p9WYj_mid.webp": {
+  "file": "9f3b1420d96d10d2.webp",
+  "sha256": "9f3b1420d96d10d29f6ba7afaf951efd6d22a15089dfec479e19d821c9cd9cf8"
+ },
+ "https://s3.tradingview.com/a/apBTUfQE_mid.webp": {
+  "file": "c3a648c462f0a82e.webp",
+  "sha256": "c3a648c462f0a82e1f9ab73fc734848db287315c0c8b7c7e788e3548059632c3"
+ },
+ "https://s3.tradingview.com/l/lMOy5YGH_mid.webp": {
+  "file": "eaa7defed93a7755.webp",
+  "sha256": "eaa7defed93a7755a9564f1a9bbcf57189c939f80d6e8a94981efcfa6f876376"
+ },
+ "https://s3.tradingview.com/t/TYIWYceG_mid.webp": {
+  "file": "818147039b982e60.webp",
+  "sha256": "818147039b982e603d5f48f87983de3b90cc999dbcdd5f3495aa0977e3c289be"
+ },
+ "https://s3.tradingview.com/t/Tqz4PLUh_mid.webp": {
+  "file": "ce6cdd74f2bdd06e.webp",
+  "sha256": "ce6cdd74f2bdd06e918fa880bc570b30d8166397025cae9b9e21351155dc2d6b"
+ },
+ "https://s3.tradingview.com/p/PnNSdLas_mid.webp": {
+  "file": "eb0be559df73ecbf.webp",
+  "sha256": "eb0be559df73ecbfa47f217034207107877131ca6ce899593617c67e5d1b2b00"
+ },
+ "https://s3.tradingview.com/s/shkzLP13_mid.webp": {
+  "file": "6c1a5bd781eb7ef9.webp",
+  "sha256": "6c1a5bd781eb7ef9c1115ce439c70b615ea140ad364386473c00f1fd29f518a7"
+ },
+ "https://s3.tradingview.com/c/c2Dp5NoW_mid.webp": {
+  "file": "666aa9d6fcf69f29.webp",
+  "sha256": "666aa9d6fcf69f29a2c61dccabcb39a76df1bbbbce62007057e995c8a0137980"
+ },
+ "https://s3.tradingview.com/q/QzJ19Swn_mid.webp": {
+  "file": "c478f68d71101510.webp",
+  "sha256": "c478f68d71101510e1c788191fd8935100c7b004600aac03797eb1d00800c9e9"
+ },
+ "https://s3.tradingview.com/m/msqtwrR4_mid.webp": {
+  "file": "8512d994a3ee8de6.webp",
+  "sha256": "8512d994a3ee8de6167562176bd11b814bbc703cb9cc2a3907b26696f65b22e8"
+ },
+ "https://s3.tradingview.com/o/OoQSdPnp_mid.webp": {
+  "file": "273f78c580ffa4d9.webp",
+  "sha256": "273f78c580ffa4d9b2c68f5fd7169b97b0762799cfa6254daba1792eeca28a49"
+ },
+ "https://s3.tradingview.com/l/lnWzHTn2_mid.webp": {
+  "file": "d6f85a6cacd5c36a.webp",
+  "sha256": "d6f85a6cacd5c36ac1c97c8910391da44d1cb5f22039397a5ebae50d595b938f"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/nasdaq-100.svg": {
+  "file": "ba307d8fb558b6f6.svg",
+  "sha256": "ba307d8fb558b6f6e51d2e263f39b8c41440fa8765c14ae0dd6b6d9a7ecc0ead"
+ },
+ "https://s3-symbol-logo.tradingview.com/coinbase.svg": {
+  "file": "13fef2c2d8482c47.svg",
+  "sha256": "13fef2c2d8482c470f3ebc349c26cf87cc0c6d449a63b79fc603d606d89c57e9"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/stoxx-600.svg": {
+  "file": "a6aea5d7b0eb8ccb.svg",
+  "sha256": "a6aea5d7b0eb8ccbe38d7cdaf7d2f0a8f49b883db7eba134495923eeb222fce2"
+ },
+ "https://s3-symbol-logo.tradingview.com/country/EU.svg": {
+  "file": "b47993af3ef9963a.svg",
+  "sha256": "b47993af3ef9963a193ddc9d0bd10fc8f1f773fe0881ffa3c8d2151498fccf03"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/dow-30.svg": {
+  "file": "6b0d178ac1ad7fa7.svg",
+  "sha256": "6b0d178ac1ad7fa7beee97e26131190501d7f9417f76e929ff46b9378dc83119"
+ },
+ "https://s3-symbol-logo.tradingview.com/metal/gold.svg": {
+  "file": "9ef7e93476a9f513.svg",
+  "sha256": "9ef7e93476a9f5132f0c3b909c3d8b569cbb727188f5a07f2abe7d881d786006"
+ },
+ "https://s3-symbol-logo.tradingview.com/nvidia.svg": {
+  "file": "c4f12699a3745e9d.svg",
+  "sha256": "c4f12699a3745e9d770db03ada0b23142568ce4ecd80adf110f660683fff8e76"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/s-and-p-500.svg": {
+  "file": "bc65c6721af6fef8.svg",
+  "sha256": "bc65c6721af6fef8b02dca12cd466a18150acbe66203f45d76782f210194867e"
+ },
+ "https://s3-symbol-logo.tradingview.com/oracle.svg": {
+  "file": "fc153c613262da73.svg",
+  "sha256": "fc153c613262da733d6ccc2cf0758db881f71ff05205deaaacab5ef1a2a86f36"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/u-s-dollar-index.svg": {
+  "file": "2a11f80610692019.svg",
+  "sha256": "2a11f8061069201922368bcd52f1e928e8a8d4a022461cf2656b90edda1027c0"
+ },
+ "https://s3-symbol-logo.tradingview.com/anthropic.svg": {
+  "file": "14eaedf24806c45f.svg",
+  "sha256": "14eaedf24806c45fc01ac778739d8c7c7b72717029c312eeb6cb75464b0aede6"
+ },
+ "https://s3-symbol-logo.tradingview.com/chewy.svg": {
+  "file": "c6a165f53dc4429e.svg",
+  "sha256": "c6a165f53dc4429e68e975e20cb60495cc85def9cceb65b552853af860981a9f"
+ },
+ "https://s3-symbol-logo.tradingview.com/tesla.svg": {
+  "file": "338db12bc3e137ec.svg",
+  "sha256": "338db12bc3e137ec430f9ba84de55c1a85c3185b98025de7ec213b042813238d"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/nasdaq-composite.svg": {
+  "file": "d427cc0f73b69f0f.svg",
+  "sha256": "d427cc0f73b69f0fb192dc97661c816a5f149e8802c89a57c9157837dbb2b8eb"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCBTC.svg": {
+  "file": "4dfca512e957e14f.svg",
+  "sha256": "4dfca512e957e14f05da07751a96061cf4bfd5df438504f65287fa0a8c3cadb6"
+ },
+ "https://s3-symbol-logo.tradingview.com/micron-technology.svg": {
+  "file": "2a894bb9cf3c9473.svg",
+  "sha256": "2a894bb9cf3c947366468b007262f399725cd559c79de71d5a6135ed8bc6f6dc"
+ },
+ "https://s3-symbol-logo.tradingview.com/daimler.svg": {
+  "file": "04a7a60d80ffa46d.svg",
+  "sha256": "04a7a60d80ffa46d20cd267b8514eb497192704b7621542cc11eb6a5238b04eb"
+ },
+ "https://s3-symbol-logo.tradingview.com/carmax.svg": {
+  "file": "1f826e478b200a0a.svg",
+  "sha256": "1f826e478b200a0a4ffe57704d1f8b9201f02fe5db434d3750576735f63ee90d"
+ },
+ "https://s3-symbol-logo.tradingview.com/broadcom.svg": {
+  "file": "ccae16906d6a951e.svg",
+  "sha256": "ccae16906d6a951ebc023385dddc5116425ccd4d1bafbd86d94364d0671e858d"
+ },
+ "https://s3-symbol-logo.tradingview.com/gran-tierra-energy.svg": {
+  "file": "339484ab869173a9.svg",
+  "sha256": "339484ab869173a95edbe6893ce67e56a69cf2d47bbc69f1e7e28fd1e65b5d5a"
+ },
+ "https://s3-symbol-logo.tradingview.com/us-cellular.svg": {
+  "file": "f5890d0321de9a22.svg",
+  "sha256": "f5890d0321de9a228a4c4d0bb752829b7b0278e5734bf2fa42ef1fb7804cd4c2"
+ },
+ "https://s3-symbol-logo.tradingview.com/devon-energy.svg": {
+  "file": "5b9838ca6cd505af.svg",
+  "sha256": "5b9838ca6cd505af77ba4285e5c92df2897d2ddea2c6e26b898c6d54061a5026"
+ },
+ "https://s3-symbol-logo.tradingview.com/news-corporation.svg": {
+  "file": "47edd85d128e21ba.svg",
+  "sha256": "47edd85d128e21baa26072f49d74528a0a4c13c186fa4fcc737ced387e313276"
+ },
+ "https://s3-symbol-logo.tradingview.com/coca-cola.svg": {
+  "file": "e32fd2ae7d235673.svg",
+  "sha256": "e32fd2ae7d235673c64b929fcfaf3122407fd9ec8c34b4f44378f19f2dcef785"
+ },
+ "https://s3-symbol-logo.tradingview.com/exxon.svg": {
+  "file": "b8b39c28968b58f2.svg",
+  "sha256": "b8b39c28968b58f2c72a7b0b91ce73d18fac636ff249dc0c3c5f5eb243a09984"
+ },
+ "https://s3-symbol-logo.tradingview.com/klarna.svg": {
+  "file": "cfeaefe3674d6b07.svg",
+  "sha256": "cfeaefe3674d6b07860b426f7b5ed3362f96aabcb6ef28e86bdb8cb9c854b28d"
+ },
+ "https://s3-symbol-logo.tradingview.com/advanced-micro-devices.svg": {
+  "file": "123c77aac45e4969.svg",
+  "sha256": "123c77aac45e4969387665181747fc253c5698a99e6508766b26129818d59c6a"
+ },
+ "https://s3-symbol-logo.tradingview.com/ss-and-c.svg": {
+  "file": "d9af96f42fdce375.svg",
+  "sha256": "d9af96f42fdce3759f098d1e20d94371a80b7c69c500d4c468947cf5853c3201"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCZEC.svg": {
+  "file": "a5156bd953c2fff7.svg",
+  "sha256": "a5156bd953c2fff7dae55d90148a3663e322fa5150eb3ec8f909b860f8d2f03d"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCUSDC.svg": {
+  "file": "e0d059fd6b3f3fde.svg",
+  "sha256": "e0d059fd6b3f3fdec3289fc79109a3a076b5a4e7b9c8fc6fe497695ee6f8047c"
+ },
+ "https://s3-symbol-logo.tradingview.com/digital-world-acquisition-corp.svg": {
+  "file": "edf251f1a4ad4397.svg",
+  "sha256": "edf251f1a4ad43974f52b46638acf5bf052c522420cb73bc0dbc5d5084fc2687"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCKCS.svg": {
+  "file": "081cad5c70400d85.svg",
+  "sha256": "081cad5c70400d85e7b91fb430132880c1fa501735ae750fad0965bcc1e8362e"
+ },
+ "https://s3-symbol-logo.tradingview.com/amazon.svg": {
+  "file": "78612c873617e48f.svg",
+  "sha256": "78612c873617e48f01f309627c43fa8a2428ee177455a277ded8edd8ad6a9b72"
+ },
+ "https://s3-symbol-logo.tradingview.com/kraken.svg": {
+  "file": "151d9f4233f3ea09.svg",
+  "sha256": "151d9f4233f3ea09dff7631f94f4d411e0d24d018d6240a62cf70f52fa543d23"
+ },
+ "https://s3-symbol-logo.tradingview.com/asm-international.svg": {
+  "file": "6961b3a1efabe255.svg",
+  "sha256": "6961b3a1efabe2559d1506794bae147dac52fa163611778db10872503a83f2e8"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCXRP.svg": {
+  "file": "b2296bde0cbe8bc2.svg",
+  "sha256": "b2296bde0cbe8bc2cd069e06dcc26ebcd6cd3203dea044abf5a2fed0dc4ffbf6"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCPI3.svg": {
+  "file": "79af79b0a30cbcb5.svg",
+  "sha256": "79af79b0a30cbcb523a7405802e5854d1e6d077003d6d2099b1e15c3bcec797e"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCUSDT.svg": {
+  "file": "c44cfa6a107ce04e.svg",
+  "sha256": "c44cfa6a107ce04e8893a36785ee019b6c76f20c03464fc5f652004ba7513f0a"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCDYDXN.svg": {
+  "file": "8e048c6d0a838db6.svg",
+  "sha256": "8e048c6d0a838db6b22de120fac6126d96bf94440b5ff13f4266825beb2155cb"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCRUNE.svg": {
+  "file": "9c0636cd593ccf70.svg",
+  "sha256": "9c0636cd593ccf705aa93ed6efc1883e8c63786d702548da9ae48450646499a9"
+ },
+ "https://s3-symbol-logo.tradingview.com/crude-oil.svg": {
+  "file": "106132134d99b813.svg",
+  "sha256": "106132134d99b813f417630a48b4ad75f75423f05cf1ecca333928d67e2e9aaa"
+ },
+ "https://s3-symbol-logo.tradingview.com/country/DE.svg": {
+  "file": "5e55ab5f48bc3df9.svg",
+  "sha256": "5e55ab5f48bc3df9c5fe9aa68f90c5d32cd41daaa782835a5d23fe4d60621910"
+ },
+ "https://s3-symbol-logo.tradingview.com/moodys.svg": {
+  "file": "c0cbb053af4c3862.svg",
+  "sha256": "c0cbb053af4c3862aa400d21dba6855f13bd0d973d2092e09d81e4c7e50c4969"
+ },
+ "https://s3-symbol-logo.tradingview.com/commodity/palm-oil.svg": {
+  "file": "640c8ea72e90df7f.svg",
+  "sha256": "640c8ea72e90df7fab9ce51f0842fdf8c57f4cadae012080e40c05107ceb472c"
+ },
+ "https://s3-symbol-logo.tradingview.com/commodity/rice.svg": {
+  "file": "5ccc6e6c79efc272.svg",
+  "sha256": "5ccc6e6c79efc272b4b08dad054061f529593a4ea399abdf43006ffdab5883d7"
+ },
+ "https://s3-symbol-logo.tradingview.com/diesel.svg": {
+  "file": "a0c377cb402ce8b6.svg",
+  "sha256": "a0c377cb402ce8b6e9a1f71e99c2408a9bb60d7388948185e823777806350d55"
+ },
+ "https://s3-symbol-logo.tradingview.com/tokyo-gas.svg": {
+  "file": "4859cf3ed171ceab.svg",
+  "sha256": "4859cf3ed171ceab74c96e7d4c4f801183b89540f216cc670d87ff37355398d4"
+ },
+ "https://s3-symbol-logo.tradingview.com/carbon.svg": {
+  "file": "54235232902ae405.svg",
+  "sha256": "54235232902ae4056721c88c91909e323580f42c039e6e3e13d5e47868b18445"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/bse-sensex.svg": {
+  "file": "9f622e82e74fdfce.svg",
+  "sha256": "9f622e82e74fdfce4dcf06684b7892849b1b8a62417cb324e32b2ec2314e7d7f"
+ },
+ "https://s3-symbol-logo.tradingview.com/bank-of-japan-npv.svg": {
+  "file": "71bd4f6c1dfbbc8f.svg",
+  "sha256": "71bd4f6c1dfbbc8fd2f30ebc087f2950617321af36b3c6dfb1f0f0b128d5542a"
+ },
+ "https://s3-symbol-logo.tradingview.com/country/US.svg": {
+  "file": "71bfd6b1db0f03e8.svg",
+  "sha256": "71bfd6b1db0f03e8ad00d7951a2ec80d684450490bae344b9a0e33141e9264b0"
+ },
+ "https://s3-symbol-logo.tradingview.com/country/GB.svg": {
+  "file": "b3e463d925abc879.svg",
+  "sha256": "b3e463d925abc879f5b76428144c0da44bc02fae2188f71bc9e7aa7ab6f46037"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/nikkei-225.svg": {
+  "file": "484058eacb7fc403.svg",
+  "sha256": "484058eacb7fc4034c70b5e1541a650962c35f4a6fe1c341d3b45627f0a66f12"
+ },
+ "https://s3-symbol-logo.tradingview.com/commodity/rubber.svg": {
+  "file": "d287e1fea2b9669b.svg",
+  "sha256": "d287e1fea2b9669bb931d06a7260097b3adcd075dedbc3195347a9b3e2a11aae"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/sse-composite.svg": {
+  "file": "f162ce6264cb678e.svg",
+  "sha256": "f162ce6264cb678e2e80e46f79a999ceecd3c4561f6eee7bcd334790ec45326b"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/ftse-100-index.svg": {
+  "file": "7a349f89f935c432.svg",
+  "sha256": "7a349f89f935c432b1c34e1f202a8b3d1cd14902c7b7caa3b7210d736139f4be"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/dax.svg": {
+  "file": "238f2f72cb8dc505.svg",
+  "sha256": "238f2f72cb8dc50543e1fd0f25bdfe8677c1166cc5cf0fee50b771474174f9fb"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/cac-40.svg": {
+  "file": "1200790586dc7e74.svg",
+  "sha256": "1200790586dc7e7408aea1c56cce29e41d0e2da2443d3de76c5db26e2e0a4727"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto-total-market-cap.svg": {
+  "file": "c74efbe348f35c5f.svg",
+  "sha256": "c74efbe348f35c5fd27b162d8fe640ebb3131001687d83c8fa57d27804dc66d6"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCETH.svg": {
+  "file": "de92a8cf9812de5a.svg",
+  "sha256": "de92a8cf9812de5a645ec6e45df7843458c106187045b6f94f431bbc2d1a703b"
+ },
+ "https://s3-symbol-logo.tradingview.com/natural-gas.svg": {
+  "file": "0938d089e9b52d95.svg",
+  "sha256": "0938d089e9b52d95643f8e5b1dbfd1e7535a9f9392153d024a8fab9fd7420ec4"
+ },
+ "https://s3-symbol-logo.tradingview.com/metal/copper.svg": {
+  "file": "654b57e2c1230103.svg",
+  "sha256": "654b57e2c1230103bd6374f786e0b988014e2fc6c0793c11b9977d0990483f40"
+ },
+ "https://s3-symbol-logo.tradingview.com/openai.svg": {
+  "file": "cc7c5fd26f1b2971.svg",
+  "sha256": "cc7c5fd26f1b29711bb06aab7a996b70c72de91b0ecd8a3aa3b314f5e1914dd1"
+ },
+ "https://s3-symbol-logo.tradingview.com/anduril.svg": {
+  "file": "a1cc540fe8c79312.svg",
+  "sha256": "a1cc540fe8c79312337450c5bba8a89148327783594a12984c351a705c2cc477"
+ },
+ "https://s3-symbol-logo.tradingview.com/revolut.svg": {
+  "file": "019a8b909a35bc39.svg",
+  "sha256": "019a8b909a35bc3905d84dd939d0b85695d280d961af2bd8bd6a0a159fb3560b"
+ },
+ "https://s3-symbol-logo.tradingview.com/stripe.svg": {
+  "file": "f83122d7fe13d209.svg",
+  "sha256": "f83122d7fe13d209029bd500a957fb080b0c613a59425fc13ca7e4641639bef2"
+ },
+ "https://s3-symbol-logo.tradingview.com/sector/technology.svg": {
+  "file": "d78965e692b45aae.svg",
+  "sha256": "d78965e692b45aae94f56ddfec10fa503a8d5264d53529ad49f1a89072227dba"
+ },
+ "https://s3-symbol-logo.tradingview.com/indices/nifty-50.svg": {
+  "file": "4042746444b3ce5f.svg",
+  "sha256": "4042746444b3ce5f2f0471a13c4667c7d65961fc6c51afb3c11657785071602e"
+ },
+ "https://s3-symbol-logo.tradingview.com/country/JP.svg": {
+  "file": "5f3493794d3ba827.svg",
+  "sha256": "5f3493794d3ba827510c6ccad5840ad7ee6735fb7ad48cdf9ac2b6f397c4376c"
+ },
+ "https://s3-symbol-logo.tradingview.com/palantir.svg": {
+  "file": "47b2b846d1d7ede5.svg",
+  "sha256": "47b2b846d1d7ede5d710b5176ba46803d41c3903499da6fadfd7958f1c077bbb"
+ },
+ "https://s3-symbol-logo.tradingview.com/vaneck.svg": {
+  "file": "842fd94af875bd6e.svg",
+  "sha256": "842fd94af875bd6ea9609050c74568a240a477df7fd19ba1aa944b92cc7eac61"
+ },
+ "https://s3-symbol-logo.tradingview.com/coreweave.svg": {
+  "file": "4fa3007837106b69.svg",
+  "sha256": "4fa3007837106b699173fe3b2047ba654cbaa20339e4a59995a476154c7d0e2f"
+ },
+ "https://s3-symbol-logo.tradingview.com/cerebras-systems.svg": {
+  "file": "70f9eb50a0ac926a.svg",
+  "sha256": "70f9eb50a0ac926a3e159309964c83d5cf25d5275baf9ac11a0eca1a30714b6c"
+ },
+ "https://s3-symbol-logo.tradingview.com/aeye.svg": {
+  "file": "fa9dd0fc6c0228b2.svg",
+  "sha256": "fa9dd0fc6c0228b28c2a6bebba25995c0bfd890247a9ddc4407bb2f461cc37ee"
+ },
+ "https://s3-symbol-logo.tradingview.com/sandisk.svg": {
+  "file": "a06cddc6b34ef912.svg",
+  "sha256": "a06cddc6b34ef912b1fab4e7c50fda043e5e36c13ce0bbd5d827266df336b03f"
+ },
+ "https://s3-symbol-logo.tradingview.com/skillsoft.svg": {
+  "file": "f1a24026d8af2095.svg",
+  "sha256": "f1a24026d8af2095fcdfd1809dd94646c985f9e43a4d9e030f614214e943040f"
+ },
+ "https://s3-symbol-logo.tradingview.com/jabil.svg": {
+  "file": "789c1f4c439d945c.svg",
+  "sha256": "789c1f4c439d945c26579f3e231c3f9dc81dfc92581b37d9320d41e612c2b269"
+ },
+ "https://s3-symbol-logo.tradingview.com/webster-financial.svg": {
+  "file": "b10de179bb2acdec.svg",
+  "sha256": "b10de179bb2acdecd40dc89e9213fded4c686a5f100c613555f6496603cf2ec6"
+ },
+ "https://s3-symbol-logo.tradingview.com/nebius-group-nv.svg": {
+  "file": "94a387f10444e5bf.svg",
+  "sha256": "94a387f10444e5bfd4114b5b740ac6af39b2300d9ec25db057c97764bd8b10d3"
+ },
+ "https://s3-symbol-logo.tradingview.com/visa.svg": {
+  "file": "23088b0844e4a790.svg",
+  "sha256": "23088b0844e4a7903d716095acab750c216c3bbf2df3ecbb9ad1af04f8900b52"
+ },
+ "https://s3-symbol-logo.tradingview.com/larimar-therapeutics.svg": {
+  "file": "4af840a7333743f5.svg",
+  "sha256": "4af840a7333743f536ef9dfb7a226dfd48338cb8d779c1d4dd8598ea63492373"
+ },
+ "https://s3-symbol-logo.tradingview.com/archer-aviation.svg": {
+  "file": "9d99f872b3cfe3dd.svg",
+  "sha256": "9d99f872b3cfe3dd9fdba22c724e953fb0faf4d6e52b9c19f161ab80a881f3c4"
+ },
+ "https://s3-symbol-logo.tradingview.com/phillips-66.svg": {
+  "file": "8a04f7d46666d4bd.svg",
+  "sha256": "8a04f7d46666d4bd93bbda7a7bf942ae34990cc1f1a2b61f130c84a64d8b3171"
+ },
+ "https://s3-symbol-logo.tradingview.com/minimed.svg": {
+  "file": "51f061c54ac48886.svg",
+  "sha256": "51f061c54ac48886bfdb64158063e8e0e0ad0fb192fd6e5e4e8fdddaa07368ec"
+ },
+ "https://s3-symbol-logo.tradingview.com/apple.svg": {
+  "file": "92c90a9fad411e17.svg",
+  "sha256": "92c90a9fad411e1735a51e42c34537725149bf0962aa30d593fe5f311be8d1bc"
+ },
+ "https://s3-symbol-logo.tradingview.com/spacex.svg": {
+  "file": "c1aac4fb7aa9e82b.svg",
+  "sha256": "c1aac4fb7aa9e82b433dc97462e12dec7fa9902c49a455e0b657c529f1b21faf"
+ },
+ "https://s3-symbol-logo.tradingview.com/hang-feng-technology-innovation-co-ltd.svg": {
+  "file": "a96abbe026c75d4c.svg",
+  "sha256": "a96abbe026c75d4cd24d3b2a4497cb13707a1dcac5859d5c06fc7cf6e8abd778"
+ },
+ "https://s3-symbol-logo.tradingview.com/caesarstone-ltd.svg": {
+  "file": "601ca309ccf07afe.svg",
+  "sha256": "601ca309ccf07afe7396d85710d1defcf078bbf5d96f70ff3dd987a06c99aef8"
+ },
+ "https://s3-symbol-logo.tradingview.com/alpha-modus.svg": {
+  "file": "366f6a7c3b3bb9f4.svg",
+  "sha256": "366f6a7c3b3bb9f4fdfab91267b9329876db6da2cef0eb21d44efaeae7fae2a6"
+ },
+ "https://s3-symbol-logo.tradingview.com/cloudastructure.svg": {
+  "file": "24c4ac5ded06e895.svg",
+  "sha256": "24c4ac5ded06e89588619554293aedd494067cfe29ddf58f37b95605fcfbfd43"
+ },
+ "https://s3-symbol-logo.tradingview.com/smj-international.svg": {
+  "file": "192536b2446a88b4.svg",
+  "sha256": "192536b2446a88b42ee65c45c3833edbd73c99824040491c05b551fb98eee73f"
+ },
+ "https://s3-symbol-logo.tradingview.com/nexalin-technology.svg": {
+  "file": "c7b90343088c1b65.svg",
+  "sha256": "c7b90343088c1b65ddc8d17c184e4989278445108f5d135d09a63dcd44ec509a"
+ },
+ "https://s3-symbol-logo.tradingview.com/herman-miller.svg": {
+  "file": "f79cce2b72a9fa63.svg",
+  "sha256": "f79cce2b72a9fa633430cf0c44ab4c587d556a965037c5ea72c3dd6f24e613a0"
+ },
+ "https://s3-symbol-logo.tradingview.com/lennar.svg": {
+  "file": "1e010dbcfc780b38.svg",
+  "sha256": "1e010dbcfc780b3828cf321a5419e16af817e43cd9885aa70b6e965804703b65"
+ },
+ "https://s3-symbol-logo.tradingview.com/factset-research-systems.svg": {
+  "file": "bec8caa385574316.svg",
+  "sha256": "bec8caa385574316636f5e94d1ed998e8d8b856399a6b5f3f84e0769de00b9f4"
+ },
+ "https://s3-symbol-logo.tradingview.com/accenture.svg": {
+  "file": "07d99b89a09ac7b8.svg",
+  "sha256": "07d99b89a09ac7b80e1b97e9f0f3b0e7651a126724af581a7da424cab058371b"
+ },
+ "https://s3-symbol-logo.tradingview.com/general-mills.svg": {
+  "file": "bdbcebd5bd9cf351.svg",
+  "sha256": "bdbcebd5bd9cf351c88fe83551c118892311149c9b632275138b1ecbd48d3356"
+ },
+ "https://s3-symbol-logo.tradingview.com/cintas.svg": {
+  "file": "ccf27af491432182.svg",
+  "sha256": "ccf27af491432182ff5bed188030539b11f69f421b9211d98ff51e58e81ab4e3"
+ },
+ "https://s3-symbol-logo.tradingview.com/connectm-technology-solutions.svg": {
+  "file": "5fbc5777fe2cad63.svg",
+  "sha256": "5fbc5777fe2cad63a91776bfab453ec6713423510db39cadc5399f355d47e7ba"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCNOT.svg": {
+  "file": "f945e6d14a1a9629.svg",
+  "sha256": "f945e6d14a1a9629fe2ece8606b62b452a409361724ea128a79353a157cdb04d"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCCLOY.svg": {
+  "file": "f3a5253bbbabc620.svg",
+  "sha256": "f3a5253bbbabc6207fed20bb965f51a8e4d08d46aabaf38926d15dbc85879d53"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCENA.svg": {
+  "file": "4b4d840a6841b06c.svg",
+  "sha256": "4b4d840a6841b06cb169d32b2373efcd847c5996aa2dd264d4d04454b56cbe9c"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCINIT.svg": {
+  "file": "6f08e1e0c768320a.svg",
+  "sha256": "6f08e1e0c768320a7af54849cd318ba0d6cb9d8003a767de84bb1e7b041a6805"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCPEPE.svg": {
+  "file": "5fe4ab9970253fb7.svg",
+  "sha256": "5fe4ab9970253fb7122357af8608bd12f91ce255d6304bd554f98355b23506b9"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCAAVE.svg": {
+  "file": "1c37bd76f51fc899.svg",
+  "sha256": "1c37bd76f51fc899b52a5ab97b654238aeb4cd52f29a653c477e2af090975933"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCLINK.svg": {
+  "file": "5391852a69b46891.svg",
+  "sha256": "5391852a69b4689127e73c158bc23277ee13f3c1f41ee2946cd0ce35d9c141a2"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCLITL.svg": {
+  "file": "1b71e2d84476cf45.svg",
+  "sha256": "1b71e2d84476cf45c2acba888305425ca17b4c8c9e6d317e57bf00b734fa189f"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCPUMPF.svg": {
+  "file": "6af9d9661b048e01.svg",
+  "sha256": "6af9d9661b048e015846d7dc82d4a0f94bbc76ac22d5baf59a7306226c9dc827"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCWLDW.svg": {
+  "file": "976f89dd10b33711.svg",
+  "sha256": "976f89dd10b337119caabcfbd2eac1765d2862b4c581974a8b0cc5707c8f5fb1"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCSOL.svg": {
+  "file": "0141d7d255194770.svg",
+  "sha256": "0141d7d255194770d361e5414081a991f8b42663fc3390c2acf1501cb6766959"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCTEL.svg": {
+  "file": "deedb592dad401e3.svg",
+  "sha256": "deedb592dad401e315d53fd04cd037b68d091eb593e4f0e0e6693afd5d99ba70"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCEGLD.svg": {
+  "file": "cbbe8e2c6d6eb134.svg",
+  "sha256": "cbbe8e2c6d6eb134712537834ba64d6d0dddce6333c4d84c42ec86d255bbcda8"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCSENTIE.svg": {
+  "file": "99b74154edc3f3b6.svg",
+  "sha256": "99b74154edc3f3b6708bc0f27e252e556a3a9a9a4e06f9109c2e31b02f8d4107"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCFF.svg": {
+  "file": "eb78865b6214a13b.svg",
+  "sha256": "eb78865b6214a13b2838cc962720b4fbe7d171313453918772e058b0d74cf5a8"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCAKT.svg": {
+  "file": "40e668c52fed332a.svg",
+  "sha256": "40e668c52fed332ab9fae453fd140a260c701b0e4ba554ec9ddeddd9352ca96d"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCGENIUS.svg": {
+  "file": "b039e038460aef4d.svg",
+  "sha256": "b039e038460aef4d71fbab623b2d27e4a16f4dec4a9e47c5a22e68e1af8b2fef"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCO1.svg": {
+  "file": "694e8bd9fe585194.svg",
+  "sha256": "694e8bd9fe58519471bd10c5262543da6484dab73149b08875d6d665a99fe3d5"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCFIGHT3.svg": {
+  "file": "a562c893d8bd829e.svg",
+  "sha256": "a562c893d8bd829eafc6439f308b660cac4e58e25ae00bc79cf8cef3fa3ffd5d"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCZBCN.svg": {
+  "file": "204ab0e47625fd5a.svg",
+  "sha256": "204ab0e47625fd5a80ddf171eb99fd3e0a2c4000d096b3fded2df532a23ecb58"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCCAP7.svg": {
+  "file": "2176460c65dfe17e.svg",
+  "sha256": "2176460c65dfe17e256498ce44f5aa598cecfd36c98b4f33e0544c863e0e353b"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCPIEVERSE.svg": {
+  "file": "5a9dda8513823749.svg",
+  "sha256": "5a9dda85138237499e4298f3b0b9f01ca4008b4052a1538ed5452f93dba383fc"
+ },
+ "https://s3-symbol-logo.tradingview.com/crypto/XTVCMEMECORE.svg": {
+  "file": "bdd839503d735cb4.svg",
+  "sha256": "bdd839503d735cb4df59c283ff9eb756a01a9991d8711ce5a05574855778be55"
+ },
+ "https://s3-symbol-logo.tradingview.com/gasoline.svg": {
+  "file": "2459aee7282936c7.svg",
+  "sha256": "2459aee7282936c77a39a097c373a50cf16d7921fdbf80250f95d53640ac4bcb"
+ },
+ "https://s3-symbol-logo.tradingview.com/alcohol.svg": {
+  "file": "0255c699afb4ccb5.svg",
+  "sha256": "0255c699afb4ccb5a4148f52619fd0977cb54e254bdeb7b5b898c29aedb35b87"
+ },
+ "https://s3-symbol-logo.tradingview.com/metal/silver.svg": {
+  "file": "73fc3f194fea7578.svg",
+  "sha256": "73fc3f194fea75788959fbf4099dba6c48fcd70deef2293d7d797fe697671764"
+ },
+ "https://s3-symbol-logo.tradingview.com/metal/platinum.svg": {
+  "file": "eda2b4908ca32082.svg",
+  "sha256": "eda2b4908ca3208213241ac9c7d268be0dd6080735ff7af571cce81a1f1de643"
+ },
+ "https://s3-symbol-logo.tradingview.com/metal/palladium.svg": {
+  "file": "0a301b529915083f.svg",
+  "sha256": "0a301b529915083fb5f915cbae182281602c19013aa333ac3c58e2186120eec6"
+ },
+ "https://s3-symbol-logo.tradingview.com/metal/aluminum.svg": {
+  "file": "d0abaa4902bb7ca7.svg",
+  "sha256": "d0abaa4902bb7ca724b0023e5bb55706d82b70d2228f1305ca3171f84ee29689"
+ },
+ "https://s3-symbol-logo.tradingview.com/country/CA.svg": {
+  "file": "4fb8085bfd098cb5.svg",
+  "sha256": "4fb8085bfd098cb58f6c39c7c724b34d4354b8efb5135ecf762a6be5ab6677a2"
+ }
+}

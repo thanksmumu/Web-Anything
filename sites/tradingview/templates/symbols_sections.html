@@ -1,0 +1,28 @@
+<section class="wc-subsection">
+{% if tab=='news' %}
+<h2>Headlines</h2>
+<div class="wc-topic-list" aria-label="News providers"><button class="selected" data-provider="">All</button>{% for provider in instrument_section.headlines|map(attribute='provider')|unique %}<button data-provider="{{ provider }}">{{ provider }}</button>{% endfor %}</div>
+<div class="wc-headline-list">
+{% for headline in instrument_section.headlines %}
+<div class="wc-headline" data-source="{{ headline.provider }}">
+<time title="{{ headline.stamp }}">{{ headline.age }}</time>
+<a class="wc-stack" href="/symbols/{{ current.slug }}/" aria-label="{{ current.name }}">{% for logo in headline.logos %}<img src="{{ logo }}" alt="">{% else %}<img src="{{ current.logo }}" alt="">{% endfor %}</a>
+<a class="wc-headline-link" href="{{ headline.href }}">{{ headline.title }}</a><span>{{ headline.provider }}</span>
+</div>
+{% endfor %}</div>
+{% elif tab in ['ideas','community'] %}
+<h2>In-depth trading ideas</h2>
+<p class="wc-explainer">Discover detailed market analysis from traders. See how others approach this instrument, compare different strategies, and discover perspectives that can shape your own view.</p>
+<div class="wc-idea-tools"><button class="selected" data-community-view="ideas">Trade ideas</button><button data-community-view="minds">Minds</button><button class="wb-btn" data-community-video aria-pressed="false">{{ wb_icon('idea6') }} Videos only</button><div><button aria-label="Most recent" data-community-sort="recent">{{ wb_icon('idea7') }}</button><button class="selected" aria-label="Most popular" data-community-sort="popular">{{ wb_icon('idea8') }}</button></div></div>
+<div data-community-grid>{{ cards(instrument_ideas or stories) }}</div><p hidden data-community-empty></p>
+{% elif tab=='technicals' and instrument_section.ratings %}
+<h2>Indicators' summary</h2>
+<p class="wc-explainer">See technical analysis overview for the selected timeframe. It includes key data from moving averages, oscillators, and pivots — all summed up in the Summary gauge, where you can instantly see whether indicators suggest a buy, sell, or neutral signal. Learn more about how these signals are formed with <a href="/support/solutions/43000614331/">Technical Ratings</a>.</p>
+<div class="wc-intervals">{% for label in ['1 minute','5 minutes','15 minutes','30 minutes','1 hour','2 hours','4 hours','1 day','1 week','1 month'] %}<button data-summary-period="{{ loop.index0 }}" class="{{ 'selected' if label=='1 day' }}" aria-pressed="{{ 'true' if label=='1 day' else 'false' }}">{{ label }}</button>{% endfor %}</div>
+<div class="wc-rating-grid" data-default-ratings='{{ instrument_section.ratings|tojson }}'>
+{% for rating,sell,neutral,buy in instrument_section.ratings %}
+<section><div class="wb-meter" style="--turn:{{ {'Strong sell':-162,'Sell':-126,'Buy':-54,'Strong buy':-18}.get(rating,-90) }}deg">{% include '_gauge.html' %}</div><h3>{{ ['Oscillators','Summary','Moving Averages'][loop.index0] }}</h3><strong>{{ rating }}</strong><div>{% for label,value in [('Sell',sell),('Neutral',neutral),('Buy',buy)] %}<span>{{ label }}<b>{{ value }}</b></span>{% endfor %}</div></section>
+{% endfor %}</div>
+<div class="wc-tech-tables">{% for table in instrument_section.tables %}<div><h3>{{ ['Oscillators','Moving Averages','Pivots'][loop.index0] }}</h3><table>{% for row in table %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</table></div>{% endfor %}</div>
+{% endif %}
+</section>

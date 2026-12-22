@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block title %}Pine Screener — TradingView{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css">{% endblock %}
+{% block content %}<section class="hub">Pine Screener<h1>Untitled screen</h1><nav><button data-open-search>S&amp;P 500</button><details><summary>Add indicator</summary>{% for item in indicators %}<a href="{{ item.href }}">{{ item.title }}</a>{% endfor %}</details></nav><hr>Symbol<div class="hub-center"><div class="illustration-Y4e0XrWD"></div><h3>No symbols match your filters</h3>Ease up on those filters or reset them.</div></section>{% endblock %}

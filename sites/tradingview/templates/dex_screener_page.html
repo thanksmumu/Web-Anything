@@ -1,0 +1,18 @@
+{% extends 'u_layout.html' %}
+{% from 'u_art.html' import art %}
+{% block title %}DEX Screener — TradingView{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_c/art.css">{% endblock %}
+{% block footer %}{% endblock %}
+{% block surface %}
+<section class="ax-workspace ax-dex" data-options='{{ options|tojson }}'>
+ <details><summary>DEX Screener {{ art('dex_screener16') }}</summary><div class="ax-menu"><a href="/bond-screener/">Bond Screener</a><a href="/crypto-coins-screener/">Crypto Coins Screener</a><a href="/screener/">Stock Screener</a></div></details>
+ {% set presets=['All pairs','Gainers','Top liquidity pools','Most traded pairs on Ethereum','Highest buy volume on Uniswap V3','Most active pools','Most buyers','Lots of sellers','Best performers on Arbitrum'] %}
+ <div class="ax-line"><details><summary><h1>All pairs</h1>{{ art('dex_screener11') }}</summary><div class="ax-menu">{% for preset in presets %}<button data-preset="{{ loop.index0 }}">{{ preset }}</button>{% endfor %}</div></details><span class="ax-space"></span><button title="Undo last action" data-undo disabled>{{ art('dex_screener12') }}</button><button title="Redo last action" data-redo disabled>{{ art('dex_screener13') }}</button><details><summary title="Screener settings" class="ax-border">{{ art('dex_screener7') }}</summary><div class="ax-menu ax-right"><button data-reset-dex>Reset options</button><button data-login>Save screen as…</button></div></details></div>
+ <div class="ax-line ax-presets">{% for preset in presets %}<button data-preset="{{ loop.index0 }}" title="{{ (options|list)[loop.index0] or preset }}" class="{{ 'ax-current' if loop.first }}">{{ preset }}</button>{% endfor %}</div>
+ <div class="ax-line ax-filters"><button data-login class="ax-border">Watchlist {{ art('heatmap_crypto6') }}</button><span data-applied></span><details><summary class="ax-border">{{ art('dex_screener1') }} Add filter</summary><div class="ax-menu">{% for name in ['Blockchain','Exchange','Price','Trading volume','Liquidity','Transactions','Traders','FDV','Tech rating'] %}<button data-filter>{{ name }}</button>{% endfor %}</div></details></div>
+ <div class="ax-line ax-dex-tabs"><details><summary title="View type">{{ art('dex_screener8') }}<span>Table</span>{{ art('heatmap_crypto6') }}</summary><div class="ax-menu"><button data-select>Table</button><button data-select>Chart</button></div></details>
+ {% for name in ['Overview','Performance','Technicals','Transactions','Trading volume','Traders'] %}<button data-dex-tab class="{{ 'ax-current' if loop.first }}">{{ name }}</button>{% endfor %}<span class="ax-space"></span><button class="ax-border" title="Refresh" data-refresh>{{ art('dex_screener9') }}</button><button class="ax-border" title="Maximize" data-full>{{ art('dex_screener10') }}</button></div>
+ <div class="ax-line ax-columns"><button aria-label="Search symbols" data-find>{{ art('dex_screener17') }}</button><input type="search" placeholder="Search symbol" hidden><div data-columns></div><details><summary title="Add column">{{ art('dex_screener1') }}</summary><div class="ax-menu ax-right">{% for col in ['Market cap','Volume','Unique buyers','Unique sellers'] %}<button data-column>{{ col }}</button>{% endfor %}</div></details></div>
+ <div class="ax-zero"><div class="illustration-Y4e0XrWD"></div><strong>No symbols match your filters</strong><span>Adjust the filters or <button data-reset-dex>reset</button> them to see results.</span></div>
+</section>
+{% endblock %}

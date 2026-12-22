@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block content %}
+<h1>{{title}}</h1><div class="tabline"></div>
+<section class="handoff"><h2>Zoom · {{title}}</h2><p>完整声明请查阅 Zoom 官方网站。</p>
+<p>{% for path,label in labels.items() if label!=title and path!='contact-sales' %}<a href="/{{path}}">{{'隐私' if path=='privacy' else label}}</a>　{% endfor %}</p>
+<a class="primary" href="/profile/privacy">数据与隐私</a>　<a href="/myhome">返回主页</a></section>
+{% endblock %}

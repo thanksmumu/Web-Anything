@@ -1,0 +1,5 @@
+{% extends 'u_layout.html' %}
+{% block title %}{{ name }} — TradingView{% endblock %}
+{% block surface %}<div class="ua-page"><section class="ua-name"><h1>{{ name }}</h1><button class="ua-primary" data-login>Follow</button></section>
+{% for connection in connections %}<div class="ua-person"><img src="{{ connection.avatar }}" alt=""><a href="/u/{{ connection.author }}/">{{ 'Following' if connection.kind=='followers' else 'Followed by' }} {{ connection.author }}</a></div>{% endfor %}
+<div class="ua-controls"><a class="ua-primary" href="/ideas/">See community ideas</a><a href="/scripts/">Scripts</a></div></div>{% endblock %}

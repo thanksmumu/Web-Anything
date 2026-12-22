@@ -1,0 +1,179 @@
+{
+  "bio": "Computer Engineering graduate exploring Machine Learning, AI, and data-driven solutions. Building, learning, and improving with every notebook",
+  "datasets": [
+    {
+      "href": "/datasets/sarveshchhetri/student-lifestyle-vs-academic-performance-dataset",
+      "title": "Student Lifestyle & GPA Prediction Dataset",
+      "votes": 33,
+      "medal": "silver",
+      "details": {
+        "owner": "Sarvesh Chhetri",
+        "byline": "Sarvesh Chhetri",
+        "description": "Compare study time, sleep and extracurricular activities with GPA. Each row describes one student. Use GPA as a regression target and keep the student identifier out of the feature set.",
+        "tags": [
+          "Education",
+          "Regression"
+        ],
+        "filename": "student_lifestyle.csv",
+        "preview": [
+          [
+            "Student_ID",
+            "Study_Hours",
+            "Sleep_Hours",
+            "Activity_Hours",
+            "GPA"
+          ],
+          [
+            1,
+            5.5,
+            7,
+            1,
+            3.45
+          ],
+          [
+            2,
+            4,
+            8,
+            2.5,
+            3.12
+          ],
+          [
+            3,
+            7,
+            6.5,
+            1.5,
+            3.78
+          ],
+          [
+            4,
+            3,
+            8,
+            2,
+            2.97
+          ]
+        ],
+        "icon": "/static/wave2_a/c1e7272e144eb0d1f3e6ea7f.jpg",
+        "time": "8 months ago",
+        "meta": "1 File (CSV) · 5 columns",
+        "usability": "8.82",
+        "license": "CC0: Public Domain"
+      }
+    },
+    {
+      "href": "/datasets/sarveshchhetri/athlete-recovery-and-biometric-performance-dataset",
+      "title": "Athlete Recovery & Biometric Performance Dataset",
+      "votes": 35,
+      "medal": "silver",
+      "details": {
+        "owner": "Sarvesh Chhetri",
+        "byline": "Sarvesh Chhetri",
+        "description": "Explore the relationship between training load, resting heart rate and recovery. Compare daily measurements within each athlete before predicting the next recovery score.",
+        "tags": [
+          "Sports",
+          "Health"
+        ],
+        "filename": "athlete_recovery.csv",
+        "preview": [
+          [
+            "Athlete_ID",
+            "Sleep_Hours",
+            "Resting_HR",
+            "HRV_ms",
+            "Recovery_Score"
+          ],
+          [
+            17,
+            7.5,
+            55,
+            71,
+            84
+          ],
+          [
+            21,
+            6,
+            61,
+            44,
+            63
+          ],
+          [
+            34,
+            8.5,
+            48,
+            92,
+            95
+          ],
+          [
+            42,
+            5.5,
+            65,
+            37,
+            51
+          ]
+        ],
+        "icon": "/static/wave2_a/ff211ea9c3fa2d849d4b3add.jpg",
+        "time": "8 months ago",
+        "meta": "1 File (CSV) · 5 columns",
+        "usability": "8.82",
+        "license": "CC0: Public Domain"
+      }
+    },
+    {
+      "href": "/datasets/sarveshchhetri/ev-battery-failure-prediction-dataset-200k",
+      "title": "EV Battery Failure Prediction Dataset (200K)",
+      "votes": 30,
+      "medal": "bronze",
+      "details": {
+        "owner": "Sarvesh Chhetri",
+        "byline": "Sarvesh Chhetri",
+        "description": "Study battery health across charge cycles and operating temperatures. Predict the failure indicator from measurements taken before failure. Use a chronological split to evaluate how well a model generalizes to older batteries.",
+        "tags": [
+          "Engineering",
+          "Classification"
+        ],
+        "filename": "ev_battery.csv",
+        "preview": [
+          [
+            "Battery_ID",
+            "Cycles",
+            "Temp_C",
+            "Voltage_V",
+            "Failure"
+          ],
+          [
+            31,
+            285,
+            28.7,
+            3.89,
+            0
+          ],
+          [
+            44,
+            1062,
+            45.1,
+            3.24,
+            1
+          ],
+          [
+            52,
+            421,
+            31.2,
+            3.75,
+            0
+          ],
+          [
+            73,
+            793,
+            38.9,
+            3.59,
+            0
+          ]
+        ],
+        "icon": "/static/wave2_a/0292b2b435ae1c0a71ad39eb.png",
+        "time": "5 months ago",
+        "meta": "1 File (CSV) · 5 columns",
+        "usability": "8.82",
+        "license": "CC0: Public Domain"
+      }
+    }
+  ]
+}

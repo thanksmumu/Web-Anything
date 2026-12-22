@@ -1,0 +1,64 @@
+{% from '_icons.html' import icon %}
+<header class="tv-bar {{ 'tv-night' if active_nav in ('home','brokers') or dark_header }}">
+  <a class="tv-logo" href="/" aria-label="TradingView main page">{{ icon('brand') }}{{ icon('wordmark') }}</a>
+  <div class="tv-center">
+    <button class="tv-find" aria-label="Search">{{ icon('search') }}<span>Search (⌘K)</span></button>
+    <nav aria-label="Main navigation">
+      {% for item in nav_items %}
+      <div class="tv-navitem">
+        <a href="{{ item.href }}" class="{{ 'tv-active' if active_nav == item.key }}" data-nav aria-controls="nav-{{ item.key }}" aria-expanded="false">{{ item.label }}</a>
+        <div class="tv-pop" id="nav-{{ item.key }}" aria-label="{{ item.label }} menu" hidden>
+          {% for entry in item.links %}
+          {% if item.key=='more' and entry.label=='About' %}<small>Company</small>{% endif %}
+          {% if item.key=='products' and loop.index==2 %}<small>Individual tools</small>{% elif item.key=='products' and loop.index==9 %}<small>About</small>{% endif %}
+          <div class="tv-entry">
+            {% if entry.children %}<button data-nav aria-controls="nav-{{ item.key }}-{{ loop.index }}" aria-expanded="false">{{ icon(entry.icon) }}<span>{{ entry.label }}</span>{{ icon('next') }}</button>
+            <div class="tv-sub" id="nav-{{ item.key }}-{{ loop.index }}" hidden>{% for text,href in entry.children %}<a href="{{ destination(href,text) }}">{{ text }}</a>{% endfor %}</div>
+            {% else %}<a href="{{ destination(entry.href,entry.label) }}">{{ icon(entry.icon) }}<span>{{ entry.label }}{% if entry.subtitle %}<em>{{ entry.subtitle }}</em>{% endif %}</span></a>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="tv-actions">
+    <button aria-label="Open language menu" data-popup="tv-languages">{{ icon('globe') }}<span>{{ shell_prefs.language }}</span></button>
+    <button aria-label="Open user menu" data-popup="tv-account">{{ icon('user') }}</button>
+    {% if not pricing %}<a class="tv-slash" href="{{ destination('/pricing/?source=header_go_pro_button&feature=start_free_trial','Get started') }}">Get started</a>{% endif %}
+    <div class="tv-pop" id="tv-languages" hidden>
+      {% for code,title in [('EN','English'),('IN','English (India)'),('DE','Deutsch'),('FR','Français'),('ES','Español'),('IT','Italiano'),('PT','Português'),('TR','Türkçe'),('RU','Русский'),('JP','日本語'),('KR','한국어'),('CN','简体中文'),('TW','繁體中文'),('AR','العربية')] %}<button data-lang="{{ code }}">{{ title }}</button>{% endfor %}
+    </div>
+    <div class="tv-pop" id="tv-account" hidden>
+      <button data-login>{{ icon('account0') }} Log in</button>
+      <a href="{{ destination('/support/knowledge-base/','Help') }}">{{ icon('account1') }} Help</a>
+      <a href="{{ destination('/support/whats-new/',"What's new") }}">{{ icon('account2') }} What's new</a>
+      <button data-theme-switch>{{ icon('account3') }} Dark color theme <input tabindex="-1" type="checkbox" {{ 'checked' if shell_prefs.theme=='dark' }}></button>
+    </div>
+  </div>
+</header>
+<dialog id="tv-search" {{ 'data-start' if show_search }}>
+  <div class="tv-input"><label>{{ icon('search') }}<input type="text" autocomplete="off" value="{{ search_value|default('') }}" placeholder="Symbol, ISIN, or CUSIP" aria-label="Search symbols"><button data-clear>Clear</button><button data-close aria-label="Close">×</button></label></div>
+  <section><div class="tv-tabs">{% for tab in ['Symbols','Ideas','Scripts','People','More'] %}<button class="{{ 'chosen' if loop.first }}">{{ tab }}</button>{% endfor %}</div>
+    <div class="tv-filters">{% for tab in ['All','Stocks','Funds','Futures','Forex','Crypto','Indices','Bonds','Economy','Options','More'] %}<button class="{{ 'chosen' if loop.first }}">{{ tab }}</button>{% endfor %}</div>
+    <div id="tv-results" aria-live="polite">{% for match in matches %}<a href="{{ destination(match.href,match.title,match.id) }}"><span><b>{{ match.title }}</b></span><span>{{ match.description }}</span></a>{% endfor %}</div>
+  </section>
+</dialog>
+{% from '_product_icons.html' import product_icon %}
+<dialog id="tv-login" class="tv-access"><div class="access-art">Look first / Then leap.</div><section>
+<div class="access-mark">{{ product_icon('login-settled59') }}</div><button aria-label="Close" data-close>×</button>
+<div class="access-main"><h2>Log in</h2><div class="access-providers">{% for provider in ['Google','Facebook','X','Yahoo','Apple','LinkedIn'] %}<button data-method="{{ provider }}" aria-label="{{ provider }}">{{ product_icon('login-settled'~(loop.index0+61)) }}{{ provider if loop.index<3 }}</button>{% endfor %}</div><p>or</p><button data-method="Email">{{ product_icon('login-settled67') }}Email</button></div>
+<footer>Do not have an account? <button data-signup>Sign up</button></footer></section></dialog>
+{% from 'u_icons.html' import mark %}
+<template id="ua-access">
+  <form class="ua-email" method="post" action="/api/wave2-a/login" autocomplete="off">
+    <button type="button" data-access-back aria-label="Back">{{ mark('down') }}</button>
+    <h2>Log in with email</h2>
+    <label>Email or Username<input name="username" required maxlength="100" autocomplete="off"></label>
+    <label class="ua-password">Password<input type="password" required maxlength="128" name="password" autocomplete="off"><button type="button" data-visibility aria-label="Show password" aria-pressed="false">{{ product_icon('password-visibility') }}</button></label>
+    <button type="button" data-recovery>I forgot password or can't log in</button>
+    <label><input name="remember" type="checkbox" checked> Remember me</label>
+    <div role="alert"></div><button class="ua-primary" type="submit">Log in</button>
+  </form>
+</template>
+{% if current_user.signed_in %}<template id="ua-signed-in"><button data-logout>Log out</button></template>{% endif %}

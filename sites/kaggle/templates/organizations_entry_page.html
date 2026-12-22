@@ -1,0 +1,4 @@
+{% extends 'work_shared.html' %}
+{% block panel %}<article class="wc-post">
+{% if member %}<a class="wc-link" href="/organizations/{{ member.org }}/members">{{ organization.title }} · Members</a><h1>{% if member.image %}<img src="{{ member.image }}" width="64" height="64" alt="">{% endif %} {{ member.name }}</h1><a href="/organizations/{{ member.org }}" class="wc-link">{{ organization.title }}</a>
+{% else %}<a class="wc-link" href="/organizations/google/{{ record.section }}">Google · {{ record.section|capitalize }}</a><h1>{{ record.title }}</h1><p>{{ record.description }}</p>{% if record.section!='competitions' %}{{ vote(record,'directory') }}{% endif %}{% endif %}</article>{% endblock %}

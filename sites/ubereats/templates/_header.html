@@ -1,0 +1,9 @@
+<header class="ue-header">
+{% if not about %}<button data-open="ue-menu" aria-label="Main navigation menu">{{icon('menu' if modern else 'hamburger')}}</button>{% endif %}
+<a href="/" aria-label="Uber Eats Home">{% if modern %}{{icon('logo',16,90)}}{% else %}<img width="{{153 if about else 89}}" alt="Uber Eats" src="/static/base/{{'about-logo' if about else 'logo'}}.svg">{% endif %}</a>
+{% if about %}<button class="about-lang" data-open="languages">{{icon('globe',16)}} {{'ES' if spanish else 'EN'}}</button><a href="{{destination('/signin')}}" class="pill dark">Sign in</a>
+{% elif not home and not brand %}<button class="ue-address" data-open="ue-address">{{icon('point')}} <span>{{prefs.address or 'Enter delivery address'}}</span> {{icon('chevron',16)}}</button>{% endif %}
+{% if signed_out %}<a href="/signin" class="guest-login">Sign in</a>
+{% elif kind or recovery or request.path.startswith(('/shopping','/product/')) or request.path in ['/pickup/near-me','/meal-plan/create/new'] or (shop and (not shop.fee or restaurant or shop.name=='Gopuff' or bare_target or product)) or invite %}
+{% if invite %}<a href="/ride" class="pill ride">Get a ride {{icon('arrow',14)}}</a>{% endif %}<a href="/signin" class="guest-login">Log in</a><a href="/signup" class="pill {{'dark' if invite}}">Sign up</a>{% endif %}
+</header>

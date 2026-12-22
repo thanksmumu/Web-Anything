@@ -1,0 +1,13 @@
+{% extends 'r_layout.html' %}
+{% block community %}
+<main class="r-history"><a href="/r/buildapc/wiki/{{ revision }}/" aria-label="返回">{{ icon('arrow-back',24) }}</a>
+<h1>版本历史记录</h1><p>维基页面所有编辑内容的历史记录 <a href="/r/buildapc/wiki/{{ revision }}/">{{ revision }}</a></p>
+{% set ranges={'all':'所有时间','hour':'过去一小时','day':'过去一天','week':'过去一周','month':'过去一个月','year':'过去一年'} %}
+{% set period=request.args.get('t','year' if request.args.get('recent') else 'all') %}
+<div class="r-revision-nav"><button class="r-pill" data-menu="history-range">{{ ranges.get(period,'所有时间') }}{{ icon('caret-down') }}</button>
+<div class="rd-popup" id="history-range" hidden>{% for value,label in ranges.items() %}<a href="?t={{ value }}">{{ label }}</a>{% endfor %}</div>
+<span>{{ '1-1' if period=='all' else '0-0' }}</span>{% if period!='all' %}<a href="?t=all" aria-label="查看上一页">{{ icon('arrow-back') }}</a>{% else %}<button disabled aria-label="查看上一页">{{ icon('arrow-back') }}</button>{% endif %}<button disabled aria-label="查看下一页">{{ icon('arrow-back') }}</button></div>
+<table><thead><tr><th>时间</th><th>用户</th><th>备注</th></tr></thead><tbody>
+{% if period=='all' %}<tr>{% if revision=='index' %}<td>08:29<br>2012年12月12日</td><td><a class="r-user" href="/user/ZeroPaladn/">{% if portrait %}<img class="r-avatar" src="{{ portrait }}" alt="" width="32" height="32">{% endif %}u/ZeroPaladn</a></td>{% else %}<td>{{ '3年前' if revision=='livechat' else '10年前' }}</td><td><a href="/user/Rocket-Pilot/">u/Rocket-Pilot</a></td>{% endif %}<td></td></tr>{% else %}<tr><td colspan="3">暂无记录</td></tr>{% endif %}
+</tbody></table>{% include '_footer.html' %}</main>
+{% endblock %}

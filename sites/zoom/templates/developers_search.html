@@ -1,0 +1,5 @@
+{% extends 'developers_shell.html' %}{% block documentation %}
+<main class="mx-auto w-full max-w-page px-8 py-8"><h1 class="text-3xl font-semibold">Search documentation</h1>
+<form class="py-8"><input class="rounded-lg border border-border-subtle-neutral p-4" type="search" name="term" aria-label="Search documentation" value="{{term}}"> <button type="submit">Search</button></form>
+<section class="grid gap-4 py-8 md:grid-cols-2">{% for topic in topics %}<a class="rounded-lg border border-border-subtle-neutral p-4" href="{{topic.url}}"><h2>{{topic.title}}</h2><p>{{topic.description}}</p></a>{% else %}<p>No results for “{{term}}”</p>{% endfor %}</section></main>
+{% endblock %}

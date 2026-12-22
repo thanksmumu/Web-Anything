@@ -1,0 +1,17 @@
+{% set python=course.path=='/learn/python' %}{% set hours=5 if python else 4 %}
+<link rel="stylesheet" href="/static/wave2_a/course-layout.css">
+{% set units=2*done + (1 if course.reading and not lessons[course.reading-1].done else 0) %}
+{% set total_units=2*(lessons|length) %}
+<header class="wb-hero"><div><h1>{{ course.title }}</h1><p>{{ course.description }}</p>
+<div class="nb-row"><button class="nb-btn nb-black" data-start="{{ upcoming }}" {% if python %}data-tutorial="{{ lessons[upcoming-1].tutorial }}"{% endif %}>{{ 'Resume Course' if course.started else 'Begin Course' }}</button>
+<div><progress max="{{ total_units }}" value="{{ units }}"></progress>{% if course.started %}{{ (100*units/total_units)|round|int }}% complete <a href="/learn-course-certificates">Certificate</a>{% else %}{{ hours }} hours to go{% endif %}</div></div></div><img width="104" height="104" src="{{ course.image }}" alt=""></header>
+<nav class="nb-tabs"><a aria-current="page" href="{{ course.path }}">Courses</a><a href="/discussions?q={{ course.title }}">Discussions</a></nav>
+<div class="wb-course-grid"><section><div class="wb-unit wb-head"><h2>Lessons</h2><b>Tutorial</b><b>Exercise</b></div>
+{% for item in lessons %}{% set tutorial=item.tutorial if python else course.path+'?lesson='+item.position|string %}
+<div class="wb-unit"><span>{{ item.position }}</span><a href="{{ tutorial }}"><strong>{{ item.title }}</strong><p>{{ item.summary if python else material[loop.index0] }}</p></a>
+{% set read=item.done or course.reading==item.position %}
+<a class="wb-circle{% if read %} tutorial-read{% endif %}" aria-label="Tutorial: {{ item.title }}" href="{{ tutorial }}">{{ sym('check' if read else 'local_library',16) }}</a>
+<a class="wb-circle" aria-label="Exercise: {{ item.title }}" href="{{ item.exercise if python else '/code/new?course=/learn/pandas&lesson='+item.position|string }}">{{ sym('code',16) }}</a></div>{% endfor %}</section>
+<aside><strong>Builds on</strong><a href="{{ '/learn/intro-to-programming' if python else '/learn/python' }}">{{ 'Intro to Programming' if python else 'Python' }}</a>
+<strong>Preparation for</strong>{% for name in (['Intro to Machine Learning','Pandas','Intro to SQL','Intro to Game AI and Reinforcement Learning'] if python else ['Geospatial Analysis','Data Cleaning','Intermediate Machine Learning']) %}<a href="/learn/{{ name|lower|replace(' ','-') }}">{{ name }}</a>{% endfor %}
+<strong>Hours to earn certificate</strong>{{ hours }} (estimated)<strong>Cost</strong>No cost, like all Kaggle Learn Courses<strong>Instructor</strong>{% if python %}<a href="/colinmorris">Colin Morris</a>{% else %}Aleksey Bilogur{% endif %}</aside></div>

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% from '_product_icons.html' import product_icon %}
+{% block title %}News Flow — TradingView{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b/flow.css">{% endblock %}
+{% block content %}<div class="wb-news"><section><header><a href="/news/">News Flow</a><details><summary>{{ request.args.feed or 'Full feed' }}</summary><nav><a href="/news-flow/">Full feed</a>{% for section in sections %}<a href="?feed={{ section.section|urlencode }}">{{ section.section }}</a>{% endfor %}</nav></details>
+<div><button data-login>Watchlist</button><button data-open-search>Instrument</button><details><summary>+ Add filter</summary><nav>{% for section in sections %}<a href="?feed={{ section.section|urlencode }}">{{ section.section }}</a>{% endfor %}</nav></details></div></header>
+{% for story in stories %}
+<a class="wb-flow-item" id="story-{{ story.story_id }}" href="{{ url_for('news_flow',feed=request.args.get('feed'),story=story.story_id) }}#story-{{ story.story_id }}" {% if story.story_id == selected.story_id %}aria-current="true"{% endif %}>
+  <small>{% for logo in (story.logos or '').split(',') if logo %}<img src="{{ logo }}" alt="">{% endfor %}{% if story.age %}{{ story.age }} · {% endif %}{{ story.provider }}</small>{{ story.title }}
+</a>{% else %}<a href="/news-flow/">Full feed</a>{% endfor %}</section>
+<aside>{% if selected %}
+  <small>{{ selected.provider }} · {{ selected.age }}</small>
+  <h1><a href="{{ selected.href }}">{{ selected.title }}</a></h1>
+  {% if description %}<p>{{ description.description }}</p>{% endif %}
+  {% for story in stories if story.story_id != selected.story_id and story.section == selected.section %}
+  {% if loop.index <= 4 %}<a class="wb-flow-item" href="{{ story.href }}"><small>{{ story.provider }}</small>{{ story.title }}</a>{% endif %}
+  {% endfor %}
+{% else %}<div class="wb-flow-preview" aria-label="Select a headline to read the story">{% for width in [18,78,96,54,88,74,92,72,94,45,86,98,62,95,80,58,97,70,88,46,93,75,89,70] %}<div style="width:{{ width }}%"></div>{% endfor %}</div>{% endif %}</aside></div>{% endblock %}

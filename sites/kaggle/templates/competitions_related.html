@@ -1,0 +1,18 @@
+<section class="wb-content ca-related"><h2>{{ 'Models' if tab=='models' else 'Notebooks' }}{% if tab=='code' %}<a class="wb-btn" href="/code/new">{{ sym('add',18) }} New Notebook</a>{% endif %}</h2>
+{% set notebooks=tab=='code' %}
+{% if notebooks %}<div class="ca-code-search">{{ sym('search',22) }}<input type="search" placeholder="Search notebooks" aria-label="Search notebooks"><button data-open="ca-code-filter">{{ sym('filter_list',18) }} Filters</button></div>
+<dialog id="ca-code-filter">{{ close() }}<h2>Filters</h2><label><input type="checkbox" data-scored> With public score</label><label><input type="checkbox" data-medals> Medals</label><button class="wb-btn dark" data-dismiss>Done</button></dialog>{% endif %}
+<nav class="wb-tabs">{% for title in ['All','Your Work','Shared With You']+(['Bookmarks'] if notebooks else []) %}<button {% if loop.first %}aria-current="page"{% endif %}>{{ title }}</button>{% endfor %}<select aria-label="Sort by">{% for label in (['Hotness','Best Public Score','Most Votes','Recently Updated'] if notebooks else ['Most Usage','Best Notebook Score']) %}<option>{{ label }}</option>{% endfor %}</select></nav>
+<div class="wb-results-list">{% for entry in content %}{% set pinned=notebooks and titanic and loop.index<=2 %}{% set saved=entry.href in saved_resources %}
+<article data-age="{{ entry.meta }}" data-score="{{ entry.score }}" data-pinned="{{ pinned|int }}" data-saved="{{ saved|int }}">
+<a {% if entry.href in book_paths %}href="{{ entry.href }}"{% else %}href="#resource-{{ loop.index }}" data-resource="resource-{{ loop.index }}"{% endif %}>
+<span class="ca-portrait">{% if entry.icon %}<img src="{{ entry.icon }}" alt="">{% endif %}{% if pinned %}{{ sym('keep_pin',18) }}{% endif %}</span>
+<div><strong>{{ entry.title }}</strong><small>{{ entry.meta }}</small><small>{{ entry.score }}</small></div></a>
+<div>{% if notebooks %}<button class="wb-vote" data-notebook="{{ entry.href }}" aria-label="Upvote" aria-pressed="{{ 'true' if entry.voted else 'false' }}">{{ sym('arrow_drop_up',18) }}<span>{{ entry.votes+entry.voted }}</span></button>{% endif %}
+<div class="ca-row-end">{% if pinned %}<img src="/static/wave2_a/efe743e45beb5485a9.png" alt="">Gold{% endif %}<button {% if notebooks %}data-open="resource-{{ loop.index }}"{% else %}data-model-menu="model-menu-{{ loop.index }}"{% endif %} aria-label="More options for {{ entry.title }}">{{ sym('more_horiz',18) }}</button></div></div>
+{% if not notebooks %}
+<dialog class="ca-popup" id="model-menu-{{ loop.index }}"><a href="/code/new?model={{ entry.href|urlencode }}">{{ sym('call_split',20) }}New Notebook</a><button data-model-download="model-download-{{ loop.index }}">{{ sym('download',20) }}Download</button></dialog>
+<dialog class="ca-model-download" id="model-download-{{ loop.index }}">{{ close() }}<h2>Download</h2><p>{{ entry.title }}</p><pre>import kagglehub
+path = kagglehub.model_download("{{ entry.href[8:] }}")</pre><button class="wb-btn" data-copy-code>{{ sym('content_copy',18) }} Copy</button></dialog>
+{% endif %}
+<dialog id="resource-{{ loop.index }}">{{ close() }}<h2>{{ entry.title }}</h2><p>{{ entry.meta }}</p><p>{{ entry.score }}</p><button class="wb-btn" data-save-resource="{{ entry.href }}">{{ 'Remove bookmark' if saved else 'Bookmark' }}</button></dialog></article>{% endfor %}</div><p hidden>No results found</p></section>

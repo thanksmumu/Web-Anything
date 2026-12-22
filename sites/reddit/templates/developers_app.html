@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}{{ record.title }} | Reddit for Developers{% endblock %}
+{% block header %}{% endblock %}{% block sidebar %}{% endblock %}{% block footer %}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_c.css"><script src="/static/wave2_c.js" defer></script>{% endblock %}
+{% block content %}
+{% include 'developers_symbols.html' %}
+<nav class="wc-dev-nav">
+  <a href="/developers" aria-label="Reddit"><img src="/static/wave2_c/developers.svg" height="32" alt="Reddit developers"></a>
+  <a href="/developers/apps"{% if page=='apps' %} aria-current="page"{% endif %}>Browse apps</a>
+  <div class="rd-popup" id="wc-app-list" hidden>{% for item in apps %}<a href="/developers/apps/{{ item.slug }}" data-tags="{{ item.tags|join(' ') }}">{{ item.title }}</a>{% endfor %}</div>
+  <a href="/r/GamesOnReddit/"><img src="/static/wave2_c/external.svg" width="20" alt="">r/GamesOnReddit</a>
+  <a href="/developers/docs">Docs</a><a href="/developers/docs/blog">Blog</a>
+  <a class="wc-start" href="/developers/new/terms">Get started</a>
+  {% if not session.get('signed_out') %}
+  <button data-menu="wc-account" aria-label="Account">{{ icon('caret-down',20) }}</button>
+  <div class="rd-popup" id="wc-account" hidden><a href="/user/me/">u/{{ current_user.username }}</a><button data-sign-out>Log out</button></div>
+  {% else %}<a href="/login/">Log in</a>{% endif %}
+</nav>
+{% block developer_body %}
+<main class="wc-developer">
+  <section class="wc-dev-head">
+    <h1>{% if record.icon %}<img src="{{ record.icon }}" alt="">{% else %}<span class="wc-{{ record.slug }}">{{ record.title.split()[0][0] }}{{ record.title.split()[1][0] }}</span>{% endif %}{{ record.title }}</h1>
+    {% if record.slug in ['bot-bouncer','purge-user','stylome-ai-detection'] %}<div class="wc-unlisted"><img src="/static/wave2_c/unlisted.svg" width="16" alt="">Unlisted</div>{% endif %}
+    <p>{{ record.description }}</p><p>In {{ record.installations }} communities</p>
+    {% if record.tags %}<div class="wc-row">{% for tag in record.tags %}<button data-app-tag="{{ tag }}" data-menu="wc-app-list">#{{ tag }}</button>{% endfor %}</div>{% endif %}
+  </section>
+  <section class="wc-doc">
+    <div><h2>Readme</h2>
+      <article>
+      {% for tag,parts in sections %}
+        {% set listing = tag in ['ul','ol'] %}
+        {% if listing and (loop.first or loop.previtem[0]!=tag) %}<{{ tag }}>{% endif %}
+        {% set element = 'li' if listing else tag %}
+        <{{ element }}>
+          {%- for part in parts -%}
+          {% if part[0]=='img' %}<img src="{{ part[1] }}" alt="{{ part[2] }}">
+          {%- elif part[0]=='a' %}<a href="{{ request.path if part[1].endswith(record.slug) else url_for('compose_mail', to='r/BotBouncer') if part[1].endswith('modmail') else url_for('app_document', slug=record.slug, destination=part[1]) }}">{{ part[1] }}</a>
+          {%- elif part[0] in ['em','strong','code'] %}<{{ part[0] }}>{{ part[1] }}</{{ part[0] }}>
+          {%- else %}{{ part[1] }}{% endif %}
+          {%- endfor -%}
+        </{{ element }}>
+        {% if listing and (loop.last or loop.nextitem[0]!=tag) %}</{{ tag }}>{% endif %}
+      {% endfor %}
+      </article>
+      {% if record.slug=='purge-user' %}
+      <section class="wc-permissions"><h2>App permissions</h2><span>{{ record.version }}</span>
+        <p>An overview of privacy, data handling, and permissions requested by the app.</p>
+        <article><div>{{ icon('collection',20) }}<span>May access or use user data, post and comment data, or private subreddit data.</span></div>
+          <div>{{ icon('profile-fill',20) }}<span><strong>User data handling</strong><br>User data<br><small>May access public Reddit information about users.</small></span></div>
+          <div>{{ icon('settings-fill',20) }}<span><strong>Moderator permissions</strong><br><small>Acts as a moderator in communities where it is installed.</small></span></div></article>
+      </section>
+      {% endif %}
+      <h2 class="wc-about-heading">About this app</h2>
+      <article class="wc-about">
+        <a href="/user/{{ record.creator }}/">{% if record.avatar %}<img width="32" src="{{ record.avatar }}" alt="">{% endif %}<span>{{ record.creator }}<small>Creator</small></span></a>
+        <button data-copy-value="{{ record.slug }}">{{ icon('tag',20) }}App identifier<span>{{ record.slug }}</span>{{ icon('link') }}</button>
+        <button data-copy-value="{{ record.version }}">{{ icon('collection',20) }}Version<span>{{ record.version }}</span>{{ icon('link') }}</button>
+        <div>{{ icon('collection',20) }}Last updated<span>{{ record.updated }}</span></div>
+        <a href="/message/compose?to=u%2F{{ record.creator }}">{{ icon('message',20) }}Send feedback<span>{{ icon('caret-right') }}</span></a>
+        <a href="?destination=Terms+and+conditions">{{ icon('external',20) }}Terms and conditions</a>
+        <a href="?destination=Privacy+Policy">{{ icon('external',20) }}Privacy policy</a>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wc-dev-footer"><div>
+  <a href="/" aria-label="Reddit">{{ icon('snoo',36) }}{{ icon('reddit',92) }}</a>
+  {% for heading,links in footer.items() %}<section><b>{{ heading }}</b>{% for label in links %}<a href="{{ '/' if label=='Reddit.com' else '?destination=' ~ (label|urlencode) }}">{{ label }}</a>{% endfor %}</section>{% endfor %}
+  <nav>{% for network in social %}<a href="?destination={{ network }}" aria-label="{{ network }}">{{ icon(network,24) }}</a>{% endfor %}</nav>
+  <small>Copyright 2026 Reddit Inc. All rights reserved.</small>
+</div></footer>
+{% endblock %}
+{% endblock %}

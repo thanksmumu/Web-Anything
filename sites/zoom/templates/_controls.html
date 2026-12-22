@@ -1,0 +1,3 @@
+{% macro switch(key, label, value) -%}<button role="switch" aria-label="{{label}}" aria-checked="{{'true' if value|int else 'false'}}" class="z-switch" data-switch="{{key}}"></button>{%- endmacro %}
+{% macro checkbox(key,label,prefs) -%}<label class="check"><input type="checkbox" data-pref="{{key}}" {% if prefs[key]=='1' %}checked{% endif %}>{{label}}</label>{%- endmacro %}
+{% macro radios(key,labels,prefs) %}{% for label in labels %}<label class="check"><input type="radio" name="{{key}}" data-pref="{{key}}" value="{{loop.index0}}" {% if prefs[key]|int==loop.index0 %}checked{% endif %}>{{label}}</label>{% endfor %}{% endmacro %}

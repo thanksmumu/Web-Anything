@@ -1,0 +1,6 @@
+{% extends 'meeting_base.html' %}{% block content %}<section class="b-notes"><h1>笔记</h1>
+<nav class="b-tabs"><a href="/notes" class="{{'active' if not classic}}">我的笔记 <small>NEW</small></a><a href="/notes?mode=classic" class="{{'active' if classic}}">经典笔记</a></nav>
+{% if classic %}<div class="b-hint">经典笔记已移至 Zoom Canvas，可在此处访问你的笔记。<a href="/docs/recent?from=web_portal" class="primary">打开</a></div>{% endif %}
+<nav class="b-pills">{% for key,label in [('mine','我的笔记'),('shared','已与我共享'),('stars','已加星标'),('trash','废纸篓')] %}<a href="?tab={{key}}{{'&mode=classic' if classic}}" class="{{'active' if key==tab}}">{{label}}</a>{% endfor %}<span class="spacer"></span><input id="b-search" placeholder="搜索" aria-label="搜索"></nav>
+{% if not classic %}{{rangebox()}}<div class="b-listhead"><span>名称</span><span>修改时间</span></div>{% endif %}
+{% include 'notes_materials.html' %}</section>{% endblock %}

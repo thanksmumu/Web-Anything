@@ -1,0 +1,44 @@
+.wc-press nav{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.wc-press nav span{opacity:.6}
+.wc-wire.wc-press h1{font-family:EuclidCircularSemibold,sans-serif;font-weight:600;letter-spacing:0;max-width:1100px;text-wrap:pretty}
+.wc-wire.wc-press:has(.wc-mast strong) h1{max-width:100%;text-wrap:wrap;letter-spacing:-.45px}
+.wc-press .wire-context{display:flex;align-items:center;font-size:14px;color:var(--muted);gap:5px;margin-bottom:6px;line-height:20px}
+.wc-press .wire-context img{width:20px;height:20px;border-radius:50%;border:1px solid var(--paper);box-sizing:border-box}.wc-press .wire-context img+img{margin-left:-11px}
+.wc-press .wc-topics{display:flex;flex-wrap:wrap;gap:4px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.wc-press .wc-topics .wc-source-tag{margin:8px 0 0;font-weight:500}
+.wc-press .wc-topics+h3{margin:30px 0 6px;font-size:20px;line-height:26px}
+.wc-press .wc-source-tag{margin-right:5px}.wc-press .wc-flash{padding-bottom:6px}
+.wc-press .wc-wire-body aside .wc-comparison{min-height:216px}
+.wc-wire.wc-press .wc-wire-body .wc-wire-story{display:block;font-size:16px;line-height:22px;padding:12px 0}
+.wc-press .wc-comparison{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px;align-items:center}
+.wc-comparison>div{display:grid;gap:8px;font:500 13px/18px -apple-system,BlinkMacSystemFont,sans-serif;text-align:right}
+.wc-comparison a:hover{text-decoration:underline}
+.wc-press .wc-limited{max-height:260px;overflow:hidden;mask-image:linear-gradient(#000 80%,transparent)}
+.wc-press .wc-limited+.wc-press-access{margin-top:8px}
+.wc-press .wire-context time{white-space:nowrap}
+.wc-press .wire-context .wire-flash{display:inline-flex;color:#f59d00;align-items:center;gap:3px;font:600 11px/16px -apple-system,BlinkMacSystemFont,sans-serif}
+.wc-press .wire-context .wire-flash svg{height:14px;width:14px}
+.wc-press .wc-limited .wc-comparison{opacity:.12;filter:grayscale(1)}
+.wc-press .wc-wire-body aside h3{font-size:20px;line-height:26px;margin:0 0 12px}
+.wc-press .wc-wire-body aside .wc-wire-chart+h3{margin-top:40px}
+.wc-press .wc-tickers .wc-wire-code{border-radius:18px;min-width:136px;height:34px;box-sizing:border-box}
+.wc-mast{display:flex;justify-content:space-between;align-items:center;height:36px;margin:40px 0 22px}
+.wc-mast img{max-width:120px;max-height:32px}
+.wc-mast strong{color:#e87c00;font-size:11px;line-height:20px;letter-spacing:1px;background:#fff7e4;padding:1px 8px;border-radius:4px}
+.wc-press .wc-wire-meta button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.wc-press .wc-wire-meta button:focus span{position:static;clip-path:none;width:auto;height:auto;max-width:300px;white-space:nowrap;text-overflow:ellipsis}
+.wc-press .wc-wire-body{grid-template-columns:minmax(0,680px) minmax(220px,380px);gap:64px}
+.wc-press .wc-centered{display:block;max-width:680px;margin:32px auto 190px}
+.wc-press-access{border:1px solid var(--line,#e0e3eb);border-radius:12px;text-align:center;padding:38px 52px 48px}
+.wc-press-access p{margin:8px auto 20px;font-size:16px;line-height:24px}
+.wc-press-access a{display:inline-block;background:#1e222d;color:white;padding:6px 16px;border-radius:8px;font-size:16px}
+.wc-tickers{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.wc-tickers .wc-wire-code{margin:0;line-height:26px;width:auto;min-width:132px;padding-right:40px}
+.wc-tickers img+img{margin-left:-15px;transform:translateY(-3px);border:1px solid white;border-radius:50%}
+.wc-press-photo{display:block;width:100%;height:auto;border-radius:8px;margin:48px 0}
+.wc-mini-plot{display:block;width:100%;max-height:212px}
+.wc-press .wc-wire-chart{margin-top:24px}
+.wc-flash{color:var(--muted,#787b86)}
+.wc-source-tag{display:inline-block;background:var(--soft,#f0f3fa);padding:0 10px;font-size:14px;border-radius:6px;margin:8px 0 32px}
+.wc-source-tag+h3{padding-top:30px;border-top:1px solid var(--line,#e0e3eb)}
+@media(max-width:880px){.wc-press .wc-wire-body{display:block}.wc-press aside{margin-top:36px}.wc-press h1{font-size:32px;line-height:38px}.wc-press-access{padding:28px 18px}.wc-press{width:calc(100% - 36px)}}

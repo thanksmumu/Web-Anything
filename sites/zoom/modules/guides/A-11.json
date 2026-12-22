@@ -1,0 +1,138 @@
+[
+ [
+  "h1",
+  "Zoom Meeting SDK for web"
+ ],
+ [
+  "p",
+  "Meeting SDK usage policy"
+ ],
+ [
+  "p",
+  "The Meeting SDK is designed for human use cases and does not support bots or AI notetakers. To build an AI notetaker application or access realtime media, use Zoom RTMS (Real-time media streams)."
+ ],
+ [
+  "p",
+  "The Zoom Meeting SDK for web lets you embed the Zoom Meeting and Zoom Webinar experiences on a webpage through a highly optimized WebAssembly module. The SDK supports Angular, React, Vue.js, and other JS frameworks."
+ ],
+ [
+  "p",
+  "The SDK strives for feature parity with the Zoom web client, however, some features may not be available. See features supported by web browser for details."
+ ],
+ [
+  "h2",
+  "Embed the Meeting SDK"
+ ],
+ [
+  "p",
+  "Embed Zoom on your website using a client view that displays the SDK using the full web page or a component view that splits the client into multiple components that you can position on the page. Or embed the Meeting SDK for web in an iFrame on a webpage and in WebViews on native Android and iOS apps."
+ ],
+ [
+  "h3",
+  "Client view"
+ ],
+ [
+  "p",
+  "Client view provides the option to display the Meeting SDK for web as a full page. This allows for a familiar Zoom experience as the client view is similar to the Zoom web client \n, except it lives inside your own web page."
+ ],
+ [
+  "h3",
+  "Component view"
+ ],
+ [
+  "p",
+  "The component view provides the option to display the Meeting SDK for web in components on your page. This allows for a more flexible design. Component view is designed specifically for desktop browser use cases, not mobile environments. For mobile use cases, use client view."
+ ],
+ [
+  "p",
+  "Supported features"
+ ],
+ [
+  "p",
+  "Component view supports core meeting functionality and may not include some features supported in client view. Contact Developer Support to request that component view support a client view feature critical to your success. See supported features for details."
+ ],
+ [
+  "h2",
+  "Sample apps"
+ ],
+ [
+  "p",
+  "See the following framework, authorization, and webhook samples."
+ ],
+ [
+  "h2",
+  "Minimum version policy"
+ ],
+ [
+  "p",
+  "We enforce a required minimum version of the Meeting SDK. See the SDK minimum version policy for details."
+ ],
+ [
+  "h3",
+  "Resources"
+ ],
+ [
+  "li",
+  "API References"
+ ],
+ [
+  "li",
+  "SDK References"
+ ],
+ [
+  "li",
+  "Read llms.txt"
+ ],
+ [
+  "h3",
+  "Updates"
+ ],
+ [
+  "li",
+  "Changelog"
+ ],
+ [
+  "li",
+  "Developer blog"
+ ],
+ [
+  "h3",
+  "Community"
+ ],
+ [
+  "li",
+  "MVP program"
+ ],
+ [
+  "li",
+  "Github"
+ ],
+ [
+  "li",
+  "Developer forum"
+ ],
+ [
+  "li",
+  "YouTube"
+ ],
+ [
+  "h3",
+  "Support"
+ ],
+ [
+  "li",
+  "Premier Developer Support"
+ ],
+ [
+  "li",
+  "Zoom Support"
+ ],
+ [
+  "p",
+  "Copyright ©2026 Zoom Communications, Inc. All rights reserved."
+ ],
+ [
+  "p",
+  "Terms\n·\nPrivacy Policy\n·\nAPI Terms of Use\n·\nMarketplace Developer Agreement\n·\nDo Not Sell My Personal Information\n·\nCookie Preferences"
+ ]
+]

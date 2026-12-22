@@ -1,0 +1,24 @@
+.b-learn .b-heading{font-weight:500}
+.b-courses a{box-shadow:0 2px 3px #0001;height:292px}
+.b-courses a b{font-weight:500}
+.b-courses a small{padding-bottom:9px}
+.b-courses a span{line-height:16px}
+.b-learn .b-inline button{width:40px;flex:none}
+.b-themes>button{overflow-wrap:anywhere;line-height:1.25;font-weight:500}
+.b-themes>button:is(:hover,:focus-visible){box-shadow:inset 0 0 0 3px #97c4ff}
+.b-themes.expanded{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));max-height:60vh;overflow-y:auto;padding-right:8px}
+.b-themes.expanded>button{width:100%}
+.b-controls button{min-width:32px}
+@media(max-width:900px){
+  #b-intro{max-height:92vh;width:94vw}
+  .b-hero:not(:fullscreen){width:100%;height:auto;aspect-ratio:16/9}
+  .b-hero video{position:absolute;inset:0;object-fit:contain}
+  .b-intro-content{padding:16px 20px}
+  .b-intro-content h1{font-size:22px;line-height:32px}
+  .b-intro-content p{font-size:14px;line-height:20px;margin-top:10px}
+  .b-controls{bottom:12px}
+  .b-top.b-slide-top{gap:8px;padding:0 12px}
+  .b-top.b-slide-top input:not([type=radio]){min-width:0;flex:1}
+  .b-slide-top a{flex:none}
+  .b-slides{padding:16px}
+}

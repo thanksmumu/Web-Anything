@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import symbol as sym %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css"><link rel="stylesheet" href="/static/wave2_b/controls.css"><link rel="stylesheet" href="/static/wave2_b/reading.css"><link rel="stylesheet" href="/static/wave2_b/notebook/reading.css">{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_a.js"></script><script defer src="/static/wave2_b/controls.js"></script><script defer src="/static/wave2_b/reading.js"></script>{% endblock %}
+{% block content %}{% endblock %}
+{% macro vote(book) %}
+{% if g.notebook_guest %}{% set book=dict(book,voted=0) %}{% endif %}
+<div class="nb-vote"><button data-vote="{{ book.path }}" aria-label="Upvote" aria-pressed="{{ 'true' if book.voted else 'false' }}">{{ sym('arrow_drop_up',22) }}<span hidden>{{ book.votes }}</span></button><button data-voters="{{ book.path }}">{{ book.votes }}</button></div>
+{% endmacro %}
+{% macro options(book) %}
+{% set version_query = '?version=' ~ book.version if request.args.get('version')|int(-1) == book.version else '' %}
+{% if g.notebook_guest %}{% set book=dict(book,saved=0) %}{% endif %}
+<div class="nb-options"><button class="kg-round" aria-label="More options for this notebook" data-menu>{{ sym('more_vert',18) }}</button>
+<div class="nb-pop" hidden>
+  <button data-bookmark="{{ book.path }}">{{ sym('bookmark',20) }}<span>{{ 'Remove Bookmark' if book.saved else 'Bookmark' }}</span></button>
+  <a href="{{ book.path }}/edit{{ version_query }}">{{ sym('edit',20) }}{{ 'Edit' if book.category=='Your Work' else 'Copy & Edit' }}</a>
+  <a href="{{ book.path }}/comments{{ version_query }}">{{ sym('comment',20) }}Comments</a>
+  <a download href="{{ book.path }}/download{{ version_query }}">{{ sym('download',20) }}Download</a>
+  <button data-copy="{{ book.path }}">{{ sym('link',20) }}Copy link</button>
+</div></div>
+{% endmacro %}
+{% macro cell(item, edit=false) %}
+<article class="nb-cell" data-kind="{{ item.kind }}">
+  <div class="nb-cell-tools">
+    {% if item.kind=='code' %}<button class="kg-round" data-run aria-label="Run cell" title="Run cell (Shift + Enter)">{{ sym('play_arrow') }}</button>{% endif %}
+    {% if edit %}<button class="kg-round" data-remove aria-label="Delete cell">{{ sym('delete',20) }}</button>{% endif %}
+  </div>
+  {% if edit %}<textarea aria-label="{{ item.kind|capitalize }} cell" rows="{{ [item.text.count('\n')+2,3]|max }}" spellcheck="false">{{ item.text }}</textarea>
+  {% elif item.kind=='code' %}<pre>{{ item.text }}</pre>{% else %}<div class="book-prose">{% for paragraph in item.text.split('\n\n') %}{% if paragraph.startswith(('Part ','# ','V14 | ','V13 Background','What did Kimi','How the decision is made')) %}<h2>{{ paragraph.removeprefix('# ') }}</h2>{% elif paragraph.startswith('## ') %}<h3>{{ paragraph[3:] }}</h3>{% else %}<p>{{ paragraph }}</p>{% endif %}{% endfor %}</div>{% endif %}
+  <pre class="nb-result" aria-live="polite" {% if not item.output %}hidden{% endif %}>{{ item.output }}</pre>
+  {% if item.plot %}<img class="nb-plot" src="/static/wave2_b/iris/{{ item.plot }}" alt="{{ item.text.splitlines()[-1] }}">{% endif %}
+</article>
+{% endmacro %}

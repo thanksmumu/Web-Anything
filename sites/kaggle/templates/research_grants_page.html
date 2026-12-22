@@ -1,0 +1,12 @@
+{% extends 'work_shared.html' %}
+{% block panel %}
+<article class="grant-page">
+<header><div><h1>{{ title }}</h1><p>{{ lines[0].split('Two programs')[0] }}<strong>Two programs are available.</strong></p></div><img src="/static/public/{{ image }}" alt=""></header>
+<h2>{{ lines[1] }}</h2>
+<div class="grant-cols"><div><p>{{ lines[2] }}</p><strong>{{ lines[3] }}</strong><ul><li>Must implement using the <a href="/docs/benchmarks">Kaggle Benchmarks SDK</a> on <a href="/benchmarks">kaggle.com/benchmarks</a></li><li>{{ lines[5] }}</li></ul><button class="wc-btn dark" data-boundary="{{ lines[6] }}">{{ lines[6] }}</button></div>
+<section><b>{{ lines[7] }}</b>{% for index in [8,10,12] %}<div>{{ symbol(lines[index],22) }} {{ lines[index+1] }}</div>{% endfor %}</section></div>
+<h2>{{ lines[14] }}</h2><p>{{ lines[15] }}</p><div class="grant-cols">{% for start,end in [(16,26),(26,36)] %}<section><h3>{{ lines[start] }}</h3>{% for line in lines[start+1:end] %}<p>{{ line }}</p>{% endfor %}</section>{% endfor %}</div>
+<button class="wc-btn dark" data-boundary="{{ lines[36] }}">{{ lines[36] }}</button><h2>{{ lines[37] }}</h2>
+{% for line in lines[38:] %}{% if line=='science' %}{{ symbol(line) }}{% else %}<p>{{ line }}</p>{% endif %}{% endfor %}
+{% for tag,body in rest %}{% for line in body.splitlines() %}{% if line in ['Apply here','Contact Us'] %}<button class="wc-btn" data-boundary="{{ line }}">{{ line }}</button>{% elif line in ['science','emoji_events','group','school','build','cloud','trophy'] %}{{ symbol(line) }}{% else %}<p>{{ line }}</p>{% endif %}{% endfor %}{% endfor %}</article>
+{% endblock %}

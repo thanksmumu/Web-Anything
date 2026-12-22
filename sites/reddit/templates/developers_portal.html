@@ -1,0 +1,29 @@
+{% extends 'developers_app.html' %}
+{% block title %}{{ guide.title ~ ' | ' if guide else {'docs':"Devvit: Reddit's Developer Platform | ",'blog':'Blog | ','terms':'Accept Terms | ','apps':'Apps | '}.get(page,'') }}Reddit for Developers{% endblock %}
+{% macro app_icon(item) %}{% if item.icon %}<img src="{{ item.icon }}" alt="">{% else %}<span class="wc-{{ item.slug }}">{{ item.title.split()|map('first')|join|upper|truncate(2,true,'',0) }}</span>{% endif %}{% endmacro %}
+{% block developer_body %}
+<main class="wc-developer wc-portal wc-page-{{ page }}">
+{% if page=='developers' %}
+  <section class="wc-hero"><img src="{{ portal.landing[0] }}" alt=""><h1>{{ portal['copy'][0] }}</h1>
+  <p>Powerful interactive experiences that take your communities to the next level.</p>
+  <a href="/developers/new/terms?track=games">Build a Game</a> <a href="/developers/new/terms?track=moderation">Build a Mod Tool</a>
+  <div><a href="/developers/docs">Browse the Docs</a></div></section>
+  <h2>{{ portal['copy'][1] }}</h2><p>{{ portal['copy'][2] }}</p>
+  <section class="wc-games">{% for n in range(1,4) %}<a href="?destination={{ portal['copy'][n*2+1]|urlencode }}"><img src="{{ portal.landing[n] }}" alt=""><h3>{{ portal['copy'][n*2+1] }}</h3>{{ portal['copy'][n*2+2] }}</a>{% endfor %}</section>
+  <h2>{{ portal['copy'][9] }}</h2><section class="wc-games">{% for n in range(4,10) %}<div><img src="{{ portal.landing[n] }}" alt="">{{ portal['copy'][n+6] }}</div>{% endfor %}</section>
+{% elif page=='apps' %}
+  <section class="wc-catalog-head"><h1>Apps</h1><form><span class="wc-search-glass">{{ icon('search',16) }}</span><input type="search" name="q" value="{{ query }}" placeholder="Search" aria-label="Search apps"><button>Search</button><label> SORT BY <select name="sort"><option value="popular">Popularity</option><option value="name" {% if request.args.sort=='name' %}selected{% endif %}>Name</option></select></label></form></section>
+  <section class="wc-catalog">{% for app in (apps|sort(attribute='title') if request.args.sort=='name' else apps) if query|lower in (app.title ~ ' ' ~ app.description)|lower %}
+    <a href="/developers/apps/{{ app.slug }}">{{ app_icon(app) }}<div><b>{{ app.title }}</b><p>{{ app.description }}</p><small>In {{ '{:,}'.format(app.installations) }} communities</small></div></a>
+    {% else %}<p>No apps found</p>{% endfor %}</section>
+{% elif page=='preview' %}
+  <section class="wc-dev-head"><h1>{{ app_icon(preview) }}{{ preview.title }}</h1><p>{{ preview.description }}</p><p>In {{ preview.installations }} communities</p><p><a href="/developers/apps">Browse apps</a></p></section>
+{% else %}
+  {% if guide %}{% include 'developers_guide.html' %}{% else %}{% include 'developer_reading.html' %}{% endif %}
+
+
+
+
+{% endif %}
+</main>
+{% endblock %}

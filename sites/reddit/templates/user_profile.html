@@ -1,0 +1,53 @@
+{% extends 'user_base.html' %}
+{% from 'user_cards.html' import reply,card with context %}
+{% block user_content %}
+{% if user.banned %}
+<div class="u-banned">{{ icon('usr-ban-fill',32) }}<h1>此账户已被封禁</h1><a href="/">浏览 Reddit 主页</a></div>
+{% else %}
+<div class="rd-grid">
+ <main class="u-feed {{ request.args.get('view','') }}">
+  {% if user.banner %}<img class="u-banner" src="{{ user.banner }}" alt="">{% endif %}
+  <header class="u-profile">
+   {% if user.adult %}{{ icon('usr-nsfw-fill',88,'u-adult') }}{% elif user.avatar %}<img class="u-avatar {{ 'u-snoo' if user.name in ['F0Bussa','Lionel-sourcing'] }}" src="{{ user.avatar }}" alt="u/{{ user.name }} 头像">{% else %}{{ icon('profile-fill',88) }}{% endif %}
+   <div class="u-name"><h1>{{ user.display }} {% if user.verified %}{{ icon('usr-verified-fill',24) }}{% elif user.adult %}{{ icon('usr-nsfw-fill',20) }}{% endif %}</h1>u/{{ user.name }}</div>
+   {% if own %}<a class="u-pill" href="/submit">{{ icon('add') }} 创建帖子</a>{% elif user.karma %}<button class="u-follow" data-user="following" aria-pressed="{{ 'true' if user.following else 'false' }}">{{ '正在关注' if user.following else '关注' }}</button>{% endif %}
+   <button class="u-pill u-options" data-menu="u-more" aria-label="更多选项">{{ icon('overflow-horizontal',20) }}</button>
+   <div class="rd-popup" id="u-more" hidden>
+    <button data-url="/user/{{ user.name }}/">{{ icon('share',20) }} 共享</button>
+    {% if not own %}<a href="/chat/user/{{ 't2_1injic1ptj' if user.verified else user.name }}">{{ icon('chat',20) }} 开始聊天</a>{% endif %}
+    {% if not own and user.karma %}<button data-user="blocked">{{ icon('usr-block',20) }} {{ '取消屏蔽' if user.blocked else '屏蔽账户' }}</button><button data-dialog="u-report">{{ icon('report',20) }} 举报个人资料</button>{% endif %}
+   </div>
+  </header>
+  <nav class="u-tabs">{% for key,label in tabs.items() %}<a href="/user/{{ 'me' if own else user.name }}/{{ key+'/' if key!='overview' }}" {% if tab==key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+  {% set view=request.args.get('view','card') %}
+  <div class="u-filter {{ 'u-comment-filter' if tab=='comments' }}"><button class="u-pill" data-menu="u-sort">{% if tab=='comments' %}{{ {'new':'新','hot':'热门','top':'最受欢迎'}[sort] }} {{ icon('caret-down',12) }}{% else %}{{ icon('filter') }} 信息流选项{% endif %}</button>
+   <div class="rd-popup" id="u-sort" hidden>
+    <strong>{{ '排序方式' if tab=='comments' else '信息流选项' }}</strong>{% for key,label in [('hot','热门'),('new','新')] %}<a href="?sort={{ key }}&view={{ view }}&q={{ search_term|urlencode }}">{{ icon('usr-new-fill' if key=='new' and sort==key else key) }}{{ label }}{% if sort==key %}{{ icon('checkmark') }}{% endif %}</a>{% endfor %}
+    <button data-menu="u-period">{{ icon('top') }} 最受欢迎 {{ icon('caret-right') }}</button>
+    {% if tab!='comments' %}<strong>查看</strong>{% for key,label in [('card','卡片'),('compact','紧凑')] %}<a href="?sort={{ sort }}&view={{ key }}&t={{ period }}&q={{ search_term|urlencode }}">{{ icon('card-fill' if key=='card' else 'classic') }}{{ label }}{% if key==view %}{{ icon('checkmark') }}{% endif %}</a>{% endfor %}{% endif %}
+   </div><div class="rd-popup" id="u-period" hidden><button data-menu="u-sort">{{ icon('caret-left') }} 最受欢迎</button>{% for key,label in [('hour','过去一小时'),('day','今天'),('week','本周'),('month','本月'),('year','今年'),('all','所有时间')] %}<a href="?sort=top&t={{ key }}&view={{ view }}&q={{ search_term|urlencode }}">{{ label }}{% if period==key %}{{ icon('checkmark') }}{% endif %}</a>{% endfor %}
+   </div>{% if search_term %}<a class="u-pill" href="{{ request.path }}">{{ search_term }} {{ icon('close',12) }}</a>{% endif %}
+  </div>
+  {% for item in items %}{% if item.parent is defined %}{{ reply(item) }}{% else %}{{ card(item) }}{% endif %}
+  {% else %}<div class="u-empty"><img alt="挥手的 Snoo 图像" src="{{ user.wave }}"><h2>{{ '已屏蔽' if user.blocked else '欢迎！' }}</h2>{{ user.empty or '暂无内容' }}</div>{% endfor %}
+ </main>
+ <aside class="u-aside">
+  <div class="u-about">
+   <section><h3>关于</h3>{% if user.bio %}<p>{{ user.bio }}</p>{% endif %}
+   {% if user.karma %}<div class="u-stats"><div><b>{{ user.karma }}</b>Karma</div><a href="/user/{{ "me" if own else user.name }}/submitted/"><b>{{ user.count }}</b>发帖数量 {{ icon('usr-caret-right',12) }}</a>
+    <div title="{{ user.joined }}"><b>{{ user.tenure }}</b>Reddit 资历</div>
+    {% if user.active %}<button data-dialog="u-active"><b>{% for img in user.icons[:3] if img %}<img src="{{ img }}" alt="">{% endfor %} {{ user.active }}</b>活跃于 {{ icon('usr-caret-right',12) }}</button>{% endif %}</div>{% endif %}
+   </section>
+   {% if user.badges %}<section class="u-badges"><h3>成就</h3><div><span>{% for img in user.badges %}<img src="{{ img }}" alt="">{% endfor %}</span><div>{% for phrase in user.caption.split(', ') %}<em>{{ phrase }}{{ ',' if not loop.last }}</em> {% endfor %}</div></div><button data-dialog="u-awards">查看你的成就</button></section>{% endif %}
+   {% if user.links %}<section><h3>社交链接</h3><div class="u-links">{% for label in user.links %}<a href="/user/out/link?url={{ destinations[label]|urlencode }}" target="_blank" rel="noopener">{{ icon('usr-link',12) }}{{ label }}</a>{% endfor %}</div></section>{% endif %}
+   {% if user.verified %}<section><h3>这些社区的版主</h3><div class="u-mod"><img src="{{ user.icons[-1] }}" width="24" alt=""><a href="/r/MetaGlassesforDevs/">r/MetaGlassesforDevs<small>1.3万 成员</small></a><button data-user="member" class="rd-join" aria-pressed="{{ 'true' if user.member else 'false' }}">{{ '已加入' if user.member else '加入' }}</button></div></section>{% endif %}
+   {% if user.trophies %}<section><h3>奖杯陈列柜</h3>{% for img,label in user.trophies %}<div class="u-trophy">{% if img %}<img src="{{ img }}" width="32" height="32" alt="">{% endif %}<div>{{ label }}{% if label=='未曾遗忘' %}<small>参与 2019 年 r/gameofthrones 铁王座竞猜活动即可解锁。</small>{% endif %}</div></div>{% endfor %}</section>{% endif %}
+  </div>
+  {% include '_footer.html' %}
+ </aside>
+</div>
+<dialog class="rd-dialog" id="u-awards"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>成就</h2>{% for img in user.badges %}<img width="72" src="{{ img }}" alt="">{% endfor %}<p>{{ user.caption }}</p></dialog>
+<dialog class="rd-dialog" id="u-active"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>活跃于</h2>{% for item in items|unique(attribute='community') if item.community!=user.name %}<p><a href="/r/{{ item.community }}/">r/{{ item.community }}</a></p>{% endfor %}</dialog>
+<dialog class="rd-dialog" id="u-report"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>举报个人资料</h2><form>{% for reason in ['垃圾信息','骚扰','仇恨','冒充他人'] %}<label><input required type="radio" name="reason" value="{{ reason }}"> {{ reason }}</label>{% endfor %}<button class="rd-primary">提交</button></form></dialog>
+{% endif %}
+{% endblock %}

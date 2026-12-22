@@ -1,0 +1,37 @@
+{% extends 'work_shared.html' %}
+{% from 'benchmarks_cards.html' import grid with context %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_b/controls.css">{% if not tasks and not detail %}<link rel="stylesheet" href="/static/wave2_a.css">{% endif %}{% endblock %}
+{% block extra_scripts %}{{ super() }}<script defer src="/static/wave2_b/controls.js"></script>{% if not tasks and not detail %}<script defer src="/static/wave2_a.js"></script>{% endif %}{% endblock %}
+{% block panel %}
+{% if g.guest and records is defined %}{% set records=records|rejectattr('source','equalto','mine')|list %}{% endif %}
+{% if detail %}<article class="wc-post"><div class="wc-line"><a href="/benchmarks" class="wc-link">Benchmarks</a>{{ vote(detail,'vote') }}</div><h1>{{ title }}</h1><h3>{{ detail.info[1] }}</h3><p>{{ detail.info[0] }}</p>{% if detail.rankings %}<h2>Leaderboard</h2>{% for model,score in detail.rankings %}<div class="wc-topic">#{{ loop.index }}<b>{{ model }}</b>{{ score }}</div>{% endfor %}{% endif %}</article>
+{% else %}
+{% call banner('Benchmarks',art.benchmarks) %}<p>Discover open, rigorous benchmarks and leaderboards from top AI labs, researchers and the Kaggle community in one place. View <a class="wc-link" aria-label="View Benchmarks Documentation" href="/docs/benchmarks">Documentation</a> or <button class="wc-link" aria-label="View Benchmarks SDK Documentation (opens in a new tab)" data-boundary="Benchmarks SDK">Benchmarks SDK</button>.</p><button class="wc-btn dark" data-open="benchmark">{{ symbol('add',18) }} New Benchmark</button><a class="wc-btn" href="/work/benchmarks">Your Work</a>{% endcall %}
+<nav class="wc-tabs"><a href="/benchmarks" class="{{ 'active' if not tasks }}">Benchmarks</a><a href="/benchmarks/tasks" class="{{ 'active' if tasks }}">Tasks</a></nav>
+{{ search('Search tasks' if tasks else 'Search benchmarks') }}
+{% if tasks %}
+<div class="wc-pills task-facets"><button id="task-model-button" aria-expanded="false">{{ symbol('tenancy',18) }} Models {{ symbol('expand_more',18) }}</button>
+  <form hidden id="task-models"><input type="search" aria-label="Search models" placeholder="Search models">
+    {% for name in task_models %}<label><input type="checkbox" value="{{ name }}">{{ name }}</label>{% endfor %}
+    <div><button type="reset">Clear</button><button type="submit">Apply</button></div>
+  </form>
+</div>
+<div class="task-header"><h2><span id="task-count">{{ task_rows|length }}</span> Results</h2>
+  <select aria-label="Sort tasks" id="task-sort"><option>Most Votes</option><option>Recently Updated</option></select>
+</div>
+<section class="wc-group" id="task-results">
+  {% for task in task_rows %}<article class="task-record" data-item data-votes="{{ task.votes+task.voted }}">
+    <a href="{{ task.href }}"><h3>{{ task.title }}</h3><p>{{ task.description }}</p><small>{{ task.author }}</small></a>
+    <form method="post" action="{{ task.href }}?from=tasks"><button aria-label="Upvote {{ task.title }}" aria-pressed="{{ 'true' if task.voted else 'false' }}">{{ symbol('arrow_drop_up',24) }}{{ task.votes+task.voted }}</button></form>
+  </article>{% endfor %}
+</section>{{ empty(art) }}{% else %}
+<div class="wc-pills">{% for label in ['All Benchmarks','Organization','Kaggler','Game Arena'] %}<button data-filter="{{ '' if loop.first else label }}">{{ label }}</button>{% endfor %}{% for glyph,label in [('task','Task'),('people','Creators'),('tenancy','Models')] %}<button data-facet="{{ label }}">{{ symbol(glyph,18) }}{{ label }}{{ symbol('expand_more',18) }}</button>{% endfor %}</div>
+<div id="ca-results" hidden><h2 aria-live="polite"></h2><button class="wc-link" data-clear-results>Clear all filters</button><button class="wc-btn" data-sort="Hotness,Most Votes,Title">Hotness {{ symbol('expand_more',18) }}</button><button aria-label="Grid view" aria-pressed="true" data-layout="grid">{{ symbol('grid_view',22) }}</button><button aria-label="List view" aria-pressed="false" data-layout="list">{{ symbol('view_list',22) }}</button></div>
+{% set records = (records|rejectattr('section','equalto','Game Arena')|list) + (records|selectattr('section','equalto','Game Arena')|list) %}
+{% for section in records|map(attribute='section')|unique %}<section class="wc-group"><h2 class="wc-section">{{ symbol('handshake' if loop.first else 'leaderboard') }}{{ section }}</h2>{% if loop.first %}<p>Explore benchmarks built with Kaggle's partners</p>{% endif %}
+{{ grid(records|selectattr('section','equalto',section)) }}</section>{% endfor %}{{ empty(art) }}
+{% endif %}
+<div id="task-menu" hidden><button data-open="task">Task</button><button data-open="benchmark">Benchmark</button></div>
+{% for name,path in [('task','/benchmarks/tasks/create'),('benchmark','/benchmarks')] %}{% call dialog(name,'New '+name.capitalize(),path) %}<input name="title" placeholder="{{ name.capitalize() }} title" required><textarea name="description" placeholder="Description" required></textarea><button class="wc-btn dark">Create</button>{% endcall %}{% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'user_shell.html' %}
+{% block title %}{{ post.title if post else user.display }} : u/{{ user.name }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_b.css">{% endblock %}
+{% block content %}
+{% include 'user_symbols.html' %}
+{% if not user.banned %}<template id="u-scope"><button class="rd-scope" type="button" data-remove-scope aria-label="移除用户">{% if user.avatar and not pid %}<img width="16" height="16" src="{{ user.avatar }}" alt="">{% else %}{{ icon('profile-fill') }}{% endif %}u/{{ user.name }} {{ icon('close',12) }}</button></template>{% endif %}
+<div class="u-page" data-username="{{ user.name }}" data-discussion="{{ pid }}" data-query="{{ search_term }}">
+{% block user_content %}{% endblock %}
+</div>
+<dialog class="rd-dialog" id="u-away"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2></h2>此链接将前往 Reddit 以外的网站。</dialog>
+<dialog class="rd-dialog" id="u-compose"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>回复</h2><form><textarea required maxlength="10000" placeholder="加入对话"></textarea><button class="rd-primary">评论</button></form></dialog>
+<dialog class="rd-dialog" id="report-dialog"><button data-dismiss aria-label="关闭">{{ icon('close') }}</button><h2>举报帖子</h2><form id="report-form">{% for reason in ['垃圾信息','骚扰','仇恨','违反社区规则'] %}<label><input required type="radio" name="reason" value="{{ reason }}"> {{ reason }}</label>{% endfor %}<button class="rd-primary">提交</button></form></dialog>
+<dialog id="u-zoom"><button data-dismiss aria-label="关闭">{{ icon('close',24) }}</button></dialog>
+{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_b.js"></script>{% endblock %}

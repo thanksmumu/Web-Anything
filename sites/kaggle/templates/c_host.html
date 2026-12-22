@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% from '_icons.html' import symbol %}
+{% block title %}Host an AI Competition or Hackathon | Kaggle{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="/static/wave2_a.css"><link rel="stylesheet" href="/static/wave2_b/b7/host.css">{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_a.js"></script>{% endblock %}
+{% block content %}
+<section class="ca-host-page"><div class="ca-host-hero"><div><h1>{{ page.title }}</h1><p>{{ page.intro }}</p><a href="/competitions?new=true">Create your own</a><a href="/contact">Contact us</a></div>
+<div class="ca-showcase">{% for image in page.slides %}<img src="{{ image }}" alt="Competition {{ loop.index }}" {% if not loop.first %}hidden{% endif %}>{% endfor %}<div><button data-step="-1" aria-label="Previous">{{ symbol('arrow_back',20) }}</button><button data-step="1" aria-label="Next">{{ symbol('arrow_forward',20) }}</button></div></div></div>
+<div class="ca-host-stats">{% for number,label in page.stats %}<div><strong>{{ number }}</strong>{{ label }}</div>{% endfor %}</div>
+<h2>Which Kaggle competition type is right for you?</h2><div class="ca-type"><button data-kind="Featured" aria-pressed="true">{{ symbol('cards_star',32) }}<span><strong>Featured</strong>Work hand in hand with the Kaggle team<small>Pricing Varies</small></span></button><button data-kind="Community" aria-pressed="false">{{ symbol('rewarded_ads',32) }}<span><strong>Community</strong>Set up and launch independently<small>No Cost</small></span></button></div>
+<article><h2>Featured Competition</h2>{% for paragraph in page.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}{% for href,title in page.cases %}<a href="{{ href }}">{{ title }}</a>{% endfor %}</article><article hidden><h2>Community</h2><a href="/competitions?new=true">Create your own competition</a> <a href="/docs/competitions">Competition Setup</a></article></section>
+{% endblock %}

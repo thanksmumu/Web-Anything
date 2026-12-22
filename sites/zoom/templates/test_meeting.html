@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ copy.title if copy else '加入会议测试 - Zoom' }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/wave2_a.css">{% if copy %}<link rel="stylesheet" href="/static/localized.css">{% endif %}{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+
+<section class="test-meeting">
+{% if copy %}
+  <h1>{{copy.heading}}</h1><p>{{copy.summary}}</p>
+  <div id="test-error" hidden role="alert">error: Http 0 error</div>
+  <button id="test-join">{{copy.cta}}</button>
+  <div>{{copy.help[0]}}<a href="/hc/en-us">{{copy.help[1]}}</a>{{copy.help[2]}}</div>
+{% else %}
+  <h1>{{'Join Meeting Test' if english else '加入会议测试'}}</h1><p>{{'Join a test meeting to test your Internet connection.' if english else '加入测试会议以测试您的互联网连接。'}}</p>
+  <div id="test-error" hidden role="alert">error: Http 0 error</div>
+  <button id="test-join">{{'Join' if english else '加入'}}</button>
+  <div>{% if english %}If you are unable to join the meeting, visit <a href="/service/支持中心">Zoom Support Center</a> for useful information.{% else %}如果您无法加入会议，请访问<a href="/service/支持中心">Zoom支持中心</a>以获得有用的信息。{% endif %}</div>
+{% endif %}</section>
+<dialog id="feedback"><form id="feedback-form">
+  <h2>提供反馈</h2><label>产品领域 <strong>*</strong><select name="product"><option>General</option><option>Meetings</option><option>Zoom Workplace</option><option>Team Chat</option></select></label>
+  <p>您对体验的满意度如何？ <strong>*</strong></p>
+  <div class="rating">{% for rate in range(1,6) %}<label><input type="radio" name="rating" value="{{rate}}" required><span>{{rate}}</span></label>{% endfor %}</div>
+  <div class="rating"><small>非常不满意</small><small>非常满意</small></div>
+  <label>反馈<textarea name="feedback" maxlength="20000" placeholder="感谢您分享的所有看法、评论和建议。"></textarea></label><small><output>0</output> / 20000</small>
+  <div class="wa-actions"><button type="button" data-close>取消</button><button class="primary" disabled>提交</button></div>
+  <center>欲获得技术支持，请访问 <a href="/service/支持中心">支持中心</a>。</center>
+</form></dialog>
+{% endblock %}
+{% block scripts %}<script src="/static/wave2_a.js"></script>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Titanic - Machine Learning from Disaster | Kaggle{% endblock %}
+{% block content %}
+<section class="kg-doc"><a href="/competitions/titanic/data"><u>Titanic - Machine Learning from Disaster</u></a>
+<h2>Download via kagglehub</h2>
+<pre>import kagglehub
+
+path = kagglehub.competition_download('titanic')
+print("Path to competition files:", path)</pre>
+<p><a href="/competitions/titanic/download?format=zip" download>{{ symbol('folder_zip') }} Download as zip</a></p>
+{% for name in ['train.csv','test.csv','gender_submission.csv'] %}<p><a href="/competitions/titanic/download?file={{ name }}" download>{{ symbol('download') }} {{ name }}</a></p>{% endfor %}</section>
+{% endblock %}

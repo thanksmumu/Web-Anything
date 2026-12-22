@@ -1,0 +1,17 @@
+{% extends 'u_layout.html' %}
+{% macro score(broker) %}<span class="ua-score">{{ broker.rating }}<span>{% for number in range(1,6) %}{{ mark('star' if number<=broker.rating|float else 'half' if number-1<broker.rating|float else 'emptyStar') }}{% endfor %}</span></span>{% endmacro %}
+{% block title %}TradingView Broker Comparison — Find Your Best Broker{% endblock %}
+{% block extra_head %}{{ super() }}<link rel="stylesheet" href="/static/wave2_c/products.css"><style>.wc-compare{background-image:linear-gradient(to bottom,transparent 310px,#000 660px),url(/static/wave2_c/moon.avif);background-size:100% 100%,100% auto}</style>{% endblock %}
+{% block surface %}
+<section class="wc-compare"><nav><a href="/brokers/">Brokers</a>　 /　 Compare</nav><h1>Compare brokers</h1>
+{% set selected=request.args.getlist('broker')[:3] %}
+<div class="wc-broker-picks">
+{% for name in selected %}{% for broker in brokers if broker.name==name %}<article><a aria-label="Remove {{ name }}" href="/brokers/compare/?{% for choice in selected if choice!=name %}broker={{ choice|urlencode }}&{% endfor %}">×</a><img src="{{ broker.image }}" alt=""><a href="{{ broker.href }}">{{ broker.name }}</a>{{ score(broker) }}</article>{% endfor %}{% endfor %}
+{% if selected|length<3 %}<details><summary><i>{{ wc_icon('brokers_compare8') }}</i>{% if not selected %}Pick a broker{% endif %}</summary>
+<div><input type="search" placeholder="Search" aria-label="Search brokers">{% for broker in brokers if broker.name not in selected %}<a href="?{% for name in selected %}broker={{ name|urlencode }}&{% endfor %}broker={{ broker.name|urlencode }}"><img src="{{ broker.image }}" alt="">{{ broker.name }} {{ mark('star') }} {{ broker.rating }}{% if broker.name=='OKX' %}<small>FEATURED</small>{% endif %}</a>{% endfor %}</div></details>{% endif %}
+</div>
+{% if selected|length>1 %}<table>{% for label,key in [('Broker','name'),('Tradable assets','assets'),('Rating','rating'),('Reviews','reviews'),('Accounts','accounts')] %}<tr><th>{{ label }}</th>{% for name in selected %}{% for broker in brokers if broker.name==name %}<td>{{ broker[key] }}</td>{% endfor %}{% endfor %}</tr>{% endfor %}</table>{% endif %}
+<h2>What traders compare</h2><p>Explore the pairs our users evaluate more often than others.</p>
+{% for index in range(0,8,2) %}{% set pair=brokers[index:index+2] %}<a class="wc-pair" href="?broker={{ pair[0].name|urlencode }}&broker={{ pair[1].name|urlencode }}">{% for broker in pair %}<span class="ua-pair-label"><img src="{{ broker.image }}" alt="">{{ broker.name }}{{ score(broker) }}</span>{% if loop.first %}<small>vs</small>{% endif %}{% endfor %}</a>{% endfor %}</section>
+{% endblock %}
+{% block extra_scripts %}<script defer src="/static/wave2_c/products.js"></script>{% endblock %}

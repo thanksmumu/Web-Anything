@@ -1,0 +1,10 @@
+{% set visible=namespace(count=0) %}
+<div id="b-results" class="b-materials">
+{% for item in materials if tab!='shared' and (tab=='trash')==(item.trashed==1) and (tab!='stars' or item.starred) %}
+{% set visible.count=visible.count+1 %}
+<form class="b-row" method="post" data-title="{{item.title}}" data-day="{{item.day}}"><input type="hidden" name="id" value="{{item.id}}"><button type="button" data-edit-item="{{item.id}}" data-title="{{item.title}}" data-body="{{item.content}}">{{item.title}}</button><span class="spacer"></span>{{item.day}}{% if tab!='trash' %}<button name="action" value="starred">{{'取消星标' if item.starred else '添加星标'}}</button>{% else %}<button name="action" value="remove">永久删除</button>{% endif %}<button name="action" value="trashed">{{'恢复' if item.trashed else '移至废纸篓'}}</button></form>
+{% endfor %}</div>
+<div class="b-empty" {% if visible.count %}hidden{% endif %} id="b-no-results">
+{% if classic and tab=='mine' %}<h2>创建笔记</h2><p>在会前、会中和会后捕获并共享您的想法</p><button class="primary" data-edit-item="">新笔记</button>
+{% else %}<img src="/static/wave2_b/empty.svg" alt="">{{'此处尚无文件' if kind=='slides' else '未找到笔记'}}{% endif %}</div>
+<dialog id="b-editor"><form method="post"><input type="hidden" name="id"><input aria-label="名称" name="title" placeholder="无标题" maxlength="180"><textarea aria-label="内容" name="content" maxlength="50000" rows="10"></textarea><div class="buttons"><button type="button" data-close>取消</button><button class="primary">保存</button></div></form></dialog>
