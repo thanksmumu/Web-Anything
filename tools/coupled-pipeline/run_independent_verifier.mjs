@@ -3,7 +3,7 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { promisify } from "node:util";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createWriteStream, existsSync, readFileSync, statSync } from "node:fs";
 import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { treeHash, changedFiles } from "./candidate_integrity.mjs";
@@ -13,7 +13,7 @@ import process from "node:process";
 
 import { checkpointIdentity, openCheckpoint } from "./sdk_checkpoint.mjs";
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const args = {
     workspace: "",
     output: "",
@@ -23,6 +23,7 @@ function parseArgs(argv) {
     storageState: "",
     taskRequest: "",
     allowFrozenSourceEvidence: false,
+    surfaceMode: "web",
     verifyMode: "monolithic",
     shard: "",
     wavePlan: "",
@@ -51,6 +52,7 @@ function parseArgs(argv) {
     else if (value === "--site-id") args.siteId = next();
     else if (value === "--storage-state") args.storageState = path.resolve(next());
     else if (value === "--task-request") args.taskRequest = path.resolve(next());
+    else if (value === "--surface-mode") args.surfaceMode = next();
     else if (value === "--model") args.model = next();
     else if (value === "--reasoning-effort") args.reasoningEffort = next();
     else if (value === "--timeout-minutes") args.timeoutMinutes = Number(next());
@@ -189,10 +191,12 @@ function safeEnvironment(codexHome, { useUserCodexHome = false } = {}) {
   return env;
 }
 
-function collectVisualDiffImages(outputDir, maxImages = 6) {
+export function collectVisualDiffImages(outputDir, maxImages = 6) {
   const chosen = [];
   const seen = new Set();
-  const diffJsonPath = path.join(outputDir, "preflight-diff.json");
+  const diffJsonPath = existsSync(path.join(outputDir, "mobile-preflight-diff.json"))
+    ? path.join(outputDir, "mobile-preflight-diff.json")
+    : path.join(outputDir, "preflight-diff.json");
   if (!existsSync(diffJsonPath)) return chosen;
   try {
     const data = JSON.parse(readFileSync(diffJsonPath, "utf8"));
@@ -242,8 +246,9 @@ async function taskContractPreflight(args) {
     step_count: contract.steps?.length ?? 0 };
 }
 
-function buildPrompt(args, candidateRoot, runtimeCandidateRoot, before, taskRequest, previousOutput) {
-  const workerEnabled = args.browserBackend === "local-worker";
+export function buildPrompt(args, candidateRoot, runtimeCandidateRoot, before, taskRequest, previousOutput) {
+  const isMobileOnly = (args.surfaceMode || "web") === "mobile-only";
+  const workerEnabled = !isMobileOnly && args.browserBackend === "local-worker";
   const workerClient = `python3 -B ${JSON.stringify(path.join(args.workspace, "scripts", "browser_worker_client.py"))}`;
   const realBrowser = workerEnabled
     ? "real Chromium interactions through the external browser worker"
@@ -320,7 +325,12 @@ Task contract and output:
   source task path is incomplete, any local step is unexecuted, Check-Strength fails, or the
   terminal state differs.
 ` : "";
-  const sourceBoundary = workerEnabled ? `
+  const sourceBoundary = isMobileOnly ? `
+Mobile-Only verification boundary (390x844 mobile-first, blocking P0 mobile_verifier gate):
+- This candidate is a MOBILE-ONLY replica grounded in local Android captures at ${args.mobileCaptureDir || path.join(args.workspace, "evidence", "mobile_capture")} (no live Web source URL or storage_state).
+- Verify all routes strictly at 390x844 (plus compact 360x780 check) in headless Chromium; do NOT require desktop 1440x1000 checks.
+- \`mobile-verifier-result.json\` / \`mobile-preflight-diff.json\` is a BLOCKING P0 gate: any P0 mobile visual, XML geometry, semantic misroute, or shell escape failure MUST fail verification.
+` : (workerEnabled ? `
 Source and candidate browser boundary:
 - Chromium is owned by a dedicated host-side worker outside this verifier sandbox. Never launch
   Playwright, Chromium, Chrome, Selenium, or another browser process yourself.
@@ -348,7 +358,7 @@ Source session boundary:
   \`p.chromium.launch(headless=True)\` using the bundled headless shell. NEVER pass \`headless=False\`,
   \`--headed\`, \`channel="chrome"\`, or \`channel="msedge"\`, and NEVER connect to the user's local
   desktop Chrome/CDP port.
-`;
+`);
   return `You are the independent final Verifier for one source-grounded WebHarbor candidate.
 
 ${previousOutput ? `This is a checkpoint continuation. Previous evidence is under ${previousOutput}.
@@ -381,8 +391,13 @@ The controller has already run deterministic local preflight checks and written:
 4. when Mobile Android captures exist (\`mobile-verifier-result.json\`, \`mobile-preflight-diff.json\`,
    \`mobile-diff-report.html\`, and side-by-side red-box \`preflight-diff-<stem>.png\`), deterministic
    Mobile APK vs \`/m/*\` visual+XML+geometry diff, hub semantic-misroute audit, and shell-escape
-   verdict (treat P0 mobile failures as blocking and P1 popup/content-swap notes as non-blocking).
-Read preflight-reset.json, preflight-browser.json, preflight-diff.json, and (if present) mobile-verifier-result.json FIRST: jump straight to
+   verdict (treat P0 mobile failures as blocking and P1 popup/content-swap notes as non-blocking), and
+5. \`preflight-dsw-readiness.json\` (DSW world-readiness & multi-resident audit against \`docs/dsw-standards/\`:
+   default logged-in entry without forced login wall, \`X-DSW-Resident\` / \`X-DSW-World\` / \`X-DSW-Device\`
+   header isolation + read-only \`GET\` for unseen residents, \`DSW_SITE_INSTANCE\` support, zero raw \`BLOB\` /
+   \`uuid4()\` / cookie or \`localStorage\` auth bleed, \`dsw_manifest.json\` schema compliance against
+   \`app_bundle.schema.json\`, and OS shell hygiene such as no global \`user-select: none\` or \`setInterval\` writes).
+Read preflight-reset.json, preflight-browser.json, preflight-diff.json, preflight-dsw-readiness.json, and (if present) mobile-verifier-result.json FIRST: jump straight to
 recorded failures, worst-diff visual zones, and missing tokens/assets instead of burning your budget
 re-checking static assets or eyeballing whole pages blindly so you finish writing complete
 verifier-result.json and repair-package.json well before your ${args.timeoutMinutes}-minute budget.
@@ -473,8 +488,9 @@ Strict source-comparison policy:
   * Evaluate visual fidelity jointly across \`viewport_ssim\`, \`below_fold_ssim\`, \`pixel_similarity\`, \`text_f1\`, \`widget_parity\`, and Top-K annotated mismatch boxes: distinguish true shell/geometry/layout/control defects (wrong sidebar/container width, homepage reused for deep list/notice pages, missing filters/tabs) from benign rotating-banner or stock-photo color differences when layout pixel similarity (>= 0.80) and widget parity (>= 0.72) are strong.
 
 Inputs:
-- Official source: ${args.sourceUrl}
-- Site ID: ${args.siteId}
+- Surface mode: ${args.surfaceMode || "web"}
+- Official source: ${args.sourceUrl || "(mobile-only: none)"}
+${args.mobileCaptureDir ? `- Mobile capture dir: ${args.mobileCaptureDir}\n` : ""}- Site ID: ${args.siteId}
 - Frozen candidate: ${candidateRoot}
 - Runtime candidate directory to launch server from: ${runtimeCandidateRoot}
 - Builder report directory: ${args.builderOutput}
@@ -527,7 +543,12 @@ gaps under p1_warnings); do not deploy or edit the candidate.`;
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  args.browserBackend = process.env.WEBANYTHING_BROWSER_BACKEND || "direct";
+  const surfaceMode = (args.surfaceMode || "web").trim().toLowerCase();
+  if (!["web", "mobile-only"].includes(surfaceMode)) {
+    throw new Error(`--surface-mode must be web or mobile-only (got: ${args.surfaceMode})`);
+  }
+  args.surfaceMode = surfaceMode;
+  args.browserBackend = surfaceMode === "mobile-only" ? "direct" : (process.env.WEBANYTHING_BROWSER_BACKEND || "direct");
   if (!["local-worker", "direct"].includes(args.browserBackend)) {
     throw new Error("WEBANYTHING_BROWSER_BACKEND must be local-worker or direct");
   }
@@ -535,7 +556,10 @@ async function main() {
       (!process.env.WEBANYTHING_BROWSER_WORKER_URL || !process.env.WEBANYTHING_BROWSER_WORKER_TOKEN)) {
     throw new Error("local browser worker is not configured");
   }
-  for (const key of ["workspace", "output", "builderOutput", "sourceUrl", "siteId", "storageState"]) {
+  const requiredKeys = surfaceMode === "mobile-only"
+    ? ["workspace", "output", "builderOutput", "siteId"]
+    : ["workspace", "output", "builderOutput", "sourceUrl", "siteId", "storageState"];
+  for (const key of requiredKeys) {
     if (!args[key]) throw new Error(`missing required argument: ${key}`);
   }
   const verifyMode = (args.verifyMode || "monolithic").trim().toLowerCase();
@@ -643,9 +667,12 @@ async function main() {
   };
   if (!args.skipPreflight) {
   try {
-    await promisify(execFile)(preflightPython, ["-B",
+    const resetArgs = ["-B",
       fileURLToPath(new URL("./preflight_reset.py", import.meta.url)), candidateRoot,
-      path.join(args.output, "preflight-reset.json")], {
+      path.join(args.output, "preflight-reset.json"),
+      "--surface-mode", surfaceMode];
+    if (args.mobileCaptureDir) resetArgs.push("--mobile-capture-dir", args.mobileCaptureDir);
+    await promisify(execFile)(preflightPython, resetArgs, {
       timeout: 60_000, maxBuffer: 1024 * 1024, env: safeEnvironment(os.tmpdir()),
     });
   } catch (error) {
@@ -677,7 +704,11 @@ async function main() {
       fileURLToPath(new URL("./preflight_browser.py", import.meta.url)),
       candidateRoot,
       pbPath,
+      "--surface-mode", surfaceMode,
     ];
+    if (surfaceMode === "mobile-only") {
+      pbArgs.push("--mobile-only");
+    }
     if (!args.taskRequest && process.env.WEBANYTHING_PREFLIGHT_ALL_ROUTES !== "0") {
       pbArgs.push("--all-routes");
     }
@@ -749,8 +780,68 @@ async function main() {
       }
     }
   }
-  // Best-effort deterministic Visual + DOM + Asset Diff packet (~3-4s) when source captures exist.
-  if (process.env.WEBANYTHING_PREFLIGHT_DIFF !== "0" && existsSync(evidenceDir)) {
+  // Deterministic DSW world-readiness & multi-resident isolation preflight (advisory by default;
+  // set WEBANYTHING_PREFLIGHT_DSW_STRICT=1 to promote blockers to short-circuit P0).
+  if (process.env.WEBANYTHING_PREFLIGHT_DSW !== "0") {
+    const dswScript = fileURLToPath(new URL("./preflight_dsw_readiness.py", import.meta.url));
+    const dswPath = path.join(args.output, "preflight-dsw-readiness.json");
+    if (existsSync(dswScript)) {
+      const dswArgs = ["-B", dswScript, candidateRoot, dswPath, "--surface-mode", surfaceMode];
+      if (process.env.WEBANYTHING_PREFLIGHT_DSW_STRICT === "1") dswArgs.push("--strict");
+      try {
+        await promisify(execFile)(preflightPython, dswArgs, {
+          timeout: 45_000, maxBuffer: 4 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
+        });
+      } catch {
+        // Structured report written to preflight-dsw-readiness.json.
+      }
+      if (process.env.WEBANYTHING_PREFLIGHT_DSW_STRICT === "1" && existsSync(dswPath)) {
+        try {
+          const dswRep = JSON.parse(await readFile(dswPath, "utf8"));
+          if (dswRep && dswRep.status === "failed") {
+            const fails = Array.isArray(dswRep.repair_candidates) && dswRep.repair_candidates.length > 0
+              ? dswRep.repair_candidates
+              : [{
+                  id: "DSW-01-readiness",
+                  gate: "preflight_dsw_readiness",
+                  severity: "critical",
+                  routing_action: "local_repair",
+                  route: "/",
+                  expected: "App conforms to DSW multi-resident & manifest contract (docs/dsw-standards/)",
+                  observed: (dswRep.p0_blockers || []).join("; ") || "DSW readiness preflight failed",
+                  evidence_paths: ["preflight-dsw-readiness.json"],
+                }];
+            await writeFile(path.join(args.output, "repair-package.json"), JSON.stringify({
+              schema_version: 2, site_id: args.siteId, status: "failed", failures: fails,
+            }, null, 2));
+            await writeFile(path.join(args.output, "verifier-result.json"), JSON.stringify({
+              schema_version: 1,
+              site_id: args.siteId,
+              status: "failed",
+              gates: { preflight_dsw_readiness: { status: "failed", blockers: dswRep.p0_blockers || [] } },
+              evidence_paths: ["preflight-dsw-readiness.json"],
+            }, null, 2));
+            await runArtifactValidator();
+            await writeFile(path.join(args.output, "sdk-run.json"), JSON.stringify({
+              schema_version: 1,
+              site_id: args.siteId,
+              turn_status: "preflight_failed",
+              short_circuited_by: "preflight_dsw_readiness",
+              error: (dswRep.p0_blockers || []).join("; "),
+              candidate_unchanged: null,
+            }, null, 2));
+            process.exitCode = 2;
+            return;
+          }
+        } catch {
+          // Ignore malformed preflight-dsw-readiness.json and continue.
+        }
+      }
+    }
+  }
+  // Best-effort deterministic Visual + DOM + Asset Diff packet (~3-4s) when Web source captures exist.
+  const hasWebSourceRoutes = existsSync(path.join(evidenceDir, "authorized-browser-export", "routes"));
+  if (process.env.WEBANYTHING_PREFLIGHT_DIFF !== "0" && existsSync(evidenceDir) && (surfaceMode !== "mobile-only" || hasWebSourceRoutes)) {
     try {
       const diffArgs = ["-B",
         fileURLToPath(new URL("./preflight_visual_diff.py", import.meta.url)),
@@ -769,18 +860,23 @@ async function main() {
       // Non-fatal diagnostic packet for Verifier.
     }
   }
-  // Deterministic Mobile APK vs /m/* Direct Visual Diff + Mobile Verifier parity with Web.
+  // Deterministic Mobile APK vs Candidate Direct Visual Diff + Mobile Verifier.
+  // In `mobile-only` mode, `mobile_verifier.py` is promoted to a BLOCKING P0 gate!
   if (process.env.WEBANYTHING_PREFLIGHT_MOBILE !== "0") {
     const autoMobileDir = [
       args.mobileCaptureDir,
       path.join(args.workspace, "mobile_capture"),
       path.join(evidenceDir, "mobile_capture"),
+      path.join(evidenceDir, "deep_capture"),
+      path.join(args.workspace, "deep_capture"),
     ].find((p) => p && existsSync(p));
     const autoApkManifest = [
       args.apkManifest,
       autoMobileDir ? path.join(autoMobileDir, "apk_manifest.json") : "",
     ].find((p) => p && existsSync(p));
     if (autoApkManifest || autoMobileDir) {
+      let mobileExecFailed = false;
+      let mobileExecError = "";
       try {
         const mobArgs = [
           "-B",
@@ -788,15 +884,100 @@ async function main() {
           "--candidate-root", candidateRoot,
           "--output-dir", args.output,
           "--site-id", args.siteId || "mobile_site",
+          "--surface-mode", surfaceMode === "mobile-only" ? "mobile-only" : "auto",
         ];
         if (autoApkManifest) mobArgs.push("--apk-manifest", autoApkManifest);
         else if (autoMobileDir) mobArgs.push("--capture-dir", autoMobileDir);
         await promisify(execFile)(preflightPython, mobArgs, {
           timeout: 180_000, maxBuffer: 8 * 1024 * 1024, env: safeEnvironment(os.tmpdir()),
         });
-      } catch {
-        // Non-fatal: mobile-verifier-result.json and mobile-repair-package.json record P0/P1 findings.
+      } catch (err) {
+        mobileExecFailed = true;
+        mobileExecError = err?.stderr || err?.message || "mobile_verifier exited non-zero";
       }
+      if (surfaceMode === "mobile-only") {
+        const mobResPath = path.join(args.output, "mobile-verifier-result.json");
+        const mobRepPath = path.join(args.output, "mobile-repair-package.json");
+        let mobRes = null;
+        try {
+          if (existsSync(mobResPath)) mobRes = JSON.parse(await readFile(mobResPath, "utf8"));
+        } catch {
+          mobRes = null;
+        }
+        const mobP0Failed = mobileExecFailed || !mobRes || mobRes.status !== "passed" || Number(mobRes.p0_failure_count || 0) > 0;
+        if (mobP0Failed) {
+          let failures = [];
+          try {
+            if (existsSync(mobRepPath)) {
+              const rep = JSON.parse(await readFile(mobRepPath, "utf8"));
+              failures = Array.isArray(rep.p0_failures) && rep.p0_failures.length > 0 ? rep.p0_failures : (rep.failures || []);
+            }
+          } catch {
+            failures = [];
+          }
+          if (failures.length === 0) {
+            failures = [{
+              id: "MOB-01-blocking-gate",
+              priority: "P0",
+              gate: "mobile_verifier",
+              severity: "critical",
+              routing_action: "local_repair",
+              route: "/",
+              expected: "Mobile-Only blocking mobile_verifier P0 gate passes",
+              observed: String(mobileExecError || "mobile-verifier-result.json reported failed status").slice(0, 600),
+              evidence_paths: ["mobile-verifier-result.json"],
+            }];
+          }
+          await writeFile(path.join(args.output, "repair-package.json"), JSON.stringify({
+            schema_version: 2, site_id: args.siteId, surface_mode: "mobile-only", status: "failed", failures,
+          }, null, 2));
+          await writeFile(path.join(args.output, "verifier-result.json"), JSON.stringify({
+            schema_version: 1,
+            site_id: args.siteId,
+            surface_mode: "mobile-only",
+            status: "failed",
+            gates: { mobile_verifier: { status: "failed", p0_failure_count: failures.length } },
+            evidence_paths: ["mobile-verifier-result.json", "mobile-preflight-diff.json"],
+          }, null, 2));
+          await runArtifactValidator();
+          await writeFile(path.join(args.output, "sdk-run.json"), JSON.stringify({
+            schema_version: 1,
+            site_id: args.siteId,
+            surface_mode: "mobile-only",
+            turn_status: "preflight_failed",
+            short_circuited_by: "mobile_verifier",
+            error: failures.map((f) => f.observed || f.id).slice(0, 3).join("; "),
+            candidate_unchanged: null,
+          }, null, 2));
+          process.exitCode = 2;
+          return;
+        }
+      }
+    } else if (surfaceMode === "mobile-only") {
+      const failure = {
+        id: "MOB-00-missing-capture",
+        priority: "P0",
+        gate: "mobile_verifier",
+        severity: "critical",
+        routing_action: "evidence_gap",
+        route: "/",
+        expected: "Mobile-Only run supplies --mobile-capture-dir or --apk-manifest for blocking mobile_verifier P0 gate",
+        observed: "No mobile capture directory or apk_manifest.json found under workspace/evidence",
+        evidence_paths: [],
+      };
+      await writeFile(path.join(args.output, "repair-package.json"), JSON.stringify({
+        schema_version: 2, site_id: args.siteId, surface_mode: "mobile-only", status: "failed", failures: [failure],
+      }, null, 2));
+      await writeFile(path.join(args.output, "verifier-result.json"), JSON.stringify({
+        schema_version: 1, site_id: args.siteId, surface_mode: "mobile-only", status: "failed",
+        gates: { mobile_verifier: { status: "failed", reason: "missing_mobile_capture" } },
+      }, null, 2));
+      await writeFile(path.join(args.output, "sdk-run.json"), JSON.stringify({
+        schema_version: 1, site_id: args.siteId, surface_mode: "mobile-only",
+        turn_status: "preflight_failed", short_circuited_by: "mobile_verifier", candidate_unchanged: null,
+      }, null, 2));
+      process.exitCode = 2;
+      return;
     }
   }
   } // end if (!args.skipPreflight)
@@ -969,4 +1150,6 @@ async function main() {
   if (turnStatus !== "completed" || !candidateUnchanged) process.exitCode = 1;
 }
 
-await main();
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  await main();
+}

@@ -23,11 +23,11 @@ def test_safety_and_blackhole_guards_precision():
     hub = _load_hub()
 
     # Safe pre-checkout / interactive triggers MUST be allowed
-    for safe_lbl in ("领券购买", "立即购买", "加购物车", "加入购物车", "共5款可选〉", "选择规格", "确认订单", "评论", "设置"):
+    for safe_lbl in ("加购物车", "加入购物车", "共5款可选〉", "选择规格", "评论", "设置"):
         assert hub.is_safe_control(safe_lbl), f"should allow safe control: {safe_lbl}"
 
-    # Final monetary payment, auth/logout, language, and legal blackhole controls MUST be blocked
-    for unsafe_lbl in ("立即支付", "确认付款", "充值", "开通大会员", "退出登录", "多语言", "大会员服务协议", "隐私政策", "浏览器打开"):
+    # Transactional purchase/checkout/order-submit, auth/logout, language, and legal blackhole controls MUST be blocked (v4 fail-closed)
+    for unsafe_lbl in ("立即购买", "确认订单", "立即支付", "确认付款", "充值", "开通大会员", "退出登录", "多语言", "大会员服务协议", "隐私政策", "浏览器打开"):
         assert not hub.is_safe_control(unsafe_lbl), f"should block unsafe/blackhole control: {unsafe_lbl}"
 
     # Blackhole screen detector catches paywalls, cashiers, and external agreement pages

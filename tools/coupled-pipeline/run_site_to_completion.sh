@@ -1,24 +1,131 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-if [[ $# -lt 3 || $# -gt 4 ]]; then
-  echo "usage: $0 SITE_ID SOURCE_URL RUN_ROOT [MAX_CYCLES]" >&2
+surface_mode=${WEBANYTHING_SURFACE_MODE:-web}
+mobile_capture_dir=${WEBANYTHING_MOBILE_CAPTURE_DIR:-}
+site_id=""
+source_url=""
+run_root_arg=""
+max_cycles_arg=""
+storage_state_arg=""
+dry_run_parse=0
+positional=()
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --surface-mode)
+      [[ $# -ge 2 ]] || { echo "--surface-mode requires a value" >&2; exit 64; }
+      surface_mode=$2
+      shift 2
+      ;;
+    --surface-mode=*)
+      surface_mode=${1#*=}
+      shift
+      ;;
+    --mobile-capture-dir)
+      [[ $# -ge 2 ]] || { echo "--mobile-capture-dir requires a value" >&2; exit 64; }
+      mobile_capture_dir=$2
+      shift 2
+      ;;
+    --mobile-capture-dir=*)
+      mobile_capture_dir=${1#*=}
+      shift
+      ;;
+    --site-id)
+      [[ $# -ge 2 ]] || { echo "--site-id requires a value" >&2; exit 64; }
+      site_id=$2
+      shift 2
+      ;;
+    --source-url)
+      [[ $# -ge 2 ]] || { echo "--source-url requires a value" >&2; exit 64; }
+      source_url=$2
+      shift 2
+      ;;
+    --run-root)
+      [[ $# -ge 2 ]] || { echo "--run-root requires a value" >&2; exit 64; }
+      run_root_arg=$2
+      shift 2
+      ;;
+    --max-cycles)
+      [[ $# -ge 2 ]] || { echo "--max-cycles requires a value" >&2; exit 64; }
+      max_cycles_arg=$2
+      shift 2
+      ;;
+    --storage-state)
+      [[ $# -ge 2 ]] || { echo "--storage-state requires a value" >&2; exit 64; }
+      storage_state_arg=$2
+      shift 2
+      ;;
+    --dry-run-parse)
+      dry_run_parse=1
+      shift
+      ;;
+    -h|--help)
+      echo "usage: $0 [--surface-mode web|mobile-only] [--mobile-capture-dir DIR] SITE_ID [SOURCE_URL] RUN_ROOT [MAX_CYCLES]" >&2
+      exit 0
+      ;;
+    *)
+      positional+=("$1")
+      shift
+      ;;
+  esac
+done
+
+if [[ "$surface_mode" != "web" && "$surface_mode" != "mobile-only" ]]; then
+  echo "--surface-mode must be 'web' or 'mobile-only' (got: $surface_mode)" >&2
   exit 64
 fi
 
-site_id=$1
-source_url=$2
-run_root=$(cd "$3" && pwd)
+if [[ "$surface_mode" == "mobile-only" ]]; then
+  if [[ ${#positional[@]} -eq 2 && -z "$site_id" && -z "$run_root_arg" ]]; then
+    site_id=${positional[0]}
+    run_root_arg=${positional[1]}
+  elif [[ ${#positional[@]} -ge 3 ]]; then
+    [[ -z "$site_id" ]] && site_id=${positional[0]}
+    [[ -z "$source_url" ]] && source_url=${positional[1]}
+    [[ -z "$run_root_arg" ]] && run_root_arg=${positional[2]}
+    [[ ${#positional[@]} -ge 4 && -z "$max_cycles_arg" ]] && max_cycles_arg=${positional[3]}
+  fi
+  if [[ -z "$site_id" || -z "$run_root_arg" ]]; then
+    echo "usage: $0 --surface-mode mobile-only --mobile-capture-dir DIR SITE_ID RUN_ROOT [MAX_CYCLES]" >&2
+    exit 64
+  fi
+else
+  if [[ ${#positional[@]} -ge 3 ]]; then
+    [[ -z "$site_id" ]] && site_id=${positional[0]}
+    [[ -z "$source_url" ]] && source_url=${positional[1]}
+    [[ -z "$run_root_arg" ]] && run_root_arg=${positional[2]}
+    [[ ${#positional[@]} -ge 4 && -z "$max_cycles_arg" ]] && max_cycles_arg=${positional[3]}
+  fi
+  if [[ -z "$site_id" || -z "$source_url" || -z "$run_root_arg" || ${#positional[@]} -gt 4 ]]; then
+    echo "usage: $0 SITE_ID SOURCE_URL RUN_ROOT [MAX_CYCLES]" >&2
+    exit 64
+  fi
+fi
+
+run_root=$(cd "$run_root_arg" && pwd)
 script_dir=$(cd "$(dirname "$0")" && pwd)
 workspace="$run_root/workspace"
 candidate="$workspace/sites/$site_id"
 requirements="$run_root/requirements.md"
-storage_state=${WEBANYTHING_STORAGE_STATE:-"$run_root/.session/browser-state.json"}
+storage_state=${storage_state_arg:-${WEBANYTHING_STORAGE_STATE:-"$run_root/.session/browser-state.json"}}
 if [[ ! -f "$storage_state" && -f "$run_root/.session/$site_id-region-state.json" ]]; then
   storage_state="$run_root/.session/$site_id-region-state.json"
 fi
+if [[ -n "$mobile_capture_dir" && -d "$mobile_capture_dir" ]]; then
+  mobile_capture_dir=$(cd "$mobile_capture_dir" && pwd)
+elif [[ "$surface_mode" == "mobile-only" && -z "$mobile_capture_dir" ]]; then
+  for _mc in "$workspace/evidence/mobile_capture" "$workspace/evidence/deep_capture" "$workspace/mobile_capture" "$run_root/mobile_capture" "$run_root/deep_capture"; do
+    if [[ -d "$_mc" ]]; then
+      mobile_capture_dir=$(cd "$_mc" && pwd)
+      break
+    fi
+  done
+fi
+export WEBANYTHING_SURFACE_MODE="$surface_mode"
+[[ -n "$mobile_capture_dir" ]] && export WEBANYTHING_MOBILE_CAPTURE_DIR="$mobile_capture_dir"
 status_file="$run_root/auto-supervisor-status.json"
-max_cycles=${4:-${WEBANYTHING_COUPLED_MAX_CYCLES:-12}}
+max_cycles=${max_cycles_arg:-${WEBANYTHING_COUPLED_MAX_CYCLES:-12}}
 model=${WEBANYTHING_COUPLED_MODEL:-gpt-5.6-sol}
 reasoning_effort=${WEBANYTHING_COUPLED_REASONING_EFFORT:-xhigh}
 timeout_minutes=${WEBANYTHING_COUPLED_TIMEOUT_MINUTES:-90}
@@ -29,7 +136,9 @@ allow_auto_recapture=${WEBANYTHING_AUTO_RECAPTURE:-1}
 max_recapture_cycles=${WEBANYTHING_MAX_RECAPTURE_CYCLES:-1}
 recapture_cycles_used=0
 browser_backend=${WEBANYTHING_BROWSER_BACKEND:-}
-if [[ -z "$browser_backend" || "$browser_backend" == "auto" ]]; then
+if [[ "$surface_mode" == "mobile-only" ]]; then
+  browser_backend="direct"
+elif [[ -z "$browser_backend" || "$browser_backend" == "auto" ]]; then
   if [[ "$(uname -s)" == "Darwin" && "${WEBANYTHING_PROVIDER_PREFLIGHT:-1}" != "0" && "${WEBANYTHING_CODEX_SANDBOX_MODE:-workspace-write}" != "danger-full-access" ]]; then
     browser_backend="local-worker"
   else
@@ -46,14 +155,42 @@ if [[ ${WEBANYTHING_ALLOW_FROZEN_SOURCE_EVIDENCE:-0} == 1 || -f "$run_root/.allo
   allow_frozen_source_evidence=1
 fi
 
-if [[ ! -f "$requirements" || ! -f "$storage_state" || ! -d "$workspace" ]]; then
-  echo "required checkpoint input is missing under $run_root" >&2
-  exit 66
+if [[ "$surface_mode" == "mobile-only" ]]; then
+  if [[ ! -f "$requirements" || ! -d "$workspace" ]]; then
+    echo "required mobile-only checkpoint input (requirements.md or workspace/) is missing under $run_root" >&2
+    exit 66
+  fi
+else
+  if [[ ! -f "$requirements" || ! -f "$storage_state" || ! -d "$workspace" ]]; then
+    echo "required checkpoint input is missing under $run_root" >&2
+    exit 66
+  fi
 fi
 if [[ ! "$max_cycles" =~ ^[1-9][0-9]*$ ]]; then
   echo "MAX_CYCLES must be a positive integer" >&2
   exit 64
 fi
+if [[ $dry_run_parse -eq 1 ]]; then
+  python3 - "$surface_mode" "$site_id" "$source_url" "$run_root" "$storage_state" "$mobile_capture_dir" "$max_cycles" <<'PY'
+import json, sys
+print(json.dumps({
+    "surface_mode": sys.argv[1],
+    "site_id": sys.argv[2],
+    "source_url": sys.argv[3],
+    "run_root": sys.argv[4],
+    "storage_state": sys.argv[5],
+    "mobile_capture_dir": sys.argv[6],
+    "max_cycles": int(sys.argv[7]),
+}, ensure_ascii=False))
+PY
+  exit 0
+fi
+
+surface_cli_args=(--surface-mode "$surface_mode")
+[[ -n "$mobile_capture_dir" ]] && surface_cli_args+=(--mobile-capture-dir "$mobile_capture_dir")
+source_cli_args=()
+[[ -n "$source_url" ]] && source_cli_args+=(--source-url "$source_url")
+[[ -f "$storage_state" ]] && source_cli_args+=(--storage-state "$storage_state")
 
 exec 9>"$run_root/.auto-supervisor.lock"
 if command -v flock >/dev/null 2>&1; then
@@ -350,10 +487,12 @@ synthesize_controller_build_result() {
   local reset_json="$out_dir/controller-preflight-reset.json"
   local browser_json="$out_dir/controller-preflight-browser.json"
   if [[ -f "$script_dir/preflight_reset.py" ]]; then
-    "$py_bin" -B "$script_dir/preflight_reset.py" "$candidate" "$reset_json" >/dev/null 2>&1 || true
+    "$py_bin" -B "$script_dir/preflight_reset.py" "$candidate" "$reset_json" --surface-mode "$surface_mode" >/dev/null 2>&1 || true
   fi
   if [[ -f "$script_dir/preflight_browser.py" ]]; then
-    WEBANYTHING_FORCE_HEADLESS=1 "$py_bin" -B "$script_dir/preflight_browser.py" "$candidate" "$browser_json" >/dev/null 2>&1 || true
+    local _ctrl_pb_args=("$script_dir/preflight_browser.py" "$candidate" "$browser_json" --surface-mode "$surface_mode")
+    [[ "$surface_mode" == "mobile-only" ]] && _ctrl_pb_args+=(--mobile-only)
+    WEBANYTHING_FORCE_HEADLESS=1 "$py_bin" -B "${_ctrl_pb_args[@]}" >/dev/null 2>&1 || true
   fi
   "$py_bin" - "$out_dir" "$reset_json" "$browser_json" "$site_id" <<'PY'
 from pathlib import Path
@@ -495,7 +634,7 @@ run_fork_join_verifier() {
   # 1) Whole-site deterministic preflight ONCE before fanning out parallel Shard Verifiers
   log "Symmetric Fork-Join Verifier: running whole-site deterministic preflight once in $(basename "$verifier_output")"
   if [[ "${WEBANYTHING_PREFLIGHT_RESET:-1}" != "0" && -f "$script_dir/preflight_reset.py" ]]; then
-    if ! "$py_bin" -B "$script_dir/preflight_reset.py" "$candidate" "$verifier_output/preflight-reset.json" >/dev/null 2>&1; then
+    if ! "$py_bin" -B "$script_dir/preflight_reset.py" "$candidate" "$verifier_output/preflight-reset.json" --surface-mode "$surface_mode" >/dev/null 2>&1; then
       "$py_bin" - "$verifier_output" "$site_id" <<'PY'
 from pathlib import Path
 import json, sys
@@ -509,7 +648,8 @@ PY
     fi
   fi
   if [[ "${WEBANYTHING_PREFLIGHT_BROWSER:-1}" != "0" && -f "$script_dir/preflight_browser.py" ]]; then
-    local pb_args=("$script_dir/preflight_browser.py" "$candidate" "$verifier_output/preflight-browser.json")
+    local pb_args=("$script_dir/preflight_browser.py" "$candidate" "$verifier_output/preflight-browser.json" --surface-mode "$surface_mode")
+    [[ "$surface_mode" == "mobile-only" ]] && pb_args+=(--mobile-only)
     if [[ "${WEBANYTHING_PREFLIGHT_ALL_ROUTES:-1}" != "0" ]]; then
       pb_args+=(--all-routes)
     fi
@@ -540,6 +680,25 @@ PY
   fi
   if [[ "${WEBANYTHING_PREFLIGHT_ANTI_LAZINESS:-1}" != "0" && -f "$script_dir/anti_laziness_gate.py" ]]; then
     "$py_bin" -B "$script_dir/anti_laziness_gate.py" --site-dir "$candidate" --json-out "$verifier_output/preflight-anti-laziness.json" >/dev/null 2>&1 || true
+  fi
+  if [[ "${WEBANYTHING_PREFLIGHT_DSW:-1}" != "0" && -f "$script_dir/preflight_dsw_readiness.py" ]]; then
+    local dsw_args=("$script_dir/preflight_dsw_readiness.py" "$candidate" "$verifier_output/preflight-dsw-readiness.json" --surface-mode "$surface_mode")
+    [[ "${WEBANYTHING_PREFLIGHT_DSW_STRICT:-0}" == "1" ]] && dsw_args+=(--strict)
+    if ! "$py_bin" -B "${dsw_args[@]}" >/dev/null 2>&1; then
+      if [[ "${WEBANYTHING_PREFLIGHT_DSW_STRICT:-0}" == "1" && -f "$verifier_output/preflight-dsw-readiness.json" ]]; then
+        "$py_bin" - "$verifier_output" "$site_id" <<'PY'
+from pathlib import Path
+import json, sys
+out, site_id = Path(sys.argv[1]), sys.argv[2]
+rep = json.loads((out / "preflight-dsw-readiness.json").read_text(encoding="utf-8"))
+fails = rep.get("repair_candidates") or [{"id": "DSW-01-readiness", "gate": "preflight_dsw_readiness", "severity": "critical", "routing_action": "local_repair", "route": "/", "expected": "App passes DSW readiness preflight", "observed": "; ".join(rep.get("p0_blockers") or []), "evidence_paths": ["preflight-dsw-readiness.json"]}]
+(out / "repair-package.json").write_text(json.dumps({"schema_version": 2, "site_id": site_id, "status": "failed", "failures": fails}, indent=2) + "\n")
+(out / "verifier-result.json").write_text(json.dumps({"schema_version": 1, "site_id": site_id, "status": "failed", "gates": {"preflight_dsw_readiness": {"status": "failed", "blockers": rep.get("p0_blockers") or []}}, "evidence_paths": ["preflight-dsw-readiness.json"]}, indent=2) + "\n")
+(out / "sdk-run.json").write_text(json.dumps({"schema_version": 1, "site_id": site_id, "turn_status": "preflight_failed", "short_circuited_by": "preflight_dsw_readiness", "error": "; ".join(rep.get("p0_blockers") or []), "candidate_unchanged": None}, indent=2) + "\n")
+PY
+        return 2
+      fi
+    fi
   fi
   if [[ "${WEBANYTHING_PREFLIGHT_DIFF:-1}" != "0" && -d "$workspace/evidence" && -f "$script_dir/preflight_visual_diff.py" ]]; then
     WEBANYTHING_FORCE_HEADLESS=1 "$py_bin" -B "$script_dir/preflight_visual_diff.py" "$candidate" "$verifier_output/preflight-diff.json" --evidence-dir "$workspace/evidence" --max-routes "${WEBANYTHING_PREFLIGHT_DIFF_MAX_ROUTES:-0}" >/dev/null 2>&1 || true
@@ -847,7 +1006,17 @@ if [[ ${WEBANYTHING_PROVIDER_PREFLIGHT:-1} != 0 ]]; then
 fi
 
 for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
-  if [[ $cycle -eq 1 && ${WEBANYTHING_FULL_PRESCAN:-0} == 1 && ! -f "$run_root/task-request.json" && -f "$script_dir/web_prescan.py" ]]; then
+  if [[ $cycle -eq 1 && "$surface_mode" == "mobile-only" && -n "$mobile_capture_dir" && -d "$mobile_capture_dir" && -f "$script_dir/mobile_catalog_extractor.py" ]]; then
+    if [[ ! -f "$mobile_capture_dir/mobile_contract.json" && ! -f "$workspace/evidence/mobile_catalog/mobile_contract.json" ]]; then
+      log "extracting Mobile-Only catalog & cropped thumbnails from $mobile_capture_dir (0-Web-XHR)"
+      "${WEBANYTHING_PYTHON:-python3}" -B "$script_dir/mobile_catalog_extractor.py" \
+        --capture-dir "$mobile_capture_dir" \
+        --out "$workspace/evidence/mobile_catalog" \
+        --site-id "$site_id" \
+        >"$run_root/mobile-catalog-extract.json" 2>"$run_root/mobile-catalog-extract.log" || log "warning: mobile_catalog_extractor exited non-zero; continuing"
+    fi
+  fi
+  if [[ $cycle -eq 1 && "$surface_mode" != "mobile-only" && ${WEBANYTHING_FULL_PRESCAN:-0} == 1 && ! -f "$run_root/task-request.json" && -f "$script_dir/web_prescan.py" ]]; then
     if ! head -n 1 "$requirements" | grep -q '^# Task-grounded reconstruction'; then
       prescan_py=${WEBANYTHING_PYTHON:-python3}
       set +u
@@ -1023,12 +1192,12 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
         --workspace "$workspace" \
         --output "$run_root/$output_name" \
         --requirements "$requirements" \
-        --source-url "$source_url" \
         --site-id "$site_id" \
-        --storage-state "$storage_state" \
         --model "$model" \
         --reasoning-effort "$reasoning_effort" \
         --timeout-minutes "$timeout_minutes" \
+        "${source_cli_args[@]}" \
+        "${surface_cli_args[@]}" \
         "${builder_mode_args[@]}"
       builder_rc=$?
       set -u
@@ -1098,12 +1267,12 @@ for ((cycle=1; cycle<=max_cycles; cycle+=1)); do
       --workspace "$workspace" \
       --output "$verifier_output" \
       --builder-output "$(dirname "$builder_result")" \
-      --source-url "$source_url" \
       --site-id "$site_id" \
-      --storage-state "$storage_state" \
       --model "$model" \
       --reasoning-effort "$reasoning_effort" \
       --timeout-minutes "$timeout_minutes" \
+      "${source_cli_args[@]}" \
+      "${surface_cli_args[@]}" \
       "${task_request_args[@]}" \
       "${verifier_source_args[@]}"
     verifier_rc=$?

@@ -11,6 +11,7 @@ consuming LLM tokens or mutating candidate code:
 
 from __future__ import annotations
 
+import argparse
 import ast
 import contextlib
 import gzip
@@ -59,7 +60,7 @@ SYNTHETIC_EMAIL_DOMAINS = (
 DATA_INSTRUMENTATION_RE = re.compile(r"data-webanything-[a-z0-9_-]+", re.IGNORECASE)
 
 
-def _load_privacy_denylist(root: Path) -> tuple[list[str], dict[str, str]]:
+def _load_privacy_denylist(root: Path, *, mobile_capture_dir: Path | None = None) -> tuple[list[str], dict[str, str]]:
     """Collect privacy-sensitive terms generically from env/evidence + host identity.
 
     Excludes any synthetic persona identifiers declared in the candidate's
@@ -121,10 +122,13 @@ def _load_privacy_denylist(root: Path) -> tuple[list[str], dict[str, str]]:
                 _add_term(tok)
 
     # 2. Sibling workspace evidence/privacy_denylist.json (when running inside coupled pipeline)
-    for cand_path in (
+    cand_denylists = [
         root.parent.parent / "evidence" / "privacy_denylist.json",
         root.parent / "privacy_denylist.json",
-    ):
+    ]
+    if mobile_capture_dir is not None:
+        cand_denylists.append(mobile_capture_dir / "privacy_denylist.json")
+    for cand_path in cand_denylists:
         _ingest_denylist_json(cand_path)
 
     # 3. Generic host identity (OS home username + host git user.email when non-synthetic)
@@ -148,13 +152,13 @@ def _load_privacy_denylist(root: Path) -> tuple[list[str], dict[str, str]]:
     return terms, persona
 
 
-def audit_privacy_leak(root: Path) -> dict[str, Any]:
+def audit_privacy_leak(root: Path, *, mobile_capture_dir: Path | None = None) -> dict[str, Any]:
     """Detect leaked real-user identifiers, persona-reversal code, or denylisted terms.
 
     Scans candidate filenames, text/code/SVG/JSON files, .json.gz archives, and
     immutable SQLite seed databases (instance_seed/*.db).
     """
-    terms, persona = _load_privacy_denylist(root)
+    terms, persona = _load_privacy_denylist(root, mobile_capture_dir=mobile_capture_dir)
     lower_terms = [t.lower() for t in terms]
     findings: list[dict[str, Any]] = []
 
@@ -618,7 +622,12 @@ def _mutate_runtime_db_for_reset_proof(root: Path, runtime_db_rel: str) -> str:
     return hashlib.sha256(db_path.read_bytes()).hexdigest()
 
 
-def reset_candidate(root: Path) -> dict[str, Any]:
+def reset_candidate(
+    root: Path,
+    *,
+    surface_mode: str = "web",
+    mobile_capture_dir: Path | None = None,
+) -> dict[str, Any]:
     static_audit = audit_static_hygiene(root)
     if static_audit["status"] != "passed":
         bad = static_audit["forbidden_absolute_paths"][0]
@@ -626,7 +635,7 @@ def reset_candidate(root: Path) -> dict[str, Any]:
             f"Hardcoded host/sandbox absolute path in {bad['file']}:{bad['line']}: {bad['value']}"
         )
 
-    privacy_audit = audit_privacy_leak(root)
+    privacy_audit = audit_privacy_leak(root, mobile_capture_dir=mobile_capture_dir)
 
     before = inventory(root)
     seeds = {p: before[p] for p in sqlite_paths(root, before) if is_seed(p)}
@@ -731,6 +740,7 @@ def reset_candidate(root: Path) -> dict[str, Any]:
 
         report = {
             "status": "failed" if gate_failures else "passed",
+            "surface_mode": surface_mode,
             "reset_route": route,
             "method": method,
             "response_codes": response_codes,
@@ -752,16 +762,27 @@ def reset_candidate(root: Path) -> dict[str, Any]:
         os.chdir(previous)
 
 
-def main() -> int:
-    root, output = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Deterministic local reset, hygiene, and DB grounding preflight")
+    parser.add_argument("candidate_root", type=Path)
+    parser.add_argument("output_json", type=Path)
+    parser.add_argument("--surface-mode", choices=("web", "mobile-only"), default="web")
+    parser.add_argument("--mobile-capture-dir", type=Path, default=None)
+    args = parser.parse_args(argv)
+
+    root, output = args.candidate_root.resolve(), args.output_json.resolve()
     if output.is_relative_to(root):
         raise ValueError("Preflight evidence must be outside the candidate")
     try:
         # Candidate startup output is not a diagnostic channel for credentials.
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            report = reset_candidate(root)
+            report = reset_candidate(
+                root,
+                surface_mode=args.surface_mode,
+                mobile_capture_dir=args.mobile_capture_dir.resolve() if args.mobile_capture_dir else None,
+            )
     except Exception as exc:
-        report = {"status": "failed", "error": f"{type(exc).__name__}: {exc}"}
+        report = {"status": "failed", "surface_mode": args.surface_mode, "error": f"{type(exc).__name__}: {exc}"}
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return 0 if report["status"] == "passed" else 2
 

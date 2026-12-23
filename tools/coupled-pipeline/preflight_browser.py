@@ -871,6 +871,7 @@ def _probe_engine_closure(
     *,
     max_routes: int = 6,
     max_controls_per_route: int = 3,
+    mobile_only: bool = False,
 ) -> dict[str, Any]:
     """App-agnostic Engine Closure Gate:
     1) Interactive filter chips & city/category tabs must trigger DOM/URL/API/state changes (zero zombie controls).
@@ -1167,8 +1168,8 @@ def _probe_engine_closure(
         page.set_viewport_size(orig_vp)
         return discovered_detail
 
-    mob_details = _audit_surface_prefix("/m", {"width": 390, "height": 844}, mobile_route_escapes)
-    desk_details = _audit_surface_prefix("/desktop", {"width": 1180, "height": 730}, desktop_route_escapes)
+    mob_details = [] if mobile_only else _audit_surface_prefix("/m", {"width": 390, "height": 844}, mobile_route_escapes)
+    desk_details = [] if mobile_only else _audit_surface_prefix("/desktop", {"width": 1180, "height": 730}, desktop_route_escapes)
 
     # 4: Generic Multi-Viewport Layout, Collapsed-Control & Media-Overlay Containment Audit
     # Checks BOTH standard and narrow/split-pane viewports so overlays never float in black letterbox bars
@@ -2771,8 +2772,17 @@ def run_browser_preflight(
     probe_mutations: bool = True,
     probe_ctas: bool = True,
     evidence_dir: Path | None = None,
+    surface_mode: str = "web",
+    mobile_only: bool = False,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
+
+    is_mobile_only = bool(mobile_only or surface_mode == "mobile-only")
+    resolved_surface_mode = "mobile-only" if is_mobile_only else (surface_mode or "web")
+    if is_mobile_only and width == 1440 and height == 1000:
+        width, height = 390, 844
+    if is_mobile_only and tuple(extra_viewports) == ((1280, 800),):
+        extra_viewports = ((360, 780),)
 
     t0 = time.perf_counter()
     candidate_root = candidate_root.resolve()
@@ -2894,9 +2904,9 @@ def run_browser_preflight(
 
             def audit_one(path: str) -> dict[str, Any]:
                 current_route[0] = path
-                is_mob = _is_mobile_surface_route(path)
+                is_mob = is_mobile_only or _is_mobile_surface_route(path)
                 if is_mob:
-                    page.set_viewport_size({"width": 390, "height": 844})
+                    page.set_viewport_size({"width": width if is_mobile_only else 390, "height": height if is_mobile_only else 844})
                 else:
                     page.set_viewport_size({"width": width, "height": height})
                 in_passive_get_audit[0] = True
@@ -3286,7 +3296,7 @@ def run_browser_preflight(
 
             # Engine Closure probe (filter/tab liveness + duplicate card href + mobile /m/* escape audit)
             engine_closure = _probe_engine_closure(
-                page, base_url, ok_routes, app, reset_route, reset_method
+                page, base_url, ok_routes, app, reset_route, reset_method, mobile_only=is_mobile_only
             )
 
             # Anti-Fake-Sheet & Semantic Destination Audit Gate
@@ -3573,6 +3583,8 @@ def run_browser_preflight(
         checked_static = len({r["route"].split("?", 1)[0] for r in route_reports if r["route"].split("?", 1)[0] in set(static_flask_gets) | {"/"}})
         report: dict[str, Any] = {
             "schema_version": 2,
+            "surface_mode": resolved_surface_mode,
+            "mobile_only": is_mobile_only,
             "status": "failed" if failures else "passed",
             "viewport": {"width": width, "height": height},
             "overflow_tolerance_px": overflow_tolerance_px,
@@ -3618,13 +3630,15 @@ def run_browser_preflight(
         os.chdir(previous)
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run fast deterministic Chromium preflight audit")
     parser.add_argument("candidate_root", type=Path)
     parser.add_argument("output_json", type=Path)
-    parser.add_argument("--width", type=int, default=1440)
-    parser.add_argument("--height", type=int, default=1000)
-    parser.add_argument("--extra-viewports", type=str, default="1280x800")
+    parser.add_argument("--surface-mode", choices=("web", "mobile-only"), default="web")
+    parser.add_argument("--mobile-only", action="store_true", help="Run mobile-only 390x844 audit without desktop 1440x1000 checks")
+    parser.add_argument("--width", type=int, default=None)
+    parser.add_argument("--height", type=int, default=None)
+    parser.add_argument("--extra-viewports", type=str, default=None)
     parser.add_argument("--no-extra-viewports", action="store_true")
     parser.add_argument("--max-subroutes", type=int, default=5, help="Max subroutes to check (0 = all registered routes)")
     parser.add_argument("--all-routes", action="store_true", help="Audit all registered static GET routes + discovered homepage links")
@@ -3632,19 +3646,25 @@ def main() -> int:
     parser.add_argument("--no-mutation-probe", action="store_true")
     parser.add_argument("--no-cta-probe", action="store_true")
     parser.add_argument("--evidence-dir", type=Path, default=None)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+
+    is_mobile_only = bool(args.mobile_only or args.surface_mode == "mobile-only")
+    width = args.width if args.width is not None else (390 if is_mobile_only else 1440)
+    height = args.height if args.height is not None else (844 if is_mobile_only else 1000)
+    default_extra = "360x780" if is_mobile_only else "1280x800"
+    extra_vp_str = args.extra_viewports if args.extra_viewports is not None else default_extra
 
     root = args.candidate_root.resolve()
     out = args.output_json.resolve()
     if out.is_relative_to(root):
         raise ValueError("Preflight browser output must be outside the candidate")
-    extra_vps = [] if args.no_extra_viewports else _parse_extra_viewports(args.extra_viewports)
+    extra_vps = [] if args.no_extra_viewports else _parse_extra_viewports(extra_vp_str)
     explicit_routes = [r.strip() for r in (args.routes or "").split(",") if r.strip()]
     try:
         report = run_browser_preflight(
             root,
-            width=args.width,
-            height=args.height,
+            width=width,
+            height=height,
             extra_viewports=extra_vps,
             max_subroutes=args.max_subroutes,
             all_routes=bool(args.all_routes),
@@ -3652,6 +3672,8 @@ def main() -> int:
             probe_mutations=not args.no_mutation_probe,
             probe_ctas=not args.no_cta_probe,
             evidence_dir=args.evidence_dir.resolve() if args.evidence_dir else None,
+            surface_mode="mobile-only" if is_mobile_only else args.surface_mode,
+            mobile_only=is_mobile_only,
         )
     except Exception as exc:
         report = {"schema_version": 2, "status": "error", "error": f"{type(exc).__name__}: {exc}"}

@@ -107,15 +107,173 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 SEED_DB = ROOT / "instance_seed" / "seed.db"
-RUNTIME_DB = ROOT / "instance" / "app.db"
 SEEDS_DIR = ROOT / "seeds"
 CONFIG_PATH = ROOT / "site_config.json"
+
+
+def _resolve_runtime_db() -> Path:
+    inst = os.environ.get("DSW_SITE_INSTANCE", "").strip()
+    if inst:
+        return Path(inst) / "app.db"
+    return ROOT / "instance" / "app.db"
+
+
+RUNTIME_DB = _resolve_runtime_db()
 
 
 def load_site_config() -> dict[str, Any]:
     if CONFIG_PATH.is_file():
         return json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
-    return {"site_id": ROOT.name, "baseline_clock": "2026-11-04T09:00:00+08:00", "primary_table": "items"}
+    return {
+        "site_id": ROOT.name,
+        "baseline_clock": "2026-11-04T09:00:00+08:00",
+        "primary_table": "items",
+        "default_resident_id": "resident_default",
+        "default_auth": {"signed_in": True, "resident_id": "resident_default", "display_name": "Alex Chen"},
+    }
+
+
+def _ensure_dsw_support_tables(conn: sqlite3.Connection) -> None:
+    """Ensure deterministic sequence & resident-scoped tables exist (JSON-safe, zero BLOBs)."""
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS app_sequences (
+            name TEXT PRIMARY KEY,
+            value INTEGER NOT NULL
+        )
+        """
+    )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS app_residents (
+            world_id TEXT NOT NULL,
+            resident_id TEXT NOT NULL,
+            display_name TEXT NOT NULL,
+            handle TEXT NOT NULL,
+            prefs_json TEXT NOT NULL DEFAULT '{}',
+            created_at TEXT NOT NULL,
+            PRIMARY KEY (world_id, resident_id)
+        )
+        """
+    )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS app_resident_state (
+            id INTEGER PRIMARY KEY,
+            world_id TEXT NOT NULL,
+            resident_id TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            item_key TEXT NOT NULL,
+            payload_json TEXT NOT NULL DEFAULT '{}',
+            updated_at TEXT NOT NULL,
+            UNIQUE (world_id, resident_id, kind, item_key)
+        )
+        """
+    )
+
+
+def next_id(conn: sqlite3.Connection, name: str) -> int:
+    """Deterministic per-sequence counter (never uuid4() or COUNT(*) + 1)."""
+    _ensure_dsw_support_tables(conn)
+    row = conn.execute("SELECT value FROM app_sequences WHERE name = ?", (name,)).fetchone()
+    nxt = (int(row[0]) + 1) if row else 1
+    conn.execute(
+        "INSERT INTO app_sequences (name, value) VALUES (?, ?) "
+        "ON CONFLICT(name) DO UPDATE SET value = excluded.value",
+        (name, nxt),
+    )
+    return nxt
+
+
+def resolve_world_context(headers: Any, cfg: dict[str, Any] | None = None) -> dict[str, str]:
+    """Resolve cookie-free DSW WorldAuth context from request headers with standalone defaults."""
+    cfg = cfg or load_site_config()
+    default_auth = cfg.get("default_auth") or {}
+    default_res = str(
+        cfg.get("default_resident_id")
+        or default_auth.get("resident_id")
+        or "resident_default"
+    ).strip() or "resident_default"
+    resident_id = str(headers.get("X-DSW-Resident") or "").strip() or default_res
+    world_id = str(headers.get("X-DSW-World") or "").strip() or "default"
+    device_id = str(headers.get("X-DSW-Device") or "").strip() or "web"
+    clock_iso = str(headers.get("X-DSW-Clock") or "").strip() or str(
+        cfg.get("baseline_clock") or "2026-11-04T09:00:00+08:00"
+    )
+    return {
+        "world_id": world_id,
+        "resident_id": resident_id,
+        "device_id": device_id,
+        "clock_iso": clock_iso,
+        "is_default_resident": "1" if resident_id == default_res else "0",
+    }
+
+
+def resolve_actor(conn: sqlite3.Connection, headers: Any, cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Read-only actor lookup for GET/POST. Never mutates SQLite on passive GET."""
+    cfg = cfg or load_site_config()
+    ctx = resolve_world_context(headers, cfg)
+    default_auth = cfg.get("default_auth") or {}
+    row = None
+    try:
+        row = conn.execute(
+            "SELECT resident_id, display_name, handle, prefs_json FROM app_residents "
+            "WHERE world_id = ? AND resident_id = ?",
+            (ctx["world_id"], ctx["resident_id"]),
+        ).fetchone()
+    except sqlite3.Error:
+        row = None
+    if row is not None:
+        try:
+            prefs = json.loads(row["prefs_json"] or "{}")
+        except Exception:
+            prefs = {}
+        return {
+            "signed_in": True,
+            "world_id": ctx["world_id"],
+            "resident_id": row["resident_id"],
+            "device_id": ctx["device_id"],
+            "clock_iso": ctx["clock_iso"],
+            "display_name": row["display_name"],
+            "handle": row["handle"],
+            "prefs": prefs if isinstance(prefs, dict) else {},
+            "provisioned": True,
+        }
+    display_name = (
+        str(default_auth.get("display_name") or "Alex Chen")
+        if ctx["is_default_resident"] == "1"
+        else ctx["resident_id"]
+    )
+    return {
+        "signed_in": True,
+        "world_id": ctx["world_id"],
+        "resident_id": ctx["resident_id"],
+        "device_id": ctx["device_id"],
+        "clock_iso": ctx["clock_iso"],
+        "display_name": display_name,
+        "handle": f"@{ctx['resident_id']}",
+        "prefs": {},
+        "provisioned": False,
+    }
+
+
+def ensure_resident_row(conn: sqlite3.Connection, actor: dict[str, Any]) -> None:
+    """Lazily persist an unseen DSW resident inside an explicit write transaction."""
+    _ensure_dsw_support_tables(conn)
+    conn.execute(
+        """
+        INSERT OR IGNORE INTO app_residents (world_id, resident_id, display_name, handle, prefs_json, created_at)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (
+            actor["world_id"],
+            actor["resident_id"],
+            actor["display_name"],
+            actor["handle"],
+            json.dumps(actor.get("prefs") or {}, ensure_ascii=False),
+            actor["clock_iso"],
+        ),
+    )
 
 
 def rebuild_seed_from_fragments() -> dict[str, Any]:
@@ -128,6 +286,7 @@ def rebuild_seed_from_fragments() -> dict[str, Any]:
     applied: list[str] = []
     conn = sqlite3.connect(tmp_seed)
     try:
+        _ensure_dsw_support_tables(conn)
         if SEEDS_DIR.is_dir():
             for frag in sorted(SEEDS_DIR.glob("*.py")):
                 if frag.name.startswith("_"):
@@ -157,19 +316,20 @@ def rebuild_seed_from_fragments() -> dict[str, Any]:
 
 
 def ensure_runtime_db() -> Path:
-    RUNTIME_DB.parent.mkdir(parents=True, exist_ok=True)
+    rt = _resolve_runtime_db()
+    rt.parent.mkdir(parents=True, exist_ok=True)
     if not SEED_DB.exists() and SEEDS_DIR.is_dir() and any(p.suffix == ".py" and not p.name.startswith("_") for p in SEEDS_DIR.iterdir()):
         rebuild_seed_from_fragments()
-    if not RUNTIME_DB.exists():
+    if not rt.exists():
         if not SEED_DB.exists():
             raise FileNotFoundError(f"Immutable seed database missing: {SEED_DB}")
-        shutil.copyfile(SEED_DB, RUNTIME_DB)
-    return RUNTIME_DB
+        shutil.copyfile(SEED_DB, rt)
+    return rt
 
 
 def get_conn() -> sqlite3.Connection:
-    ensure_runtime_db()
-    conn = sqlite3.connect(RUNTIME_DB)
+    rt = ensure_runtime_db()
+    conn = sqlite3.connect(rt)
     conn.row_factory = sqlite3.Row
     return conn
 
@@ -178,14 +338,15 @@ def reset_runtime_db() -> dict[str, Any]:
     """Restore runtime SQLite byte-identically from immutable seed.db."""
     if not SEED_DB.exists():
         raise FileNotFoundError(f"Immutable seed database missing: {SEED_DB}")
-    RUNTIME_DB.parent.mkdir(parents=True, exist_ok=True)
+    rt = _resolve_runtime_db()
+    rt.parent.mkdir(parents=True, exist_ok=True)
     for suffix in ("-wal", "-shm", "-journal"):
-        sidecar = Path(f"{RUNTIME_DB}{suffix}")
+        sidecar = Path(f"{rt}{suffix}")
         if sidecar.exists():
             sidecar.unlink()
-    tmp_path = RUNTIME_DB.with_name(f".{RUNTIME_DB.name}.{os.getpid()}.tmp")
+    tmp_path = rt.with_name(f".{rt.name}.{os.getpid()}.tmp")
     shutil.copyfile(SEED_DB, tmp_path)
-    os.replace(tmp_path, RUNTIME_DB)
+    os.replace(tmp_path, rt)
     return {"ok": True, "seed": SEED_DB.name}
 
 
@@ -258,9 +419,9 @@ from __future__ import annotations
 
 from typing import Any, Callable
 
-from flask import jsonify, render_template, request
+from flask import g, jsonify, render_template, request
 
-from db import load_site_config, query_table
+from db import ensure_resident_row, load_site_config, next_id, query_table, resolve_actor
 
 
 def install(app: Any, get_conn: Callable[[], Any]) -> None:
@@ -294,6 +455,43 @@ def install(app: Any, get_conn: Callable[[], Any]) -> None:
             active_nav="search",
         )
 
+    @app.route("/api/me", methods=["GET"])
+    def api_me():
+        conn = get_conn()
+        try:
+            actor = resolve_actor(conn, request.headers, load_site_config())
+            rows = conn.execute(
+                "SELECT kind, item_key, payload_json, updated_at FROM app_resident_state "
+                "WHERE world_id = ? AND resident_id = ? ORDER BY id ASC",
+                (actor["world_id"], actor["resident_id"]),
+            ).fetchall()
+            return jsonify({"ok": True, "actor": actor, "private_state": [dict(r) for r in rows]})
+        finally:
+            conn.close()
+
+    @app.route("/api/preferences", methods=["GET", "POST"])
+    def api_preferences():
+        conn = get_conn()
+        try:
+            actor = resolve_actor(conn, request.headers, load_site_config())
+            if request.method == "POST":
+                payload = request.get_json(silent=True) or {}
+                ensure_resident_row(conn, actor)
+                merged = dict(actor.get("prefs") or {})
+                for k, v in payload.items():
+                    if isinstance(k, str) and len(k) <= 64:
+                        merged[k] = v
+                import json as _json
+                conn.execute(
+                    "UPDATE app_residents SET prefs_json = ? WHERE world_id = ? AND resident_id = ?",
+                    (_json.dumps(merged, ensure_ascii=False), actor["world_id"], actor["resident_id"]),
+                )
+                conn.commit()
+                return jsonify({"ok": True, "resident_id": actor["resident_id"], "prefs": merged})
+            return jsonify({"ok": True, "resident_id": actor["resident_id"], "prefs": actor.get("prefs") or {}})
+        finally:
+            conn.close()
+
     @app.route("/api/items", methods=["GET", "POST"])
     def api_items():
         if request.method == "POST":
@@ -303,13 +501,30 @@ def install(app: Any, get_conn: Callable[[], Any]) -> None:
                 return jsonify({"ok": False, "error": "title is required"}), 400
             conn = get_conn()
             try:
+                actor = resolve_actor(conn, request.headers, load_site_config())
+                ensure_resident_row(conn, actor)
                 cols = [r[1] for r in conn.execute(f'PRAGMA table_info("{primary_table}")').fetchall()]
                 target_col = next((c for c in ("title", "name", "label", "summary") if c in cols), None)
                 if not target_col:
                     return jsonify({"ok": False, "error": "no writable text column"}), 400
+                new_id = next_id(conn, f"table:{primary_table}")
                 cur = conn.execute(f'INSERT INTO "{primary_table}" ("{target_col}") VALUES (?)', (title,))
+                item_id = int(cur.lastrowid or new_id)
+                conn.execute(
+                    "INSERT OR REPLACE INTO app_resident_state "
+                    "(id, world_id, resident_id, kind, item_key, payload_json, updated_at) "
+                    "VALUES (?, ?, ?, 'authored_item', ?, ?, ?)",
+                    (
+                        next_id(conn, "resident_state"),
+                        actor["world_id"],
+                        actor["resident_id"],
+                        str(item_id),
+                        title,
+                        actor["clock_iso"],
+                    ),
+                )
                 conn.commit()
-                return jsonify({"ok": True, "id": cur.lastrowid})
+                return jsonify({"ok": True, "id": item_id, "owner_resident_id": actor["resident_id"]})
             finally:
                 conn.close()
         q = request.args.get("q", "").strip()
@@ -344,9 +559,9 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from flask import Flask, jsonify, request, session
+from flask import Flask, g, jsonify, request
 
-from db import ensure_runtime_db, get_conn, list_tables, load_site_config, reset_runtime_db
+from db import ensure_runtime_db, get_conn, list_tables, load_site_config, reset_runtime_db, resolve_actor
 from modules import discover_and_install_modules
 
 
@@ -360,19 +575,34 @@ app = Flask(
     template_folder=str(ROOT / "templates"),
     static_folder=str(ROOT / "static"),
 )
-app.secret_key = f"wa-local-{SITE_ID}-session-secret"
-app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
+
+
+@app.before_request
+def bind_request_actor():
+    """Bind cookie-free, request-scoped DSW WorldAuth actor (read-only on GET)."""
+    cfg = load_site_config()
+    conn = get_conn()
+    try:
+        g.actor = resolve_actor(conn, request.headers, cfg)
+    finally:
+        conn.close()
 
 
 @app.context_processor
 def inject_shared_shell_context():
     cfg = load_site_config()
+    actor = getattr(g, "actor", None) or cfg.get("default_auth") or {"signed_in": True, "display_name": "Alex Chen"}
     return {
         "site_config": cfg,
         "site_id": cfg.get("site_id", SITE_ID),
-        "baseline_clock": cfg.get("baseline_clock", "2026-11-04T09:00:00+08:00"),
+        "baseline_clock": actor.get("clock_iso") or cfg.get("baseline_clock", "2026-11-04T09:00:00+08:00"),
         "nav_items": cfg.get("nav_items") or [],
-        "current_user": session.get("user", cfg.get("default_auth")),
+        "current_user": actor,
+        "world_ctx": {
+            "world_id": actor.get("world_id", "default"),
+            "resident_id": actor.get("resident_id", cfg.get("default_resident_id", "resident_default")),
+            "device_id": actor.get("device_id", "web"),
+        },
     }
 
 
@@ -395,7 +625,6 @@ def apply_isolation_and_cache_hygiene(response):
 @app.route("/_reset", methods=["GET", "POST"])
 @app.route("/api/reset", methods=["GET", "POST"])
 def reset():
-    session.clear()
     return jsonify(reset_runtime_db())
 
 
@@ -527,6 +756,13 @@ body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sa
 .wa-key { color: #6b7280; font-weight: 600; }
 .wa-footer { max-width: 1280px; margin: 32px auto 24px; padding: 16px 24px; border-top: 1px solid #e5e7eb; color: #6b7280; font-size: 12px; display: flex; gap: 8px; }
 .wa-footer a { color: #4b5563; text-decoration: none; }
+[data-theme="dark"] body { background: #111827; color: #f3f4f6; }
+[data-theme="dark"] .wa-header, [data-theme="dark"] .wa-sidebar, [data-theme="dark"] .wa-card { background: #1f2937; border-color: #374151; color: #f3f4f6; }
+@media (max-width: 780px) {
+  .wa-header { flex-wrap: wrap; padding: 10px 14px; }
+  .wa-shell { flex-direction: column; padding: 0 14px; margin: 14px auto; }
+  .wa-sidebar { flex: none; width: 100%; display: flex; gap: 6px; overflow-x: auto; }
+}
 """
 
 
@@ -591,21 +827,53 @@ def scaffold_site(
 
     primary_table = tables_data[0][0]
 
-    # Single source of truth for shell, clock, nav, and default auth state
+    # Single source of truth for shell, clock, nav, and default signed-in WorldAuth state
     site_config = {
         "schema_version": 1,
         "site_id": site_id,
         "display_name": site_id,
         "baseline_clock": baseline_clock,
         "primary_table": primary_table,
+        "default_resident_id": "resident_default",
         "nav_items": [
             {"key": "home", "label": "Home", "href": "/"},
             {"key": "search", "label": "Search", "href": "/search"},
         ],
-        "default_auth": {"signed_in": False, "display_name": ""},
+        "default_auth": {
+            "signed_in": True,
+            "resident_id": "resident_default",
+            "display_name": "Alex Chen",
+        },
     }
     config_path = site_dir / "site_config.json"
     config_path.write_text(json.dumps(site_config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # DSW App Bundle Manifest adhering to docs/dsw-standards/app_bundle.schema.json
+    bundle_id = re.sub(r"[^a-z0-9-]+", "-", site_id.lower().replace("_", "-")).strip("-") or "app"
+    if len(bundle_id) < 2:
+        bundle_id = f"{bundle_id}-app"
+    dsw_manifest = {
+        "bundle_id": bundle_id[:64],
+        "name": site_id,
+        "version": "1.0.0",
+        "origin": "factory_web",
+        "domain": "general",
+        "description": f"Standalone multi-resident Web-Anything reconstruction of {site_id}.",
+        "surfaces": ["web"],
+        "web_domain": f"{bundle_id}.local",
+        "default_installed": False,
+        "world_sdk_hooks": ["auth", "clock"],
+        "permissions": [],
+        "routes": {
+            "home": {"object_id": "none"},
+            "search": {"object_id": "optional"},
+        },
+        "share_targets": [],
+        "schema_file": "seeds/00_core.py",
+        "api_contract_file": "app.py",
+    }
+    dsw_manifest_path = site_dir / "dsw_manifest.json"
+    dsw_manifest_path.write_text(json.dumps(dsw_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     # Declarative seed fragment + reproducible seed builder
     (site_dir / "seeds" / "__init__.py").write_text('"""Declarative idempotent SQLite seed fragments."""\n', encoding="utf-8")
@@ -639,6 +907,34 @@ def scaffold_site(
     con = sqlite3.connect(seed_path)
     seeded_counts: dict[str, int] = {}
     try:
+        con.execute("CREATE TABLE IF NOT EXISTS app_sequences (name TEXT PRIMARY KEY, value INTEGER NOT NULL)")
+        con.execute(
+            """
+            CREATE TABLE IF NOT EXISTS app_residents (
+                world_id TEXT NOT NULL,
+                resident_id TEXT NOT NULL,
+                display_name TEXT NOT NULL,
+                handle TEXT NOT NULL,
+                prefs_json TEXT NOT NULL DEFAULT '{}',
+                created_at TEXT NOT NULL,
+                PRIMARY KEY (world_id, resident_id)
+            )
+            """
+        )
+        con.execute(
+            """
+            CREATE TABLE IF NOT EXISTS app_resident_state (
+                id INTEGER PRIMARY KEY,
+                world_id TEXT NOT NULL,
+                resident_id TEXT NOT NULL,
+                kind TEXT NOT NULL,
+                item_key TEXT NOT NULL,
+                payload_json TEXT NOT NULL DEFAULT '{}',
+                updated_at TEXT NOT NULL,
+                UNIQUE (world_id, resident_id, kind, item_key)
+            )
+            """
+        )
         for table_name, rows in tables_data:
             cols: list[str] = []
             for r in rows:
@@ -697,6 +993,7 @@ def scaffold_site(
         "modules": ["core"],
         "seed_fragments": ["00_core.py"],
         "coverage_manifest": str(manifest_path),
+        "dsw_manifest": str(dsw_manifest_path),
     }
 
 

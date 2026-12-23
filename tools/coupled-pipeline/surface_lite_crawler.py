@@ -42,14 +42,45 @@ from PIL import Image
 BOUNDS_RE = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
 
 UNSAFE_CONTROL_RE = re.compile(
-    r"(退出登录|注销账号|删除账号|确认支付|立即付款|免密支付|解绑|清除全部|"
-    r"log\s*out|sign\s*out|delete\s*account|pay\s*now|confirm\s*payment)",
+    r"(去结算|立即购买|提交订单|确认订单|立即下单|去下单|下单|去支付|立即支付|确认支付|立即付款|"
+    r"免密支付|微信支付|支付宝|余额支付|充值|开通|呼叫|确认用车|确认转账|"
+    r"退出登录|注销账号|注销|删除账号|解绑|清除全部|清空全部|"
+    r"^发送$|确认发送|立即发送|一键发送|^撤回$|撤回消息|删除消息|解散群组|退出群聊|退群|移出群聊|"
+    r"^同意$|^驳回$|^拒绝$|确认通过|审批通过|一键同意|批量同意|转交审批|催办|"
+    r"语音通话|视频通话|发起呼叫|立即呼叫|拨打电话|开始会议|结束会议|全员静音|"
+    r"切换租户|退出企业|离开组织|删除文档|彻底删除|清空回收站|"
+    r"\bcheckout\b|place\s*order|confirm\s*order|submit\s*order|buy\s*now|pay\s*now|"
+    r"confirm\s*payment|send\s*money|confirm\s*transfer|request\s*ride|\breserve\b|"
+    r"send\s*message|\bapprove\b|\breject\b|\brecall\b|start\s*call|end\s*meeting|"
+    r"log\s*out|sign\s*out|delete\s*account)",
+    re.IGNORECASE,
+)
+
+CHECKOUT_ACTIVITY_RE = re.compile(
+    r"(Cashier|PayActivity|Alipay|WeChatPay|OrderConfirm|CheckoutActivity|PaymentActivity)",
+    re.IGNORECASE,
+)
+CHECKOUT_SCREEN_STRONG_RE = re.compile(
+    r"(收银台|订单结算|确认并支付|确认协议并支付|同意协议并支付|选择支付方式|确认放弃支付|"
+    r"请在.{0,12}内完成支付|Order\s*Checkout|Payment\s*Method|Confirm\s*and\s*Pay|Cashier)",
+    re.IGNORECASE,
+)
+CHECKOUT_ORDER_HEADER_RE = re.compile(
+    r"(确认订单|提交订单|订单确认|结算订单|Confirm\s*Order|Order\s*Summary|\bCheckout\b)",
+    re.IGNORECASE,
+)
+CHECKOUT_PAY_ACTION_RE = re.compile(
+    r"(去支付|立即支付|确认支付|立即付款|免密支付|微信支付|支付宝|余额支付|Pay\s*Now|Confirm\s*Payment|Place\s*Order)",
+    re.IGNORECASE,
+)
+CHECKOUT_PRICE_CTX_RE = re.compile(
+    r"(实付|应付|待支付|合计|总计|支付方式|优惠券|微信支付|支付宝|Total\s*Due|Subtotal|[¥￥$£€]\s*\d)",
     re.IGNORECASE,
 )
 
 DISMISS_OVERLAY_RE = re.compile(
-    r"^(?:关闭|取消|暂不|以后再说|稍后再说|跳过|我知道了|知道了|不再提示|拒绝|暂不允许|"
-    r"close|cancel|skip|not\s*now|later|dismiss|deny)$",
+    r"^(?:关闭|取消|暂不|以后再说|稍后再说|跳过|跳过广告|我知道了|知道了|不再提示|拒绝|暂不允许|"
+    r"close|cancel|skip|skip\s*ad|not\s*now|later|dismiss|deny)$",
     re.IGNORECASE,
 )
 
@@ -62,13 +93,79 @@ NOISE_GAP_LABEL_RE = re.compile(
 )
 
 A11Y_SUFFIX_RE = re.compile(r"[,，](?:\d+之\d+[,，]标签|按钮|标签|\d+)$")
+EDGE_PREFIX_RE = re.compile(r"^(?:tab|tile|grid|action|top_tab|scroll|tap|click)\s*:\s*", re.IGNORECASE)
+
+_RN_INTERACTIVE_RID_RE = re.compile(
+    r"(?:tv_menu_name|cl_menu|tv_product_name|add_shopping_cart|btn_|tab_text|sku|spec|store|coupon|cart)",
+    re.IGNORECASE,
+)
+_RN_INTERACTIVE_TEXT_RE = re.compile(
+    r"(?:当前选择|已选中|未选中|选规格|选择规格|加购|\+\s*[¥￥$£€]|距您\s*\d+|杯型|温度|咖啡豆|咖啡浓度|糖度|门店自提|送货上门)",
+    re.IGNORECASE,
+)
+_SAFE_SKU_TRIGGER_RE = re.compile(r"(?:选规格|选择规格|规格|加入购物车|加购物车|加购|^\+$)", re.IGNORECASE)
 
 
-def is_safe_tile_label(label: str) -> bool:
+def parse_mock_gps(raw: str | None) -> tuple[float, float] | None:
+    """Parse `--mock-gps <lat,lon>` into a validated `(lat, lon)` tuple."""
+    txt = (raw or "").strip()
+    if not txt:
+        return None
+    parts = [p.strip() for p in re.split(r"[,;\s]+", txt) if p.strip()]
+    if len(parts) != 2:
+        raise ValueError(f"Invalid --mock-gps value {raw!r}; expected 'lat,lon'")
+    lat, lon = float(parts[0]), float(parts[1])
+    if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
+        raise ValueError(f"Mock GPS coordinates out of bounds: ({lat}, {lon})")
+    return lat, lon
+
+
+def is_safe_tile_label(label: str, *, allow_unlabeled: bool = False) -> bool:
     clean = (label or "").strip()
     if not clean:
-        return True
+        return bool(allow_unlabeled)
     return not bool(UNSAFE_CONTROL_RE.search(clean))
+
+
+def is_checkout_or_cashier_screen(
+    xml_text: str,
+    *,
+    activity: str = "",
+    extra_texts: list[str] | None = None,
+) -> bool:
+    """Fail-closed screen-level circuit-breaker for Order-Confirmation / Checkout / Cashier screens.
+
+    When True, crawlers MUST archive screenshot/XML only, perform 0 child taps, and immediately press Back.
+    """
+    if activity and CHECKOUT_ACTIVITY_RE.search(activity):
+        return True
+    chunks: list[str] = [str(t).strip() for t in (extra_texts or []) if str(t or "").strip()]
+    raw = (xml_text or "").strip()
+    if raw:
+        try:
+            root = ET.fromstring(raw)
+            for node in root.iter("node"):
+                for attr in ("text", "content-desc"):
+                    v = (node.attrib.get(attr) or "").strip()
+                    if v:
+                        chunks.append(v)
+        except Exception:
+            chunks.append(raw)
+    if not chunks:
+        return False
+    joined = " ".join(chunks)
+    if CHECKOUT_SCREEN_STRONG_RE.search(joined):
+        return True
+    has_order_hdr = bool(CHECKOUT_ORDER_HEADER_RE.search(joined))
+    has_pay_act = bool(CHECKOUT_PAY_ACTION_RE.search(joined))
+    has_price_ctx = bool(CHECKOUT_PRICE_CTX_RE.search(joined))
+    if has_order_hdr and (has_pay_act or has_price_ctx):
+        return True
+    if has_pay_act and has_price_ctx:
+        # Require explicit pay commit + payment/total cue (so product detail or cart bar alone won't false-trigger)
+        if re.search(r"(确认订单|提交订单|支付方式|实付|应付|待支付|免密支付|微信支付|支付宝|收银台|Confirm\s*Payment|Pay\s*Now)", joined, re.IGNORECASE):
+            return True
+    return False
 
 
 def compute_image_dhash(png_bytes: bytes, hash_size: int = 8) -> str:
@@ -93,9 +190,20 @@ def _extract_node_label(node: ET.Element) -> str:
     own = (node.attrib.get("text") or node.attrib.get("content-desc") or "").strip()
     if own:
         return own
+    # Prefer canonical tab/title text over superscript promo badges (e.g. '特惠' + '即享' -> '即享')
+    for sub in node.iter("node"):
+        if sub is node:
+            continue
+        srid = (sub.attrib.get("resource-id") or "").split("/")[-1].lower()
+        t = (sub.attrib.get("text") or "").strip()
+        if t and any(k in srid for k in ("tv_tab_text", "tab_text", "tv_menu_name", "tv_product_name")):
+            return t
     child_texts: list[str] = []
     for sub in node.iter("node"):
         if sub is node:
+            continue
+        srid = (sub.attrib.get("resource-id") or "").split("/")[-1].lower()
+        if "subscript" in srid or "badge" in srid:
             continue
         t = (sub.attrib.get("text") or sub.attrib.get("content-desc") or "").strip()
         if t and len(t) <= 24 and t not in child_texts:
@@ -103,6 +211,142 @@ def _extract_node_label(node: ET.Element) -> str:
         if len(child_texts) >= 2:
             break
     return " ".join(child_texts).strip()
+
+
+def extract_interactive_controls(
+    xml_text: str,
+    *,
+    package: str = "",
+    screen_w: int = 1080,
+    screen_h: int = 2400,
+) -> list[dict[str, Any]]:
+    """Extract interactive Android controls including BOTH `clickable="true"` nodes AND React Native /
+    custom-engine `clickable="false"` accessible nodes carrying rich `content-desc`/`text` with valid
+    non-zero bounds (excluding full-screen static containers), deduplicated by bounds.
+    """
+    if not (xml_text or "").strip():
+        return []
+    try:
+        root = ET.fromstring(xml_text)
+    except Exception:
+        return []
+
+    w_scr = max(1, int(screen_w))
+    h_scr = max(1, int(screen_h))
+    scr_area = float(w_scr * h_scr)
+    by_bounds: dict[tuple[int, int, int, int], dict[str, Any]] = {}
+    ordered_keys: list[tuple[int, int, int, int]] = []
+
+    for node in root.iter("node"):
+        pkg = node.attrib.get("package", "")
+        if package and pkg and pkg not in (package, "android", "com.android.systemui"):
+            continue
+        m = BOUNDS_RE.match(node.attrib.get("bounds", ""))
+        if not m:
+            continue
+        x1, y1, x2, y2 = map(int, m.groups())
+        w, h = x2 - x1, y2 - y1
+        if w < 20 or h < 20:
+            continue
+        # Exclude full-screen static containers
+        area_frac = (w * h) / scr_area
+        if (w >= int(w_scr * 0.98) and h >= int(h_scr * 0.65)) or area_frac >= 0.65:
+            continue
+
+        rid = (node.attrib.get("resource-id") or "").split("/")[-1]
+        cls = (node.attrib.get("class") or "").split(".")[-1]
+        raw_txt = (node.attrib.get("text") or "").strip()
+        raw_desc = (node.attrib.get("content-desc") or "").strip()
+        is_clickable = node.attrib.get("clickable") == "true"
+
+        include_rn_non_clickable = False
+        if not is_clickable:
+            if raw_desc and len(raw_desc) >= 2 and h < int(h_scr * 0.45):
+                # RN / custom engine touchables expose rich content-desc (SKU chips, store cards, toggles)
+                if not re.fullmatch(r"[\d\s.,:/+\-—¥￥$%]+", raw_desc):
+                    include_rn_non_clickable = True
+            elif rid and _RN_INTERACTIVE_RID_RE.search(rid) and h < int(h_scr * 0.25):
+                if raw_txt or raw_desc or "cart" in rid.lower():
+                    include_rn_non_clickable = True
+            elif (raw_txt or raw_desc) and _RN_INTERACTIVE_TEXT_RE.search(raw_txt or raw_desc) and h < int(h_scr * 0.25):
+                include_rn_non_clickable = True
+
+        if not is_clickable and not include_rn_non_clickable:
+            continue
+        if is_clickable and (w >= int(w_scr * 0.95) and h >= int(h_scr * 0.55)):
+            continue
+
+        label_full = raw_desc if (not is_clickable and raw_desc) else _extract_node_label(node)
+        label = label_full[:64] if not is_clickable else label_full[:32]
+        cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+
+        if y1 >= int(h_scr * 0.87) and h <= int(h_scr * 0.14) and w <= int(w_scr * 0.40) and is_clickable:
+            bucket = "bottom_tab"
+        elif y2 <= int(h_scr * 0.17) and h <= int(h_scr * 0.14):
+            bucket = "top_tab"
+        elif x2 <= int(w_scr * 0.30) and int(h_scr * 0.14) <= cy <= int(h_scr * 0.90) and h <= int(h_scr * 0.14):
+            bucket = "sidebar_category"
+        elif not is_clickable and raw_desc and h <= int(h_scr * 0.25):
+            bucket = "rn_control"
+        elif w <= int(w_scr * 0.34) and h <= int(h_scr * 0.17) and int(h_scr * 0.16) < cy < int(h_scr * 0.89):
+            bucket = "grid_tile"
+        elif h >= int(h_scr * 0.12) and w >= int(w_scr * 0.34):
+            bucket = "card"
+        else:
+            bucket = "action"
+
+        bkey = (x1 // 12, y1 // 12, x2 // 12, y2 // 12)
+        item = {
+            "label": label,
+            "text": raw_txt,
+            "content_desc": raw_desc,
+            "rid": rid,
+            "class_name": cls,
+            "bucket": bucket,
+            "clickable": is_clickable,
+            "rn_accessible": not is_clickable,
+            "cx": cx,
+            "cy": cy,
+            "w": w,
+            "h": h,
+            "bounds": [x1, y1, x2, y2],
+            "source": "uiautomator_rn" if not is_clickable else "uiautomator",
+        }
+        prev = by_bounds.get(bkey)
+        if prev is None:
+            by_bounds[bkey] = item
+            ordered_keys.append(bkey)
+        else:
+            # Merge React Native accessible wrapper (`clickable="false"` + rich `content-desc`)
+            # with overlapping native touchable child (`clickable="true"` + empty desc) at same bounds!
+            merged_desc = prev.get("content_desc") or item.get("content_desc") or ""
+            if len(item.get("content_desc") or "") > len(prev.get("content_desc") or ""):
+                merged_desc = item["content_desc"]
+            merged_text = prev.get("text") or item.get("text") or ""
+            if len(item.get("text") or "") > len(prev.get("text") or ""):
+                merged_text = item["text"]
+            merged_label = merged_desc[:64] if merged_desc else (
+                item["label"] if len(item.get("label") or "") > len(prev.get("label") or "") else prev.get("label") or ""
+            )
+            merged_rid = prev.get("rid") or item.get("rid") or ""
+            merged_clickable = bool(prev["clickable"] or item["clickable"])
+            merged_rn = bool(prev.get("rn_accessible") or item.get("rn_accessible"))
+            merged_bucket = prev["bucket"]
+            if merged_bucket in ("action", "card") and item["bucket"] in ("bottom_tab", "top_tab", "sidebar_category", "grid_tile", "rn_control"):
+                merged_bucket = item["bucket"]
+            by_bounds[bkey] = {
+                **prev,
+                "label": merged_label,
+                "text": merged_text,
+                "content_desc": merged_desc,
+                "rid": merged_rid,
+                "bucket": merged_bucket,
+                "clickable": merged_clickable,
+                "rn_accessible": merged_rn,
+                "source": "uiautomator_rn" if (merged_rn and merged_desc) else prev["source"],
+            }
+
+    return [by_bounds[k] for k in ordered_keys]
 
 
 def fold_repeating_xml_nodes(
@@ -133,9 +377,7 @@ def fold_repeating_xml_nodes(
 
     w_scr = max(1, int(screen_w))
     h_scr = max(1, int(screen_h))
-    controls: list[dict[str, Any]] = []
     visible_labels: list[str] = []
-    seen_sigs: set[str] = set()
     struct_tokens: list[str] = []
     folded_groups = 0
 
@@ -181,35 +423,7 @@ def fold_repeating_xml_nodes(
             if tok not in struct_tokens:
                 struct_tokens.append(tok)
 
-        if node.attrib.get("clickable") == "true" and w < int(w_scr * 0.95) and h < int(h_scr * 0.55):
-            label = _extract_node_label(node)[:32]
-            cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
-            if y1 >= int(h_scr * 0.90):
-                bucket = "bottom_tab"
-            elif y2 <= int(h_scr * 0.17):
-                bucket = "top_tab"
-            elif w <= int(w_scr * 0.34) and h <= int(h_scr * 0.17) and int(h_scr * 0.16) < cy < int(h_scr * 0.89):
-                bucket = "grid_tile"
-            elif h >= int(h_scr * 0.12) and w >= int(w_scr * 0.34):
-                bucket = "card"
-            else:
-                bucket = "action"
-            sig = f"{bucket}:{label}:{cx // 36}:{cy // 36}"
-            if sig not in seen_sigs:
-                seen_sigs.add(sig)
-                controls.append(
-                    {
-                        "label": label,
-                        "rid": rid,
-                        "bucket": bucket,
-                        "cx": cx,
-                        "cy": cy,
-                        "w": w,
-                        "h": h,
-                        "bounds": [x1, y1, x2, y2],
-                        "source": "uiautomator",
-                    }
-                )
+    controls = extract_interactive_controls(xml_str, package=package, screen_w=w_scr, screen_h=h_scr)
 
     struct_digest = hashlib.sha1("|".join(struct_tokens[:120]).encode("utf-8")).hexdigest()[:10]
     dhash_prefix = compute_image_dhash(png_bytes)[:4] if png_bytes else "0000"
@@ -220,6 +434,99 @@ def fold_repeating_xml_nodes(
         "visible_labels": visible_labels[:24],
         "controls": controls,
     }
+
+
+def detect_category_sidebar(
+    controls: list[dict[str, Any]],
+    *,
+    screen_w: int = 1080,
+    screen_h: int = 2400,
+    min_items: int = 3,
+) -> list[dict[str, Any]]:
+    """Detect left-rail vertical category sidebars (e.g. `tv_menu_name` in commerce/ordering apps)."""
+    rail_items: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    max_x2 = int(screen_w * 0.32)
+    min_y = int(screen_h * 0.14)
+    max_y = int(screen_h * 0.90)
+
+    for c in controls:
+        bounds = c.get("bounds") or [0, 0, 0, 0]
+        x1, y1, x2, y2 = int(bounds[0]), int(bounds[1]), int(bounds[2]), int(bounds[3])
+        rid = str(c.get("rid") or "").lower()
+        lbl = A11Y_SUFFIX_RE.sub("", str(c.get("label") or "").strip()).strip()
+        if not lbl or len(lbl) < 2 or len(lbl) > 14:
+            continue
+        if not is_safe_tile_label(lbl) or DISMISS_OVERLAY_RE.match(lbl):
+            continue
+        is_left_rail = (x2 <= max_x2 and y1 >= min_y and y2 <= max_y)
+        is_menu_rid = any(k in rid for k in ("tv_menu_name", "cl_menu", "category", "left_tab"))
+        if not (is_left_rail and (is_menu_rid or c.get("bucket") == "sidebar_category")):
+            continue
+        if lbl in seen:
+            continue
+        seen.add(lbl)
+        rail_items.append({**c, "label": lbl})
+
+    rail_items.sort(key=lambda it: int(it.get("cy") or 0))
+    return rail_items if len(rail_items) >= min_items else []
+
+
+def detect_product_list_items(
+    controls: list[dict[str, Any]],
+    *,
+    screen_w: int = 1080,
+    screen_h: int = 2400,
+) -> list[dict[str, Any]]:
+    """Detect vertical product/catalog list entries in commerce/ordering screens."""
+    items: list[dict[str, Any]] = []
+    seen: set[tuple[str, int]] = set()
+    for c in controls:
+        rid = str(c.get("rid") or "").lower()
+        lbl = str(c.get("label") or "").strip()
+        if not lbl or not is_safe_tile_label(lbl):
+            continue
+        cy = int(c.get("cy") or 0)
+        if not (int(screen_h * 0.16) <= cy <= int(screen_h * 0.88)):
+            continue
+        is_prod_rid = any(k in rid for k in ("tv_product_name", "goods", "product", "sku", "item_title"))
+        is_right_col_card = int((c.get("bounds") or [0])[0]) >= int(screen_w * 0.22) and c.get("bucket") in ("card", "rn_control")
+        if is_prod_rid or is_right_col_card:
+            key = (lbl[:24], cy // 60)
+            if key not in seen:
+                seen.add(key)
+                items.append(c)
+    items.sort(key=lambda it: int(it.get("cy") or 0))
+    return items
+
+
+def detect_safe_sku_modal_triggers(
+    controls: list[dict[str, Any]],
+    *,
+    screen_w: int = 1080,
+    screen_h: int = 2400,
+) -> list[dict[str, Any]]:
+    """Detect safe non-checkout SKU/customization modal probes (e.g. `选规格`, `+`, `add_shopping_cart_icon`)."""
+    triggers: list[dict[str, Any]] = []
+    seen_y: list[int] = []
+    for c in controls:
+        lbl = str(c.get("label") or "").strip()
+        rid = str(c.get("rid") or "").lower()
+        cy = int(c.get("cy") or 0)
+        if not (int(screen_h * 0.16) <= cy <= int(screen_h * 0.88)):
+            continue
+        if lbl and not is_safe_tile_label(lbl):
+            continue
+        is_add_rid = any(k in rid for k in ("add_shopping_cart", "btn_add_cart", "iv_add", "btn_spec", "btn_sku"))
+        is_safe_lbl = bool(lbl and _SAFE_SKU_TRIGGER_RE.search(lbl))
+        if not (is_add_rid or is_safe_lbl):
+            continue
+        if any(abs(cy - py) < 80 for py in seen_y):
+            continue
+        seen_y.append(cy)
+        triggers.append({**c, "label": lbl or "选规格"})
+    triggers.sort(key=lambda it: int(it.get("cy") or 0))
+    return triggers
 
 
 def detect_hub_grid_tiles(
@@ -664,9 +971,16 @@ def dismiss_first_open_popup_if_present(
     if not png_bytes:
         return xml_str, png_bytes, False
     has_text_modal = bool(POPUP_OVERLAY_TEXT_RE.search(xml_str or ""))
+    has_dismiss_btn = any(
+        DISMISS_OVERLAY_RE.match(str(c.get("label") or "").strip())
+        for c in controls
+        if str(c.get("label") or "").strip()
+    )
+    has_bottom_tabs = sum(1 for c in controls if c.get("bucket") == "bottom_tab") >= 2
     luma0 = compute_outer_edge_luma(png_bytes)
     has_scrim = depth >= 1 and (72.0 <= luma0 <= 178.0)
-    if not (has_text_modal or has_scrim):
+    is_startup_modal = depth == 0 and (not has_bottom_tabs) and (has_dismiss_btn or has_text_modal)
+    if not (has_text_modal or has_scrim or is_startup_modal):
         return xml_str, png_bytes, False
 
     tap_points: list[tuple[float, float]] = []
@@ -686,7 +1000,7 @@ def dismiss_first_open_popup_if_present(
             still_modal = bool(POPUP_OVERLAY_TEXT_RE.search(new_xml or ""))
             if (new_luma >= luma0 + 20.0 or new_luma >= 205.0) and not still_modal:
                 return new_xml, new_png, True
-            if has_text_modal and not still_modal and new_luma >= luma0 - 5.0:
+            if (has_text_modal or is_startup_modal) and not still_modal and new_xml != xml_str and new_luma >= luma0 - 5.0:
                 return new_xml, new_png, True
         except Exception:
             break
@@ -733,6 +1047,7 @@ def _make_observer(adb: Any, ocr: Any, package: str, out_dir: Path, state: dict[
                 controls = ocr_ctrls + controls
 
         grid_tiles = detect_hub_grid_tiles(controls, screen_w=adb.width, screen_h=adb.height)
+        is_checkout = is_checkout_or_cashier_screen(xml_str, activity=act, extra_texts=visible_labels)
         tid = "mob_" + hashlib.sha1(f"{act}|{g2}".encode("utf-8")).hexdigest()[:10]
         if tid not in nodes:
             (shots_dir / f"{tid}.png").write_bytes(png_bytes)
@@ -745,6 +1060,7 @@ def _make_observer(adb: Any, ocr: Any, package: str, out_dir: Path, state: dict[
                 "root_tab": root_tab,
                 "depth": depth,
                 "is_hub_grid": bool(grid_tiles),
+                "is_checkout_screen": is_checkout,
                 "screenshot": f"screenshots/{tid}.png",
                 "xml": f"ui_trees/{tid}.xml" if xml_str.strip() else "",
                 "visible_labels": visible_labels,
@@ -762,12 +1078,36 @@ def _make_observer(adb: Any, ocr: Any, package: str, out_dir: Path, state: dict[
         return {
             "tid": tid,
             "activity": act,
-            "controls": controls,
-            "grid_tiles": grid_tiles,
+            "xml": xml_str,
+            "controls": [] if is_checkout else controls,
+            "raw_controls": controls,
+            "grid_tiles": [] if is_checkout else grid_tiles,
             "visible_labels": visible_labels,
+            "is_checkout_screen": is_checkout,
+            "popup_dismissed": dismissed,
         }
 
     return observe
+
+
+def _extract_bottom_tabs(controls: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Extract safe, left-to-right deduplicated bottom navigation tabs."""
+    raw = sorted(
+        [c for c in controls if c.get("bucket") == "bottom_tab" and is_safe_tile_label(str(c.get("label") or ""), allow_unlabeled=True)],
+        key=lambda c: int(c.get("cx") or 0),
+    )
+    tabs: list[dict[str, Any]] = []
+    seen_x: list[int] = []
+    for c in raw:
+        cx = int(c.get("cx") or 0)
+        if any(abs(cx - sx) < 60 for sx in seen_x):
+            continue
+        lbl = _normalize_tab_hint(str(c.get("label") or ""))
+        if not lbl or not is_safe_tile_label(lbl):
+            continue
+        seen_x.append(cx)
+        tabs.append({**c, "label": lbl})
+    return tabs
 
 
 def run_mobile_lite_sweep(
@@ -780,8 +1120,9 @@ def run_mobile_lite_sweep(
     sweep_hub_grids: bool = True,
     resume: bool = True,
     only_tab: str = "",
+    mock_gps: tuple[float, float] | None = None,
 ) -> dict[str, Any]:
-    """Run 0-LLM Mobile full-screenshot + Hub-Grid 1-hop sweep with automatic checkpoint resume."""
+    """Run 0-LLM Mobile full-screenshot + Hub-Grid + commerce/ordering sweep with automatic checkpoint resume."""
     import kakashi_device_hub as kh
 
     adb = kh.HeadlessAdbBridge(serial=serial)
@@ -791,18 +1132,50 @@ def run_mobile_lite_sweep(
     clicked_sigs = set(state.get("clicked_sigs") or [])
     observe = _make_observer(adb, ocr, package, out_dir, state)
 
+    if mock_gps is not None and hasattr(adb, "set_mock_location"):
+        adb.set_mock_location(mock_gps[0], mock_gps[1])
+
     adb.launch_package(package)
     time.sleep(2.4)
     root_obs = observe("init", None, "root", 0)
-    bottom_tabs = sorted(
-        [c for c in root_obs["controls"] if c["bucket"] == "bottom_tab" and is_safe_tile_label(c["label"])],
-        key=lambda c: c["cx"],
-    )
-    if not bottom_tabs:
-        bottom_tabs = [{"label": "首页", "cx": int(adb.width * 0.12), "cy": int(adb.height * 0.94)}]
+    discovered_tabs = _extract_bottom_tabs(root_obs["controls"])
+    used_fallback_tabs = len(discovered_tabs) < 2
 
-    for tab in bottom_tabs:
+    # If startup splash/promo modal hid bottom tabs, wait briefly or tap dismiss & re-observe once
+    if used_fallback_tabs:
+        time.sleep(1.2)
+        retry_obs = observe("post_splash", root_obs["tid"], "root", 0)
+        retry_tabs = _extract_bottom_tabs(retry_obs["controls"])
+        if len(retry_tabs) >= 2:
+            root_obs = retry_obs
+            discovered_tabs = retry_tabs
+            used_fallback_tabs = False
+
+    tab_queue: list[dict[str, Any]] = list(discovered_tabs)
+    if not tab_queue:
+        tab_queue = [{"label": "首页", "cx": int(adb.width * 0.12), "cy": int(adb.height * 0.94)}]
+        used_fallback_tabs = True
+
+    queued_labels: set[str] = {_normalize_tab_hint(t.get("label") or f"tab@{t['cx']}") for t in tab_queue}
+
+    def _enqueue_newly_discovered_tabs(obs: dict[str, Any]) -> None:
+        nonlocal used_fallback_tabs
+        fresh = _extract_bottom_tabs(obs.get("controls") or [])
+        if len(fresh) >= 3 or (used_fallback_tabs and len(fresh) >= 2):
+            used_fallback_tabs = False
+            for ft in fresh:
+                flbl = _normalize_tab_hint(ft.get("label") or f"tab@{ft['cx']}")
+                if flbl and flbl not in queued_labels:
+                    queued_labels.add(flbl)
+                    tab_queue.append(ft)
+
+    tab_idx = 0
+    while tab_idx < len(tab_queue):
+        tab = tab_queue[tab_idx]
+        tab_idx += 1
         tlabel = _normalize_tab_hint(tab.get("label") or f"tab@{tab['cx']}")
+        if not is_safe_tile_label(tlabel):
+            continue
         if only_tab and only_tab not in tlabel:
             continue
         if resume and tlabel in completed_tabs and not only_tab:
@@ -811,14 +1184,28 @@ def run_mobile_lite_sweep(
         adb.tap_norm(tab["cx"] / adb.width, tab["cy"] / adb.height)
         time.sleep(1.5)
         tab_obs = observe(f"tab:{tlabel}", root_obs["tid"], tlabel, 0)
+        _enqueue_newly_discovered_tabs(tab_obs)
         steps_used = 0
+
+        # Screen-level checkout/cashier circuit-breaker: archive once, 0 child taps, immediately press Back!
+        if tab_obs.get("is_checkout_screen"):
+            adb.key("back")
+            time.sleep(1.2)
+            completed_tabs.add(tlabel)
+            state["completed_tabs"] = sorted(completed_tabs)
+            save_checkpoint_and_graph(out_dir, state)
+            continue
 
         if sweep_hub_grids:
             for scroll_round in range(3):
+                if tab_obs.get("is_checkout_screen"):
+                    adb.key("back")
+                    time.sleep(1.2)
+                    break
                 tiles = [
                     t
                     for t in tab_obs["grid_tiles"]
-                    if f"{tlabel}:{t['label']}" not in clicked_sigs
+                    if is_safe_tile_label(str(t.get("label") or "")) and f"{tlabel}:{t['label']}" not in clicked_sigs
                 ]
                 if tiles:
                     state["hub_grids_swept"] = int(state.get("hub_grids_swept") or 0) + 1
@@ -832,15 +1219,56 @@ def run_mobile_lite_sweep(
                         time.sleep(1.6)
                         steps_used += 1
                         child = observe(tile["label"], tab_obs["tid"], tlabel, 1, grid_tile=True)
-                        if child["tid"] != tab_obs["tid"]:
-                            state["grid_tiles_captured"] = int(state.get("grid_tiles_captured") or 0) + 1
+                        if child.get("is_checkout_screen") or child["tid"] != tab_obs["tid"]:
+                            if not child.get("is_checkout_screen"):
+                                state["grid_tiles_captured"] = int(state.get("grid_tiles_captured") or 0) + 1
                             adb.key("back")
                             time.sleep(1.2)
                         save_checkpoint_and_graph(out_dir, state)
+
+                # Commerce/ordering traversal: left category sidebar + safe SKU modal probes
+                if scroll_round == 0 and steps_used < per_tab_steps and not tab_obs.get("is_checkout_screen"):
+                    sidebar_cats = detect_category_sidebar(tab_obs["controls"], screen_w=adb.width, screen_h=adb.height)
+                    for cat in sidebar_cats[1:4]:
+                        if steps_used >= per_tab_steps:
+                            break
+                        csig = f"{tlabel}:cat:{cat['label']}"
+                        if csig in clicked_sigs or not is_safe_tile_label(cat["label"]):
+                            continue
+                        clicked_sigs.add(csig)
+                        state["clicked_sigs"].append(csig)
+                        adb.tap_norm(cat["cx"] / adb.width, cat["cy"] / adb.height)
+                        time.sleep(1.3)
+                        steps_used += 1
+                        cat_obs = observe(f"cat:{cat['label']}", tab_obs["tid"], tlabel, 1)
+                        if cat_obs.get("is_checkout_screen"):
+                            adb.key("back")
+                            time.sleep(1.2)
+                        save_checkpoint_and_graph(out_dir, state)
+
+                    sku_triggers = detect_safe_sku_modal_triggers(tab_obs["controls"], screen_w=adb.width, screen_h=adb.height)
+                    for trig in sku_triggers[:2]:
+                        if steps_used >= per_tab_steps:
+                            break
+                        tsig = f"{tlabel}:sku:{trig['label']}:{trig['cy'] // 100}"
+                        if tsig in clicked_sigs or not is_safe_tile_label(trig["label"]):
+                            continue
+                        clicked_sigs.add(tsig)
+                        state["clicked_sigs"].append(tsig)
+                        adb.tap_norm(trig["cx"] / adb.width, trig["cy"] / adb.height)
+                        time.sleep(1.5)
+                        steps_used += 1
+                        sku_obs = observe(f"sku:{trig['label']}", tab_obs["tid"], tlabel, 1)
+                        if sku_obs.get("is_checkout_screen") or sku_obs["tid"] != tab_obs["tid"]:
+                            adb.key("back")
+                            time.sleep(1.2)
+                        save_checkpoint_and_graph(out_dir, state)
+
                 if scroll_round < 2 and steps_used < per_tab_steps:
                     adb.swipe_norm(0.5, 0.74, 0.5, 0.26, duration_ms=420)
                     time.sleep(1.2)
                     tab_obs = observe(f"scroll:{tlabel}:{scroll_round + 1}", tab_obs["tid"], tlabel, 0)
+                    _enqueue_newly_discovered_tabs(tab_obs)
 
         completed_tabs.add(tlabel)
         state["completed_tabs"] = sorted(completed_tabs)
@@ -861,6 +1289,7 @@ def run_mobile_auto_recapture(
     default_tab: str = "我的",
     max_scrolls_to_find: int = 3,
     max_targets: int = 24,
+    mock_gps: tuple[float, float] | None = None,
 ) -> dict[str, Any]:
     """Zero-human targeted incremental recapture merged in-place into `nav_graph.json`.
 
@@ -870,6 +1299,8 @@ def run_mobile_auto_recapture(
     - Navigates automatically to each gap's `root_tab`, scrolls up to `max_scrolls_to_find`
       screens to locate the target control via XML + Vision OCR, captures 1-hop landing
       screen, merges into `nav_graph.json`, and persists `attempted_targets` atomically.
+    - Enforces fail-closed `is_safe_tile_label` on every target and sub-step AND screen-level
+      checkout/cashier circuit-breaker (`is_checkout_or_cashier_screen`).
     """
     import kakashi_device_hub as kh
 
@@ -891,12 +1322,16 @@ def run_mobile_auto_recapture(
         )
         items.extend(auto.get("requests") or [])
 
-    # Filter out already attempted items
+    # Filter out already attempted or unsafe items (fail-closed!)
     pending: list[dict[str, Any]] = []
+    blocked_unsafe: list[str] = []
     for it in items:
         tab = _normalize_tab_hint(it.get("root_tab") or default_tab) or default_tab
         lbl = str(it.get("target_label") or "").strip()
         if not lbl:
+            continue
+        if not is_safe_tile_label(lbl):
+            blocked_unsafe.append(f"{tab}:{lbl}")
             continue
         akey = f"{tab.lower()}::{lbl.lower()}"
         if akey in attempted:
@@ -907,29 +1342,37 @@ def run_mobile_auto_recapture(
 
     if not pending:
         _, nav_path = save_checkpoint_and_graph(out_dir, state)
-        return {"captured": 0, "skipped_or_empty": True, "nav_graph": str(nav_path)}
+        return {
+            "captured": 0,
+            "skipped_or_empty": True,
+            "blocked_unsafe": blocked_unsafe,
+            "nav_graph": str(nav_path),
+        }
 
     adb = kh.HeadlessAdbBridge(serial=serial)
     ocr = kh.MacVisionOCR()
     observe = _make_observer(adb, ocr, package, out_dir, state)
 
+    if mock_gps is not None and hasattr(adb, "set_mock_location"):
+        adb.set_mock_location(mock_gps[0], mock_gps[1])
+
     adb.launch_package(package)
     time.sleep(2.4)
     root_obs = observe("recapture_init", None, "root", 0)
-    bottom_tabs = [c for c in root_obs["controls"] if c["bucket"] == "bottom_tab"]
+    bottom_tabs = _extract_bottom_tabs(root_obs["controls"])
 
     def _goto_tab(tab_name: str) -> dict[str, Any]:
         for _ in range(4):
             cur = observe("unwind", None, tab_name, 0)
             bt = _match_control_by_label([c for c in cur["controls"] if c["bucket"] == "bottom_tab"], tab_name)
-            if bt:
+            if bt and is_safe_tile_label(str(bt.get("label") or "")):
                 adb.tap_norm(bt["cx"] / adb.width, bt["cy"] / adb.height)
                 time.sleep(1.4)
                 return observe(f"tab:{tab_name}", cur["tid"], tab_name, 0)
             adb.key("back")
             time.sleep(1.1)
         bt = _match_control_by_label(bottom_tabs, tab_name)
-        if bt:
+        if bt and is_safe_tile_label(str(bt.get("label") or "")):
             adb.tap_norm(bt["cx"] / adb.width, bt["cy"] / adb.height)
             time.sleep(1.4)
         return observe(f"tab:{tab_name}", root_obs["tid"], tab_name, 0)
@@ -942,7 +1385,18 @@ def run_mobile_auto_recapture(
         attempted.add(req["attempt_key"])
         state["attempted_targets"] = sorted(attempted)
 
+        if not is_safe_tile_label(lbl):
+            blocked_unsafe.append(f"{tab_name}:{lbl}")
+            save_checkpoint_and_graph(out_dir, state)
+            continue
+
         tab_obs = _goto_tab(tab_name)
+        if tab_obs.get("is_checkout_screen"):
+            adb.key("back")
+            time.sleep(1.2)
+            save_checkpoint_and_graph(out_dir, state)
+            continue
+
         target_ctrl = _match_control_by_label(tab_obs["controls"], lbl, exclude_bottom_tabs=True)
         for s_idx in range(max_scrolls_to_find):
             if target_ctrl:
@@ -950,6 +1404,11 @@ def run_mobile_auto_recapture(
             adb.swipe_norm(0.5, 0.74, 0.5, 0.28, duration_ms=420)
             time.sleep(1.2)
             tab_obs = observe(f"recap_scroll:{tab_name}:{s_idx + 1}", tab_obs["tid"], tab_name, 0)
+            if tab_obs.get("is_checkout_screen"):
+                adb.key("back")
+                time.sleep(1.2)
+                target_ctrl = None
+                break
             target_ctrl = _match_control_by_label(tab_obs["controls"], lbl, exclude_bottom_tabs=True)
 
         if not target_ctrl:
@@ -957,21 +1416,48 @@ def run_mobile_auto_recapture(
             save_checkpoint_and_graph(out_dir, state)
             continue
 
+        # Fail-closed guard right before tapping target_ctrl
+        if not is_safe_tile_label(str(target_ctrl.get("label") or "")):
+            blocked_unsafe.append(f"{tab_name}:{target_ctrl.get('label', '')}")
+            save_checkpoint_and_graph(out_dir, state)
+            continue
+
         adb.tap_norm(target_ctrl["cx"] / adb.width, target_ctrl["cy"] / adb.height)
         time.sleep(1.8)
         child = observe(lbl, tab_obs["tid"], tab_name, 1, grid_tile=True)
+        if child.get("is_checkout_screen"):
+            # Capture screenshot/XML only, perform 0 child taps, immediately press Back!
+            captured += 1
+            adb.key("back")
+            time.sleep(1.2)
+            save_checkpoint_and_graph(out_dir, state)
+            continue
         if child["tid"] != tab_obs["tid"]:
             captured += 1
             state["grid_tiles_captured"] = int(state.get("grid_tiles_captured") or 0) + 1
-            # Optional multi-step path drill (e.g. ["进店铺", "加入购物车"])
+            # Optional multi-step path drill (e.g. ["进店铺", "加入购物车"]) — fail-closed on every sub_ctrl!
             cur_step = child
             for sub_lbl in req.get("path") or []:
-                sub_ctrl = _match_control_by_label(cur_step["controls"], str(sub_lbl))
+                sub_s = str(sub_lbl).strip()
+                if not is_safe_tile_label(sub_s):
+                    blocked_unsafe.append(f"{tab_name}:{lbl}->{sub_s}")
+                    break
+                if cur_step.get("is_checkout_screen"):
+                    break
+                sub_ctrl = _match_control_by_label(cur_step["controls"], sub_s)
                 if not sub_ctrl:
+                    break
+                if not is_safe_tile_label(str(sub_ctrl.get("label") or "")):
+                    blocked_unsafe.append(f"{tab_name}:{lbl}->{sub_ctrl.get('label', '')}")
                     break
                 adb.tap_norm(sub_ctrl["cx"] / adb.width, sub_ctrl["cy"] / adb.height)
                 time.sleep(1.7)
-                nxt = observe(str(sub_lbl), cur_step["tid"], tab_name, 2, grid_tile=False)
+                nxt = observe(sub_s, cur_step["tid"], tab_name, 2, grid_tile=False)
+                if nxt.get("is_checkout_screen"):
+                    captured += 1
+                    adb.key("back")
+                    time.sleep(1.2)
+                    break
                 if nxt["tid"] != cur_step["tid"]:
                     captured += 1
                     cur_step = nxt
@@ -984,6 +1470,7 @@ def run_mobile_auto_recapture(
         "captured": captured,
         "attempted_total": len(pending),
         "not_found": not_found,
+        "blocked_unsafe": blocked_unsafe,
         "nav_graph": str(nav_path),
     }
 
@@ -998,9 +1485,10 @@ POPUP_OVERLAY_TEXT_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Deterministic mapping from Android capture labels / slugs -> candidate /m/* routes.
+# Site-agnostic mapping from Android capture labels / slugs -> candidate routes (both /m/* dual-surface & root-mounted mobile-only).
 MOBILE_LABEL_ROUTE_RULES: tuple[tuple[re.Pattern[str], str, str], ...] = (
-    (re.compile(r"^(?:wallet|我的钱包|钱包)$", re.I), "wallet", "/m/wallet"),
+    (re.compile(r"^(?:coupons|coupons_wallet|coupon|优惠券|我的优惠券|卡券|领券中心)$", re.I), "coupons", "/m/coupons"),
+    (re.compile(r"^(?:wallet|我的钱包|钱包|余额)$", re.I), "wallet", "/m/wallet"),
     (re.compile(r"^(?:creator_home|创作中心)$", re.I), "creator_home", "/m/creator?tab=home"),
     (re.compile(r"^(?:creator_works|稿件管理)$", re.I), "creator_works", "/m/creator?tab=works"),
     (re.compile(r"^(?:creator_data|数据中心)$", re.I), "creator_data", "/m/creator?tab=data"),
@@ -1010,7 +1498,7 @@ MOBILE_LABEL_ROUTE_RULES: tuple[tuple[re.Pattern[str], str, str], ...] = (
     (re.compile(r"^(?:charity|哔哩哔哩公益|公益)$", re.I), "charity", "/m/charity"),
     (re.compile(r"^(?:community|社区中心)$", re.I), "community", "/m/community"),
     (re.compile(r"^(?:activity|有奖活动)$", re.I), "activity", "/m/activity"),
-    (re.compile(r"^(?:vip|大会员中心|会员中心)$", re.I), "vip", "/m/vip"),
+    (re.compile(r"^(?:vip|vip_card|vip_card_tab|大会员中心|会员中心|会员卡|会员|好运卡)$", re.I), "vip", "/m/vip"),
     (re.compile(r"^(?:my_live|我的直播)$", re.I), "my_live", "/m/my-live"),
     (re.compile(r"^(?:support|联系客服|客服中心)$", re.I), "support", "/m/support"),
     (re.compile(r"^(?:cast|投屏|哔哩必连)$", re.I), "cast", "/m/cast"),
@@ -1020,21 +1508,62 @@ MOBILE_LABEL_ROUTE_RULES: tuple[tuple[re.Pattern[str], str, str], ...] = (
     (re.compile(r"^(?:free_data|免流量服务|免流服务)$", re.I), "free_data", "/m/free-data"),
     (re.compile(r"^(?:promo|必火推广)$", re.I), "promo", "/m/promo"),
     (re.compile(r"^(?:listen|听视频)$", re.I), "listen", "/m/listen"),
-    (re.compile(r"^(?:mine|我的|我的主页)$", re.I), "mine", "/m/mine"),
+    (re.compile(r"^(?:menu|menu_main|menu_category\w*|菜单|点单|点餐|经典菜单)$", re.I), "menu", "/m/menu"),
+    (re.compile(r"^(?:store|stores|store_selector|门店|选择门店|附近门店)$", re.I), "stores", "/m/stores"),
+    (re.compile(r"^(?:sku|sku_modal\w*|规格|选规格|商品详情)$", re.I), "sku", "/m/sku"),
+    (re.compile(r"^(?:shop|jixiang|jixiang_tab|即享|特惠\s*即享|商城|好物)$", re.I), "shop", "/m/shop"),
+    (re.compile(r"^(?:mine|mine_tab|my|profile|我的|我的主页|个人中心)$", re.I), "mine", "/m/mine"),
     (re.compile(r"^(?:settings|设置)$", re.I), "settings", "/m/settings"),
     (re.compile(r"^(?:mall|会员购)$", re.I), "mall", "/m/mall"),
-    (re.compile(r"^(?:mall_orders|会员购订单|全部订单|订单)$", re.I), "mall_orders", "/m/mall/orders"),
-    (re.compile(r"^(?:cart|购物车)$", re.I), "cart", "/m/mall/cart"),
+    (re.compile(r"^(?:orders|orders_list|mall_orders|会员购订单|我的订单|全部订单|订单)$", re.I), "orders", "/m/mall/orders"),
+    (re.compile(r"^(?:cart|cart_bar|cart_drawer|购物车|购物袋)$", re.I), "cart", "/m/mall/cart"),
     (re.compile(r"^(?:dynamic|动态|关注)$", re.I), "dynamic", "/m/dynamic"),
     (re.compile(r"^(?:popular|热门)$", re.I), "popular", "/m/popular"),
-    (re.compile(r"^(?:home|首页|推荐)$", re.I), "home", "/m"),
-    (re.compile(r"^(?:search|搜索)$", re.I), "search", "/m/search"),
+    (re.compile(r"^(?:\d*_?recommend(?:_tab)?|推荐)$", re.I), "recommend", "/m/recommend"),
+    (re.compile(r"^(?:\d*_?messages_home|home|home_logged_in|首页)$", re.I), "home", "/m"),
+    (re.compile(r"^(?:\d*_?search(?:_page)?|搜索)$", re.I), "search", "/m/search"),
     (re.compile(r"^(?:space|空间|个人空间)$", re.I), "space", "/m/space"),
-    (re.compile(r"^(?:messages|消息)$", re.I), "messages", "/m/messages"),
-    (re.compile(r"^(?:workbench|工作台)$", re.I), "workbench", "/m/workbench"),
-    (re.compile(r"^(?:docs|云文档)$", re.I), "docs", "/m/docs"),
-    (re.compile(r"^(?:calendar|日历)$", re.I), "calendar", "/m/calendar"),
+    (re.compile(r"^(?:messages|chat|消息|聊天)$", re.I), "messages", "/m/messages"),
+    (re.compile(r"^(?:\d*_?doubao(?:_tab)?|ai_assistant|豆包工作)$", re.I), "doubao", "/m/doubao"),
+    (re.compile(r"^(?:\d*[a-z]?_?bitable(?:_tab)?|多维表格)$", re.I), "bitable", "/m/bitable"),
+    (re.compile(r"^(?:\d*_?workplace(?:_tab)?|workbench|工作台)$", re.I), "workplace", "/m/workbench"),
+    (re.compile(r"^(?:\d*_?docs(?:_tab)?|云文档|文档)$", re.I), "docs", "/m/docs"),
+    (re.compile(r"^(?:\d*_?calendar(?:_tab)?|日历|日程)$", re.I), "calendar", "/m/calendar"),
+    (re.compile(r"^(?:\d*_?contacts(?:_tab)?|通讯录|联系人)$", re.I), "contacts", "/m/contacts"),
+    (re.compile(r"^(?:\d*_?meetings(?:_tab)?|视频会议|会议)$", re.I), "meetings", "/m/meetings"),
+    (re.compile(r"^(?:\d*_?mail(?:_tab)?|飞书邮箱|邮箱|邮件)$", re.I), "mail", "/m/mail"),
+    (re.compile(r"^(?:\d*_?tasks(?:_tab)?|任务|任务中心|任务管理)$", re.I), "tasks", "/m/tasks"),
+    (re.compile(r"^(?:\d*_?approvals(?:_tab)?|审批|审批中心)$", re.I), "approvals", "/m/approvals"),
+    (re.compile(r"^(?:\d*_?okr(?:_tab)?|飞书OKR|OKR)$", re.I), "okr", "/m/okr"),
 )
+
+# Alternate candidate route paths per stem (supports root-mounted Mobile-Only apps alongside /m/* dual-surface apps).
+_MOBILE_ROUTE_ALIASES: dict[str, tuple[str, ...]] = {
+    "home": ("/m", "/", "/home"),
+    "recommend": ("/m/recommend", "/recommend", "/m", "/"),
+    "menu": ("/m/menu", "/menu", "/order"),
+    "stores": ("/m/stores", "/stores", "/store", "/m/store"),
+    "sku": ("/m/sku", "/sku", "/product", "/m/product"),
+    "cart": ("/m/mall/cart", "/m/cart", "/cart"),
+    "shop": ("/m/shop", "/shop", "/jixiang", "/m/jixiang", "/m/mall", "/mall"),
+    "vip": ("/m/vip", "/vip", "/vip-card", "/m/vip-card", "/member"),
+    "mine": ("/m/mine", "/mine", "/my", "/m/my", "/profile"),
+    "orders": ("/m/mall/orders", "/m/orders", "/orders", "/order-list"),
+    "coupons": ("/m/coupons", "/coupons", "/wallet", "/m/wallet"),
+    "wallet": ("/m/wallet", "/wallet", "/coupons", "/m/coupons"),
+    "messages": ("/m/messages", "/m", "/messages", "/chat", "/m/chat"),
+    "doubao": ("/m/doubao", "/doubao"),
+    "bitable": ("/m/bitable", "/bitable", "/m/docs?tab=bitable", "/base"),
+    "docs": ("/m/docs", "/docs"),
+    "calendar": ("/m/calendar", "/calendar"),
+    "workplace": ("/m/workbench", "/m/workplace", "/workplace", "/workbench"),
+    "contacts": ("/m/contacts", "/contacts"),
+    "meetings": ("/m/meetings", "/meetings"),
+    "mail": ("/m/mail", "/mail"),
+    "tasks": ("/m/tasks", "/tasks"),
+    "approvals": ("/m/approvals", "/approvals"),
+    "okr": ("/m/okr", "/okr"),
+}
 
 
 def detect_apk_popup_overlay(xml_path: Path | None, sample_texts: list[str] | None = None) -> tuple[bool, list[str]]:
@@ -1061,17 +1590,77 @@ def _resolve_mobile_route(
     candidates: list[str],
     available_routes: set[str] | None = None,
 ) -> tuple[str, str] | None:
-    """Resolve a captured screen's label/slug candidates onto (stem, route)."""
+    """Resolve a captured screen's label/slug candidates onto `(stem, route)`.
+
+    Automatically strips `tab:` / `tile:` / `action:` edge prefixes and supports BOTH `/m/*`
+    dual-surface routes and root-mounted Mobile-Only routes (`/` , `/menu`, `/mine`, ...).
+    """
+    has_m_prefix_app = bool(available_routes and any(r == "/m" or r.startswith("/m/") for r in available_routes))
     for raw in candidates:
-        tok = A11Y_SUFFIX_RE.sub("", str(raw or "").strip()).strip()
+        tok = EDGE_PREFIX_RE.sub("", str(raw or "").strip()).strip()
+        tok = A11Y_SUFFIX_RE.sub("", tok).strip()
         if not tok:
             continue
-        for pat, stem, route in MOBILE_LABEL_ROUTE_RULES:
-            if pat.search(tok):
-                base_route = route.split("?", 1)[0].rstrip("/") or "/"
-                if available_routes is None or base_route in available_routes:
-                    return stem, route
+        for pat, stem, default_route in MOBILE_LABEL_ROUTE_RULES:
+            if not pat.search(tok):
+                continue
+            cand_routes: list[str] = [default_route]
+            for alt in _MOBILE_ROUTE_ALIASES.get(stem, ()):
+                if alt not in cand_routes:
+                    cand_routes.append(alt)
+            # Derive root-mounted variant (e.g. /m/settings -> /settings)
+            if default_route.startswith("/m/"):
+                stripped = default_route[2:]
+                if stripped not in cand_routes:
+                    cand_routes.append(stripped)
+            if available_routes is None:
+                return stem, default_route
+            # If the candidate app is root-mounted mobile-only (no /m/* routes), prefer non-/m paths first
+            ordered = cand_routes if has_m_prefix_app else (
+                [r for r in cand_routes if not (r == "/m" or r.startswith("/m/"))]
+                + [r for r in cand_routes if r == "/m" or r.startswith("/m/")]
+            )
+            for rt in ordered:
+                base_route = rt.split("?", 1)[0].rstrip("/") or "/"
+                if base_route in available_routes:
+                    return stem, rt
     return None
+
+
+def _load_route_map_file(path: Path) -> dict[str, str]:
+    if not path.is_file():
+        return {}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    if not isinstance(raw, dict):
+        return {}
+    out: dict[str, str] = {}
+    if isinstance(raw.get("capture_route_map"), dict):
+        for k, v in raw["capture_route_map"].items():
+            if isinstance(v, str) and v.strip():
+                out[str(k).strip()] = v.strip()
+    if isinstance(raw.get("routes"), dict):
+        for k, v in raw["routes"].items():
+            if isinstance(v, str) and v.strip():
+                out[str(k).strip()] = v.strip()
+    elif isinstance(raw.get("routes"), list):
+        for item in raw["routes"]:
+            if not isinstance(item, dict):
+                continue
+            rpath = str(item.get("path") or item.get("route") or "").strip()
+            if not rpath:
+                continue
+            for key_field in ("capture_slug", "slug", "stem", "tab", "name"):
+                val = str(item.get(key_field) or "").strip()
+                if val and val not in out:
+                    out[val] = rpath
+    elif not out:
+        for k, v in raw.items():
+            if isinstance(v, str) and v.strip().startswith("/"):
+                out[str(k).strip()] = v.strip()
+    return out
 
 
 def build_apk_diff_manifest(
@@ -1080,16 +1669,29 @@ def build_apk_diff_manifest(
     out_path: Path | None = None,
     available_routes: set[str] | None = None,
     explicit_route_map: dict[str, str] | None = None,
+    route_map_path: Path | None = None,
 ) -> dict[str, Any]:
     """Automatically build an `apk_manifest.json` for `preflight_apk_diff.py` from a Mobile capture dir.
 
-    Supports three capture layouts automatically:
+    Site-agnostic and supports four capture layouts automatically:
       1) `nav_graph.json` (produced by `surface_lite_crawler.py mobile` / `recapture`)
-      2) `manifest.json` / `pages/manifest.json` (targeted recapture manifest)
-      3) Flat directory of `<slug>.png` + optional `<slug>.xml` files
+      2) `capture_index.json` (e.g. `deep_capture/capture_index.json` with `{"screens": [...]}`)
+      3) `manifest.json` / `pages/manifest.json` (targeted recapture manifest)
+      4) Flat directory of `<slug>.png` + optional `<slug>.xml` files
+    Also auto-loads `route_map.json` from `capture_dir` (or `route_map_path`) when present.
     """
     capture_dir = capture_dir.resolve()
-    route_map = dict(explicit_route_map or {})
+    route_map: dict[str, str] = {}
+    for rm_cand in (
+        capture_dir / "route_map.json",
+        capture_dir.parent / "route_map.json",
+        route_map_path,
+    ):
+        if rm_cand is not None:
+            route_map.update(_load_route_map_file(rm_cand))
+    if explicit_route_map:
+        route_map.update(explicit_route_map)
+
     routes_out: list[dict[str, Any]] = []
     seen_stems: set[str] = set()
     unmatched: list[dict[str, Any]] = []
@@ -1141,10 +1743,22 @@ def build_apk_diff_manifest(
             xml_p = ((capture_dir / xml_rel) if not Path(xml_rel).is_absolute() else Path(xml_rel)) if xml_rel else None
             cands = (
                 edge_labels_by_dst.get(tid, [])
-                + [str(n.get("trigger_label") or ""), str(n.get("tab") or ""), png_p.stem]
+                + [
+                    str(n.get("trigger_label") or ""),
+                    str(n.get("root_tab") or ""),
+                    str(n.get("tab") or ""),
+                    png_p.stem,
+                ]
             )
-            if tid in route_map:
-                _add_entry(png_p.stem, route_map[tid], png_p, xml_p, n.get("visible_labels"), source_label=cands[0] if cands else tid)
+            explicit_rt = route_map.get(tid) or route_map.get(png_p.stem)
+            if not explicit_rt:
+                for c_lbl in cands:
+                    clean_c = EDGE_PREFIX_RE.sub("", str(c_lbl or "").strip()).strip()
+                    if clean_c and clean_c in route_map:
+                        explicit_rt = route_map[clean_c]
+                        break
+            if explicit_rt:
+                _add_entry(png_p.stem, explicit_rt, png_p, xml_p, n.get("visible_labels"), source_label=cands[0] if cands else tid)
                 continue
             resolved = _resolve_mobile_route(cands, available_routes)
             if resolved:
@@ -1153,7 +1767,44 @@ def build_apk_diff_manifest(
             else:
                 unmatched.append({"id": tid, "candidates": [c for c in cands if c][:4], "png": str(png_p)})
 
-    # Mode 2: pages/manifest.json or manifest.json (list of {slug, png, texts})
+    # Mode 2: capture_index.json (e.g. deep_capture/capture_index.json)
+    for idx_cand in (capture_dir / "capture_index.json", capture_dir / "deep_capture" / "capture_index.json"):
+        if not idx_cand.is_file():
+            continue
+        try:
+            raw_idx = json.loads(idx_cand.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        screens = raw_idx.get("screens") if isinstance(raw_idx, dict) else raw_idx
+        if not isinstance(screens, list):
+            continue
+        for it in screens:
+            if not isinstance(it, dict):
+                continue
+            slug = str(it.get("slug") or it.get("stem") or "").strip()
+            png_raw = str(it.get("png") or it.get("screenshot") or "").strip()
+            if not png_raw:
+                continue
+            png_p = Path(png_raw) if Path(png_raw).is_absolute() else (idx_cand.parent / png_raw)
+            if not png_p.is_file():
+                png_p = idx_cand.parent / Path(png_raw).name
+            xml_raw = str(it.get("xml") or "").strip()
+            xml_p = (Path(xml_raw) if Path(xml_raw).is_absolute() else (idx_cand.parent / xml_raw)) if xml_raw else png_p.with_suffix(".xml")
+            if xml_p and not xml_p.is_file():
+                alt_x = idx_cand.parent / xml_p.name
+                xml_p = alt_x if alt_x.is_file() else None
+            explicit_rt = str(it.get("route") or route_map.get(slug) or "").strip()
+            if explicit_rt:
+                _add_entry(slug or png_p.stem, explicit_rt, png_p, xml_p if (xml_p and xml_p.is_file()) else None, source_label=slug)
+                continue
+            resolved = _resolve_mobile_route([slug], available_routes)
+            if resolved:
+                stem, rt = resolved
+                _add_entry(stem, rt, png_p, xml_p if (xml_p and xml_p.is_file()) else None, source_label=slug)
+            else:
+                unmatched.append({"slug": slug, "png": str(png_p)})
+
+    # Mode 3: pages/manifest.json or manifest.json (list of {slug, png, texts})
     for m_cand in (capture_dir / "pages" / "manifest.json", capture_dir / "manifest.json"):
         if not m_cand.is_file():
             continue
@@ -1183,9 +1834,9 @@ def build_apk_diff_manifest(
             else:
                 unmatched.append({"slug": slug, "png": str(png_p)})
 
-    # Mode 3: flat PNG + XML directory fallback (e.g. pages/*.png or screenshots/*.png)
+    # Mode 4: flat PNG + XML directory fallback (e.g. pages/*.png or screenshots/*.png or deep_capture/*.png)
     if not routes_out:
-        for scan_dir in (capture_dir / "pages", capture_dir / "screenshots", capture_dir):
+        for scan_dir in (capture_dir / "pages", capture_dir / "screenshots", capture_dir / "deep_capture", capture_dir):
             if not scan_dir.is_dir():
                 continue
             for png_p in sorted(scan_dir.glob("*.png")):
@@ -1228,6 +1879,7 @@ def main(argv: list[str] | None = None) -> int:
     p_mob.add_argument("--max-depth", type=int, default=3)
     p_mob.add_argument("--resume", action="store_true", help="Resume from checkpoint.json / nav_graph.json / legacy graph.json")
     p_mob.add_argument("--only-tab", default="", help="Optional single root tab filter (e.g. 我的)")
+    p_mob.add_argument("--mock-gps", default="", help="Optional mock GPS 'lat,lon' injected before launching the app")
 
     p_gaps = sub.add_parser("auto-gaps", help="Deterministically compute missing Mobile recapture requests with zero human input")
     p_gaps.add_argument("--capture-dir", required=True, help="Existing capture directory containing ui_trees/ and graph.json or nav_graph.json")
@@ -1244,10 +1896,12 @@ def main(argv: list[str] | None = None) -> int:
     p_rec.add_argument("--target", action="append", default=[], help="Optional explicit target label (repeatable)")
     p_rec.add_argument("--tab", default="我的", help="Default root tab for --target items")
     p_rec.add_argument("--max-targets", type=int, default=24)
+    p_rec.add_argument("--mock-gps", default="", help="Optional mock GPS 'lat,lon' injected before launching the app")
 
     p_man = sub.add_parser("build-manifest", help="Auto-generate apk_manifest.json for preflight_apk_diff.py from captured Mobile screens")
-    p_man.add_argument("--capture-dir", required=True, help="Capture directory with nav_graph.json or pages/")
+    p_man.add_argument("--capture-dir", required=True, help="Capture directory with nav_graph.json, capture_index.json, or pages/")
     p_man.add_argument("--out", required=True, help="Output apk_manifest.json path")
+    p_man.add_argument("--route-map", default="", help="Optional explicit route_map.json path")
 
     args = parser.parse_args(argv)
     if args.cmd == "mobile":
@@ -1259,6 +1913,7 @@ def main(argv: list[str] | None = None) -> int:
             max_depth=args.max_depth,
             resume=args.resume,
             only_tab=args.only_tab,
+            mock_gps=parse_mock_gps(args.mock_gps),
         )
         print(json.dumps(res["stats"], ensure_ascii=False, indent=2))
         return 0
@@ -1281,11 +1936,16 @@ def main(argv: list[str] | None = None) -> int:
             explicit_targets=args.target,
             default_tab=args.tab,
             max_targets=args.max_targets,
+            mock_gps=parse_mock_gps(args.mock_gps),
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
     if args.cmd == "build-manifest":
-        res = build_apk_diff_manifest(Path(args.capture_dir).resolve(), out_path=Path(args.out).resolve())
+        res = build_apk_diff_manifest(
+            Path(args.capture_dir).resolve(),
+            out_path=Path(args.out).resolve(),
+            route_map_path=Path(args.route_map).resolve() if args.route_map else None,
+        )
         print(json.dumps({"routes_matched": res["routes_matched"], "unmatched": len(res["unmatched_screens"]), "out": args.out}, ensure_ascii=False, indent=2))
         return 0
     return 1

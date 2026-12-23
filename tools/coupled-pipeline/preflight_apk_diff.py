@@ -57,11 +57,324 @@ from webanything.synthetic_visual_verify import SOURCE_FIDELITY_MINIMUMS, SOURCE
 
 BOUNDS_RE = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
 PUA_RE = re.compile(r"[\ue000-\uf8ff\U000f0000-\U0010ffff]+")
+A11Y_TAB_SUFFIX_RE = re.compile(r"[,，](?:\d+之\d+[,，]标签|按钮|标签|\d+)$")
 INTERNAL_DESC_RE = re.compile(
     r"^(?:car_testid_|tab_item_|gs_|pick_|c_car_trace|hotel_inquiery|inquire main|flight way|"
     r"uc_ctriphome|ctriphome|navigation$|image$|头像$|\d{5,}$)",
     re.IGNORECASE,
 )
+
+
+NON_TAB_METRIC_RE = re.compile(
+    r"(?:^\d+(?:\.\d+)?(?:\+|%|万|亿|[kKwWmM]|分|折|起|元|块|天|小时|分钟|秒|集|话|章|期|条|人|次|赞|评|课时)?$"
+    r"|^共\d+|\d+(?:课时|万人|万次|条评|人学|人在看|人预约|人逛过)"
+    r"|\d+:\d+|[¥￥$€£]|\.\.\.|…|^new$|^hot$)",
+    re.IGNORECASE,
+)
+
+
+def _bottom_tabs_match(xml_slots: list[str | None], cand_tabs: list[str]) -> bool:
+    """Match candidate bottom tab labels against APK XML tab slots.
+
+    Non-None slots must match exact text in order. A `None` slot represents an
+    image-only sibling tab column in the APK bottom bar (e.g. a painted logo/active
+    pill or center `+` FAB whose label is baked into a bitmap) and matches 0 or 1
+    candidate label at that exact position.
+    """
+    n, m = len(xml_slots), len(cand_tabs)
+
+    def _dp(i: int, j: int) -> bool:
+        if i == n:
+            return j == m
+        slot = xml_slots[i]
+        if slot is None:
+            if _dp(i + 1, j):
+                return True
+            if j < m and _dp(i + 1, j + 1):
+                return True
+            return False
+        return j < m and cand_tabs[j] == slot and _dp(i + 1, j + 1)
+
+    return _dp(0, 0)
+
+
+def extract_xml_bottom_tab_slots(
+    xml_path: Path,
+    *,
+    img_width: int,
+    crop_top_px: int,
+    crop_bottom_px: int,
+) -> list[str | None]:
+    """Deterministically extract ordered bottom navigation bar tab slots from uiautomator XML.
+
+    Returns labeled tab strings plus `None` placeholders for verified image-only sibling tab
+    columns inside the same bottom-bar container (e.g. bitmap-only active home pills or center
+    action icons). Filters out scrolled card metric badges (`27.9万`, `共25课时`, prices, counts)
+    and prefers uniform spacing and foreground z-order so background cards never false-trigger.
+    """
+    vp_w = max(1, int(img_width))
+    vp_h = max(1, int(crop_bottom_px - crop_top_px))
+    if vp_w < 200 or vp_h < 300:
+        return []
+    try:
+        root = ET.parse(xml_path).getroot()
+    except Exception:
+        return []
+
+    cands: list[tuple[float, float, float, str, str, int, ET.Element]] = []
+    for doc_idx, el in enumerate(root.iter("node")):
+        if el.attrib.get("package") == "com.android.systemui":
+            continue
+        b = _parse_bounds(el.attrib.get("bounds") or "")
+        if not b:
+            continue
+        x0, y0, x1, y1 = b
+        cy0, cy1 = max(crop_top_px, y0), min(crop_bottom_px, y1)
+        cx0, cx1 = max(0, x0), min(vp_w, x1)
+        rw, rh = cx1 - cx0, cy1 - cy0
+        if rw < 10 or rh < 8 or rw > vp_w * 0.28 or rh > vp_h * 0.068:
+            continue
+        ry_mid = ((cy0 + cy1) / 2.0) - crop_top_px
+        if ry_mid < vp_h * 0.935:
+            continue
+        raw_t = _clean_text(el.attrib.get("text") or "")
+        raw_d = _clean_text(el.attrib.get("content-desc") or "")
+        rid = (el.attrib.get("resource-id") or "").strip()
+        lbl = raw_t
+        if not lbl and raw_d and ("标签" in raw_d or "tab" in raw_d.lower() or "tab" in rid.lower()):
+            lbl = A11Y_TAB_SUFFIX_RE.sub("", raw_d).strip()
+        if not lbl or len(lbl) > 7:
+            continue
+        if NON_TAB_METRIC_RE.search(lbl):
+            continue
+        cx_mid = (cx0 + cx1) / 2.0
+        cands.append((ry_mid, cx_mid, float(rh), rid, lbl, doc_idx, el))
+
+    best: list[tuple[float, float, float, str, str, int, ET.Element]] = []
+    best_uniformity = 999.0
+    best_z = -1.0
+    scale_tol = max(6.0, vp_h * 0.004)
+    for ry, _, rh0, rid0, _, _, _ in cands:
+        row = sorted(
+            [c for c in cands if abs(c[0] - ry) <= scale_tol and abs(c[2] - rh0) <= scale_tol * 1.4],
+            key=lambda x: x[1],
+        )
+        dedup: list[tuple[float, float, float, str, str, int, ET.Element]] = []
+        for item in row:
+            if dedup and abs(item[1] - dedup[-1][1]) < vp_w * 0.11:
+                if rid0 and item[3] == rid0 and dedup[-1][3] != rid0:
+                    dedup[-1] = item
+                continue
+            dedup.append(item)
+        if 3 <= len(dedup) <= 7 and (dedup[-1][1] - dedup[0][1]) >= vp_w * 0.45:
+            gaps = [dedup[i + 1][1] - dedup[i][1] for i in range(len(dedup) - 1)]
+            if min(gaps) >= vp_w * 0.11 and max(gaps) <= min(gaps) * 2.35:
+                uniformity = max(gaps) / max(1.0, min(gaps))
+                med_z = sorted(c[5] for c in dedup)[len(dedup) // 2]
+                better = False
+                if len(dedup) > len(best):
+                    better = True
+                elif len(dedup) == len(best):
+                    if uniformity + 0.15 < best_uniformity:
+                        better = True
+                    elif abs(uniformity - best_uniformity) <= 0.15 and (
+                        med_z > best_z or (med_z == best_z and ry > best[0][0])
+                    ):
+                        better = True
+                if better:
+                    best = dedup
+                    best_uniformity = uniformity
+                    best_z = med_z
+
+    if not best:
+        return []
+
+    # Detect image-only sibling tab slots in the same bottom-bar parent (e.g. active bitmap pill)
+    parent_map: dict[ET.Element, ET.Element] = {ch: p for p in root.iter() for ch in p}
+    best_els = [x[6] for x in best]
+
+    def _ancestors(node: ET.Element) -> list[ET.Element]:
+        out: list[ET.Element] = []
+        cur: ET.Element | None = node
+        while cur is not None and len(out) < 8:
+            out.append(cur)
+            cur = parent_map.get(cur)
+        return out
+
+    anc_lists = [_ancestors(el) for el in best_els]
+    common_set = set(anc_lists[0])
+    for al in anc_lists[1:]:
+        common_set &= set(al)
+
+    bar_parent: ET.Element | None = None
+    for cand_p in anc_lists[0]:
+        if cand_p in common_set and cand_p is not best_els[0]:
+            pb = _parse_bounds(cand_p.attrib.get("bounds") or "")
+            if pb:
+                py0, py1 = max(crop_top_px, pb[1]), min(crop_bottom_px, pb[3])
+                if 0 < (py1 - py0) <= vp_h * 0.16:
+                    bar_parent = cand_p
+                    break
+
+    if bar_parent is not None:
+        direct_children = list(bar_parent)
+        slot_for_item: list[ET.Element | None] = []
+        for el in best_els:
+            cur: ET.Element | None = el
+            found: ET.Element | None = None
+            while cur is not None and cur is not bar_parent:
+                if parent_map.get(cur) is bar_parent:
+                    found = cur
+                    break
+                cur = parent_map.get(cur)
+            slot_for_item.append(found)
+
+        labeled_slots = [s for s in slot_for_item if s is not None]
+        if len(labeled_slots) == len(best) and len(set(labeled_slots)) == len(best):
+            slot_metrics: list[tuple[float, float, float, float]] = []
+            for s in labeled_slots:
+                sb = _parse_bounds(s.attrib.get("bounds") or "")
+                if sb:
+                    sx0, sy0 = max(0, sb[0]), max(crop_top_px, sb[1])
+                    sx1, sy1 = min(vp_w, sb[2]), min(crop_bottom_px, sb[3])
+                    if sx1 > sx0 and sy1 > sy0:
+                        slot_metrics.append((float(sx1 - sx0), float(sy1 - sy0), (sx0 + sx1) / 2.0, ((sy0 + sy1) / 2.0) - crop_top_px))
+            if len(slot_metrics) == len(best):
+                med_sw = sorted(m[0] for m in slot_metrics)[len(slot_metrics) // 2]
+                med_symid = sorted(m[3] for m in slot_metrics)[len(slot_metrics) // 2]
+                labeled_cxs = sorted(m[2] for m in slot_metrics)
+                step_gaps = [labeled_cxs[i + 1] - labeled_cxs[i] for i in range(len(labeled_cxs) - 1)]
+                step = sorted(step_gaps)[len(step_gaps) // 2]
+                labeled_set = set(labeled_slots)
+
+                merged: list[tuple[float, str | None]] = [(item[1], item[4]) for item in best]
+                for sib in direct_children:
+                    if sib in labeled_set:
+                        continue
+                    sb = _parse_bounds(sib.attrib.get("bounds") or "")
+                    if not sb:
+                        continue
+                    sx0, sy0 = max(0, sb[0]), max(crop_top_px, sb[1])
+                    sx1, sy1 = min(vp_w, sb[2]), min(crop_bottom_px, sb[3])
+                    sw, sh = float(sx1 - sx0), float(sy1 - sy0)
+                    scx = (sx0 + sx1) / 2.0
+                    symid = ((sy0 + sy1) / 2.0) - crop_top_px
+                    if not (med_sw * 0.55 <= sw <= med_sw * 1.45 and sw <= vp_w * 0.32):
+                        continue
+                    if not (vp_h * 0.025 <= sh <= vp_h * 0.14):
+                        continue
+                    if abs(symid - med_symid) > vp_h * 0.035:
+                        continue
+                    if any(abs(scx - lcx) < step * 0.65 for lcx in labeled_cxs):
+                        continue
+                    # Must be image-only (no non-metric visible text) and contain an image/clickable view
+                    has_text = False
+                    has_visual = sib.attrib.get("clickable") == "true"
+                    for desc in sib.iter("node"):
+                        dt = _clean_text(desc.attrib.get("text") or "")
+                        if dt and not NON_TAB_METRIC_RE.search(dt):
+                            has_text = True
+                            break
+                        if "image" in (desc.attrib.get("class") or "").lower() or desc.attrib.get("clickable") == "true":
+                            has_visual = True
+                    if not has_text and has_visual:
+                        merged.append((scx, None))
+
+                merged.sort(key=lambda x: x[0])
+                if len(merged) > len(best) and len(merged) <= 7:
+                    m_gaps = [merged[i + 1][0] - merged[i][0] for i in range(len(merged) - 1)]
+                    if min(m_gaps) >= vp_w * 0.11 and max(m_gaps) <= min(m_gaps) * 2.35:
+                        return [x[1] for x in merged]
+
+    return [x[4] for x in best]
+
+
+def extract_xml_bottom_tabs(
+    xml_path: Path,
+    *,
+    img_width: int,
+    crop_top_px: int,
+    crop_bottom_px: int,
+) -> list[str]:
+    """Deterministically extract ordered visible bottom navigation bar tab labels from uiautomator XML."""
+    return [
+        lbl
+        for lbl in extract_xml_bottom_tab_slots(
+            xml_path,
+            img_width=img_width,
+            crop_top_px=crop_top_px,
+            crop_bottom_px=crop_bottom_px,
+        )
+        if lbl is not None
+    ]
+
+
+def _execute_manifest_pre_actions(page: Any, pre_actions: list[dict[str, Any]]) -> list[str]:
+    """Execute optional interactive setup steps (drawer/menu/panel triggers) before snapshotting."""
+    errors: list[str] = []
+    for step in pre_actions:
+        if not isinstance(step, dict):
+            continue
+        try:
+            if "click" in step or step.get("action") == "click":
+                sel = str(step.get("click") or step.get("selector") or "").strip()
+                if sel:
+                    page.locator(sel).first.click(timeout=3_500)
+            elif "fill" in step or step.get("action") == "fill":
+                fill_spec = step.get("fill")
+                if isinstance(fill_spec, dict):
+                    sel = str(fill_spec.get("selector") or "").strip()
+                    val = str(fill_spec.get("value") or "")
+                else:
+                    sel = str(fill_spec or step.get("selector") or "").strip()
+                    val = str(step.get("value") or "")
+                if sel:
+                    page.locator(sel).first.fill(val, timeout=3_500)
+            elif "wait_for" in step or step.get("action") == "wait_for":
+                sel = str(step.get("wait_for") or step.get("selector") or "").strip()
+                if sel:
+                    page.wait_for_selector(sel, state="visible", timeout=3_500)
+            elif "wait_ms" in step or step.get("action") == "wait_ms":
+                ms = int(step.get("wait_ms") or step.get("ms") or 150)
+                page.wait_for_timeout(max(0, min(5_000, ms)))
+        except Exception as exc:
+            errors.append(f"{json.dumps(step, ensure_ascii=False)}: {exc}")
+            break
+    if pre_actions and not errors:
+        page.wait_for_timeout(180)
+    return errors
+
+
+def _compare_bottom_chrome_band(
+    apk_png: Path,
+    cand_png: Path,
+    tmp_dir: Path,
+    stem: str,
+    *,
+    band_top_frac: float = 0.915,
+) -> dict[str, float | None]:
+    """Compare the bottom navigation bar strip (`y in [0.915, 1.0]`) in isolation so white body area cannot dilute nav errors."""
+    c_apk = tmp_dir / f".bnav_{stem}_apk.png"
+    c_cand = tmp_dir / f".bnav_{stem}_cand.png"
+    try:
+        for src, dst in ((apk_png, c_apk), (cand_png, c_cand)):
+            with Image.open(src).convert("RGB") as im:
+                iw, ih = im.size
+                y0 = max(0, min(ih - 8, int(round(ih * band_top_frac))))
+                im.crop((0, y0, iw, ih)).save(dst)
+        res = compare_screenshots(c_apk, c_cand, annotated_out=None)
+        return {
+            "bottom_chrome_ssim": res.get("ssim"),
+            "bottom_chrome_pixel_similarity": res.get("pixel_similarity"),
+        }
+    except Exception:
+        return {"bottom_chrome_ssim": None, "bottom_chrome_pixel_similarity": None}
+    finally:
+        for p in (c_apk, c_cand):
+            try:
+                p.unlink(missing_ok=True)
+            except Exception:
+                pass
 
 
 def _parse_bounds(raw: str) -> tuple[int, int, int, int] | None:
@@ -234,10 +547,20 @@ def parse_uiautomator_xml(
     if len(clickable_boxes) < 6 and len(visible_texts) >= 40:
         reported_controls = None
 
+    bottom_tab_slots = extract_xml_bottom_tab_slots(
+        xml_path,
+        img_width=img_width,
+        crop_top_px=crop_top_px,
+        crop_bottom_px=crop_bottom_px,
+    )
+    bottom_tabs = [lbl for lbl in bottom_tab_slots if lbl is not None]
+
     return {
         "visible_text": "\n".join(visible_texts),
         "visible_text_items": len(visible_texts),
         "visible_controls": reported_controls,
+        "bottom_tabs": bottom_tabs,
+        "bottom_tab_slots": bottom_tab_slots,
         "geometry": geometry,
     }
 
@@ -402,6 +725,80 @@ def _detect_stale_xml_cluster(
     return stale_candidates
 
 
+MAP_CANVAS_RE = re.compile(
+    r"(mapview|amap|texturemapview|glmapview|baidumap|tencentmap|mapfragment|map_container|map_view|amap_canvas)",
+    re.IGNORECASE,
+)
+
+
+def detect_map_canvas_regions(
+    xml_path: Path | None,
+    *,
+    img_width: int,
+    img_height: int,
+    crop_top_px: int,
+    crop_bottom_px: int,
+) -> list[list[float]]:
+    """Detect Android map canvas containers (e.g. blank SwiftShader AMap tiles) as normalized [x0,y0,x1,y1] masks."""
+    if not xml_path or not xml_path.is_file():
+        return []
+    vp_w = max(1, int(img_width))
+    vp_h = max(1, int(crop_bottom_px - crop_top_px))
+    regions: list[list[float]] = []
+    try:
+        root = ET.parse(xml_path).getroot()
+    except Exception:
+        return []
+    for el in root.iter("node"):
+        cls = el.attrib.get("class") or ""
+        rid = el.attrib.get("resource-id") or ""
+        desc = el.attrib.get("content-desc") or ""
+        if not MAP_CANVAS_RE.search(f"{cls} {rid} {desc}"):
+            continue
+        b = _parse_bounds(el.attrib.get("bounds") or "")
+        if not b:
+            continue
+        x0, y0, x1, y1 = b
+        cx0, cx1 = max(0, x0), min(vp_w, x1)
+        cy0, cy1 = max(crop_top_px, y0), min(crop_bottom_px, y1)
+        if cx1 - cx0 < vp_w * 0.25 or cy1 - cy0 < vp_h * 0.12:
+            continue
+        regions.append([
+            round(cx0 / vp_w, 4),
+            round((cy0 - crop_top_px) / vp_h, 4),
+            round(cx1 / vp_w, 4),
+            round((cy1 - crop_top_px) / vp_h, 4),
+        ])
+    return regions
+
+
+def apply_dynamic_mask_regions(
+    src_png: Path,
+    dst_png: Path,
+    mask_regions: list[list[float]],
+    *,
+    fill_rgb: tuple[int, int, int] = (232, 234, 238),
+) -> Path:
+    """Paint neutral gray masks over normalized `[x0, y0, x1, y1]` regions (e.g. map tiles, status/nav bars)."""
+    if not mask_regions:
+        return src_png
+    dst_png.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(src_png).convert("RGB") as im:
+        iw, ih = im.size
+        draw = ImageDraw.Draw(im)
+        for box in mask_regions:
+            if not isinstance(box, (list, tuple)) or len(box) != 4:
+                continue
+            x0, y0, x1, y1 = [float(v) for v in box]
+            rx0 = max(0, min(iw - 1, int(round(x0 * iw))))
+            ry0 = max(0, min(ih - 1, int(round(y0 * ih))))
+            rx1 = max(rx0 + 1, min(iw, int(round(x1 * iw))))
+            ry1 = max(ry0 + 1, min(ih, int(round(y1 * ih))))
+            draw.rectangle([rx0, ry0, rx1, ry1], fill=fill_rgb)
+        im.save(dst_png)
+    return dst_png
+
+
 def run_apk_diff_preflight(
     manifest_path: Path,
     output_json: Path,
@@ -413,6 +810,8 @@ def run_apk_diff_preflight(
     auto_match_apk_aspect: bool = True,
     crop_top_frac: float = 0.045,
     crop_bottom_frac: float = 0.025,
+    dynamic_mask_regions: list[list[float]] | None = None,
+    ignore_map_canvas: bool = False,
 ) -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 
@@ -523,12 +922,16 @@ def run_apk_diff_preflight(
                     pass
                 page.wait_for_timeout(200)
 
+                pre_actions = item.get("pre_actions") if isinstance(item.get("pre_actions"), list) else []
+                pre_action_errors = _execute_manifest_pre_actions(page, pre_actions) if pre_actions else []
+
                 status_code = resp.status if resp else 0
                 cand_png = tmp_dir / f"{stem}_candidate.png"
                 page.screenshot(path=str(cand_png), full_page=False)
 
+                chrome_selector = str(item.get("chrome_selector") or "").strip()
                 cand_dom = page.evaluate(
-                    r"""() => {
+                    r"""(chromeSelector) => {
                       const vh = window.innerHeight;
                       const vw = window.innerWidth;
                       // Extract viewport-visible text only (apples-to-apples with viewport-cropped APK uiautomator XML)
@@ -623,11 +1026,72 @@ def run_apk_diff_preflight(
                       const tabLinks = [...document.querySelectorAll('nav.m-tabbar a[href], footer nav a[href]')].map(a => {
                         try { return new URL(a.getAttribute('href'), location.href).pathname; } catch (_) { return ''; }
                       }).filter(Boolean);
+                      // Extract ordered visible bottom navigation tab labels (including button tabs like "更多" or "新建")
+                      const isVis = (node) => {
+                        let cur = node;
+                        while (cur && cur.nodeType === 1) {
+                          const st = getComputedStyle(cur);
+                          if (st.display === 'none' || st.visibility === 'hidden' || parseFloat(st.opacity) === 0) return false;
+                          cur = cur.parentElement;
+                        }
+                        const br = node.getBoundingClientRect();
+                        return br.width > 1 && br.height > 1 && br.bottom > 0 && br.top < vh && br.right > 0 && br.left < vw;
+                      };
+                      let bottomNavLabels = [];
+                      const navCands = [...document.querySelectorAll('nav, footer nav, [role=navigation], .m-tabbar, .fm-bnav, .fm-bt-bnav, .tabbar, .bottom-nav')]
+                        .filter(n => {
+                          if (!isVis(n)) return false;
+                          const br = n.getBoundingClientRect();
+                          return br.width >= vw * 0.72 && br.height >= 36 && br.height <= vh * 0.14 && br.bottom >= vh * 0.94;
+                        })
+                        .sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom);
+                      if (navCands.length > 0) {
+                        const navEl = navCands[0];
+                        const items = [...navEl.querySelectorAll(':scope > a, :scope > button, :scope > [role=tab], :scope > li > a, :scope > li > button')]
+                          .filter(isVis)
+                          .sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+                        bottomNavLabels = items.map(it => {
+                          const parts = [];
+                          const w = document.createTreeWalker(it, NodeFilter.SHOW_TEXT);
+                          let tn;
+                          while ((tn = w.nextNode())) {
+                            const val = (tn.nodeValue || '').trim();
+                            if (!val) continue;
+                            const pe = tn.parentElement;
+                            if (!pe || !isVis(pe)) continue;
+                            const cls = (pe.className && typeof pe.className === 'string') ? pe.className.toLowerCase() : '';
+                            if (cls.includes('badge') || cls.includes('dot') || /^\d+\+?$/.test(val)) continue;
+                            parts.push(val);
+                          }
+                          return parts.join('').trim();
+                        }).filter(Boolean);
+                      }
+                      // Detect visible sandbox/debug account-switcher controls leaking into mobile UI chrome
+                      const sandboxSwitchLeaks = [...document.querySelectorAll('[data-switch-user], [data-demo-user], [data-sim-user], [data-debug-panel]')]
+                        .filter(isVis)
+                        .map(el => ((el.innerText || el.textContent || el.getAttribute('title') || 'sandbox-switcher').trim()).slice(0, 32))
+                        .filter(Boolean);
+                      let chromeText = '';
+                      if (chromeSelector) {
+                        try {
+                          const csEl = document.querySelector(chromeSelector);
+                          if (csEl && isVis(csEl)) chromeText = (csEl.innerText || csEl.textContent || '').trim();
+                        } catch (_) {}
+                      }
+                      if (!chromeText) {
+                        const ovCands = [...document.querySelectorAll(
+                          '[role="menu"], [role="dialog"], aside, .open[id*="drawer"], .open[id*="sheet"], .open[id*="plus"], .open[id*="more"], .open[id*="panel"], .open[class*="drawer"], .open[class*="sheet"], .open[class*="backdrop"], [id*="plus-panel"]'
+                        )].filter(isVis);
+                        if (ovCands.length > 0) {
+                          chromeText = ovCands.map(el => (el.innerText || el.textContent || '').trim()).filter(Boolean).join('\n');
+                        }
+                      }
                       const svgText = document.querySelectorAll('svg text').length;
                       const overflowPx = Math.max(0, document.documentElement.scrollWidth - window.innerWidth);
                       return {
                         text,
                         placeholders: placeholders.join('\n'),
+                        chrome_text: chromeText,
                         visible_controls: visibleControls,
                         in_viewport_controls: inViewportControls,
                         broken_images: brokenImgs,
@@ -638,10 +1102,13 @@ def run_apk_diff_preflight(
                         distinct_font_sizes: fontSizes.size,
                         distinct_font_weights: fontWeights.size,
                         tabbar_routes: [...new Set(tabLinks)],
+                        bottom_nav_labels: bottomNavLabels,
+                        sandbox_switch_leaks: sandboxSwitchLeaks,
                         svg_text_nodes: svgText,
                         overflow_px: overflowPx,
                       };
-                    }"""
+                    }""",
+                    chrome_selector,
                 )
 
                 cand_geom = None
@@ -651,10 +1118,32 @@ def run_apk_diff_preflight(
                     cand_geom = None
 
                 annotated_png = output_dir / f"preflight-diff-{stem}.png"
-                vis = compare_screenshots(cropped_apk, cand_png, annotated_out=annotated_png)
+                route_masks: list[list[float]] = []
+                for box in dynamic_mask_regions or []:
+                    if isinstance(box, (list, tuple)) and len(box) == 4:
+                        route_masks.append([float(v) for v in box])
+                for box in item.get("dynamic_mask_regions") or []:
+                    if isinstance(box, (list, tuple)) and len(box) == 4:
+                        route_masks.append([float(v) for v in box])
+                if ignore_map_canvas or bool(item.get("ignore_map_canvas")):
+                    route_masks.extend(
+                        detect_map_canvas_regions(
+                            apk_xml,
+                            img_width=w,
+                            img_height=h,
+                            crop_top_px=top_px,
+                            crop_bottom_px=bot_px,
+                        )
+                    )
+                cmp_apk = cropped_apk
+                cmp_cand = cand_png
+                if route_masks:
+                    cmp_apk = apply_dynamic_mask_regions(cropped_apk, tmp_dir / f"{stem}_apk_masked.png", route_masks)
+                    cmp_cand = apply_dynamic_mask_regions(cand_png, tmp_dir / f"{stem}_cand_masked.png", route_masks)
+                vis = compare_screenshots(cmp_apk, cmp_cand, annotated_out=annotated_png)
                 shell_vis = compute_shell_ssim(
-                    cropped_apk,
-                    cand_png,
+                    cmp_apk,
+                    cmp_cand,
                     cand_dom.get("media_rects") or [],
                     tmp_dir=tmp_dir,
                     stem=stem,
@@ -676,7 +1165,11 @@ def run_apk_diff_preflight(
                     apk_xml if (apk_xml and apk_xml.is_file()) else None,
                     item.get("popup_overlay_hits"),
                 )
-                scrim_popup = False if stem in {"cast", "scan", "listen"} else _detect_dimmed_modal_scrim(cropped_apk, cand_png)
+                scrim_popup = (
+                    False
+                    if (pre_actions or stem in {"cast", "scan", "listen"})
+                    else _detect_dimmed_modal_scrim(cropped_apk, cand_png)
+                )
                 if scrim_popup and "dimmed_modal_scrim" not in popup_hits:
                     popup_hits = [*popup_hits, "dimmed_modal_scrim"]
                 has_popup_overlay = manifest_popup or xml_popup or scrim_popup
@@ -691,6 +1184,15 @@ def run_apk_diff_preflight(
 
                 src_text = xml_parsed["visible_text"] if xml_parsed else ""
                 src_controls = xml_parsed["visible_controls"] if xml_parsed else None
+                xml_bottom_tabs = list(xml_parsed.get("bottom_tabs") or []) if xml_parsed else []
+                xml_bottom_tab_slots = (
+                    list(xml_parsed.get("bottom_tab_slots") or xml_bottom_tabs) if xml_parsed else []
+                )
+                cand_bottom_tabs = list(cand_dom.get("bottom_nav_labels") or [])
+                if xml_bottom_tabs:
+                    bnav_vis = _compare_bottom_chrome_band(cmp_apk, cmp_cand, tmp_dir, stem)
+                    vis["bottom_chrome_ssim"] = bnav_vis["bottom_chrome_ssim"]
+                    vis["bottom_chrome_pixel_similarity"] = bnav_vis["bottom_chrome_pixel_similarity"]
                 text_metrics = compute_text_f1(src_text, cand_visible_blob) if src_text else None
 
                 # Geometry comparison (uiautomator bounds vs Playwright DOM bounds)
@@ -764,6 +1266,7 @@ def run_apk_diff_preflight(
                     "xml_stale_parent": xml_stale_parent,
                     "has_popup_overlay": has_popup_overlay,
                     "popup_overlay_hits": popup_hits[:6],
+                    "masked_regions_applied": route_masks,
                     "http_status": status_code,
                     "viewport": [mobile_width, route_height],
                     "visual": vis,
@@ -798,11 +1301,86 @@ def run_apk_diff_preflight(
                         "distinct_font_sizes": cand_dom["distinct_font_sizes"],
                         "distinct_font_weights": cand_dom["distinct_font_weights"],
                         "tabbar_routes": cand_dom["tabbar_routes"],
+                        "apk_bottom_tabs": xml_bottom_tabs,
+                        "candidate_bottom_tabs": cand_bottom_tabs,
                     },
+                    "pre_actions": pre_actions,
+                    "pre_action_errors": pre_action_errors,
                 }
 
                 # Emit prioritized P0 / P1 repair candidates matching validate_verifier_artifacts.py schema
                 ev_files = [p for p in ["preflight-diff.json", vis["annotated_diff_png"]] if p]
+                if pre_action_errors:
+                    route_p0.append(
+                        {
+                            "id": f"APK-{idx:02d}-pre-action-failed",
+                            "priority": "P0",
+                            "gate": "interactive_drawer_state",
+                            "severity": "critical",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Interactive pre_actions succeed cleanly on {route_path}: {pre_actions}",
+                            "observed": "; ".join(pre_action_errors)[:400],
+                            "evidence_paths": ev_files,
+                        }
+                    )
+                if (
+                    not has_popup_overlay
+                    and xml_bottom_tabs
+                    and not bool(item.get("skip_bottom_nav_gate"))
+                    and not _bottom_tabs_match(xml_bottom_tab_slots, cand_bottom_tabs)
+                ):
+                    route_p0.append(
+                        {
+                            "id": f"APK-{idx:02d}-bottom-nav-mismatch",
+                            "priority": "P0",
+                            "gate": "apk_bottom_nav_parity",
+                            "severity": "critical",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": f"Bottom navigation bar tabs match APK XML 1:1: {xml_bottom_tabs}",
+                            "observed": f"Candidate rendered {len(cand_bottom_tabs)} bottom tabs {cand_bottom_tabs} vs APK {len(xml_bottom_tabs)} tabs {xml_bottom_tabs}",
+                            "evidence_paths": ev_files,
+                        }
+                    )
+                sandbox_leaks = [
+                    tok for tok in (cand_dom.get("sandbox_switch_leaks") or [])
+                    if not (src_lower and tok.lower() in src_lower)
+                ]
+                if sandbox_leaks:
+                    route_p0.append(
+                        {
+                            "id": f"APK-{idx:02d}-sandbox-chrome-leak",
+                            "priority": "P0",
+                            "gate": "anti_hallucinated_chrome",
+                            "severity": "critical",
+                            "routing_action": "local_repair",
+                            "route": route_path,
+                            "expected": "Zero visible sandbox/debug account-switcher controls absent from real APK UI",
+                            "observed": f"Visible sandbox switcher controls leaked into viewport: {sandbox_leaks[:6]}",
+                            "evidence_paths": ev_files,
+                        }
+                    )
+                expected_chrome = [str(x).strip() for x in (item.get("expected_chrome_labels") or []) if str(x).strip()]
+                forbidden_chrome = [str(x).strip() for x in (item.get("forbidden_chrome_labels") or []) if str(x).strip()]
+                if expected_chrome or forbidden_chrome:
+                    chrome_blob = (cand_dom.get("chrome_text") or "").strip() or scan_blob
+                    missing_chrome = [lbl for lbl in expected_chrome if lbl not in chrome_blob]
+                    present_forbidden = [lbl for lbl in forbidden_chrome if lbl in chrome_blob]
+                    if missing_chrome or present_forbidden:
+                        route_p0.append(
+                            {
+                                "id": f"APK-{idx:02d}-chrome-menu-parity",
+                                "priority": "P0",
+                                "gate": "chrome_menu_parity",
+                                "severity": "critical",
+                                "routing_action": "local_repair",
+                                "route": route_path,
+                                "expected": f"UI chrome contains {expected_chrome} and excludes {forbidden_chrome}",
+                                "observed": f"missing={missing_chrome}, forbidden_present={present_forbidden}",
+                                "evidence_paths": ev_files,
+                            }
+                        )
                 if status_code >= 400:
                     route_p0.append(
                         {
@@ -1217,7 +1795,20 @@ def main() -> int:
     parser.add_argument("--base-url", type=str, default=None)
     parser.add_argument("--width", type=int, default=390)
     parser.add_argument("--height", type=int, default=844)
+    parser.add_argument("--ignore-map-canvas", action="store_true", help="Mask dynamic/blank map canvases during diff")
+    parser.add_argument(
+        "--dynamic-mask",
+        action="append",
+        default=[],
+        help="Optional normalized mask region 'x0,y0,x1,y1' (repeatable)",
+    )
     args = parser.parse_args()
+
+    cli_masks: list[list[float]] = []
+    for raw_m in args.dynamic_mask or []:
+        parts = [float(v.strip()) for v in str(raw_m).split(",") if v.strip()]
+        if len(parts) == 4:
+            cli_masks.append(parts)
 
     report = run_apk_diff_preflight(
         args.manifest.resolve(),
@@ -1226,6 +1817,8 @@ def main() -> int:
         base_url=args.base_url,
         mobile_width=args.width,
         mobile_height=args.height,
+        dynamic_mask_regions=cli_masks or None,
+        ignore_map_canvas=bool(args.ignore_map_canvas),
     )
     print(
         f"APK_PREFLIGHT_DONE status={report['status']} routes={report['routes_compared']} xml={report['xml_grounded_routes']} "

@@ -11,7 +11,7 @@ import { Codex } from "../codex-mirror-trace/node_modules/@openai/codex-sdk/dist
 import { buildPrescanPromptSection } from "./prescan_context.mjs";
 import { checkpointIdentity, openCheckpoint } from "./sdk_checkpoint.mjs";
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const args = {
     workspace: "",
     output: "",
@@ -19,6 +19,9 @@ function parseArgs(argv) {
     sourceUrl: "",
     siteId: "",
     storageState: "",
+    surfaceMode: "web",
+    mobileCaptureDir: "",
+    printPrompt: false,
     model: "gpt-5.6-sol",
     reasoningEffort: "xhigh",
     timeoutMinutes: 90,
@@ -40,6 +43,9 @@ function parseArgs(argv) {
     else if (value === "--source-url") args.sourceUrl = next();
     else if (value === "--site-id") args.siteId = next();
     else if (value === "--storage-state") args.storageState = path.resolve(next());
+    else if (value === "--surface-mode") args.surfaceMode = next();
+    else if (value === "--mobile-capture-dir") args.mobileCaptureDir = path.resolve(next());
+    else if (value === "--print-prompt") args.printPrompt = true;
     else if (value === "--model") args.model = next();
     else if (value === "--reasoning-effort") args.reasoningEffort = next();
     else if (value === "--timeout-minutes") args.timeoutMinutes = Number(next());
@@ -78,11 +84,13 @@ function safeEnvironment(codexHome, { useUserCodexHome = false } = {}) {
   return env;
 }
 
-function collectReferenceImages(workspace, runRoot, isResume, maxImages = 6) {
+export function collectReferenceImages(workspace, runRoot, isResume, maxImages = undefined, options = {}) {
   const chosen = [];
   const seen = new Set();
+  const mobileCaptureDir = options.mobileCaptureDir || "";
+  const effectiveMax = typeof maxImages === "number" ? maxImages : (mobileCaptureDir ? 12 : 6);
   const addIfValid = (filePath) => {
-    if (!filePath || chosen.length >= maxImages) return;
+    if (!filePath || chosen.length >= effectiveMax) return;
     const resolved = path.resolve(filePath);
     if (seen.has(resolved) || !existsSync(resolved)) return;
     try {
@@ -101,11 +109,14 @@ function collectReferenceImages(workspace, runRoot, isResume, maxImages = 6) {
       const verifierDirs = readdirSync(runRoot)
         .filter((name) => name.startsWith("verifier-output-auto-"))
         .map((name) => path.join(runRoot, name))
-        .filter((dir) => existsSync(path.join(dir, "preflight-diff.json")))
+        .filter((dir) => existsSync(path.join(dir, "preflight-diff.json")) || existsSync(path.join(dir, "mobile-preflight-diff.json")))
         .sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs);
       if (verifierDirs.length > 0) {
         const latestDir = verifierDirs[0];
-        const diffData = JSON.parse(readFileSync(path.join(latestDir, "preflight-diff.json"), "utf8"));
+        const diffPath = existsSync(path.join(latestDir, "mobile-preflight-diff.json"))
+          ? path.join(latestDir, "mobile-preflight-diff.json")
+          : path.join(latestDir, "preflight-diff.json");
+        const diffData = JSON.parse(readFileSync(diffPath, "utf8"));
         const badRoutes = (diffData.routes || [])
           .filter((r) => r?.visual?.annotated_diff_png && typeof r?.visual?.ssim === "number")
           .sort((a, b) => a.visual.ssim - b.visual.ssim);
@@ -118,6 +129,46 @@ function collectReferenceImages(workspace, runRoot, isResume, maxImages = 6) {
     }
   }
 
+  // Mobile-Only & hybrid Android reference screenshots (deep_capture/*.png & mobile_capture/screenshots/*.png)
+  const mobileDirs = [
+    mobileCaptureDir,
+    mobileCaptureDir ? path.join(mobileCaptureDir, "deep_capture") : "",
+    mobileCaptureDir ? path.join(mobileCaptureDir, "screenshots") : "",
+    path.join(workspace, "deep_capture"),
+    path.join(workspace, "evidence", "deep_capture"),
+    path.join(workspace, "mobile_capture", "screenshots"),
+    path.join(workspace, "evidence", "mobile_capture", "screenshots"),
+    path.join(workspace, "mobile_capture"),
+    path.join(workspace, "evidence", "mobile_capture"),
+  ].filter(Boolean);
+  const mobilePriority = [
+    "home", "messages", "doubao", "docs", "recommend", "bitable", "more", "drawer", "plus", "chat",
+    "menu", "store", "sku", "cart", "search", "calendar", "workplace", "contacts", "meetings",
+    "mail", "tasks", "approvals", "mine", "orders", "coupons", "vip", "shop",
+  ];
+  for (const mdir of mobileDirs) {
+    if (chosen.length >= effectiveMax || !existsSync(mdir)) continue;
+    try {
+      const pngs = readdirSync(mdir)
+        .filter((name) => name.toLowerCase().endsWith(".png") && !name.startsWith("preflight-diff-") && name !== "pre_login.png")
+        .sort((a, b) => {
+          const al = a.toLowerCase();
+          const bl = b.toLowerCase();
+          const ia = mobilePriority.findIndex((k) => al.includes(k));
+          const ib = mobilePriority.findIndex((k) => bl.includes(k));
+          const ra = ia === -1 ? 99 : ia;
+          const rb = ib === -1 ? 99 : ib;
+          return ra !== rb ? ra - rb : al.localeCompare(bl);
+        });
+      for (const name of pngs) {
+        if (chosen.length >= effectiveMax) break;
+        addIfValid(path.join(mdir, name));
+      }
+    } catch {
+      // Optional mobile reference screenshots
+    }
+  }
+
   const routesDir = path.join(workspace, "evidence", "authorized-browser-export", "routes");
   if (existsSync(routesDir)) {
     addIfValid(path.join(routesDir, "home.source-visible.png"));
@@ -127,14 +178,14 @@ function collectReferenceImages(workspace, runRoot, isResume, maxImages = 6) {
         .sort();
       const seenPrefixes = new Set();
       for (const name of candidates) {
-        if (chosen.length >= maxImages) break;
+        if (chosen.length >= effectiveMax) break;
         const prefix = name.split("_")[0];
-        if (seenPrefixes.has(prefix) && candidates.length > maxImages * 2) continue;
+        if (seenPrefixes.has(prefix) && candidates.length > effectiveMax * 2) continue;
         seenPrefixes.add(prefix);
         addIfValid(path.join(routesDir, name));
       }
       for (const name of candidates) {
-        if (chosen.length >= maxImages) break;
+        if (chosen.length >= effectiveMax) break;
         addIfValid(path.join(routesDir, name));
       }
     } catch {
@@ -211,7 +262,8 @@ FORK-JOIN WAVE 3 (SERIAL INTEGRATOR + DETERMINISTIC PREFLIGHT):
 }
 
 export function buildPrompt(args, requirements) {
-  const workerEnabled = args.browserBackend === "local-worker";
+  const isMobileOnly = (args.surfaceMode || "web") === "mobile-only";
+  const workerEnabled = !isMobileOnly && args.browserBackend === "local-worker";
   const authorizedSourceNetwork = process.env.WEBANYTHING_AUTHORIZED_SOURCE_NETWORK === "1";
   const workerClient = `python3 -B ${JSON.stringify(path.join(args.workspace, "scripts", "browser_worker_client.py"))}`;
   const sourceNetworkBoundary = authorizedSourceNetwork ? `
@@ -230,7 +282,20 @@ export function buildPrompt(args, requirements) {
   mutations. If a required source state cannot be reached under that boundary, persist the exact
   blocked request and visible state as evidence instead of inventing behavior.
 `;
-  const browserBoundary = workerEnabled ? `
+  const browserBoundary = isMobileOnly ? `
+Mobile-Only capture & headless replay boundary (390x844 mobile-first):
+- This is a MOBILE-ONLY target with NO live Web source URL or Playwright storage_state.
+- Primary source truth comes exclusively from the local Android capture bundle at:
+  ${args.mobileCaptureDir || path.join(args.workspace, "evidence", "mobile_capture")}
+  (including \`nav_graph.json\`, \`capture_index.json\`, \`mobile_contract.json\`, Android XML trees,
+  sanitized screenshots, and cropped product thumbnails under \`assets/cropped/\`).
+- Build the local Flask + SQLite mobile-first app mounted directly at \`/\` (390x844 canonical mobile
+  viewport, zero horizontal overflow, compact check at 360x780, fixed mobile bottom tab bar, native
+  back-stack navigation, and \`route_map.json\` mapping every captured screen slug to its local route).
+- STRICT HEADLESS-ONLY RULE (ZERO DESKTOP FOCUS STEAL): For local candidate replay, always launch
+  Playwright strictly with \`p.chromium.launch(headless=True)\` at 390x844 (and 360x780 compact check).
+  NEVER launch headed Chromium windows or attempt to connect to live external URLs or ADB devices.
+` : (workerEnabled ? `
 Browser worker boundary:
 - Chromium runs in a dedicated host-side worker outside this agent sandbox. Never launch
   Playwright, Chromium, Chrome, Selenium, or another browser process yourself.
@@ -273,10 +338,12 @@ Browser session boundary:
   \`p.chromium.launch(headless=True)\` using the bundled headless shell. NEVER pass \`headless=False\`,
   \`--headed\`, \`channel="chrome"\`, or \`channel="msedge"\`, and NEVER connect to the user's local
   desktop Chrome/CDP port. Popping visible browser windows steals macOS/desktop focus from the user.
-`;
-  const browserStep = workerEnabled
-    ? `1. Use the external browser worker at 1440x1000 (with responsive check at 1280x800) for source exploration and candidate replay.`
-    : `1. Use Playwright with the authorized state, 1440x1000 CSS viewport (and 1280x800 compact check), and normal desktop user agent.`;
+`);
+  const browserStep = isMobileOnly
+    ? `1. Inspect the Mobile-Only Android captures (${args.mobileCaptureDir || path.join(args.workspace, "evidence", "mobile_capture")}) and replay your local Flask candidate in headless Chromium strictly at 390x844 (with compact responsive check at 360x780).`
+    : (workerEnabled
+      ? `1. Use the external browser worker at 1440x1000 (with responsive check at 1280x800) for source exploration and candidate replay.`
+      : `1. Use Playwright with the authorized state, 1440x1000 CSS viewport (and 1280x800 compact check), and normal desktop user agent.`);
   const taskGrounded = requirements.startsWith("# Task-grounded reconstruction");
   const taskScope = taskGrounded ? `
 Task scope: follow the source-observed path from the supplied entry URL to the requested
@@ -287,7 +354,12 @@ Once the full local task path passes, write the required reports and finish. Add
 sections below the task target, unrelated controls, and general documentation completeness are
 outside this run even when they would improve a whole-site replica.
 ` : "";
-  const exploration = taskGrounded ? `
+  const exploration = isMobileOnly ? `
+2. Reconstruct all captured mobile screens, bottom tabs, category sidebars, product catalogs,
+   multi-group SKU customizers, cart drawers, store selectors, orders, coupons, and profile screens
+   from \`mobile_contract.json\`, \`capture_index.json\`, \`nav_graph.json\`, and Android XML/PNG captures.
+   Do NOT invent unrelated desktop navigation or require a live Web source URL.
+` : (taskGrounded ? `
 2. Explore the source entry and each route/control on the task path. Capture the navigation and
    context needed to find the next step; stop source exploration at the terminal outcome.
 ` : `
@@ -297,15 +369,18 @@ outside this run even when they would improve a whole-site replica.
    source. Stop when the required public route/control inventory is covered and each remaining
    family is documented as auth-gated, duplicate, or unbounded with a concrete exclusion rule.
    Do not invent an e-commerce information architecture for a non-commerce site.
-`;
-  const acceptance = taskGrounded ? `
+`);
+  const acceptance = isMobileOnly ? `
+- Run syntax, HTTP, route/click, SQLite persistence, byte-identical \`/_reset\`, external-request,
+  broken-resource, console-error, and 390x844 (plus 360x780) mobile visual diff checks (\`preflight_browser.py --mobile-only\` and \`mobile_verifier.py --surface-mode mobile-only\`).
+` : (taskGrounded ? `
 - Run syntax, HTTP, task route/control, full ordered browser replay, reset, resource, console,
   overflow, and desktop visual checks for the task path. Check only source-observed controls on
   those routes that a user needs to discover or complete the task.
 ` : `
 - Run bounded syntax, HTTP, route/click, local-auth, mutation, SQLite persistence, byte-identical
   reset, external-request, broken-resource, overflow, console-error, and desktop visual checks.
-`;
+`);
   const resumeAcceptance = taskGrounded
     ? "the task path, reset, resources, and task-route visuals"
     : "all route/control, reset, resource, and visual acceptance gates";
@@ -354,8 +429,9 @@ workflow; do not invoke another acquisition/build pipeline.
 ${executionMode}
 
 Workspace boundary:
-- Source URL: ${args.sourceUrl}
-- Site ID: ${args.siteId}
+- Surface mode: ${args.surfaceMode || "web"}
+- Source URL: ${args.sourceUrl || "(mobile-only: none)"}
+${args.mobileCaptureDir ? `- Mobile Capture Dir: ${args.mobileCaptureDir}\n` : ""}- Site ID: ${args.siteId}
 - Work only on the existing or initial site under ${siteRoot}, according to the execution mode.
 - Write source evidence only under ${evidenceRoot} and final run reports under ${reportDirectory}.
   This report directory is inside your writable workspace. The controller copies reports out.
@@ -424,6 +500,8 @@ ${exploration}
      * Secondary content feeds (community posts, travel guides, reviews, comments, news) MUST be driven by SQLite/backend routes (never hardcoded static shell cards) AND support full L1 → L2 article/detail drilldown + persistent interactions + stack-aware back navigation across every tab.
      * On Dual-Surface sites with a mobile prefix (\`/m/*\`), ZERO navigation links, quick-entry cards, or sub-page links inside \`/m/*\` may escape into PC routes (\`/orders\`, \`/wallet\`, \`/service\`, etc.) except an explicit \`data-desktop-switch="1"\` ("切换电脑版") control; every \`/m/*\` sub-page must live inside the mobile layout shell with a stack-aware back button (\`.m-back-btn\`) that pops the in-app navigation stack rather than dropping to a dead end or exiting immediately.
      * LIGHTWEIGHT FULL-SCREENSHOT SHELL × WEB CONTENT BASE & ZERO SEMANTIC MISROUTE RULE: On Mobile (\`/m/*\`) and Desktop (\`/desktop/*\`) extensions, ground screen layouts and Hub-Grid destinations (e.g. "我的服务" 12-tile grids) in real client \`screenshots/*.png\` + \`nav_graph.json\` (\`surface_lite_crawler.py\`), while injecting real content/comments/media directly from Web's \`seed.db\` + \`web_contract.json\`. NEVER satisfy dead-link checks by wiring unrelated hub tiles onto generic channels (e.g. never map \`扫一扫 -> /m/search\`, \`我的课程 -> /m/channel/tech\`, \`公益 -> /m/channel/life\`, or \`创作中心/稿件管理 -> /m/space\`) — every visible service tile MUST open a semantically aligned destination page or trigger an \`evidence_gap\` 1-hop recapture.
+     * MOBILE CHROME & BOTTOM-BAR APK-FIRST RULE: Never derive \`/m/*\` bottom navigation bars, left personal/tenant drawers, or \`+\` menus by shrinking Web sidebars or copying Web debug account-switcher popovers (\`[data-switch-user]\`). Before writing any mobile template, inspect the corresponding real APK PNG + \`uiautomator\` XML to match exact bottom-tab count, tab labels, solid vs outline icon style, zero-divider vs divider row rhythm, and exact drawer menu items (\`preflight_apk_diff.py\` enforces P0 \`apk_bottom_nav_parity\`, \`interactive_drawer_state\` via \`pre_actions\`, and \`anti_hallucinated_chrome\`).
+     * PARAMETERIZED ENTITY SUBTYPE & L1-DIRECTORY PURITY RULE: When one parameterized route (e.g. \`/m/chat/<id>\`) renders distinct entity subtypes (\`group\` vs \`dm\` vs \`bot\`), differentiate top-bar actions, online status pills, and sub-header tabs per subtype (never leak group-specific pinned tabs or video-call controls onto 1-on-1 DMs or bot feeds), and keep L1 directory hubs (e.g. \`/m/contacts\`) structurally pure instead of dumping L2 member rows onto the root hub.
    - Strict time budget: ${args.timeoutMinutes} minutes wall-clock. Soft pacing discipline: finish feature edits by minute ${softStopMin} and reserve the final ${softReserveMin} minutes strictly for syntax checks, \`/_reset\`, deterministic preflights, and writing \`build-result.json\` (or \`shard-result.json\` in Wave 2) cleanly before timeout.
    Use local deterministic fixtures for backend data, account state, mutations, persistence, reset,
    and evaluator hooks. The released runtime must make no external requests and must resolve all
@@ -469,6 +547,14 @@ ${exploration}
      4. NEVER un-anonymize synthetic personas back to the real user's name/handle/paper/repo (e.g.
         never write \`.replace('Alex Morgan', '<Real Name>')\`) to chase screenshot SSIM —
         \`preflight_reset.py -> privacy_leak_check\` blocks any personal leak or persona reversal.
+   - DSW WORLD-READY, DEFAULT LOGGED-IN & MULTI-RESIDENT ISOLATION CONTRACT (see \`docs/dsw-standards/WEBANYTHING_DSW_CONTRACT.md\`, \`docs/dsw-standards/REFERENCE_DEMO_STANDARD.md\`, \`docs/dsw-standards/app_bundle.schema.json\`, \`docs/dsw-standards/WORLD_ENGINE_SPEC.md\` §2, and \`docs/dsw-standards/SHARED_DATA_AND_WORLD_STATE.md\`):
+     * **Default logged-in entry (no forced login wall)**: Core workflows MUST open directly in a usable default signed-in state without requiring a password/demo login ceremony.
+     * **Cookie-free multi-resident request context (\`X-DSW-Resident\` / \`X-DSW-World\` / \`X-DSW-Device\` / \`X-DSW-Clock\`)**: Resolve the active actor per HTTP request from DSW headers (falling back to \`site_config.json -> default_resident_id\` in standalone mode). NEVER store auth sessions, active user IDs, carts, favorites, drafts, orders, or private preferences in browser cookies, \`localStorage\`, \`sessionStorage\`, or Python module-level globals (\`CURRENT_USER = ...\`).
+     * **Graceful first-use auto-provisioning & zero cross-resident bleed**: When an unseen \`X-DSW-Resident\` visits, return HTTP 200 with a clean first-use profile on \`GET\` (strictly read-only—zero SQLite writes on \`GET\`) showing the shared public catalog and empty personal favorites/cart/orders/history; persist the resident row lazily inside \`POST/PUT/DELETE\` mutations. Never fall back to another resident's private account or hardcode named residents (\`alice\`, \`bob\`) in app logic or shared \`seed_data\`.
+     * **Shared public catalog vs. resident-scoped mutable state**: Keep resident-agnostic shared catalogs separate from resident-private/business state tables scoped by \`(world_id, resident_id)\` / \`owner_resident_id\`, enforce explicit ownership/permission checks (\`403/404\` on unauthorized cross-resident edits/deletes), use JSON-safe scalar columns only (zero raw SQLite \`BLOB\` columns), use deterministic sequence IDs (\`next_id(conn, name)\` / \`AUTOINCREMENT\`, never \`uuid4()\` or \`COUNT(*) + 1\`), and honor \`DSW_SITE_INSTANCE\` env var for the mutable runtime SQLite DB path.
+     * **Declarative \`dsw_manifest.json\`**: Emit a schema-valid \`dsw_manifest.json\` in the site root conforming to \`docs/dsw-standards/app_bundle.schema.json\` (accurate \`bundle_id\`, \`surfaces\`, \`world_sdk_hooks\`, \`permissions\`, \`routes\`, \`share_targets\` — declare only actually used capabilities).
+     * **OS Shell cooperation, determinism & a11y**: Never apply \`user-select: none\` to \`html\`/\`body\`/main content/message bubbles (preserves DSW \`WorldClipboard\`); never fire backend write APIs from \`setInterval\`/\`setTimeout\`; layout cleanly at \`348-390px\` mobile and \`~760px\` narrow PC browser widths; give icon-only \`<button>\` controls descriptive \`aria-label\`s and expose toggled/selected/expanded states via native or ARIA attributes.
+     * Run \`python3 -B ${JSON.stringify(path.join(args.workspace, "tools", "coupled-pipeline", "preflight_dsw_readiness.py"))} ${JSON.stringify(siteRoot)} ${JSON.stringify(path.join(reportDirectory, "preflight-dsw-readiness.json"))}\` before handoff to verify DSW readiness.
 5. Run the local site, exercise all declared routes and visible controls in scope, take matching local
    screenshots, compare them to source evidence, revisit the live source, and repair concrete gaps.
    Use captured official branding and assets when they are available. A text or glyph stand-in for an
@@ -517,7 +603,12 @@ ${acceptance}
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  args.browserBackend = process.env.WEBANYTHING_BROWSER_BACKEND || "direct";
+  const surfaceMode = (args.surfaceMode || "web").trim().toLowerCase();
+  if (!["web", "mobile-only"].includes(surfaceMode)) {
+    throw new Error(`--surface-mode must be web or mobile-only (got: ${args.surfaceMode})`);
+  }
+  args.surfaceMode = surfaceMode;
+  args.browserBackend = surfaceMode === "mobile-only" ? "direct" : (process.env.WEBANYTHING_BROWSER_BACKEND || "direct");
   if (!["local-worker", "direct"].includes(args.browserBackend)) {
     throw new Error("WEBANYTHING_BROWSER_BACKEND must be local-worker or direct");
   }
@@ -525,8 +616,16 @@ async function main() {
       (!process.env.WEBANYTHING_BROWSER_WORKER_URL || !process.env.WEBANYTHING_BROWSER_WORKER_TOKEN)) {
     throw new Error("local browser worker is not configured");
   }
-  for (const key of ["workspace", "output", "requirements", "sourceUrl", "siteId", "storageState"]) {
+  const requiredKeys = surfaceMode === "mobile-only"
+    ? ["workspace", "output", "requirements", "siteId"]
+    : ["workspace", "output", "requirements", "sourceUrl", "siteId", "storageState"];
+  for (const key of requiredKeys) {
     if (!args[key]) throw new Error(`missing required argument: ${key}`);
+  }
+  if (args.printPrompt) {
+    const requirementsText = await readFile(args.requirements, "utf8");
+    process.stdout.write(buildPrompt(args, requirementsText));
+    return;
   }
   const codexAuthMode = process.env.WEBANYTHING_CODEX_AUTH_MODE || "responses_api";
   const useLocalCli = codexAuthMode === "local_cli";
@@ -646,7 +745,9 @@ async function main() {
       : codex.startThread(threadOptions);
     const phase1Ms = totalBudgetMs - wrapUpReserveMs;
     const promptText = buildPrompt(args, requirements);
-    const refImages = collectReferenceImages(args.workspace, path.dirname(args.workspace), args.resume, 6);
+    const refImages = collectReferenceImages(args.workspace, path.dirname(args.workspace), args.resume, 6, {
+      mobileCaptureDir: args.mobileCaptureDir,
+    });
     const turnInput = refImages.length > 0
       ? [{ type: "text", text: promptText }, ...refImages.map((p) => ({ type: "local_image", path: p }))]
       : promptText;

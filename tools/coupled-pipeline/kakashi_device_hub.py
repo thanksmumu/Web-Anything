@@ -21,6 +21,7 @@ import shutil
 import socket
 import struct
 import subprocess
+import sys
 import threading
 import time
 import urllib.request
@@ -32,10 +33,17 @@ from urllib.parse import urlparse
 
 from flask import Flask, Response, jsonify, request, send_file
 from PIL import Image
+
+_PIPELINE_DIR = str(Path(__file__).resolve().parent)
+if _PIPELINE_DIR not in sys.path:
+    sys.path.insert(0, _PIPELINE_DIR)
+
 from surface_lite_crawler import (
     detect_hub_grid_tiles,
     export_lite_nav_graph,
+    is_checkout_or_cashier_screen,
     load_or_init_checkpoint,
+    parse_mock_gps,
     save_checkpoint_and_graph,
 )
 
@@ -410,6 +418,28 @@ class HeadlessAdbBridge:
         self._run(["shell", "monkey", "-p", pkg, "-c", "android.intent.category.LAUNCHER", "1"], timeout=8.0)
         return {"ok": True, "package": pkg}
 
+    def set_mock_location(self, lat: float, lon: float) -> dict[str, Any]:
+        """Inject simulated GPS coordinates on Android emulator / Android 12+ before app launch."""
+        ok = False
+        if self.serial.startswith("emulator-"):
+            # Android emulator console `geo fix` expects <longitude> <latitude> order.
+            r_emu = self._run(["emu", "geo", "fix", f"{lon:.6f}", f"{lat:.6f}"], timeout=5.0)
+            if r_emu.returncode == 0:
+                ok = True
+        for provider in ("gps", "network"):
+            self._run(
+                ["shell", "cmd", "location", "providers", "add-test-provider", provider, "--requiresNetwork", "--requiresCell"],
+                timeout=4.0,
+            )
+            self._run(["shell", "cmd", "location", "providers", "set-test-provider-enabled", provider, "true"], timeout=4.0)
+            r_loc = self._run(
+                ["shell", "cmd", "location", "providers", "set-test-provider-location", provider, "--location", f"{lat:.6f},{lon:.6f}"],
+                timeout=4.0,
+            )
+            if r_loc.returncode == 0:
+                ok = True
+        return {"ok": ok, "lat": lat, "lon": lon}
+
 
 # ---------------------------------------------------------------------------
 # 3. Kakashi PC Electron Deep BFS Convergence Crawler (CDP-based, 0 focus steal)
@@ -494,13 +524,23 @@ PC_EXTRACT_DOM_JS = r"""() => {
   });
 }"""
 
-# Precision safety guard: block final monetary payment, auth/logout, language switch, and destructive actions.
-# Intentionally ALLOWS safe pre-checkout UI triggers (领券购买 / 立即购买 / 加入购物车 / 选择规格 / 共N款可选)
-# so the crawler captures SKU sheets and Confirm-Order screens and stops strictly BEFORE final payment (立即支付).
+# Fail-closed real-account transaction risk guard: blocks ALL purchase/checkout/order/pay/buy/transfer/
+# recharge/ride-hail/logout/delete/language-switch/permission controls so crawlers NEVER trigger monetary
+# or irreversible real-account actions.
 SAFETY_BLOCK_RE = re.compile(
-    r"(退出登录|注销|删除账号|立即支付|确认支付|确认付款|去付款|免密支付|确认支付|充值|开通大会员|立即开通|"
-    r"解绑|清除全部|清空全部|关闭账号|logout|sign out|多语言|语言设置|^语言$|^Language$|切换账号|青少年模式|"
-    r"开启拍摄权限|允许访问|授权登录|立即充值|微信支付|支付宝支付)",
+    r"(退出登录|注销账号|注销|删除账号|去结算|立即购买|提交订单|确认订单|立即下单|去下单|下单|"
+    r"去支付|立即支付|确认支付|确认付款|去付款|立即付款|免密支付|微信支付|支付宝|余额支付|"
+    r"充值|立即充值|开通大会员|立即开通|开通|呼叫|确认用车|确认转账|"
+    r"解绑|清除全部|清空全部|关闭账号|"
+    r"^发送$|确认发送|立即发送|一键发送|^撤回$|撤回消息|删除消息|解散群组|退出群聊|退群|移出群聊|"
+    r"^同意$|^驳回$|^拒绝$|确认通过|审批通过|一键同意|批量同意|转交审批|催办|"
+    r"语音通话|视频通话|发起呼叫|立即呼叫|拨打电话|开始会议|结束会议|全员静音|"
+    r"切换租户|退出企业|离开组织|删除文档|彻底删除|清空回收站|"
+    r"\bcheckout\b|place\s*order|confirm\s*order|submit\s*order|buy\s*now|pay\s*now|"
+    r"confirm\s*payment|send\s*money|confirm\s*transfer|request\s*ride|\breserve\b|"
+    r"send\s*message|\bapprove\b|\breject\b|\brecall\b|start\s*call|end\s*meeting|"
+    r"logout|log\s*out|sign\s*out|delete\s*account|"
+    r"多语言|语言设置|^语言$|^Language$|切换账号|青少年模式|开启拍摄权限|允许访问|授权登录)",
     re.I,
 )
 
@@ -511,21 +551,28 @@ BLACKHOLE_CONTROL_RE = re.compile(
     re.I,
 )
 
-# Screens that are terminal boundaries (cashier/paywall/legal/permission prompts): archive ONCE, immediately back out.
+# Screens that are terminal boundaries (cashier/paywall/checkout/legal/permission prompts): archive ONCE, immediately back out.
 BLACKHOLE_SCREEN_RE = re.compile(
-    r"(服务协议|隐私政策|用户协议|确认放弃支付|内完成支付|开启悬浮窗|开启拍摄权限|浏览器打开|"
+    r"(服务协议|隐私政策|用户协议|确认放弃支付|内完成支付|收银台|订单结算|选择支付方式|"
+    r"开启悬浮窗|开启拍摄权限|浏览器打开|"
     r"活动规则|金山办公个人订阅|百度网盘会员|您的大会员已过期|B省联萌)",
     re.I,
 )
-BLACKHOLE_ACTIVITY_RE = re.compile(r"(Cashier|PayActivity|Alipay|WeChatPay|LoginActivity|GrantPermissions)", re.I)
+BLACKHOLE_ACTIVITY_RE = re.compile(r"(Cashier|PayActivity|Alipay|WeChatPay|OrderConfirm|CheckoutActivity|LoginActivity|GrantPermissions)", re.I)
 
 # Transient splash / tutorial / promo overlays that should be dismissed cleanly before crawling.
 DISMISS_POPUP_RE = re.compile(r"(^跳过$|^知道了$|^我知道了$|^暂不开启$|^残忍拒绝$|^以后再说$|^关闭$|秒后关闭)", re.I)
 
-# High-value interactive CTAs on detail/WebView screens (for OCR fallback & subpage deep drill).
+# High-value SAFE interactive CTAs on detail/WebView screens (excludes purchase/order-confirm triggers!).
 DETAIL_CTA_RE = re.compile(
-    r"(领券购买|立即购买|立即预定|立即抢购|加入购物车|加购物车|选择规格|款可选|规格|确认订单|"
+    r"(领券购买|加入购物车|加购物车|选规格|选择规格|款可选|规格|"
     r"评论|晒图评论|详情|进店逛逛|查看全部|全部订单|离线缓存|历史记录|我的收藏|稍后再看|设置|消息|搜索)",
+    re.I,
+)
+
+RISKY_RESOURCE_ID_RE = re.compile(
+    r"(pay_confirm|btn_pay|tv_cart_rail_pay|btn_checkout|checkout|submit_order|confirm_order|buy_now|logout|delete_account|"
+    r"btn_send|send_btn|im_send|approve_btn|reject_btn|btn_call|voip_call|hangup|leave_group)",
     re.I,
 )
 
@@ -626,15 +673,33 @@ def is_blackhole_screen(activity: str, texts: list[str]) -> bool:
     joined = " ".join(texts or [])
     if BLACKHOLE_SCREEN_RE.search(joined):
         return True
+    if is_checkout_or_cashier_screen("", activity=activity, extra_texts=texts):
+        return True
     return False
 
 
-def is_safe_control(label: str) -> bool:
-    if not label:
-        return True
-    if SAFETY_BLOCK_RE.search(label):
+def is_safe_control(
+    label: str,
+    *,
+    allow_unlabeled: bool = False,
+    screen_context: str = "",
+    resource_id: str = "",
+) -> bool:
+    """Fail-closed safety gate for mobile/PC controls.
+
+    Empty/unlabeled controls are NOT blindly allowed by default (`allow_unlabeled=False`) and are
+    ALWAYS blocked on checkout/cashier contexts or risky resource IDs.
+    """
+    clean = (label or "").strip()
+    if screen_context and is_checkout_or_cashier_screen("", extra_texts=[screen_context]):
         return False
-    if BLACKHOLE_CONTROL_RE.search(label):
+    if resource_id and RISKY_RESOURCE_ID_RE.search(resource_id):
+        return False
+    if not clean:
+        return bool(allow_unlabeled)
+    if SAFETY_BLOCK_RE.search(clean):
+        return False
+    if BLACKHOLE_CONTROL_RE.search(clean):
         return False
     return True
 
@@ -767,14 +832,21 @@ def select_subpage_targets(
     buckets: dict[str, list[dict[str, Any]]] = {z: [] for z in zone_order}
     seen_slots: set[tuple[str, int, int]] = set()
 
+    screen_texts = [str(c.get("label") or "").strip() for c in controls if str(c.get("label") or "").strip()]
+    if is_checkout_or_cashier_screen("", extra_texts=screen_texts):
+        return []
+
     for raw in controls:
         lbl = str(raw.get("label") or "").strip()
-        if not is_safe_control(lbl) or DISMISS_POPUP_RE.search(lbl):
-            continue
+        rid = str(raw.get("rid") or "").strip()
         cx = int(raw.get("cx") or 0)
         cy = int(raw.get("cy") or 0)
         bw = int(raw.get("w") or 0)
         bh = int(raw.get("h") or 0)
+        # Only opt-in icon-only unlabeled top-right header chrome on non-checkout subpages
+        is_safe_top_right_icon = bool(depth >= 1 and cy <= int(h * 0.14) and cx >= int(w * 0.48) and bw < int(w * 0.45))
+        if not is_safe_control(lbl, allow_unlabeled=is_safe_top_right_icon, resource_id=rid) or DISMISS_POPUP_RE.search(lbl):
+            continue
         orig_bucket = str(raw.get("bucket") or "action")
 
         # Skip top-left back arrow / close X on subpages (cx < 20% width, cy < 13% height)
@@ -2093,8 +2165,12 @@ def main() -> None:
     ap.add_argument("--adb-serial", default=None)
     ap.add_argument("--cdp-url", default="http://127.0.0.1:9333")
     ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--mock-gps", default="", help="Optional mock GPS 'lat,lon' injected on startup")
     args = ap.parse_args()
     adb = HeadlessAdbBridge(serial=args.adb_serial)
+    gps = parse_mock_gps(args.mock_gps)
+    if gps is not None:
+        adb.set_mock_location(gps[0], gps[1])
     cdp = RawCDPClient(cdp_http_url=args.cdp_url)
     app = create_app(adb, cdp, args.out_dir)
     print(f"Kakashi Dual-Device Console listening on http://127.0.0.1:{args.port}/", flush=True)
