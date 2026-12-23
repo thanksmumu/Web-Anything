@@ -99,7 +99,7 @@
 <body class="ctrip-pc-shell-body {% if compact_sidebar %}ctrip-rail-compact{% endif %}" data-active-nav="{{ active_nav or '' }}">
   <aside id="leftSideNavLayer" role="navigation" aria-label="携程主导航">
     <div class="lsn_top_button_wrap_t3-TA">
-      <button type="button" class="lsn_button_icon_dvatN" style="border:none;background:transparent;" title="展开/收起导航" onclick="document.body.classList.toggle('ctrip-rail-compact')">
+      <button type="button" class="lsn_button_icon_dvatN" style="border:none;background:transparent;" title="展开/收起导航" data-toggle-rail-compact="true">
         <span class="pc_home-tabbtnIcon"></span>
       </button>
     </div>
@@ -306,6 +306,7 @@
       </div>
     </footer>
   </div>
+  <script src="/assets/web_page_widgets.js" defer></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

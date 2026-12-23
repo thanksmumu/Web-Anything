@@ -6,7 +6,7 @@
 <div class="m-shop-page">
   <header class="m-shop-hero">
     <div class="m-shop-topbar">
-      <a class="m-shop-back" href="/m/mall" aria-label="返回">
+      <a class="m-shop-back" href="{{ back_href }}" data-m-back="{{ back_href }}" data-m-back-skip-same-path="1" aria-label="返回">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
       </a>
       <form class="m-shop-search" action="/m/mall/shop/{{ shop.id }}" method="get">

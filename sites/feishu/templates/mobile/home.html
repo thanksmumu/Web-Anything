@@ -1,41 +1,58 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
-{% block page_title %}消息{% endblock %}
+{% block page_title %}{{ current_user.name }}{% endblock %}
 {% block content %}
-<button type="button" class="fm-search-bar" data-open-modal="cmdk-modal">
-  {{ ic.search(14) }}<span>搜索消息、文档、日程、联系人</span>
-</button>
-
-{% if pinned_convs %}
-<div class="im-quick-pins" style="background:#fff;padding:8px 14px 10px">
-  {% for pc in pinned_convs %}
-  <a class="im-qpin" href="/m/chat/{{ pc.id }}" style="width:64px">
-    {{ ic.avatar(pc.avatar_url, pc.avatar_bg, pc.avatar_text, 40, 13) }}
-    <span class="lbl" style="max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">{{ pc.name }}</span>
+<!-- 1:1 Feishu 8.12.6 Top Shortcut Strip (01_messages_home.png feed_shortcut_rv: 豆包工作) -->
+<div class="fm-shortcut-strip" aria-label="快捷入口">
+  <a class="fm-shortcut-item" href="/m/doubao">
+    <img src="/static/feishu_cdn/bots/doubao_work.png" alt="" style="width:46px;height:46px;border-radius:50%;object-fit:cover;display:block">
+    <span class="fm-shortcut-lbl">豆包工作</span>
   </a>
-  {% endfor %}
+</div>
+
+{% if active_filter != 'all' %}
+<div class="fm-filter-row" role="tablist" aria-label="消息筛选">
+  <span style="font-size:12px;color:var(--fm-text-3)">筛选视图：</span>
+  <a class="fm-filter-pill active" href="/m">{{ {'unread':'仅看未读','group':'群聊','dm':'单聊','bot':'机器人'}.get(active_filter, active_filter) }} ×</a>
 </div>
 {% endif %}
 
-<section class="fm-list">
+<!-- 1:1 Feishu 8.12.6 Zero-Divider Conversation Feed (Pinned #f5f6f8 band + White unpinned canvas) -->
+<section class="fm-list" aria-label="会话列表">
   {% for c in conversations %}
-  <a class="fm-conv" href="/m/chat/{{ c.id }}">
-    <span class="fs-avatar" style="width:44px;height:44px;background:{{ c.avatar_bg }};font-size:15px">
-      {% if c.avatar_url %}<img src="{{ c.avatar_url }}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">{% else %}{{ c.avatar_text }}{% endif %}
-      {% if c.unread_count > 0 %}<span style="position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:{{ '#8f959e' if c.is_muted else '#f54a45' }};color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center">{{ c.unread_count }}</span>{% endif %}
-    </span>
+  <a class="fm-conv {% if c.is_pinned %}pinned{% endif %}" href="/m/chat/{{ c.id }}">
+    <div class="fm-conv-av">
+      {% if c.avatar_url %}
+        {{ ic.avatar(c.avatar_url, c.avatar_bg, c.avatar_text, 48, 15) }}
+      {% elif c.kind == 'group' %}
+        <span class="fm-ring-av" style="--ring-color:{{ '#7c3aed' if c.id % 2 == 1 else '#8ab619' }}">
+          {{ c.name[:2] }}
+        </span>
+      {% else %}
+        {{ ic.avatar('', c.avatar_bg, c.avatar_text, 48, 15) }}
+      {% endif %}
+      {% if c.unread_count > 0 %}
+      <span class="fm-unread-pill {% if c.is_muted %}muted{% endif %}">{{ c.unread_count }}</span>
+      {% endif %}
+    </div>
     <div class="fm-conv-body">
       <div class="fm-conv-top">
         <span class="fm-conv-name">{{ c.name }}</span>
-        {% if c.tag %}<span class="fs-tag {% if c.tag == '机器人' %}orange{% elif c.tag == '外部' %}ext{% endif %}" style="font-size:10px">{{ c.tag }}</span>{% endif %}
-        <span class="fm-conv-time">{{ c.last_time }}</span>
+        {% if c.tag %}
+        <span class="fm-badge-tag {% if c.tag == '机器人' %}bot{% else %}ext{% endif %}">{{ c.tag }}</span>
+        {% endif %}
+        <span class="fm-conv-time">{{ c.last_time_mobile }}</span>
       </div>
-      <div style="display:flex;align-items:center;gap:4px">
-        <div class="fm-conv-prev" style="flex:1">{{ c.last_preview }}</div>
-        {% if c.is_muted %}<span class="im-mute-ico">{{ ic.mute_ico(12) }}</span>{% endif %}
+      <div class="fm-conv-sub">
+        <div class="fm-conv-prev">{{ c.last_preview }}</div>
+        {% if c.is_muted %}
+        <span style="color:#a6abb4;display:inline-flex;flex-shrink:0">{{ ic.mute_ico(14) }}</span>
+        {% endif %}
       </div>
     </div>
   </a>
+  {% else %}
+  <div style="padding:48px 16px;text-align:center;color:var(--fm-text-3);font-size:13.5px">当前筛选下暂无会话</div>
   {% endfor %}
 </section>
 {% endblock %}

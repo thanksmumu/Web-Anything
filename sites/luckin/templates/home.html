@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}首页 · 瑞幸咖啡{% endblock %}
+{% block content %}
+<section class="lk-hero">
+  <div class="lk-hero-slides" id="lk-hero-slides">
+    <a class="lk-hero-slide" href="/menu?cat=freshmilk">
+      <img src="/static/img/hero_fresh_milk.jpg" alt="Fresh Milk 鲜奶拿铁鲜醇上市">
+    </a>
+    <a class="lk-hero-slide" href="/menu?cat=master">
+      <img src="/static/img/hero_wbc.jpg" alt="WBC世界冠军精心拼配">
+    </a>
+  </div>
+  <div class="lk-hero-dots" aria-label="轮播指示器">
+    <button type="button" class="lk-hero-dot active" aria-label="鲜奶拿铁"></button>
+    <button type="button" class="lk-hero-dot" aria-label="WBC拼配"></button>
+  </div>
+</section>
+
+<section class="lk-home-sheet">
+  <a href="/mine" class="lk-greet-bar">
+    <img class="lk-greet-avatar" src="/static/img/lucky_avatar.png" alt="小鹿同学">
+    <span class="lk-greet-text">Hey，{{ profile.nickname }}，来跟幸运打个招呼!</span>
+    <span class="lk-greet-pill">{% if profile.vip_active %}瑞王卡生效中{% else %}{{ avail_coupons }}张券可用{% endif %}</span>
+  </a>
+
+  <div class="lk-service-card">
+    <div class="lk-top3-grid">
+      <a class="lk-top3-item" href="/menu?mode=pickup">
+        <img src="/static/img/tile_pickup.png" alt="到店取">
+        <span class="lk-top3-title">到店取</span>
+        <span class="lk-top3-sub">冬至五养拿铁·暖心回归</span>
+      </a>
+      <a class="lk-top3-item" href="/menu?mode=delivery">
+        <img src="/static/img/tile_delivery.png" alt="幸运送">
+        <span class="lk-top3-title">幸运送</span>
+        <span class="lk-top3-sub">五黑为蕴·以黑养黑</span>
+      </a>
+      <a class="lk-top3-item" href="/jixiang">
+        <img src="/static/img/tile_instant.png" alt="即享咖啡">
+        <span class="lk-top3-title">即享咖啡</span>
+        <span class="lk-top3-sub">咖啡液1.69元/杯起</span>
+      </a>
+    </div>
+
+    <div class="lk-mid4-grid">
+      <a class="lk-mid4-item" href="/coupons">
+        <div class="lk-mid4-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 7h11l-1 11a2 2 0 0 1-2 1.8H8a2 2 0 0 1-2-1.8L5 7Z"/><path d="M15 11h4v6h-4"/></svg>
+        </div>
+        <span class="lk-mid4-title">咖啡卡券</span>
+        <span class="lk-mid4-sub">立享优惠</span>
+      </a>
+      <a class="lk-mid4-item" href="/giftcards">
+        <div class="lk-mid4-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M9 5v14M4 10h16"/></svg>
+        </div>
+        <span class="lk-mid4-title">礼品卡</span>
+        <span class="lk-mid4-sub">传情达意</span>
+      </a>
+      <a class="lk-mid4-item" href="/coupons">
+        <span class="lk-mid4-badge">9.9不限量</span>
+        <div class="lk-mid4-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 8v11M4 12h16M8 8a2.5 2.5 0 1 1 4-2 2.5 2.5 0 1 1 4 2"/></svg>
+        </div>
+        <span class="lk-mid4-title">福利派送</span>
+        <span class="lk-mid4-sub">30+饮品畅选</span>
+      </a>
+      <a class="lk-mid4-item" href="/vip">
+        <div class="lk-mid4-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M12 9v8"/></svg>
+        </div>
+        <span class="lk-mid4-title">优惠联盟</span>
+        <span class="lk-mid4-sub">超级权益</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="lk-promo-masonry">
+  <a class="lk-promo-big" href="/coupons">
+    <img src="/static/img/promo_99_card.jpg" alt="9.9元×3张饮品券">
+  </a>
+  <div class="lk-promo-stack">
+    <a class="lk-promo-sm" href="/menu?cat=collab">
+      <img src="/static/img/promo_collab_card.jpg" alt="买指定套餐得联名周边">
+    </a>
+    <a class="lk-promo-sm" href="/jixiang">
+      <img src="/static/img/promo_yearend_card.jpg" alt="年终大促周边上新">
+    </a>
+  </div>
+</section>
+
+<section class="lk-home-rec">
+  <div class="lk-rec-head">
+    <span class="lk-rec-title">人气推荐</span>
+    <a class="lk-rec-more" href="/menu">进入点单 ›</a>
+  </div>
+  <div class="lk-rec-row">
+    {% for item in featured[:3] %}
+    <a class="lk-rec-card" href="/sku/{{ item.slug }}">
+      <img src="{{ item.image_url }}" alt="{{ item.name }}">
+      <div class="lk-rec-name">{{ item.name }}</div>
+      <div class="lk-rec-price">¥{{ item.promo_price }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

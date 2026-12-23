@@ -1498,7 +1498,7 @@ button, input, select, textarea { font-family: inherit; }
   background: #232a3a url('/static/banners/space_banner.jpg') center center / cover no-repeat;
 }
 .bili-header.space-top-header .bili-header-mask {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.08) 45%, rgba(0, 0, 0, 0.52) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.54) 0%, rgba(0, 0, 0, 0.14) 44%, rgba(0, 0, 0, 0.58) 100%);
 }
 .space-hero-inner {
   position: relative;

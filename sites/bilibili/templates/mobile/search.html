@@ -8,7 +8,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--m-text-3)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
       <input type="search" name="q" value="{{ query }}" placeholder="搜索视频、番剧、UP主" autofocus style="flex:1;border:0;background:transparent;font-size:13px;outline:none;color:var(--m-text-1)">
     </div>
-    <a href="/m" style="font-size:14px;color:var(--m-text-2);flex-shrink:0">取消</a>
+    <a href="{{ back_href }}" data-m-back="{{ back_href }}" data-m-back-skip-same-path="1" style="font-size:14px;color:var(--m-text-2);flex-shrink:0">取消</a>
   </form>
 </header>
 {% endblock %}

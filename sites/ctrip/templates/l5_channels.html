@@ -385,16 +385,5 @@
     </div>
   </div>
 </div>
-<script>
-(function(){
-  const cny = document.getElementById('fx-cny'), cur = document.getElementById('fx-cur'), out = document.getElementById('fx-out');
-  function calc(){
-    const v = parseFloat(cny.value || '0') || 0;
-    const r = parseFloat(cur.value || '1') || 1;
-    out.textContent = (v / r).toFixed(2);
-  }
-  if (cny && cur) { cny.addEventListener('input', calc); cur.addEventListener('change', calc); calc(); }
-})();
-</script>
 {% endif %}
 {% endblock %}

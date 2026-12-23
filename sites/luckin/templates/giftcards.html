@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}瑞幸礼品卡 · 传情达意{% endblock %}
+{% block content %}
+<header class="lk-topbar">
+  <a href="/mine" class="lk-back" aria-label="返回我的">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+  </a>
+  <div class="lk-topbar-title">瑞幸礼品卡</div>
+  <span style="width:34px"></span>
+</header>
+
+<div style="padding:12px 12px 92px">
+  <section class="lk-panel" style="background:linear-gradient(135deg,#0022ab,#2249d6);color:#fff;padding:18px">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="font-size:12px;opacity:0.85">瑞幸礼品卡余额</div>
+        <div style="font-size:28px;font-weight:900;margin-top:4px">¥{{ '%.2f'|format(profile.balance_cents / 100.0) }}</div>
+      </div>
+      <span style="background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700">传情达意</span>
+    </div>
+    <div style="margin-top:14px;font-size:12px;opacity:0.9">支持自用充值与微信好友转赠，全场饮品/即享通用</div>
+  </section>
+
+  <section class="lk-panel">
+    <div style="font-size:15px;font-weight:800;margin-bottom:10px">精选心意卡面</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div style="border-radius:12px;overflow:hidden;border:1.5px solid #0022ab;background:#f7f9ff">
+        <img src="/static/img/vip_card_hero.jpg" alt="瑞幸心意卡" style="width:100%;height:88px;object-fit:cover;display:block">
+        <div style="padding:8px;font-size:12.5px;font-weight:700">冬日暖心 · ¥50</div>
+      </div>
+      <div style="border-radius:12px;overflow:hidden;border:1px solid #eceef2;background:#fff">
+        <img src="/static/img/hero_fresh_milk.jpg" alt="鲜奶拿铁礼卡" style="width:100%;height:88px;object-fit:cover;display:block">
+        <div style="padding:8px;font-size:12.5px;font-weight:700">感恩有你 · ¥100</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lk-panel">
+    <div style="font-size:15px;font-weight:800;margin-bottom:10px">绑定/兑换礼品卡</div>
+    <form id="lk-redeem-form" style="display:flex;gap:8px">
+      <input type="text" name="code" placeholder="输入礼品卡兑换码，如 GIFT50" required style="flex:1;padding:9px 12px;border:1px solid #dce0ea;border-radius:10px;outline:none">
+      <button type="submit" class="lk-btn-blue" style="height:40px;padding:0 18px;font-size:13px">兑换</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

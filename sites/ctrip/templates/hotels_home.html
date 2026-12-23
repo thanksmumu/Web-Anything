@@ -310,33 +310,4 @@
     </div>
   </div>
 </div>
-
-<script>
-(function(){
-  const tabs = document.querySelectorAll('.hh-tab');
-  const cards = document.querySelectorAll('#hh-hotel-grid .hh-card');
-  const destInput = document.getElementById('hh-dest');
-  tabs.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      btn.classList.add('active');
-      const city = btn.dataset.city;
-      if (destInput) destInput.value = city;
-      let matched = 0;
-      cards.forEach(c => {
-        const ok = c.dataset.hotelCity === city;
-        if (ok) matched++;
-      });
-      cards.forEach((c, idx) => {
-        if (matched > 0) {
-          c.style.display = (c.dataset.hotelCity === city) ? '' : 'none';
-        } else {
-          // For overseas destination tabs (Tokyo/Bangkok/Osaka/Singapore/Phuket), show top 8 luxury resorts cleanly
-          c.style.display = idx < 8 ? '' : 'none';
-        }
-      });
-    });
-  });
-})();
-</script>
 {% endblock %}

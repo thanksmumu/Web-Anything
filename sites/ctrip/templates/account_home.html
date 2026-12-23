@@ -240,21 +240,4 @@
     </div>
   </aside>
 </div>
-
-<script>
-(function(){
-  const tabs = document.querySelectorAll('#mh-order-tabs .mh-tab');
-  const rows = document.querySelectorAll('#mh-order-list .mh-ord-row');
-  tabs.forEach(t => {
-    t.addEventListener('click', () => {
-      tabs.forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-      const st = t.dataset.ostatus;
-      rows.forEach(r => {
-        r.style.display = (st === 'all' || r.dataset.status === st) ? '' : 'none';
-      });
-    });
-  });
-})();
-</script>
 {% endblock %}

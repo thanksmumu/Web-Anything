@@ -15,7 +15,7 @@
     {% for v in videos %}
     <article class="d-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
       <a class="d-thumb" href="/desktop/video/{{ v.bvid }}">
-        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}" decoding="async"{% if loop.index > 8 %} loading="lazy"{% endif %}>
         <button type="button" class="d-thumb-wl {% if v.is_watch_later %}active{% endif %}" data-d-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
         <div class="d-thumb-overlay">
           <span class="d-thumb-stat">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>

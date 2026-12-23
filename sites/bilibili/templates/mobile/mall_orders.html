@@ -1,0 +1,160 @@
+{% extends "mobile/base.html" %}
+{% block header %}{% endblock %}
+{% block bottom_nav %}{% endblock %}
+{% block content %}
+<!-- Dedicated 会员购 我的订单页 (calibrated to Bilibili Android APK Mall visual language) -->
+<div class="m-orders-page" id="m-orders-page">
+  <header class="m-orders-topbar">
+    <a class="m-cart-back" href="{{ back_href }}" data-m-back="{{ back_href }}" data-m-back-skip-same-path="1" aria-label="返回">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </a>
+    <h1>我的订单</h1>
+    <a class="m-orders-cart-link" href="/m/mall/cart" aria-label="购物车">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 4h2l2.4 11h11.2l2-8H6.2"/></svg>
+      {% if cart_cnt > 0 %}<span class="m-orders-cart-badge">{{ cart_cnt }}</span>{% endif %}
+    </a>
+  </header>
+
+  <nav class="m-orders-tabs" aria-label="订单状态筛选">
+    {% set tab_defs = [
+      ('all', '全部', counts.all),
+      ('paid', '待发货', counts.paid),
+      ('shipped', '待收货', counts.shipped),
+      ('completed', '已完成', counts.completed),
+      ('cancelled', '已取消', counts.cancelled),
+    ] %}
+    {% for key, label, cnt in tab_defs %}
+    <a href="/m/mall/orders?status={{ key }}" class="m-orders-tab {% if active_status == key %}active{% endif %}">
+      <span>{{ label }}</span>{% if cnt > 0 %}<em class="cnt">{{ cnt }}</em>{% endif %}
+    </a>
+    {% endfor %}
+  </nav>
+
+  {% if orders %}
+  <div class="m-orders-list" id="m-orders-list">
+    {% for o in orders %}
+    <article class="m-order-card" data-order-id="{{ o.id }}" data-order-status="{{ o.status }}">
+      <div class="m-order-head">
+        <a class="m-order-shop" href="/m/mall/shop/{{ o.shop_id }}">
+          <span class="m-cart-shop-tag">小店</span>
+          <span class="m-order-shop-name">{{ o.shop_name }}</span>
+          <span class="m-order-shop-arr">&rsaquo;</span>
+        </a>
+        <span class="m-order-status st-{{ o.status }}">
+          {% if o.status == 'paid' %}待发货
+          {% elif o.status == 'shipped' %}待收货
+          {% elif o.status == 'completed' %}交易完成
+          {% else %}已取消{% endif %}
+        </span>
+      </div>
+
+      <a class="m-order-body" href="/m/mall/item/{{ o.item_id }}">
+        <div class="m-order-thumb">
+          <img src="{{ o.img }}" alt="{{ o.title }}">
+        </div>
+        <div class="m-order-info">
+          <div class="m-order-title-row">
+            <div class="m-order-title">{{ o.title }}</div>
+            <div class="m-order-price-col">
+              <div class="m-order-unit">&yen;{{ o.unit_price_fmt }}</div>
+              <div class="m-order-qty">&times;{{ o.qty }}</div>
+            </div>
+          </div>
+          <div class="m-order-sku">{{ o.sku_label or '官方标准款' }}</div>
+          <div class="m-cart-tags" style="margin-top:4px">
+            <span class="t-pink">正品保障</span>
+            <span class="t-gray">48小时发货</span>
+            <span class="t-gray">7天无理由</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="m-order-meta">
+        <span class="m-order-no">订单号 {{ o.order_no }}</span>
+        <span class="m-order-pay">共{{ o.qty }}件 实付 <strong><small>&yen;</small>{{ o.total_fmt }}</strong></span>
+      </div>
+
+      <div class="m-order-foot">
+        <span class="m-order-time">{{ o.created_at | fmt_datetime }}</span>
+        <div class="m-order-actions">
+          {% if o.status == 'paid' %}
+          <button type="button" class="m-ord-btn ghost" data-ord-action="cancel" data-ord-id="{{ o.id }}">取消订单</button>
+          <button type="button" class="m-ord-btn pink" data-ord-action="confirm" data-ord-id="{{ o.id }}">确认收货</button>
+          {% elif o.status == 'shipped' %}
+          <button type="button" class="m-ord-btn pink" data-ord-action="confirm" data-ord-id="{{ o.id }}">确认收货</button>
+          {% else %}
+          <a class="m-ord-btn ghost" href="/m/mall/item/{{ o.item_id }}">再次购买</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <section class="m-cart-empty" style="margin-top:8px">
+    <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 7h12l1 12H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+    <p>暂无相关会员购订单</p>
+    <a class="m-cart-go-mall" href="/m/mall">去会员购逛逛</a>
+  </section>
+  {% endif %}
+
+  <!-- 你可能还喜欢 (same 2-col APK feed as 22_cart_page.png) -->
+  <section class="m-cart-recs">
+    <h2 class="m-cart-recs-title">你可能还喜欢</h2>
+    <div class="m-mall-grid">
+      {% for g in recs %}
+      <a class="m-mall-card" href="/m/mall/item/{{ g.id }}">
+        <div class="m-mall-thumb"><img src="{{ g.img }}" alt="{{ g.title }}" loading="lazy"></div>
+        <div class="m-mall-info">
+          <div class="m-mall-title">
+            <span class="m-mall-pill pill-{{ g.badge_style or 'self' }}">{{ g.badge }}</span>
+            <span>{{ g.title }}</span>
+          </div>
+          {% if g.promo %}<div class="m-mall-promo">{{ g.promo }}</div>{% endif %}
+          <div class="m-mall-price-row">
+            <span class="m-mall-price"><small>{{ g.price_prefix or '到手价' }}&yen;</small>{{ g.price }}{% if g.price_unit %}<small>{{ g.price_unit }}</small>{% endif %}</span>
+            <span class="m-mall-interest">{{ g.interest }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  function toast(msg) {
+    let t = document.getElementById('m-toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'm-toast';
+      t.className = 'm-toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tid);
+    t._tid = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  document.querySelectorAll('[data-ord-action]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.ordId;
+      const action = btn.dataset.ordAction;
+      const res = await fetch(`/m/api/mall/orders/${id}/status`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action }),
+      });
+      const d = await res.json();
+      if (d.ok) {
+        toast(action === 'confirm' ? '已确认收货，交易完成' : '订单已取消并原路退款');
+        setTimeout(() => location.reload(), 450);
+      } else {
+        toast(d.error || '操作失败');
+      }
+    });
+  });
+})();
+</script>
+{% endblock %}

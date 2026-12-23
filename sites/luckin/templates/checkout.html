@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}确认订单 · 瑞幸咖啡{% endblock %}
+{% block content %}
+<header class="lk-topbar">
+  <a href="/menu" class="lk-back" aria-label="返回菜单">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+  </a>
+  <div class="lk-topbar-title">确认订单（离线沙盒结算）</div>
+  <span style="width:34px"></span>
+</header>
+
+<div style="padding:12px">
+  <section class="lk-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:16px;font-weight:800">{{ store.name }}</div>
+        <div style="font-size:12px;color:#7e8490;margin-top:2px">{{ store.address }}</div>
+      </div>
+      <span class="lk-sel-badge" style="padding:4px 8px;font-size:11px">{{ '门店自提' if profile.delivery_mode == 'pickup' else '幸运外送' }}</span>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #f2f3f6;font-size:12.5px;color:#0022ab;font-weight:700">
+      ⏱ 预计下单后 5 分钟可取餐
+    </div>
+  </section>
+
+  {% if cart_items %}
+  <section class="lk-panel">
+    <div style="font-size:14px;font-weight:800;margin-bottom:8px">饮品清单 ({{ cart_qty }}件)</div>
+    {% for ci in cart_items %}
+    <div class="lk-drawer-row">
+      <img src="{{ ci.image_url }}" alt="{{ ci.product_name }}">
+      <div class="lk-drawer-info">
+        <div class="lk-drawer-name">{{ ci.product_name }}</div>
+        <div class="lk-drawer-spec">{{ ci.specs_summary }}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-weight:800;color:#1a1d24">¥{{ (ci.unit_price * ci.qty)|round(2) }}</div>
+        <div style="font-size:11.5px;color:#8c929d">×{{ ci.qty }}</div>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <label for="lk-checkout-coupon" style="font-size:13px;font-weight:700">优惠券</label>
+      <select id="lk-checkout-coupon" style="flex:1;max-width:220px;padding:6px 8px;border:1px solid #dce0ea;border-radius:8px;font-size:12.5px">
+        <option value="0">不使用优惠券</option>
+        {% for c in coupons %}
+        <option value="{{ c.id }}" {% if active_coupon and active_coupon.id == c.id %}selected{% endif %}>{{ c.title }} (-¥{{ c.discount_value }})</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div style="margin-top:12px;padding-top:10px;border-top:1px solid #f2f3f6;display:flex;justify-content:space-between;font-size:13px">
+      <span style="color:#7e8490">共优惠 ¥{{ saved_total }}</span>
+      <strong>合计 <span style="color:#e84118;font-size:18px">¥{{ final_total }}</span></strong>
+    </div>
+  </section>
+
+  <section class="lk-panel">
+    <div style="font-size:14px;font-weight:800;margin-bottom:8px">支付方式（模拟余额扣款）</div>
+    <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f4f5f8">
+      <span>瑞幸余额（可用 ¥{{ '%.2f'|format(profile.balance_cents / 100.0) }}）</span>
+      <input type="radio" name="pay_method" value="瑞幸余额" checked>
+    </label>
+    <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f4f5f8">
+      <span>微信支付（DSW 沙盒模拟）</span>
+      <input type="radio" name="pay_method" value="微信支付(模拟)">
+    </label>
+    <label style="display:flex;justify-content:space-between;align-items:center;padding:8px 0">
+      <span>支付宝（DSW 沙盒模拟）</span>
+      <input type="radio" name="pay_method" value="支付宝(模拟)">
+    </label>
+  </section>
+
+  <footer class="lk-sku-dock" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+    <div>
+      <div style="font-size:12px;color:#7e8490">还需支付</div>
+      <div style="font-size:22px;font-weight:900;color:#e84118">¥{{ final_total }}</div>
+    </div>
+    <button type="button" id="lk-submit-order" class="lk-btn-blue" style="padding:0 30px">确认下单</button>
+  </footer>
+  {% else %}
+  <div class="lk-panel" style="text-align:center;padding:36px 16px">
+    <p style="color:#7e8490;margin:0 0 14px">购物车为空，先去选一杯咖啡吧</p>
+    <a href="/menu" class="lk-btn-blue" style="display:inline-flex;align-items:center;padding:0 28px">去点单</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

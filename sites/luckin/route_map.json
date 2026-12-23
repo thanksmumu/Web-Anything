@@ -1,0 +1,36 @@
+{
+  "site_id": "luckin",
+  "name": "瑞幸咖啡",
+  "surface_mode": "mobile-only",
+  "default_viewport": {"width": 390, "height": 844},
+  "capture_route_map": {
+    "home_logged_in": "/",
+    "menu_tab": "/menu",
+    "menu_category_2": "/menu?cat=master",
+    "sku_modal_1": "/sku/shengye-latte",
+    "sku_modal_2": "/sku/wuyang-latte",
+    "sku_modal_2_price_change": "/sku/wuyang-latte",
+    "store_selector": "/stores",
+    "cart_bar": "/menu",
+    "cart_drawer": "/menu",
+    "jixiang_tab": "/jixiang",
+    "vip_card_tab": "/vip",
+    "mine_tab": "/mine",
+    "orders_list": "/orders",
+    "coupons_wallet": "/coupons"
+  },
+  "routes": [
+    {"path": "/", "name": "首页", "tab": "home", "capture_slug": "home_logged_in"},
+    {"path": "/menu", "name": "经典菜单", "tab": "menu", "capture_slug": "menu_tab"},
+    {"path": "/sku/shengye-latte", "name": "生椰拿铁规格", "tab": "menu", "capture_slug": "sku_modal_1"},
+    {"path": "/sku/wuyang-latte", "name": "冬至五养拿铁规格", "tab": "menu", "capture_slug": "sku_modal_2"},
+    {"path": "/stores", "name": "选择门店", "tab": "menu", "capture_slug": "store_selector"},
+    {"path": "/checkout", "name": "确认订单", "tab": "menu"},
+    {"path": "/jixiang", "name": "瑞幸即享", "tab": "jixiang", "capture_slug": "jixiang_tab"},
+    {"path": "/vip", "name": "瑞王卡会员", "tab": "vip", "capture_slug": "vip_card_tab"},
+    {"path": "/giftcards", "name": "瑞幸礼品卡", "tab": "mine"},
+    {"path": "/mine", "name": "我的", "tab": "mine", "capture_slug": "mine_tab"},
+    {"path": "/orders", "name": "我的订单", "tab": "mine", "capture_slug": "orders_list"},
+    {"path": "/coupons", "name": "我的优惠券", "tab": "mine", "capture_slug": "coupons_wallet"}
+  ]
+}

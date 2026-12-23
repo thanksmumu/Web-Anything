@@ -1,28 +1,117 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
 {% block page_title %}云文档{% endblock %}
+{% block header_actions %}
+<a href="/m/search" class="fm-ico-btn" aria-label="搜索文档">{{ ic.search(21) }}</a>
+<button type="button" class="fm-ico-btn" data-open-modal="m-new-doc-modal" aria-label="更多操作">
+  <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+</button>
+{% endblock %}
 {% block content %}
-<div style="display:flex;gap:6px;padding:10px 12px 4px;overflow-x:auto;align-items:center">
-  <a class="fs-btn sm {% if active_tab == 'recent' %}primary{% endif %}" style="flex-shrink:0" href="/m/docs?tab=recent">最近</a>
-  <a class="fs-btn sm {% if active_tab == 'starred' %}primary{% endif %}" style="flex-shrink:0" href="/m/docs?tab=starred">收藏</a>
-  <a class="fs-btn sm {% if active_tab == 'bitable' %}primary{% endif %}" style="flex-shrink:0" href="/m/docs?tab=bitable">多维表格</a>
-  <a class="fs-btn sm {% if active_tab == 'wiki' %}primary{% endif %}" style="flex-shrink:0" href="/m/docs?tab=wiki">知识库</a>
-  <a class="fs-btn sm {% if active_tab == 'minutes' %}primary{% endif %}" style="flex-shrink:0" href="/m/docs?tab=minutes">妙记</a>
-  <button type="button" class="fs-btn sm" data-open-modal="m-quick-modal" style="margin-left:auto;flex-shrink:0">{{ ic.plus(12) }} 新建</button>
+<!-- 1:1 Feishu 8.12.6 4-Tile King-Kong Area (07_docs_tab.png: 云盘 / 知识库 / 收藏 / 智能纪要) -->
+<section class="fm-docs-kingkong" aria-label="云文档分区">
+  <a href="/m/docs?tab=drive" class="fm-kk-item">
+    <span class="fm-kk-box" style="background:#e8f6fc">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none">
+        <path d="M5.2 4.8L12 8.8v10.4l-6.8-4V4.8z" fill="#00b4d8"/>
+        <path d="M18.8 8.8L12 12.8v6.4l6.8-4V8.8z" fill="#1d5bf6"/>
+        <path d="M5.2 4.8L18.8 8.8 12 12.8 5.2 4.8z" fill="#388bff"/>
+      </svg>
+    </span>
+    <span class="fm-kk-lbl">云盘</span>
+  </a>
+  <a href="/m/docs?tab=wiki" class="fm-kk-item">
+    <span class="fm-kk-box" style="background:#edf0f8">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="5" y="4.2" width="14" height="15.6" rx="3.2" fill="#2563eb"/>
+        <path d="M5 10.2h8.2a2.8 2.8 0 0 1 2.8 2.8v6.8H8.2A3.2 3.2 0 0 1 5 16.6v-6.4z" fill="#34c77b"/>
+      </svg>
+    </span>
+    <span class="fm-kk-lbl">知识库</span>
+  </a>
+  <a href="/m/docs?tab=starred" class="fm-kk-item">
+    <span class="fm-kk-box" style="background:#fbf5e3">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="#eab308"><path d="M12 3.2c.5 0 .9.3 1.1.8l2.1 4.4 4.8.7c.9.1 1.3 1.2.6 1.9l-3.5 3.4.8 4.8c.2.9-.8 1.6-1.6 1.2L12 18.1l-4.3 2.3c-.8.4-1.8-.3-1.6-1.2l.8-4.8-3.5-3.4c-.7-.7-.3-1.8.6-1.9l4.8-.7 2.1-4.4c.2-.5.6-.8 1.1-.8z"/></svg>
+    </span>
+    <span class="fm-kk-lbl">收藏</span>
+  </a>
+  <a href="/m/docs?tab=minutes" class="fm-kk-item">
+    <span class="fm-kk-box" style="background:#ecf1fc;color:#2b65f6">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5.5 7.2h11.5M5.5 12h7.5M5.5 16.8h11.5"/><path d="M18 9.8l1.1 2.2 2.2 1.1-2.2 1.1-1.1 2.2-1.1-2.2-2.2-1.1 2.2-1.1z" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <span class="fm-kk-lbl">智能纪要</span>
+  </a>
+</section>
+
+<!-- 1:1 Centered Sub-Tabs (最近 | 目录 | 离线) + Right Filter Gear Icon (07_docs_tab.png) -->
+<div class="fm-docs-tabrow">
+  <div class="fm-underline-tabs centered" role="tablist" style="border-bottom:0;flex:1">
+    <a class="fm-utab {% if active_tab in ('recent', 'starred', 'wiki', 'minutes', 'drive', 'bitable') %}active{% endif %}" href="/m/docs?tab=recent">最近</a>
+    <a class="fm-utab {% if active_tab == 'folders' %}active{% endif %}" href="/m/docs?tab=folders">目录</a>
+    <a class="fm-utab {% if active_tab == 'offline' %}active{% endif %}" href="/m/docs?tab=offline">离线</a>
+  </div>
+  <button type="button" class="fm-docs-filter-ico" data-open-sheet="fm-docs-filter-sheet" aria-label="文档类型筛选">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h13M4 12h7M4 17h6"/><circle cx="17" cy="15.5" r="2.6"/></svg>
+  </button>
 </div>
 
-<section class="fm-list" style="margin-top:6px">
-  {% for d in docs %}
-  <a class="fm-conv" href="/m/docs/{{ d.id }}">
-    {{ ic.doc_badge(d.doc_type, 36) }}
+{% if active_tab == 'folders' %}
+<section class="fm-list">
+  {% for f in folders %}
+  <a class="fm-conv" href="/m/docs?tab=recent">
+    <span class="fm-doc-circle" style="background:#fff4e5;color:#ff8800">{{ ic.folder(20) }}</span>
     <div class="fm-conv-body">
-      <div class="fm-conv-top">
-        <span class="fm-conv-name" style="font-size:14px">{{ d.title }}</span>
-        {% if d.open_comments > 0 %}<span class="fs-tag orange" style="font-size:10px;display:inline-flex;align-items:center;gap:3px">{{ ic.comment(10) }} {{ d.open_comments }}</span>{% endif %}
-      </div>
-      <div class="fm-conv-prev">{{ d.owner_name }} · {{ d.folder }} · {{ d.updated_at | fmt_mdhm }}</div>
+      <div class="fm-conv-name">{{ f.name }}</div>
+      <div class="fm-conv-prev">{{ f.count }} 篇协作文档</div>
     </div>
+    <span class="fm-cell-chev">›</span>
   </a>
   {% endfor %}
 </section>
+{% else %}
+<section class="fm-list" aria-label="文档列表">
+  {% for d in docs %}
+  <a class="fm-conv" href="/m/docs/{{ d.id }}">
+    <span class="fm-doc-circle">
+      {% if d.doc_type == 'sheet' %}
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="#2b65f6"/><circle cx="12" cy="12" r="5.2" stroke="#fff" stroke-width="1.7"/><path d="M12 12l2.6-2.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      {% elif d.doc_type == 'wiki' %}
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7L12 3.5z" fill="#59b8ff"/><path d="M12 12l7.5-4.3v8.6L12 20.5V12z" fill="#2b73ff"/><path d="M12 3.5l7.5 4.2L12 12 4.5 7.7 12 3.5z" fill="#9cd7ff"/></svg>
+      {% else %}
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4.8" y="3.2" width="14.4" height="17.6" rx="2.8" fill="#2b65f6"/><path d="M8.4 8.5h7.2M8.4 12.2h7.2M8.4 15.8h4.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      {% endif %}
+    </span>
+    <div class="fm-conv-body">
+      <div class="fm-conv-top" style="justify-content:flex-start">
+        <span class="fm-conv-name" style="font-size:15.5px">{{ d.title }}</span>
+        {% if d.doc_type == 'sheet' %}<span class="fm-badge-tag" style="background:#ece8ff;color:#6e56cf">多维表格</span>{% endif %}
+        {% if '知识库' in d.folder %}<span class="fm-badge-tag ext">知识库</span>{% endif %}
+      </div>
+      <div class="fm-conv-prev">最近访问于 {{ d.updated_at | fmt_mdhm }}</div>
+    </div>
+  </a>
+  {% else %}
+  <div style="padding:48px 16px;text-align:center;color:var(--fm-text-3)">当前分类暂无文档</div>
+  {% endfor %}
+</section>
+{% endif %}
+
+<!-- Filter Sheet -->
+<div class="fm-sheet-bg" id="fm-docs-filter-sheet">
+  <div class="fm-sheet">
+    <div class="fm-sheet-grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong style="font-size:15.5px">按类型筛选云文档</strong>
+      <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <a href="/m/docs?tab=recent" class="fs-btn" style="justify-content:center">全部最近文档</a>
+      <a href="/m/docs?tab=bitable" class="fs-btn" style="justify-content:center">多维表格</a>
+      <a href="/m/docs?tab=wiki" class="fs-btn" style="justify-content:center">知识库文档</a>
+      <a href="/m/docs?tab=minutes" class="fs-btn" style="justify-content:center">智能纪要</a>
+    </div>
+  </div>
+</div>
+
+<button type="button" class="fm-fab" data-open-modal="m-new-doc-modal" aria-label="新建云文档">{{ ic.plus(25) }}</button>
 {% endblock %}

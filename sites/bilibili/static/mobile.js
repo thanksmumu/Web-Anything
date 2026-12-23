@@ -4,6 +4,94 @@
   const syncChan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bili-triple-sync') : null;
   let mobilePlayerApi = null;
 
+  // Per-frame Navigation Stack (preserves exact source page/tab: 热门 / 动态 / 搜索 / 我的 / 会员购)
+  const M_NAV_KEY = `bili_m_nav_v1_${window.name || 'main'}`;
+  function mCurUrl() {
+    return (location.pathname || '/m') + (location.search || '');
+  }
+  function mNavType() {
+    try {
+      const entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (entries && entries.length && entries[0].type) return entries[0].type;
+    } catch (_) {}
+    return 'navigate';
+  }
+  function readMNav() {
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem(M_NAV_KEY) || 'null');
+      if (parsed && Array.isArray(parsed.entries) && typeof parsed.pos === 'number') {
+        const list = parsed.entries.slice(-50);
+        const shift = parsed.entries.length - list.length;
+        const pos = Math.max(0, Math.min(list.length - 1, parsed.pos - shift));
+        return { entries: list, pos };
+      }
+    } catch (_) {}
+    return { entries: [], pos: -1 };
+  }
+  function saveMNav(nav) {
+    try {
+      if (nav.entries.length > 50) {
+        const drop = nav.entries.length - 50;
+        nav.entries = nav.entries.slice(drop);
+        nav.pos = Math.max(0, nav.pos - drop);
+      }
+      sessionStorage.setItem(M_NAV_KEY, JSON.stringify(nav));
+    } catch (_) {}
+  }
+  function syncMNav(forceBackForward = false) {
+    const cur = mCurUrl();
+    const nav = readMNav();
+    const isBF = forceBackForward || mNavType() === 'back_forward';
+    if (!nav.entries.length) {
+      nav.entries = [cur];
+      nav.pos = 0;
+    } else if (nav.entries[nav.pos] === cur) {
+      // Already aligned with browser history cursor
+    } else if (isBF) {
+      let matched = -1;
+      for (let d = 1; d < nav.entries.length; d += 1) {
+        if (nav.pos - d >= 0 && nav.entries[nav.pos - d] === cur) { matched = nav.pos - d; break; }
+        if (nav.pos + d < nav.entries.length && nav.entries[nav.pos + d] === cur) { matched = nav.pos + d; break; }
+      }
+      if (matched >= 0) {
+        nav.pos = matched;
+      } else {
+        nav.entries = nav.entries.slice(0, nav.pos + 1);
+        nav.entries.push(cur);
+        nav.pos = nav.entries.length - 1;
+      }
+    } else {
+      nav.entries = nav.entries.slice(0, nav.pos + 1);
+      nav.entries.push(cur);
+      nav.pos = nav.entries.length - 1;
+    }
+    saveMNav(nav);
+    return nav;
+  }
+  syncMNav(false);
+  window.addEventListener('pageshow', (ev) => {
+    if (ev.persisted) syncMNav(true);
+  });
+
+  function goMobileBack(fallbackHref, skipSamePath = false) {
+    const nav = readMNav();
+    const curPath = location.pathname || '/m';
+    for (let i = nav.pos - 1; i >= 0; i -= 1) {
+      const target = String(nav.entries[i] || '');
+      const targetPath = target.split('?')[0];
+      if (skipSamePath && targetPath === curPath) continue;
+      const steps = nav.pos - i;
+      nav.pos = i;
+      saveMNav(nav);
+      window.history.go(-steps);
+      return;
+    }
+    const fallback = fallbackHref || '/m';
+    if (fallback !== mCurUrl()) {
+      location.assign(fallback);
+    }
+  }
+
   function showToast(msg) {
     let el = document.getElementById('m-toast');
     if (!el) {
@@ -410,8 +498,15 @@
       const playBtn = document.getElementById('m-play-btn');
 
       let playing = true;
+      let userPaused = false;
+      let autoplayTimer = null;
       let dmOn = true;
       let curSec = Number(mStage.dataset.resume || 0);
+
+      function setPausedUi(isPaused) {
+        mStage.classList.toggle('is-paused', Boolean(isPaused));
+        if (playBtn) playBtn.textContent = isPaused ? '▶' : '⏸';
+      }
 
       function mappedDmSec(rawSec) {
         const s = Number(rawSec || 0);
@@ -518,11 +613,12 @@
         });
         videoEl.addEventListener('play', () => {
           playing = true;
-          if (playBtn) playBtn.textContent = '⏸';
+          userPaused = false;
+          setPausedUi(false);
         });
         videoEl.addEventListener('pause', () => {
           playing = false;
-          if (playBtn) playBtn.textContent = '▶';
+          setPausedUi(true);
         });
         const ensureMobileVideoSrc = () => {
           if (!videoEl.getAttribute('src') && videoEl.dataset.src) {
@@ -530,22 +626,30 @@
           }
         };
         const startAutoplay = () => {
+          autoplayTimer = null;
+          if (userPaused) return;
           ensureMobileVideoSrc();
           if (!videoEl.paused) return;
           const tryAutoplay = videoEl.play();
           if (tryAutoplay && typeof tryAutoplay.catch === 'function') {
             tryAutoplay.catch(() => {
+              if (userPaused) return;
               videoEl.muted = true;
               if (unmutePill) unmutePill.style.display = 'inline-flex';
               videoEl.play().catch(() => {
+                if (userPaused) return;
                 playing = false;
-                if (playBtn) playBtn.textContent = '▶';
+                setPausedUi(true);
               });
             });
           }
         };
-        if (document.readyState === 'complete') setTimeout(startAutoplay, 850);
-        else window.addEventListener('load', () => setTimeout(startAutoplay, 850), { once: true });
+        const scheduleAutoplay = () => {
+          if (userPaused) return;
+          autoplayTimer = setTimeout(startAutoplay, 850);
+        };
+        if (document.readyState === 'complete') scheduleAutoplay();
+        else window.addEventListener('load', scheduleAutoplay, { once: true });
         if (unmutePill) {
           unmutePill.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -555,12 +659,6 @@
             showToast('声音已开启');
           });
         }
-        mStage.addEventListener('click', (e) => {
-          if (e.target.closest('a, button, .m-player-ctrl, .bili-handoff-pill, .bili-unmute-pill')) return;
-          ensureMobileVideoSrc();
-          if (videoEl.paused) videoEl.play().catch(() => {});
-          else videoEl.pause();
-        });
         render();
       } else {
         render();
@@ -579,21 +677,60 @@
         requestAnimationFrame(mRaf);
       }
 
-      if (playBtn) {
-        playBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (videoEl) {
+      function toggleMobilePlay() {
+        if (videoEl) {
+          const isCurrentlyPlaying = !videoEl.paused || (!userPaused && autoplayTimer !== null);
+          if (isCurrentlyPlaying) {
+            userPaused = true;
+            if (autoplayTimer) { clearTimeout(autoplayTimer); autoplayTimer = null; }
+            playing = false;
+            videoEl.pause();
+            setPausedUi(true);
+          } else {
+            userPaused = false;
             if (!videoEl.getAttribute('src') && videoEl.dataset.src) {
               videoEl.setAttribute('src', videoEl.dataset.src);
             }
-            if (videoEl.paused) videoEl.play().catch(() => {});
-            else videoEl.pause();
-            return;
+            const p = videoEl.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                if (userPaused) return;
+                videoEl.muted = true;
+                if (unmutePill) unmutePill.style.display = 'inline-flex';
+                videoEl.play().catch(() => {
+                  if (userPaused) return;
+                  playing = false;
+                  setPausedUi(true);
+                });
+              });
+            }
           }
-          playing = !playing;
-          playBtn.textContent = playing ? '⏸' : '▶';
+          return;
+        }
+        playing = !playing;
+        userPaused = !playing;
+        setPausedUi(!playing);
+      }
+
+      mStage.addEventListener('click', (e) => {
+        if (e.target.closest('a, button, .m-player-ctrl, .bili-handoff-pill, .bili-unmute-pill')) return;
+        toggleMobilePlay();
+      });
+
+      if (playBtn) {
+        playBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleMobilePlay();
         });
       }
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          toggleMobilePlay();
+        }
+      });
       document.getElementById('m-full-btn')?.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!document.fullscreenElement) mStage.requestFullscreen?.().catch(() => {});
@@ -870,6 +1007,16 @@
         localStorage.setItem('bili_mobile_theme', 'dark');
         showToast('已切换至夜间模式');
       }
+    });
+
+    // Smart source-aware back navigation for all Mobile subpages & player screens
+    document.querySelectorAll('[data-m-back]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const fallback = el.dataset.mBack || el.getAttribute('href') || '/m';
+        const skipSame = el.dataset.mBackSkipSamePath === '1';
+        goMobileBack(fallback, skipSame);
+      });
     });
   });
 })();

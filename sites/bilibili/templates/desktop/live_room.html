@@ -9,7 +9,7 @@
 <body>
   <div class="d-player-shell">
     <header class="d-player-topbar">
-      <a class="d-player-home-btn" href="/desktop/channel/live">
+      <a class="d-player-home-btn" href="{{ back_href }}" data-d-home-back="{{ back_href }}">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
         <span>返回直播</span>
       </a>
@@ -106,5 +106,6 @@
       });
     })();
   </script>
+  <script src="/static/desktop.js"></script>
 </body>
 </html>

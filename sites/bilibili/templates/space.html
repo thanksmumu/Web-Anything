@@ -167,6 +167,58 @@
       </article>
       {% endfor %}
     </section>
+    {% else %}
+    <div class="space-section-head">
+      <h2 class="space-section-title">{% if active_tab == 'videos' %}TA 的投稿 · 0{% else %}TA 的投稿{% endif %}</h2>
+    </div>
+    <div class="space-panel-card" style="padding:28px 24px;text-align:center;color:#9499a0;margin-bottom:24px">
+      <div style="font-size:14px;color:#61666d;margin-bottom:8px">{% if is_self %}还没有发布过视频稿件{% else %}该 UP 主暂未发布投稿视频{% endif %}</div>
+      {% if is_self %}<a class="primary-btn" href="/creator" style="display:inline-flex;align-items:center;margin-top:4px;text-decoration:none">前往创作中心投稿</a>{% endif %}
+    </div>
+    {% if active_tab == 'home' and fav_videos %}
+    <div class="space-section-head" style="margin-top:8px">
+      <h2 class="space-section-title">TA 的收藏 <span class="sp-sec-cnt">· {{ fav_videos | length }}</span></h2>
+      <div class="space-sec-btns">
+        <a class="space-outline-btn" href="/space/{{ profile.uid }}?tab=fav">查看更多 ›</a>
+      </div>
+    </div>
+    <section class="space-grid-5" style="margin-bottom:24px">
+      {% for v in fav_videos[:5] %}
+      <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
+        <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
+          <img src="{{ v.cover }}" alt="{{ v.title }}">
+          <div class="bili-thumb-stats">
+            <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
+            <span class="stat-item">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>
+            <span class="dur">{{ v.duration | fmt_duration }}</span>
+          </div>
+        </a>
+        <a class="bili-card-title" href="/video/{{ v.bvid }}">{{ v.title }}</a>
+        <div class="bili-card-meta"><span>{{ v.pubdate | fmt_date }}</span></div>
+      </article>
+      {% endfor %}
+    </section>
+    {% endif %}
+    {% if active_tab == 'home' and dynamics %}
+    <div class="space-section-head" style="margin-top:8px">
+      <h2 class="space-section-title">近期动态 <span class="sp-sec-cnt">· {{ dynamics | length }}</span></h2>
+      <div class="space-sec-btns">
+        <a class="space-outline-btn" href="/space/{{ profile.uid }}?tab=dynamic">查看更多 ›</a>
+      </div>
+    </div>
+    {% for d in dynamics[:2] %}
+    <article class="dyn-card">
+      <div class="dyn-head">
+        <img src="{{ d.avatar }}" alt="">
+        <div>
+          <div style="font-weight:600;color:#18191c">{{ d.uname }}</div>
+          <div style="font-size:12px;color:#9499a0">{{ d.created_at | fmt_datetime }}</div>
+        </div>
+      </div>
+      <div style="font-size:14px;line-height:1.65">{{ d.content }}</div>
+    </article>
+    {% endfor %}
+    {% endif %}
     {% endif %}
 
     {% if active_tab == 'home' and collection_videos %}

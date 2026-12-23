@@ -1,72 +1,70 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
 {% block page_title %}工作台{% endblock %}
+{% block header_actions %}
+<a href="/m/search" class="fm-ico-btn" aria-label="搜索应用">{{ ic.search(21) }}</a>
+<button type="button" class="fm-ico-btn" data-open-modal="m-quick-modal" aria-label="添加应用">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><path d="M17 13.8v6.4M13.8 17h6.4" stroke-linecap="round"/></svg>
+</button>
+<a href="/m/okr" class="fm-ico-btn" aria-label="工作台设置">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</a>
+{% endblock %}
 {% block content %}
-<!-- Mobile KPI Banner -->
-<section class="fm-card" style="background:linear-gradient(135deg,#3370ff,#5b8cff);color:#fff">
-  <div style="font-size:15px;font-weight:700;margin-bottom:4px">星辰研究院 · 移动办公中心</div>
-  <div style="font-size:12px;opacity:.92;display:flex;gap:14px">
-    <span>待审批 <strong>{{ pending_approvals | length }}</strong></span>
-    <span>待办任务 <strong>{{ badges.pending_tasks }}</strong></span>
-    <span>云文档 <strong>{{ badges.docs }}</strong></span>
+<!-- 1:1 Feishu 8.12.6 Soft Pastel Low-Code Hero Banner (10_workplace_tab.png) -->
+<section class="fm-wp-banner" aria-label="工作台横幅">
+  <div style="min-width:0;flex:1">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px">
+      <img src="/static/feishu_cdn/apps/apaas.webp" alt="" width="18" height="18" style="width:18px;height:18px;border-radius:4px">
+      <span style="font-size:12px;font-weight:700;color:#1f2329">飞书 aPaaS</span>
+    </div>
+    <div style="font-size:16.5px;font-weight:700;color:#1f2329;margin-bottom:3px">全新<span style="color:#2460f2">飞书低代码平台</span></div>
+    <div style="font-size:11.5px;color:#646a73;margin-bottom:10px">星辰研究院业务台账与算力审批通过低代码平台构建</div>
+    <a href="/m/docs/doc_okrs_q4" style="display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 12px;border-radius:999px;background:linear-gradient(90deg,#3370ff,#4e88ff);color:#fff;font-size:11.5px;font-weight:600;text-decoration:none">立即体验 ›</a>
   </div>
+  <svg width="78" height="78" viewBox="0 0 80 80" fill="none" aria-hidden="true" style="flex-shrink:0">
+    <circle cx="52" cy="40" r="30" stroke="#c8dcff" stroke-width="1"/>
+    <path d="M40 14l13 7.5v15L40 44l-13-7.5v-15L40 14z" fill="#7aa8ff" opacity=".28"/>
+    <path d="M56 38l15 8.6v17.2L56 72.4 41 63.8V46.6L56 38z" fill="#2cc5cf" opacity=".32"/>
+    <circle cx="40" cy="29" r="5" fill="#3370ff"/>
+    <circle cx="56" cy="55" r="6" fill="#00b4d8"/>
+  </svg>
 </section>
 
-<!-- 4-Column Official Feishu App Grid (Unique Real SQLite Mobile Destinations) -->
-<section class="fm-card" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;text-align:center">
-  {% for a in apps %}
-  <a href="{{ a.mobile_href }}" style="display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none">
-    {% if a.icon_url %}
-    <img src="{{ a.icon_url }}" alt="{{ a.name }}" width="40" height="40" style="width:40px;height:40px;border-radius:10px;object-fit:contain;box-shadow:0 2px 6px rgba(31,35,41,0.08)">
-    {% else %}
-    <span class="wp-ico" style="width:40px;height:40px;background:{{ a.color }};font-size:15px">{{ a.icon }}</span>
-    {% endif %}
-    <span style="font-size:11.5px;color:#1f2329;font-weight:500;white-space:nowrap">{{ a.short_name }}</span>
+<!-- 1:1 4-Column Favorite Apps Squircle Grid (10_workplace_tab.png) -->
+<section class="fm-wp-grid" aria-label="常用应用">
+  {% for a in fav_apps %}
+  <a href="{{ a.href }}" class="fm-wp-app">
+    <img src="{{ a.icon_url }}" alt="{{ a.name }}" width="50" height="50">
+    <span class="nm">{{ a.name }}</span>
   </a>
   {% endfor %}
+  <button type="button" class="fm-wp-app" data-open-modal="m-quick-modal" style="border:0;background:transparent;cursor:pointer;padding:0">
+    <span class="fm-wp-add-box">{{ ic.plus(20) }}</span>
+    <span class="nm">添加常用</span>
+  </button>
 </section>
 
-<!-- Quick Extended Mobile Workspace Pills -->
-<section style="display:flex;gap:8px;padding:0 12px 2px;overflow-x:auto">
-  <a href="/m/meetings" class="fs-btn sm" style="flex-shrink:0;background:#fff">视频会议</a>
-  <a href="/m/mail" class="fs-btn sm" style="flex-shrink:0;background:#fff">飞书邮箱</a>
-  <a href="/m/docs?tab=minutes" class="fs-btn sm" style="flex-shrink:0;background:#fff">飞书妙记</a>
-  <a href="/m/approvals" class="fs-btn sm" style="flex-shrink:0;background:#fff">全部审批</a>
-  <a href="/m/tasks" class="fs-btn sm" style="flex-shrink:0;background:#fff">全部任务</a>
-</section>
-
-<!-- Mobile One-Tap Pending Approvals -->
-<section class="fm-card">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-    <strong style="font-size:14px">待我审批 ({{ pending_approvals | length }})</strong>
-    <button type="button" class="fs-btn sm primary" data-open-modal="m-quick-modal">{{ ic.plus(12) }} 发起</button>
-  </div>
-  {% for a in pending_approvals %}
-  <div data-approval-card="{{ a.id }}" style="padding:10px 0;border-top:1px solid #f2f3f5">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
-      <div style="font-size:13.5px;font-weight:600">{{ a.title }}</div>
-      <span data-approval-badge class="fs-tag orange" style="font-size:10.5px">待审批</span>
+<!-- 全部应用 + Underline Category Tabs + Right Menu Icon (10_workplace_tab.png) -->
+<section style="background:var(--fm-bg);padding-top:8px">
+  <div style="padding:0 14px 4px;font-size:17px;font-weight:700">全部应用</div>
+  <div style="display:flex;align-items:center;border-bottom:1px solid var(--fm-line);padding-right:10px">
+    <div class="fm-underline-tabs" role="tablist" style="gap:18px;border-bottom:0;flex:1">
+      {% for c in categories %}
+      <a class="fm-utab blue-txt {% if active_cat == c %}active{% endif %}" style="font-size:14px" href="/m/workplace?cat={{ c | urlencode }}">{{ c }}</a>
+      {% endfor %}
     </div>
-    <div style="font-size:11.5px;color:#8f959e;margin-bottom:8px">{{ a.category }} · {{ a.applicant_name }} · {{ a.amount }}</div>
-    <div data-approval-actions style="display:flex;gap:8px">
-      <button type="button" class="fs-btn sm danger" style="flex:1;justify-content:center" data-approval-id="{{ a.id }}" data-approval-decide="rejected">驳回</button>
-      <button type="button" class="fs-btn sm success" style="flex:1;justify-content:center" data-approval-id="{{ a.id }}" data-approval-decide="approved">一键同意</button>
-    </div>
+    <span style="color:var(--fm-text-1);display:inline-flex;padding-left:6px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </span>
   </div>
-  {% else %}
-  <div style="font-size:12.5px;color:#646a73;padding:12px 0;display:flex;align-items:center;justify-content:center;gap:6px">{{ ic.check_ring(16) }} 全部审批已处理完毕</div>
-  {% endfor %}
-</section>
-
-<!-- Mobile Quick Tasks -->
-<section class="fm-card">
-  <strong style="font-size:14px;display:block;margin-bottom:8px">我的待办任务</strong>
-  {% for t in my_tasks %}
-  <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #f2f3f5">
-    <button type="button" class="task-check {% if t.status == 'done' %}done{% endif %}" data-task-id="{{ t.id }}" data-task-status="">{% if t.status == 'done' %}✓{% endif %}</button>
-    <div style="flex:1;font-size:13px;{% if t.status == 'done' %}text-decoration:line-through;color:#8f959e{% endif %}">{{ t.title }}</div>
-    <span class="fs-tag {% if t.priority == 'P0' %}red{% else %}orange{% endif %}">{{ t.priority }}</span>
+  <div class="fm-wp-grid" style="padding-top:14px">
+    {% for a in all_apps %}
+    <a href="{{ a.mobile_href }}" class="fm-wp-app">
+      <img src="{{ a.icon_url }}" alt="{{ a.short_name }}" width="48" height="48">
+      <span class="nm">{{ a.short_name }}</span>
+    </a>
+    {% endfor %}
   </div>
-  {% endfor %}
 </section>
 {% endblock %}

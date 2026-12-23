@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}菜单 · 瑞幸咖啡{% endblock %}
+{% block content %}
+<header class="lk-menu-top">
+  <div class="lk-mode-row">
+    <div class="lk-mode-tabs">
+      <button type="button" class="lk-mode-tab {% if profile.delivery_mode == 'pickup' %}active{% endif %}" data-set-mode="pickup">自提</button>
+      <span style="color:#d8dce4">|</span>
+      <button type="button" class="lk-mode-tab {% if profile.delivery_mode == 'delivery' %}active{% endif %}" data-set-mode="delivery">外送</button>
+    </div>
+    <button type="button" class="lk-search-ico" data-open-modal="lk-search-modal" aria-label="搜索饮品">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+  </div>
+
+  <div class="lk-store-row">
+    <a class="lk-store-link" href="/stores">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <span>{{ store.name }}</span>
+      <span class="lk-store-dist">{{ store.distance_m }}m ›</span>
+    </a>
+    <a href="/stores" class="lk-group-btn">拼单</a>
+  </div>
+
+  <div>
+    <button type="button" id="lk-menu-coupon" class="lk-coupon-strip {% if active_coupon %}applied{% endif %}">
+      <b>9.9元</b>
+      <span>{% if active_coupon %}{{ active_coupon.title }}{% else %}商品兑换券{% endif %}</span>
+      <span class="use-btn">{% if active_coupon %}已选 ✓{% else %}使用{% endif %}</span>
+    </button>
+  </div>
+
+  <div class="lk-menu-subtabs">
+    <span class="lk-menu-subtab-main">经典菜单</span>
+    <a href="/coupons" class="lk-menu-subtab-right">每周9.9起</a>
+  </div>
+</header>
+
+<div class="lk-menu-body">
+  <aside class="lk-cat-rail" aria-label="饮品分类">
+    {% for cat in categories %}
+    <a class="lk-cat-item {% if active_cat.slug == cat.slug %}active{% endif %}" href="/menu?cat={{ cat.slug }}">
+      {% if cat.badge and cat.badge not in ('🔥', '🏅') %}
+      <span class="lk-cat-badge">{{ cat.badge }}</span>
+      {% elif cat.badge %}
+      <span style="font-size:15px;margin-bottom:2px">{{ cat.badge }}</span>
+      {% endif %}
+      <span>{{ cat.name }}</span>
+    </a>
+    {% endfor %}
+  </aside>
+
+  <main class="lk-prod-col">
+    <div class="lk-cat-header">
+      <h2>{{ active_cat.name }}</h2>
+      {% if active_cat.subtitle %}<p>{{ active_cat.subtitle }}</p>{% endif %}
+    </div>
+
+    {% for item in products %}
+    <article class="lk-prod-card">
+      <a class="lk-prod-img-wrap" href="/sku/{{ item.slug }}">
+        <img src="{{ item.image_url }}" alt="{{ item.name }}">
+      </a>
+      <div class="lk-prod-info">
+        <a href="/sku/{{ item.slug }}" class="lk-prod-name">{{ item.name }}</a>
+        {% if item.tags %}
+        <div class="lk-prod-tags">
+          {% for t in item.tags[:3] %}<span class="lk-prod-tag">{{ t }}</span>{% endfor %}
+        </div>
+        {% endif %}
+        {% if item.desc %}<div class="lk-prod-desc">{{ item.desc }}</div>{% endif %}
+        <div class="lk-prod-bottom">
+          <div class="lk-price-grp">
+            <span class="lk-price-now"><small>¥</small>{{ item.promo_price }}</span>
+            <span class="lk-price-label">{{ item.price_label }}</span>
+            <span class="lk-price-orig">¥{{ item.original_price|int }}</span>
+          </div>
+          <a class="lk-plus-btn" href="/sku/{{ item.slug }}" aria-label="选购 {{ item.name }}">
+            +
+            {% if cart_qty_by_slug.get(item.slug, 0) > 0 %}
+            <span class="lk-plus-badge">{{ cart_qty_by_slug.get(item.slug) }}</span>
+            {% endif %}
+          </a>
+        </div>
+      </div>
+    </article>
+    {% else %}
+    <div style="padding:36px 12px;text-align:center;color:#8c929d">未找到相关饮品，<a href="/menu" style="color:#0022ab;font-weight:700">查看全部</a></div>
+    {% endfor %}
+  </main>
+</div>
+
+<!-- Sticky Floating Cart Bar + Expandable Cart Drawer -->
+<div class="lk-drawer-backdrop" id="lk-drawer-backdrop" hidden></div>
+<section class="lk-cart-drawer" id="lk-cart-drawer" hidden aria-label="购物车明细">
+  <div class="lk-drawer-head">
+    <strong>已选购商品 ({{ cart_qty }}件)</strong>
+    <button type="button" id="lk-cart-clear" class="lk-drawer-clear">🗑 清空购物车</button>
+  </div>
+  <div class="lk-drawer-list">
+    {% for ci in cart_items %}
+    <div class="lk-drawer-row">
+      <img src="{{ ci.image_url }}" alt="{{ ci.product_name }}">
+      <div class="lk-drawer-info">
+        <div class="lk-drawer-name">{{ ci.product_name }}</div>
+        <div class="lk-drawer-spec">{{ ci.specs_summary }}</div>
+        <div class="lk-price-grp">
+          <span class="lk-price-now" style="font-size:15px"><small>¥</small>{{ ci.unit_price }}</span>
+          <span class="lk-price-orig">¥{{ ci.original_unit_price|int }}</span>
+        </div>
+      </div>
+      <div class="lk-stepper">
+        <button type="button" class="lk-step-btn" data-item-id="{{ ci.id }}" data-cart-step="-1" aria-label="减少">−</button>
+        <strong>{{ ci.qty }}</strong>
+        <button type="button" class="lk-step-btn plus" data-item-id="{{ ci.id }}" data-cart-step="1" aria-label="增加">+</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="lk-cart-bar" id="lk-cart-bar" {% if cart_qty == 0 %}hidden{% endif %}>
+  <div class="lk-cart-bag" data-toggle-drawer>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#d9b482" stroke="#0022ab" stroke-width="1.8"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none"/></svg>
+    <span class="lk-cart-cnt">{{ cart_qty }}</span>
+  </div>
+  <div class="lk-cart-prices" data-toggle-drawer>
+    <div class="lk-cart-total">预计到手 <span>¥{{ final_total }}</span></div>
+    <div class="lk-cart-saved">已享受更低优惠，共减免¥{{ saved_total }}</div>
+  </div>
+  <a href="/checkout" class="lk-cart-go">去结算</a>
+</div>
+
+<!-- Search Modal -->
+<div class="lk-modal-bg" id="lk-search-modal" hidden>
+  <div class="lk-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong>搜索瑞幸饮品</strong>
+      <button type="button" data-close-modal style="border:0;background:none;font-size:20px;cursor:pointer">×</button>
+    </div>
+    <form action="/menu" method="get" style="display:flex;gap:8px">
+      <input type="search" name="q" value="{{ search_q }}" placeholder="生椰拿铁 / 五养拿铁 / 美式..." style="flex:1;padding:8px 12px;border:1px solid #dce0ea;border-radius:99px;outline:none">
+      <button type="submit" class="lk-btn-blue" style="height:36px;padding:0 16px;font-size:13px">搜索</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

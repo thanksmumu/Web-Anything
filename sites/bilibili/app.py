@@ -60,6 +60,7 @@ app = Flask(
     template_folder=str(ROOT / "templates"),
     static_folder=str(ROOT / "static"),
 )
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 3600
 
 
 def fmt_count(num: int | float | None) -> str:
@@ -227,8 +228,14 @@ def _attach_preview_frames(conn: Any, videos: list[dict[str, Any]], uid: int | N
     return videos
 
 
+def _is_non_web_surface_path(path: str) -> bool:
+    return path in ("/m", "/desktop") or path.startswith(("/m/", "/desktop/"))
+
+
 @app.context_processor
 def stage2_context():
+    if _is_non_web_surface_path(request.path):
+        return {}
     vertical = request.path.strip("/")
     if vertical == "bangumi": vertical = "anime"
     if vertical.startswith("game/"): vertical = "game"
@@ -257,6 +264,8 @@ def stage2_context():
 
 @app.context_processor
 def inject_globals() -> dict[str, Any]:
+    if _is_non_web_surface_path(request.path):
+        return {"site_id": SITE_ID}
     conn = get_conn()
     try:
         user = get_current_user(conn)

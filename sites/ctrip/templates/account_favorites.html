@@ -118,42 +118,4 @@
     </div>
   {% endif %}
 </section>
-
-<script>
-(function(){
-  let curType = 'all';
-  const tabs = document.querySelectorAll('#mf-tabs .mf-tab');
-  const dropCb = document.getElementById('mf-drop-cb');
-  const dropChip = document.getElementById('mf-drop-chip');
-  const batchBtn = document.getElementById('mf-batch-btn');
-  const cards = document.querySelectorAll('#mf-grid .mf-card');
-  const cnt = document.getElementById('mf-count');
-
-  function applyFilter() {
-    let shown = 0;
-    const onlyDrop = dropCb && dropCb.checked;
-    if (dropChip) dropChip.classList.toggle('active', onlyDrop);
-    cards.forEach(c => {
-      const okType = (curType === 'all' || c.dataset.ftype === curType);
-      const okDrop = (!onlyDrop || c.dataset.drop === '1');
-      const vis = okType && okDrop;
-      c.style.display = vis ? '' : 'none';
-      if (vis) shown++;
-    });
-    if (cnt) cnt.textContent = shown;
-  }
-
-  tabs.forEach(t => t.addEventListener('click', () => {
-    tabs.forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    curType = t.dataset.ftype;
-    applyFilter();
-  }));
-  if (dropCb) dropCb.addEventListener('change', applyFilter);
-  if (batchBtn) batchBtn.addEventListener('click', () => {
-    batchBtn.classList.toggle('active');
-    batchBtn.textContent = batchBtn.classList.contains('active') ? '完成管理' : '批量管理';
-  });
-})();
-</script>
 {% endblock %}

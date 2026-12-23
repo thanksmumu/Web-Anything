@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}我的 · 瑞幸咖啡{% endblock %}
+{% block content %}
+<section class="lk-mine-top">
+  <div style="display:flex;justify-content:flex-end;gap:14px;margin-bottom:8px;color:#232832">
+    <a href="/stores" aria-label="门店设置">⚙</a>
+    <a href="/coupons" aria-label="通知消息">🔔</a>
+  </div>
+  <div class="lk-mine-user">
+    <img class="lk-mine-avatar" src="/static/img/lucky_avatar.png" alt="小鹿同学">
+    <div>
+      <div class="lk-mine-name">{{ profile.nickname }}</div>
+      <span class="lk-mine-lvl">{{ profile.level_label }} | 🫘 {{ profile.coffee_beans }} ›</span>
+    </div>
+  </div>
+  <div class="lk-mine-stats">
+    <a href="/coupons">
+      <div class="lk-mine-stat-num">{{ avail_coupons }}<small>张</small></div>
+      <div class="lk-mine-stat-lbl">优惠券</div>
+    </a>
+    <a href="/vip">
+      <div class="lk-mine-stat-num">{{ 1 if profile.vip_active else 0 }}<small>张</small></div>
+      <div class="lk-mine-stat-lbl">咖啡卡券</div>
+    </a>
+    <a href="/coupons">
+      <div class="lk-mine-stat-num">0<small>张</small></div>
+      <div class="lk-mine-stat-lbl">好运卡</div>
+    </a>
+    <a href="/orders">
+      <div class="lk-mine-stat-num">{{ (profile.balance_cents / 100.0)|round(1) }}<small>元</small></div>
+      <div class="lk-mine-stat-lbl">余额</div>
+    </a>
+  </div>
+</section>
+
+<div style="padding:0 12px">
+  <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:10px;margin-bottom:12px">
+    <a href="/orders" class="lk-panel" style="margin:0;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-size:15.5px;font-weight:800;margin-bottom:6px">我的订单 ›</div>
+        {% if latest_order %}
+        <div style="font-size:12px;color:#0022ab;font-weight:700">取餐码 {{ latest_order.pickup_code }}</div>
+        <div style="font-size:11px;color:#7e8490;margin-top:2px">{{ latest_order.store_name }}</div>
+        {% else %}
+        <div style="font-size:12px;color:#0022ab;margin-bottom:8px">爆品生椰拿铁（原创）</div>
+        <span style="background:#0022ab;color:#fff;font-size:11.5px;font-weight:700;padding:4px 14px;border-radius:99px">去尝鲜</span>
+        {% endif %}
+      </div>
+      <img src="/static/img/drink_shengye.png" alt="生椰拿铁" style="width:62px;height:62px;object-fit:contain">
+    </a>
+
+    <div class="lk-panel" style="margin:0">
+      <div style="font-size:15.5px;font-weight:800;margin-bottom:10px">服务中心</div>
+      <a href="/stores" style="display:block;font-size:12.5px;color:#4b5563;margin-bottom:8px">🎧 门店查询 ›</a>
+      <a href="/orders" style="display:block;font-size:12.5px;color:#4b5563">🧾 订单发票 ›</a>
+    </div>
+  </div>
+
+  <section class="lk-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <strong style="font-size:15px">我的功能</strong>
+      <span style="font-size:11.5px;color:#8c929d">展开全部 ▾</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:11px;color:#3a3f4a">
+      <a href="/stores"><div style="font-size:20px;margin-bottom:4px">🏪</div>招商加盟</a>
+      <a href="/stores"><div style="font-size:20px;margin-bottom:4px">🏠</div>租赁合作</a>
+      <a href="/vip"><div style="font-size:20px;margin-bottom:4px">👥</div>加入我们</a>
+      <a href="/giftcards"><div style="font-size:20px;margin-bottom:4px">💳</div>礼品卡</a>
+      <button type="button" data-open-modal="lk-redeem-modal" style="border:0;background:none;cursor:pointer;padding:0;font-size:11px">
+        <div style="font-size:20px;margin-bottom:4px">🎁</div>兑换优惠
+      </button>
+    </div>
+  </section>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <a href="/coupons" class="lk-panel" style="margin:0">
+      <div style="font-size:15px;font-weight:800">我的小幸运</div>
+      <div style="font-size:12px;color:#e84118;margin-top:4px;font-weight:700">9.9元 周周领福利 ›</div>
+    </a>
+    <a href="/orders" class="lk-panel" style="margin:0">
+      <div style="font-size:15px;font-weight:800">我的勋章墙 ›</div>
+      <div style="font-size:12px;color:#7e8490;margin-top:4px">已点单 {{ order_count }} 次</div>
+    </a>
+  </div>
+</div>
+
+<!-- Redeem Modal -->
+<div class="lk-modal-bg" id="lk-redeem-modal" hidden>
+  <div class="lk-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong>口令兑换优惠券</strong>
+      <button type="button" data-close-modal style="border:0;background:none;font-size:20px;cursor:pointer">×</button>
+    </div>
+    <form id="lk-redeem-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="code" placeholder="输入口令，如 LUCKIN99" required style="padding:10px 12px;border:1px solid #dce0ea;border-radius:10px;outline:none">
+      <button type="submit" class="lk-btn-blue">立即兑换</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

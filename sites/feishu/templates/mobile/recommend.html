@@ -1,0 +1,141 @@
+{% extends "mobile/base.html" %}
+{% import "_icons.html" as ic %}
+{% block page_title %}推荐{% endblock %}
+{% block header_actions %}
+<a href="/m/search" class="fm-ico-btn" aria-label="搜索">{{ ic.search(21) }}</a>
+{% endblock %}
+{% block content %}
+<!-- 1:1 Feishu 8.12.6 Recommend 4x2 Pastel Quick-Action Grid (18_recommend_tab.png) -->
+<section class="fm-rec-grid" aria-label="推荐快捷入口">
+  <a href="/m/contacts" class="fm-rec-act">
+    <span class="fm-rec-sq" style="background:#fcf5df;color:#eab308">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><circle cx="10" cy="8" r="3.4"/><path d="M4 18.2c0-2.9 2.6-4.8 6-4.8 1.2 0 2.3.2 3.2.7a4.6 4.6 0 0 0-.7 2.4c0 .6.1 1.2.3 1.7H4z"/><circle cx="17.2" cy="15.8" r="3.8"/><path d="M17.2 14v3.6M15.4 15.8H19" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </span>
+    <span>添加联系人</span>
+  </a>
+  <button type="button" class="fm-rec-act" data-open-modal="m-new-doc-modal">
+    <span class="fm-rec-sq" style="background:#eef2fd;color:#2b65f6">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="3" fill="#2b65f6"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </span>
+    <span>新建文档</span>
+  </button>
+  <button type="button" class="fm-rec-act" data-create-bitable-quick>
+    <span class="fm-rec-sq" style="background:#e5f7ea;color:#2ea148">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="3" fill="#2ea148"/><rect x="8" y="8" width="8" height="8" rx="1" stroke="#fff" stroke-width="1.6"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="1.5"/></svg>
+    </span>
+    <span>新建表格</span>
+  </button>
+  <button type="button" class="fm-rec-act" data-create-bitable-quick>
+    <span class="fm-rec-sq" style="background:#f3effd;color:#8b5cf6">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="4.5" y="4.5" width="15" height="15" rx="3.2" fill="#8b5cf6"/><circle cx="8.2" cy="9" r="1" fill="#fff"/><path d="M11 9h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.2" cy="12.5" r="1" fill="#fff"/><path d="M11 12.5h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="8.2" cy="16" r="1" fill="#fff"/><path d="M11 16h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </span>
+    <span>新建多维表格</span>
+  </button>
+  <a href="/m/docs?tab=minutes" class="fm-rec-act">
+    <span class="fm-rec-sq" style="background:#f0effd;color:#4f54e8">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="8.5" y="4" width="6" height="10.5" rx="3" fill="#4f54e8"/><path d="M5.5 11.5a6 6 0 0 0 12 0M11.5 17.5v3M8.5 20.5h6" stroke="#4f54e8" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 4.2l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z" fill="#4f54e8"/></svg>
+    </span>
+    <span>发起 AI 转写</span>
+  </a>
+  <a href="/m/meetings" class="fm-rec-act">
+    <span class="fm-rec-sq" style="background:#eef2fd;color:#4f6ef2">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="#4f6ef2"><rect x="3" y="6" width="13" height="12" rx="2.8"/><path d="M16.5 10.2l4.5-2.6v8.8l-4.5-2.6v-3.6z"/></svg>
+    </span>
+    <span>发起会议</span>
+  </a>
+  <a href="/m/contacts" class="fm-rec-act">
+    <span class="fm-rec-sq" style="background:#fcf5df;color:#eab308">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="#eab308"><circle cx="9" cy="8" r="3"/><circle cx="15.2" cy="7.5" r="2.2" opacity=".75"/><path d="M3.5 17.8c0-2.6 2.3-4.3 5.5-4.3 1.1 0 2.1.2 2.9.6a4.5 4.5 0 0 0-.6 3.7H3.5z"/><circle cx="17" cy="15.8" r="3.6"/><path d="M17 14.1v3.4M15.3 15.8h3.4" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </span>
+    <span>添加企业成员</span>
+  </a>
+  <a href="/m/contacts" class="fm-rec-act">
+    <span class="fm-rec-sq" style="background:#eef2fd;color:#4f6ef2">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="10" height="16" rx="1.8" fill="#4f6ef2"/><rect x="15" y="9" width="4.5" height="11" rx="1.2" fill="#7c96f8"/><rect x="7.5" y="7" width="2" height="2" fill="#fff"/><rect x="10.8" y="7" width="2" height="2" fill="#fff"/><rect x="7.5" y="11" width="2" height="2" fill="#fff"/><rect x="10.8" y="11" width="2" height="2" fill="#fff"/><rect x="8.8" y="15.5" width="2.6" height="4.5" fill="#fff"/></svg>
+    </span>
+    <span>加入企业</span>
+  </a>
+</section>
+
+<!-- 1:1 2-Column Waterfall Template & Best-Practice Feed (18_recommend_tab.png) -->
+<section class="fm-rec-masonry" aria-label="精选实践模板">
+  <div class="fm-rec-col">
+    <!-- Card 1: 个人工作日报 / 周报 -->
+    <a href="/m/docs/doc_weekly_1208" class="fm-rec-card">
+      <div class="fm-rec-card-box" style="background:#eceff7">
+        <div class="fm-rec-ctitle">个人工作日报<br>一篇文档搞定待办、总结、计划</div>
+        <div class="fm-rec-mock-list">
+          <div class="fm-rec-mock-row top">
+            <span style="color:#22c55e;font-weight:800">☑</span>
+            <span>完成 v3.2 预发压测回归</span>
+          </div>
+          <div class="fm-rec-mock-row">
+            <span class="sq"></span><span class="bar"></span>
+          </div>
+          <div class="fm-rec-mock-row">
+            <span class="sq"></span><span class="bar w60"></span>
+          </div>
+        </div>
+      </div>
+      <div class="fm-rec-author">{{ ic.feishu_logo(13) }}<span>飞书</span></div>
+    </a>
+
+    <!-- Card 3: 智能会议纪要 -->
+    <a href="/m/docs/doc_meeting_notes" class="fm-rec-card">
+      <div class="fm-rec-card-box" style="background:#eceff7;padding-bottom:0">
+        <div class="fm-rec-ctitle">智能会议纪要<br>AI 时代的全新开会方式</div>
+        <div style="margin:12px 0;padding:8px 10px;border-radius:999px;background:#fff;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(31,35,41,.05)">
+          <span style="width:26px;height:26px;border-radius:50%;background:#dbe7ff;color:#2460f2;display:inline-flex;align-items:center;justify-content:center">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16.5 10l4.5-2.5v9L16.5 14v-4z"/></svg>
+          </span>
+          <img src="/static/avatars/1001.svg" alt="" style="width:22px;height:22px;border-radius:50%">
+          <img src="/static/avatars/1002.svg" alt="" style="width:22px;height:22px;border-radius:50%;margin-left:-8px">
+          <img src="/static/avatars/1004.svg" alt="" style="width:22px;height:22px;border-radius:50%;margin-left:-8px">
+          <span style="font-size:10.5px;color:#646a73;background:#f2f3f5;border-radius:99px;padding:2px 6px">+8</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dcdfe8;font-size:11px;color:#646a73;margin:0 -12px;padding:7px 12px">
+          <span>会议时间</span><span>🔗 会议总结</span>
+        </div>
+      </div>
+      <div class="fm-rec-author">{{ ic.feishu_logo(13) }}<span>飞书</span></div>
+    </a>
+  </div>
+
+  <div class="fm-rec-col">
+    <!-- Card 2: 用飞书文档记会议纪要 -->
+    <a href="/m/docs/doc_arch_v2" class="fm-rec-card">
+      <div class="fm-rec-card-box" style="background:#f5f6f7">
+        <div class="fm-rec-ctitle">用飞书文档记会议纪要<br>让会议信息有据可查</div>
+        <div style="margin-top:14px;padding-top:8px;position:relative">
+          <div style="height:8px;margin:0 12px;border-radius:8px 8px 0 0;background:#dfe4e8"></div>
+          <div style="background:#418d9f;border-radius:10px;padding:12px 10px;color:#fff">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10l5-2.8v9.6l-5-2.8v-4z"/></svg>
+              <span style="font-size:10px;background:rgba(255,255,255,.22);padding:2px 7px;border-radius:99px">星辰评审 +6</span>
+            </div>
+            <div style="background:rgba(255,255,255,.22);border-radius:99px;padding:4px 9px;font-size:11px">≡ 会议纪要</div>
+          </div>
+        </div>
+      </div>
+      <div class="fm-rec-author">{{ ic.feishu_logo(13) }}<span>飞书</span></div>
+    </a>
+
+    <!-- Card 4: 四象限工作法 -->
+    <a href="/m/tasks" class="fm-rec-card">
+      <div class="fm-rec-card-box" style="background:#f5f6f7">
+        <div class="fm-rec-ctitle">四象限工作法：<br>多任务并行的高效解决方案</div>
+        <div style="position:relative;height:126px;margin-top:8px">
+          <span style="position:absolute;top:4px;left:50%;transform:translateX(-50%);background:#ef5350;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px">紧急</span>
+          <span style="position:absolute;top:49px;left:4px;background:#868e96;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px">非重要</span>
+          <span style="position:absolute;top:49px;right:4px;background:#8b5cf6;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:5px">重要</span>
+          <span style="position:absolute;bottom:2px;left:50%;transform:translateX(-50%);background:#40c057;color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px">非紧急</span>
+          <svg viewBox="0 0 160 126" width="100%" height="126" style="display:block">
+            <path d="M80 98V30m0 0l-6 6m6-6l6 6M14 82h132m0 0l-6-6m6 6l-6 6" stroke="#1f2329" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          </svg>
+        </div>
+      </div>
+      <div class="fm-rec-author">{{ ic.feishu_logo(13) }}<span>飞书</span></div>
+    </a>
+  </div>
+</section>
+{% endblock %}

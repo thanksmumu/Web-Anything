@@ -20,7 +20,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent
 SEED_DIR = ROOT / "instance_seed"
-RUNTIME_DIR = ROOT / "instance"
+RUNTIME_DIR = Path(os.environ.get("DSW_SITE_INSTANCE", ROOT / "instance"))
 SEED_DB = SEED_DIR / "seed.db"
 RUNTIME_DB = RUNTIME_DIR / "app.db"
 

@@ -696,8 +696,30 @@ button, input, textarea, select { font-family: inherit; }
   animation: d-dm-fly 9s linear forwards;
 }
 @keyframes d-dm-fly {
-  from { transform: translateX(100%); left: 100%; }
-  to { transform: translateX(-110%); left: 0; }
+  from { transform: translateX(0); left: 100%; }
+  to { transform: translateX(-105%); left: 0; }
+}
+.is-paused .d-dm-item { animation-play-state: paused !important; }
+.d-stage-col.is-paused .d-stage-viewport::after,
+.d-selected-stage.is-paused .d-selected-media::after {
+  content: '▶';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.56);
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  color: #fff;
+  font-size: 24px;
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 8;
 }
 
 .d-stage-controls {

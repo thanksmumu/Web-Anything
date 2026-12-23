@@ -1,44 +1,64 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
-{% block header %}
-<header class="fm-header">
-  <a href="/m/workplace" class="fm-ico-btn" aria-label="返回工作台"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-  <div class="fm-title">任务管理</div>
-  <button type="button" class="fs-btn sm primary" data-open-modal="m-task-create-modal">{{ ic.plus(12) }} 新建</button>
-</header>
+{% block page_title %}任务{% endblock %}
+{% block header_actions %}
+<a href="/m/search" class="fm-ico-btn" aria-label="搜索任务">{{ ic.search(21) }}</a>
+<button type="button" class="fm-ico-btn" data-open-sheet="m-settings-sheet" aria-label="任务设置">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
 {% endblock %}
 {% block content %}
-<div style="display:flex;gap:8px;padding:10px 12px 4px">
-  <a href="/m/tasks?scope=all" class="fs-btn sm {% if active_scope == 'all' %}primary{% endif %}">全部任务</a>
-  <a href="/m/tasks?scope=mine" class="fs-btn sm {% if active_scope == 'mine' %}primary{% endif %}">指派给我</a>
-  <a href="/m/tasks?scope=done" class="fs-btn sm {% if active_scope == 'done' %}primary{% endif %}">已完成</a>
+<!-- 1:1 Feishu 8.12.6 Two-Segment Pill Filter Bar (14_tasks_tab.png) -->
+<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 14px 12px;background:var(--fm-bg)">
+  <a href="/m/tasks?scope={{ 'done' if active_scope != 'done' else 'mine' }}" style="color:var(--fm-text-1);display:inline-flex" title="切换已完成任务">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h12M5 12h8M5 17h5"/></svg>
+  </a>
+  <div class="fm-seg-pill" role="tablist">
+    <a href="/m/tasks?scope=mine" class="fm-seg-item {% if active_scope != 'following' %}active{% endif %}">我负责的</a>
+    <a href="/m/tasks?scope=following" class="fm-seg-item {% if active_scope == 'following' %}active{% endif %}">我关注的</a>
+  </div>
+  <button type="button" class="fm-ico-btn" data-open-modal="m-task-create-modal" aria-label="筛选与新建" style="width:28px;height:28px">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/><circle cx="15" cy="8" r="2.2" fill="var(--fm-bg)"/><circle cx="9" cy="16" r="2.2" fill="var(--fm-bg)"/></svg>
+  </button>
 </div>
 
-<section class="fm-card" style="margin-top:8px">
-  {% for t in tasks %}
-  <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;{% if not loop.first %}border-top:1px solid #f2f3f5{% endif %}">
-    <button type="button" class="task-check {% if t.status == 'done' %}done{% endif %}" data-task-id="{{ t.id }}" data-task-status="">{% if t.status == 'done' %}✓{% endif %}</button>
-    <div style="flex:1;min-width:0">
-      <div style="font-size:13.5px;font-weight:500;{% if t.status == 'done' %}text-decoration:line-through;color:#8f959e{% endif %}">{{ t.title }}</div>
-      <div style="font-size:11.5px;color:#8f959e;margin-top:2px">{{ t.assignee_name }} · 截止 {{ t.due_date }}</div>
-    </div>
-    <span class="fs-tag {% if t.priority == 'P0' %}red{% else %}orange{% endif %}">{{ t.priority }}</span>
+<!-- Grouped Pure-White Task Rows (14_tasks_tab.png) -->
+<section style="background:var(--fm-bg)">
+  {% for grp, items in grouped_tasks.items() %}
+  <div style="display:flex;align-items:center;gap:8px;padding:10px 14px 8px;border-bottom:1px solid var(--fm-line)">
+    <span style="font-size:11px;color:var(--fm-text-2)">▾</span>
+    <span style="font-size:15px;font-weight:500">{{ grp }}</span>
+    <span style="font-size:14px;color:var(--fm-text-3)">{{ items | length }}</span>
+    <span style="margin-left:auto;color:#8f959e;letter-spacing:1px">···</span>
   </div>
-  {% else %}
-  <div style="text-align:center;color:#8f959e;padding:24px 0">暂无任务</div>
+  {% for t in items %}
+  <div style="display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--fm-line)">
+    <button type="button" class="task-check {% if t.status == 'done' %}done{% endif %}" data-task-id="{{ t.id }}" data-task-status="" aria-label="完成任务">{% if t.status == 'done' %}✓{% endif %}</button>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:15px;color:var(--fm-text-1);{% if t.status == 'done' %}text-decoration:line-through;color:var(--fm-text-3){% endif %}">{{ t.title }}</div>
+    </div>
+    {{ ic.avatar(t.assignee_url, t.assignee_bg, t.assignee_text, 26, 10) }}
+  </div>
   {% endfor %}
+  {% else %}
+  <div style="padding:36px 16px;text-align:center;color:var(--fm-text-3)">当前分组下暂无任务</div>
+  {% endfor %}
+
+  <button type="button" data-open-modal="m-task-create-modal" style="width:100%;padding:14px 36px;border:0;background:transparent;text-align:left;color:var(--fm-text-3);font-size:15px;cursor:pointer">添加任务</button>
 </section>
+
+<button type="button" class="fm-fab" data-open-modal="m-task-create-modal" aria-label="新建任务">{{ ic.plus(25) }}</button>
 
 <div class="fs-modal-bg" id="m-task-create-modal">
   <div class="fs-modal">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>新建任务</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
-    <form id="new-task-form" style="display:flex;flex-direction:column;gap:8px">
-      <input type="text" name="title" class="fs-input" placeholder="输入任务标题..." required>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>新建任务</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+    <form id="new-task-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="输入任务内容..." required>
       <div style="display:flex;gap:8px">
         <select name="priority" class="fs-input" style="flex:1"><option value="P0">P0 紧急</option><option value="P1" selected>P1 重要</option><option value="P2">P2 普通</option></select>
         <input type="date" name="due_date" class="fs-input" style="flex:1" value="2026-12-12">
       </div>
-      <button type="submit" class="fs-btn primary" style="justify-content:center">创建任务</button>
+      <button type="submit" class="fs-btn primary" style="justify-content:center;height:38px">保存任务</button>
     </form>
   </div>
 </div>

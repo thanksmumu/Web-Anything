@@ -95,16 +95,16 @@
     <div class="sc-body">
       <div class="sc-chat-col">
         <div class="sc-messages" id="sc-messages">
-          <div class="sc-hist-link" onclick="appendAgent('暂无更早的历史咨询记录，当前会话已加密保护。')">点击查看历史消息</div>
+          <div class="sc-hist-link" data-sc-agent-msg="暂无更早的历史咨询记录，当前会话已加密保护。">点击查看历史消息</div>
           <div class="sc-msg">
             <span class="sc-avatar" style="width:28px;height:28px;font-size:13px;flex-shrink:0;">🎧</span>
             <div class="sc-bubble">
               您好，尊敬的黄金贵宾！我是携程智能客服助手，已为您接入酒店、机票、火车票及旅游度假专属服务通道。您可以直接输入问题，或点击右侧订单一键发送咨询：
               <div class="sc-quick-list">
-                <button type="button" class="sc-quick-btn" onclick="sendText('酒店订单如何免费取消或修改入住日期？')">酒店取消/改期</button>
-                <button type="button" class="sc-quick-btn" onclick="sendText('机票退票手续费怎么计算？')">机票退改签</button>
-                <button type="button" class="sc-quick-btn" onclick="sendText('怎么开具增值税电子发票？')">开发票指引</button>
-                <button type="button" class="sc-quick-btn" onclick="sendText('帮我转接人工客服专员')">转人工客服</button>
+                <button type="button" class="sc-quick-btn" data-sc-send="酒店订单如何免费取消或修改入住日期？">酒店取消/改期</button>
+                <button type="button" class="sc-quick-btn" data-sc-send="机票退票手续费怎么计算？">机票退改签</button>
+                <button type="button" class="sc-quick-btn" data-sc-send="怎么开具增值税电子发票？">开发票指引</button>
+                <button type="button" class="sc-quick-btn" data-sc-send="帮我转接人工客服专员">转人工客服</button>
               </div>
             </div>
           </div>
@@ -113,8 +113,8 @@
         <form class="sc-composer" id="sc-form">
           <div class="sc-toolbar">
             <span>😊</span>
-            <span style="cursor:pointer;" onclick="sendText('帮我转接人工客服专员')">👤 转人工</span>
-            <span style="cursor:pointer;" onclick="sendText('查询我的积分和优惠券规则')">🎁 积分/优惠券</span>
+            <span style="cursor:pointer;" data-sc-send="帮我转接人工客服专员">👤 转人工</span>
+            <span style="cursor:pointer;" data-sc-send="查询我的积分和优惠券规则">🎁 积分/优惠券</span>
           </div>
           <textarea id="sc-input" placeholder="请一句话描述您的问题（按 Enter 发送）"></textarea>
           <div class="sc-send-row">
@@ -136,7 +136,7 @@
               </div>
               <strong>{{ o.title }}</strong>
               <div style="color:#66758c;">{{ o.travel_date }} · ¥{{ '%g'|format(o.total) }}</div>
-              <button type="button" class="sc-ord-send" onclick="sendText('我想咨询订单 {{ o.id }}（{{ o.title }}），状态：{{ o.status }}')">发送此订单咨询</button>
+              <button type="button" class="sc-ord-send" data-sc-send="我想咨询订单 {{ o.id }}（{{ o.title }}），状态：{{ o.status }}">发送此订单咨询</button>
             </div>
             {% endfor %}
           {% else %}
@@ -147,51 +147,6 @@
     </div>
   </div>
 
-  <script>
-    const box = document.getElementById('sc-messages');
-    const inp = document.getElementById('sc-input');
-    function appendUser(txt) {
-      const d = document.createElement('div');
-      d.className = 'sc-msg user';
-      d.innerHTML = `<div class="sc-bubble"></div>`;
-      d.querySelector('.sc-bubble').textContent = txt;
-      box.appendChild(d);
-      box.scrollTop = box.scrollHeight;
-    }
-    function appendAgent(txt) {
-      const d = document.createElement('div');
-      d.className = 'sc-msg';
-      d.innerHTML = `<span class="sc-avatar" style="width:28px;height:28px;font-size:13px;flex-shrink:0;">🎧</span><div class="sc-bubble"></div>`;
-      d.querySelector('.sc-bubble').textContent = txt;
-      box.appendChild(d);
-      box.scrollTop = box.scrollHeight;
-    }
-    function replyFor(txt) {
-      if (txt.includes('人工')) return '已为您优先接入黄金贵宾人工专席（工号 8026，预计等待 < 15 秒），您也可直接拨打 95010 贵宾专线。';
-      if (txt.includes('发票')) return '您可以在「我的携程 → 发票抬头」维护抬头信息，并在对应订单详情页点击「申请开票」，电子发票将在 24 小时内发送至您的邮箱。';
-      if (txt.includes('机票') || txt.includes('退票') || txt.includes('改签')) return '国内机票退改签费按航司舱位规则执行；您可以前往「全部订单 → 订单详情」点击「申请退款/改签」，系统将实时试算可退金额。';
-      if (txt.includes('酒店') || txt.includes('取消') || txt.includes('入住')) return '标注「免费取消」的酒店订单在入住当日 18:00 前均可全额无损取消，支持在订单详情页一键操作退款或修改入住日期。';
-      if (txt.includes('订单')) return '已收到您的订单卡片！经核实该订单保障正常生效中，如需办理改期、退单或发票开具，请直接告诉我您的具体诉求。';
-      return '已收到您的咨询：「' + txt + '」。建议您可前往对应订单详情页自助办理，或点击「转人工」由专属客服为您一对一处理。';
-    }
-    function sendText(txt) {
-      const clean = (txt || '').trim();
-      if (!clean) return;
-      appendUser(clean);
-      setTimeout(() => appendAgent(replyFor(clean)), 260);
-    }
-    document.getElementById('sc-form').addEventListener('submit', e => {
-      e.preventDefault();
-      sendText(inp.value);
-      inp.value = '';
-    });
-    inp.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendText(inp.value);
-        inp.value = '';
-      }
-    });
-  </script>
+  <script src="/assets/web_page_widgets.js" defer></script>
 </body>
 </html>

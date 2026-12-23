@@ -1,38 +1,137 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
-{% block header %}
-<header class="fm-header">
-  <a href="/m/workplace" class="fm-ico-btn" aria-label="返回工作台"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-  <div class="fm-title">视频会议</div>
-  <button type="button" class="fs-btn sm primary" data-open-modal="m-meeting-modal">{{ ic.plus(12) }} 发起</button>
-</header>
+{% block page_title %}视频会议{% endblock %}
+{% block header_actions %}
+<a href="/m/search" class="fm-ico-btn" aria-label="搜索会议">{{ ic.search(21) }}</a>
+<button type="button" class="fm-ico-btn" data-open-sheet="m-settings-sheet" aria-label="会议设置">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+</button>
 {% endblock %}
 {% block content %}
-<section style="padding-top:6px">
+<!-- 1:1 Feishu 8.12.6 Video Meetings 6-Action Grid (12_meetings_tab.png) -->
+<section class="fm-vc-actions" aria-label="视频会议快捷入口">
+  <button type="button" class="fm-vc-act" data-open-modal="m-meeting-modal">
+    <span class="fm-vc-sq"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="5.5" width="13.5" height="13" rx="2.8"/><path d="M17 10.2l4.8-2.7v9L17 13.8v-3.6z"/></svg></span>
+    <span>发起会议</span>
+  </button>
+  <button type="button" class="fm-vc-act" data-open-modal="m-join-meeting-modal">
+    <span class="fm-vc-sq"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 7.5v9M7.5 12h9" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+    <span>加入会议</span>
+  </button>
+  <a href="/m/calendar" class="fm-vc-act">
+    <span class="fm-vc-sq orange"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M3 9.5h18" stroke="#fff" stroke-width="1.8"/><circle cx="8.5" cy="13.8" r="1.2" fill="#fff"/><circle cx="12" cy="13.8" r="1.2" fill="#fff"/><circle cx="15.5" cy="13.8" r="1.2" fill="#fff"/></svg></span>
+    <span>预约会议</span>
+  </a>
+  <a href="/m/docs?tab=minutes" class="fm-vc-act">
+    <span class="fm-vc-sq purple"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 14l2.5-5M11.5 16l3-8M17.5 15l2-3.5"/></svg></span>
+    <span>妙记</span>
+  </a>
+  <a href="/m/docs/doc_meeting_notes" class="fm-vc-act">
+    <span class="fm-vc-sq"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5.5 7.2h11.5M5.5 12h7.5M5.5 16.8h11.5"/><path d="M18 9.8l1.1 2.2 2.2 1.1-2.2 1.1-1.1 2.2-1.1-2.2-2.2-1.1 2.2-1.1z" fill="currentColor" stroke="none"/></svg></span>
+    <span>智能纪要</span>
+  </a>
+  <button type="button" class="fm-vc-act" data-join-meeting-id="{{ meetings[0].id if meetings else 1 }}">
+    <span class="fm-vc-sq"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9.5c3-3 12-3 15 0l-2 3c-1.5-1-3-1.2-3-1.2v2.2H9.5v-2.2s-1.5.2-3 1.2l-2-3z"/><rect x="6.5" y="13.5" width="11" height="5.5" rx="2.2"/></svg></span>
+    <span>电话</span>
+  </button>
+</section>
+
+<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--fm-line);font-size:13px;background:var(--fm-bg)">
+  <span style="color:var(--fm-text-2)">我的权益</span>
+  <span style="color:var(--fm-text-2)">星辰研究院企业版 · 剩余不限时长 ›</span>
+</div>
+
+<div class="fm-sec-gap"></div>
+
+<!-- 1:1 Feishu 8.12.6 Compact Frosted-Thumbnail History Feed (12_meetings_tab.png) -->
+<section style="background:var(--fm-bg)">
+  <div style="padding:14px 16px 6px;font-size:16px;font-weight:700">历史记录</div>
   {% for m in meetings %}
-  <article class="fm-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-      <strong style="font-size:14.5px">{{ m.title }}</strong>
-      <span class="fs-tag {% if m.status == 'live' %}green{% else %}orange{% endif %}">{{ '进行中' if m.status == 'live' else '已预约' }}</span>
-    </div>
-    <div style="font-size:12px;color:#646a73;margin-bottom:8px">会议号：{{ m.meeting_code }} · 主持人：{{ m.host_name }} · {{ m.start_time }}</div>
-    <div style="display:flex;gap:8px">
-      <a href="/m/docs?tab=minutes" class="fs-btn sm" style="flex:1;justify-content:center">查看飞书妙记</a>
-      <a href="/m/calendar" class="fs-btn sm primary" style="flex:1;justify-content:center">日历详情</a>
+  <article class="fm-vc-item" style="border-bottom:0;padding:10px 16px" data-meeting-card="{{ m.id }}">
+    <button type="button" class="fm-vc-thumb" data-join-meeting-id="{{ m.id }}" style="width:108px;height:68px;border:0;cursor:pointer;background:linear-gradient(145deg,#f6f7f9 0%,#e2e5ec 52%,#cfd4de 100%)">
+      <span style="position:absolute;right:5px;bottom:5px;width:18px;height:16px;border-radius:4px;background:rgba(100,106,115,0.65);display:inline-flex;align-items:center;justify-content:center">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M6 15l2.5-6M12 17l3-10M18 15l2-4"/></svg>
+      </span>
+    </button>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+        <span style="font-size:15px;font-weight:500;color:var(--fm-text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ m.title }}</span>
+        <span class="fm-badge-tag {% if m.status == 'live' %}ext{% else %}ext{% endif %}" data-meeting-status-badge>
+          {% if m.status == 'live' %}进行中{% elif m.status == 'scheduled' %}已预约{% else %}纪要{% endif %}
+        </span>
+      </div>
+      <div style="font-size:12.5px;color:var(--fm-text-3);display:flex;align-items:center;gap:6px;margin-bottom:3px">
+        <span>{{ m.start_label }}</span>
+        <a href="/m/docs/doc_meeting_notes" style="color:#2b65f6;display:inline-flex" aria-label="打开纪要">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="13" height="17" rx="2"/><path d="M7.5 8h6M7.5 11.5h4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </a>
+      </div>
+      <div style="font-size:11.5px;color:var(--fm-text-3);margin-bottom:4px">会议号：{{ m.code }} · 主持人：{{ m.host_name }}</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:10.5px;color:#646a73;background:#f0f1f4;padding:1.5px 6px;border-radius:4px">重复日程合集</span>
+        {% if m.status != 'ended' %}
+        <button type="button" data-join-meeting-id="{{ m.id }}" style="border:0;background:var(--fm-blue-soft);color:var(--fm-blue-deep);border-radius:4px;padding:1.5px 8px;font-size:11px;font-weight:600;cursor:pointer">进入会议</button>
+        {% endif %}
+      </div>
     </div>
   </article>
   {% else %}
-  <div class="fm-card" style="text-align:center;color:#8f959e;padding:28px 12px">暂无视频会议</div>
+  <div style="padding:36px 16px;text-align:center;color:var(--fm-text-3)">暂无视频会议记录</div>
   {% endfor %}
 </section>
 
+<!-- Start New Video Meeting Modal -->
 <div class="fs-modal-bg" id="m-meeting-modal">
   <div class="fs-modal">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>发起视频会议</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
-    <form id="new-meeting-form" style="display:flex;flex-direction:column;gap:8px">
-      <input type="text" name="title" class="fs-input" placeholder="会议主题，例如：线上架构对齐会" required>
-      <button type="submit" class="fs-btn primary" style="justify-content:center">立即创建会议号</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>发起视频会议</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+    <form id="new-meeting-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="输入会议主题，例如：线上推理网关对齐会" required>
+      <button type="submit" class="fs-btn primary" style="justify-content:center;height:38px">开始会议</button>
     </form>
+  </div>
+</div>
+
+<!-- Join By Meeting Code Modal -->
+<div class="fs-modal-bg" id="m-join-meeting-modal">
+  <div class="fs-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>加入视频会议</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+    <form id="join-meeting-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="code" class="fs-input" placeholder="输入 9 位会议号，例如：839-402-918" value="{{ meetings[0].code if meetings else '839-402-918' }}" required>
+      <button type="submit" class="fs-btn primary" style="justify-content:center;height:38px">加入会议</button>
+    </form>
+  </div>
+</div>
+
+<!-- Fullscreen Live Video Meeting Control Room -->
+<div class="fm-live-room" id="fm-live-room" data-active-meeting-id="">
+  <div style="padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.1)">
+    <div>
+      <div id="vc-room-title" style="font-size:15px;font-weight:600">视频会议</div>
+      <div style="font-size:11.5px;color:#9ca3af;margin-top:2px">会议号：<span id="vc-room-code"></span> · <span id="vc-room-timer">00:08</span></div>
+    </div>
+    <button type="button" id="vc-room-minimize" style="border:1px solid rgba(255,255,255,0.25);background:transparent;color:#fff;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer">收起</button>
+  </div>
+
+  <div id="vc-share-banner" style="display:none;background:#1d4ed8;color:#fff;padding:7px 14px;font-size:12px;text-align:center">正在共享屏幕：星云引擎 v3.2 架构压测监控面板</div>
+
+  <div id="vc-stage-grid" style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px;align-content:center">
+    <div style="background:#20242c;border-radius:12px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px solid #3370ff">
+      {{ ic.avatar(current_user.avatar_url, current_user.avatar_bg, current_user.avatar_text, 54, 18) }}
+      <span style="font-size:13px">{{ current_user.name }}（我）</span>
+      <span id="vc-my-state" style="font-size:11px;color:#34c724">麦克风已开启</span>
+    </div>
+    <div style="background:#20242c;border-radius:12px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px">
+      <span class="fs-avatar" style="width:54px;height:54px;background:#00A870;font-size:18px">明远</span>
+      <span style="font-size:13px">周明远</span>
+      <span style="font-size:11px;color:#9ca3af">正在发言</span>
+    </div>
+  </div>
+
+  <div style="padding:14px 12px 24px;background:#1b1e24;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">
+    <button type="button" id="vc-toggle-mic" style="border:0;background:#2a2e37;color:#fff;border-radius:10px;padding:10px 4px;font-size:12px;cursor:pointer">静音</button>
+    <button type="button" id="vc-toggle-cam" style="border:0;background:#2a2e37;color:#fff;border-radius:10px;padding:10px 4px;font-size:12px;cursor:pointer">开启视频</button>
+    <button type="button" id="vc-toggle-share" style="border:0;background:#2a2e37;color:#fff;border-radius:10px;padding:10px 4px;font-size:12px;cursor:pointer">共享屏幕</button>
+    <button type="button" id="vc-end-btn" style="border:0;background:#f54a45;color:#fff;border-radius:10px;padding:10px 4px;font-size:12px;font-weight:600;cursor:pointer">结束会议</button>
   </div>
 </div>
 {% endblock %}

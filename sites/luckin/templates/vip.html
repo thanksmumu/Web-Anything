@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}瑞王卡 · 瑞幸咖啡{% endblock %}
+{% block content %}
+<div class="lk-vip-wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h1 style="margin:0;font-size:20px;font-weight:900;color:#1b2654">瑞王卡</h1>
+    <a href="/coupons" style="font-size:12px;color:#0022ab;font-weight:700">我的卡券 ›</a>
+  </div>
+
+  <img class="lk-vip-card-img" src="/static/img/vip_card_hero.jpg" alt="瑞王卡会员">
+
+  <div style="text-align:center;font-size:15px;font-weight:800;margin:8px 0 12px;color:#1f232b">
+    👑 超值权益 到店专享
+  </div>
+
+  <section class="lk-panel">
+    <div style="display:flex;align-items:center;gap:6px">
+      <span style="background:#1c212c;color:#f5d79b;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px">超值特权</span>
+      <strong style="font-size:15px">全场饮品9.9元</strong>
+    </div>
+    <div class="lk-ticket">
+      <div style="font-size:28px;font-weight:900;color:#1b1f29"><small style="font-size:14px">¥</small>9.9</div>
+      <div>
+        <div style="font-size:14px;font-weight:800">饮品兑换券</div>
+        <div style="font-size:11px;color:#7e8490">大杯可用 限定饮品除外</div>
+      </div>
+      <div style="font-weight:900;font-size:16px">×2<small style="font-size:11px;font-weight:600">张/30天</small></div>
+    </div>
+  </section>
+
+  <section class="lk-panel">
+    <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
+      <span style="background:#1c212c;color:#f5d79b;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px">天天特价</span>
+      <strong style="font-size:15px">9.9元起！爆品天天喝</strong>
+    </div>
+    <div class="lk-rec-row">
+      {% for d in vip_drinks %}
+      <a class="lk-rec-card" href="/sku/{{ d.slug }}">
+        <div class="lk-rec-name" style="margin-bottom:4px">{{ d.name }}</div>
+        <img src="{{ d.img }}" alt="{{ d.name }}">
+        <div style="font-size:10px;color:#9c7442;background:#fbf4ea;border-radius:4px;display:inline-block;padding:1px 5px">会员价</div>
+        <div class="lk-rec-price" style="color:#1b1f29">¥{{ d.price }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="lk-panel">
+    {% if profile.vip_active %}
+    <div style="text-align:center;padding:10px 0">
+      <div style="font-size:16px;font-weight:900;color:#0022ab;margin-bottom:4px">✓ 瑞王卡已生效（{{ profile.vip_plan }}）</div>
+      <div style="font-size:12px;color:#7e8490;margin-bottom:12px">您的 9.9 元饮品兑换券已发放到账户</div>
+      <a href="/menu" class="lk-btn-blue" style="display:inline-flex;align-items:center;padding:0 28px">立即去喝一杯</a>
+    </div>
+    {% else %}
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:10px;margin-bottom:12px">
+      <button type="button" class="lk-sku-opt selected" data-vip-plan="连续包月 ¥9.90" style="text-align:left">
+        <span class="lk-sku-ribbon" style="background:#e84118">爆款天天9.9起</span>
+        <span class="lk-sku-opt-main">连续包月 ¥9.90</span>
+        <span class="lk-sku-opt-sub">到期以¥9.9自动续费30天 可随时取消</span>
+      </button>
+      <button type="button" class="lk-sku-opt" data-vip-plan="月卡 ¥15.90" style="text-align:left">
+        <span class="lk-sku-opt-main">月卡 ¥15.90</span>
+        <span class="lk-sku-opt-sub" style="text-decoration:line-through">¥19.90</span>
+      </button>
+    </div>
+    <button type="button" id="lk-vip-activate" class="lk-btn-blue" style="width:100%">开通连续包月 ¥9.90</button>
+    <label style="display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11.5px;color:#6b7280">
+      <input type="checkbox" id="lk-vip-agree" checked>
+      <span>开通会员代表接受《付费会员服务协议》《自动续费说明》</span>
+    </label>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

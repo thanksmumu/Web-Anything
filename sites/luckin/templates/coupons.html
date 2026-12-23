@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}我的优惠券 · 瑞幸咖啡{% endblock %}
+{% block content %}
+<header class="lk-topbar">
+  <a href="/mine" class="lk-back" aria-label="返回我的">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+  </a>
+  <div class="lk-topbar-title">我的优惠券</div>
+  <span style="width:34px"></span>
+</header>
+
+<nav class="lk-pill-tabs" aria-label="优惠券分类">
+  <a href="/coupons?tab=drink" class="{% if tab == 'drink' %}active{% endif %}">饮品/食品/配送券</a>
+  <a href="/coupons?tab=jixiang" class="{% if tab == 'jixiang' %}active{% endif %}">即享优惠券</a>
+  <a href="/coupons?tab=drink" class="">我的购券</a>
+</nav>
+
+{% set locked_list = coupons | selectattr('locked') | list %}
+{% if locked_list %}
+<section style="margin:10px 12px;background:linear-gradient(135deg,#7cb4ff,#a4d2ff);border-radius:14px;padding:12px;color:#fff">
+  <div style="font-size:13px;font-weight:700;margin-bottom:8px">领优惠券</div>
+  <div style="background:#fff;color:#1b1f29;border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div style="background:#fff0eb;color:#e84118;font-weight:900;padding:8px 10px;border-radius:8px;font-size:16px">9.9元</div>
+    <div style="flex:1">
+      <div style="font-size:14px;font-weight:800">饮品兑换券</div>
+      <div style="font-size:11px;color:#7e8490">仅需邀请 1 位好友即可解锁</div>
+    </div>
+    <button type="button" data-unlock-coupon="{{ locked_list[0].id }}" style="background:#e84118;color:#fff;border:0;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer">立即解锁</button>
+  </div>
+</section>
+{% endif %}
+
+{% for c in coupons %}
+<article class="lk-coupon-card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span style="font-size:10.5px;background:#f7e9d4;color:#8e612a;padding:1px 6px;border-radius:4px;font-weight:700">{{ c.tag }}</span>
+    <span style="font-size:10.5px;background:#fff1ed;color:#e84118;padding:1px 6px;border-radius:4px;font-weight:700">{{ c.badge }}</span>
+  </div>
+  <div class="lk-coupon-row">
+    <div class="lk-coupon-amt">{{ c.amount_label }}<small>{{ c.unit_label }}</small></div>
+    <div style="flex:1">
+      <div style="font-size:15px;font-weight:800">{{ c.title }}</div>
+      <div style="font-size:11.5px;color:#e84118;margin-top:3px">有效期至{{ c.expires_at }}</div>
+    </div>
+    {% if c.status == 'used' %}
+    <span style="font-size:12px;color:#9aa0aa;font-weight:700">已使用</span>
+    {% elif c.locked %}
+    <button type="button" data-unlock-coupon="{{ c.id }}" style="background:#e84118;color:#fff;border:0;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer">立即解锁</button>
+    {% else %}
+    <button type="button" data-use-coupon="{{ c.id }}" style="background:#c9a870;color:#fff;border:0;border-radius:99px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer">去使用</button>
+    {% endif %}
+  </div>
+  <div style="margin-top:10px;padding-top:8px;border-top:1px solid #f2f3f6;font-size:11px;color:#8c929d">{{ c.store_note }}</div>
+</article>
+{% endfor %}
+<div style="text-align:center;color:#9aa0aa;font-size:12px;padding:16px 0">已经全部加载完成</div>
+{% endblock %}

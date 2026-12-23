@@ -173,6 +173,8 @@ def _load_conversations(conn: Any) -> list[dict[str, Any]]:
             "SELECT * FROM conversations ORDER BY is_pinned DESC, updated_at DESC, id ASC"
         ).fetchall()
     ]
+    anchor_row = conn.execute("SELECT COALESCE(MAX(created_at), 0) FROM messages").fetchone()
+    anchor_day = datetime.fromtimestamp(int(anchor_row[0])).strftime("%Y-%m-%d") if anchor_row and anchor_row[0] else ""
     for c in rows:
         last = conn.execute(
             """SELECT m.content, m.created_at, u.name AS sender_name
@@ -182,10 +184,16 @@ def _load_conversations(conn: Any) -> list[dict[str, Any]]:
         ).fetchone()
         if last:
             c["last_preview"] = f"{last['sender_name']}: {last['content']}" if c["kind"] == "group" else last["content"]
-            c["last_time"] = fmt_hm(last["created_at"])
+            ts_val = int(last["created_at"])
         else:
             c["last_preview"] = c["description"]
-            c["last_time"] = fmt_hm(c["updated_at"])
+            ts_val = int(c["updated_at"] or 0)
+        c["last_time"] = fmt_hm(ts_val)
+        if ts_val:
+            dt = datetime.fromtimestamp(ts_val)
+            c["last_time_mobile"] = dt.strftime("%H:%M") if dt.strftime("%Y-%m-%d") == anchor_day else f"{dt.month}月{dt.day}日"
+        else:
+            c["last_time_mobile"] = "18:40"
     return rows
 
 
@@ -202,6 +210,8 @@ def _load_messages(conn: Any, conv_id: int) -> list[dict[str, Any]]:
     ]
     by_id = {m["id"]: m for m in rows}
     threads_map: dict[int, list[dict[str, Any]]] = {}
+    prev_top_day = ""
+    prev_top_ts = 0
     for m in rows:
         try:
             m["reactions"] = json.loads(m.get("reactions_json") or "{}")
@@ -237,7 +247,23 @@ def _load_messages(conn: Any, conv_id: int) -> list[dict[str, Any]]:
             er = conn.execute("SELECT rsvp_status FROM calendar_events WHERE id = ?", (m["card"]["event_id"],)).fetchone()
             if er:
                 m["card"]["rsvp_status"] = er["rsvp_status"]
-        m["time_str"] = fmt_hm(m.get("created_at"))
+        ts_int = int(m.get("created_at") or 0)
+        m["time_str"] = fmt_hm(ts_int)
+        m["full_time_str"] = fmt_mdhm(ts_int)
+        if not m.get("reply_to_id") and ts_int:
+            dt = datetime.fromtimestamp(ts_int)
+            day_key = dt.strftime("%Y-%m-%d")
+            if day_key != prev_top_day:
+                m["date_sep_label"] = f"{dt.month}月{dt.day}日 {dt.strftime('%H:%M')}"
+                prev_top_day = day_key
+                prev_top_ts = ts_int
+            elif ts_int - prev_top_ts >= 3600:
+                m["date_sep_label"] = dt.strftime("%H:%M")
+                prev_top_ts = ts_int
+            else:
+                m["date_sep_label"] = ""
+        else:
+            m["date_sep_label"] = ""
     for m in rows:
         m["thread_replies"] = threads_map.get(m["id"], [])
         m["thread_count"] = len(m["thread_replies"])
@@ -912,7 +938,8 @@ def api_send_message(conv_id: int):
         conv = conn.execute("SELECT * FROM conversations WHERE id = ?", (conv_id,)).fetchone()
         if not conv:
             return jsonify({"ok": False, "error": "会话不存在"}), 404
-        now = int(time.time())
+        max_ts_row = conn.execute("SELECT COALESCE(MAX(created_at), 0) FROM messages WHERE conversation_id = ?", (conv_id,)).fetchone()
+        now = max(int(time.time()), int(max_ts_row[0] or 0) + 1)
         card_json = json.dumps(card_obj, ensure_ascii=False) if card_obj else ""
         cur = conn.execute(
             """INSERT INTO messages(conversation_id, sender_uid, msg_type, content, card_json, reactions_json, is_pinned, reply_to_id, surface, created_at)
@@ -949,6 +976,69 @@ def api_send_message(conv_id: int):
                 "reply_preview": reply_preview,
                 "surface": surface,
                 "time_str": fmt_hm(now),
+            },
+        })
+    finally:
+        conn.close()
+
+
+@app.route("/api/doubao/ask", methods=["POST"])
+def api_doubao_ask():
+    data = request.get_json(silent=True) or {}
+    prompt = str(data.get("prompt") or "").strip()[:1000]
+    surface = _req_surface(data)
+    if not prompt:
+        return jsonify({"ok": False, "error": "请输入问题或指令"}), 400
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        bot = conn.execute("SELECT * FROM users WHERE uid = 1090").fetchone()
+        max_ts_row = conn.execute("SELECT COALESCE(MAX(created_at), 0) FROM messages WHERE conversation_id = 6").fetchone()
+        now = max(int(time.time()), int(max_ts_row[0] or 0) + 1)
+        cur_u = conn.execute(
+            """INSERT INTO messages(conversation_id, sender_uid, msg_type, content, card_json, reactions_json, is_pinned, reply_to_id, surface, created_at)
+               VALUES (6, ?, 'text', ?, '', '{}', 0, NULL, ?, ?)""",
+            (user["uid"], prompt, surface, now),
+        )
+        pending_ap = int(conn.execute("SELECT COUNT(*) FROM approvals WHERE status = 'pending'").fetchone()[0])
+        open_tasks = int(conn.execute("SELECT COUNT(*) FROM tasks WHERE status != 'done' AND assignee_uid = ?", (user["uid"],)).fetchone()[0])
+        if "周报" in prompt:
+            reply_txt = "已为你汇总星辰研究院本周进展：1）星云引擎 v3.2 预发压测 128K P99 首字延迟降至 185ms，吞吐提升 38%；2）Q4 技术白皮书完成 12 家试点客户数据复核；下周重点推进 10% 灰度放量与 8 卡 A100 扩容。"
+        elif "审批" in prompt or "待办" in prompt or "日程" in prompt:
+            reply_txt = f"你当前共有 {pending_ap} 条待审批申请（含 AP-2026-081 8卡A100扩容）、{open_tasks} 项进行中任务，今日 15:00 在启明星 3F 有「v3.2 灰度发布评审与演练」。"
+        elif "纪要" in prompt or "灰度" in prompt:
+            reply_txt = "已提取《v3.2 灰度发布评审会》行动项：① 林知夏完成灰度回滚预案更新（已完成）；② 陆景行准备 8 卡扩容节点上线窗口；③ 周四下午启动 10% 生产流量灰度。"
+        else:
+            reply_txt = f"已检索星辰研究院知识库与多维表格：针对「{prompt[:28]}」，星云引擎 v3.2 当前核心可用率 99.98%，128K KV Cache 显存占用降低 35%，需要我同步写入云文档或创建跟进任务吗？"
+        cur_b = conn.execute(
+            """INSERT INTO messages(conversation_id, sender_uid, msg_type, content, card_json, reactions_json, is_pinned, reply_to_id, surface, created_at)
+               VALUES (6, 1090, 'text', ?, '', '{}', 0, NULL, 'system', ?)""",
+            (reply_txt, now + 1),
+        )
+        conn.execute("UPDATE conversations SET updated_at = ?, unread_count = 0 WHERE id = 6", (now + 1,))
+        record_sync_event(conn, surface, "doubao", "ask", f"豆包工作协作：{prompt[:18]}", entity_id="6", uid=user["uid"])
+        conn.commit()
+        return jsonify({
+            "ok": True,
+            "user_message": {
+                "id": cur_u.lastrowid,
+                "sender_uid": user["uid"],
+                "sender_name": user["name"],
+                "avatar_url": user.get("avatar_url") or "",
+                "avatar_bg": user["avatar_bg"],
+                "avatar_text": user["avatar_text"],
+                "content": prompt,
+                "time_str": fmt_hm(now),
+            },
+            "ai_message": {
+                "id": cur_b.lastrowid,
+                "sender_uid": 1090,
+                "sender_name": "豆包工作",
+                "avatar_url": "/static/feishu_cdn/bots/doubao_work.png",
+                "avatar_bg": bot["avatar_bg"] if bot else "#4E6EF2",
+                "avatar_text": "豆",
+                "content": reply_txt,
+                "time_str": fmt_hm(now + 1),
             },
         })
     finally:
@@ -1333,6 +1423,10 @@ def api_update_task(tid: int):
 def api_create_meeting():
     data = request.get_json(silent=True) or {}
     title = str(data.get("title") or "快速视频会议").strip()[:80]
+    status = str(data.get("status") or "live").strip()
+    if status not in ("live", "scheduled"):
+        status = "live"
+    start_label = str(data.get("start_label") or ("正在进行中" if status == "live" else "今天 19:00 – 19:45")).strip()[:40]
     surface = _req_surface(data)
     conn = get_conn()
     try:
@@ -1341,12 +1435,97 @@ def api_create_meeting():
         code = f"{secrets.randbelow(900)+100}-{secrets.randbelow(900)+100}-{secrets.randbelow(900)+100}"
         cur = conn.execute(
             """INSERT INTO meetings(code, title, host_uid, status, start_label, duration_min, participants_json, created_at)
-               VALUES (?, ?, ?, 'live', '正在进行中', 45, ?, ?)""",
-            (code, title, user["uid"], json.dumps([user["uid"], 1002]), now),
+               VALUES (?, ?, ?, ?, ?, 45, ?, ?)""",
+            (code, title, user["uid"], status, start_label, json.dumps([user["uid"], 1002, 1003]), now),
         )
         record_sync_event(conn, surface, "meetings", "create_meeting", f"发起视频会议「{title[:14]}」", entity_id=str(cur.lastrowid), uid=user["uid"])
         conn.commit()
-        return jsonify({"ok": True, "meeting_id": cur.lastrowid, "code": code})
+        return jsonify({
+            "ok": True,
+            "meeting_id": cur.lastrowid,
+            "code": code,
+            "title": title,
+            "host_name": user["name"],
+            "status": status,
+        })
+    finally:
+        conn.close()
+
+
+@app.route("/api/meetings/join", methods=["POST"])
+def api_join_meeting():
+    data = request.get_json(silent=True) or {}
+    code_raw = str(data.get("code") or "").strip()
+    mid = data.get("meeting_id")
+    surface = _req_surface(data)
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        row = None
+        if mid:
+            row = conn.execute(
+                "SELECT m.*, u.name AS host_name FROM meetings m JOIN users u ON u.uid = m.host_uid WHERE m.id = ?",
+                (int(mid),),
+            ).fetchone()
+        elif code_raw:
+            digits = "".join(ch for ch in code_raw if ch.isdigit())
+            formatted = f"{digits[:3]}-{digits[3:6]}-{digits[6:9]}" if len(digits) == 9 else code_raw
+            row = conn.execute(
+                "SELECT m.*, u.name AS host_name FROM meetings m JOIN users u ON u.uid = m.host_uid WHERE m.code = ? OR REPLACE(m.code, '-', '') = ?",
+                (formatted, digits or code_raw),
+            ).fetchone()
+        if not row:
+            return jsonify({"ok": False, "error": "未找到对应会议号"}), 404
+        m = dict(row)
+        try:
+            parts = json.loads(m.get("participants_json") or "[]")
+        except Exception:
+            parts = []
+        if user["uid"] not in parts:
+            parts.append(user["uid"])
+        next_status = "live" if m["status"] != "ended" else "live"
+        conn.execute(
+            "UPDATE meetings SET status = ?, participants_json = ? WHERE id = ?",
+            (next_status, json.dumps(parts), m["id"]),
+        )
+        members = [
+            dict(u)
+            for u in conn.execute(
+                f"SELECT uid, name, avatar_bg, avatar_text, avatar_url FROM users WHERE uid IN ({','.join('?' for _ in parts)})",
+                parts,
+            ).fetchall()
+        ] if parts else []
+        record_sync_event(conn, surface, "meetings", "join_meeting", f"加入会议 {m['code']}", entity_id=str(m["id"]), uid=user["uid"])
+        conn.commit()
+        return jsonify({
+            "ok": True,
+            "meeting": {
+                "id": m["id"],
+                "code": m["code"],
+                "title": m["title"],
+                "host_name": m["host_name"],
+                "status": next_status,
+                "participants": members,
+            },
+        })
+    finally:
+        conn.close()
+
+
+@app.route("/api/meetings/<int:mid>/end", methods=["POST"])
+def api_end_meeting(mid: int):
+    data = request.get_json(silent=True) or {}
+    surface = _req_surface(data)
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        row = conn.execute("SELECT * FROM meetings WHERE id = ?", (mid,)).fetchone()
+        if not row:
+            return jsonify({"ok": False, "error": "会议不存在"}), 404
+        conn.execute("UPDATE meetings SET status = 'ended', start_label = '刚刚结束 · 已生成纪要' WHERE id = ?", (mid,))
+        record_sync_event(conn, surface, "meetings", "end_meeting", f"结束视频会议 {row['code']}", entity_id=str(mid), uid=user["uid"])
+        conn.commit()
+        return jsonify({"ok": True, "meeting_id": mid, "status": "ended"})
     finally:
         conn.close()
 
@@ -1367,7 +1546,7 @@ def api_send_mail():
         cur = conn.execute(
             """INSERT INTO mails(folder, sender_name, sender_email, recipient_email, subject, preview, body, is_unread, is_starred, created_at)
                VALUES ('sent', ?, ?, ?, ?, ?, ?, 0, 0, ?)""",
-            (user["name"], user["email"], recipient, subject, body[:60], body, now),
+            (user["name"], user["email"], recipient, subject, body[:72], body, now),
         )
         record_sync_event(conn, surface, "mail", "send_mail", f"发送邮件「{subject[:14]}」", entity_id=str(cur.lastrowid), uid=user["uid"])
         conn.commit()
@@ -1378,11 +1557,41 @@ def api_send_mail():
 
 @app.route("/api/mail/<int:mid>/read", methods=["POST"])
 def api_read_mail(mid: int):
+    data = request.get_json(silent=True) or {}
     conn = get_conn()
     try:
-        conn.execute("UPDATE mails SET is_unread = 0 WHERE id = ?", (mid,))
+        row = conn.execute("SELECT is_unread FROM mails WHERE id = ?", (mid,)).fetchone()
+        if not row:
+            return jsonify({"ok": False, "error": "邮件不存在"}), 404
+        if "is_unread" in data:
+            next_unread = 1 if data.get("is_unread") else 0
+        elif data.get("toggle"):
+            next_unread = 0 if row["is_unread"] else 1
+        else:
+            next_unread = 0
+        conn.execute("UPDATE mails SET is_unread = ? WHERE id = ?", (next_unread, mid))
         conn.commit()
-        return jsonify({"ok": True})
+        unread_total = int(conn.execute("SELECT COUNT(*) FROM mails WHERE folder = 'inbox' AND is_unread = 1").fetchone()[0])
+        return jsonify({"ok": True, "mail_id": mid, "is_unread": bool(next_unread), "unread_mails": unread_total})
+    finally:
+        conn.close()
+
+
+@app.route("/api/mail/<int:mid>/star", methods=["POST"])
+def api_star_mail(mid: int):
+    data = request.get_json(silent=True) or {}
+    surface = _req_surface(data)
+    conn = get_conn()
+    try:
+        user = get_current_user(conn)
+        row = conn.execute("SELECT subject, is_starred FROM mails WHERE id = ?", (mid,)).fetchone()
+        if not row:
+            return jsonify({"ok": False, "error": "邮件不存在"}), 404
+        nxt = 0 if row["is_starred"] else 1
+        conn.execute("UPDATE mails SET is_starred = ? WHERE id = ?", (nxt, mid))
+        record_sync_event(conn, surface, "mail", "star_mail", f"{'星标' if nxt else '取消星标'}邮件「{row['subject'][:14]}」", entity_id=str(mid), uid=user["uid"])
+        conn.commit()
+        return jsonify({"ok": True, "mail_id": mid, "is_starred": bool(nxt)})
     finally:
         conn.close()
 

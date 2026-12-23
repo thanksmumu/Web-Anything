@@ -26,7 +26,7 @@
   {% for v in videos %}
   <article class="m-card" data-card-bvid="{{ v.bvid }}">
     <a class="m-thumb" href="/m/video/{{ v.bvid }}">
-      <img src="{{ v.cover }}" alt="{{ v.title }}">
+      <img src="{{ v.cover }}" alt="{{ v.title }}" decoding="async"{% if loop.index > 6 %} loading="lazy"{% endif %}>
       <div class="m-thumb-bar">
         <span class="m-thumb-stat">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
         <span class="m-thumb-stat">{{ ic.dm_stat() }}<span>{{ v.danmaku_count | fmt_count }}</span></span>

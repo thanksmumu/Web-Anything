@@ -4,6 +4,139 @@
   const syncChan = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('bili-triple-sync') : null;
   let livePlayerApi = null;
 
+  // Per-frame Navigation Stack & Last Main Shell Page (preserves 热门 / 动态 / 搜索 / 我的 / 直播 / 追番)
+  const D_NAV_KEY = `bili_d_nav_v1_${window.name || 'main'}`;
+  const D_LAST_MAIN_KEY = `bili_d_last_main_v1_${window.name || 'main'}`;
+  function dCurUrl() {
+    return (location.pathname || '/desktop') + (location.search || '');
+  }
+  function isDesktopPlayerUrl(url) {
+    let p = String(url || '').split('?')[0];
+    if (p.startsWith('/wa/bilibili/')) p = p.slice('/wa/bilibili'.length);
+    return p.startsWith('/desktop/video/') || p.startsWith('/desktop/live/') || p.startsWith('/desktop/pgc/');
+  }
+  function dNavType() {
+    try {
+      const entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+      if (entries && entries.length && entries[0].type) return entries[0].type;
+    } catch (_) {}
+    return 'navigate';
+  }
+  function readDNav() {
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem(D_NAV_KEY) || 'null');
+      if (parsed && Array.isArray(parsed.entries) && typeof parsed.pos === 'number') {
+        const list = parsed.entries.slice(-50);
+        const shift = parsed.entries.length - list.length;
+        const pos = Math.max(0, Math.min(list.length - 1, parsed.pos - shift));
+        return { entries: list, pos };
+      }
+    } catch (_) {}
+    return { entries: [], pos: -1 };
+  }
+  function saveDNav(nav) {
+    try {
+      if (nav.entries.length > 50) {
+        const drop = nav.entries.length - 50;
+        nav.entries = nav.entries.slice(drop);
+        nav.pos = Math.max(0, nav.pos - drop);
+      }
+      sessionStorage.setItem(D_NAV_KEY, JSON.stringify(nav));
+    } catch (_) {}
+  }
+  function syncDNav(forceBackForward = false) {
+    const cur = dCurUrl();
+    const nav = readDNav();
+    const isBF = forceBackForward || dNavType() === 'back_forward';
+    if (!nav.entries.length) {
+      nav.entries = [cur];
+      nav.pos = 0;
+    } else if (nav.entries[nav.pos] === cur) {
+      // Already aligned with browser history cursor
+    } else if (isBF) {
+      let matched = -1;
+      for (let d = 1; d < nav.entries.length; d += 1) {
+        if (nav.pos - d >= 0 && nav.entries[nav.pos - d] === cur) { matched = nav.pos - d; break; }
+        if (nav.pos + d < nav.entries.length && nav.entries[nav.pos + d] === cur) { matched = nav.pos + d; break; }
+      }
+      if (matched >= 0) {
+        nav.pos = matched;
+      } else {
+        nav.entries = nav.entries.slice(0, nav.pos + 1);
+        nav.entries.push(cur);
+        nav.pos = nav.entries.length - 1;
+      }
+    } else {
+      nav.entries = nav.entries.slice(0, nav.pos + 1);
+      nav.entries.push(cur);
+      nav.pos = nav.entries.length - 1;
+    }
+    saveDNav(nav);
+    if (!isDesktopPlayerUrl(cur)) {
+      try { sessionStorage.setItem(D_LAST_MAIN_KEY, cur); } catch (_) {}
+    }
+    return nav;
+  }
+  syncDNav(false);
+  window.addEventListener('pageshow', (ev) => {
+    if (ev.persisted) syncDNav(true);
+  });
+
+  function goDesktopBack(fallbackHref, skipSamePath = false, stayIfRoot = false) {
+    const nav = readDNav();
+    const curPath = location.pathname || '/desktop';
+    for (let i = nav.pos - 1; i >= 0; i -= 1) {
+      const target = String(nav.entries[i] || '');
+      const targetPath = target.split('?')[0];
+      if (skipSamePath && targetPath === curPath) continue;
+      const steps = nav.pos - i;
+      nav.pos = i;
+      saveDNav(nav);
+      window.history.go(-steps);
+      return;
+    }
+    if (stayIfRoot && (curPath === '/desktop' || curPath === '/desktop/')) {
+      return;
+    }
+    const fallback = fallbackHref || '/desktop';
+    if (fallback !== dCurUrl()) {
+      location.assign(fallback);
+    }
+  }
+
+  function goDesktopHomeBack(fallbackHref) {
+    const nav = readDNav();
+    for (let i = nav.pos - 1; i >= 0; i -= 1) {
+      const target = String(nav.entries[i] || '');
+      if (!isDesktopPlayerUrl(target)) {
+        const steps = nav.pos - i;
+        nav.pos = i;
+        saveDNav(nav);
+        window.history.go(-steps);
+        return;
+      }
+    }
+    let lastMain = '';
+    try { lastMain = sessionStorage.getItem(D_LAST_MAIN_KEY) || ''; } catch (_) {}
+    const dest = lastMain || fallbackHref || '/desktop';
+    if (dest !== dCurUrl()) {
+      location.assign(dest);
+    }
+  }
+
+  function goDesktopForward(fallbackHref) {
+    const nav = readDNav();
+    if (nav.pos + 1 < nav.entries.length) {
+      nav.pos += 1;
+      saveDNav(nav);
+      window.history.forward();
+      return;
+    }
+    if (fallbackHref && fallbackHref !== dCurUrl()) {
+      location.assign(fallbackHref);
+    }
+  }
+
   function initTheme() {
     const params = new URLSearchParams(location.search);
     const forced = params.get('theme');
@@ -368,10 +501,17 @@
       const speedBtn = document.getElementById('d-speed-btn');
 
       let playing = true;
+      let userPaused = false;
+      let autoplayTimer = null;
       let dmEnabled = true;
       let curSec = Number(stage.dataset.resume || 0);
       const speeds = [1, 1.25, 1.5, 2];
       let speedIdx = 0;
+
+      function setPausedUi(isPaused) {
+        stage.classList.toggle('is-paused', Boolean(isPaused));
+        if (playBtn) playBtn.textContent = isPaused ? '▶' : '⏸';
+      }
 
       function mappedDmSec(rawSec) {
         const s = Number(rawSec || 0);
@@ -513,11 +653,12 @@
         });
         videoEl.addEventListener('play', () => {
           playing = true;
-          if (playBtn) playBtn.textContent = '⏸';
+          userPaused = false;
+          setPausedUi(false);
         });
         videoEl.addEventListener('pause', () => {
           playing = false;
-          if (playBtn) playBtn.textContent = '▶';
+          setPausedUi(true);
         });
         const ensureDesktopVideoSrc = () => {
           if (!videoEl.getAttribute('src') && videoEl.dataset.src) {
@@ -526,22 +667,30 @@
         };
         // Auto-start real video gently after load settles so poster renders immediately and networkidle stays clean
         const startAutoplay = () => {
+          autoplayTimer = null;
+          if (userPaused) return;
           ensureDesktopVideoSrc();
           if (!videoEl.paused) return;
           const tryAutoplay = videoEl.play();
           if (tryAutoplay && typeof tryAutoplay.catch === 'function') {
             tryAutoplay.catch(() => {
+              if (userPaused) return;
               videoEl.muted = true;
               if (unmutePill) unmutePill.style.display = 'inline-flex';
               videoEl.play().catch(() => {
+                if (userPaused) return;
                 playing = false;
-                if (playBtn) playBtn.textContent = '▶';
+                setPausedUi(true);
               });
             });
           }
         };
-        if (document.readyState === 'complete') setTimeout(startAutoplay, 850);
-        else window.addEventListener('load', () => setTimeout(startAutoplay, 850), { once: true });
+        const scheduleAutoplay = () => {
+          if (userPaused) return;
+          autoplayTimer = setTimeout(startAutoplay, 850);
+        };
+        if (document.readyState === 'complete') scheduleAutoplay();
+        else window.addEventListener('load', scheduleAutoplay, { once: true });
         if (unmutePill) {
           unmutePill.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -573,18 +722,37 @@
 
       function togglePlay() {
         if (videoEl) {
-          if (!videoEl.getAttribute('src') && videoEl.dataset.src) {
-            videoEl.setAttribute('src', videoEl.dataset.src);
-          }
-          if (videoEl.paused) {
-            videoEl.play().catch(() => {});
-          } else {
+          const isCurrentlyPlaying = !videoEl.paused || (!userPaused && autoplayTimer !== null);
+          if (isCurrentlyPlaying) {
+            userPaused = true;
+            if (autoplayTimer) { clearTimeout(autoplayTimer); autoplayTimer = null; }
+            playing = false;
             videoEl.pause();
+            setPausedUi(true);
+          } else {
+            userPaused = false;
+            if (!videoEl.getAttribute('src') && videoEl.dataset.src) {
+              videoEl.setAttribute('src', videoEl.dataset.src);
+            }
+            const p = videoEl.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                if (userPaused) return;
+                videoEl.muted = true;
+                if (unmutePill) unmutePill.style.display = 'inline-flex';
+                videoEl.play().catch(() => {
+                  if (userPaused) return;
+                  playing = false;
+                  setPausedUi(true);
+                });
+              });
+            }
           }
           return;
         }
         playing = !playing;
-        if (playBtn) playBtn.textContent = playing ? '⏸' : '▶';
+        userPaused = !playing;
+        setPausedUi(!playing);
       }
       function toggleDm() {
         dmEnabled = !dmEnabled;
@@ -933,6 +1101,29 @@
       await fetch('/_reset', { method: 'POST' });
       broadcastSync('reset', '恢复初始状态');
       location.href = '/desktop';
+    });
+
+    // Smart source-aware back / return-to-main / forward navigation
+    document.querySelectorAll('[data-d-home-back]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        goDesktopHomeBack(el.dataset.dHomeBack || el.getAttribute('href') || '/desktop');
+      });
+    });
+    document.querySelectorAll('[data-d-back]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const fallback = el.dataset.dBack || el.getAttribute('href') || '/desktop';
+        const skipSame = el.dataset.dBackSkipSamePath === '1';
+        const stayIfRoot = el.dataset.dBackStayRoot === '1';
+        goDesktopBack(fallback, skipSame, stayIfRoot);
+      });
+    });
+    document.querySelectorAll('[data-d-forward]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        goDesktopForward(el.dataset.dForward || el.getAttribute('href') || '');
+      });
     });
   });
 })();

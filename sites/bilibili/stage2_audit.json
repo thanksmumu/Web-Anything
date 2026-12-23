@@ -1,12 +1,12 @@
 {
   "passed": true,
-  "route_count": 146,
+  "route_count": 147,
   "route_errors": [],
   "broken_local_images": [],
   "duplicate_card_hrefs": [],
   "raw_gate_report": {
     "schema_version": 1,
-    "site_dir": "/Users/xietianci/.gemini/antigravity/scratch/Web-Anything/sites/bilibili",
+    "site_dir": "<local-user>/.gemini/antigravity/scratch/Web-Anything/sites/bilibili",
     "base_url": null,
     "transport": "flask_test_client",
     "passed": true,
@@ -14,19 +14,19 @@
       "no_mega_stub": {
         "status": "passed",
         "passed": true,
-        "checked": 314,
+        "checked": 325,
         "findings": []
       },
       "no_dead_or_collapsed_entry": {
         "status": "passed",
         "passed": true,
-        "checked": 146,
+        "checked": 147,
         "findings": []
       },
       "no_meta_leak": {
         "status": "passed",
         "passed": true,
-        "checked": 145,
+        "checked": 146,
         "findings": []
       },
       "mutation_reload_persistence": {
@@ -112,6 +112,83 @@
             "count": 8,
             "ratio": 0.0070859167404783
           }
+        }
+      }
+    },
+    "synthetic_echo_audit": {
+      "status": "failed",
+      "passed": false,
+      "checked": 2258,
+      "findings": [
+        {
+          "code": "synthetic_template_echo",
+          "table": "comments",
+          "echo_phrase_count": 20,
+          "top_echo_entities": 3,
+          "sample": {
+            "text": "果然点进来就没让我失望，三连支持",
+            "entity_count": 140
+          }
+        },
+        {
+          "code": "synthetic_template_echo",
+          "table": "danmaku",
+          "echo_phrase_count": 3,
+          "top_echo_entities": 0,
+          "sample": {
+            "text": "求当事人心理阴影",
+            "entity_count": 35
+          }
+        }
+      ],
+      "tables": {
+        "comments": {
+          "entities": 1129,
+          "echo_phrase_count": 20,
+          "top_echo_entities": 3,
+          "top_echo_checked": 24,
+          "worst_repeats": [
+            {
+              "text": "果然点进来就没让我失望，三连支持",
+              "entity_count": 140
+            },
+            {
+              "text": "画质和质感太顶了，大屏看真的爽",
+              "entity_count": 138
+            },
+            {
+              "text": "制作太用心了，幕后肯定花了不少功夫",
+              "entity_count": 130
+            },
+            {
+              "text": "看完意犹未尽，催更下一期！",
+              "entity_count": 128
+            },
+            {
+              "text": "开头就被吸引住了，一口气拉满进度条",
+              "entity_count": 126
+            }
+          ]
+        },
+        "danmaku": {
+          "entities": 1129,
+          "echo_phrase_count": 3,
+          "top_echo_entities": 0,
+          "top_echo_checked": 24,
+          "worst_repeats": [
+            {
+              "text": "求当事人心理阴影",
+              "entity_count": 35
+            },
+            {
+              "text": "原片2分吐槽9分",
+              "entity_count": 15
+            },
+            {
+              "text": "前方高能注意音量",
+              "entity_count": 15
+            }
+          ]
         }
       }
     },
@@ -214,6 +291,7 @@
       "/m/",
       "/m/dynamic",
       "/m/mall",
+      "/m/mall/cart",
       "/m/mine",
       "/m/popular",
       "/m/search",
@@ -287,7 +365,7 @@
   },
   "paginated_videos": 1129,
   "captured_detail_routes": 851,
-  "seed_sha256": "186cfc8b4ab2a1d0f5070cf0134b4d16108c4ebf2c518f3ad21dc547d3904c3b",
+  "seed_sha256": "16b8a10dcbe3d6e1c77d00e3787b2039e6ca68d0d29d7c8255396d9edd7e66e7",
   "reset_byte_identical": true,
   "browser_visual_gate": {
     "status": "not_run",

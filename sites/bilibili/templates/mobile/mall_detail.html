@@ -9,7 +9,7 @@
 
   <!-- Floating Top Overlay Bar (calibrated to 12_item_detail_top.png) -->
   <header class="m-md-topbar" id="m-md-topbar">
-    <a class="m-md-tbtn" href="/m/mall" aria-label="返回会员购">
+    <a class="m-md-tbtn" href="{{ back_href }}" data-m-back="{{ back_href }}" data-m-back-skip-same-path="1" aria-label="返回">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
     </a>
     <nav class="m-md-scroll-tabs" aria-label="商品导航">
@@ -432,7 +432,7 @@
     const data = await res.json();
     sheet.classList.remove('open');
     if (data.ok) {
-      toast(`支付成功 ¥${data.price} · 可在「我的-会员购订单」查看`);
+      toast(`支付成功 ¥${data.price} · 可在「会员购-我的订单」查看`);
     } else {
       toast(data.error || '下单失败，请先登录');
     }

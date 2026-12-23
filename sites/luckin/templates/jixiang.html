@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}瑞幸即享 · luckin coffee{% endblock %}
+{% block content %}
+<section class="lk-jx-hero">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <strong style="font-size:15px">luckin coffee · 瑞幸即享</strong>
+    <a href="/checkout" style="font-size:12px;background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:99px">购物袋 ({{ cart_qty }})</a>
+  </div>
+  <div style="font-size:22px;font-weight:900;letter-spacing:1px">✦ 双12狂欢 · 年终大促</div>
+</section>
+
+<section class="lk-jx-user">
+  <img src="/static/img/lucky_avatar.png" alt="小鹿同学" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+  <div style="flex:1">
+    <div style="font-size:15px;font-weight:800">{{ profile.nickname }}</div>
+    <div style="font-size:11.5px;color:#7e8490">APP专属 · 下单享双倍积分</div>
+  </div>
+  <a href="/vip" class="lk-btn-blue" style="height:32px;padding:0 14px;font-size:12px;display:inline-flex;align-items:center">入会兑好礼</a>
+</section>
+
+<nav class="lk-jx-cats" aria-label="即享分类">
+  <a class="lk-jx-cat {% if rcat == 'all' %}active{% endif %}" href="/jixiang">
+    <img src="/static/img/jx_cat_drink.png" alt="全部"><span>全部商品</span>
+  </a>
+  <a class="lk-jx-cat {% if rcat == 'instant' %}active{% endif %}" href="/jixiang?cat=instant">
+    <img src="/static/img/jx_cat_instant.png" alt="即溶咖啡"><span>即溶咖啡</span>
+  </a>
+  <a class="lk-jx-cat {% if rcat == 'liquid' %}active{% endif %}" href="/jixiang?cat=liquid">
+    <img src="/static/img/jx_cat_liquid.png" alt="浓缩咖啡液"><span>浓缩咖啡液</span>
+  </a>
+  <a class="lk-jx-cat {% if rcat == 'drip' %}active{% endif %}" href="/jixiang?cat=drip">
+    <img src="/static/img/jx_cat_drip.png" alt="挂耳咖啡"><span>挂耳咖啡</span>
+  </a>
+  <a class="lk-jx-cat {% if rcat == 'beans' %}active{% endif %}" href="/jixiang?cat=beans">
+    <img src="/static/img/jx_cat_beans.png" alt="咖啡豆"><span>咖啡豆</span>
+  </a>
+</nav>
+
+<div style="margin:0 12px 12px;border-radius:14px;overflow:hidden">
+  <img src="/static/img/jx_banner.jpg" alt="年终大促热销联名" style="width:100%;display:block">
+</div>
+
+<section class="lk-jx-grid">
+  {% for item in items %}
+  <article class="lk-jx-card">
+    <img src="{{ item.image_url }}" alt="{{ item.name }}">
+    <div class="lk-jx-card-body">
+      <div>
+        <div style="font-size:13px;font-weight:800;line-height:1.35;margin-bottom:4px">
+          <span style="background:#e84118;color:#fff;font-size:10px;padding:1px 4px;border-radius:4px;margin-right:3px">{{ item.badge or '特惠' }}</span>{{ item.name }}
+        </div>
+        <div style="font-size:10.5px;color:#8c929d">{{ item.sales_label }}</div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+        <div class="lk-price-grp">
+          <span class="lk-price-now" style="font-size:16px"><small>¥</small>{{ item.promo_price|int }}</span>
+          <span class="lk-price-orig">¥{{ item.original_price|int }}</span>
+        </div>
+        <button type="button" class="lk-plus-btn" data-quick-add="{{ item.slug }}" aria-label="加购 {{ item.name }}">+</button>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}

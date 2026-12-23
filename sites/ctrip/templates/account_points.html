@@ -22,7 +22,7 @@
       <a href="/my/points?kind=earn" style="color:{% if kind == 'earn' %}#2b8be6;font-weight:600{% else %}#666{% endif %};">积分获得</a>
       <a href="/my/points?kind=spend" style="color:{% if kind == 'spend' %}#2b8be6;font-weight:600{% else %}#666{% endif %};">积分抵扣</a>
       <a href="/my/points/export" style="color:#2b8be6;">⬇ 下载全部</a>
-      <button type="button" onclick="window.print()" style="border:none;background:transparent;color:#2b8be6;cursor:pointer;font-size:12px;padding:0;">🖨 打印</button>
+      <button type="button" data-action-print="true" style="border:none;background:transparent;color:#2b8be6;cursor:pointer;font-size:12px;padding:0;">🖨 打印</button>
     </div>
   </div>
   <div style="overflow-x:auto;">

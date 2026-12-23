@@ -1,37 +1,61 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
 {% block header %}
-<header class="fm-header">
-  <a href="/m/workplace" class="fm-ico-btn" aria-label="返回工作台"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-  <div class="fm-title">飞书 OKR · Q4</div>
-  <a href="/m/docs/doc_okrs_q4" class="fs-btn sm primary">编辑表格</a>
+<!-- 1:1 Feishu 8.12 OKR Micro-App Header (16_okr_tab.png) -->
+<header class="fm-header bordered">
+  <a href="/m/workplace" class="fm-ico-btn" aria-label="返回">{{ ic.undo(18) }}</a>
+  <div class="fm-title center-sm">OKR</div>
+  <a href="/m/workplace" class="fm-ico-btn" aria-label="关闭">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </a>
 </header>
 {% endblock %}
 {% block content %}
-<section class="fm-card" style="background:linear-gradient(135deg,#1456f0,#4f7dff);color:#fff;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px">
-  <div><div style="font-size:20px;font-weight:700">{{ avg_progress }}%</div><div style="font-size:11px;opacity:.9">整体平均进度</div></div>
-  <div><div style="font-size:20px;font-weight:700">{{ total_krs }}</div><div style="font-size:11px;opacity:.9">关键结果 KR</div></div>
-  <div><div style="font-size:20px;font-weight:700">{{ risk_count }}</div><div style="font-size:11px;opacity:.9">风险预警项</div></div>
+<section style="padding:14px 16px;background:var(--fm-bg);border-bottom:1px solid var(--fm-line);display:flex;align-items:center;justify-content:space-between">
+  <div>
+    <div style="font-size:16px;font-weight:700">星辰研究院 · 2026 Q4 周期</div>
+    <div style="font-size:12px;color:var(--fm-text-3);margin-top:2px">与多维表格 OKR 总表数据同步</div>
+  </div>
+  <a href="/m/docs/doc_okrs_q4" class="fs-btn sm primary">编辑总表</a>
 </section>
 
+<section style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px;background:var(--fm-bg)">
+  <div style="background:var(--fm-sub-bg);border-radius:10px;padding:10px;text-align:center">
+    <div style="font-size:20px;font-weight:700;color:var(--fm-blue-deep)">{{ avg_progress }}%</div>
+    <div style="font-size:11px;color:var(--fm-text-2)">整体平均进度</div>
+  </div>
+  <div style="background:var(--fm-sub-bg);border-radius:10px;padding:10px;text-align:center">
+    <div style="font-size:20px;font-weight:700">{{ total_krs }}</div>
+    <div style="font-size:11px;color:var(--fm-text-2)">关键结果 KR</div>
+  </div>
+  <div style="background:var(--fm-sub-bg);border-radius:10px;padding:10px;text-align:center">
+    <div style="font-size:20px;font-weight:700;color:{% if risk_count > 0 %}var(--fm-red){% else %}var(--fm-green){% endif %}">{{ risk_count }}</div>
+    <div style="font-size:11px;color:var(--fm-text-2)">风险预警项</div>
+  </div>
+</section>
+
+<div class="fm-sec-gap"></div>
+
 {% for obj, krs in objectives.items() %}
-<section class="fm-card">
-  <div style="font-size:14px;font-weight:700;color:#1f2329;margin-bottom:8px">{{ obj }}</div>
+<section style="padding:14px 16px;background:var(--fm-bg);border-bottom:8px solid var(--fm-sub-bg)">
+  <div style="font-size:15px;font-weight:700;margin-bottom:10px;color:var(--fm-text-1)">{{ obj }}</div>
   {% for r in krs %}
-  <div style="padding:8px 0;{% if not loop.first %}border-top:1px solid #f2f3f5{% endif %}">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-      <span style="font-size:13px;font-weight:500">{{ r.kr }}</span>
-      <span class="fs-tag {% if r.status == '已完成' %}green{% elif r.status == '风险中' %}red{% else %}orange{% endif %}" style="flex-shrink:0;font-size:10.5px">{{ r.status }}</span>
+  <div style="padding:10px 0;{% if not loop.first %}border-top:1px solid var(--fm-line){% endif %}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+      <span style="font-size:13.5px;line-height:1.45">{{ r.kr }}</span>
+      <span class="fs-tag {% if r.status == '已完成' %}green{% elif r.status == '风险中' %}red{% else %}ext{% endif %}">{{ r.status }}</span>
     </div>
     <div style="display:flex;align-items:center;gap:8px">
-      <div style="flex:1;height:6px;border-radius:99px;background:#eceef0;overflow:hidden"><div style="height:100%;width:{{ r.progress }}%;background:#3370ff;border-radius:99px"></div></div>
-      <span style="font-size:11.5px;font-weight:600;color:#3370ff">{{ r.progress }}%</span>
-      <span style="font-size:11px;color:#8f959e">{{ r.owner }}</span>
+      <div style="flex:1;height:6px;border-radius:99px;background:#eceef0;overflow:hidden">
+        <div style="height:100%;width:{{ r.progress }}%;background:{% if r.status == '风险中' %}var(--fm-red){% elif r.status == '已完成' %}var(--fm-green){% else %}var(--fm-blue){% endif %};border-radius:99px"></div>
+      </div>
+      <span style="font-size:12px;font-weight:600;color:var(--fm-blue-deep)">{{ r.progress }}%</span>
+      <span style="font-size:11.5px;color:var(--fm-text-3)">{{ r.owner }}</span>
     </div>
   </div>
   {% endfor %}
 </section>
 {% else %}
-<div class="fm-card" style="text-align:center;color:#8f959e;padding:24px 0">暂无 Q4 OKR 数据</div>
+<div style="padding:40px 16px;text-align:center;color:var(--fm-text-3)">暂无 OKR 数据</div>
 {% endfor %}
 {% endblock %}

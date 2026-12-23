@@ -36,7 +36,7 @@
   {% for v in videos %}
   <a class="m-hcard" href="/m/video/{{ v.bvid }}">
     <div class="m-hthumb">
-      <img src="{{ v.cover }}" alt="{{ v.title }}">
+      <img src="{{ v.cover }}" alt="{{ v.title }}" decoding="async"{% if loop.index > 6 %} loading="lazy"{% endif %}>
       <span class="m-hthumb-dur">{{ v.duration | fmt_duration }}</span>
     </div>
     <div class="m-hinfo">

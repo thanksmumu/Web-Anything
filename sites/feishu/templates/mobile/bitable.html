@@ -1,0 +1,114 @@
+{% import "_icons.html" as ic %}
+<!doctype html>
+<html lang="zh-CN" data-surface="mobile">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>多维表格 - 飞书</title>
+  <link rel="stylesheet" href="/static/feishu.css">
+  <link rel="stylesheet" href="/static/feishu_mobile.css">
+</head>
+<body data-current-uid="{{ current_user.uid }}" style="background:#f3f4f7">
+  <div class="fm-app" style="background:#f3f4f7;padding-bottom:74px">
+    <!-- 1:1 Feishu 8.12.6 Bitable Standalone Top Bar (07b_bitable_tab.png) -->
+    <header class="fm-header" style="background:#f3f4f7;justify-content:space-between">
+      <div style="width:68px"></div>
+      <div style="font-size:18px;font-weight:700;color:#1f2329;text-align:center">多维表格</div>
+      <div style="display:flex;align-items:center;gap:4px;width:68px;justify-content:flex-end">
+        <a href="/m/search?q=多维表格" class="fm-ico-btn" aria-label="搜索多维表格">{{ ic.search(20) }}</a>
+        <a href="/m" class="fm-ico-btn" aria-label="关闭返回消息">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- Collapsible Illustrated Hero Card (07b_bitable_tab.png) -->
+    <section class="fm-bt-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <strong style="font-size:16px;font-weight:700;color:#1f2329">建一个越用越懂你的研发台账</strong>
+        <button type="button" id="fm-bt-hero-toggle" style="border:0;background:transparent;color:#1f2329;cursor:pointer;padding:4px" aria-label="折叠横幅">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+        </button>
+      </div>
+      <div id="fm-bt-hero-body">
+        <a href="/m/docs/doc_okrs_q4" class="fm-bt-banner">
+          <div class="fm-bt-banner-inner">
+            <div class="fm-bt-mini-card main">
+              <div class="fm-bt-mini-cover purple"><span>★ OKR</span></div>
+              <div class="fm-bt-mini-lines"><span></span><span class="short"></span></div>
+            </div>
+            <div class="fm-bt-mini-card">
+              <div class="fm-bt-mini-cover amber"><span>⚡ 算力</span></div>
+              <div class="fm-bt-mini-lines"><span></span><span class="short"></span></div>
+            </div>
+            <div class="fm-bt-mini-card">
+              <div class="fm-bt-mini-cover sky"><span>✓ 评测</span></div>
+              <div class="fm-bt-mini-lines"><span></span><span class="short"></span></div>
+            </div>
+          </div>
+        </a>
+        <div style="font-size:13.5px;color:#646a73;margin-top:11px">目标进度与算力配额都能分类整理，一键启用</div>
+      </div>
+    </section>
+
+    <!-- Recent Bitable & Dashboard Card (07b_bitable_tab.png) -->
+    <section class="fm-bt-card">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px">
+        <strong style="font-size:16.5px;font-weight:700;color:#1f2329">
+          {% if active_sub == 'feed' %}工作动态{% elif active_sub == 'discover' %}精选模板{% else %}最近访问{% endif %}
+        </strong>
+        <span style="width:18px;height:18px;border-radius:50%;background:#eff0f3;color:#646a73;display:inline-flex;align-items:center;justify-content:center;font-size:11px">▾</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:4px">
+        {% for d in bitable_docs %}
+        <a href="/m/docs/{{ d.id }}" class="fm-bt-row">
+          {% if loop.index == 1 %}
+          <span class="fm-bt-sq" style="background:#3382ff;display:inline-flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.5" fill="#ffffff"/><path d="M8.5 14.5a4.5 4.5 0 1 1 7 0" stroke="#3382ff" stroke-width="1.8" stroke-linecap="round"/><path d="M12 12.5l2.4-2.4" stroke="#3382ff" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          {% else %}
+          <img src="/static/feishu_cdn/apps/bitable.webp" alt="" class="fm-bt-sq">
+          {% endif %}
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:5px">
+              <span style="font-size:15.5px;font-weight:500;color:#1f2329;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</span>
+              {% if loop.index == 1 %}<span class="fm-badge-tag" style="background:#ece8ff;color:#6e56cf">模板</span>{% endif %}
+              {% if '知识库' in d.folder %}<span class="fm-badge-tag ext">知识库</span>{% endif %}
+            </div>
+            <div style="font-size:12.5px;color:#8f959e;margin-top:2px">最近访问于 {{ d.updated_at | fmt_mdhm }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 1:1 Dedicated 4-Tab Bitable Bottom Bar (首页 | 工作动态 | 发现 | 新建) -->
+    <nav class="fm-bt-bnav" aria-label="多维表格底部栏">
+      <a href="/m/bitable" class="fm-bt-bitem {% if active_sub == 'home' %}active{% endif %}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="{% if active_sub == 'home' %}#7c3aed{% else %}#878c96{% endif %}"/>
+          <path d="M12 6.4l2.2 2.2L12 10.8 9.8 8.6 12 6.4zm3.4 3.4l2.2 2.2-2.2 2.2-2.2-2.2 2.2-2.2zM12 13.2l2.2 2.2L12 17.6l-2.2-2.2 2.2-2.2zM8.6 9.8l2.2 2.2-2.2 2.2-2.2-2.2 2.2-2.2z" fill="#fff"/>
+        </svg>
+        <span>首页</span>
+      </a>
+      <a href="/m/bitable?sub=feed" class="fm-bt-bitem {% if active_sub == 'feed' %}active{% endif %}">
+        <span style="position:relative;display:inline-flex">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="6.5" width="16" height="13" rx="2.5"/><path d="M9 6.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5M9.5 11.5h5"/></svg>
+          <span style="position:absolute;top:-2px;right:-3px;width:7px;height:7px;border-radius:50%;background:#f54a45"></span>
+        </span>
+        <span>工作动态</span>
+      </a>
+      <a href="/m/bitable?sub=discover" class="fm-bt-bitem {% if active_sub == 'discover' %}active{% endif %}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19.5 13a7.5 7.5 0 1 1-7.5-7.5"/><path d="M17.5 4.2l1 2.1 2.1 1-2.1 1-1 2.1-1-2.1-2.1-1 2.1-1z" stroke-linejoin="round"/></svg>
+        <span>发现</span>
+      </a>
+      <button type="button" class="fm-bt-bitem" data-create-bitable-quick style="border:0;background:transparent;cursor:pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+        <span>新建</span>
+      </button>
+    </nav>
+  </div>
+  <script src="/static/feishu.js"></script>
+</body>
+</html>

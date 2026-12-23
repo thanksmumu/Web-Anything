@@ -4,100 +4,394 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>{{ conv.name }} - 飞书手机端</title>
+  <title>{{ conv.name }} - 飞书</title>
   <link rel="stylesheet" href="/static/feishu.css">
   <link rel="stylesheet" href="/static/feishu_mobile.css">
 </head>
 <body data-current-uid="{{ current_user.uid }}">
   <div class="fm-chat-wrap">
-    <header class="fm-header">
-      <a href="/m" style="font-size:20px;color:#1f2329;padding-right:6px">‹</a>
-      <div style="flex:1;min-width:0">
-        <div style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">
-          {{ conv.name }} {% if conv.kind == 'group' %}<span style="font-size:12px;color:#8f959e;font-weight:400">({{ conv.member_count }})</span>{% endif %}
+    <!-- 1:1 Feishu 8.12.6 Chat Top Header (Group vs DM vs Bot Differentiated) -->
+    {% set other_unread = [0, badges.unread_msgs - conv.unread_count] | max %}
+    <header class="fm-chat-top">
+      <a href="/m" class="fm-back-count" aria-label="返回消息列表">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        {% if other_unread > 0 %}<span class="fm-back-pill">{{ other_unread }}</span>{% endif %}
+      </a>
+      <div class="fm-chat-center" data-open-sheet="fm-chat-info-sheet">
+        <div class="fm-chat-gname">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ conv.name }}</span>
+          {% if conv.tag %}<span class="fm-badge-tag {% if conv.tag == '机器人' %}bot{% else %}ext{% endif %}">{{ conv.tag }}</span>{% endif %}
+          {% if conv.kind == 'dm' and peer_user %}
+          <span style="display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:500;color:#646a73;background:#f2f3f5;padding:1px 6px;border-radius:99px">
+            <span style="width:6px;height:6px;border-radius:50%;background:{{ '#34c724' if peer_user.status == 'online' else ('#f54a45' if peer_user.status == 'busy' else '#7a5af8') }}"></span>
+            {{ peer_user.status_text }}
+          </span>
+          {% else %}
+          <span style="color:var(--fm-text-3);font-weight:400;font-size:13px">›</span>
+          {% endif %}
         </div>
+        {% if conv.kind == 'group' %}
+        <div class="fm-chat-gsub">{{ human_count }} 名群成员 &nbsp;|&nbsp; {{ bot_count }} 个机器人</div>
+        {% elif conv.kind == 'dm' and peer_user %}
+        <div class="fm-chat-gsub">星辰研究院 · {{ peer_user.department }}</div>
+        {% else %}
+        <div class="fm-chat-gsub">{{ conv.description }}</div>
+        {% endif %}
       </div>
-      <a href="/m/docs" class="fm-ico-btn" title="云文档">{{ ic.doc(18) }}</a>
+      {% if conv.kind == 'bot' %}
+      <a href="/m/search" class="fm-ico-btn" aria-label="搜索消息">{{ ic.search(19) }}</a>
+      {% else %}
+      <a href="/m/doubao" class="fm-ico-btn" aria-label="豆包工作">
+        <img src="/static/feishu_cdn/bots/doubao_work.png" alt="" style="width:26px;height:26px;border-radius:50%;object-fit:cover;display:block">
+      </a>
+      <a href="/m/meetings" class="fm-ico-btn" aria-label="视频通话">{{ ic.video_ico(20) }}</a>
+      {% endif %}
+      <button type="button" class="fm-ico-btn" data-open-sheet="fm-chat-info-sheet" aria-label="会话设置">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+      </button>
     </header>
 
+    <!-- 1:1 Sub-header Tab Strip (Group has pinned OKR/Doc tabs; DM has clean 消息 + 添加置顶; Bot has none) -->
+    {% if conv.kind == 'group' %}
+    <nav class="fm-chat-subtabs" aria-label="会话置顶标签">
+      <span class="fm-cstab active">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#1456f0"><path d="M12 3.5c-5 0-9 3.4-9 7.6 0 2.2 1.1 4.2 2.9 5.6L4.8 20.5l3.8-1.4c1.1.3 2.2.5 3.4.5 5 0 9-3.4 9-7.5s-4-8.6-9-8.6z"/><circle cx="9.2" cy="11.2" r="1.2" fill="#fff"/><circle cx="14.8" cy="11.2" r="1.2" fill="#fff"/></svg>
+        <span>消息</span>
+      </span>
+      <a href="/m/docs" class="fm-cstab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="3.2" width="14" height="17.6" rx="2.5" fill="#2b65f6"/><path d="M8.5 8.8h7M8.5 12.5h7M8.5 16h4.4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>云文档</span>
+      </a>
+      <a href="/m/docs/{{ 'doc_launch_blog' if conv.id == 2 else 'doc_okrs_q4' }}" class="fm-cstab">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2b65f6" stroke-width="2" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M8 9h8M8 13.5h5M14.5 14.5l1.6 1.6 3-3.2"/></svg>
+        <span>{{ '技术白皮书终审版' if conv.id == 2 else 'Q4 OKR 总表' }}</span>
+      </a>
+      <button type="button" class="fm-cstab" data-open-sheet="fm-doc-picker-sheet" style="border:0;background:transparent;color:#8f959e;cursor:pointer;padding:4px 6px" aria-label="添加群标签">···</button>
+    </nav>
+    {% elif conv.kind == 'dm' %}
+    <nav class="fm-chat-subtabs" aria-label="单聊置顶标签">
+      <span class="fm-cstab active">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#1456f0"><path d="M12 3.5c-5 0-9 3.4-9 7.6 0 2.2 1.1 4.2 2.9 5.6L4.8 20.5l3.8-1.4c1.1.3 2.2.5 3.4.5 5 0 9-3.4 9-7.5s-4-8.6-9-8.6z"/><circle cx="9.2" cy="11.2" r="1.2" fill="#fff"/><circle cx="14.8" cy="11.2" r="1.2" fill="#fff"/></svg>
+        <span>消息</span>
+      </span>
+      <button type="button" class="fm-cstab" data-open-sheet="fm-doc-picker-sheet" style="border:0;background:transparent;color:#646a73;cursor:pointer;padding:4px 8px" aria-label="添加置顶">+ 添加置顶</button>
+    </nav>
+    {% endif %}
+
+    <!-- 1:1 Floating Pinned Announcement Card (05_chat_detail.png) -->
+    {% if pinned_msgs %}
+    <div class="fm-pin-float" id="fm-pin-banner">
+      <span class="fm-pin-ico">↑</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:13px;color:var(--fm-text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ pinned_msgs[0].sender_name }}: {{ pinned_msgs[0].content }}</div>
+        <div style="font-size:11.5px;color:var(--fm-text-3);margin-top:1px">由 <span style="color:var(--fm-blue)">{{ pinned_msgs[0].sender_name }}</span> 置顶</div>
+      </div>
+      <button type="button" onclick="this.closest('#fm-pin-banner').style.display='none'" style="border:0;background:transparent;color:#8f959e;font-size:18px;cursor:pointer;padding:2px 4px" aria-label="收起置顶">×</button>
+    </div>
+    {% endif %}
+
+    <!-- 1:1 Left-Aligned Feishu 8.12 Message Stream (Zero Clutter Under Bubbles; Tap Bubble for Actions) -->
     <div class="fm-chat-stream" id="im-msg-stream">
-      <div class="im-date-sep" style="font-size:11px">今天 · 12月8日</div>
       {% for m in messages %}
       {% if not m.reply_to_id %}
-      <div class="fm-msg {% if m.sender_uid == current_user.uid %}mine{% endif %}" data-msg-id="{{ m.id }}">
-        {{ ic.avatar(m.avatar_url, m.avatar_bg, m.avatar_text, 34, 12) }}
+      {% if m.date_sep_label %}
+      <div class="fm-time-sep">{{ m.date_sep_label }}</div>
+      {% endif %}
+      <div class="fm-msg {% if m.sender_uid == current_user.uid %}mine{% endif %}"
+           data-msg-id="{{ m.id }}"
+           data-msg-author="{{ m.sender_name }}"
+           data-msg-content="{{ m.content }}"
+           data-msg-time="{{ m.time_str }}"
+           data-msg-mine="{{ '1' if m.sender_uid == current_user.uid else '0' }}"
+           data-msg-replies='{{ m.thread_replies | tojson }}'>
+        {{ ic.avatar(m.avatar_url, m.avatar_bg, m.avatar_text, 36, 12) }}
         <div class="fm-msg-col">
-          <div style="font-size:11px;color:#8f959e;margin-bottom:3px;display:flex;align-items:center;gap:5px">
-            <span>{{ m.sender_name }} · {{ m.created_at | fmt_hm }}</span>
-            {% if m.sender_uid == current_user.uid %}{{ ic.check_ring(12) }}{% endif %}
+          <div class="fm-msg-sender">
+            <span>{{ m.sender_name }}</span>
           </div>
+
+          {% if m.reply_preview %}
+          <div class="im-reply-quote" style="font-size:11.5px;margin-bottom:4px">回复 {{ m.reply_preview.sender_name }}：{{ m.reply_preview.content }}</div>
+          {% endif %}
 
           {% if m.msg_type == 'recalled' %}
           <div class="im-recalled">{{ m.content }}</div>
           {% elif m.msg_type == 'doc_card' and m.card %}
-          <a href="/m/docs/{{ m.card.doc_id }}" class="im-card" style="width:260px">
-            <div class="im-card-head" style="padding:8px 10px;font-size:12px;gap:6px;justify-content:flex-start">{{ ic.doc(13) }} <span>{{ m.card.title }}</span></div>
-            <div class="im-card-body" style="padding:9px 10px;font-size:12px">{{ m.card.summary }}</div>
-            <div class="im-card-foot" style="padding:6px 10px;font-size:11.5px;color:#3370ff;font-weight:600">点击协作文档 ›</div>
+          <a href="/m/docs/{{ m.card.doc_id }}" class="im-card" style="width:274px">
+            <div class="im-card-head" style="padding:8px 11px;font-size:12.5px;gap:6px;justify-content:flex-start">
+              <span style="color:var(--fm-blue);display:inline-flex">{{ ic.doc(14) }}</span>
+              <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ m.card.title }}</span>
+            </div>
+            <div class="im-card-body" style="padding:9px 11px;font-size:12px">{{ m.card.summary }}</div>
+            <div class="im-card-foot" style="padding:7px 11px;font-size:12px;color:var(--fm-blue);font-weight:600;justify-content:space-between">
+              <span>{{ m.card.tag or '云文档' }}</span><span>打开文档 ›</span>
+            </div>
           </a>
           {% elif m.msg_type == 'approval_card' and m.card %}
-          <div class="im-card" style="width:266px" data-approval-card="{{ m.card.approval_id }}">
-            <div class="im-card-head approval" style="padding:8px 10px;font-size:12px">
+          <div class="im-card" style="width:276px" data-approval-card="{{ m.card.approval_id }}">
+            <div class="im-card-head approval" style="padding:8px 11px;font-size:12px">
               <span style="display:inline-flex;align-items:center;gap:5px">{{ ic.approval(13) }} {{ m.card.code }}</span>
               <span data-approval-badge>{{ '已通过' if m.card.status == 'approved' else ('已驳回' if m.card.status == 'rejected' else '待审批') }}</span>
             </div>
-            <div class="im-card-body" style="padding:9px 10px;font-size:12px">
-              <div style="font-weight:600;color:#1f2329">{{ m.card.title }}</div>
-              <div style="margin-top:3px">{{ m.card.applicant }} · {{ m.card.amount }}</div>
+            <div class="im-card-body" style="padding:9px 11px;font-size:12px">
+              <div style="font-weight:600;color:var(--fm-text-1)">{{ m.card.title }}</div>
+              <div style="margin-top:4px;color:var(--fm-text-2)">申请人：{{ m.card.applicant }} · {{ m.card.amount }}</div>
             </div>
-            <div class="im-card-foot" style="padding:6px 10px" data-approval-actions>
+            <div class="im-card-foot" style="padding:7px 11px" data-approval-actions>
               {% if m.card.status == 'pending' %}
-              <button type="button" class="fs-btn sm danger" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="rejected">驳回</button>
-              <button type="button" class="fs-btn sm success" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="approved">同意</button>
+              <button type="button" class="fm-ap-btn-reject" style="height:28px;font-size:12px" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="rejected">拒绝</button>
+              <button type="button" class="fm-ap-btn-approve" style="height:28px;font-size:12px" data-approval-id="{{ m.card.approval_id }}" data-approval-decide="approved">同意</button>
               {% else %}
-              <span class="fs-tag {% if m.card.status == 'approved' %}green{% else %}red{% endif %}">{{ '✓ 已审批通过' if m.card.status == 'approved' else '✕ 已驳回' }}</span>
+              <span class="fs-tag {% if m.card.status == 'approved' %}green{% else %}red{% endif %}">{{ '✓ 已通过' if m.card.status == 'approved' else '✕ 已驳回' }}</span>
               {% endif %}
             </div>
           </div>
           {% elif m.msg_type == 'event_card' and m.card %}
-          <div class="im-card" style="width:266px">
-            <div class="im-card-head" style="padding:8px 10px;font-size:12px;background:#00a870">
-              <span>日程邀请</span><span>{{ m.card.rsvp_status }}</span>
+          <div class="im-card" style="width:276px">
+            <div class="im-card-head" style="padding:8px 11px;font-size:12px;background:#eefaf4;color:#008858">
+              <span>日程邀请</span>
+              <span>{{ '已接受' if m.card.rsvp_status == 'accepted' else ('已谢绝' if m.card.rsvp_status == 'declined' else '待定') }}</span>
             </div>
-            <div class="im-card-body" style="padding:9px 10px;font-size:12px">
-              <div style="font-weight:600;color:#1f2329">{{ m.card.title }}</div>
+            <div class="im-card-body" style="padding:9px 11px;font-size:12px">
+              <div style="font-weight:600;color:var(--fm-text-1)">{{ m.card.title }}</div>
               <div style="margin-top:3px">{{ m.card.time_str }} · {{ m.card.location }}</div>
             </div>
-            <div class="im-card-foot" style="padding:6px 10px">
-              <button type="button" class="fs-btn sm success" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="accepted">接受</button>
+            <div class="im-card-foot" style="padding:7px 11px">
               <button type="button" class="fs-btn sm" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="tentative">待定</button>
+              <button type="button" class="fs-btn sm primary" data-ev-id="{{ m.card.event_id }}" data-ev-rsvp="accepted">接受</button>
             </div>
           </div>
           {% else %}
-          <div class="fm-bubble">{{ m.content }}</div>
+          <div class="fm-bubble" data-tap-msg-bubble="{{ m.id }}">
+            <div>{{ m.content }}</div>
+            <div class="fm-inbubble-reacts" data-react-row="{{ m.id }}">
+              {% for emo, cnt in m.reactions.items() %}
+              <button type="button" class="fm-ib-pill" data-react-msg="{{ m.id }}" data-emoji="{{ emo }}">{{ emo }} <span>{{ cnt }}</span></button>
+              {% endfor %}
+            </div>
+          </div>
           {% endif %}
 
-          {% if m.msg_type != 'recalled' %}
-          <div class="im-react-row" data-react-row="{{ m.id }}" style="margin-top:4px">
+          {% if m.msg_type != 'text' and m.msg_type != 'recalled' %}
+          <div class="fm-inbubble-reacts" data-react-row="{{ m.id }}" style="margin-top:5px">
             {% for emo, cnt in m.reactions.items() %}
-            <button type="button" class="im-react-pill" style="font-size:11px;padding:1px 6px" data-react-msg="{{ m.id }}" data-emoji="{{ emo }}">{{ emo }} {{ cnt }}</button>
+            <button type="button" class="fm-ib-pill" data-react-msg="{{ m.id }}" data-emoji="{{ emo }}">{{ emo }} <span>{{ cnt }}</span></button>
             {% endfor %}
           </div>
-          {% if m.thread_count > 0 %}
-          <div style="font-size:11px;color:#3370ff;margin-top:4px">{{ m.thread_count }} 条话题回复 ›</div>
           {% endif %}
-          {% endif %}
+
+          <div data-thread-pill-wrap="{{ m.id }}">
+            {% if m.thread_count > 0 %}
+            <button type="button" class="fm-thread-link"
+              data-open-thread="{{ m.id }}"
+              data-thread-author="{{ m.sender_name }}"
+              data-thread-content="{{ m.content }}"
+              data-thread-time="{{ m.time_str }}"
+              data-thread-replies='{{ m.thread_replies | tojson }}'>
+              <span>{{ m.thread_count }} 条话题回复 ›</span>
+            </button>
+            {% endif %}
+          </div>
         </div>
       </div>
       {% endif %}
       {% endfor %}
     </div>
 
-    <form class="fm-composer" id="im-send-form" data-conv-id="{{ conv.id }}">
-      <input type="text" name="content" placeholder="发消息给 {{ conv.name }}..." autocomplete="off">
-      <button type="submit" class="fs-btn primary sm" style="border-radius:16px">发送</button>
-    </form>
+    <!-- 1:1 Feishu 8.12.6 Two-Row Bottom Composer (White Rounded Input + Expand Arrow + 7 Toolbar Icons) -->
+    <div class="fm-composer-dock">
+      <div class="im-reply-chip" id="im-reply-chip" style="margin:6px 10px 0">
+        <span id="im-reply-chip-txt" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span>
+        <button type="button" id="im-reply-clear" style="border:0;background:transparent;cursor:pointer">×</button>
+      </div>
+      <form id="im-send-form" data-conv-id="{{ conv.id }}">
+        <div class="fm-composer-box">
+          <div class="fm-composer-input-wrap">
+            <input type="text" name="content" id="fm-chat-input" placeholder="发送给 {{ conv.name }}" autocomplete="off">
+            <button type="button" class="fm-expand-ico" id="fm-expand-input-btn" aria-label="全屏编辑">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="fm-composer-tools">
+          <button type="button" class="fm-ctool-btn" data-insert-chat-text="👍 " aria-label="表情">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c.9 1.3 2.1 2 3.5 2s2.6-.7 3.5-2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button type="button" class="fm-ctool-btn" data-insert-chat-text="@陈宇航 " aria-label="提及">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a2.5 2.5 0 0 0 5 0v-1a9 9 0 1 0-4.2 7.6" stroke-linecap="round"/></svg>
+          </button>
+          <button type="button" class="fm-ctool-btn" data-voice-hint aria-label="语音">{{ ic.mic(21) }}</button>
+          <button type="button" class="fm-ctool-btn" data-open-sheet="fm-doc-picker-sheet" aria-label="图片与文档">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="8.8" cy="9.5" r="1.3" fill="currentColor" stroke="none"/><path d="M4 17l5.2-5 3.6 3.5 2.8-2.6L20 17"/></svg>
+          </button>
+          <button type="button" class="fm-ctool-btn" data-insert-chat-text="【结论】" aria-label="富文本格式">
+            <span style="font-size:15px;font-weight:600;letter-spacing:-0.5px;font-family:system-ui,sans-serif">Aa</span>
+          </button>
+          <button type="button" class="fm-ctool-btn" id="fm-chat-plus-toggle" aria-label="展开工具面板">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg>
+          </button>
+          <button type="submit" class="fm-send-plane" id="fm-send-btn" aria-label="发送">{{ ic.send_ico(20) }}</button>
+        </div>
+      </form>
+
+      <div class="fm-plus-panel" id="fm-chat-plus-panel">
+        <button type="button" class="fm-plus-tile" data-open-sheet="fm-doc-picker-sheet">
+          <span class="fm-plus-tile-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3.5 6.5A2 2 0 0 1 5.5 4.5h4.2l1.8 2H18.5a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11z" fill="#f59e0b"/><path d="M12 16v-5.2m0 0l-2.2 2.2M12 10.8l2.2 2.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>文件</span>
+        </button>
+        <button type="button" class="fm-plus-tile" data-insert-chat-text="#接龙 灰度走查签到：1. {{ current_user.name }} ">
+          <span class="fm-plus-tile-box">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.85" stroke-linecap="round"><path d="M12 3.8a8.2 8.2 0 1 1-7.4 4.7"/><path d="M4.2 5.2v3.6h3.6"/><circle cx="10" cy="10.5" r="1" fill="#8b5cf6" stroke="none"/><circle cx="13.5" cy="12.5" r="1" fill="#8b5cf6" stroke="none"/><circle cx="11.5" cy="15.5" r="1" fill="#8b5cf6" stroke="none"/></svg>
+          </span>
+          <span>接龙</span>
+        </button>
+        <button type="button" class="fm-plus-tile" data-insert-chat-text="【投票】下午灰度放量窗口：A. 15:00  B. 16:30">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="#5b5ce6"><rect x="5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="11" rx="1"/><rect x="16" y="10" width="3" height="8" rx="1"/><rect x="4" y="19" width="16" height="1.8" rx=".9"/></svg>
+          </span>
+          <span>投票</span>
+        </button>
+        <button type="button" class="fm-plus-tile" data-insert-chat-text="🧧 [拼手气红包] 预祝星云 v3.2 灰度发布顺利！">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="5.5" y="3.8" width="13" height="16.4" rx="2.4" fill="#ef5350"/><path d="M5.5 8.2c3.5 2.4 9.5 2.4 13 0" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="10" r="2" fill="#fde047"/></svg>
+          </span>
+          <span>红包</span>
+        </button>
+        <a href="/m/calendar" class="fm-plus-tile">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="4" y="4.5" width="16" height="15.5" rx="2.8" fill="#f26b1d"/><path d="M4 9h16" stroke="#fff" stroke-width="1.5"/><circle cx="8.5" cy="13" r="1" fill="#fff"/><circle cx="12" cy="13" r="1" fill="#fff"/><circle cx="15.5" cy="13" r="1" fill="#fff"/><circle cx="8.5" cy="16.2" r="1" fill="#fff"/><circle cx="12" cy="16.2" r="1" fill="#fff"/></svg>
+          </span>
+          <span>日程</span>
+        </a>
+        <button type="button" class="fm-plus-tile" data-insert-chat-text="📍 位置共享：星辰研究院 · 启明星会议室 3F">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M12 3.5a6.5 6.5 0 0 0-6.5 6.5c0 4.6 6.5 10.5 6.5 10.5s6.5-5.9 6.5-10.5A6.5 6.5 0 0 0 12 3.5z" fill="#2460f2"/><circle cx="12" cy="10" r="2.3" fill="#fff"/></svg>
+          </span>
+          <span>位置</span>
+        </button>
+        <a href="/m/contacts" class="fm-plus-tile">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="#2b73ff"/><circle cx="8.8" cy="10.8" r="1.8" fill="#fff"/><path d="M6.2 15.2c0-1.3 1.2-2.2 2.6-2.2s2.6.9 2.6 2.2H6.2z" fill="#fff"/><path d="M13.5 10.2h4M13.5 13.5h3" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span>个人名片</span>
+        </a>
+        <button type="button" class="fm-plus-tile" data-insert-chat-text="⏰ [定时消息 18:00] 灰度巡检与压测指标准时同步">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><circle cx="11.5" cy="11.5" r="7.8" fill="#2b73ff"/><path d="M11.5 7.5v4.2l2.6 1.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 16.2l4.8 1.6-2.2 3.8-.6-2.1-2-1.1" fill="#1d4ed8"/></svg>
+          </span>
+          <span>定时消息</span>
+        </button>
+        <a href="/m/approvals" class="fm-plus-tile">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3.2" fill="#f58220"/><path d="M8 12.4l2.7 2.7 5.5-5.6" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>审批</span>
+        </a>
+        <a href="/m/tasks" class="fm-plus-tile">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><path d="M5.5 12.6l4.2 4.2 8.8-9" stroke="#535bf2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>任务</span>
+        </a>
+        <button type="button" class="fm-plus-tile" data-insert-chat-text="【双语译文】Nebula Engine v3.2 Canary Rollout Checklist">
+          <span class="fm-plus-tile-box">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3.2" fill="#00a870"/><path d="M7.5 15.5l2.3-7h1.4l2.3 7M8.2 13.4h3.6M15.2 9.2h3.3M16.8 8v1.2c0 2.4-1.1 4.4-2.8 5.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>翻译</span>
+        </button>
+      </div>
+    </div>
   </div>
+
+  <!-- Message Bubble Tap Quick-Action Sheet (Emoji Reactions + Thread + Quote + Pin + Recall) -->
+  <div class="fm-sheet-bg" id="fm-msg-action-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div id="fm-ma-preview" style="font-size:12.5px;color:#8f959e;margin-bottom:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+      <div style="display:flex;justify-content:space-around;padding:10px 6px;background:#f5f6f8;border-radius:12px;margin-bottom:12px">
+        <button type="button" class="fm-ma-emo" data-ma-emoji="👍">👍</button>
+        <button type="button" class="fm-ma-emo" data-ma-emoji="👌">👌</button>
+        <button type="button" class="fm-ma-emo" data-ma-emoji="❤️">❤️</button>
+        <button type="button" class="fm-ma-emo" data-ma-emoji="🎉">🎉</button>
+        <button type="button" class="fm-ma-emo" data-ma-emoji="🔥">🔥</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button type="button" class="fs-btn" id="fm-ma-thread-btn" style="justify-content:center;height:38px">💬 回复话题</button>
+        <button type="button" class="fs-btn" id="fm-ma-reply-btn" style="justify-content:center;height:38px">↩ 引用回复</button>
+        <button type="button" class="fs-btn" id="fm-ma-pin-btn" style="justify-content:center;height:38px">📌 置顶消息</button>
+        <button type="button" class="fs-btn" id="fm-ma-recall-btn" style="justify-content:center;height:38px;color:#f54a45">撤回消息</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Topic Thread Replies Bottom Sheet (#im-thread-drawer wired to feishu.js) -->
+  <div class="fm-sheet-bg" id="im-thread-drawer">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong style="font-size:15.5px">话题回复</strong>
+        <button type="button" id="im-thread-close" style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <div id="im-thread-parent" style="padding:10px 12px;border-radius:8px;background:var(--fm-sub-bg);font-size:13px;margin-bottom:12px"></div>
+      <div id="im-thread-list" style="display:flex;flex-direction:column;gap:10px;max-height:240px;overflow-y:auto;margin-bottom:12px"></div>
+      <form id="im-thread-form" data-conv-id="{{ conv.id }}" style="display:flex;gap:8px">
+        <input type="hidden" id="im-thread-parent-id" value="">
+        <input type="text" name="content" class="fs-input" placeholder="回复该话题..." required>
+        <button type="submit" class="fs-btn primary">发送</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Insert Cloud Doc Card Bottom Sheet -->
+  <div class="fm-sheet-bg" id="fm-doc-picker-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong style="font-size:15.5px">发送云文档卡片到当前会话</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        {% for d in quick_docs %}
+        <button type="button" class="fm-cell-row" style="padding:10px 6px" data-share-doc-mobile="{{ d.id }}" data-share-conv="{{ conv.id }}">
+          <span class="fm-doc-circle" style="width:34px;height:34px">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2.5" fill="#2b65f6"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</div>
+            <div style="font-size:11.5px;color:var(--fm-text-3)">{{ d.folder }}</div>
+          </div>
+          <span style="color:var(--fm-blue);font-size:12.5px;font-weight:600">发送</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Group Info & Members Bottom Sheet -->
+  <div class="fm-sheet-bg" id="fm-chat-info-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong style="font-size:16px">会话详情</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <div style="font-size:14.5px;font-weight:600;margin-bottom:4px">{{ conv.name }}</div>
+      <div style="font-size:12.5px;color:var(--fm-text-3);margin-bottom:14px">{{ conv.description }}</div>
+      <div style="font-size:12.5px;font-weight:600;color:var(--fm-text-2);margin-bottom:8px">会话成员 ({{ conv_members | length }})</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;text-align:center;margin-bottom:14px">
+        {% for u in conv_members %}
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+          {{ ic.avatar(u.avatar_url, u.avatar_bg, u.avatar_text, 40, 13) }}
+          <span style="font-size:11px;color:var(--fm-text-2);max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ u.name }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <a href="/m/search" class="fs-btn" style="width:100%;justify-content:center">查找聊天记录与云文档</a>
+    </div>
+  </div>
+
   <script src="/static/feishu.js"></script>
 </body>
 </html>

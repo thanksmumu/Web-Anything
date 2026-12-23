@@ -10,14 +10,14 @@
   <div class="d-player-shell">
     <!-- Clean Dedicated Desktop Player Window Bar (Calibrated to desktop_06_player.png) -->
     <header class="d-player-topbar">
-      <a class="d-player-home-btn" href="/desktop">
+      <a class="d-player-home-btn" href="{{ back_href }}" data-d-home-back="{{ back_href }}">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
         <span>回到主界面</span>
       </a>
-      <a class="d-player-nav-btn" href="/desktop/video/{{ prev_bvid }}" title="上一个视频">
+      <a class="d-player-nav-btn" href="{{ back_href }}" data-d-back="{{ back_href }}" data-d-back-skip-same-path="1" title="返回上一页" aria-label="返回上一页">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
-      <a class="d-player-nav-btn" href="/desktop/video/{{ next_bvid }}" title="下一个视频">
+      <a class="d-player-nav-btn" href="/desktop/video/{{ next_bvid }}" data-d-forward="/desktop/video/{{ next_bvid }}" title="前进 / 下一个视频" aria-label="前进">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
       </a>
 

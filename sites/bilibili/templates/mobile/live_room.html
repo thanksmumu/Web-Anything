@@ -4,7 +4,7 @@
 {% block content %}
 <div class="m-player-box">
   <div class="m-player-stage" style="background:#000">
-    <a class="m-player-back" href="/m/channel/live" aria-label="返回直播">&lsaquo;</a>
+    <a class="m-player-back" href="{{ back_href }}" data-m-back="{{ back_href }}" data-m-back-skip-same-path="1" aria-label="返回直播">&lsaquo;</a>
     <img src="{{ room.cover }}" alt="{{ room.title }}" style="width:100%;height:100%;object-fit:cover">
     <span style="position:absolute;right:12px;top:10px;background:rgba(255,102,153,.92);color:#fff;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px">LIVE · {{ room.subtitle }}</span>
   </div>

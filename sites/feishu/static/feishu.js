@@ -68,21 +68,27 @@
     if (isMobile) {
       div.className = `fm-msg ${isMine ? 'mine' : ''} fs-live-new`;
       div.dataset.msgId = m.id;
-      const quoteHtml = m.reply_preview ? `<div class="im-reply-quote" style="font-size:11px;margin-bottom:4px">回复 ${escHtml(m.reply_preview.sender_name)}：${escHtml(m.reply_preview.content)}</div>` : '';
+      div.dataset.msgAuthor = m.sender_name || '';
+      div.dataset.msgContent = m.content || '';
+      div.dataset.msgTime = m.time_str || '';
+      div.dataset.msgMine = isMine ? '1' : '0';
+      div.dataset.msgReplies = '[]';
+      const quoteHtml = m.reply_preview ? `<div class="im-reply-quote" style="font-size:11.5px;margin-bottom:4px">回复 ${escHtml(m.reply_preview.sender_name)}：${escHtml(m.reply_preview.content)}</div>` : '';
       let bodyHtml = m.msg_type === 'recalled'
         ? `<div class="im-recalled">${escHtml(m.content)}</div>`
-        : `<div class="fm-bubble">${escHtml(m.content)}</div>`;
+        : `<div class="fm-bubble" data-tap-msg-bubble="${m.id}"><div>${escHtml(m.content)}</div><div class="fm-inbubble-reacts" data-react-row="${m.id}"></div></div>`;
       if (m.msg_type === 'doc_card' && m.card) {
-        bodyHtml = `<a href="/m/docs/${escHtml(m.card.doc_id)}" class="im-card" style="width:260px">
-          <div class="im-card-head" style="padding:8px 10px;font-size:12px;justify-content:flex-start"><span>${escHtml(m.card.title)}</span></div>
-          <div class="im-card-body" style="padding:9px 10px;font-size:12px">${escHtml(m.card.summary)}</div>
-          <div class="im-card-foot" style="padding:6px 10px;font-size:11.5px;color:#3370ff;font-weight:600">点击协作文档 ›</div></a>`;
+        bodyHtml = `<a href="/m/docs/${escHtml(m.card.doc_id)}" class="im-card" style="width:274px">
+          <div class="im-card-head" style="padding:8px 11px;font-size:12.5px;justify-content:flex-start"><span>${escHtml(m.card.title)}</span></div>
+          <div class="im-card-body" style="padding:9px 11px;font-size:12px">${escHtml(m.card.summary)}</div>
+          <div class="im-card-foot" style="padding:7px 11px;font-size:12px;color:#3370ff;font-weight:600;justify-content:space-between"><span>云文档</span><span>打开文档 ›</span></div></a>
+          <div class="fm-inbubble-reacts" data-react-row="${m.id}" style="margin-top:5px"></div>`;
       }
-      div.innerHTML = `${avatarMarkup(m, 34, 12)}
+      div.innerHTML = `${avatarMarkup(m, 36, 12)}
         <div class="fm-msg-col">
-          <div style="font-size:11px;color:#8f959e;margin-bottom:3px">${escHtml(m.sender_name)} · ${escHtml(m.time_str || '')}</div>
+          <div class="fm-msg-sender"><span>${escHtml(m.sender_name)}</span></div>
           ${quoteHtml}${bodyHtml}
-          <div class="im-react-row" data-react-row="${m.id}" style="margin-top:4px"></div>
+          <div data-thread-pill-wrap="${m.id}"></div>
         </div>`;
       return div;
     }
@@ -270,10 +276,16 @@
       if (d.action === 'react' && p.msg_id && p.reactions) {
         const rrow = document.querySelector(`[data-react-row="${p.msg_id}"]`);
         if (rrow) {
-          const addBtn = SURFACE === 'mobile' ? '' : `<button type="button" class="im-react-pill im-react-add" data-react-msg="${p.msg_id}" data-emoji="👍">+ 👍</button>`;
-          rrow.innerHTML = Object.entries(p.reactions).map(([e, c]) =>
-            `<button type="button" class="im-react-pill fs-live-new" data-react-msg="${p.msg_id}" data-emoji="${escHtml(e)}">${escHtml(e)} ${c}</button>`
-          ).join('') + addBtn;
+          if (SURFACE === 'mobile') {
+            rrow.innerHTML = Object.entries(p.reactions).map(([e, c]) =>
+              `<button type="button" class="fm-ib-pill fs-live-new" data-react-msg="${p.msg_id}" data-emoji="${escHtml(e)}">${escHtml(e)} <span>${c}</span></button>`
+            ).join('');
+          } else {
+            const addBtn = `<button type="button" class="im-react-pill im-react-add" data-react-msg="${p.msg_id}" data-emoji="👍">+ 👍</button>`;
+            rrow.innerHTML = Object.entries(p.reactions).map(([e, c]) =>
+              `<button type="button" class="im-react-pill fs-live-new" data-react-msg="${p.msg_id}" data-emoji="${escHtml(e)}">${escHtml(e)} ${c}</button>`
+            ).join('') + addBtn;
+          }
         }
         return;
       }
@@ -340,6 +352,8 @@
     // Modals open/close
     document.querySelectorAll('[data-open-modal]').forEach((b) => {
       b.addEventListener('click', () => {
+        document.getElementById('fm-left-drawer-bg')?.classList.remove('open');
+        document.getElementById('fm-plus-backdrop')?.classList.remove('open');
         const m = document.getElementById(b.dataset.openModal);
         if (m) m.classList.add('open');
       });
@@ -384,10 +398,21 @@
       });
     }
 
-    // Account Popover & Switch & Status
+    // Account Popover (Web/Desktop) & Left Personal Drawer (Mobile)
     const avBtn = document.getElementById('fs-avatar-btn');
     const pop = document.getElementById('fs-user-pop');
-    if (avBtn && pop) {
+    const leftDrawerBg = document.getElementById('fm-left-drawer-bg');
+    if (avBtn && leftDrawerBg) {
+      avBtn.addEventListener('click', (e) => { e.stopPropagation(); leftDrawerBg.classList.add('open'); });
+      leftDrawerBg.addEventListener('click', (e) => { if (e.target === leftDrawerBg) leftDrawerBg.classList.remove('open'); });
+      const stCycle = document.getElementById('fm-status-cycle-btn');
+      const stGrid = document.getElementById('fm-status-grid');
+      if (stCycle && stGrid) {
+        stCycle.addEventListener('click', () => {
+          stGrid.style.display = stGrid.style.display === 'grid' ? 'none' : 'grid';
+        });
+      }
+    } else if (avBtn && pop) {
       avBtn.addEventListener('click', (e) => { e.stopPropagation(); pop.classList.toggle('open'); });
       document.addEventListener('click', (e) => { if (!pop.contains(e.target) && e.target !== avBtn) pop.classList.remove('open'); });
     }
@@ -455,9 +480,16 @@
         if (ok && data.reactions) {
           const rrow = document.querySelector(`[data-react-row="${mid}"]`);
           if (rrow) {
-            rrow.innerHTML = Object.entries(data.reactions).map(([em, cnt]) =>
-              `<button type="button" class="im-react-pill" data-react-msg="${mid}" data-emoji="${escHtml(em)}">${escHtml(em)} ${cnt}</button>`
-            ).join('') + `<button type="button" class="im-react-pill im-react-add" data-react-msg="${mid}" data-emoji="👍">+ 👍</button>`;
+            if (SURFACE === 'mobile') {
+              rrow.innerHTML = Object.entries(data.reactions).map(([em, cnt]) =>
+                `<button type="button" class="fm-ib-pill" data-react-msg="${mid}" data-emoji="${escHtml(em)}">${escHtml(em)} <span>${cnt}</span></button>`
+              ).join('');
+            } else {
+              const addBtn = `<button type="button" class="im-react-pill im-react-add" data-react-msg="${mid}" data-emoji="👍">+ 👍</button>`;
+              rrow.innerHTML = Object.entries(data.reactions).map(([em, cnt]) =>
+                `<button type="button" class="im-react-pill" style="font-size:11px;padding:1px 7px" data-react-msg="${mid}" data-emoji="${escHtml(em)}">${escHtml(em)} ${cnt}</button>`
+              ).join('') + addBtn;
+            }
           }
           broadcast('messenger', 'react', `回应 ${emoji}`, { msg_id: mid, reactions: data.reactions });
         }
@@ -824,9 +856,13 @@
           const wrap = document.querySelector(`[data-thread-pill-wrap="${pid}"]`);
           if (wrap) {
             const pBtn = wrap.querySelector('[data-open-thread]');
-            if (pBtn) pBtn.querySelector('span').textContent = `${arr.length} 条话题回复`;
-            else {
-              wrap.innerHTML = `<button type="button" class="im-thread-pill fs-live-new" data-open-thread="${pid}" data-thread-author="" data-thread-content="" data-thread-time="" data-thread-replies="[]"><span>${arr.length} 条话题回复</span><span style="opacity:.6">›</span></button>`;
+            if (pBtn) {
+              const sp = pBtn.querySelector('span');
+              if (sp) sp.textContent = SURFACE === 'mobile' ? `${arr.length} 条话题回复 ›` : `${arr.length} 条话题回复`;
+            } else {
+              const cls = SURFACE === 'mobile' ? 'fm-thread-link fs-live-new' : 'im-thread-pill fs-live-new';
+              const lbl = SURFACE === 'mobile' ? `<span>${arr.length} 条话题回复 ›</span>` : `<span>${arr.length} 条话题回复</span><span style="opacity:.6">›</span>`;
+              wrap.innerHTML = `<button type="button" class="${cls}" data-open-thread="${pid}" data-thread-author="" data-thread-content="" data-thread-time="" data-thread-replies="[]">${lbl}</button>`;
             }
           }
           showToast('话题回复已发送并同步三端');
@@ -1091,16 +1127,454 @@
       });
     }
 
-    // ---- V3 Engine 7: Video Meetings & Feishu Mail ----
+    // ---- V3 Engine 7: Video Meetings & Feishu Mail & Mobile Universe Design Sheets ----
+    // Top-right + dropdown menu on Mobile & Bottom 6th Tab "更多" Sheet
+    const moreTabBtn = document.getElementById('fm-more-tab-btn');
+    const moreSheetBg = document.getElementById('fm-more-sheet-bg');
+    if (moreTabBtn && moreSheetBg) {
+      const wasMoreActive = moreTabBtn.classList.contains('active');
+      const bnav = moreTabBtn.closest('.fm-bnav');
+      moreTabBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = moreSheetBg.classList.toggle('open');
+        moreTabBtn.classList.toggle('active', open || wasMoreActive);
+        bnav?.classList.toggle('more-open', open);
+      });
+      moreSheetBg.addEventListener('click', (e) => {
+        if (e.target === moreSheetBg) {
+          moreSheetBg.classList.remove('open');
+          bnav?.classList.remove('more-open');
+          if (!wasMoreActive) moreTabBtn.classList.remove('active');
+        }
+      });
+    }
+
+    // Mobile Message Bubble Tap Action Sheet (#fm-msg-action-sheet)
+    const msgActionSheet = document.getElementById('fm-msg-action-sheet');
+    let tappedMsgEl = null;
+    if (msgActionSheet) {
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-react-msg], [data-open-thread], a, button:not([data-tap-msg-bubble])')) return;
+        const bub = e.target.closest('[data-tap-msg-bubble]');
+        if (!bub) return;
+        const msgRow = bub.closest('.fm-msg');
+        if (!msgRow) return;
+        tappedMsgEl = msgRow;
+        const prev = document.getElementById('fm-ma-preview');
+        if (prev) prev.textContent = `${msgRow.dataset.msgAuthor || ''}：${msgRow.dataset.msgContent || ''}`;
+        const recBtn = document.getElementById('fm-ma-recall-btn');
+        if (recBtn) recBtn.style.display = msgRow.dataset.msgMine === '1' ? '' : 'none';
+        msgActionSheet.classList.add('open');
+      });
+      msgActionSheet.querySelectorAll('[data-ma-emoji]').forEach((eb) => {
+        eb.addEventListener('click', async () => {
+          if (!tappedMsgEl) return;
+          const mid = tappedMsgEl.dataset.msgId;
+          const emoji = eb.dataset.maEmoji;
+          msgActionSheet.classList.remove('open');
+          const { ok, data } = await postJSON(`/api/messages/${mid}/react`, { emoji });
+          if (ok && data.reactions) {
+            const rrow = document.querySelector(`[data-react-row="${mid}"]`);
+            if (rrow) {
+              rrow.innerHTML = Object.entries(data.reactions).map(([em, cnt]) =>
+                `<button type="button" class="fm-ib-pill" data-react-msg="${mid}" data-emoji="${escHtml(em)}">${escHtml(em)} <span>${cnt}</span></button>`
+              ).join('');
+            }
+            broadcast('messenger', 'react', `回应 ${emoji}`, { msg_id: mid, reactions: data.reactions });
+          }
+        });
+      });
+      document.getElementById('fm-ma-thread-btn')?.addEventListener('click', () => {
+        if (!tappedMsgEl || !threadDrawer) return;
+        msgActionSheet.classList.remove('open');
+        const pid = tappedMsgEl.dataset.msgId;
+        if (!threadStore.has(pid)) {
+          try { threadStore.set(pid, JSON.parse(tappedMsgEl.dataset.msgReplies || '[]')); } catch (_) { threadStore.set(pid, []); }
+        }
+        if (threadParentIdInp) threadParentIdInp.value = pid;
+        if (threadParentBox) {
+          threadParentBox.innerHTML = `<div style="font-size:11.5px;color:var(--fs-text-3);margin-bottom:4px"><strong>${escHtml(tappedMsgEl.dataset.msgAuthor)}</strong> · ${escHtml(tappedMsgEl.dataset.msgTime)}</div>
+            <div style="line-height:1.5">${escHtml(tappedMsgEl.dataset.msgContent)}</div>`;
+        }
+        threadDrawer.classList.add('open');
+        renderThreadList(pid);
+        threadForm?.querySelector('input[name="content"]')?.focus();
+      });
+      document.getElementById('fm-ma-reply-btn')?.addEventListener('click', () => {
+        if (!tappedMsgEl) return;
+        msgActionSheet.classList.remove('open');
+        replyToId = tappedMsgEl.dataset.msgId;
+        if (replyChip && replyChipTxt) {
+          replyChipTxt.textContent = `回复 ${tappedMsgEl.dataset.msgAuthor}：${(tappedMsgEl.dataset.msgContent || '').slice(0, 48)}`;
+          replyChip.classList.add('open');
+        }
+        document.getElementById('fm-chat-input')?.focus();
+      });
+      document.getElementById('fm-ma-pin-btn')?.addEventListener('click', async () => {
+        if (!tappedMsgEl) return;
+        msgActionSheet.classList.remove('open');
+        const mid = tappedMsgEl.dataset.msgId;
+        const { ok, data } = await postJSON(`/api/messages/${mid}/pin`);
+        if (ok) {
+          showToast(data.is_pinned ? '已置顶到群公告栏' : '已取消置顶');
+          broadcast('messenger', 'pin_msg', data.is_pinned ? '置顶消息' : '取消置顶');
+          location.reload();
+        }
+      });
+      document.getElementById('fm-ma-recall-btn')?.addEventListener('click', async () => {
+        if (!tappedMsgEl) return;
+        msgActionSheet.classList.remove('open');
+        const mid = tappedMsgEl.dataset.msgId;
+        const { ok, data } = await postJSON(`/api/messages/${mid}/recall`);
+        if (ok) {
+          const b = tappedMsgEl.querySelector('.fm-bubble, .im-card');
+          if (b) b.outerHTML = `<div class="im-recalled">${escHtml(data.content)}</div>`;
+          showToast('消息已撤回');
+          broadcast('messenger', 'recall_msg', '撤回消息', { msg_id: mid, content: data.content });
+        }
+      });
+    }
+
+    document.getElementById('fm-expand-input-btn')?.addEventListener('click', () => {
+      const inp = document.getElementById('fm-chat-input');
+      if (inp) { inp.focus(); showToast('已聚焦全宽编辑，支持 @提及 与富文本'); }
+    });
+
+    // Doubao Work AI Assistant (/m/doubao)
+    const doubaoForm = document.getElementById('fm-doubao-form');
+    const doubaoInput = document.getElementById('fm-doubao-input');
+    const doubaoLive = document.getElementById('fm-doubao-live');
+    const doubaoPrompts = document.getElementById('fm-doubao-prompts');
+    async function sendDoubaoPrompt(promptText) {
+      const txt = String(promptText || '').trim();
+      if (!txt || !doubaoLive) return;
+      if (doubaoPrompts) doubaoPrompts.style.display = 'none';
+      const { ok, data } = await postJSON('/api/doubao/ask', { prompt: txt });
+      if (ok && data.user_message && data.ai_message) {
+        [data.user_message, data.ai_message].forEach((m) => {
+          const node = document.createElement('div');
+          node.className = 'fm-msg fs-live-new';
+          node.innerHTML = `${avatarMarkup(m, 34, 12)}
+            <div class="fm-msg-col">
+              <div class="fm-msg-sender"><span>${escHtml(m.sender_name)}</span></div>
+              <div class="fm-bubble">${escHtml(m.content)}</div>
+            </div>`;
+          doubaoLive.appendChild(node);
+        });
+        const stream = document.getElementById('fm-doubao-stream');
+        if (stream) stream.scrollTop = stream.scrollHeight;
+      }
+    }
+    if (doubaoForm && doubaoInput) {
+      doubaoForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const val = doubaoInput.value.trim();
+        if (!val) {
+          if (doubaoPrompts) doubaoPrompts.style.display = doubaoPrompts.style.display === 'none' ? 'flex' : 'none';
+          return;
+        }
+        doubaoInput.value = '';
+        await sendDoubaoPrompt(val);
+      });
+      document.querySelectorAll('[data-doubao-prompt]').forEach((b) => {
+        b.addEventListener('click', () => sendDoubaoPrompt(b.dataset.doubaoPrompt));
+      });
+      document.querySelectorAll('[data-doubao-toggle-prompts]').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (doubaoPrompts) doubaoPrompts.style.display = doubaoPrompts.style.display === 'none' ? 'flex' : 'none';
+        });
+      });
+      document.querySelectorAll('[data-doubao-mode-cycle]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const lbl = document.getElementById('fm-db-confirm-lbl');
+          if (!lbl) return;
+          lbl.textContent = lbl.textContent === '按需确认' ? '自动执行' : '按需确认';
+          showToast(`已切换为「${lbl.textContent}」模式`);
+        });
+      });
+      document.querySelectorAll('[data-pick-doubao-proj]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const title = b.dataset.pickDoubaoProj || '';
+          const lbl = document.getElementById('fm-db-proj-lbl');
+          if (lbl) lbl.textContent = title.slice(0, 7) + '…';
+          document.getElementById('fm-doubao-proj-sheet')?.classList.remove('open');
+          showToast(`已关联项目文档《${title.slice(0, 12)}》`);
+        });
+      });
+      document.getElementById('fm-doubao-new-btn')?.addEventListener('click', () => {
+        if (doubaoLive) doubaoLive.innerHTML = '';
+        if (doubaoPrompts) doubaoPrompts.style.display = 'flex';
+        doubaoInput.focus();
+      });
+      document.getElementById('fm-doubao-mute-btn')?.addEventListener('click', () => {
+        showToast('已切换豆包工作语音播报状态');
+      });
+    }
+
+    // Bitable Hero Collapse Toggle (/m/bitable)
+    const btHeroToggle = document.getElementById('fm-bt-hero-toggle');
+    const btHeroBody = document.getElementById('fm-bt-hero-body');
+    if (btHeroToggle && btHeroBody) {
+      btHeroToggle.addEventListener('click', () => {
+        const hidden = btHeroBody.style.display === 'none';
+        btHeroBody.style.display = hidden ? '' : 'none';
+        btHeroToggle.style.transform = hidden ? '' : 'rotate(180deg)';
+      });
+    }
+
+    const plusBtn = document.getElementById('fm-plus-btn');
+    const plusBg = document.getElementById('fm-plus-backdrop');
+    if (plusBtn && plusBg) {
+      plusBtn.addEventListener('click', (e) => { e.stopPropagation(); plusBg.classList.toggle('open'); });
+      plusBg.addEventListener('click', (e) => {
+        if (e.target === plusBg || e.target.closest('[data-open-modal]')) plusBg.classList.remove('open');
+      });
+    }
+    document.querySelectorAll('[data-create-bitable-quick]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        plusBg?.classList.remove('open');
+        const { ok, data } = await postJSON('/api/docs', { title: '星辰专项协同多维表格', doc_type: 'sheet' });
+        if (ok && data.doc_id) location.href = `/m/docs/${data.doc_id}`;
+      });
+    });
+
+    // Generic Mobile Bottom Sheets (.fm-sheet-bg)
+    document.addEventListener('click', (e) => {
+      const openSheetBtn = e.target.closest('[data-open-sheet]');
+      if (openSheetBtn) {
+        document.getElementById('fm-left-drawer-bg')?.classList.remove('open');
+        document.getElementById('fm-plus-backdrop')?.classList.remove('open');
+        const sh = document.getElementById(openSheetBtn.dataset.openSheet);
+        if (sh) sh.classList.add('open');
+        return;
+      }
+      if (e.target.classList?.contains('fm-sheet-bg') || e.target.closest('[data-close-sheet]')) {
+        const bg = e.target.classList?.contains('fm-sheet-bg') ? e.target : e.target.closest('.fm-sheet-bg');
+        bg?.classList.remove('open');
+      }
+    });
+
+    // Mobile Full-Screen Search Page (/m/search)
+    const mSearchInput = document.getElementById('fm-page-search-input');
+    const mSearchResults = document.getElementById('fm-page-search-results');
+    const mSearchDefault = document.getElementById('fm-search-default-pane');
+    let mSearchScope = 'all';
+    async function runMobilePageSearch() {
+      if (!mSearchInput || !mSearchResults) return;
+      const q = mSearchInput.value.trim();
+      if (!q) {
+        mSearchResults.style.display = 'none';
+        if (mSearchDefault) mSearchDefault.style.display = '';
+        return;
+      }
+      const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+      const d = await res.json();
+      let html = '';
+      if ((mSearchScope === 'all' || mSearchScope === 'docs') && d.docs?.length) {
+        html += '<div style="font-size:11.5px;color:#8f959e;margin:4px 0 6px;font-weight:600">云文档</div>';
+        html += d.docs.map((x) => `<a href="/m/docs/${escHtml(x.id)}" style="display:block;padding:8px 6px;border-bottom:1px solid #eff0f1;font-size:14px">${escHtml(x.title)} <span style="font-size:11.5px;color:#8f959e">· ${escHtml(x.folder)}</span></a>`).join('');
+      }
+      if ((mSearchScope === 'all' || mSearchScope === 'messages') && d.messages?.length) {
+        html += '<div style="font-size:11.5px;color:#8f959e;margin:10px 0 6px;font-weight:600">消息记录</div>';
+        html += d.messages.map((x) => `<a href="/m/chat/${x.conversation_id}" style="display:block;padding:8px 6px;border-bottom:1px solid #eff0f1;font-size:13.5px"><strong>${escHtml(x.conv_name)}</strong>：${escHtml(x.content.slice(0, 46))}</a>`).join('');
+      }
+      if ((mSearchScope === 'all' || mSearchScope === 'tasks') && d.tasks?.length) {
+        html += '<div style="font-size:11.5px;color:#8f959e;margin:10px 0 6px;font-weight:600">任务</div>';
+        html += d.tasks.map((x) => `<a href="/m/tasks" style="display:block;padding:8px 6px;border-bottom:1px solid #eff0f1;font-size:13.5px">${escHtml(x.title)}</a>`).join('');
+      }
+      if ((mSearchScope === 'all' || mSearchScope === 'users') && d.users?.length) {
+        html += '<div style="font-size:11.5px;color:#8f959e;margin:10px 0 6px;font-weight:600">联系人</div>';
+        html += d.users.map((x) => `<a href="/m/contacts" style="display:block;padding:8px 6px;font-size:13.5px">${escHtml(x.name)} · <span style="color:#8f959e">${escHtml(x.department)}</span></a>`).join('');
+      }
+      mSearchResults.innerHTML = html || '<div style="padding:18px;text-align:center;color:#8f959e;font-size:13px">未找到相关结果</div>';
+      mSearchResults.style.display = 'block';
+    }
+    if (mSearchInput) {
+      mSearchInput.addEventListener('input', runMobilePageSearch);
+      document.querySelectorAll('[data-quick-kw]').forEach((chip) => {
+        chip.addEventListener('click', () => { mSearchInput.value = chip.dataset.quickKw; runMobilePageSearch(); });
+      });
+      document.querySelectorAll('[data-search-scope]').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          document.querySelectorAll('[data-search-scope]').forEach((p) => p.classList.toggle('active', p === pill));
+          mSearchScope = pill.dataset.searchScope || 'all';
+          runMobilePageSearch();
+        });
+      });
+      if (mSearchInput.value.trim()) runMobilePageSearch();
+    }
+
+    // Mobile Chat Composer Two-Row Toolbar & + Panel
+    const fmChatInp = document.getElementById('fm-chat-input');
+    const fmSendBtn = document.getElementById('fm-send-btn');
+    const fmPlusToggle = document.getElementById('fm-chat-plus-toggle');
+    const fmPlusPanel = document.getElementById('fm-chat-plus-panel');
+    if (fmChatInp && fmSendBtn) {
+      const syncSendReady = () => fmSendBtn.classList.toggle('ready', fmChatInp.value.trim().length > 0);
+      fmChatInp.addEventListener('input', syncSendReady);
+      msgForm?.addEventListener('submit', () => setTimeout(syncSendReady, 30));
+    }
+    if (fmPlusToggle && fmPlusPanel) {
+      fmPlusToggle.addEventListener('click', () => {
+        const open = fmPlusPanel.classList.toggle('open');
+        fmPlusToggle.classList.toggle('active', open);
+      });
+    }
+    document.querySelectorAll('[data-insert-chat-text]').forEach((b) => {
+      b.addEventListener('click', () => {
+        if (!fmChatInp) return;
+        fmChatInp.value += b.dataset.insertChatText;
+        fmChatInp.dispatchEvent(new Event('input'));
+        fmChatInp.focus();
+      });
+    });
+    document.querySelectorAll('[data-voice-hint]').forEach((b) => {
+      b.addEventListener('click', () => showToast('语音输入已就绪，点击输入框可直接转文字'));
+    });
+    document.querySelectorAll('[data-share-doc-mobile]').forEach((b) => {
+      b.addEventListener('click', async () => {
+        const { ok } = await postJSON(`/api/docs/${b.dataset.shareDocMobile}/share`, { conversation_id: Number(b.dataset.shareConv || 1) });
+        if (ok) {
+          showToast('已发送云文档卡片');
+          broadcast('docs', 'share_doc', '分享云文档到会话');
+          location.reload();
+        }
+      });
+    });
+
+    // Mobile Calendar Event Detail & RSVP Sheet
+    document.querySelectorAll('[data-open-ev-sheet]').forEach((blk) => {
+      blk.addEventListener('click', () => {
+        try {
+          const ev = JSON.parse(blk.dataset.openEvSheet || '{}');
+          document.getElementById('fm-ev-title').textContent = ev.title || '';
+          document.getElementById('fm-ev-meta').textContent = `${ev.time || ''} · ${ev.location || ''} · 组织者：${ev.organizer || ''}`;
+          document.getElementById('fm-ev-desc').textContent = ev.desc || '请确认参会状态，变更将同步至全端日历。';
+          ['fm-rsvp-accept', 'fm-rsvp-tentative', 'fm-rsvp-decline'].forEach((id) => {
+            const btn = document.getElementById(id);
+            if (btn) btn.dataset.evId = ev.id;
+          });
+          document.getElementById('fm-ev-detail-sheet')?.classList.add('open');
+        } catch (_) {}
+      });
+    });
+
+    // Mobile Contacts Colleague Profile Sheet
+    document.querySelectorAll('[data-open-profile]').forEach((row) => {
+      row.addEventListener('click', () => {
+        try {
+          const u = JSON.parse(row.dataset.openProfile || '{}');
+          document.getElementById('fp-avatar').innerHTML = avatarMarkup(u, 56, 18);
+          document.getElementById('fp-name').textContent = u.name || '';
+          document.getElementById('fp-status').textContent = u.status_text || '在线';
+          document.getElementById('fp-en').textContent = u.en_name || '';
+          document.getElementById('fp-dept').textContent = `星辰研究院 · ${u.dept || ''}`;
+          document.getElementById('fp-title').textContent = u.title || '';
+          document.getElementById('fp-email').textContent = u.email || '';
+          const dmBtn = document.getElementById('fp-dm-btn');
+          if (dmBtn) {
+            dmBtn.style.display = u.is_self ? 'none' : '';
+            dmBtn.onclick = async () => {
+              const { ok, data } = await postJSON('/api/conversations', { kind: 'dm', target_uid: Number(u.uid) });
+              if (ok) location.href = `/m/chat/${data.conversation_id}`;
+            };
+          }
+          document.getElementById('fm-profile-sheet')?.classList.add('open');
+        } catch (_) {}
+      });
+    });
+
+    // Video Meetings: Create + Join + Live Control Room Overlay
+    const liveRoom = document.getElementById('fm-live-room');
+    let vcTimerInt = null;
+    let vcNeedsReload = false;
+    function openLiveMeetingRoom(m, createdFresh = false) {
+      if (!liveRoom) { location.reload(); return; }
+      if (createdFresh) vcNeedsReload = true;
+      liveRoom.dataset.activeMeetingId = m.id || m.meeting_id || '';
+      document.getElementById('vc-room-title').textContent = m.title || '视频会议';
+      document.getElementById('vc-room-code').textContent = m.code || '';
+      document.querySelectorAll('.fs-modal-bg.open').forEach((el) => el.classList.remove('open'));
+      liveRoom.classList.add('open');
+      let sec = 8;
+      clearInterval(vcTimerInt);
+      vcTimerInt = setInterval(() => {
+        sec += 1;
+        const tEl = document.getElementById('vc-room-timer');
+        if (tEl) tEl.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+      }, 1000);
+    }
     const meetForm = document.getElementById('new-meeting-form');
     if (meetForm) {
       meetForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const title = meetForm.querySelector('[name="title"]').value.trim();
         const { ok, data } = await postJSON('/api/meetings', { title });
-        if (ok) { showToast(`已发起视频会议 ${data.code}`); location.reload(); }
+        if (ok) {
+          showToast(`已发起视频会议 ${data.code}`);
+          broadcast('meetings', 'create_meeting', `发起会议 ${data.code}`);
+          if (SURFACE === 'mobile' && liveRoom) {
+            openLiveMeetingRoom({ id: data.meeting_id, code: data.code, title: data.title || title }, true);
+          } else {
+            location.reload();
+          }
+        }
       });
     }
+    const joinMeetForm = document.getElementById('join-meeting-form');
+    if (joinMeetForm) {
+      joinMeetForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = joinMeetForm.querySelector('[name="code"]').value.trim();
+        const { ok, data } = await postJSON('/api/meetings/join', { code });
+        if (ok && data.meeting) openLiveMeetingRoom(data.meeting, true);
+        else showToast(data?.error || '会议号不存在');
+      });
+    }
+    document.querySelectorAll('[data-join-meeting-id]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const { ok, data } = await postJSON('/api/meetings/join', { meeting_id: Number(btn.dataset.joinMeetingId) });
+        if (ok && data.meeting) openLiveMeetingRoom(data.meeting, false);
+      });
+    });
+    if (liveRoom) {
+      let micOn = true;
+      let camOn = false;
+      let shareOn = false;
+      document.getElementById('vc-toggle-mic')?.addEventListener('click', (e) => {
+        micOn = !micOn;
+        e.currentTarget.textContent = micOn ? '静音' : '取消静音';
+        e.currentTarget.style.background = micOn ? '#2a2e37' : '#f54a45';
+        const st = document.getElementById('vc-my-state');
+        if (st) { st.textContent = micOn ? '麦克风已开启' : '已静音'; st.style.color = micOn ? '#34c724' : '#f54a45'; }
+      });
+      document.getElementById('vc-toggle-cam')?.addEventListener('click', (e) => {
+        camOn = !camOn;
+        e.currentTarget.textContent = camOn ? '关闭视频' : '开启视频';
+        e.currentTarget.style.background = camOn ? '#3370ff' : '#2a2e37';
+      });
+      document.getElementById('vc-toggle-share')?.addEventListener('click', (e) => {
+        shareOn = !shareOn;
+        e.currentTarget.textContent = shareOn ? '停止共享' : '共享屏幕';
+        e.currentTarget.style.background = shareOn ? '#1d4ed8' : '#2a2e37';
+        const sb = document.getElementById('vc-share-banner');
+        if (sb) sb.style.display = shareOn ? 'block' : 'none';
+      });
+      document.getElementById('vc-room-minimize')?.addEventListener('click', () => {
+        clearInterval(vcTimerInt);
+        liveRoom.classList.remove('open');
+        if (vcNeedsReload) location.reload();
+      });
+      document.getElementById('vc-end-btn')?.addEventListener('click', async () => {
+        clearInterval(vcTimerInt);
+        const mid = liveRoom.dataset.activeMeetingId;
+        if (mid) await postJSON(`/api/meetings/${mid}/end`);
+        showToast('会议已结束');
+        location.reload();
+      });
+    }
+
+    // Feishu Mail: Compose + Reader Sheet + Star + Read/Unread Toggle + Quick Reply
     const mailForm = document.getElementById('compose-mail-form');
     if (mailForm) {
       mailForm.addEventListener('submit', async (e) => {
@@ -1110,7 +1584,8 @@
           recipient: fd.get('recipient'), subject: fd.get('subject'), body: fd.get('body'),
         });
         if (ok) {
-          showToast('邮件发送成功');
+          showToast('邮件已发送');
+          broadcast('mail', 'send_mail', `发送邮件「${fd.get('subject')}」`);
           const prefix = SURFACE === 'desktop' ? '/desktop' : SURFACE === 'mobile' ? '/m' : '';
           location.href = `${prefix}/mail?folder=sent`;
         }
@@ -1118,6 +1593,90 @@
     }
     document.querySelectorAll('[data-read-mail]').forEach((a) => {
       a.addEventListener('click', () => fetch(`/api/mail/${a.dataset.readMail}/read`, { method: 'POST' }).catch(() => {}));
+    });
+
+    let activeMailObj = null;
+    function setMailRowUnreadUI(mid, isUnread, unreadTotal) {
+      const dot = document.querySelector(`[data-mail-dot="${mid}"]`);
+      if (dot) dot.style.display = isUnread ? 'inline-block' : 'none';
+      const subj = document.querySelector(`[data-mail-subj="${mid}"]`);
+      if (subj) subj.style.fontWeight = isUnread ? '600' : '500';
+      const cnt = document.getElementById('fm-mail-unread-cnt');
+      if (cnt && typeof unreadTotal === 'number') cnt.textContent = unreadTotal > 0 ? `(${unreadTotal})` : '';
+    }
+    document.querySelectorAll('[data-mail-row]').forEach((row) => {
+      row.addEventListener('click', async () => {
+        try {
+          const m = JSON.parse(row.dataset.mailPayload || '{}');
+          activeMailObj = m;
+          document.getElementById('mr-subject').textContent = m.subject || '';
+          document.getElementById('mr-sender').textContent = `${m.sender_name || ''} <${m.sender_email || ''}>`;
+          document.getElementById('mr-recipient').textContent = m.recipient_email || '';
+          document.getElementById('mr-time').textContent = m.time_str || '';
+          document.getElementById('mr-body').textContent = m.body || '';
+          if (m.is_unread) {
+            const { ok, data } = await postJSON(`/api/mail/${m.id}/read`, { is_unread: false });
+            if (ok) {
+              m.is_unread = 0;
+              row.dataset.mailPayload = JSON.stringify(m);
+              setMailRowUnreadUI(m.id, false, data.unread_mails);
+            }
+          }
+          const tBtn = document.getElementById('mr-toggle-unread-btn');
+          if (tBtn) tBtn.textContent = m.is_unread ? '标为已读' : '标为未读';
+          const sBtn = document.getElementById('mr-star-btn');
+          if (sBtn) sBtn.textContent = m.is_starred ? '★ 已星标' : '☆ 星标';
+          document.getElementById('fm-mail-reader-sheet')?.classList.add('open');
+        } catch (_) {}
+      });
+    });
+    document.getElementById('mr-toggle-unread-btn')?.addEventListener('click', async (e) => {
+      if (!activeMailObj) return;
+      const { ok, data } = await postJSON(`/api/mail/${activeMailObj.id}/read`, { toggle: true });
+      if (ok) {
+        activeMailObj.is_unread = data.is_unread ? 1 : 0;
+        const row = document.querySelector(`[data-mail-row="${activeMailObj.id}"]`);
+        if (row) row.dataset.mailPayload = JSON.stringify(activeMailObj);
+        setMailRowUnreadUI(activeMailObj.id, data.is_unread, data.unread_mails);
+        e.currentTarget.textContent = data.is_unread ? '标为已读' : '标为未读';
+        showToast(data.is_unread ? '已标为未读' : '已标为已读');
+      }
+    });
+    async function toggleStarMail(mid) {
+      const { ok, data } = await postJSON(`/api/mail/${mid}/star`);
+      if (ok) {
+        showToast(data.is_starred ? '已添加星标' : '已取消星标');
+        const btn = document.querySelector(`[data-star-mail="${mid}"]`);
+        if (btn) {
+          btn.dataset.starred = data.is_starred ? '1' : '0';
+          const path = btn.querySelector('path');
+          if (path) {
+            path.setAttribute('fill', data.is_starred ? '#FFAA00' : 'none');
+            path.setAttribute('stroke', data.is_starred ? '#FFAA00' : 'currentColor');
+          }
+        }
+        if (activeMailObj && Number(activeMailObj.id) === Number(mid)) {
+          activeMailObj.is_starred = data.is_starred ? 1 : 0;
+          const sBtn = document.getElementById('mr-star-btn');
+          if (sBtn) sBtn.textContent = data.is_starred ? '★ 已星标' : '☆ 星标';
+        }
+      }
+    }
+    document.querySelectorAll('[data-star-mail]').forEach((b) => {
+      b.addEventListener('click', (e) => { e.stopPropagation(); toggleStarMail(b.dataset.starMail); });
+    });
+    document.getElementById('mr-star-btn')?.addEventListener('click', () => {
+      if (activeMailObj) toggleStarMail(activeMailObj.id);
+    });
+    document.getElementById('mr-reply-btn')?.addEventListener('click', () => {
+      if (!activeMailObj) return;
+      document.getElementById('fm-mail-reader-sheet')?.classList.remove('open');
+      const rec = document.getElementById('mc-recipient');
+      const sub = document.getElementById('mc-subject');
+      if (rec) rec.value = activeMailObj.sender_email || 'zhoumingyuan@starlab.ai';
+      if (sub) sub.value = activeMailObj.subject?.startsWith('Re:') ? activeMailObj.subject : `Re: ${activeMailObj.subject || ''}`;
+      document.getElementById('m-mail-modal')?.classList.add('open');
+      document.getElementById('mc-body')?.focus();
     });
   });
 })();

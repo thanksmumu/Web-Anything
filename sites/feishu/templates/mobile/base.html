@@ -4,99 +4,484 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>{% block title %}飞书 App - 星辰研究院{% endblock %}</title>
+  <title>{% block title %}飞书 - 星辰研究院{% endblock %}</title>
   <link rel="stylesheet" href="/static/feishu.css">
   <link rel="stylesheet" href="/static/feishu_mobile.css">
 </head>
 <body data-current-uid="{{ current_user.uid }}">
-  <div class="fm-app">
+  <div class="fm-app {% if hide_bottom %}no-bnav{% endif %}">
     {% block header %}
     <header class="fm-header">
-      <button type="button" id="fs-avatar-btn" class="fs-avatar" style="width:32px;height:32px;background:{{ current_user.avatar_bg }};border:0;font-size:12px;cursor:pointer">
-        {% if current_user.avatar_url %}<img src="{{ current_user.avatar_url }}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">{% else %}{{ current_user.avatar_text }}{% endif %}
-        <span class="fs-avatar-status {{ current_user.status }}" style="border-color:#fff"></span>
+      <button type="button" id="fs-avatar-btn" class="fs-avatar" aria-label="个人中心" style="width:36px;height:36px;background:{% if current_user.avatar_url %}transparent{% else %}{{ current_user.avatar_bg }}{% endif %};border:0;font-size:13px;cursor:pointer;padding:0">
+        {% if current_user.avatar_url %}<img src="{{ current_user.avatar_url }}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">{% else %}{{ current_user.avatar_text }}{% endif %}
       </button>
       <div class="fm-title">{% block page_title %}消息{% endblock %}</div>
-      <button type="button" class="fm-ico-btn" data-open-modal="cmdk-modal" title="搜索">{{ ic.search(17) }}</button>
-      <button type="button" class="fm-ico-btn" data-open-modal="m-quick-modal" title="新建">{{ ic.plus(18) }}</button>
+      {% block header_actions %}
+      <a href="/m/search" class="fm-ico-btn" aria-label="搜索">{{ ic.search(21) }}</a>
+      <button type="button" class="fm-ico-btn" id="fm-plus-btn" aria-label="快捷菜单">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg>
+      </button>
+      {% endblock %}
     </header>
     {% endblock %}
 
     {% block content %}{% endblock %}
 
     {% if not hide_bottom %}
-    <nav class="fm-bnav" aria-label="飞书手机端导航">
+    <!-- 1:1 Feishu 8.12.6 6-Tab Solid Bottom Navigation Bar (01_messages_home.png / 08b_more_menu.png) -->
+    <nav class="fm-bnav m-tabbar" aria-label="底部导航">
+      <!-- 1. 消息 -->
       <a class="fm-bnav-item {% if m_tab == 'messenger' %}active{% endif %}" href="/m">
-        {{ ic.chat(20, m_tab == 'messenger') }}
+        <span class="fm-bnav-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10.2 3.8C5.9 3.8 2.5 6.7 2.5 10.3c0 1.8.9 3.5 2.4 4.7l-.8 3.2 3.1-1.1c.9.3 1.9.4 3 .4 4.3 0 7.7-2.9 7.7-6.5S14.5 3.8 10.2 3.8z" fill="{% if m_tab == 'messenger' %}#1456f0{% else %}#828792{% endif %}"/>
+            <path d="M15.6 9.6c-3.3 0-5.9 2.2-5.9 4.9 0 2.7 2.6 4.9 5.9 4.9.8 0 1.6-.1 2.3-.3l2.4.9-.6-2.4c1.1-.9 1.8-2 1.8-3.1 0-2.7-2.6-4.9-5.9-4.9z" fill="{% if m_tab == 'messenger' %}#16c4e8{% else %}#a3a8b2{% endif %}" stroke="#ffffff" stroke-width="1.35" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>消息</span>
         {% if badges.unread_msgs > 0 %}<span class="fm-bnav-badge">{{ badges.unread_msgs }}</span>{% endif %}
       </a>
+
+      <!-- 2. 豆包工作 -->
+      <a class="fm-bnav-item {% if m_tab == 'doubao' %}active{% endif %}" href="/m/doubao">
+        <span class="fm-bnav-ico">
+          <img src="/static/feishu_cdn/bots/doubao_work.png" alt="" class="fm-bnav-doubao">
+        </span>
+        <span>豆包工作</span>
+      </a>
+
+      <!-- 3. 云文档 -->
       <a class="fm-bnav-item {% if m_tab == 'docs' %}active{% endif %}" href="/m/docs">
-        {{ ic.doc(20) }}
+        <span class="fm-bnav-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="3.2" width="13.2" height="17.2" rx="2.5" fill="{% if m_tab == 'docs' %}#1456f0{% else %}#878c96{% endif %}"/>
+            <path d="M7.3 8.2h6.6M7.3 11.7h4.6" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M14.1 20.2h5.2a2.4 2.4 0 0 0 .3-4.8 3.2 3.2 0 0 0-6.1-.6 2.2 2.2 0 0 0 .6 5.4z" fill="{% if m_tab == 'docs' %}#00c4b4{% else %}#878c96{% endif %}" stroke="#ffffff" stroke-width="1.3" stroke-linejoin="round"/>
+          </svg>
+        </span>
         <span>云文档</span>
       </a>
-      <a class="fm-bnav-item {% if m_tab == 'calendar' %}active{% endif %}" href="/m/calendar">
-        {{ ic.calendar(20) }}
-        <span>日历</span>
+
+      <!-- 4. 推荐 -->
+      <a class="fm-bnav-item {% if m_tab == 'recommend' %}active{% endif %}" href="/m/recommend">
+        <span class="fm-bnav-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4.2" y="4.8" width="12.5" height="13.5" rx="2.6" transform="rotate(-11 4.2 4.8)" fill="{% if m_tab == 'recommend' %}#1cc5dc{% else %}#a8adb7{% endif %}"/>
+            <rect x="6.4" y="5.2" width="13.4" height="14.8" rx="2.7" fill="{% if m_tab == 'recommend' %}#1858f2{% else %}#878c96{% endif %}" stroke="#ffffff" stroke-width="1.1"/>
+            <path d="M13.1 8.6l1.15 2.35 2.6.38-1.88 1.82.44 2.58-2.31-1.22-2.31 1.22.44-2.58-1.88-1.82 2.6-.38 1.15-2.35z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>推荐</span>
       </a>
-      <a class="fm-bnav-item {% if m_tab == 'workplace' %}active{% endif %}" href="/m/workplace">
-        {{ ic.workplace(20) }}
-        <span>工作台</span>
-        {% if badges.pending_approvals > 0 %}<span class="fm-bnav-badge">{{ badges.pending_approvals }}</span>{% endif %}
+
+      <!-- 5. 多维表格 -->
+      <a class="fm-bnav-item {% if m_tab == 'bitable' %}active{% endif %}" href="/m/bitable">
+        <span class="fm-bnav-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3.8" y="3.8" width="16.4" height="16.4" rx="3.8" fill="{% if m_tab == 'bitable' %}#7c4dff{% else %}#878c96{% endif %}"/>
+            <path d="M12 6.4l2.2 2.2L12 10.8 9.8 8.6 12 6.4zm3.4 3.4l2.2 2.2-2.2 2.2-2.2-2.2 2.2-2.2zM12 13.2l2.2 2.2L12 17.6l-2.2-2.2 2.2-2.2zM8.6 9.8l2.2 2.2-2.2 2.2-2.2-2.2 2.2-2.2z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>多维表格</span>
       </a>
-      <a class="fm-bnav-item {% if m_tab == 'contacts' %}active{% endif %}" href="/m/contacts">
-        {{ ic.contacts(20) }}
-        <span>通讯录</span>
-      </a>
+
+      <!-- 6. 更多 (2x2 Colorful Mini App Grid, toggles 08b_more_menu.png Slide-Up Sheet) -->
+      <button type="button" class="fm-bnav-item fm-bnav-btn {% if m_tab == 'more' %}active{% endif %}" id="fm-more-tab-btn" aria-label="更多导航">
+        <span class="fm-bnav-ico">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.2" fill="#edf1f7"/>
+            <!-- Top-left: Blue Camera -->
+            <rect x="4.6" y="5.6" width="5.2" height="4.4" rx="1.1" fill="#2460f2"/>
+            <path d="M9.8 7.1l1.7-1v3.4l-1.7-1V7.1z" fill="#2460f2"/>
+            <!-- Top-right: Yellow Person -->
+            <circle cx="16.4" cy="6.6" r="1.45" fill="#f5b400"/>
+            <path d="M13.9 10.3c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2h-5z" fill="#f5b400"/>
+            <!-- Bottom-left: Orange Calendar -->
+            <rect x="4.8" y="13.2" width="5.8" height="5.4" rx="1.2" fill="#f26b1d"/>
+            <circle cx="6.6" cy="15.4" r=".55" fill="#fff"/><circle cx="8.8" cy="15.4" r=".55" fill="#fff"/>
+            <circle cx="6.6" cy="17.1" r=".55" fill="#fff"/><circle cx="8.8" cy="17.1" r=".55" fill="#fff"/>
+            <!-- Bottom-right: Teal 2x2 Clover -->
+            <circle cx="14.9" cy="14.6" r="1.35" fill="#18b89a"/>
+            <circle cx="18.0" cy="14.6" r="1.35" fill="#18b89a"/>
+            <circle cx="14.9" cy="17.6" r="1.35" fill="#18b89a"/>
+            <circle cx="18.0" cy="17.6" r="1.35" fill="#18b89a"/>
+          </svg>
+        </span>
+        <span>更多</span>
+      </button>
     </nav>
+
+    <!-- 1:1 Feishu 8.12.6 "更多" Slide-Up App & Recent Sheet (08b_more_menu.png) -->
+    <div class="fm-more-backdrop" id="fm-more-sheet-bg" aria-label="更多应用抽屉">
+      <div class="fm-more-sheet">
+        <div class="fm-more-sec-hd">
+          <strong>最近使用</strong>
+          <a href="/m/docs">全部 ›</a>
+        </div>
+        <div class="fm-more-recents">
+          <a href="/m/docs/doc_vlm_eval_bench" class="fm-more-recent-pill">
+            <span class="fm-more-ricon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#646a73" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </span>
+            <span class="fm-more-rtxt">https://bench.starlab.ai/nebula-v3.2-eval</span>
+          </a>
+          <a href="/m/docs/doc_arch_v2" class="fm-more-recent-pill">
+            <span class="fm-more-ricon">{{ ic.feishu_logo(18) }}</span>
+            <span class="fm-more-rtxt">星云智能引擎 v3.2 架构设计规范</span>
+          </a>
+          <a href="/m/docs/doc_launch_blog" class="fm-more-recent-pill">
+            <span class="fm-more-ricon">
+              <span style="width:20px;height:20px;border-radius:6px;background:#2b65f6;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center">文</span>
+            </span>
+            <span class="fm-more-rtxt">2026 Q4 技术白皮书发布稿（终审版）</span>
+          </a>
+          <a href="/m/docs/doc_okrs_q4" class="fm-more-recent-pill">
+            <span class="fm-more-ricon">
+              <img src="/static/feishu_cdn/apps/bitable.webp" alt="" style="width:20px;height:20px;border-radius:5px;display:block">
+            </span>
+            <span class="fm-more-rtxt">星辰研究院 2026 Q4 OKR 总表</span>
+          </a>
+        </div>
+
+        <div class="fm-more-sec-hd" style="margin-top:16px">
+          <strong>更多</strong>
+          <a href="/m/workplace">编辑</a>
+        </div>
+        <div class="fm-more-grid">
+          <a href="/m/meetings" class="fm-more-app">
+            <span class="fm-more-sq">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#2962ff"><rect x="2.5" y="5.5" width="13.5" height="13" rx="3"/><path d="M16.5 10.2l4.8-2.9a.7.7 0 0 1 1.05.6v8.2a.7.7 0 0 1-1.05.6l-4.8-2.9v-3.6z"/><circle cx="7.6" cy="12" r="1.5" fill="#fff"/></svg>
+            </span>
+            <span class="fm-more-lbl">视频会议</span>
+          </a>
+          <a href="/m/contacts" class="fm-more-app">
+            <span class="fm-more-sq">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#f5b400"><circle cx="10.2" cy="8.2" r="3.6"/><path d="M4 18.6c0-3.1 2.7-5.2 6.2-5.2s6.2 2.1 6.2 5.2H4z"/><rect x="17" y="9.2" width="4" height="1.8" rx=".9"/><rect x="17" y="12.2" width="2.8" height="1.8" rx=".9"/></svg>
+            </span>
+            <span class="fm-more-lbl">通讯录</span>
+          </a>
+          <a href="/m/calendar" class="fm-more-app">
+            <span class="fm-more-sq">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.2" width="17" height="16.2" rx="3.4" fill="#f26b1d"/><path d="M3.5 8.5h17" stroke="#fff" stroke-width="1.6"/><path d="M7.6 12.2c0-.9.7-1.5 1.7-1.5.9 0 1.6.6 1.6 1.4 0 .7-.4 1.2-1.3 1.9l-1.9 1.6h3.3M12.9 12.2c0-.9.7-1.5 1.7-1.5.9 0 1.6.6 1.6 1.4 0 .7-.4 1.2-1.3 1.9l-1.9 1.6h3.3" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="fm-more-lbl">日历</span>
+          </a>
+          <a href="/m/workplace" class="fm-more-app">
+            <span class="fm-more-sq">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="#26bfa3"><circle cx="8.2" cy="8.2" r="3.7"/><circle cx="15.8" cy="8.2" r="3.7"/><circle cx="8.2" cy="15.8" r="3.7"/><circle cx="15.8" cy="15.8" r="3.7"/></svg>
+            </span>
+            <span class="fm-more-lbl">工作台</span>
+          </a>
+          <a href="/m/docs?tab=wiki" class="fm-more-app">
+            <span class="fm-more-sq">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 5.2A2.2 2.2 0 0 1 7.2 3h9.6A3.2 3.2 0 0 1 20 6.2v12.6a2.2 2.2 0 0 1-2.2 2.2h-2.3V9.5a2.5 2.5 0 0 0-2.5-2.5H5V5.2z" fill="#2962ff"/><path d="M5 9.8h7.2a2.5 2.5 0 0 1 2.5 2.5V21H7.2A2.2 2.2 0 0 1 5 18.8v-9z" fill="#4f83ff"/><path d="M5 14.5h4.2a2 2 0 0 1 2 2V21H7.2A2.2 2.2 0 0 1 5 18.8v-4.3z" fill="#1d4ed8"/></svg>
+            </span>
+            <span class="fm-more-lbl">知识库</span>
+          </a>
+          <a href="/m/tasks" class="fm-more-app">
+            <span class="fm-more-sq">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5.2 12.6l4.3 4.3 9.3-9.5" stroke="#535bf2" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="fm-more-lbl">任务</span>
+          </a>
+          <a href="/m/approvals" class="fm-more-app">
+            <span class="fm-more-sq" style="position:relative">
+              <img src="/static/feishu_cdn/apps/approval.webp" alt="" style="width:32px;height:32px;border-radius:8px">
+              {% if badges.pending_approvals > 0 %}<span class="fm-unread-pill" style="top:-5px;right:-5px">{{ badges.pending_approvals }}</span>{% endif %}
+            </span>
+            <span class="fm-more-lbl">审批</span>
+          </a>
+          <a href="/m/mail" class="fm-more-app">
+            <span class="fm-more-sq" style="position:relative">
+              <img src="/static/feishu_cdn/apps/mail.webp" alt="" style="width:32px;height:32px;border-radius:8px">
+              {% if badges.unread_mails > 0 %}<span class="fm-unread-pill" style="top:-5px;right:-5px">{{ badges.unread_mails }}</span>{% endif %}
+            </span>
+            <span class="fm-more-lbl">飞书邮箱</span>
+          </a>
+        </div>
+      </div>
+    </div>
     {% endif %}
   </div>
 
-  <!-- User Switch & Status Popover -->
-  <div class="fs-user-pop" id="fs-user-pop" style="left:12px;top:52px">
-    <div style="font-weight:600;margin-bottom:8px">{{ current_user.name }} · {{ current_user.status_text }}</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
-      <button type="button" class="fs-btn sm" data-set-status="online"><span style="width:7px;height:7px;border-radius:50%;background:#34c724;display:inline-block"></span> 在线</button>
-      <button type="button" class="fs-btn sm" data-set-status="busy"><span style="width:7px;height:7px;border-radius:50%;background:#f54a45;display:inline-block"></span> 会议中</button>
-      <button type="button" class="fs-btn sm" data-set-status="focus"><span style="width:7px;height:7px;border-radius:50%;background:#7a5af8;display:inline-block"></span> 专注中</button>
-      <button type="button" class="fs-btn sm" data-set-status="dnd">{{ ic.moon(12) }} 勿扰</button>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:4px">
-      {% for u in all_users[:4] %}{% if u.uid != current_user.uid %}
-      <button type="button" class="fs-btn sm" data-switch-user="{{ u.username }}">切换为 {{ u.name }}</button>
-      {% endif %}{% endfor %}
+  <!-- 1:1 Feishu Dual-Column Left Personal & Tenant Drawer (02_left_drawer.png) -->
+  <div class="fm-drawer-backdrop" id="fm-left-drawer-bg">
+    <aside class="fm-left-drawer" aria-label="个人与租户抽屉">
+      <div class="fm-tenant-rail">
+        <div class="fm-tenant-entry active">
+          <span class="fm-tenant-bar"></span>
+          <div class="fm-tenant-sq">星</div>
+          <span class="fm-tenant-lbl">星辰研究院</span>
+        </div>
+        <div class="fm-tenant-entry">
+          <button type="button" class="fm-tenant-add" data-open-modal="m-login-more-modal" aria-label="登录更多账号">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f2329" stroke-width="1.9" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg>
+          </button>
+          <span class="fm-tenant-lbl">登录更多账号</span>
+        </div>
+      </div>
+      <div class="fm-drawer-main">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px">
+          {{ ic.avatar(current_user.avatar_url, current_user.avatar_bg, current_user.avatar_text, 64, 20) }}
+          <button type="button" class="fm-status-outline-btn" id="fm-status-cycle-btn">+ {{ '状态' if current_user.status == 'online' else current_user.status_text }}</button>
+        </div>
+        <button type="button" data-open-sheet="m-vcard-sheet" style="display:flex;align-items:center;justify-content:space-between;border:0;background:transparent;padding:0;width:100%;cursor:pointer;text-align:left">
+          <strong style="font-size:20px;font-weight:700;color:var(--fm-text-1)">{{ current_user.name }}</strong>
+          <span style="display:inline-flex;align-items:center;gap:8px;color:#8f959e">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5H14zM18 14h2.5v2.5H18zM14 18h2.5v2.5H14zM18 18h2.5v2.5H18z" fill="currentColor" stroke="none"/></svg>
+            <span style="font-size:15px">›</span>
+          </span>
+        </button>
+        <div style="display:flex;align-items:center;gap:6px;margin-top:5px;font-size:12.5px;color:var(--fm-text-2)">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">星辰研究院</span>
+          <span class="fm-badge-tag ext">企业认证</span>
+        </div>
+        <div class="fm-sig-pill">输入你的个性签名...</div>
+
+        <div id="fm-status-grid" style="display:none;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px">
+          <button type="button" class="fs-btn sm" data-set-status="online"><span style="width:7px;height:7px;border-radius:50%;background:#34c724"></span> 在线</button>
+          <button type="button" class="fs-btn sm" data-set-status="busy"><span style="width:7px;height:7px;border-radius:50%;background:#f54a45"></span> 会议中</button>
+          <button type="button" class="fs-btn sm" data-set-status="focus"><span style="width:7px;height:7px;border-radius:50%;background:#7a5af8"></span> 专注中</button>
+          <button type="button" class="fs-btn sm" data-set-status="dnd">{{ ic.moon(12) }} 勿扰</button>
+        </div>
+
+        <!-- Exact 9 Menu Items matching 02_left_drawer.png 1:1 -->
+        <div style="display:flex;flex-direction:column;gap:3px;margin-top:2px">
+          <button type="button" class="fm-drawer-item" data-open-sheet="m-vcard-sheet">
+            <span style="color:#2460f2;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.5c0-3.3 3.1-5.5 7-5.5s7 2.2 7 5.5H5z"/></svg>
+            </span>
+            <span>我的个人名片</span>
+          </button>
+          <button type="button" class="fm-drawer-item" data-open-sheet="m-wallet-sheet">
+            <span style="color:#f0534f;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M15 10.2h5.5v3.6H15a1.8 1.8 0 0 1 0-3.6z"/></svg>
+            </span>
+            <span>钱包</span>
+          </button>
+          <a href="/m/docs?tab=starred" class="fm-drawer-item">
+            <span style="color:#f5b400;display:inline-flex">{{ ic.star(20, False) }}</span>
+            <span>收藏</span>
+          </a>
+          <button type="button" class="fm-drawer-item" data-open-modal="m-login-more-modal">
+            <span style="color:#2460f2;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="9.5" cy="8.2" r="3.2"/><path d="M3.8 19c0-2.8 2.5-4.7 5.7-4.7 1.2 0 2.3.3 3.2.8"/><path d="M18 13.5v5M15.5 16h5"/></svg>
+            </span>
+            <span>登录更多账号</span>
+          </button>
+          <a href="/m/chat/6" class="fm-drawer-item">
+            <span style="color:#f0534f;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M4.5 13v-1a7.5 7.5 0 0 1 15 0v1"/><rect x="3.5" y="12.5" width="3.5" height="5.5" rx="1.5"/><rect x="17" y="12.5" width="3.5" height="5.5" rx="1.5"/><path d="M18.5 18a3.5 3.5 0 0 1-3.5 3h-2.5"/></svg>
+            </span>
+            <span>帮助与客服</span>
+          </a>
+          <a href="/m/doubao" class="fm-drawer-item">
+            <span style="color:#2460f2;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round"><path d="M12 3.5l2.4 6.1 6.1 2.4-6.1 2.4-2.4 6.1-2.4-6.1-6.1-2.4 6.1-2.4L12 3.5z"/></svg>
+            </span>
+            <span>豆包订阅</span>
+          </a>
+          <button type="button" class="fm-drawer-item" data-open-sheet="m-devices-sheet">
+            <span style="color:#00a4e4;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="6.5" y="3.5" width="11" height="17" rx="2.2"/><circle cx="12" cy="17.5" r=".9" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span>登录设备</span>
+            <span style="margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:12.5px;color:#8f959e">
+              <span>3</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6.5" y="3.5" width="11" height="17" rx="2"/></svg>
+            </span>
+          </button>
+          <button type="button" class="fm-drawer-item" data-open-sheet="m-settings-sheet">
+            <span style="color:#5b5ce6;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span>
+            <span>设置</span>
+          </button>
+          <a href="/m/okr" class="fm-drawer-item">
+            <span style="color:#2460f2;display:inline-flex">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M4 8h16M4 16h16"/><circle cx="15" cy="8" r="2.3" fill="#ffffff"/><circle cx="9" cy="16" r="2.3" fill="#ffffff"/></svg>
+            </span>
+            <span>企业管理</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 1:1 Feishu Top-Right + Floating Dropdown Menu (03_plus_menu.png: 10 exact items) -->
+  <div class="fm-plus-backdrop" id="fm-plus-backdrop">
+    <div class="fm-plus-menu" role="menu">
+      <button type="button" class="fm-plus-item" data-open-sheet="m-vcard-sheet">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M4 16v2.5A1.5 1.5 0 0 0 5.5 20H8M16 20h2.5a1.5 1.5 0 0 0 1.5-1.5V16M5 12h14"/></svg>
+        <span>扫一扫</span>
+      </button>
+      <button type="button" class="fm-plus-item" data-open-modal="m-create-group-modal">{{ ic.members(19) }}<span>创建群组</span></button>
+      <a href="/m/contacts" class="fm-plus-item">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="9.5" cy="8.2" r="3.2"/><path d="M3.8 19c0-2.8 2.5-4.7 5.7-4.7 1.2 0 2.3.3 3.2.8"/><path d="M18 13.5v5M15.5 16h5"/></svg>
+        <span>添加企业成员</span>
+      </a>
+      <a href="/m/contacts?sec=external" class="fm-plus-item">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><circle cx="9.5" cy="8.2" r="3.2"/><path d="M3.8 19c0-2.8 2.5-4.7 5.7-4.7 1.2 0 2.3.3 3.2.8"/><path d="M18 13.5v5M15.5 16h5"/></svg>
+        <span>添加外部联系人</span>
+      </a>
+      <button type="button" class="fm-plus-item" data-open-modal="m-new-doc-modal">{{ ic.doc(19) }}<span>创建文档</span></button>
+      <button type="button" class="fm-plus-item" data-create-bitable-quick>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 7.2l2 2-2 2-2-2 2-2zm2.8 2.8l2 2-2 2-2-2 2-2zM12 12.8l2 2-2 2-2-2 2-2zM9.2 10l2 2-2 2-2-2 2-2z"/></svg>
+        <span>创建多维表格</span>
+      </button>
+      <a href="/m/docs/doc_onboarding" class="fm-plus-item">{{ ic.task(19) }}<span>创建问卷</span></a>
+      <a href="/m/meetings" class="fm-plus-item">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8 20h8M12 16.5V20M12 13V8m0 0l-2.3 2.3M12 8l2.3 2.3"/></svg>
+        <span>会议室投屏</span>
+      </a>
+      <a href="/m/meetings" class="fm-plus-item">{{ ic.video_ico(19) }}<span>发起视频会议</span></a>
+      <a href="/m/meetings" class="fm-plus-item">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8.5v7M8.5 12h7"/></svg>
+        <span>加入视频会议</span>
+      </a>
     </div>
   </div>
 
-  <!-- Quick Create Modal -->
-  <div class="fs-modal-bg" id="m-quick-modal">
-    <div class="fs-modal">
-      <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>手机端快捷创建</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
-      <form id="new-approval-form" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">
-        <div style="font-size:12px;font-weight:600;color:#646a73">快速发起移动审批</div>
-        <div style="display:flex;gap:6px">
-          <select name="category" class="fs-input" style="flex:1"><option value="采购报销">采购报销</option><option value="算力配额">算力配额</option><option value="请假申请">请假申请</option></select>
-          <input type="text" name="amount" class="fs-input" style="width:100px" value="¥1,200">
+  <!-- Personal QR Business Card Sheet -->
+  <div class="fm-sheet-bg" id="m-vcard-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <strong style="font-size:16px">我的个人名片</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--fm-sub-bg)">
+        {{ ic.avatar(current_user.avatar_url, current_user.avatar_bg, current_user.avatar_text, 52, 17) }}
+        <div>
+          <div style="font-size:16px;font-weight:700">{{ current_user.name }}</div>
+          <div style="font-size:12.5px;color:var(--fm-text-2);margin-top:2px">星辰研究院 · {{ current_user.department }}</div>
+          <div style="font-size:12px;color:var(--fm-text-3);margin-top:1px">{{ current_user.title }} · {{ current_user.email }}</div>
         </div>
-        <input type="text" name="title" class="fs-input" placeholder="审批事项标题..." required>
-        <input type="hidden" name="detail" value="手机端快捷发起">
-        <button type="submit" class="fs-btn primary" style="justify-content:center">提交审批（三端实时推送）</button>
-      </form>
-      <div style="border-top:1px solid #eceef0;padding-top:10px">
-        <form id="new-doc-form" style="display:flex;gap:6px">
-          <input type="text" name="title" class="fs-input" placeholder="或输入标题新建云文档..." required>
-          <button type="submit" class="fs-btn">新建</button>
-        </form>
       </div>
     </div>
   </div>
 
-  <!-- Mobile Search Modal -->
+  <!-- Wallet Sheet -->
+  <div class="fm-sheet-bg" id="m-wallet-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong style="font-size:16px">飞书钱包</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <div style="padding:18px;border-radius:12px;background:linear-gradient(135deg,#2460f2,#1456f0);color:#fff;margin-bottom:10px">
+        <div style="font-size:12.5px;opacity:.85">可用余额（元）</div>
+        <div style="font-size:26px;font-weight:700;margin-top:4px">¥ 0.00</div>
+      </div>
+      <div style="font-size:12.5px;color:var(--fm-text-3)">支持红包收发与企业差旅报销入账</div>
+    </div>
+  </div>
+
+  <!-- Logged-in Devices Sheet -->
+  <div class="fm-sheet-bg" id="m-devices-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong style="font-size:16px">登录设备 (3)</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px">
+        <div style="padding:11px 12px;border-radius:10px;background:var(--fm-sub-bg)"><strong>Android 手机客户端</strong> · 当前在线</div>
+        <div style="padding:11px 12px;border-radius:10px;background:var(--fm-sub-bg)"><strong>macOS 桌面端</strong> · 星辰研究院内网在线</div>
+        <div style="padding:11px 12px;border-radius:10px;background:var(--fm-sub-bg)"><strong>Web 网页版</strong> · 实时同步中</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet (Appearance & Notification Settings) -->
+  <div class="fm-sheet-bg" id="m-settings-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong style="font-size:16px">设置</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <button type="button" class="fm-cell-row" style="padding:12px 4px" data-theme-toggle>
+        <span>深浅外观切换</span>
+        <span class="fm-cell-chev">切换 ›</span>
+      </button>
+      <a href="/m/mail" class="fm-cell-row" style="padding:12px 4px">
+        <span>飞书邮箱与通知管理</span>
+        <span class="fm-cell-chev">›</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Login More Accounts Modal -->
+  <div class="fs-modal-bg" id="m-login-more-modal">
+    <div class="fs-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>登录更多账号</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+      <div style="font-size:12.5px;color:var(--fm-text-2);margin-bottom:10px">当前已登录：<strong>{{ current_user.name }}</strong>（星辰研究院）</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        {% for u in all_users[:3] %}{% if u.uid != current_user.uid %}
+        <button type="button" class="fs-btn" style="justify-content:flex-start;height:38px;gap:8px" data-switch-user="{{ u.username }}">
+          {{ ic.avatar(u.avatar_url, u.avatar_bg, u.avatar_text, 24, 10) }}
+          <span>添加/登录账号：{{ u.name }}（{{ u.email }}）</span>
+        </button>
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Group Modal -->
+  <div class="fs-modal-bg" id="m-create-group-modal">
+    <div class="fs-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>创建群组</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+      <form id="new-chat-form" style="display:flex;flex-direction:column;gap:10px">
+        <input type="text" name="name" class="fs-input" placeholder="输入群组名称，例如：v3.3 专项攻坚群" required>
+        <button type="submit" class="fs-btn primary" style="justify-content:center;height:38px">立即创建</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Cloud Doc Modal -->
+  <div class="fs-modal-bg" id="m-new-doc-modal">
+    <div class="fs-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>新建云文档</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+      <form id="new-doc-form" style="display:flex;flex-direction:column;gap:10px">
+        <input type="text" name="title" class="fs-input" placeholder="输入文档标题..." required>
+        <select name="doc_type" class="fs-input">
+          <option value="doc">云文档（Docx）</option>
+          <option value="sheet">多维表格（Bitable）</option>
+          <option value="wiki">知识库页面（Wiki）</option>
+        </select>
+        <button type="submit" class="fs-btn primary" style="justify-content:center;height:38px">创建并打开</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Approval Modal -->
+  <div class="fs-modal-bg" id="m-quick-modal">
+    <div class="fs-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>发起审批申请</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+      <form id="new-approval-form" style="display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:8px">
+          <select name="category" class="fs-input" style="flex:1">
+            <option value="采购报销">采购报销</option>
+            <option value="算力配额">算力配额</option>
+            <option value="请假申请">请假申请</option>
+            <option value="差旅申请">差旅申请</option>
+          </select>
+          <input type="text" name="amount" class="fs-input" style="width:110px" value="¥1,200">
+        </div>
+        <input type="text" name="title" class="fs-input" placeholder="请输入审批事项说明..." required>
+        <textarea name="detail" class="fs-input" rows="3" style="height:auto;padding:8px 10px" placeholder="补充申请背景、预算归属或资源规格..."></textarea>
+        <button type="submit" class="fs-btn primary" style="justify-content:center;height:38px">提交审批</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Search Modal Fallback -->
   <div class="fs-modal-bg" id="cmdk-modal">
     <div class="fs-modal">
-      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>搜索</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
-      <input type="search" id="cmdk-input" class="fs-input" placeholder="搜消息、云文档、任务...">
-      <div id="cmdk-results" style="margin-top:8px;max-height:240px;overflow-y:auto"></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px"><strong>全局搜索</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
+      <input type="search" id="cmdk-input" class="fs-input" placeholder="搜索消息、云文档、任务、联系人...">
+      <div id="cmdk-results" style="margin-top:8px;max-height:260px;overflow-y:auto"></div>
     </div>
   </div>
 

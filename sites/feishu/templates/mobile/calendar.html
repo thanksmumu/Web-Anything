@@ -1,57 +1,139 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
-{% block page_title %}日历 · 12月{% endblock %}
+{% block page_title %}
+<span>2026年12月</span>
+<span style="width:20px;height:20px;border-radius:50%;background:#eff0f3;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--fm-text-1)">▾</span>
+{% endblock %}
+{% block header_actions %}
+<a href="/m/search" class="fm-ico-btn" aria-label="搜索日程">{{ ic.search(21) }}</a>
+{% endblock %}
 {% block content %}
-<nav class="fm-week-strip">
+<!-- 1:1 Feishu 8.12.6 Calendar Sub-Tabs: 日历 | 会议室 + Right View-Mode Icon (09_calendar_tab.png) -->
+<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--fm-line);padding-right:10px;background:var(--fm-bg)">
+  <div class="fm-underline-tabs" style="border-bottom:0">
+    <a class="fm-utab blue-txt {% if cal_sub != 'rooms' %}active{% endif %}" href="/m/calendar?day={{ active_day }}&mode={{ cal_mode }}">日历</a>
+    <a class="fm-utab blue-txt {% if cal_sub == 'rooms' %}active{% endif %}" href="/m/calendar?day={{ active_day }}&sub=rooms">会议室</a>
+  </div>
+  <a href="/m/calendar?day={{ active_day }}&mode={{ 'week' if cal_mode != 'week' else 'three' }}" class="fm-ico-btn" aria-label="切换三日与周视图" title="切换三日/周视图">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 9.2h17"/><circle cx="8" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="13.5" r="1" fill="currentColor" stroke="none"/><circle cx="8" cy="17" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+</div>
+
+{% if cal_sub == 'rooms' %}
+<section class="fm-list" style="padding:8px 0">
+  {% for rm in rooms %}
+  <div class="fm-conv" style="align-items:flex-start">
+    <span class="fm-doc-circle" style="background:#eef9f4;color:#00a870">{{ ic.calendar(18) }}</span>
+    <div class="fm-conv-body">
+      <div class="fm-conv-top">
+        <strong style="font-size:15px">{{ rm.name }}</strong>
+        <span class="fs-tag green" style="margin-left:auto">{{ rm.status }}</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--fm-text-2);margin-bottom:3px">{{ rm.cap }}</div>
+      <div style="font-size:12px;color:var(--fm-text-3)">已占用时段：{{ rm.busy }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% elif cal_mode == 'week' %}
+<!-- Optional 7-Day Week Strip -->
+<nav class="fm-cal-weekbar" aria-label="周视图日期切换">
+  <div class="fm-cal-tz">GMT+8 ⇕</div>
   {% for day in week_days %}
-  <a class="fm-day-pill {% if active_day == day.day_str %}active{% endif %}" href="/m/calendar?day={{ day.day_str }}">
-    <span>{{ day.wd[-1:] }}</span>
+  <a class="fm-day-pill {% if active_day == day.day_str %}active{% endif %}" href="/m/calendar?day={{ day.day_str }}&mode=week">
+    <span>{{ day.wd }}</span>
     <span class="num">{{ day.num }}</span>
-    {% if day_counts.get(day.day_str, 0) > 0 %}<span class="fm-day-dot"></span>{% endif %}
+    {% if day_counts.get(day.day_str, 0) > 0 %}<span class="fm-day-dot"></span>{% else %}<span style="height:4px"></span>{% endif %}
+  </a>
+  {% endfor %}
+</nav>
+<section class="fm-cal-timeline" aria-label="单日时间轴">
+  <div class="fm-cal-hours">
+    {% for h in hours %}
+    <div class="fm-cal-hcell">{{ '%02d:00' % h }}</div>
+    {% endfor %}
+  </div>
+  <div class="fm-cal-track">
+    <div class="fm-cal-nowline" style="top:329px"></div>
+    {% for ev in events %}
+    <div class="fm-cal-evblock"
+         style="top:{{ ev.top_px }}px;height:{{ ev.height_px }}px;border-left-color:{{ ev.color }}"
+         data-open-ev-sheet='{{ {"id": ev.id, "title": ev.title, "time": (ev.start_hour | fmt_hour) ~ " – " ~ (ev.end_hour | fmt_hour), "location": ev.location, "organizer": ev.organizer_name, "desc": ev.description, "rsvp": ev.rsvp_status} | tojson }}'>
+      <strong style="font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ ev.title }}</strong>
+      <div style="font-size:11px;opacity:.85">{{ ev.start_hour | fmt_hour }} – {{ ev.end_hour | fmt_hour }} · {{ ev.location }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<!-- 1:1 Feishu 8.12.6 Default 3-Day Column View (09_calendar_tab.png) -->
+<nav class="fm-cal-threebar" aria-label="三日视图日期切换">
+  <div class="fm-cal-tz" style="padding-bottom:3px">GMT+8 ⇕</div>
+  {% for day in three_days %}
+  <a class="fm-cal-threeday {% if active_day == day.day_str %}active{% endif %}" href="/m/calendar?day={{ day.day_str }}">
+    <span class="wd">{{ day.wd }}</span>
+    <span class="dnum">{{ day.num }}</span>
   </a>
   {% endfor %}
 </nav>
 
-<section style="padding-top:4px">
-  <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 12px 6px">
-    <span style="font-size:12px;color:#646a73">{{ active_day }} 共 {{ events | length }} 场日程</span>
-    <button type="button" class="fs-btn sm primary" data-open-modal="m-cal-create-modal">{{ ic.plus(12) }} 新建日程</button>
+<section class="fm-cal-timeline" aria-label="三日时间轴">
+  <div class="fm-cal-hours">
+    {% for h in hours %}
+    <div class="fm-cal-hcell">{{ '%02d:00' % h }}</div>
+    {% endfor %}
   </div>
-  {% for ev in events %}
-  <article class="fm-card" style="border-left:4px solid {{ ev.color }}">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-      <strong style="font-size:14.5px">{{ ev.title }}</strong>
-      <span class="fs-tag {% if ev.rsvp_status == 'accepted' %}green{% elif ev.rsvp_status == 'declined' %}red{% else %}orange{% endif %}">
-        {% if ev.rsvp_status == 'accepted' %}已接受{% elif ev.rsvp_status == 'declined' %}已谢绝{% elif ev.rsvp_status == 'tentative' %}待定{% else %}未回复{% endif %}
-      </span>
+  <div class="fm-cal-3cols">
+    <div class="fm-cal-nowline" style="top:329px" title="当前时间线"></div>
+    {% for day in three_days %}
+    <div class="fm-cal-dcol">
+      {% for ev in events_by_day.get(day.day_str, []) %}
+      <div class="fm-cal-evblock"
+           style="left:3px;right:4px;padding:4px 6px;top:{{ ev.top_px }}px;height:{{ ev.height_px }}px;border-left-color:{{ ev.color }}"
+           data-open-ev-sheet='{{ {"id": ev.id, "title": ev.title, "time": (ev.start_hour | fmt_hour) ~ " – " ~ (ev.end_hour | fmt_hour), "location": ev.location, "organizer": ev.organizer_name, "desc": ev.description, "rsvp": ev.rsvp_status} | tojson }}'>
+        <strong style="font-size:11.5px;line-height:1.25;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ ev.title }}</strong>
+        <div style="font-size:10px;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ ev.start_hour | fmt_hour }} · {{ ev.location }}</div>
+      </div>
+      {% endfor %}
     </div>
-    <div style="font-size:12px;color:#646a73;margin-bottom:8px;display:flex;align-items:center;gap:6px">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
-      <span>{{ ev.start_hour | fmt_hour }} – {{ ev.end_hour | fmt_hour }} · {{ ev.location }}</span>
-    </div>
-    <div style="display:flex;gap:6px">
-      <button type="button" class="fs-btn sm {% if ev.rsvp_status == 'accepted' %}success{% endif %}" data-ev-id="{{ ev.id }}" data-ev-rsvp="accepted">✓ 接受</button>
-      <button type="button" class="fs-btn sm" data-ev-id="{{ ev.id }}" data-ev-rsvp="tentative">待定</button>
-      <button type="button" class="fs-btn sm" data-ev-id="{{ ev.id }}" data-ev-rsvp="declined">谢绝</button>
-    </div>
-  </article>
-  {% else %}
-  <div class="fm-card" style="text-align:center;color:#8f959e;padding:28px 12px">当日暂无日程安排</div>
-  {% endfor %}
+    {% endfor %}
+  </div>
 </section>
+{% endif %}
 
+<button type="button" class="fm-fab" data-open-modal="m-cal-create-modal" aria-label="新建日程">{{ ic.plus(25) }}</button>
+
+<!-- Event Detail & RSVP Bottom Sheet -->
+<div class="fm-sheet-bg" id="fm-ev-detail-sheet">
+  <div class="fm-sheet">
+    <div class="fm-sheet-grab"></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
+      <strong id="fm-ev-title" style="font-size:17px"></strong>
+      <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+    </div>
+    <div id="fm-ev-meta" style="font-size:13px;color:var(--fm-text-2);margin-bottom:6px"></div>
+    <div id="fm-ev-desc" style="font-size:13px;color:var(--fm-text-3);margin-bottom:16px;line-height:1.5"></div>
+    <div style="display:flex;gap:8px" id="fm-ev-rsvp-bar">
+      <button type="button" class="fs-btn primary" style="flex:1;justify-content:center;height:36px" id="fm-rsvp-accept" data-ev-id="" data-ev-rsvp="accepted">✓ 接受</button>
+      <button type="button" class="fs-btn" style="flex:1;justify-content:center;height:36px" id="fm-rsvp-tentative" data-ev-id="" data-ev-rsvp="tentative">待定</button>
+      <button type="button" class="fs-btn" style="flex:1;justify-content:center;height:36px;color:var(--fm-red)" id="fm-rsvp-decline" data-ev-id="" data-ev-rsvp="declined">谢绝</button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Calendar Event Modal -->
 <div class="fs-modal-bg" id="m-cal-create-modal">
   <div class="fs-modal">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><strong>新建移动日程</strong><button type="button" data-close-modal style="border:0;background:transparent;cursor:pointer">×</button></div>
-    <form id="cal-event-form" style="display:flex;flex-direction:column;gap:8px">
-      <input type="text" name="title" class="fs-input" placeholder="日程主题，例如：模型发布复盘会" required>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>新建日程</strong><button type="button" data-close-modal style="border:0;background:transparent;font-size:18px;cursor:pointer">×</button></div>
+    <form id="cal-event-form" style="display:flex;flex-direction:column;gap:10px">
+      <input type="text" name="title" class="fs-input" placeholder="添加日程标题，例如：模型发布复盘会" required>
       <input type="hidden" name="day_str" value="{{ active_day }}">
       <div style="display:flex;gap:8px">
-        <label style="flex:1;font-size:12px;color:#646a73">开始时间<input type="number" step="0.5" min="8" max="21" name="start_hour" class="fs-input" value="14"></label>
-        <label style="flex:1;font-size:12px;color:#646a73">结束时间<input type="number" step="0.5" min="8.5" max="22" name="end_hour" class="fs-input" value="15"></label>
+        <label style="flex:1;font-size:12px;color:var(--fm-text-2)">开始时间（时）<input type="number" step="0.5" min="8" max="20" name="start_hour" class="fs-input" value="13"></label>
+        <label style="flex:1;font-size:12px;color:var(--fm-text-2)">结束时间（时）<input type="number" step="0.5" min="8.5" max="21" name="end_hour" class="fs-input" value="14"></label>
       </div>
-      <input type="text" name="location" class="fs-input" placeholder="会议室或飞书视频会议" value="飞书视频会议">
-      <button type="submit" class="fs-btn primary" style="justify-content:center">保存日程</button>
+      <input type="text" name="location" class="fs-input" placeholder="添加会议室或视频会议" value="启明星会议室 3F">
+      <button type="submit" class="fs-btn primary" style="justify-content:center;height:38px">保存日程</button>
     </form>
   </div>
 </div>

@@ -36,7 +36,7 @@
         {% for item in carousel_items %}
         <a class="bili-slide {% if loop.first %}active{% endif %}" href="/video/{{ item.bvid }}" style="--slide-rgb: {{ item.slide_rgb }}">
           <div class="bili-slide-media">
-            <img src="{{ item.cover }}" alt="{{ item.title }}">
+            <img src="{{ item.cover }}" alt="{{ item.title }}" decoding="async"{% if not loop.first %} loading="lazy"{% endif %}>
           </div>
           <div class="bili-slide-footer">
             <h2>{{ item.title }}</h2>
@@ -59,7 +59,7 @@
       {% for v in hero_grid %}
       <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
         <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
-          <img src="{{ v.cover }}" alt="{{ v.title }}">
+          <img src="{{ v.cover }}" alt="{{ v.title }}" decoding="async">
           <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
           <div class="bili-thumb-stats">
             <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
@@ -124,7 +124,7 @@
     {% for v in hero_grid[:3] %}
     <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
       <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
-        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}" decoding="async">
         <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
         <div class="bili-thumb-stats">
           <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>
@@ -147,7 +147,7 @@
     {% for v in feed_videos %}
     <article class="bili-card" data-preview-frames='{{ v.preview_frames | tojson }}'>
       <a class="bili-thumb-wrap" href="/video/{{ v.bvid }}">
-        <img src="{{ v.cover }}" alt="{{ v.title }}">
+        <img src="{{ v.cover }}" alt="{{ v.title }}" loading="lazy" decoding="async">
         <button type="button" class="card-wl-btn {% if v.is_watch_later %}active{% endif %}" data-card-wl="{{ v.bvid }}" title="稍后再看">{{ ic.watch_later_clock() }}</button>
         <div class="bili-thumb-stats">
           <span class="stat-item">{{ ic.play_stat() }}<span>{{ v.views | fmt_count }}</span></span>

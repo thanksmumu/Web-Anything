@@ -1,39 +1,94 @@
 {% extends "mobile/base.html" %}
 {% import "_icons.html" as ic %}
 {% block header %}
+<!-- 1:1 Feishu 8.12.6 Approvals Micro-App Header (15_approvals_tab.png) -->
 <header class="fm-header">
-  <a href="/m/workplace" class="fm-ico-btn" aria-label="返回工作台"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a>
-  <div class="fm-title">审批中心</div>
-  <button type="button" class="fs-btn sm primary" data-open-modal="m-quick-modal">{{ ic.plus(12) }} 发起</button>
+  <a href="/m/workplace" class="fm-ico-btn" aria-label="关闭返回工作台">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </a>
+  <div class="fm-title center-sm">审批</div>
+  <button type="button" class="fm-ico-btn" data-open-modal="m-quick-modal" aria-label="发起审批">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+  </button>
 </header>
 {% endblock %}
 {% block content %}
-<div style="display:flex;gap:8px;padding:10px 12px 4px">
-  <a href="/m/approvals?tab=pending" class="fs-btn sm {% if active_tab == 'pending' %}primary{% endif %}">待我审批</a>
-  <a href="/m/approvals?tab=done" class="fs-btn sm {% if active_tab == 'done' %}primary{% endif %}">已处理</a>
-  <a href="/m/approvals?tab=mine" class="fs-btn sm {% if active_tab == 'mine' %}primary{% endif %}">我发起的</a>
+<!-- Search Pill with Right Funnel Filter Icon (15_approvals_tab.png) -->
+<form action="/m/approvals" method="get" style="padding:4px 14px 8px;background:var(--fm-bg)">
+  <input type="hidden" name="tab" value="{{ active_tab }}">
+  <div class="fm-search-pill-box">
+    {{ ic.search(15) }}
+    <input type="search" name="q" value="{{ q }}" placeholder="审批名称、内容、发起人、编号">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8f959e" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+  </div>
+</form>
+
+<!-- 4 Underline Tabs: 待办 / 已办 / 抄送我 / 已发起 -->
+<div class="fm-underline-tabs" style="justify-content:space-around;gap:8px;border-bottom:0">
+  <a href="/m/approvals?tab=pending" class="fm-utab blue-txt {% if active_tab == 'pending' %}active{% endif %}">待办</a>
+  <a href="/m/approvals?tab=done" class="fm-utab blue-txt {% if active_tab == 'done' %}active{% endif %}">已办</a>
+  <a href="/m/approvals?tab=cc" class="fm-utab blue-txt {% if active_tab == 'cc' %}active{% endif %}">抄送我</a>
+  <a href="/m/approvals?tab=mine" class="fm-utab blue-txt {% if active_tab == 'mine' %}active{% endif %}">已发起</a>
 </div>
 
-<section style="padding-top:4px">
+<!-- Dual Rounded Filter Dropdowns + Circular View Button (15_approvals_tab.png) -->
+<div class="fm-filter-drops">
+  <a href="/m/approvals?tab={{ active_tab }}" class="fm-fdrop" style="text-decoration:none"><span>{{ cat_filter or '全部审批' }}</span><span style="color:#646a73">⌄</span></a>
+  <span class="fm-fdrop"><span>最新到达优先</span><span style="color:#646a73">⌄</span></span>
+  <span style="width:32px;height:32px;border-radius:50%;border:1px solid var(--fm-border);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--fm-text-2)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 18h16"/><rect x="6" y="9.5" width="12" height="5" rx="1"/></svg>
+  </span>
+</div>
+
+<!-- Refined Universe Design Approval Stream -->
+<section style="background:#f4f5f7;min-height:calc(100vh - 244px);padding:4px 0 72px">
   {% for a in approvals %}
-  <article class="fm-card" data-approval-card="{{ a.id }}">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-      <strong style="font-size:14px">{{ a.title }}</strong>
-      <span data-approval-badge class="fs-tag {% if a.status == 'approved' %}green{% elif a.status == 'rejected' %}red{% else %}orange{% endif %}" style="font-size:10.5px">
+  <article class="fm-ap-card" data-approval-card="{{ a.id }}">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0">
+        {{ ic.avatar(a.avatar_url, a.avatar_bg, a.avatar_text, 28, 11) }}
+        <strong style="font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ a.title }}</strong>
+      </div>
+      <span data-approval-badge class="fs-tag {% if a.status == 'approved' %}green{% elif a.status == 'rejected' %}red{% else %}orange{% endif %}">
         {% if a.status == 'approved' %}已通过{% elif a.status == 'rejected' %}已驳回{% else %}待审批{% endif %}
       </span>
     </div>
-    <div style="font-size:12px;color:#646a73;margin-bottom:4px">{{ a.category }} · {{ a.applicant_name }} ({{ a.applicant_dept }}) · {{ a.amount }}</div>
-    {% if a.detail %}<div style="font-size:12px;color:#8f959e;margin-bottom:8px">{{ a.detail }}</div>{% endif %}
-    {% if a.status == 'pending' %}
-    <div data-approval-actions style="display:flex;gap:8px">
-      <button type="button" class="fs-btn sm danger" style="flex:1;justify-content:center" data-approval-id="{{ a.id }}" data-approval-decide="rejected">驳回</button>
-      <button type="button" class="fs-btn sm success" style="flex:1;justify-content:center" data-approval-id="{{ a.id }}" data-approval-decide="approved">一键同意</button>
+    <div style="font-size:12.5px;color:var(--fm-text-2);line-height:1.65;margin-bottom:10px">
+      <div>审批编号：{{ a.code }} · 类型：{{ a.category }}</div>
+      <div>发起成员：{{ a.applicant_name }}（{{ a.applicant_dept }}）</div>
+      <div>申请额度：<strong style="color:var(--fm-text-1)">{{ a.amount }}</strong></div>
+      {% if a.detail %}<div style="color:var(--fm-text-3)">说明：{{ a.detail }}</div>{% endif %}
     </div>
+    {% if a.status == 'pending' %}
+    <div data-approval-actions style="display:flex;gap:10px;padding-top:8px;border-top:1px solid var(--fm-line)">
+      <button type="button" class="fm-ap-btn-reject" data-approval-id="{{ a.id }}" data-approval-decide="rejected">拒绝</button>
+      <button type="button" class="fm-ap-btn-approve" data-approval-id="{{ a.id }}" data-approval-decide="approved">同意</button>
+    </div>
+    {% elif a.decision_note %}
+    <div style="font-size:12px;color:var(--fm-text-3);padding-top:6px;border-top:1px solid var(--fm-line)">审批意见：{{ a.decision_note }}</div>
     {% endif %}
   </article>
   {% else %}
-  <div class="fm-card" style="text-align:center;color:#8f959e;padding:28px 12px">当前分类暂无审批单</div>
+  <div style="padding:64px 20px;text-align:center;color:var(--fm-text-3)">
+    <div style="font-size:14.5px;margin-bottom:4px">已完成全部待办</div>
+    <div style="font-size:12.5px">点击<a href="/m/okr" style="color:var(--fm-blue-deep)">效率诊断</a>，查看审批效率</div>
+  </div>
   {% endfor %}
 </section>
+
+<!-- 1:1 Dedicated 3-Tab Approvals Micro-App Bottom Bar (15_approvals_tab.png) -->
+<nav class="fm-bt-bnav" style="grid-template-columns:repeat(3,1fr)" aria-label="审批底部栏">
+  <button type="button" class="fm-bt-bitem" data-open-modal="m-quick-modal" style="border:0;background:transparent;cursor:pointer">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#9aa0a8"/><path d="M12 8v8M8 12h8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    <span>发起申请</span>
+  </button>
+  <a href="/m/approvals" class="fm-bt-bitem" style="color:#1456f0;font-weight:600">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="4" y="3.5" width="13" height="17" rx="2.4" fill="#1456f0"/><path d="M7.5 8h6M7.5 11.5h4" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><circle cx="17.2" cy="15.2" r="2.2" fill="#1456f0" stroke="#fff" stroke-width="1.2"/><path d="M14.2 20.2c0-1.6 1.3-2.6 3-2.6s3 1 3 2.6h-6z" fill="#1456f0" stroke="#fff" stroke-width="1.1"/></svg>
+    <span>审批中心</span>
+  </a>
+  <a href="/m/okr" class="fm-bt-bitem">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#9aa0a8"><rect x="5" y="12" width="3" height="6" rx="1"/><rect x="10.5" y="7" width="3" height="11" rx="1"/><rect x="16" y="10" width="3" height="8" rx="1"/><rect x="4" y="19.2" width="16" height="1.6" rx=".8"/></svg>
+    <span>效率诊断</span>
+  </a>
+</nav>
 {% endblock %}

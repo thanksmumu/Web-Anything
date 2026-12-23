@@ -12,7 +12,7 @@
        data-video-src="{{ video_media.src if video_media else '' }}"
        data-frames='{{ frames | tojson }}'
        data-danmaku='{{ danmaku_rows | tojson }}'>
-    <a class="m-player-back" href="/m" aria-label="返回首页">‹</a>
+    <a class="m-player-back" href="{{ back_href }}" data-m-back="{{ back_href }}" data-m-back-skip-same-path="1" aria-label="返回">‹</a>
     <button type="button" class="m-player-more" id="m-player-more-btn" aria-label="更多选项">⋮</button>
     {% if video_media %}
     <video id="m-stage-video" class="m-real-video" data-src="{{ video_media.src }}" poster="{{ video.cover }}" playsinline preload="none" loop></video>

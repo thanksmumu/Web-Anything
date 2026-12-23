@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}我的订单 · 瑞幸咖啡{% endblock %}
+{% block content %}
+<header class="lk-topbar">
+  <a href="/mine" class="lk-back" aria-label="返回我的">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+  </a>
+  <div class="lk-topbar-title">我的订单</div>
+  <span style="width:34px"></span>
+</header>
+
+<nav class="lk-pill-tabs" aria-label="订单分类">
+  <a href="/orders?tab=all" class="{% if tab == 'all' %}active{% endif %}">全部订单</a>
+  <a href="/orders?tab=store" class="{% if tab == 'store' %}active{% endif %}">门店订单</a>
+  <a href="/orders?tab=voucher" class="{% if tab == 'voucher' %}active{% endif %}">卡券订单</a>
+  <a href="/orders?tab=jixiang" class="{% if tab == 'jixiang' %}active{% endif %}">即享订单</a>
+</nav>
+
+{% if orders %}
+<div style="padding:4px 12px 24px">
+  {% for o in orders %}
+  <article class="lk-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #f2f3f6">
+      <strong style="font-size:14.5px">{{ o.store_name }}</strong>
+      <span style="font-size:12px;font-weight:700;color:{% if o.status == 'picked_up' %}#7e8490{% else %}#0022ab{% endif %}">
+        {% if o.status == 'preparing' %}制作中{% elif o.status == 'ready' %}待取餐{% else %}已完成{% endif %}
+      </span>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0;background:#f7f9ff;border-radius:12px;padding:12px">
+      <div>
+        <div style="font-size:11.5px;color:#64748b">取餐码</div>
+        <div style="font-size:30px;font-weight:900;color:#0022ab;letter-spacing:1px">{{ o.pickup_code }}</div>
+        <div style="font-size:11px;color:#8c929d">单号 {{ o.order_no }}</div>
+      </div>
+      <!-- Deterministic Offline SVG Pickup QR Code -->
+      <svg width="64" height="64" viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" aria-label="取餐二维码 {{ o.pickup_code }}" style="background:#fff;padding:4px;border-radius:8px;border:1px solid #dbe2f4">
+        <rect x="0" y="0" width="7" height="7" fill="#0022ab"/><rect x="1" y="1" width="5" height="5" fill="#fff"/><rect x="2" y="2" width="3" height="3" fill="#0022ab"/>
+        <rect x="14" y="0" width="7" height="7" fill="#0022ab"/><rect x="15" y="1" width="5" height="5" fill="#fff"/><rect x="16" y="2" width="3" height="3" fill="#0022ab"/>
+        <rect x="0" y="14" width="7" height="7" fill="#0022ab"/><rect x="1" y="15" width="5" height="5" fill="#fff"/><rect x="2" y="16" width="3" height="3" fill="#0022ab"/>
+        <rect x="9" y="2" width="2" height="2" fill="#0022ab"/><rect x="9" y="6" width="3" height="2" fill="#0022ab"/>
+        <rect x="2" y="9" width="3" height="2" fill="#0022ab"/><rect x="7" y="9" width="4" height="3" fill="#0022ab"/>
+        <rect x="13" y="9" width="3" height="2" fill="#0022ab"/><rect x="17" y="10" width="3" height="3" fill="#0022ab"/>
+        <rect x="9" y="14" width="3" height="2" fill="#0022ab"/><rect x="14" y="15" width="2" height="4" fill="#0022ab"/><rect x="18" y="16" width="3" height="3" fill="#0022ab"/>
+      </svg>
+    </div>
+
+    {% for it in o['items'] %}
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin:4px 0">
+      <span>{{ it.product_name }} <small style="color:#8c929d">({{ it.specs_summary }})</small></span>
+      <span>×{{ it.qty }}</span>
+    </div>
+    {% endfor %}
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #f2f3f6">
+      <div style="font-size:13px">实付 <strong style="color:#e84118;font-size:16px">¥{{ o.total_paid }}</strong></div>
+      <div style="display:flex;gap:8px">
+        {% if o.status != 'picked_up' %}
+        <button type="button" data-advance-order="{{ o.id }}" class="lk-btn-cream" style="height:32px;padding:0 12px;font-size:12px">
+          {{ '模拟出餐' if o.status == 'preparing' else '确认取餐' }}
+        </button>
+        {% endif %}
+        <a href="/menu" class="lk-btn-blue" style="height:32px;padding:0 14px;font-size:12px;display:inline-flex;align-items:center">再来一单</a>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<div style="text-align:center;padding:72px 24px">
+  <img src="/static/img/orders_empty.png" alt="您还没有订单哦" style="width:168px;margin:0 auto 14px;display:block">
+  <div style="font-size:15px;color:#5b616e;margin-bottom:20px">您还没有订单哦</div>
+  <a href="/menu" class="lk-btn-blue" style="display:inline-flex;align-items:center;padding:0 42px">去喝一杯</a>
+</div>
+{% endif %}
+{% endblock %}

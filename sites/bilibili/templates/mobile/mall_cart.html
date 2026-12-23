@@ -5,7 +5,7 @@
 <!-- Dedicated 会员购 购物车页 (1:1 calibrated to real Android APK 22_cart_page.png) -->
 <div class="m-cart-page" id="m-cart-page">
   <header class="m-cart-topbar">
-    <a class="m-cart-back" href="/m/mall" aria-label="返回会员购">
+    <a class="m-cart-back" href="{{ back_href }}" data-m-back="{{ back_href }}" aria-label="返回">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
     </a>
     <h1>购物车 <span id="m-cart-title-cnt">{{ total_qty if total_qty > 0 else '' }}</span></h1>
@@ -177,7 +177,7 @@
     const d = await post('/m/api/mall/cart/checkout');
     if (d.ok) {
       toast(`结算成功 ${d.count} 件（实付 ¥${d.total}）`);
-      setTimeout(() => { location.href = '/m/mine?tab=orders'; }, 700);
+      setTimeout(() => { location.href = '/m/mall/orders'; }, 650);
     } else {
       toast(d.error || '请先勾选商品');
     }

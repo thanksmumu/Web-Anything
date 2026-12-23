@@ -1,0 +1,56 @@
+{% extends "mobile/base.html" %}
+{% import "_icons.html" as ic %}
+{% block header %}
+<div class="fm-search-top">
+  <div class="fm-search-pill-box">
+    {{ ic.search(16) }}
+    <input type="search" id="fm-page-search-input" value="{{ q }}" placeholder="问你想问的问题，或搜索关键词" autofocus>
+  </div>
+  <a href="/m" style="color:var(--fm-blue-deep);font-size:15px;font-weight:500;flex-shrink:0;padding:4px 2px;text-decoration:none">取消</a>
+</div>
+{% endblock %}
+{% block content %}
+<!-- 1:1 Feishu 8.12.6 Search Scope Row (04_search_page.png: 消息 | 云文档 | 应用 | 豆包工作 | 联系人 + ☰) -->
+<div class="fm-filter-row" style="padding:8px 14px 10px;gap:8px">
+  <button type="button" class="fm-filter-pill" data-search-scope="messages" style="color:var(--fm-text-1)">消息</button>
+  <button type="button" class="fm-filter-pill" data-search-scope="docs" style="color:var(--fm-text-1)">云文档</button>
+  <button type="button" class="fm-filter-pill" data-search-scope="tasks" style="color:var(--fm-text-1)">应用</button>
+  <a href="/m/doubao" class="fm-filter-pill" style="color:var(--fm-text-1);text-decoration:none">豆包工作</a>
+  <button type="button" class="fm-filter-pill" data-search-scope="users" style="color:var(--fm-text-1)">联系人</button>
+  <button type="button" class="fm-ico-btn" data-search-scope="all" style="width:28px;height:28px;margin-left:auto" aria-label="全部筛选">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+</div>
+
+<div style="background:var(--fm-sub-bg);min-height:calc(100vh - 102px);padding:14px">
+  <div id="fm-page-search-results" style="display:none;background:var(--fm-bg);border-radius:12px;padding:12px;margin-bottom:14px"></div>
+
+  <div id="fm-search-default-pane">
+    <div id="fm-search-hist-sec">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <strong style="font-size:13.5px;color:var(--fm-text-1)">搜索历史</strong>
+        <button type="button" onclick="document.getElementById('fm-search-hist-sec').style.display='none'" style="border:0;background:transparent;color:#8f959e;cursor:pointer;padding:2px" aria-label="清空搜索历史">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9.5 7V4.8a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7M6.8 7l.8 12.2a1.6 1.6 0 0 0 1.6 1.5h5.6a1.6 1.6 0 0 0 1.6-1.5L17.2 7M10 11v5M14 11v5"/></svg>
+        </button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px">
+        {% for kw in ['入职指南', '星云引擎', 'A100', '灰度', 'OKR'] %}
+        <button type="button" class="fm-history-chip" data-quick-kw="{{ kw }}">{{ kw }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div style="background:var(--fm-bg);border-radius:12px;padding:14px;margin-bottom:12px">
+      <div style="font-size:13.5px;font-weight:500;color:var(--fm-text-1);margin-bottom:12px">联系人</div>
+      <div style="display:flex;gap:16px;overflow-x:auto;padding-bottom:4px">
+        {% for u in contacts %}
+        <a href="/m/contacts" style="display:flex;flex-direction:column;align-items:center;gap:6px;width:54px;flex-shrink:0;text-decoration:none">
+          {{ ic.avatar(u.avatar_url, u.avatar_bg, u.avatar_text, 48, 15) }}
+          <span style="font-size:12px;color:var(--fm-text-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:54px">{{ u.name }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

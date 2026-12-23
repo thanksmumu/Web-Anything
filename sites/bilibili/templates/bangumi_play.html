@@ -209,9 +209,50 @@
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+  const playerWrap = document.getElementById('bp-player');
+  const playToggle = document.getElementById('bp-play-toggle');
+  const dmLayer = document.getElementById('bp-dm-layer');
+  let bpPlaying = false;
+  let bpTimer = null;
+  let bpSec = 0;
+  function fmtBp(s) {
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+  function setBpPlaying(next) {
+    bpPlaying = Boolean(next);
+    if (playerWrap) playerWrap.classList.toggle('bp-playing', bpPlaying);
+    if (playToggle) playToggle.textContent = bpPlaying ? ('⏸ 暂停 (' + fmtBp(bpSec) + ')') : (bpSec > 0 ? ('▶ 继续播放 (' + fmtBp(bpSec) + ')') : '▶ 播放正片');
+    if (bpTimer) { clearInterval(bpTimer); bpTimer = null; }
+    if (bpPlaying) {
+      bpTimer = setInterval(() => {
+        bpSec += 1;
+        if (playToggle && bpPlaying) playToggle.textContent = '⏸ 暂停 (' + fmtBp(bpSec) + ')';
+      }, 1000);
+    }
+  }
+  if (playToggle) {
+    playToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setBpPlaying(!bpPlaying);
+    });
+  }
+  if (playerWrap) {
+    playerWrap.style.cursor = 'pointer';
+    playerWrap.addEventListener('click', (e) => {
+      if (e.target.closest('a, button')) return;
+      setBpPlaying(!bpPlaying);
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+    if (e.code === 'Space') { e.preventDefault(); setBpPlaying(!bpPlaying); }
+  });
+
   const sendBtn = document.getElementById('bp-dm-send');
   const dmInput = document.getElementById('bp-dm-input');
-  const dmLayer = document.getElementById('bp-dm-layer');
   const dmCnt = document.getElementById('bp-dm-cnt');
   if (sendBtn && dmInput) {
     sendBtn.onclick = () => {

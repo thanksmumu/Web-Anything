@@ -8,6 +8,7 @@ from __future__ import annotations
 from datetime import datetime
 import time
 from typing import Any
+from urllib.parse import urlsplit
 
 from flask import Blueprint, abort, jsonify, redirect, render_template, request
 
@@ -92,7 +93,29 @@ def _attach_card_meta(conn: Any, videos: list[dict[str, Any]], uid: int | None) 
     return videos
 
 
-def _desktop_ctx(conn: Any, user: dict[str, Any] | None, *, rail: str = "home", top_tab: str = "recommends") -> dict[str, Any]:
+def _resolve_desktop_back(default: str = "/desktop") -> str:
+    raw = (request.args.get("back") or request.referrer or "").strip()
+    if not raw:
+        return default
+    parts = urlsplit(raw)
+    path = parts.path or ""
+    if path.startswith("/wa/bilibili/"):
+        path = path[len("/wa/bilibili"):]
+    if not (path == "/desktop" or path.startswith("/desktop/")):
+        return default
+    if path == request.path:
+        return default
+    return f"{path}?{parts.query}" if parts.query else path
+
+
+def _desktop_ctx(
+    conn: Any,
+    user: dict[str, Any] | None,
+    *,
+    rail: str = "home",
+    top_tab: str = "recommends",
+    back_default: str = "/desktop",
+) -> dict[str, Any]:
     hot_rows = [dict(r) for r in conn.execute("SELECT rank, keyword, badge FROM hot_searches ORDER BY rank LIMIT 10").fetchall()]
     unread_msgs = 0
     cache_count = 0
@@ -140,6 +163,7 @@ def _desktop_ctx(conn: Any, user: dict[str, Any] | None, *, rail: str = "home", 
             "following": following_count,
             "dynamics": dynamics_count,
         },
+        "back_href": _resolve_desktop_back(back_default),
     }
 
 
@@ -787,7 +811,7 @@ def desktop_space(target_uid: int | None = None):
 
 @desktop_bp.route("/search")
 def desktop_search():
-    q = (request.args.get("q") or "").strip()
+    q = (request.args.get("q") or request.args.get("keyword") or "").strip()
     sort = request.args.get("sort", "default").strip()
     stype = request.args.get("type", "all").strip()
     if stype not in ("all", "video", "up"):
@@ -985,7 +1009,7 @@ def desktop_live_room(room_id: str):
         ]
         danmaku_rows.reverse()
         related_rooms = [r for r in rooms if r["id"] != room["id"]][:8]
-        ctx = _desktop_ctx(conn, user, rail="home", top_tab="live")
+        ctx = _desktop_ctx(conn, user, rail="home", top_tab="live", back_default="/desktop/channel/live")
         return render_template(
             "desktop/live_room.html",
             room=room,
@@ -1014,7 +1038,8 @@ def desktop_pgc_detail(vertical: str, item_id: str):
         # Attach a real shared video for interactive danmaku/comments on this OGV window
         v_row = conn.execute("SELECT * FROM videos ORDER BY views DESC LIMIT 1").fetchone()
         sample_bvid = v_row["bvid"] if v_row else ""
-        ctx = _desktop_ctx(conn, user, rail="home", top_tab="bangumi" if vertical in ("anime", "guochuang") else "cinema")
+        pgc_fallback = "/desktop/channel/bangumi" if vertical in ("anime", "guochuang") else "/desktop/channel/cinema"
+        ctx = _desktop_ctx(conn, user, rail="home", top_tab="bangumi" if vertical in ("anime", "guochuang") else "cinema", back_default=pgc_fallback)
         return render_template(
             "desktop/pgc_player.html",
             item=item,

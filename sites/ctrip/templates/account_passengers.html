@@ -102,22 +102,4 @@
     <p style="text-align:center;padding:30px 0;color:#718096;">暂无常用旅客，点击上方「新增」添加后可在预订机票、火车票和酒店时一键填入。</p>
   {% endif %}
 </section>
-<script>
-(function(){
-  const q = document.getElementById('pax-search-q');
-  const btn = document.getElementById('pax-search-btn');
-  const allCb = document.getElementById('pax-check-all');
-  function doFilter() {
-    const term = (q && q.value || '').trim().toLowerCase();
-    document.querySelectorAll('#pax-table .pax-row').forEach(r => {
-      r.style.display = (!term || (r.dataset.name || '').toLowerCase().includes(term)) ? '' : 'none';
-    });
-  }
-  if (btn) btn.addEventListener('click', doFilter);
-  if (q) q.addEventListener('keydown', e => { if (e.key === 'Enter') doFilter(); });
-  if (allCb) allCb.addEventListener('change', () => {
-    document.querySelectorAll('.pax-cb').forEach(c => { c.checked = allCb.checked; });
-  });
-})();
-</script>
 {% endblock %}

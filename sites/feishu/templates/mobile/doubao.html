@@ -1,0 +1,125 @@
+{% import "_icons.html" as ic %}
+<!doctype html>
+<html lang="zh-CN" data-surface="mobile">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>豆包工作 - 飞书</title>
+  <link rel="stylesheet" href="/static/feishu.css">
+  <link rel="stylesheet" href="/static/feishu_mobile.css">
+</head>
+<body data-current-uid="{{ current_user.uid }}">
+  <div class="fm-doubao-wrap">
+    <!-- 1:1 Feishu 8.12.6 Doubao Work Header (17_doubao_tab.png) -->
+    <header class="fm-doubao-top">
+      <div style="display:flex;align-items:center;gap:6px">
+        <a href="/m" class="fm-ico-btn" aria-label="返回消息">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg>
+        </a>
+        <button type="button" class="fm-ico-btn" data-open-sheet="fm-doubao-hist-sheet" aria-label="历史会话">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
+        </button>
+      </div>
+      <div class="fm-doubao-title">豆包工作</div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button type="button" class="fm-ico-btn" id="fm-doubao-new-btn" aria-label="新对话">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M18.5 3.5a2.1 2.1 0 0 1 3 3L13 15l-4 1 1-4 8.5-8.5z"/></svg>
+        </button>
+        <button type="button" class="fm-ico-btn" id="fm-doubao-mute-btn" aria-label="语音播报开关">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M3 3l18 18"/><path d="M15.5 8.5a5 5 0 0 1 1.4 3.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pure White AI Workspace Canvas + Live Conversation Stream -->
+    <main class="fm-doubao-body" id="fm-doubao-stream">
+      <div id="fm-doubao-empty" class="fm-doubao-empty">
+        <div class="fm-doubao-prompts" id="fm-doubao-prompts" style="display:none">
+          <div style="font-size:12.5px;color:#8f959e;margin-bottom:8px">星辰研究院常用技能</div>
+          <button type="button" class="fm-doubao-sug" data-doubao-prompt="帮我汇总星云引擎 v3.2 本周研发周报与压测数据">✦ 帮我汇总星云引擎 v3.2 本周研发周报与压测数据</button>
+          <button type="button" class="fm-doubao-sug" data-doubao-prompt="梳理我今天的日程安排与 3 条待审批申请">✦ 梳理我今天的日程安排与 3 条待审批申请</button>
+          <button type="button" class="fm-doubao-sug" data-doubao-prompt="提炼《v3.2 灰度发布评审会》纪要行动项">✦ 提炼《v3.2 灰度发布评审会》纪要行动项</button>
+        </div>
+      </div>
+      <div id="fm-doubao-live" class="fm-doubao-live"></div>
+    </main>
+
+    <!-- 1:1 Bottom Skill Capsules + Floating Shadow Input Pill (17_doubao_tab.png) -->
+    <div class="fm-doubao-dock">
+      <div class="fm-doubao-chips" aria-label="工作模式与技能">
+        <button type="button" class="fm-db-chip active" data-doubao-toggle-prompts>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+          <span>工作</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="fm-db-chip" data-open-sheet="fm-doubao-proj-sheet">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4.2l2 2H19.5A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-11z"/></svg>
+          <span id="fm-db-proj-lbl">选择项目</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="fm-db-chip" data-doubao-mode-cycle>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="fm-db-confirm-lbl">按需确认</span>
+          <span class="chev">›</span>
+        </button>
+        <button type="button" class="fm-db-chip" data-doubao-toggle-prompts>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/></svg>
+          <span>技能</span>
+          <span class="chev">›</span>
+        </button>
+      </div>
+
+      <form id="fm-doubao-form" class="fm-doubao-pill">
+        <button type="button" class="fm-db-ico" data-doubao-prompt="识别并总结《星云智能引擎 v3.2 架构设计规范》架构图" aria-label="拍照或识图">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 7.5h3l1.6-2h6.8l1.6 2h3A1.5 1.5 0 0 1 21.5 9v9.5A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+        </button>
+        <input type="text" id="fm-doubao-input" name="prompt" placeholder="发消息或按住说话..." autocomplete="off">
+        <button type="button" class="fm-db-ico" data-voice-hint aria-label="语音对话">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="9.2" cy="12" r="1" fill="currentColor" stroke="none"/><path d="M12.2 9.8a3.2 3.2 0 0 1 0 4.4M14.8 7.8a6 6 0 0 1 0 8.4"/></svg>
+        </button>
+        <button type="submit" class="fm-db-ico" id="fm-doubao-submit" aria-label="发送或更多">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- History Drawer Sheet -->
+  <div class="fm-sheet-bg" id="fm-doubao-hist-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong style="font-size:15.5px">历史协作记录</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto">
+        {% for m in messages %}
+        <div style="padding:10px 12px;border-radius:10px;background:#f5f6f8;font-size:13px;line-height:1.5">
+          <div style="font-size:11.5px;color:#8f959e;margin-bottom:3px">{{ m.sender_name }} · {{ m.time_str }}</div>
+          <div>{{ m.content }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <!-- Project Context Selector Sheet -->
+  <div class="fm-sheet-bg" id="fm-doubao-proj-sheet">
+    <div class="fm-sheet">
+      <div class="fm-sheet-grab"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <strong style="font-size:15.5px">关联星辰研究院项目文档</strong>
+        <button type="button" data-close-sheet style="border:0;background:transparent;font-size:20px;cursor:pointer">×</button>
+      </div>
+      {% for d in recent_docs %}
+      <button type="button" class="fm-cell-row" style="padding:11px 6px" data-pick-doubao-proj="{{ d.title }}">
+        <span class="fm-doc-circle"><svg width="17" height="17" viewBox="0 0 24 24" fill="#2b65f6"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4.5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+        <span style="font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ d.title }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <script src="/static/feishu.js"></script>
+</body>
+</html>

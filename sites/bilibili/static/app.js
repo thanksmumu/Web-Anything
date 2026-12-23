@@ -398,11 +398,22 @@
     const PLAY_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 4.86a1 1 0 0 1 1.52-.85l10.8 6.64a1 1 0 0 1 0 1.7l-10.8 6.64a1 1 0 0 1-1.52-.85V4.86z"/></svg>';
     const PAUSE_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>';
 
+    function syncDanmakuPause(isPlaying) {
+      if (!dmLayer || typeof dmLayer.getAnimations !== 'function') return;
+      try {
+        dmLayer.getAnimations({ subtree: true }).forEach((a) => {
+          if (isPlaying) a.play();
+          else a.pause();
+        });
+      } catch {}
+    }
+
     function syncPlayUi(isPlaying) {
       playing = isPlaying;
       stage.classList.toggle('playing', playing);
       playBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
       centerBtn.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+      syncDanmakuPause(playing);
     }
 
     function setPlaying(nextState) {
@@ -414,17 +425,21 @@
             firedDanmaku.clear();
           }
           videoEl.playbackRate = speed;
+          syncPlayUi(true);
           const p = videoEl.play();
           if (p && typeof p.catch === 'function') {
             p.catch(() => {
+              if (!playing) return;
               videoEl.muted = true;
-              videoEl.play().catch(() => {});
+              videoEl.play().catch(() => {
+                if (!playing) return;
+                syncPlayUi(false);
+              });
             });
           }
-          syncPlayUi(true);
         } else {
-          videoEl.pause();
           syncPlayUi(false);
+          videoEl.pause();
           persistProgress();
         }
         return;
@@ -481,6 +496,14 @@
     playBtn.addEventListener('click', (e) => { e.stopPropagation(); setPlaying(!playing); });
     centerBtn.addEventListener('click', (e) => { e.stopPropagation(); setPlaying(!playing); });
     stage.addEventListener('click', () => setPlaying(!playing));
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setPlaying(!playing);
+      }
+    });
     const wideBtn = document.getElementById('player-wide-btn');
     const watchLayout = document.getElementById('watch-layout');
     if (wideBtn && watchLayout) {

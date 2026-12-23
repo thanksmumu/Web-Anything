@@ -1,0 +1,152 @@
+{
+  "passed": true,
+  "totals": {
+    "videos": 1129,
+    "top_level_comments": 8740,
+    "replies": 3523,
+    "danmaku": 22681,
+    "frames": 4772,
+    "commenter_avatars": 166,
+    "comments_including_replies": 12263,
+    "cover_fallback_videos": 1105
+  },
+  "coverage_percent": 100,
+  "seed_bytes": 5545984,
+  "seed_sha256": "186cfc8b4ab2a1d0f5070cf0134b4d16108c4ebf2c518f3ad21dc547d3904c3b",
+  "builds": [
+    {
+      "seconds": 0.28,
+      "sha256": "186cfc8b4ab2a1d0f5070cf0134b4d16108c4ebf2c518f3ad21dc547d3904c3b"
+    },
+    {
+      "seconds": 0.279,
+      "sha256": "186cfc8b4ab2a1d0f5070cf0134b4d16108c4ebf2c518f3ad21dc547d3904c3b"
+    }
+  ],
+  "reset_byte_identical": true,
+  "detail_checks": [
+    {
+      "route": "/video/BV1x9xc6jE8F",
+      "status": 200,
+      "comments": 8,
+      "nested_replies": 2,
+      "danmaku": 22
+    },
+    {
+      "route": "/m/video/BV1x9xc6jE8F",
+      "status": 200,
+      "comments": 8,
+      "nested_replies": 2,
+      "danmaku": 22
+    },
+    {
+      "route": "/desktop/video/BV1x9xc6jE8F",
+      "status": 200,
+      "comments": 8,
+      "nested_replies": 2,
+      "danmaku": 22
+    },
+    {
+      "route": "/video/BV1uE1Wz7ER5",
+      "status": 200,
+      "comments": 10,
+      "nested_replies": 4,
+      "danmaku": 24
+    },
+    {
+      "route": "/m/video/BV1uE1Wz7ER5",
+      "status": 200,
+      "comments": 10,
+      "nested_replies": 4,
+      "danmaku": 24
+    },
+    {
+      "route": "/desktop/video/BV1uE1Wz7ER5",
+      "status": 200,
+      "comments": 10,
+      "nested_replies": 4,
+      "danmaku": 24
+    },
+    {
+      "route": "/video/BV1vDCezEEHu",
+      "status": 200,
+      "comments": 12,
+      "nested_replies": 3,
+      "danmaku": 19
+    },
+    {
+      "route": "/m/video/BV1vDCezEEHu",
+      "status": 200,
+      "comments": 12,
+      "nested_replies": 3,
+      "danmaku": 19
+    },
+    {
+      "route": "/desktop/video/BV1vDCezEEHu",
+      "status": 200,
+      "comments": 12,
+      "nested_replies": 3,
+      "danmaku": 19
+    },
+    {
+      "route": "/video/BV1yR4y197LF",
+      "status": 200,
+      "comments": 14,
+      "nested_replies": 4,
+      "danmaku": 20
+    },
+    {
+      "route": "/m/video/BV1yR4y197LF",
+      "status": 200,
+      "comments": 14,
+      "nested_replies": 4,
+      "danmaku": 20
+    },
+    {
+      "route": "/desktop/video/BV1yR4y197LF",
+      "status": 200,
+      "comments": 14,
+      "nested_replies": 4,
+      "danmaku": 20
+    },
+    {
+      "route": "/video/BV1GpgXzyEqH",
+      "status": 200,
+      "comments": 9,
+      "nested_replies": 3,
+      "danmaku": 19
+    },
+    {
+      "route": "/m/video/BV1GpgXzyEqH",
+      "status": 200,
+      "comments": 9,
+      "nested_replies": 3,
+      "danmaku": 19
+    },
+    {
+      "route": "/desktop/video/BV1GpgXzyEqH",
+      "status": 200,
+      "comments": 9,
+      "nested_replies": 3,
+      "danmaku": 19
+    }
+  ],
+  "engagement_gate": {
+    "status": "passed",
+    "passed": true,
+    "checked": 1129,
+    "findings": [],
+    "total_videos": 1129,
+    "engagement": {
+      "comments": {
+        "empty_videos": 0,
+        "empty_ratio": 0.0
+      },
+      "danmaku": {
+        "empty_videos": 0,
+        "empty_ratio": 0.0
+      }
+    },
+    "max_empty_ratio": 0.1
+  }
+}
